@@ -1,0 +1,8 @@
+Audit 878 -- provenance.
+prereg878.txt   2026-11-28 17:22 (before code); UZUPELNIENIE 1 18:05 (after runs; includes pre-run changes).
+local878.cpp    = ../section-877/local877.cpp + OMEGA (energy-bin field with own frequency), JUMP (scripted circular jump, MODE 0), DIPDT,
+                BOX for wide kernels; written after prereg.
+runs/jobs878.py, runs/all.sh  33 runs (E pairs, B jumps, Z zero-frequency twins) + byte controls C1, C2 (vs local877).
+ana878.py       prereg verdicts + report -> out/ana878.txt (written after launch, before results).
+out/runs878.log run log.  runs/runs878.tar.xz  raw outputs (out/runs/*.txt, *.err).
+Engine untouched.  Base tree ab1fa1e1.  Build: g++ -O3 -march=native -std=c++17; LC_ALL=C.

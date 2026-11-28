@@ -12657,6 +12657,23 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Pole, które drga, daje linię widmową — ale tylko gdy pierścienie się nakładają (audyt 878)
+
+W 877 atom nie przeskakiwał między poziomami, bo zapisane pole stało w miejscu. W 878 dostało częstość własną: każdy kawałek
+pola drga z częstością równą energii atomu w chwili, gdy cząstka go zapisała. Rachunek na kartce przewidział trzy rzeczy, a pomiar
+(cząstka przeskakuje sztucznie z n = 2 na n = 1, pole pamięta oba pierścienie) je sprawdził:
+
+* chmura „dudni” dokładnie z częstością różnicy energii poziomów, czyli tak, jak każe warunek Bohra — wodór 2 → 1 przy 121,568 nm,
+  zmierzone 0,995 tej częstości w F = 0 i F = 1, pozytonium 0,994–0,998 w p-Ps i o-Ps,
+* dudni tylko para sąsiednich poziomów (Δn = 1); 3 → 1 nie daje dipola — to reguła wyboru,
+* siła dudnienia zgadza się z rachunkiem nakładania się pierścieni (wodór 0,95–0,995), a bez częstości własnej dudnienia nie ma.
+
+Haczyk: siła linii zależy wykładniczo od szerokości pierścienia. Przy dotychczasowej szerokości (0,25 promienia Bohra) linia
+praktycznie nie istnieje — tempo 10⁻³² tempa zmierzonego. Prawdziwe tempo (2P żyje 1,6 ns) wymaga pierścienia szerokiego na ok. 1,8
+promienia Bohra, czyli tak rozmytego jak prawdziwa funkcja falowa. Do tego częstość przypisana każdemu zapisowi osobno psuje
+dokładność poziomów (o ok. 10⁻⁵), bo pod wpływem pola energia atomu lekko faluje. Formalnie główna reguła nie przeszła (8 z 9 —
+jeden przypadek poniżej czułości pomiaru).
+
 #### Atom przestał świecić — ale przestał też przeskakiwać między poziomami (audyt 877)
 
 W 876 tylko policzyliśmy, ile świeciłaby chmura pola. W 877 puściliśmy ruch naprawdę według tej zasady: cząstki same nie

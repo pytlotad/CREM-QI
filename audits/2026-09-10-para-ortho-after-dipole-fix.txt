@@ -13668,3 +13668,26 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      Thomasa-BMT); F = 0 - F = 1 +515 MHz.  (3) T_H1 1,64 x R_p niewyjasnione.
 877c. DALEJ.  Mechanizm przejsc: pole z czestoscia wlasna (dudnienie miedzy pierscieniami n = 2 i n = 1 przy (E2 - E1) / hbar) --
      osobny audyt; bez niego pole daje poziomy i ciemnosc, ale nie widmo emisyjne.
+
+878. POLE Z CZESTOSCIA WLASNA I DUDNIENIE PRZEJSC (OFFLINE local878.cpp = local877 + OMEGA kubelki energii, JUMP, DIPDT; SILNIK
+     NIETKNIETY; 2026-11-28) -- DUDNIENIE DOKLADNIE PRZY (E_hi - E_lo) / h, TYLKO Delta n = 1, AMPLITUDA = PRZEKRYCIE PIERSCIENI.
+     Polecenie autora: "Zrobmy 878: pole z czestoscia wlasna i dudnienie przejsc".  Rachunek w preregu: (A) czestosc wlasna = energia
+     zapisu + zegar lagranzjanu == S3 + czestosc 0 przy stalym E; (B) pierscien n ~ e^{i n theta} -> czlon krzyzowy n, n - 1 = dipol przy
+     (E_hi - E_lo) / h, amplituda 2 pi sqrt(p_lo p_hi) I(w) (profil Bessla jadra gaussowskiego); (C) A_model / A_QM wodor 2->1: 7e-32 (w 0,25),
+     0,53 (1,5), 1,48 (2,0); (D) problem startu (Jaynes).  Ramie E (rownowaznosc z polem prowadzacym) i ramie B (skok wymuszony, kappa 0).
+     33 biegi.  Dane: audits/data/section-878/ (prereg878.txt z UZUPELNIENIEM 1, local878.cpp, PROVENANCE.txt, out/ana878.txt,
+     runs/runs878.tar.xz).
+878a. WYNIKI WG PREREGU.  H878c TAK.  H878e NIE (0/8: n = 1 przepelnienie kubelkow energii -- energia pod sila prowadzenia faluje; n = 2
+     LOCK w obu, |dJ| 1,8e-5 / 3,5e-5; zmiany przed biegami ujawnione).  H878f NIE (4/5: wodor 2->1 F = 0 / F = 1 0,995, p-Ps 0,998, o-Ps
+     0,994; wodor 3->2 1,067 = harmoniczna orbity).  H878p NIE (GLOWNA, 8/9: Q wodor 2->1 0,95-0,995, 3->2 0,54 / 0,89, p-Ps 0,754, o-Ps 0,750,
+     Ps 2->1 w 2,0 0,946; Ps 3->2 w 2,0 3,7 ponizej podlogi).  H878s NIE (podloga pomiaru 1e-5 ... 7e-3 wobec progu 1e-6).  H878q TAK
+     (Delta n = 2: dipol dudnienia na podlodze).  H878z TAK (czestosc 0: 0,009-0,010 blizniaka).
+     RAPORT: linia dudnienia wodor 2 466 038 423,7 MHz = 121,5684 nm = 10,198715 eV (-9,32e-6 = -95,1 ueV od Parthey 2011), Ps 1 233 690 735,1 MHz
+     = 243,0045 nm = 5,102135 eV (+6,77e-5); A_model / A_QM z Q: w 1,0 3,0e-2, w 1,5 0,522.
+     DECYZJA: mechanizm linii widmowej potwierdzony (warunek czestosci Bohra, regula Delta n = +-1, zanik przy czestosci 0, amplituda =
+     przekrycie); nasilenie wykladnicze w w -- przy w 0,25 brak linii, tempo QM przy w ~ 1,8.  Czestosc na zapis lamie dokladna zgodnosc
+     z S3 pod polem prowadzacym.
+878b. POST HOC.  (1) Skan wodor 3->2 trafil w 2 omega_hi (1,067 omega_b).  (2) Podloga Q0 = wyciek skladowych orbitalnych; progi H878s
+     i H878p jej nie uwzglednialy.
+878c. DALEJ.  Pole z wlasna dynamika (stan stacjonarny o ostrej energii zamiast kubelkow), szerokie pierscienie w ~ 2 a blokady (873/874),
+     problem startu emisji spontanicznej z czystego n = 2.

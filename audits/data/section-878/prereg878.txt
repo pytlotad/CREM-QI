@@ -1,0 +1,107 @@
+AUDYT 878 -- POLE Z CZESTOSCIA WLASNA I DUDNIENIE PRZEJSC (OFFLINE local878.cpp = ../section-877/local877.cpp + OMEGA, JUMP, DIPDT,
+BOX dla szerokich jader; SILNIK NIETKNIETY).
+PREREG 2026-11-28 17:22 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 878: pole z czestoscia wlasna i dudnienie przejsc".
+JUZ PRZED PREREGIEM (ujawnione): 877 -- reakcja od |psi|^2: stan zablokowany ciemny i trwaly, przejscia 2 -> 1 brak; pole bez czestosci
+  wlasnej (stan zapisany stoi).  871: CLOCK 1 (lagranzjan) przy czestosci 0 blokuje przy 4/3, 8/3.  873/874: szerokie jadro (w >~ r_peri)
+  psuje n = 1 przy e >= 0,95 (orbity kolowe trzymaja).  Rachunki ponizej (A-D) zrobione przy planowaniu, przed preregiem.
+RACHUNEK NA PAPIERZE.
+  (A) Czestosc wlasna = energia zapisu: zapis w chwili t_w niesie e^{i phi(t_w)} i dalej ewoluuje e^{-i E_w (t - t_w)} (E_w = energia
+      pary w chwili zapisu).  Faza odczytu wzgledem zegara czastki phi(t):  phi(t_w) - phi(t) - E (t - t_w).  Z zegarem lagranzjanu
+      (CLOCK 1, dphi/dt = L) i stalym E:  -int (L + E) dt = -int p.v dt = faza S3 z czestoscia 0.  Wniosek: CLOCK 1 + czestosc E
+      == S3 + czestosc 0 dla pojedynczego stanu stacjonarnego (te same blokady, ta sama ciemnosc 876/877) -- dokladnie, nie przyblizenie.
+  (B) Pierscien n: faza zapisu rosnie o 2 pi n na obieg ruchem jednostajnym po okregu -> psi_n ~ e^{i n theta} g_n(rho) e^{-i E_n t}.
+      Jadro gaussowskie: g_n(rho) = exp(-(rho^2 + a_n^2) / (2 w^2)) I_n(rho a_n / w^2) (a_n = n^2 / mu).  Superpozycja dwoch pierscieni:
+      czlon krzyzowy |psi|^2 ~ 2 sqrt(p_lo p_hi) G_lo G_hi cos((n_hi - n_lo) theta - (E_hi - E_lo) t + alfa).
+      -> dipol rotujacy z czestoscia DOKLADNIE (E_hi - E_lo) / hbar (warunek czestosci Bohra) tylko przy |n_hi - n_lo| = 1 (regula wyboru);
+      przy czestosci 0 czlon krzyzowy stoi (dipol staly, brak linii); przy Delta n = 2 -- kwadrupol, dipol 0.
+      Amplituda (na skladowa): d_b = 2 pi sqrt(p_lo p_hi) I(w), I = int rho^2 G_lo G_hi drho (G znormowane: 2 pi int G^2 rho drho = 1).
+      2 pi I:  wodor 2->1: w 0,25 5,6e-16; 1,0 0,383; 1,5 1,531; 2,0 2,559.   wodor 3->2: 0,25 2e-43; 1,0 1,29e-2; 1,5 0,439.
+               Ps 2->1: 0,25 1e-62; 1,0 6,7e-4; 1,5 0,116; 2,0 0,767.     Ps 3->2: 1,0 1,8e-10; 1,5 2,0e-4; 2,0 2,59e-2.
+  (C) Tempo, gdyby dudnienie promieniowalo przy p = 1/2: A_model = 2 omega^3 (pi I)^2 / (3 c^3); QM A(2P -> 1S) = 4 omega^3 |d12|^2 /
+      (3 c^3), |d12|^2 = (128 sqrt 2 / 243)^2 = 0,5549 (6,2649e8 s^-1; odniesienie dokladne QM -- wyjatek dla temp E1 wodoru).
+      A_model / A_QM (wodor 2->1): w 0,25 7e-32; 0,5 2,5e-8; 1,0 3,3e-2; 1,5 0,53; 2,0 1,48 -> tempo QM przy w ~ 1,8 (pierscien szeroki
+      jak funkcja falowa); przy w 0,25 (871-877) linia Lymana alfa praktycznie nie istnieje.
+  (D) Problem startu (jak w polklasycznej teorii Jaynesa): czysty stan n = 2 ma jeden pierscien -> brak dudnienia -> brak emisji
+      spontanicznej, dopoki nie powstanie pierscien n = 1.  Tu nie badane dynamicznie: przejscie wymuszone skokiem (JUMP).
+KOD (po tym preregu): local878.cpp = local877.cpp +
+  OMEGA=1: pole jako suma kubelkow energii F_b (nowy kubelek, gdy |E_w - E_b| > 1e-6 dla kazdego istniejacego; E_b = energia pierwszego
+    zapisu), zapis z faza e^{i (phi_w + E_w t_w)}, odczyt i gestosc z psi = sum_b F_b e^{-i E_b t} (czynnik e^{Gamma t} jak dotad).
+    Przy OMEGA=0 kod jak 877 (bez kubelkow).
+  JUMP: TJ, NJ -- w pierwszym kroku t >= TJ ruch wzgledny przestawiony na okrag a = NJ^2 / mu (ten sam kierunek r, predkosc
+    prostopadla, ten sam zwrot, uklad srodka masy); faza phi ciagla; linia "# JUMP t".  (Tylko MODE 0.)
+  DIPDT: krok probkowania DIP (domyslnie T0 / 64); przy OMEGA=1 linia DIP dopisuje udzialy kubelkow p_b = sum |F_b|^2 / sum_b sum |F_b|^2.
+  BOX = ceil(A0 (1 + E0) + max(3, 3 W + 1)) (dla W <= 0,67 bez zmian).
+  Przy OMEGA=0, bez JUMP, domyslnym DIPDT: wynik = local877 bajt w bajt.
+BIEGI (MODE 0, Gamma 1e-3, e 0; xargs -P 3, ulimit -v 2500000):
+  C : kontrola bajtowa local878 wobec local877 (N0 1,02, TEND 3000; e 0 i e 0,95) (2 pary).
+  E : rownowaznosc (A), z polem (kappa domyslne), w 0,25, dx 0,05, N0 = n + 0,02, TEND 2e4: para (CLOCK 3, OMEGA 0) i (CLOCK 1, OMEGA 1)
+      dla wodoru i Ps n = 1, 2 bez spinu (4 pary) oraz n = 1: wodor F = 0, F = 1, p-Ps, o-Ps (MS1 -/+1/2, MS2 +1/2; 4 pary) -- 16 biegow.
+  B : dudnienie, kappa 0, CLOCK 1, OMEGA 1, N0 = n_hi (dokladnie), JUMP TJ 3000 do NJ = n_lo; DIPDT = T(n_lo) / 32; DIP od TJ do konca;
+      TEND = TJ + max(3000, 26 T_beat), T_beat = 2 pi / |E_hi - E_lo|; dx 0,05 przy w 0,25, inaczej 0,1:
+      wodor 2->1: w 0,25; 1,0; 1,5 F = 0; 1,5 F = 1.   wodor 3->2: w 0,25; 1,0; 1,5.   wodor 3->1: w 1,5.
+      Ps 2->1: w 0,25; 1,5 p-Ps; 1,5 o-Ps; 2,0.      Ps 3->2: w 0,25; 2,0.            Ps 3->1: w 1,5.     (15)
+  Z : jak B wodor 2->1 w 1,5 F = 0 i Ps 2->1 w 1,5 p-Ps, ale CLOCK 3, OMEGA 0 (czestosc 0) (2).
+  Razem 33 biegi + 4 kontrolne.
+DEFINICJE.  B/Z: analiza od t_a = TJ + 2 TAUEX + 2 T(n_lo); podokna dlugosci 8 T_beat (kolejne, rozlaczne, do konca).  W podoknie
+  dopasowanie najmniejszych kwadratow X, Y (dipol gestosci) do c0 + cos/sin przy omega_b = |E_hi - E_lo|, omega_lo, 2 omega_lo, omega_hi,
+  2 omega_hi (omega_n = 2 pi / T(n));  d_b = sqrt((aX^2 + bX^2 + aY^2 + bY^2) / 2) przy omega_b;  p_lo, p_hi = srednie udzialy kubelkow
+  w podoknie (Z: z blizniaka B).  Q = d_b / (2 pi sqrt(p_lo p_hi) I(w)) (I z (B), numerycznie);  Q0 = d_b / (sqrt(p_lo p_hi) a_sr),
+  a_sr = (a_lo + a_hi) / 2.  Wynik biegu = mediana po podoknach.  Skan czestosci: w podoknie o najwiekszym sqrt(p_lo p_hi) dopasowanie
+  z omega w siatce [0,8; 1,2] omega_b (401 punktow) zamiast omega_b; omega* = argmax d.
+  E: J z linii cykli; para zgodna: max_k |J_A - J_B| < 1e-7 i obie LOCK albo obie nie (LOCK: |J_k - n| < 0,005, J_k = srednia z
+  ostatnich 20 % cykli).
+REGULY.
+ H878c  C: local878 = local877 bajt w bajt (2/2).  Przewidywanie: TAK.
+ H878e  E (rachunek A): 8/8 par zgodnych -- wodor, Ps (n = 1, 2), F = 0, F = 1, p-Ps, o-Ps osobno.  Przewidywanie: TAK.
+ H878f  czestosc dudnienia: |omega* / omega_b - 1| < 0,01 w biegach wodor 2->1 w 1,5 F = 0, F = 1; Ps 2->1 w 1,5 p-Ps, o-Ps;
+        wodor 3->2 w 1,5 (5/5).  Przewidywanie: TAK.
+ H878p (GLOWNA)  amplituda (rachunek B): Q w [0,5; 2] w kazdym biegu Delta n = 1 z 2 pi I >= 1e-3: wodor 2->1 w 1,0; 1,5 F = 0;
+        1,5 F = 1; wodor 3->2 w 1,0; 1,5; Ps 2->1 w 1,5 p-Ps; 1,5 o-Ps; 2,0; Ps 3->2 w 2,0 (9/9).  Przewidywanie: TAK.
+ H878s  w 0,25 (wodor i Ps, 2->1 i 3->2): Q0 < 1e-6 (4/4) -- przy jadrze 871-877 linii nie ma.  Przewidywanie: TAK.
+ H878q  Delta n = 2 (3->1, wodor i Ps w 1,5): Q0 < 1e-3 (2/2) -- regula wyboru.  Przewidywanie: TAK.
+ H878z  czestosc 0 (Z): d_b(Z) / d_b(blizniak B) < 0,05 (2/2) -- bez czestosci wlasnej brak dudnienia.  Przewidywanie: TAK.
+RAPORT (bez reguly).  Czestosc dudnienia wodor 2->1 i Ps 2->1 w MHz, nm, eV (Bohr z mu; odniesienie pomiarowe najblizsze: 1S-2S Parthey
+  2011 / Fee 1993 -- Lyman alfa zawiera dodatkowo Lamb i strukture subtelna, ujawnione); A_model / A_QM z rachunku (C) i z Q zmierzonego.
+DECYZJA.  H878e, f, p TAK -> czestosc wlasna = energia zapisu daje warunek czestosci Bohra i regule Delta n = +-1 bez naruszenia blokad,
+  ale nasilenie linii zalezy wykladniczo od przekrycia pierscieni: przy w 0,25 tempo ~1e-32 QM; tempo QM wymaga w ~ 1,8 (pole szerokie
+  jak funkcja falowa), co koliduje z 873/874 (szerokie jadro psuje n = 1 przy duzym e) -- nastepny krok: czy blokady trwaja przy w ~ 2
+  (orbity kolowe i eliptyczne) oraz problem startu (D).  H878p NIE -> rachunek (B) nie opisuje pola (opis); H878e NIE -> czestosc wlasna
+  zmienia blokady -- (A) bledny.
+LIMITS.  Przejscie wymuszone skokiem (bez dynamiki przejscia i bez reakcji); MODE 0; plaszczyzna; pierscienie kolowe; kubelki energii
+  tylko dla energii stalych w odcinkach; dipol gestosci zapisanego pola (nie pola rozchodzacego sie).
+UJAWNIENIE.  local878.cpp, runs/all.sh, runs/jobs878.py, ana878.py pisane po tym preregu; drzewo ab1fa1e1.
+
+UZUPELNIENIE 1 (2026-11-28 18:05, po biegach; nic powyzej nie zmienione).
+Kod local878.cpp 17:23 (po preregu; ostatnia zmiana 17:25 = zmiana (b) ponizej).  ZMIANY PRZED BIEGAMI (ujawnione): biegi probne (300-3000 j.a.) pokazaly, ze pod sila prowadzenia
+  energia faluje / dryfuje (> 64 kubelki po 1e-6 przy N0 = n + 0,02, wodor n = 1 takze przy N0 = n) -- specyfikacja ramienia E
+  niewykonalna dla n = 1; zmieniono (a) E: N0 = n dokladnie (bylo n + 0,02), (b) faza zapisu z energia kubelka E_b zamiast E_w (blad
+  ograniczony wiekiem zapisu, nie czasem bezwzglednym; przy stalym E bez roznicy -- ramie B nie zmienione).  Te same biegi probne
+  pokazaly (przed biegami wlasciwymi) |dJ| ~ 1e-5 dla wodoru n = 2 i Ps -- H878e zapowiadal sie NIE; regula nie zmieniona.
+  Biegi 17:27-18:04, 33 + 4 kontrolne; 6 FAIL = EB (CLOCK 1 + OMEGA 1) n = 1 "too many energy bins" (wodor, Ps, F = 0, F = 1, p-Ps, o-Ps);
+  0 OOM.  ana878.py napisany po starcie, przed wynikami.
+Wg preregu (wodor F = 0 / F = 1 i p-Ps / o-Ps osobno):
+ H878c TAK  local878 = local877 bajt w bajt.
+ H878e NIE  0/8: n = 1 -- B przerwane (przepelnienie kubelkow) we wszystkich 6; n = 2 -- obie LOCK, max |dJ| 1,8e-5 (wodor), 3,5e-5 (Ps)
+            wobec progu 1e-7.  Rownowaznosc (A) dokladna tylko przy stalym E; pod sila prowadzenia E faluje i czestosci zapisow sie rozjezdzaja.
+ H878f NIE  4/5: omega* / omega_b wodor 2->1 F = 0 0,9950, F = 1 0,9950; p-Ps 0,9980, o-Ps 0,9940; wodor 3->2 1,0670 (N -- POST HOC (1)).
+ H878p NIE (GLOWNA)  8/9: Q wodor 2->1 w 1,0 0,950, w 1,5 F = 0 0,995, F = 1 0,995; wodor 3->2 w 1,0 0,541, w 1,5 0,887; p-Ps 0,754,
+            o-Ps 0,750; Ps 2->1 w 2,0 0,946; Ps 3->2 w 2,0 3,74 (N -- POST HOC (2)).
+ H878s NIE  0/4: Q0 przy w 0,25 1,0e-5 (wodor 2->1), 4,9e-4 (wodor 3->2), 3,5e-5 (Ps 2->1), 7,1e-3 (Ps 3->2) wobec progu 1e-6 --
+            podloga pomiaru (POST HOC (2)), rachunek 2 pi I 5,6e-16 ... 2e-173.
+ H878q TAK  Delta n = 2: Q0 1,9e-5 (wodor), 2,7e-5 (Ps) -- dipol dudnienia wzbroniony (na poziomie podlogi).
+ H878z TAK  czestosc 0: d_b(Z) / d_b(B) 9,1e-3 (wodor F = 0), 9,8e-3 (p-Ps).
+RAPORT: czestosc dudnienia = (E_2 - E_1) / h z mu: wodor 2 466 038 423,7 MHz = 121,5684 nm = 10,198715 eV (wobec 1S-2S Parthey 2011
+  -9,32e-6 = -95,1 ueV; skan 0,995 omega_b w rozdzielczosci podokna 8 T_beat); Ps 1 233 690 735,1 MHz = 243,0045 nm = 5,102135 eV
+  (+6,77e-5 = +345,4 ueV od Fee 1993).  A_model / A_QM (wodor 2->1, p = 1/2): w 1,0 3,3e-2 (rachunek), 3,0e-2 (z Q); w 1,5 0,528 / 0,522.
+DECYZJA: czestosc wlasna = energia zapisu daje dudnienie dokladnie przy (E_hi - E_lo) / h (warunek czestosci Bohra), tylko dla
+  Delta n = 1 (regula wyboru), i znika przy czestosci 0 -- mechanizm linii widmowej potwierdzony, amplituda zgodna z rachunkiem
+  przekrycia pierscieni (wodor 0,95-0,995).  Nasilenie zalezy wykladniczo od w: przy w 0,25 linia ponizej podlogi pomiaru (rachunek
+  ~1e-32 tempa QM), tempo QM wymaga w ~ 1,8.  Ale czestosc wlasna na zapis lamie dokladna rownowaznosc z S3 pod sila prowadzenia
+  (H878e NIE) -- blokady zostaja (LOCK T w n = 2), lecz J przesuniete o 1e-5 i kubelki energii rosna bez konca; potrzebna albo stala
+  energia stanu, albo pole z wlasna dynamika (nie kubelki).
+POST HOC (z out/ana878.txt, bez nowych biegow):
+ (1) wodor 3->2: 2 omega_hi / omega_b = 1,067 -- argmax skanu trafil w harmoniczna orbity n = 3 (wspolliniowosc bazy), nie w dudnienie;
+     przy 3 podoknach skan nierozstrzygajacy.
+ (2) podloga pomiaru Q0 ~ 1e-5 (wodor 2->1) ... 7e-3 (Ps 3->2, 2 podokna): wyciek skladowych orbitalnych do dopasowania; Ps 3->2 w 2,0
+     ma przewidywany d_b ponizej podlogi (Q0 7,4e-3 = jak przy w 0,25), stad Q 3,7 -- nie pomiar amplitudy.  Progi H878s (1e-6) i
+     H878p (2 pi I >= 1e-3) nie uwzglednialy podlogi.

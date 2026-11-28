@@ -12657,6 +12657,23 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Atom przestał świecić — ale przestał też przeskakiwać między poziomami (audyt 877)
+
+W 876 tylko policzyliśmy, ile świeciłaby chmura pola. W 877 puściliśmy ruch naprawdę według tej zasady: cząstki same nie
+promieniują, a energię traci układ dokładnie tyle, ile wypromieniowałaby chmura |ψ|². Dla porównania ten sam mechanizm zasilany
+dipolem cząstek — on odtwarza zwykłe klasyczne promieniowanie (zgodność 0,92–0,99), a przy polu prowadzącym także znane z 875
+„pole dopłaca pełną moc”.
+
+* przy prawdziwym c orbity zatrzymane na n = 1 i n = 2 trwają, a pole prawie nic nie dopłaca: zamiast pełnej mocy tylko jej
+  3·10⁻⁶ (wodór n = 1) do 9·10⁻⁴ (pozytonium n = 2) — osobno w F = 0, F = 1, p-Ps i o-Ps,
+* atom trzyma poziomy nawet przy sztucznie małym c = 10, przy którym z promieniującą cząstką wszystko spadało,
+* ale atom wzbudzony na n = 2 już nigdy nie spada na n = 1, bo pole trzyma go na poziomie. Bez pola schodzi w ok. 16 µs, a nie
+  w 1,6 ns jak w rzeczywistości, i świeci przy częstości obiegu, a nie linią Lymana α (121,567 nm).
+
+Wniosek: ten wariant daje to, czego brakowało — stabilny, ciemny stan podstawowy i poziomy Bohra — ale nie daje widma: atom nie
+przeskakuje między poziomami i nie wysyła linii. Brakuje mechanizmu przejść; kandydat to pole o własnej częstości, w którym dwa
+poziomy naraz „dudnią” z częstością różnicy energii.
+
 #### Gdyby świeciła chmura, a nie punkt — atom prawie gaśnie (audyt 876)
 
 W 875 zablokowany atom świecił pełną mocą, bo promieniowała cząstka punktowa. Schrödinger proponował inaczej: promieniuje

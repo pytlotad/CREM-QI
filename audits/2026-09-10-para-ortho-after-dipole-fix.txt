@@ -13646,3 +13646,25 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      n = 1 6,576e15 Hz = 45,589 nm = 27,196 eV (R 3,8e-6), Ps n = 1 3,290e15 Hz = 91,130 nm = 13,605 eV (R 1,6e-5).
 876c. DALEJ.  Dynamika z reakcja od dipola gestosci pola zamiast od czastki (czy blokada trwa bez doplacania, czy przejscie n = 2 -> 1
      promieniuje -- pole bez czestosci wlasnej nie daje dudnienia miedzy pierscieniami); osobno: granica w -> 0 szwu.
+
+877. DYNAMIKA Z REAKCJA PROMIENISTA OD DIPOLA GESTOSCI POLA |psi|^2 (OFFLINE local877.cpp = local876 + RR + spin w MODE 0; SILNIK
+     NIETKNIETY; 2026-11-28) -- STAN ZABLOKOWANY NIE SWIECI I POLE NIE DOPLACA, ALE PRZEJSCIA 2 -> 1 BRAK.  Polecenie autora: "Zrobmy 877:
+     dynamika z reakcja od dipola gestosci pola".  MODE 0 (bez promieniowania czastek), faza Thomasa-BMT z pol chwilowych; sila hamujaca
+     na ruch wzgledny odbiera moc Larmora dipola: RR=1 od czastek (kontrola), RR=2 od gestosci pola (d'' z dopasowania 3 harmonicznych do
+     ostatniego obiegu).  24 biegi.  Dane: audits/data/section-877/ (prereg877.txt z UZUPELNIENIEM 1, local877.cpp, PROVENANCE.txt,
+     out/ana877.txt, runs/runs877.tar.xz).
+877a. WYNIKI WG PREREGU.  H877c TAK (RR=0 = local876 bajt w bajt).  H877r TAK (RR=1, kappa 0, c 10: s / s0 0,921 / 0,987).  H877p TAK
+     (RR=1, c 137: PRZETRWA 4/4, W_g / (P_L T) 0,9998-1,0000 -- pole doplaca jak w 875).  H877f TAK (GLOWNA: RR=2, c 137: PRZETRWA,
+     |W_g| / (P_L T) < 1e-2 -- F = 0, F = 1, p-Ps, o-Ps po 2/2).  H877q TAK (E_rad / (P_L T R_p) 0,946-0,999).  H877k TAK (RR=2 przy c 10:
+     PRZETRWA 4/4, z reakcja od czastki 875 PEKA 4/4).  H877t TAK (kappa 0, c 10, n = 2: s / (R_p s0) 0,997 / 1,000; n = 1 wodor 1,64, Ps 0,995).
+     RAPORT: wodor 2 -> 1 bez pola: od czastki 0,98 ns, od pola 16 us (QM tau(2P) 1,596 ns); z polem przejscia brak (nachylenie w F n = 2
+     = dosiadanie blokady, jak w P -- linia "1,65 us" w raporcie ana877 to bledna interpretacja, ujawniona).  1S-2S LOCK (MODE 0): wodor
+     F = 0 121,5736 nm = 10,198286 eV (-5,14e-5 = -524,7 ueV), F = 1 -5,17e-5; p-Ps 243,0118 nm = 5,101982 eV (+3,77e-5 = +192,4 ueV),
+     o-Ps 243,0244 nm = 5,101718 eV (-1,40e-5 = -71,2 ueV).
+     DECYZJA: z reakcja od gestosci pola sprzecznosc 875 usunieta -- stan zablokowany swieci R_p x Larmor (wodor n = 1 3,8e-6), pole doplaca
+     tylko te reszte, blokada trwa nawet przy c 10.  Nowy konflikt: brak przejscia 2 -> 1 (z polem nigdy, bez pola 10^4 x za wolno i bez
+     linii przy E2 - E1) -- model nie daje Lymana alfa.
+877b. POST HOC.  (1) W_g ~ E_rad w F (0,74-1,18 x).  (2) o-Ps - p-Ps 1S-2S -63 734 MHz (-5,2e-5) z roznicy J LOCK n = 1 +2,0e-5 (faza
+     Thomasa-BMT); F = 0 - F = 1 +515 MHz.  (3) T_H1 1,64 x R_p niewyjasnione.
+877c. DALEJ.  Mechanizm przejsc: pole z czestoscia wlasna (dudnienie miedzy pierscieniami n = 2 i n = 1 przy (E2 - E1) / hbar) --
+     osobny audyt; bez niego pole daje poziomy i ciemnosc, ale nie widmo emisyjne.

@@ -67,7 +67,7 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 - Pole lokalne (871, 872): punkty stałe zgodne z 870 i dynamicznie przyciągające z okna |N − n| ≤ 0,05 (872), ale wychwyt z odległości
   ≥ 0,1 trwa ≈ 20 × biegu (871), a stan n = 1 l ≈ 0 spada na centrum (872) przy szerokim jądrze (873: przy w = 0,05 trzyma; 874: tylko orbity prawie radialne
   n = 1 z L < ħ, reguła w / r_peri obalona); promieniowanie (875): poziomy przetrwają przy c = 137, ale stan zablokowany świeci pełną mocą Larmora;
-  promieniowanie od |ψ|² (876) gasi to do (ΓT/π)², nietestowane dynamicznie; bez dynamiki z reakcją od pola i wychwytu z daleka kandydat nie zastąpi prototypu modowego.
+  promieniowanie od |ψ|² (876) gasi to do (ΓT/π)², dynamicznie potwierdzone (877), ale bez przejść 2 → 1; bez mechanizmu przejść i wychwytu z daleka kandydat nie zastąpi prototypu modowego.
 
 ## 5. Dziennik etapów
 
@@ -82,3 +82,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 874 | test reguły w / r_peri (6000 obiegów): **obalona** (7/12); spadek tylko n = 1 e ≥ 0,95 przy szerokim jądrze, n ≥ 2 nie spada; ΓT nie wyjaśnia zależności od n; blokada 8/8 tam, gdzie trzyma; ograniczenie Γ·TEND < 700 (przepełnienie) |
 | (pole lokalne) | 875 | pełne tłumienie promieniste (Landau–Lifszyc + LW): **blokada n = 1, 2 przetrwa przy c = 137** (H, Ps, 4 kanały spinowe); pęka przy c = 10, przy c = 30 tylko n = 1; stan zablokowany świeci pełną mocą Larmora (pole dopłaca) — sprzeczne z doświadczeniem |
 | (pole lokalne) | 876 | warunek bezpromienisty — promieniuje |ψ|² pola (pomiar): **stan zablokowany prawie ciemny**, R = (ΓT/π)² (wodór n = 1 3,8·10⁻⁶; 4 kanały spinowe); ciemność z pamięci pola, nie z kwantyzacji (n = 2 niezablokowane tak samo; n = 1 niezablokowane 3–20× jaśniej przez szew fazy) |
+| (pole lokalne) | 877 | dynamika z reakcją od |ψ|² (MODE 0 + siła hamująca): **blokada n = 1, 2 trwa, pole nie dopłaca** (c = 137 i c = 10; 4 kanały spinowe), moc = R_p; brak przejścia 2 → 1 (bez pola 16 µs zamiast 1,6 ns, bez linii E₂ − E₁) |

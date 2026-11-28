@@ -1,0 +1,8 @@
+Audit 877 -- provenance.
+prereg877.txt   2026-11-28 16:34 (before code); UZUPELNIENIE 1 17:08 (after runs).
+local877.cpp    = ../section-876/local876.cpp + spin phase in MODE 0 (instantaneous E, B) + RR (drag removing the Larmor power of the
+                particle dipole, RR=1, or of the field-density dipole, RR=2); written after prereg.
+runs/jobs877.py, runs/all.sh  24 runs (R, P, F, Fk, T) + byte controls C1, C2 (RR=0 vs local876).
+ana877.py       prereg verdicts + report -> out/ana877.txt (written after launch, before results).
+out/runs877.log run log.  runs/runs877.tar.xz  raw outputs (out/runs/*.txt, *.err).
+Engine untouched.  Base tree 71852a25.  Build: g++ -O3 -march=native -std=c++17; LC_ALL=C.

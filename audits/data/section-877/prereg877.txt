@@ -1,0 +1,83 @@
+AUDYT 877 -- DYNAMIKA Z REAKCJA PROMIENISTA OD DIPOLA GESTOSCI POLA |psi|^2 ZAMIAST OD CZASTKI
+(OFFLINE local877.cpp = ../section-876/local876.cpp + RR, spin w MODE 0; SILNIK NIETKNIETY).
+PREREG 2026-11-28 16:34 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 877: dynamika z reakcja od dipola gestosci pola".
+JUZ PRZED PREREGIEM (ujawnione): 875 -- MODE 1 + LL (pelny dipol czastek): blokada n = 1, 2 trwa przy c 137, peka przy c 10 (4/4),
+  c 30 tylko n = 1 peka; pole doplaca W_g = P_L T.  876 -- dipol gestosci pola w stanie zablokowanym R = |d_psi''|^2 / |r''|^2 =
+  b^2 / (b^2 + 4 pi^2), b = 2 Gamma T (wodor n = 1 3,8e-6, n = 2 2,6e-4, Ps 1,6e-5 / 1,0e-3); przy n = 1 i J ~ 1,25 szew fazy 3-20 x
+  wiecej; n = 2 bez zaleznosci od blokady.  871-874: MODE 0 zachowawczy, LOCK przy n.  Pomiar czasu 875/876: ~7 ms / j.a. (MODE 1).
+  Rachunek przy planowaniu: orbita kolowa, pelny dipol czastek dn/dt = -2 mu / (3 c^3 n^5) -> klasyczny czas n 2 -> 1 = 15,75 c^3 / mu
+  (wodor 4,05e7 j.a. = 0,98 ns); z reakcja od pola tempo x R(n) -> czas ~ x 1 / R (rzad us-ms).  QM: A(2P -> 1S) = 6,2649e8 s^-1,
+  tau = 1,596 ns (odniesienie dokladne QM -- wyjatek dla temp E1 wodoru).  1S-2S Bohra z masa zredukowana: wodor -9,3e-6, Ps +6,8e-5 od
+  pomiaru (MODE 0 bez struktury subtelnej).
+KOD (po tym preregu): local877.cpp = local876.cpp +
+  MODE 0 ze spinem: faza Thomasa-BMT z pol chwilowych partnera (E Coulomba, B Biota-Savarta q u x R / (c R^3)); dynamika MODE 0
+    bez zmian (spin tylko w fazie zrodla, jak w 871-876).  Dotad MODE 0 ze spinem = blad, wiec zgodnosc bajtowa reszty zachowana.
+  RR=1 / RR=2: sila hamujaca na ruch wzgledny F = -P v_rel / |v_rel|^2 (czastka 2 +F, czastka 1 -F; ped zachowany, praca = -P).
+    P = 2 |d''|^2 / (3 c^3), d'' z dopasowania najmniejszych kwadratow c0 + sum_{h=1..3} (a_h cos h omega t + b_h sin h omega t) do 64
+    probek d co T0 / 64 (ostatni ~1 obieg), omega = 2 pi / (dlugosc ostatniego cyklu; na poczatku T0); P stale miedzy probkami;
+    P = 0 do zapelnienia okna.  RR=1: d = r czastek (kontrola mechanizmu); RR=2: d = <r>_psi = sum r |F|^2 / sum |F|^2 po siatce.
+    Kolumny cyklu przy RR > 0: W_g (praca sily prowadzenia), W_rr (praca sily hamujacej) -- jak 875.  Przy RR=0 i bez spinu w MODE 0
+    wynik = local876 bajt w bajt.
+BIEGI (MODE 0, S3, Gamma 1e-3, kappa = -0,2 Gamma^2 / mu (albo 0), w 0,25, dx 0,05, e 0, N0 = n + 0,02; c "137" = 137,035999084;
+  xargs -P 3, ulimit -v 2500000):
+  C  : kontrola bajtowa local877 RR=0 wobec local876 (MODE 0, N0 1,02, TEND 3000; e 0 i e 0,95) (2 pary).
+  R  : RR=1, kappa 0, c 10: wodor i Ps x n = 1, 2; TEND 20 obiegow (n = 1), 80 (n = 2) (4).
+  P  : RR=1, z polem, c 137, TEND 4e4: wodor i Ps x n = 1, 2 (4) -- odpowiednik 875 w MODE 0.
+  F  : RR=2, z polem, c 137, TEND 4e4: wodor F = 0 (MS1 -1/2, MS2 +1/2), F = 1 (+1/2, +1/2), p-Ps, o-Ps x n = 1, 2 (8).
+  Fk : RR=2, z polem, c 10, TEND 4e4: wodor i Ps x n = 1, 2 (4).
+  T  : RR=2, kappa 0, c 10, TEND 4e4: wodor i Ps x n = 1, 2 (4).
+  Razem 24 biegi + 4 kontrolne.  Szacunek ~1 h.
+DEFINICJE (jak 875).  s = nachylenie J na obieg (dopasowanie liniowe J(k) w drugiej polowie cykli; przy STOP wszystkie, min. 10);
+  J_k = srednia J z ostatnich 20 % cykli; s0 = -4 pi / (3 c^3 J^2) (pelny dipol, J lokalne = srednia J w przedziale dopasowania).
+  PRZETRWA: bez STOP, |J_k - n| < 0,005, |s| < 0,1 |s0|.  PEKA: STOP albo |J_k - n| >= 0,005.  Bilans w ostatnich 20 % cykli:
+  P_L T = (2 / 3 c^3) T / (mu^2 r^4) (r srednia z cyklu, T dlugosc cyklu); E_rad = srednia -W_rr; W_g srednia na cykl.
+  R_p = b^2 / (b^2 + 4 pi^2), b = 2 Gamma T.
+REGULY.
+ H877c  C: RR=0 = local876 bajt w bajt (2/2).  Przewidywanie: TAK.
+ H877r  R (kontrola mechanizmu): s / s0 w [0,9; 1,1] w 4/4 (wodor i Ps osobno).  Przewidywanie: TAK.
+ H877p  P: PRZETRWA i W_g / (P_L T) w [0,8; 1,2] (4/4) -- MODE 0 odtwarza "pole doplaca" z 875.  Przewidywanie: TAK.
+ H877f (GLOWNA)  F przy c 137: PRZETRWA i W_g / (P_L T) < 1e-2 w kazdym kanale osobno -- wodor F = 0 2/2, F = 1 2/2, p-Ps 2/2, o-Ps 2/2
+        (blokada trwa bez doplacania).  Przewidywanie: TAK.
+ H877q  F: E_rad / (P_L T R_p) w [0,5; 2] w 8/8 (reakcja = moc pola z 876).  Przewidywanie: TAK.
+ H877k  Fk przy c 10: PRZETRWA 4/4 (875 z reakcja od czastki: PEKA 4/4).  Przewidywanie: TAK.
+ H877t  T (kappa 0, c 10): n = 2 -- s / (R_p s0) w [0,5; 2] (wodor i Ps, 2/2); n = 1 tylko raport (szew przy J niecalkowitym).
+        Przewidywanie: TAK.
+RAPORT (bez reguly).  Czas przejscia 2 -> 1 w modelu przy c 137 bez pola: int dn / |dn/dt|, dn/dt = R_p(n) x (-2 mu / (3 c^3 n^5)),
+  wobec QM tau(2P) = 1,596 ns; z polem -- z zmierzonego s w F (n = 2).  1S-2S z energii LOCK w F (bez spinu brak -- z kanalow F = 0 / p-Ps
+  i F = 1 / o-Ps osobno) w MHz, nm, eV, ueV od Parthey 2011 (2 466 061 413,187 MHz) i Fee 1993 (1 233 607 216,4 MHz).
+DECYZJA.  H877f TAK i H877q TAK -> z reakcja od gestosci pola stan zablokowany nie swieci (do R ~ (Gamma T / pi)^2) i pole nie doplaca;
+  sprzecznosc 875 usunieta w tym wariancie.  Wtedy nowy konflikt do pokazania: przejscie 2 -> 1 nieobecne albo o rzedy wolniejsze od
+  QM (H877t + raport) -- model nie daje linii Lymana alfa (121,567 nm, 10,2 eV) w czasie 1,6 ns; potrzebny mechanizm przejsc (dudnienie,
+  czestosc wlasna pola) -- osobny audyt.  H877f NIE -> reakcja od pola niszczy blokade (np. szew lub sprzezenie przez d_psi); opis.
+  H877r NIE -> mechanizm sily hamujacej wadliwy, reszta bez rozstrzygniecia.
+LIMITS.  MODE 0 (bez struktury subtelnej, bez retardacji); spin tylko w fazie; sila hamujaca styczna (dla orbit kolowych zgodna z
+  dE = omega dL dipola, nie ogolna sila Abrahama-Lorentza); d'' z dopasowania o oknie ~1 obieg (opoznienie ~pol obiegu); plaszczyzna.
+UJAWNIENIE.  local877.cpp, runs/all.sh, runs/jobs877.py, ana877.py pisane po tym preregu; drzewo 71852a25.
+
+UZUPELNIENIE 1 (2026-11-28 17:08, po biegach; nic powyzej nie zmienione).
+Kod local877.cpp 16:35 (po preregu); proby uruchomienia 130 i 300 j.a. (tylko czy dziala).  Biegi 16:36-17:07, 24 + 4 kontrolne, 0 FAIL,
+  0 OOM.  ana877.py napisany po starcie, przed wynikami.
+Wg preregu (wodor F = 0 / F = 1 i p-Ps / o-Ps osobno w ramieniu F):
+ H877c TAK  RR=0 = local876 bajt w bajt (e 0 i e 0,95).
+ H877r TAK  sila hamujaca od dipola czastek: s / s0 0,921 (n = 1), 0,987 (n = 2), wodor i Ps jednakowo.
+ H877p TAK  reakcja od czastki (MODE 0, c 137): PRZETRWA 4/4, W_g / (P_L T) 0,9998-1,0000 -- pole doplaca pelna moc (jak 875).
+ H877f TAK (GLOWNA)  reakcja od gestosci pola, c 137: PRZETRWA i |W_g| / (P_L T) < 1e-2 -- F = 0 2/2, F = 1 2/2, p-Ps 2/2, o-Ps 2/2
+            (W_g / (P_L T): wodor n = 1 3,1e-6 / 2,8e-6, n = 2 3,0e-4; Ps 1,5e-5, 8,9e-4).
+ H877q TAK  E_rad / (P_L T R_p) 0,946-0,999 (8/8) -- dokladnie wartosci 876 (wygladzenie jadra).
+ H877k TAK  c 10 z reakcja od pola: PRZETRWA 4/4 (875 z reakcja od czastki: PEKA 4/4).
+ H877t TAK  kappa 0, c 10, n = 2: s / (R_p s0) 0,997 (wodor), 1,000 (Ps); n = 1 (raport): wodor 1,644, Ps 0,995.
+RAPORT: wodor 2 -> 1 bez pola: reakcja od czastki 4,06e7 j.a. = 0,98 ns (QM tau(2P) 1,596 ns); reakcja od pola 6,69e11 j.a. = 16 us (10^4 x
+  za wolno).  Z polem (F n = 2) linia raportu "czas do n = 1 ~1,65e-6 s" (wodor) jest BLEDNA INTERPRETACJA: nachylenie -7,35e-10 na obieg
+  to dosiadanie blokady (P_H2 z pelna reakcja od czastki ma -7,18e-10; Ps +1,2e-9 w obu) -- nie rozpad; z polem przejscia 2 -> 1 brak.
+  1S-2S z energii LOCK (MODE 0): wodor F = 0 2 465 934 550,4 MHz = 121,5736 nm = 10,198286 eV (-5,14e-5 = -524,7 ueV od Parthey 2011),
+  F = 1 2 465 934 035,1 MHz = 121,5736 nm = 10,198284 eV (-5,17e-5 = -526,8 ueV); p-Ps 1 233 653 736,1 MHz = 243,0118 nm = 5,101982 eV
+  (+3,77e-5 = +192,4 ueV od Fee 1993), o-Ps 1 233 590 002,2 MHz = 243,0244 nm = 5,101718 eV (-1,40e-5 = -71,2 ueV).
+DECYZJA: z reakcja od gestosci pola stan zablokowany nie swieci (moc R_p x Larmor, wodor n = 1 3,8e-6) i pole doplaca tylko te reszte;
+  blokada trwa nawet przy c 10.  Sprzecznosc 875 usunieta w tym wariancie.  Nowy konflikt: przejscie 2 -> 1 -- z polem brak (blokada
+  trzyma n = 2 bez konca), bez pola 16 us zamiast 1,6 ns i bez linii przy E2 - E1 (promieniowanie przy czestosci obiegu, chirp).  Model
+  nie daje Lymana alfa (121,567 nm, 10,2 eV); potrzebny mechanizm przejsc (czestosc wlasna pola / dudnienie) -- osobny audyt.
+POST HOC (z out/ana877.txt, bez nowych biegow):
+ (1) W ramieniu F praca pola W_g ~ E_rad (wodor n = 1 0,82 / 0,74 x, n = 2 1,18 x; Ps n = 1 0,97 / 0,98 x, n = 2 0,87 / 0,88 x) -- pole doplaca reszte R_p.
+ (2) Kanaly 1S-2S: F = 0 - F = 1 +515 MHz (2,1e-7); o-Ps - p-Ps -63 734 MHz (-5,2e-5) -- z J_k LOCK n = 1 (p-Ps 0,999996, o-Ps 1,000016, roznica J +2,0e-5,
+     faza Thomasa-BMT z pol chwilowych); w 875 (MODE 1) roznica J o-Ps - p-Ps +2,0e-5 przy n = 1 -- znak i wielkosc podobne.
+ (3) T_H1 1,64 x R_p przy J ~ 1,017 (szew?), T_P1 0,995 -- niewyjasnione.

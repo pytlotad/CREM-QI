@@ -12657,6 +12657,24 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Gdyby świeciła chmura, a nie punkt — atom prawie gaśnie (audyt 876)
+
+W 875 zablokowany atom świecił pełną mocą, bo promieniowała cząstka punktowa. Schrödinger proponował inaczej: promieniuje
+rozmyty ładunek |ψ|², a stan stacjonarny ma ładunek nieruchomy, więc nie świeci. Audyt 876 sprawdził, ile świeciłaby chmura
+pola lokalnego, które cząstka zapisuje za sobą. Najpierw rachunek na kartce, potem pomiar (bez zmiany dynamiki):
+
+* pole pamięta ostatnie ~1000 jednostek czasu, więc chmura to prawie równy pierścień — jaśniejszy tylko tam, gdzie cząstka
+  przeszła przed chwilą. Rachunek przewiduje moc mniejszą od mocy cząstki o czynnik (ΓT/π)²,
+* pomiar w stanach zablokowanych zgadza się z rachunkiem do 6 % (do 1 % po uwzględnieniu szerokości pędzla): wodór n = 1 świeci 260 000 razy słabiej niż punkt (R = 3,8·10⁻⁶),
+  pozytonium n = 1 60 000 razy słabiej, osobno w F = 0, F = 1, p-Ps i o-Ps,
+* chmura nie może zgasić promieniowania punktu (jej dipol to najwyżej 5 % dipola cząstki) — może je tylko zastąpić,
+* niespodzianka: orbita n = 1 niezatrzymana na poziomie (J ≈ 1,25) świeci 20 razy (wodór) i 3 razy (pozytonium) jaśniej, bo w miejscu,
+  gdzie nowy obieg styka się ze starym, fazy się nie domykają i powstaje „szew”. Przy n = 2 tego efektu prawie nie widać.
+
+Wniosek: gdyby promieniowała chmura, stan podstawowy byłby prawie ciemny — ale ciemność bierze się głównie z długiej pamięci pola,
+a nie z tego, że orbita jest na poziomie. Następny krok: puścić dynamikę z promieniowaniem liczonym od chmury i zobaczyć, czy atom
+nadal trzyma poziomy i czy przeskok z n = 2 na n = 1 w ogóle daje linię.
+
 #### Poziomy Bohra przetrwają promieniowanie, ale atom świeci (audyt 875)
 
 Klasycznie krążący elektron promieniuje i w ułamku nanosekundy spada na jądro — to powód, dla którego potrzebna była mechanika

@@ -13625,3 +13625,24 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      przetrwania miedzy |s0| 3,9e-5 i 1,55e-4 na obieg.  (3) o-Ps - p-Ps +2,0e-5 (n = 1), +5,0e-6 (n = 2); F = 0 ~ F = 1.
 875c. DALEJ.  Mechanizm znoszenia emisji stanu zablokowanego (interferencja pola promienistego z polem zrodla / warunek bezpromienisty);
      bez niego pole lokalne daje poziomy, ale nie stabilnosc stanu podstawowego.
+
+876. WARUNEK BEZPROMIENISTY STANU ZABLOKOWANEGO: KANDYDAT "PROMIENIUJE |psi|^2 POLA" (OFFLINE local876.cpp = local875 + DIP, TYLKO
+     WYDRUK; SILNIK NIETKNIETY; 2026-11-28) -- STAN ZABLOKOWANY PRAWIE CIEMNY, R = (Gamma T / pi)^2, ALE CIEMNOSC Z PAMIECI POLA, NIE
+     Z KWANTYZACJI.  Polecenie autora: "Zrobmy 876: warunek bezpromienisty stanu zablokowanego".  Rachunek na papierze w preregu:
+     gestosc |psi|^2 na pierscieniu zalezy od kata tylko przez czas od ostatniego zapisu (pila e^{-2 Gamma Delta}), J zmienia tylko
+     amplitude -> R_p = b^2 / (b^2 + 4 pi^2), b = 2 Gamma T, niezaleznie od blokady; wygaszenie dipola czastki niemozliwe (|d_psi| / |d| <= 0,05).
+     Pomiar dipola gestosci pola w biegach 875-podobnych (c 137, LL + LW): zablokowane L, niezablokowane z polem U (N0 = n + 0,25), bez
+     pola K.  20 biegow.  Dane: audits/data/section-876/ (prereg876.txt z UZUPELNIENIEM 1, local876.cpp, PROVENANCE.txt, out/ana876.txt,
+     out/ana876b.txt, runs/runs876.tar.xz).
+876a. WYNIKI WG PREREGU.  H876c TAK (DIP=0 = 875 bajt w bajt; wydruk nie zmienia dynamiki).  H876l TAK (GLOWNA: zablokowane R < 1e-2 --
+     F = 0 2/2, F = 1 2/2, p-Ps 2/2, o-Ps 2/2; R wodor n = 1 3,79e-6, n = 2 2,55e-4, Ps 1,58e-5 / 1,02e-3).  H876p NIE (14/20: L 0,946-0,999,
+     n = 2 U i K 1,007-1,092; n = 1 przy J ~ 1,25 wodor 19-21 x, Ps 3,1-3,2 x ponad R_p).  H876u NIE (4/8: n = 2 U / L 1,01-1,09; n = 1
+     wodor 20,6, Ps 3,12).  H876x TAK (max sqrt(R) 0,046).  H876s TAK (okna 2e4 i 3e4 zgodne do 1e-3).
+     DECYZJA: jesli promieniuje |psi|^2, stan zablokowany jest prawie ciemny (moc R x Larmor, R ilosciowo = (Gamma T / pi)^2 po wygladzeniu
+     jadra); rachunek przeoczyl szew fazy 2 pi (J - n) przy punkcie zapisu -- przy J niecalkowitym n = 1 jasniejsze 3-20 x (takze bez pola).
+     Blokada zaciemnia tylko przez usuniecie szwu o szerokosci jadra; reszta ciemnosci to dluga pamiec pola (Gamma T), nie kwantyzacja.
+876b. POST HOC.  (1) L: R / R_p = exp(-(w / a)^2) do 7e-3 (8/8).  (2) szew (wodor n = 1, kappa 0): nadwyzka 2,94e-4 / 1,32e-4 / 4,09e-5
+     przy w 0,25 / 0,125 / 0,0625 -- maleje z w wolniej niz w^2; granica w -> 0 nie zmierzona.  (3) linia resztkowa = czestosc obiegu: wodor
+     n = 1 6,576e15 Hz = 45,589 nm = 27,196 eV (R 3,8e-6), Ps n = 1 3,290e15 Hz = 91,130 nm = 13,605 eV (R 1,6e-5).
+876c. DALEJ.  Dynamika z reakcja od dipola gestosci pola zamiast od czastki (czy blokada trwa bez doplacania, czy przejscie n = 2 -> 1
+     promieniuje -- pole bez czestosci wlasnej nie daje dudnienia miedzy pierscieniami); osobno: granica w -> 0 szwu.

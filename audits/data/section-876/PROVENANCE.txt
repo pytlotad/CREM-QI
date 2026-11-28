@@ -1,0 +1,10 @@
+Audit 876 -- provenance.
+prereg876.txt   2026-11-28 15:37 (before code); UZUPELNIENIE 1 16:24 (after runs).
+local876.cpp    = ../section-875/local875.cpp + DIP switch (print only: dipole of the field density |F|^2 in windows); written after prereg.
+runs/jobs876.py, runs/all.sh  job list (L, U, K: 20 runs) + byte controls C1 (DIP=0 vs local875), C2 (DIP=1 minus DIP lines vs DIP=0).
+runs/posthoc_w.sh  POST HOC: K_H1 at w 0,125 and w 0,0625 (dx 0,025).
+ana876.py       prereg verdicts -> out/ana876.txt (written after launch, before results; PH_ runs excluded).
+ana876b.py      POST HOC -> out/ana876b.txt.
+out/runs876.log, out/posthoc876.log  run logs.
+runs/runs876.tar.xz  all raw outputs (out/runs/*.txt, *.err).
+Engine untouched.  Base tree ba11db8d.  Build: g++ -O3 -march=native -std=c++17; LC_ALL=C.

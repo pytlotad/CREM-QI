@@ -13770,3 +13770,23 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      POST HOC: tempo = logistyka do 0,2 % (prowadzenie nie zmienia tempa); pole pobiera 0,7-4,5 % energii przejscia (rosnie przy malym
      f ~ f^-0,6 -- przy f 1 foton moglby byc wyraznie mniejszy od E_2 - E_1); Ps f 1 TRZYMA2 tylko przez tolerancje.
 882c. DALEJ.  Moc z dudnienia pola zamiast prawa zadanego (p1, p2 z pierscieni pola) i udzial pola w energii przejscia przy malym f.
+
+883. MOC Z DUDNIENIA PIERSCIENI POLA (OFFLINE local883.cpp = local882 + RR=5: moc 4 f P_QM a1 a2, a_n = |c_n|^2 / Z_n z harmonicznych
+     katowych pola, kalibracja syntetyczna czystym pierscieniem; S3, OMEGA 0, C 137, GBAL 1; SILNIK NIETKNIETY; 2026-11-29) -- GLOWNA NIE
+     (JAK PRZEWIDZIANO): PO SKOKU NA J 1,865 POLE NIE MA PIERSCIENIA n = 1, CZASTKA STOI.  Polecenie autora: "Zrobmy 883: moc z dudnienia
+     pierscieni pola".  Wodor w 2, Ps w 4; F = 0, F = 1, p-Ps, o-Ps.  Z (czysty n = 2), J (skok delta 0,05, f wodor 3000 / 10000, Ps 6000 /
+     20000), S (prawo 882 przy f 300 / 600, TEND 5e5), K (kappa 0).  17 biegow + 3 kontrole bajtowe.  Dane: audits/data/section-883/
+     (prereg883.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana883.txt, runs/runs883.tar.xz).
+883a. WYNIKI WG PREREGU.  H883c TAK.  H883z TAK (12/12: a_2 przed oporem wodor 0,951, Ps 0,905; a_1 1,2e-4 / 4,9e-4).  H883j NIE (GLOWNA,
+     przewidziane: 0/8 PRZEJSCIE).  H883s TAK (8/8 STOI: wodor J_k 1,86489-1,86497, Ps 1,86410-1,86474 wobec N_J 1,865010; a_1 / a_2 po
+     skoku 1,1e-4 / 1,8e-3 wodor, 4,4e-4 / 6,9e-3 Ps; P / (f P_QM) 8e-7 / 1,2e-5).  H883n NIE (Z 0/4 TRZYMA2: W TOKU, wodor F = 0 / F = 1
+     J_k 1,9863 dryf -1,9e-3, p-Ps / o-Ps 1,9645 dryf -4,1e-3).  H883u TAK (S PRZEJSCIE 4/4; u wodor 0,058 / 0,058, p-Ps 0,078, o-Ps 0,078,
+     wieksze niz przy f 1000 / 2000; b 0,61 / 0,61 / 0,53 / 0,62).
+     DECYZJA: dudnienie pierscieni pola nie jest zrodlem mocy emisji -- pole pamieta tylko orbity, po ktorych czastka krazyla; prawo 882
+     przy f -> 1 oddaje polu wiecej niz energie przejscia (ekstrapolacja u 1,8-4,0), konto pola wymaga zwrotu.
+883b. RAPORT.  Linie (S): wodor F = 0 2 465 954 228,4 MHz = 121,5726 nm = 10,198367 eV, -4,35e-5 = -443,3 ueV od Parthey 2011; F = 1
+     -445,4 ueV; F = 1 - F = 0 -513,5 MHz (pomiar -1 242,85, 0,413).  p-Ps 1 233 691 415,7 MHz = 243,0044 nm = 5,102138 eV, +6,83e-5 =
+     +348,2 ueV od Fee 1993; o-Ps 243,0169 nm = 5,101876 eV, +1,70e-5 = +86,9 ueV.  Foton 0,942 (wodor) / 0,922 (Ps) |dE|.
+     POST HOC: a_1 w czystej blokadzie n = 2 ma stala podloge (1,2e-4 wodor, 4,9e-4 Ps; zrodlo nieustalone) -- przy f 1e4 / 2e4 daje moc
+     ~5 / ~35 P_QM i wyciaga czastke z n = 2 (stad H883n NIE; artefakt pomiaru wag, nie dudnienie); po skoku a_1 nie rosnie ponad podloge.
+883c. DALEJ.  Zrodlo dwoch pierscieni naraz (stan mieszany zapisany w polu) albo zwrot energii z konta pola; podloga a_1 do wyjasnienia.

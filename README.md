@@ -12657,6 +12657,23 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Pole nie pamięta orbity, na której atom jeszcze nie był (audyt 883)
+
+W 882 moc promieniowania zależała od „mieszanki” n = 1 i n = 2 liczonej z energii atomu. 883 sprawdził, czy tę mieszankę da się
+odczytać z samego pola: pole zapisuje ślad orbity jako pierścień, więc wagi obu poziomów wzięto z tego, jak bardzo zapis pola
+przypomina czysty pierścień n = 1 i czysty pierścień n = 2. Osobno wodór F = 0 i F = 1, p-Ps i o-Ps.
+
+* Odczyt działa: na stabilnym poziomie n = 2 pole pokazuje pierścień n = 2 w ~95 % (wodór) i ~91 % (pozytonium).
+* Ale po małym popchnięciu w stronę n = 1 pole nie ma pierścienia n = 1 — atom tam jeszcze nie krążył — a stary pierścień n = 2
+  szybko się rozmywa. Promieniowanie gaśnie i atom zatrzymuje się w połowie drogi, we wszystkich czterech kanałach. Tak przewidywał
+  rachunek przed biegami: jedna cząstka nie zapisze w polu dwóch orbit naraz.
+* Niespodzianka: drobny szum odczytu (ślad „n = 1” rzędu 10⁻⁴ nawet na czystym n = 2) przy bardzo przyspieszonym promieniowaniu
+  wystarcza, by powoli wyciągać atom z n = 2 — to błąd pomiaru, nie fizyka, i trzeba go wyjaśnić.
+* Przy wolniejszym zejściu (prawo z 882) pole zatrzymuje dla siebie coraz więcej energii: 6 % u wodoru, 8 % u pozytonium; przy
+  realnym tempie zabrałoby więcej, niż wynosi całe przejście — pole musi umieć tę energię oddawać.
+
+Wniosek: ślad w polu nie zastąpi stanu mieszanego. Następny krok to pole, które może nieść dwa pierścienie naraz, i zwrot energii z pola.
+
 #### Pole bez darmowej energii: atom spada z n = 2 na n = 1 i tam się zatrzymuje (audyt 882)
 
 881 pokazał, dlaczego atom nie świeci: siła prowadząca oddawała mu za darmo prawie całą energię, którą zabierało promieniowanie.

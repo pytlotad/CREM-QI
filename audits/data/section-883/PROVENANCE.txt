@@ -1,0 +1,7 @@
+AUDYT 883 -- PROVENANCE
+Drzewo bazowe: 46e89e8f (audyt 882).  Silnik nietkniety.
+Pliki: prereg883.txt (14:53, UZUPELNIENIE 1 16:52), local883.cpp (= ../section-882/local882.cpp + RR=5: wagi a_1, a_2 z harmonicznych
+  katowych pola, kalibracja syntetyczna Z_1, Z_2; RR != 5 wydruk identyczny z local882), runs/jobs883.py (17 biegow), runs/all.sh
+  (kompilacja local883 + local882, 3 kontrole bajtowe, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana883.py (werdykty + raport).
+Biegi: 14:55:56 - 16:49:59, wyniki w runs/runs883.tar.xz (out/runs: *.txt, *.err, C1-C3 obu programow); analiza out/ana883.txt.
+Kompilacja: g++ -O3 -march=native -std=c++17, binaria w scratchpadzie s883 (usuniete).

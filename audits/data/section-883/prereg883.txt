@@ -1,0 +1,92 @@
+AUDYT 883 -- MOC Z DUDNIENIA PIERSCIENI POLA: CZY PRZEJSCIE 2 -> 1 Z 882 ZACHODZI, GDY WAGI p_1, p_2 POCHODZA Z POLA, A NIE Z ENERGII CZASTKI
+(OFFLINE local883.cpp = ../section-882/local882.cpp + RR=5 (moc 4 f P_QM a_1 a_2, a_n z harmonicznych katowych pola); SILNIK NIETKNIETY).
+PREREG 2026-11-29 14:53 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 883: moc z dudnienia pierscieni pola".
+JUZ PRZED PREREGIEM (ujawnione): 882 -- przy koncie energii pola (GBAL) i mocy 4 f P_QM p_1 p_2 z energii czastki (p_2 = (E - E_1) / (E_2 - E_1)),
+  ziarno delta skokiem: przejscie 2 -> 1 konczy sie blokada n = 1, 8/8 kanalow, tempo = logistyka do 0,2 %; pole zatrzymuje 0,7-4,5 %
+  energii przejscia, wiecej przy mniejszym f (POST HOC ~ f^-0,6).  878 -- pierscien n w polu ~ e^{i n theta} (faza zrodla rosnie o 2 pi J na
+  obieg), czlon krzyzowy dudnienia ~ sqrt(p_1 p_2) I(w).
+RACHUNEK NA PAPIERZE (przy planowaniu).
+  (A) Wagi z pola.  c_m = sum po komorkach psi(x) e^{-i m theta_x} dx^2 (psi = F e^{-Gamma t}; m = 1, 2).  Pierscien czysty n (blokada,
+      promien a_n = n^2 / mu, gestosc liniowa zapisu g / (1 - e^{-Gamma T_n}), g = 1 / (sqrt(2 pi) w), T_n = 2 pi n^3 / mu, jadro jak w
+      programie) liczony syntetycznie w programie na tej samej siatce (4096 punktow na obwodzie) -> Z_n = |c_n,syn|^2.  a_n = |c_n|^2 / Z_n
+      (czysta blokada n: a_n ~ 1).  Moc RR=5: P = 4 f P_QM a_1 a_2 (bez normowania a_1 + a_2 = 1; czlon krzyzowy ~ |c_1| |c_2|), uaktualniana co
+      PDT = 1 j.a. (stala miedzy uaktualnieniami), od t >= TDRAG.
+  (B) Przewidywanie.  Czastka na orbicie o J niecalkowitym pisze w kazdym obiegu fragment e^{i J theta}; kolejne obiegi przesuniete o 2 pi J,
+      wiec harmoniczna m sumuje sie spojnie tylko przy J = m.  Po skoku na J 1,865 (delta 0,05): czynnik rozfazowania |c|^2
+      ((1 - e^{-Gamma T}) / |1 - e^{i 2 pi J - Gamma T}|)^2 = 2,4e-3 (Gamma T 0,041), przekrycie z m = 1 (sin(pi (J - 1)) / (pi (J - 1)))^2
+      = 0,023, czynnik okresu (T_1 / T)^2 = 0,024 -> nowe a_1 ~ 1e-5 - 1e-4 (rzad); stary pierscien n = 2 zanika jak e^{-2 Gamma t} (|c|^2),
+      nowe a_2 ~ 2e-3.  Wtedy P / (f P_QM) ~ 1e-7 - 1e-5: opor znika, a powrot do n = 2 wymaga energii, ktorej konto pola nie ma -> czastka
+      STOI przy J ~ 1,865.  Pierscien n = 1 powstaje tylko, gdy czastka krazy po n = 1; jedna czastka nie pisze dwoch pierscieni naraz --
+      dudnienie z pola nie startuje i nie podtrzymuje przejscia.  Przewidywanie glowne: NIE.
+  (C) Udzial pola w energii przejscia (882 POST HOC (2)), prawo 882 (RR=4) przy f nizszym: wodor f 300, Ps f 600 (k = 1,82e-5): t_half 161 900,
+      t_99 414 600; jesli ~ f^-0,6: wodor 3,3 % (f 1000) -> ~6,4 % przy f 300; ekstrapolacja do f 1 ~ 2e2 % (niefizyczna -- prawo musi sie
+      zalamac; dlatego pomiar).
+KOD (po tym preregu): local883.cpp = local882.cpp + RR=5 (A) z kalibracja syntetyczna Z_1, Z_2 przy starcie (wydruk '# 883 Z1 Z2');
+  RR != 5: wydruk identyczny z local882 (kontrola bajtowa).  Przy RR=5 dodatkowe kolumny a_1 a_2 (z ostatniego uaktualnienia) na koncu linii cyklu.
+BIEGI (S3: CLOCK 3, OMEGA 0, MODE 0, C 137, Gamma 1e-3, kappa domyslne, GBAL 1; wodor w 2,0, Ps w 4,0, w / dx = 5; start kolowy N0 2,02,
+  TDRAG 3e4; RCUT 0,3 / 0,6; kanaly wodor F = 0, F = 1, p-Ps, o-Ps; xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  C : kontrola bajtowa local883 wobec local882: RR=0 (wodor N0 2,02 TEND 3000), RR=4 GBAL=1 (wodor PFIX 5,68e-5 TDRAG 1000 TJ 1000 NJ 1,865010
+      TEND 3000), RR=0 Ps N0 1,02 e 0,85 TEND 3000 (3 pary).
+  Z : RR=5, bez skoku (czysty n = 2), f wodor 10000, Ps 20000 x 4 kanaly, TEND 1,8e5 (4).
+  J : RR=5, skok w TDRAG na N_J 1,865010 (delta 0,05), f wodor 3000 / 10000, Ps 6000 / 20000 x 4 kanaly, TEND 1,8e5 (8).
+  S : RR=4 (prawo 882), skok delta 0,05, f wodor 300, Ps 600 x 4 kanaly, TEND 5e5 (Gamma TEND 500) (4).
+  K : RR=5, kappa 0, wodor F = 0, f 10000, skok TJ = TDRAG = 1000, TEND 2e4 -- raport (bez reguly).
+  Razem 17 + 3 pary kontrolne.
+DEFINICJE.  J_phi jak 880.  Klasy (J_k = srednia J_phi ostatnich 20 % cykli, dryf = ostatnie 10 % - 70-80 %): TRZYMA2 |J_k - 2| < 0,005 i
+  |dryf| < 0,002; PRZEJSCIE |J_k - 1| < 0,005 i |dryf| < 0,002; STOI |J_k - N_J| < 0,02 i |dryf| < 0,002 (tylko biegi ze skokiem);
+  SPADEK STOP albo J_k < 0,9; inaczej W TOKU.  a_n przed oporem: srednia z cykli 0,8 TDRAG ... TDRAG.  Udzial pola u = E_f(koniec) / |Delta E|
+  (Delta E od pierwszego cyklu okna do konca; 882).
+REGULY.
+ H883c  C: wydruk local883 identyczny bajt w bajt z local882 (3/3).  Przewidywanie: TAK.
+ H883z  kalibracja (Z, J, przed oporem): a_2 w [0,8; 1,25] i a_1 < 1e-3, 12/12.  Przewidywanie: TAK.
+ H883j (GLOWNA)  J: PRZEJSCIE 8/8 (wodor F = 0, F = 1, p-Ps, o-Ps osobno, oba f).  Przewidywanie: NIE (B: STOI).
+ H883s  J: klasa STOI 8/8 i srednie P / (f P_QM) w drugiej polowie okna < 1e-3.  Przewidywanie: TAK.
+ H883n  Z: TRZYMA2 4/4 (bez ziarna dudnienie z pola nie startuje).  Przewidywanie: TAK.
+ H883u  S: PRZEJSCIE 4/4 i u(f 300 / 600) > u(f 1000 / 2000 z 882) w kazdym kanale (udzial pola rosnie przy malym f).  Przewidywanie: TAK;
+        raport u, potega u ~ f^-b z trzech f (882 + 883) osobno na kanal.
+DECYZJA.  H883j NIE przy H883s TAK -> dudnienie pierscieni pola nie moze byc zrodlem mocy emisji w tym prototypie: pole pamieta tylko orbity,
+  po ktorych czastka krazyla, a czastka jest na jednej orbicie naraz; przejscie 2 -> 1 wymaga stanu mieszanego zapisanego przez pole
+  (np. dwie orbity naraz albo pole z wlasna czestoscia, 878) -- nastepny krok: zrodlo dwoch pierscieni.  H883j TAK -> moc z pola wystarcza
+  (wbrew B); raport tempa wobec logistyki 882.  H883u: jesli u rosnie jak f^-b z b > 0,3, prawo 882 przy f -> 1 traci energie fotonu do pola --
+  wymaga zmiany konta (np. zwrot zgromadzonej energii) przed fizyczna interpretacja linii.  H883c NIE -> wyniki niewazne.
+RAPORT.  Per bieg: kanal, f, J_k, J_E,k, dryf, klasa, a_1, a_2 przed oporem i na koncu, srednie P / (f P_QM) w polowach okna, E_f, u,
+  t_half (S).  Jesli PRZEJSCIE: energia emitowana w MHz, nm, eV wobec 1S-2S (Parthey 2011, Fee 1993) i ueV.
+LIMITS.  Wagi a_n z harmonicznych katowych to definicja przyjeta (zgodna z 878: pierscien n ~ e^{i n theta}), kalibracja syntetyczna
+  pomija opoznienie TAUEX i zanik wewnatrz obiegu (Gamma T ~ 0,04-0,05); moc 4 f P_QM a_1 a_2 to wciaz prawo zadane, tylko wagi z pola;
+  f >= 300 to skrocenie czasu.  Plaszczyzna, MODE 0.
+UJAWNIENIE.  local883.cpp, runs/jobs883.py, runs/all.sh, ana883.py pisane po tym preregu; drzewo 46e89e8f.
+
+UZUPELNIENIE 1 (2026-11-29 16:52, po biegach; wyniki z out/ana883.txt).
+CZASY.  prereg 14:53 (stat); local883.cpp 14:54; runs/jobs883.py 14:55; runs/all.sh 14:55; start biegow 14:55:56; ana883.py 14:56 (po
+  starcie, przed wynikami); ALLDONE 16:49:59.  OOM od 14:50: 0 (journalctl -k); pliki .err puste.
+ODSTEPSTWA (ujawnione).  (1) Smoke local883 (po preregu, przed biegami): przed oporem a_2 0,2-0,31 przy t <= 5500 (blokada jeszcze sie
+  chwytala, J 2,010), po skoku a_1 1,1e-4, a_2 -> 1,6e-3 -- zgodne z (B); niczego nie strojono.  (2) runs/all.sh pierwotnie sed-em z 882
+  (sciezki zepsute), przepisany od zera przed startem.  (3) ana883.py: linia udzialu fotonu (-sum Wrr / |dE okna|) poprawiona sed-em po
+  pierwszym zapisie, przed jakimkolwiek wynikiem.
+WERDYKTY.
+ H883c  TAK (C1, C2, C3 IDENT).
+ H883z  TAK 12/12: a_2 przed oporem wodor F=0 0,9512, F=1 0,9511, p-Ps 0,9051, o-Ps 0,9051; a_1 wodor 1,23e-4, Ps 4,87e-4.
+ H883j (GLOWNA)  NIE (jak przewidziano): J 0/8 PRZEJSCIE.
+ H883s  TAK 8/8 STOI: wodor F=0 / F=1 f 3000 J_k 1,864970 dryf -3,1e-6, f 10000 1,864886 -1,0e-5; p-Ps f 6000 1,864737 -4,6e-5,
+        f 20000 1,864107 -1,5e-4; o-Ps 1,864732 / 1,864101 (te same dryfy); N_J 1,865010.  a_1 / a_2 na koncu wodor 1,10e-4 / 1,84e-3,
+        Ps 4,36e-4 / 6,8-6,9e-3.  P / (f P_QM) w 2. polowie: wodor 8,1e-7, Ps 1,2e-5 (< 1e-3).  E_f ~ -1e-11 (konto puste).
+ H883n  NIE (przewidywano TAK): Z 0/4 TRZYMA2, wszystkie W TOKU: wodor F=0 / F=1 J_k 1,986313 dryf -1,9e-3; p-Ps / o-Ps 1,964463
+        dryf -4,1e-3.  a_2 spada z 0,95 / 0,91 do 0,21 / 0,12 (J odchodzi od 2 -> rozfazowanie), a_1 stoi (1,21e-4 / 4,73e-4).
+ H883u  TAK 4/4: PRZEJSCIE; u wodor F=0 0,0576, F=1 0,0576 (882 f 1000: 0,0331); p-Ps 0,0777, o-Ps 0,0775 (882 f 2000: 0,0454 / 0,0452).
+        u ~ f^-b z trzech f: b wodor F=0 0,607, F=1 0,608, p-Ps 0,526, o-Ps 0,616; ekstrapolacja u(f 1) 1,84 / 1,84 / 2,25 / 3,98
+        (niefizyczna).  t_half / logistyka 161 925 / 161 918 (wodor), 161 846 / 161 832 (Ps).
+ K (raport): kappa 0 -- STOI J_k 1,864976, a_1 / a_2 kon 1,10e-4 / 1,84e-3 (pole pisane, ale nie prowadzi -- ta sama klasa).
+LINIE (S, prawo 882 f 300 / 600; energia oporu = foton).  Wodor F=0 2 465 954 228,4 MHz = 121,5726 nm = 10,198367 eV, wobec 1S-2S
+  (Parthey 2011, 2 466 061 413,187 MHz) -4,346e-5 = -443,3 ueV; F=1 2 465 953 714,9 MHz, -4,367e-5 = -445,4 ueV; F=1 - F=0 -513,5 MHz
+  (pomiar -1242,85; 0,413).  p-Ps 1 233 691 415,7 MHz = 243,0044 nm = 5,102138 eV, wobec Fee 1993 (1 233 607 216,4 MHz) +6,825e-5 =
+  +348,2 ueV; o-Ps 1 233 628 233,2 MHz = 243,0169 nm = 5,101876 eV, +1,704e-5 = +86,9 ueV.  Foton niesie 0,942 (wodor) / 0,922 (Ps)
+  |dE okna|; reszta w polu.
+POST HOC (nie reguly).  (1) Podloga a_1 w czystej blokadzie n = 2 (1,2e-4 wodor, 4,9e-4 Ps) jest stala w czasie i nie znika -- zrodlo
+  nieustalone (siatka / jadro / ruch srodka; niesprawdzone).  Przy f 1e4 / 2e4 daje moc 4 f a_1 a_2 P_QM ~ 4,6 (wodor) / 35 (Ps) P_QM,
+  ktora wyciaga czastke z blokady n = 2 (H883n NIE); gdy J odchodzi od 2, a_2 maleje i dryf hamuje (wodor 2 -> 1,985 w 1,5e5).  To
+  artefakt pomiaru wag, nie dudnienie: przy f a_1 << 1 (f ~ 1) moc ~ 1e-4 P_QM.  (2) Skok z 2 na 1,865 nie tworzy pierscienia n = 1:
+  a_1 po skoku ~ podloga (1,1e-4 wodor), nie rosnie -- dokladnie (B).  (3) b ~ 0,5-0,6 w 4 kanalach z trzech f -- prawo 882 przy f -> 1
+  oddaje polu wiecej energii niz przejscie (u > 1): konto pola wymaga zwrotu, zanim linia z prawa 882 ma sens fizyczny przy f ~ 1.
+DECYZJA (wg preregu).  H883j NIE przy H883s TAK -> dudnienie pierscieni pola nie jest zrodlem mocy emisji w tym prototypie: pole pamieta
+  tylko orbity, po ktorych czastka krazyla; nastepny krok -- zrodlo dwoch pierscieni naraz (stan mieszany w polu).  H883u (b > 0,3) ->
+  konto pola musi oddawac energie (zwrot) przed fizyczna interpretacja linii przy f -> 1.

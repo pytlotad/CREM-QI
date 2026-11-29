@@ -12657,6 +12657,24 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Szerokie pole nie niszczy poziomów — tylko wolniej je chwyta (audyt 879)
+
+Po 878 groziła sprzeczność: żeby linia widmowa miała realną siłę, pierścień pola musi być szeroki jak funkcja falowa (ok. 1,8–2
+promienia Bohra), a wcześniejsze audyty pokazały, że zbyt szerokie pole potrafi zrzucić bardzo spłaszczoną orbitę na jądro. 879
+sprawdził to wprost: 34 biegi z szerokim polem, orbity kołowe i silnie eliptyczne, poziomy n = 1 i n = 2, osobno wodór F = 0 i F = 1
+oraz pozytonium p-Ps i o-Ps.
+
+* Żadna orbita nie spadła — nawet ta najbardziej spłaszczona (e = 0,95), która przy węższym polu spadała. Pole szersze od całej orbity
+  już jej nie wykrzywia.
+* Poziomy zostają, ale atom wolniej się na nich „zatrzaskuje”: wodór n = 1 potrzebował 3–6 razy więcej czasu niż przy wąskim polu.
+  W kilku biegach to zatrzaśnięcie nie zdążyło się skończyć przed końcem biegu, dlatego formalnie główna reguła nie przeszła (6 z 8).
+  Biegi przedłużone po fakcie zatrzaskują się wszystkie.
+* Przy okazji wyszło, że zatrzaskuje się faza całkowita razem z precesją spinu, a nie sam orbitalny moment pędu — w programie
+  prędkość światła była ustawiona na 10 zamiast 137, więc wpływ spinu był sztucznie ok. 190 razy za duży. Przy 137 znika do 2·10⁻⁵.
+
+Wniosek: szerokie pole (potrzebne do linii) i trwałe poziomy dają się pogodzić. Do formalnego potwierdzenia trzeba jeszcze jednego,
+z góry zapisanego testu z poprawioną definicją blokady i dłuższymi biegami.
+
 #### Pole, które drga, daje linię widmową — ale tylko gdy pierścienie się nakładają (audyt 878)
 
 W 877 atom nie przeskakiwał między poziomami, bo zapisane pole stało w miejscu. W 878 dostało częstość własną: każdy kawałek

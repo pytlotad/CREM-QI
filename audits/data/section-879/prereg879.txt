@@ -1,0 +1,111 @@
+AUDYT 879 -- BLOKADY n = 1, 2 PRZY SZEROKIM POLU (w ~ 1,8-2 DLA WODORU; TA SAMA SKALA w / a_1 DLA POZYTONIUM)
+(OFFLINE, PROGRAM ../section-878/local878.cpp BEZ ZMIAN, CLOCK 3 = S3, OMEGA 0; SILNIK NIETKNIETY).
+PREREG 2026-11-29 04:20 (przed skryptem biegow, skryptem analizy i biegami).  Polecenie autora: "Zrobmy 879: blokady przy szerokim polu
+w ~ 1,8-2".
+JUZ PRZED PREREGIEM (ujawnione):
+  878 (rachunek C, potwierdzony pomiarem Q): natezenie linii dudnienia 2 -> 1 zalezy wykladniczo od szerokosci pierscienia; A_model / A_QM
+    (wodor 2 -> 1) 7e-32 przy w 0,25, 0,53 przy w 1,5, 1,48 przy w 2,0 -> tempo QM przy w ~ 1,8.  Wielkosc 2 pi I skaluje sie jak dlugosc,
+    wiec przy tym samym w / a_1 stosunek A_model / A_QM jest ten sam (A_QM ~ mu); dla pozytonium (a_1 = 2) odpowiednik to w ~ 3,6 (878:
+    Ps 2 -> 1 przy w 2,0 2 pi I = 0,767 = 2 x wodor przy w 1,0 = 0,383 -- zgodne ze skalowaniem).
+  871-877: przy w 0,25 blokady n = 1, 2 na orbitach kolowych trwaja (LOCK).  873/874: spadek n = 1 tylko przy e >= 0,95 i duzym
+    q = w / r_peri; przy e 0,85 q 3,5 (wodor w 0,546, Ps w 1,09) TRZYMA i LOCK; n = 2 przy q 4 (wodor w 0,816, Ps w 1,632) TRZYMA i LOCK;
+    wodor n = 3 e 0,95 w 1,825 -- J 2,9997, L / L0 0,947 do przepelnienia exp(Gamma t) przy Gamma t ~ 710.  Zaden bieg 871-878 nie mial
+    w wiekszego niz promien orbity (wodor n = 1 przy w 2: w / a = 2).
+  874 (czas wychwytu przy Gamma 1e-3): pierwsze |J - n| < 0,005 po t ~ 5 400-10 300 (w 0,5-1,6) -- wychwyt w jednostkach czasu ~ 1 / Gamma.
+  874 POST HOC (1): Gamma TEND < ~700 (przepelnienie wag zapisu) -- tu TEND <= 1e5, Gamma TEND <= 100.
+RACHUNEK NA PAPIERZE (przy planowaniu).
+  (A) Blokada S3 wynika z koherencji miedzy obiegami: zapis z obiegu k ma faze 2 pi J k wzgledem biezacego; suma po ~ 1 / (Gamma T)
+      obiegach jest koherentna tylko przy J calkowitym -- warunek nie zawiera w.  Szerokosc w zmienia tylko ksztalt pierscienia
+      (g_n ~ exp(-(rho^2 + a^2) / (2 w^2)) I_n(rho a / w^2)) i stad sile i tempo wychwytu, nie polozenie blokady.  Przewidywanie: blokady
+      przy J = n zostaja; wychwyt moze byc wolniejszy.
+  (B) Przy w > a (wodor n = 1 przy w 1,8-2; Ps n = 1 przy w 3,6-4) pierscien zlewa sie w plame zawierajaca srodek; skladowa katowa n
+      maleje jak (a^2 / w^2)^n / n! wobec skladowej 0 -- konkurencyjna mozliwosc: pole bez struktury katowej nie rozroznia J (brak LOCK
+      albo dryf).  Rachunek (A) nie rozstrzyga, ktory efekt przewazy -- stad reguly glowne jako niepewne.
+  (C) Orbity eliptyczne: 873/874 -- spadek wymaga e >= 0,95 i q >> 1; tu q bardzo duze (wodor n = 1 e 0,85: q 13; e 0,95: q 40), wiec
+      n = 1 e 0,95 powinno spadac; e 0,85 przy q 13 -- poza zakresem danych (874: q 3,5 TRZYMA).
+BIEGI (S3: CLOCK 3 OMEGA 0, MODE 0, Gamma 1e-3, kappa = -0,2 Gamma^2 / mu (domyslne), N0 = n + 0,02, w / dx = 5; spin w MODE 0 (877):
+  wodor F = 0: MS1 -1/2 MS2 +1/2, F = 1: MS1 +1/2 MS2 +1/2; pozytonium M1 1, G1 = g_e, p-Ps: MS1 -1/2 MS2 +1/2, o-Ps: MS1 +1/2 MS2 +1/2.
+  Czas: n = 1 -- 6 000 obiegow (TEND = 6 000 T, T = 2 pi N0^3 / mu); n = 2 -- TEND 1e5 (~2 000 obiegow wodoru, ~1 000 pozytonium; >= 10 x
+  czas wychwytu 874, Gamma TEND = 100) -- jawnie krotsze w obiegach niz 874.  Jeden proces = jeden bieg, xargs -P 3, ulimit -v 2500000,
+  LC_ALL=C.
+  O   : kolowe e 0, w 2,0 (wodor) / 4,0 (Ps); n = 1, 2; F = 0, F = 1, p-Ps, o-Ps (8).
+  W   : kolowe e 0, w 1,8 (wodor) / 3,6 (Ps); n = 1, 2; kanaly jak O (8).
+  E   : e 0,85, w 2,0 / 4,0; n = 1, 2; kanaly jak O (8).
+  R   : e 0,95, w 2,0 / 4,0; n = 1, 2; kanaly jak O (8).
+  K   : kappa 0, wodor n = 1, e 0,85, w 2,0, bez spinu (1).
+  D   : siatka: wodor n = 1, e 0,85, w 2,0, F = 0, dx 0,2 (w / dx = 10) (1).
+  Razem 34.
+DEFINICJE (jak 873/874).  L_0 = L pierwszego cyklu, L_k = srednia ostatnich 20 % cykli.  TRZYMA: bez STOP, L_k / L_0 > 0,8.  SPADA: STOP albo
+  L_k / L_0 < 0,2.  inaczej POSREDNIE.  LOCK: dryf < 0,002 (srednia J ostatnich 10 % wobec 70-80 % cykli), |J_k - n| < 0,005, n = round(N0).
+  Czas wychwytu: t pierwszego cyklu z |J - n| < 0,005.
+REGULY.
+ H879c  K: |L_k / L_0 - 1|, |A_k / A_0 - 1|, |E_k / E_0 - 1| < 1e-6.  Przewidywanie: TAK.
+ H879g  D wobec E_H1_F0: ta sama klasa, ten sam LOCK, |J_k(D) - J_k(E)| < 1e-4.  Przewidywanie: TAK.
+ H879o (GLOWNA)  O (kolowe, w 2,0 / 4,0): TRZYMA i LOCK 8/8 -- wodor F = 0 2/2, F = 1 2/2, p-Ps 2/2, o-Ps 2/2 osobno.
+        Przewidywanie: TAK (niepewne -- rachunek (B)).
+ H879w  W (kolowe, w 1,8 / 3,6): TRZYMA i LOCK 8/8, kanaly osobno.  Przewidywanie: TAK (niepewne).
+ H879e  E (e 0,85): TRZYMA i LOCK 8/8, kanaly osobno.  Przewidywanie: niepewne (q 3,3-13 poza danymi 874).
+ H879r  R (e 0,95): n = 1 SPADA 4/4 (F = 0, F = 1, p-Ps, o-Ps) i n = 2 TRZYMA i LOCK 4/4.  Przewidywanie: niepewne (n = 1 SPADA wg 873/874
+        raczej TAK; n = 2 przy q 10 -- nieznane).
+DECYZJA.  H879o TAK i H879w TAK -> szerokie pole (natezenie linii rzedu QM wg 878) jest zgodne z trwalymi poziomami n = 1, 2 na orbitach
+  kolowych; kandydat "pierscien zapisany przez czastke" przezywa w zakresie kolowym, nastepny krok -- start emisji spontanicznej
+  (problem (D) 878).  H879o NIE albo H879w NIE (z H879c, H879g TAK) -> sprzecznosc wewnetrzna kandydata: przy w, ktore daje tempo QM,
+  poziomy n = 1, 2 nie sa trwale (albo trwale poziomy, albo linie o realnym natezeniu -- nie oba).  H879e / H879r -- zakres orbit
+  eliptycznych (l < n), raportowane osobno; NIE przy H879o TAK oznacza, ze szerokie pole trzyma tylko orbity kolowe.
+RAPORT (bez reguly).  Per bieg: n, e, w, dx, w / a, q = w / r_peri, kanal, liczba obiegow, L_0, L_k / L_0, r_min, J_k, dryf, LOCK, klasa,
+  czas wychwytu (porownany z 874 przy mniejszym w).  Przy LOCK kolowych n = 1 i 2 w tym samym kanale: 1S-2S = (E_k(n = 2) - E_k(n = 1)) / h
+  w MHz, nm, eV, odchylka wzgledna i w ueV od pomiaru (wodor 2 466 061 413,187 MHz, Parthey 2011; pozytonium 1 233 607 216,4 MHz,
+  Fee 1993) -- osobno F = 0, F = 1, p-Ps, o-Ps; roznica F = 1 - F = 0 i o-Ps - p-Ps w ueV.  Model nie ma struktury nadsubtelnej, Lamba ani
+  QED -- linia porownana jako kontrola, nie jako przewidywanie.
+LIMITS.  Jak 871-878 (prawo prowadzenia przyjete; plaszczyzna; MODE 0 nierelatywistyczne; spin tylko faza Thomasa-BMT).  Szerokosc w jest
+  ta sama dla n = 1 i n = 2 (jak w 878), wiec w / a dla n = 2 jest 4 x mniejsze.  Orbita klasyczna z L -> 0 to nie stan l = 0.
+  Bez reakcji promienistej (RR 0) -- badana sama trwalosc blokady przy szerokim polu.
+UJAWNIENIE.  runs/jobs879.py, runs/all.sh i ana879.py pisane po tym preregu; drzewo e1619ee0.
+
+UZUPELNIENIE 1 (2026-11-29 06:15, po biegach; nic powyzej nie zmienione).
+Czasy: prereg 04:19:38 (stat; w naglowku 04:20), runs/jobs879.py 04:19:49, runs/all.sh 04:19:58, start 04:20:01, ana879.py 04:20:36
+  (po starcie, przed wynikami).  Biegi 04:20-05:43, 34, 0 FAIL, puste *.err, 0 OOM (journalctl -k: tylko "OOM killer disabled/enabled"
+  04:16 przy wznowieniu systemu, przed startem).  ana879.py -> out/ana879.txt.
+Ujawnione przy analizie (nie w preregu): biegi przy domyslnym C = 10 (prereg C nie ustalal; tak jak 874 i 878 E -- c wchodzi w MODE 0
+  tylko przez faze spinu Thomasa-BMT, ktora jest wiec ~ (137 / 10)^2 = 188 x za duza).  Zegar S3 zawiera czlon spinu, wiec blokada
+  dotyczy fazy calkowitej J_phi = J - (MS1 Phi1 + MS2 Phi2) / (2 pi), a nie J orbitalnego, ktore mierzy definicja LOCK z preregu
+  (|J_k - n| < 0,005).  Przy C 10 spin / 2 pi na obieg = 0,0025 (wodor kolowe n = 1) ... 0,033 (o-Ps e 0,95); p-Ps: 0 dokladnie
+  (czlony znosza sie).  Definicji nie zmieniono -- werdykty ponizej wg preregu; przeliczenie na J_phi jako POST HOC.
+Wg preregu (wodor F = 0 / F = 1 i p-Ps / o-Ps osobno):
+ H879c TAK  K (kappa 0, e 0,85, w 2): L 1,9e-9, A 9,8e-9, E 2,2e-8.
+ H879g TAK  D (dx 0,2) wobec E_H1_F0 (dx 0,4): obie TRZYMA, obie bez LOCK, |dJ| 4,4e-7.
+ H879o NIE (GLOWNA)  6/8: p-Ps 2/2, o-Ps 2/2, wodor n = 2 F = 0, F = 1 TRZYMA i LOCK; wodor n = 1 F = 0, F = 1 TRZYMA (L_k / L0 0,985),
+            bez LOCK: J 1,00507 / 1,00504, dryf 6,6e-3 -- wychwyt w toku (pierwsze |J - 1| < 0,005 przy t 36 300 z 40 028).
+ H879w TAK  8/8: wodor F = 0, F = 1, p-Ps, o-Ps po 2/2 (wodor n = 1 wychwycony przy t 28 100, J 1,00248, dryf 2,8e-4).
+ H879e NIE  4/8: n = 2 TRZYMA i LOCK 4/4; n = 1 TRZYMA 4/4 bez LOCK (wodor J 1,0125 / 1,0123; o-Ps 1,01345; p-Ps 1,00074, dryf 5,7e-3).
+ H879r NIE  n = 1 SPADA 0/4 -- wszystkie TRZYMA (L_k / L0: F = 0 1,009, F = 1 1,010, p-Ps 0,955, o-Ps 1,053) mimo q = 38; n = 2 TRZYMA 4/4,
+            LOCK 1/4 (p-Ps; wodor J 2,0066, o-Ps 2,0099).
+ Klasy: 34/34 TRZYMA (zaden SPADA, zaden POSREDNIE).
+DECYZJA wg preregu: H879o NIE przy H879c, H879g TAK -> formalnie galaz "sprzecznosc wewnetrzna".  Zob. POST HOC (1)-(2): NIE w H879o
+  pochodzi z wychwytu ucietego koncem biegu (6 000 obiegow) i z definicji LOCK na J orbitalnym, nie z rozpadu poziomu -- regula
+  wymagala LOCK w ustalonym czasie, tego nie dostarczono; wniosek "poziomy nietrwale" nie jest poparty zadnym biegiem (34/34 TRZYMA).
+POST HOC (po wynikach; ana879b.py -> out/ana879b.txt; ana879b.py pisany 05:45 przed wynikami dogrywki, sekcja (5) dopisana 06:13 po nich):
+ (1) Na fazie calkowitej J_phi (ta sama definicja LOCK): O n = 1 2/4 (wodor jak wyzej, J_phi 1,0026), O n = 2 4/4, W 8/8, E n = 1 1/4
+     (o-Ps), E n = 2 4/4, R n = 1 3/4 (wodor F = 0, F = 1, o-Ps; p-Ps J_phi 1,0088 w toku), R n = 2 4/4.  Uwaga: R wodor n = 1 i o-Ps
+     startuja przy J_phi = 1,02 - spin / 2 pi = 0,998 / 0,987 -- blisko blokady przypadkiem (przesuniecie spinu przy C 10).
+ (2) Dogrywka runs/posthoc.sh -> out/runs_ph/ (poza zbiorem preregu, 05:45-06:13, 7 biegow, 0 FAIL, 0 OOM):
+     XL_O_H1_F0 / F1 (1,2e5): J_phi 1,000000, dryf 0 -- LOCK; XL_E_H1_F0 / F1 (1,2e5): J_phi 1,000000, LOCK, L_k / L0 0,966;
+     XL_R_P1_pPs (2e5): J_phi 1,000001, LOCK (wychwyt t 85 500), L_k / L0 0,919.  Wszystkie biegi bez LOCK w 879 byly ucietym wychwytem.
+     Z dogrywka: LOCK_phi 31/33 biegow z kappa != 0; bez LOCK tylko E_P1_pPs (J_phi 1,0007, w toku) i D (kopia siatkowa E_H1_F0) -- nie przedluzane.
+ (3) Czas wychwytu rosnie z w / a: wodor n = 1 -- t ~ 26 000 (w / a 1,73), 33 700 (1,92) wobec 5 400-10 300 przy w 0,5-1,6 w 874;
+     n = 2 (w / a 0,44-0,49) 6 900-17 200 jak 874.  Pozytonium n = 1 (ta sama w / a) 11 700-23 100 -- szybciej niz wodor
+     (kappa ~ 1 / mu).
+ (4) Brak spadku przy w > a: n = 1 e 0,95 przy q 38 (w / a 1,92) TRZYMA we wszystkich kanalach, a w 873/874 ta sama orbita spadala przy
+     w 0,125-0,25 (q 2,4-5,2).  Spadek nie jest monotoniczny w w: wystepuje, gdy jadro jest szersze niz r_peri, ale wezsze niz orbita;
+     kandydat (z tych danych, nie wynik): spadek przy r_peri << w << a.
+ (5) Skala spinu: XC_O_P1_oPs (C 137) spin / 2 pi 2,001e-5 wobec 3,724e-3 przy C 10 -- stosunek 186,1 (oczekiwany 187,7); J_phi 0,999999,
+     L_k / L0 0,980 -- przy C 137 to samo zachowanie; p-Ps przy C 137 identyczny z C 10 (spin 0).
+ Linie (POST HOC, przyblizenie: E_k(n) z blokad w 2,0 / 4,0; czlon spinu C 10 przeskalowany do C 137 przez E = -mu / (2 J_orb^2) tam,
+  gdzie nie bylo biegu C 137; model bez Lamba, QED i struktury nadsubtelnej z momentow magnetycznych -- kontrola, nie przewidywanie):
+   wodor F = 0: 2 465 959 095,1 MHz = 121,5724 nm = 10,198387 eV; -4,149e-5 = -423,2 ueV od Parthey 2011.
+   wodor F = 1: 2 465 958 582,8 MHz = 121,5724 nm = 10,198385 eV; -4,170e-5 = -425,3 ueV.  F = 1 - F = 0: -512 MHz = -2,12 ueV
+     (pomiar: -(1S hfs 1 420,405751768 MHz, Hellwig 1970 - 2S hfs 177,55683 MHz, Kolachevsky 2009) = -1 242,85 MHz = -5,140 ueV).
+   p-Ps: 1 233 700 180,4 MHz = 243,0027 nm = 5,102174 eV; +7,536e-5 = +384,5 ueV od Fee 1993 (spin 0 dokladnie, bez przeskalowania).
+   o-Ps (n = 1 z C 137): 1 233 636 312,4 MHz = 243,0153 nm = 5,101910 eV; +2,359e-5 = +120,3 ueV.  o-Ps - p-Ps -63 868 MHz = -264,1 ueV
+     (porownanie z pomiarem wymaga 2S hfs pozytonium -- nie podane tutaj).
+   Surowe linie przy C 10 (ana879.txt / ana879b.txt (5)): wodor -6,39e-3, o-Ps -9,49e-3 -- artefakt c = 10 w fazie spinu.

@@ -1,0 +1,9 @@
+Audit 879 -- provenance.
+prereg879.txt   2026-11-29 04:19:38 (before scripts and runs); UZUPELNIENIE 1 06:15 (after runs).
+Program         ../section-878/local878.cpp unchanged (CLOCK 3, OMEGA 0, MODE 0, default C 10); no new code.
+runs/jobs879.py, runs/all.sh   34 prereg runs (O, W, E, R arms x n = 1, 2 x F = 0, F = 1, p-Ps, o-Ps; K, D).
+runs/posthoc.sh POST HOC: 5 longer runs (XL_) for censored captures, 2 C 137 spin-scale controls (XC_) -> out/runs_ph/.
+ana879.py       prereg verdicts + report -> out/ana879.txt (written after launch, before results).
+ana879b.py      POST HOC: lock on total phase J_phi, XL/XC runs, spin scale, lines -> out/ana879b.txt (section (5) added after XL results).
+out/runs879.log, out/runs879_ph.log  run logs.  runs/runs879.tar.xz  raw outputs (out/runs/, out/runs_ph/ *.txt, *.err).
+Engine untouched.  Base tree e1619ee0.  Build: g++ -O3 -march=native -std=c++17; LC_ALL=C.

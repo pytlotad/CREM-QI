@@ -13691,3 +13691,26 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      i H878p jej nie uwzglednialy.
 878c. DALEJ.  Pole z wlasna dynamika (stan stacjonarny o ostrej energii zamiast kubelkow), szerokie pierscienie w ~ 2 a blokady (873/874),
      problem startu emisji spontanicznej z czystego n = 2.
+
+879. BLOKADY n = 1, 2 PRZY SZEROKIM POLU w ~ 1,8-2 (PROGRAM ../section-878/local878.cpp BEZ ZMIAN, S3, OMEGA 0; SILNIK NIETKNIETY;
+     2026-11-29) -- ZADEN Z 34 BIEGOW NIE SPADA; BLOKADY ZOSTAJA, WYCHWYT WOLNIEJSZY; WG PREREGU GLOWNA NIE (WYCHWYT UCIETY).
+     Polecenie autora: "Zrobmy 879: blokady przy szerokim polu w ~ 1,8-2".  Pytanie z 878: czy przy w, ktore daje tempo linii rzedu QM,
+     poziomy n = 1, 2 trwaja.  Wodor w 2,0 / 1,8, pozytonium ta sama skala w / a_1 (4,0 / 3,6); kolowe (O, W), e 0,85 (E), e 0,95 (R);
+     n = 1, 2; F = 0, F = 1, p-Ps, o-Ps; kontrole K (kappa 0), D (dx / 2).  34 biegi + 7 POST HOC.  Dane: audits/data/section-879/
+     (prereg879.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana879.txt, out/ana879b.txt, runs/runs879.tar.xz).
+879a. WYNIKI WG PREREGU.  H879c TAK (L, A, E < 3e-8).  H879g TAK (|dJ| 4,4e-7).  H879o NIE (GLOWNA, 6/8: p-Ps 2/2, o-Ps 2/2, wodor n = 2
+     F = 0 / F = 1 LOCK; wodor n = 1 F = 0 / F = 1 TRZYMA 0,985, bez LOCK -- wychwyt w toku, pierwsze |J - 1| < 0,005 przy t 36 300 z
+     40 028).  H879w TAK (8/8).  H879e NIE (4/8: n = 2 4/4; n = 1 TRZYMA bez LOCK).  H879r NIE (n = 1 przy q 38 SPADA 0/4 -- wszystkie
+     TRZYMA; n = 2 LOCK 1/4).  Klasy 34/34 TRZYMA.  DECYZJA formalnie: galaz "sprzecznosc wewnetrzna"; zaden bieg jej jednak nie
+     popiera (poziom nie rozpada sie nigdzie) -- regula wymagala LOCK w ustalonym czasie.
+879b. POST HOC.  (1) Biegi przy domyslnym C 10: faza spinu Thomasa-BMT ~188 x za duza; zegar S3 ja zawiera, wiec blokada jest na fazie
+     calkowitej J_phi = J - (MS1 Phi1 + MS2 Phi2) / 2 pi (spin / 2 pi na obieg 0,0025-0,033; p-Ps 0), a LOCK preregu mierzyl J orbitalne.
+     Na J_phi: O 6/8, W 8/8, E 5/8, R 7/8.  (2) Dogrywka (1,2e5 / 2e5): wodor n = 1 kolowe i e 0,85, p-Ps e 0,95 -- J_phi 1,000000, LOCK;
+     razem LOCK_phi 31/33 biegow z kappa != 0 (bez LOCK tylko dwa nieprzedluzane w toku).  (3) Wychwyt wodoru n = 1: t ~ 26 000 (w / a 1,73),
+     33 700 (1,92) wobec 5 400-10 300 w 874; n = 2 bez zmian.  (4) Brak spadku przy w > a: n = 1 e 0,95 trzyma przy q 38, a spadala przy
+     w 0,125-0,25 -- kandydat: spadek tylko przy r_peri << w << a.  (5) C 137 (XC): spin / 2 pi 2,0e-5 (stosunek 186,1, oczekiwany 187,7),
+     to samo zachowanie.  Linie (przyblizenie, spin przeskalowany do C 137): wodor F = 0 2 465 959 095,1 MHz = 121,5724 nm = 10,198387 eV
+     (-4,15e-5 = -423,2 ueV od Parthey 2011), F = 1 -425,3 ueV, F = 1 - F = 0 -512 MHz (pomiar hfs 1S - 2S: -1 242,85 MHz); p-Ps
+     1 233 700 180,4 MHz = 243,0027 nm = 5,102174 eV (+7,54e-5 = +384,5 ueV od Fee 1993); o-Ps +2,36e-5 = +120,3 ueV.
+879c. DALEJ.  Prospektywne potwierdzenie z definicja LOCK na J_phi, C 137 i czasem >= 4 x wychwytu; potem start emisji spontanicznej
+     z czystego n = 2 przy w ~ 1,8 (pole o ostrej energii zamiast kubelkow 878).

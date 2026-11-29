@@ -13790,3 +13790,24 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      POST HOC: a_1 w czystej blokadzie n = 2 ma stala podloge (1,2e-4 wodor, 4,9e-4 Ps; zrodlo nieustalone) -- przy f 1e4 / 2e4 daje moc
      ~5 / ~35 P_QM i wyciaga czastke z n = 2 (stad H883n NIE; artefakt pomiaru wag, nie dudnienie); po skoku a_1 nie rosnie ponad podloge.
 883c. DALEJ.  Zrodlo dwoch pierscieni naraz (stan mieszany zapisany w polu) albo zwrot energii z konta pola; podloga a_1 do wyjasnienia.
+
+884. PODLOGA a_1 I ZWROT ENERGII Z POLA (OFFLINE local884.cpp = local883 + GRET: konto pola traci 2 Gamma E_f, 1 do promieniowania,
+     2 do czastki; S3, OMEGA 0, C 137; SILNIK NIETKNIETY; 2026-11-29) -- GLOWNA A TAK (PODLOGA = LORENTZ PAMIECI POLA), GLOWNA B NIE (16/20).
+     Polecenie autora: "Zrobmy 884: podloga a_1 i zwrot energii z pola".  Rachunek: |c_m| = a A_m(a) g / |i (J - m) + Gamma T_J / 2 pi| --
+     wagi pola sa krzywymi Lorentza w J (szerokosc Gamma T / 2 pi), a_1 przy J = 2 to ogon.  F (Gamma 5e-4 / 2e-3, W/DX 8), L (skok
+     delta 0,01 / 0,05 / 0,2 bez oporu), R1 (GRET 1, prawo 882, f wodor 300 / 1000 / 3000, Ps 600 / 2000 / 6000), R2 (GRET 2, f 1000 / 3000,
+     2000 / 6000); wodor F = 0, F = 1, p-Ps, o-Ps.  44 biegi + 3 kontrole.  Dane: audits/data/section-884/ (prereg884.txt z UZUPELNIENIEM 1,
+     PROVENANCE.txt, out/ana884.txt, runs/runs884.tar.xz).
+884a. WYNIKI WG PREREGU.  H884c TAK.  H884f TAK (GLOWNA A, 12/12: a_1 / wzor 0,9975-0,9985, a_2 / wzor 1,0000).  H884g TAK (Gamma^2:
+     3,9756 / 3,9742 wodor, 3,9468 / 3,9473 Ps).  H884x TAK (DX 1,0003 / 1,0001).  H884l TAK (a_1 0,9971-0,9990, a_2 1,0000-1,0042).
+     H884r NIE (GLOWNA B, 16/20: R1 12/12 foton = |dE| do 3e-8; R2 f 3000 / 6000 4/4, f 1000 / 2000 0/4 -- 1 - phi 1,2-1,7e-3, zejscie
+     niezakonczone, energia krazy pole -> czastka -> pole).  H884k TAK (bilans <= 3e-8).  H884t TAK (t_half / logistyka 0,9993-1,0008).
+     DECYZJA: podloga a_1 to szerokosc linii pamieci pola, nie artefakt; zwrot do promieniowania zamyka bilans, zwrot do czastki nie
+     (w czasie biegu).
+884b. RAPORT.  POST HOC GLOWNE: przy GRET 1 blokada n = 1 przesunieta -- J_k 0,99974 (wodor), 0,99967 (Ps), niezaleznie od f (konto puste,
+     obcinanie dodatniej pracy prowadzenia stale; hipoteza).  Linia R1: wodor F = 0 2 467 682 630,5 MHz = 121,4874 nm = 10,205515 eV,
+     +6,574e-4 = +6704,8 ueV od Parthey 2011 (882: -4,2e-5); F = 1 - F = 0 -511,0 MHz (pomiar -1242,85; 0,411); p-Ps 242,7865 nm =
+     5,106718 eV, +9,660e-4 = +4928,3 ueV od Fee 1993; o-Ps 242,7990 nm, +9,144e-4 = +4665,1 ueV.  Przeplyw przez pole L / |dE| jak u
+     882 / 883 (+3-9 %), teraz oddany fotonowi.  Bez konta pola (L) czastka po skoku nie stoi: delta 0,01 wraca na n = 2.
+884c. DALEJ.  Wyjasnic przesuniecie blokady n = 1 przy pustym koncie (zwrot tylko nadwyzki / konto wzgledem sredniej z obiegu); R2 dluzej;
+     potem zrodlo dwoch pierscieni.

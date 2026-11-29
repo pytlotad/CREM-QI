@@ -1,0 +1,115 @@
+AUDYT 884 -- PODLOGA a_1 I ZWROT ENERGII Z POLA
+(OFFLINE local884.cpp = ../section-883/local883.cpp + GRET (zwrot energii konta pola z tempem 2 Gamma: 1 do promieniowania, 2 do czastki);
+SILNIK NIETKNIETY).
+PREREG 2026-11-29 17:00 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 884: podloga a_1 i zwrot energii z pola".
+JUZ PRZED PREREGIEM (ujawnione): 883 -- a_1 w czystej blokadzie n = 2 (Gamma 1e-3) wodor 1,226e-4, Ps 4,871e-4, stale w czasie (takze gdy
+  a_2 spada); po skoku na J 1,865 a_1 1,098e-4 (wodor), 4,36e-4 (Ps); a_2 przed oporem 0,9512 / 0,9051.  Prawo 882 (RR=4) z kontem pola:
+  udzial pola u = E_f(koniec) / |dE| wodor 0,018 / 0,033 / 0,058 przy f 3000 / 1000 / 300, Ps 0,026 / 0,045 / 0,078 przy f 6000 / 2000 / 600
+  (b 0,53-0,62).  Wzor (A) ponizej policzony na papierze PO zobaczeniu liczb 883 -- zgodnosc z nimi nie jest testem prospektywnym;
+  prospektywne sa: inne Gamma, inne DX, inne J (skok delta 0,01 i 0,2) oraz cale ramie R.
+RACHUNEK NA PAPIERZE.
+  (A) Podloga a_1 = ogon Lorentza pamieci zanikajacej.  Czastka na kole promienia a (J_phi = J, okres T_J = 2 pi J^3 / mu, s_J = Gamma T_J)
+      pisze gestosc liniowa g; slad sprzed czasu phi / omega ma wage e^{-s_J phi / 2 pi}, faze e^{i J (theta_now - phi - 2 pi k)}.  Suma po
+      obiegach k i calka po phi daja dokladnie
+        |c_m| = a A_m(a) g / |i (J - m) + s_J / 2 pi|,
+      gdzie A_m(R) = < e^{-i m theta} > jadra Gaussa W wokol punktu R (czynnik rozmycia; m = 1: rozklad Rice'a, A_1 = sqrt(pi) / 2 sqrt(2 x)
+      e^{-x} (I_0 + I_1)(x), x = R^2 / 4 W^2).  Kalibracja 883: Z_m = (2 pi a_m A_m(a_m) g / (1 - e^{-s_m}))^2.  Stad
+        a_m(J) = [a A_m(a) / (a_m A_m(a_m))]^2 ((1 - e^{-s_m}) / 2 pi)^2 / ((J - m)^2 + (s_J / 2 pi)^2).
+      To szerokosc linii pamieci: wagi pola sa krzywymi Lorentza w J o szerokosci s_J / 2 pi ~ Gamma T / 2 pi (8e-3 wodor n = 2); a_1 przy
+      J = 2 to ogon tej krzywej w odleglosci 1, nie blad siatki.  Wodor (W 2): A_1(a_1 = 1,0005) 0,3038, A_1(a_2 = 4,0022) 0,8445, czynnik
+      jadra 7,73; a_1(J = 2) = 1,230e-4.  Ps (W 4, ten sam W / a): 4,882e-4.  a_2(J = 2) = ((1 - e^{-s_2}) / s_2)^2 = 0,9510 / 0,9085.
+      Skalowanie: a_1 ~ (1 - e^{-s_1})^2 ~ Gamma^2; DX nie wchodzi (siatka tylko probkuje).
+      Przewidywania liczbowe (wodor; Ps przez ten sam W / a i swoje s): Gamma 5e-4: a_1 3,08e-5, a_2 0,9752 (Ps 1,228e-4, 0,9512);
+      Gamma 2e-3: a_1 4,89e-4, a_2 0,9050 (Ps 1,929e-3, 0,8207).  Skok (bez oporu, stary pierscien zanika jak e^{-2 Gamma t}): delta 0,01
+      (J 1,970659) a_1 1,20e-4, a_2 ~ 0,05-0,06; delta 0,05 (1,865010) a_1 1,104e-4, a_2 ~ 2e-3; delta 0,2 (1,581139) a_1 8,59e-5,
+      a_2 ~ 5e-5.  Wartosci regul licza sie wzorem (A) w ana884.py (A_m kwadratura 2D jadra, J_k i promien (rmin + rmax) / 2 z biegu).
+  (B) Zwrot energii z pola.  882/883: konto E_f rosnie (pole pobiera u |dE|, u ~ f^-0,6 -> przy f -> 1 u > 1, niefizyczne).  Pole zanika
+      z tempem Gamma (amplituda), wiec energia w nim zgromadzona powinna odplywac z tempem 2 Gamma:
+        dE_f / dt = -w - 2 Gamma E_f   (E_f > 0),   L = calka 2 Gamma E_f dt.
+      GRET=1: L idzie do promieniowania (doliczane do fotonu).  GRET=2: L wraca do czastki (moc oporu P - 2 Gamma E_f wzdluz v_rel; foton =
+      sama moc P).  W obu: foton = -Wrr + L = |dE| - E_f(koniec) (tozsamosc bilansu).  Po przejsciu doplyw ustaje, E_f gasnie w ~1 / 2 Gamma =
+      500 j.a. -> udzial fotonu 1 - E_f(koniec) / |dE| -> 1 przy kazdym f (u przestaje rosnac jak f^-b).  E_f quasi-stacjonarne ~ q / 2 Gamma
+      (q -- doplyw); przy pustym koncie obcinanie czesciej -> pole oddaje czastce mniej, netto pobiera nieco wiecej: tempo zejscia moze byc
+      szybsze niz logistyka o rzad u (kilka %).  Blokada n = 1 bez zmian -> linia (z |dE|) jak 882 / 883 w +-35 ueV; teraz foton = |dE|.
+KOD (po tym preregu): local884.cpp = local883.cpp + GRET: po kroku E_f -= (wgr + 2 Gamma max(E_f, 0)) h, L += 2 Gamma max(E_f, 0) h;
+  GRET=2: w pochodnej moc oporu Pd -> Pd - 2 Gamma max(E_f, 0) (E_f z poczatku kroku).  Kolumna L na koncu linii cyklu (GRET > 0).  GRET=0:
+  wydruk identyczny z local883 (kontrola bajtowa).
+BIEGI (S3: CLOCK 3, OMEGA 0, MODE 0, C 137, kappa domyslne -0,2 Gamma^2 / mu; wodor W 2,0, Ps W 4,0, W / DX = 5; start kolowy N0 2,02;
+  RCUT 0,3 / 0,6; kanaly wodor F = 0, F = 1, p-Ps, o-Ps; xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  C : kontrola bajtowa local884 (GRET 0) wobec local883: RR=0 wodor N0 2,02 TEND 3000; RR=4 GBAL=1 (PFIX 5,68e-5 TDRAG 1000 TJ 1000 NJ
+      1,865010 TEND 3000); RR=5 GBAL=1 PFIX 5,68e-5 TDRAG 1000 TEND 3000 (3 pary).
+  F : RR=5, PFIX 0, GBAL 0, bez skoku: Gamma 5e-4 (TEND 6e4), 2e-3 (TEND 3e4) x 4 kanaly (8); W / DX = 8, Gamma 1e-3, TEND 3e4 x 4 (4).
+      Dla Gamma 1e-3, W / DX = 5 odniesienie: 883 (12 biegow Z, J przed oporem).
+  L : RR=5, PFIX 0, GBAL 0, skok TJ 3e4 na N_J 1,970659 / 1,865010 / 1,581139 (delta 0,01 / 0,05 / 0,2), Gamma 1e-3, TEND 1e5 x 4 (12).
+  R1: RR=4 (prawo 882) GBAL 1 GRET 1, TDRAG 3e4, skok delta 0,05; wodor f 300 / 1000 / 3000, Ps f 600 / 2000 / 6000 x 4 kanaly; TEND 5e5 /
+      2e5 / 1,2e5 (12).
+  R2: jak R1, GRET 2, f wodor 1000 / 3000, Ps 2000 / 6000 (8).
+  Razem 44 + 3 pary kontrolne.
+DEFINICJE.  a_1, a_2 zmierzone = srednia z ostatnich 20 % cykli (F, L).  Klasy jak 883 (PRZEJSCIE |J_k - 1| < 0,005 i |dryf| < 0,002).
+  Foton = -sum Wrr + L (okno od TDRAG); udzial fotonu phi = foton / |dE|.  t_half: pierwszy cykl z p_2 < 1/2, logistyka jak 882.
+REGULY.
+ H884c  C: identycznosc bajt w bajt 3/3.  Przewidywanie: TAK.
+ H884f (GLOWNA A)  F: a_1 zmierzone / wzor (A) w [0,97; 1,03] i a_2 / wzor w [0,98; 1,02], 12/12.  Przewidywanie: TAK.
+ H884g  F: a_1(2e-3) / a_1(1e-3, 883) i a_1(1e-3, 883) / a_1(5e-4) w +-3 % od ilorazow wzoru (A) (~3,97 / 3,99 wodor), 4/4 kanaly.
+        Przewidywanie: TAK.
+ H884x  F: a_1(W / DX 8) / a_1(W / DX 5, 883) w [0,98; 1,02], 4/4.  Przewidywanie: TAK.
+ H884l  L: a_1 / wzor w [0,97; 1,03] 12/12 i a_2 / wzor w [0,9; 1,1] dla delta 0,01 i 0,05 (8/8).  Przewidywanie: TAK.
+ H884r (GLOWNA B)  R1 i R2: PRZEJSCIE i 1 - phi < 1e-3, 20/20.  Przewidywanie: TAK.
+ H884k  R: |dE - (Wg + Wrr)| / |dE| < 1e-4 (bilans czastki), 20/20.  Przewidywanie: TAK.
+ H884t  R: t_half / logistyka w [0,9; 1,05], 20/20 (raport wartosci).  Przewidywanie: TAK.
+DECYZJA.  H884f, H884g, H884l TAK -> podloga a_1 to szerokosc linii pamieci pola (Lorentz w J, szerokosc Gamma T / 2 pi), nie artefakt;
+  przy f ~ 1 jej moc ~ 4 a_1 a_2 P_QM ~ 5e-4 P_QM (pomijalna); dudnienie wymaga wagi a_1 ~ a_2 -- pole z jedna czastka jej nie da (883).
+  H884f NIE -> wzor bledny, podloga niewyjasniona.  H884r TAK -> zwrot 2 Gamma E_f usuwa utrate energii fotonu do pola przy kazdym f;
+  linia z prawa 882 ma wtedy pelna energie przejscia; nastepny krok: zrodlo dwoch pierscieni.  H884r NIE -> zwrot psuje przejscie
+  (raport: ktory GRET).  H884c NIE -> wyniki niewazne.
+RAPORT.  Per bieg: kanal, Gamma, DX, J_k, promien, a_1, a_2 zmierzone i ze wzoru; R: klasa, J_k, dryf, t_half / logistyka, E_f(koniec),
+  L / |dE|, phi, porownanie u z 882 / 883; linia z fotonu w MHz, nm, eV wobec 1S-2S (Parthey 2011, Fee 1993) i ueV.
+LIMITS.  Wzor (A) zaklada kolo i stala gestosc zapisu; jadro bez obciecia 3 W (program obcina -- ~1 %); opoznienie TAUEX zmienia tylko faze.
+  Zwrot 2 Gamma E_f to prawo przyjete (tempo z zaniku pola), widmo zwracanej energii nieokreslone (OMEGA 0).  f >= 300 to skrocenie czasu.
+  Plaszczyzna, MODE 0.
+UJAWNIENIE.  local884.cpp, runs/jobs884.py, runs/all.sh, ana884.py pisane po tym preregu; drzewo d55bec73.
+
+UZUPELNIENIE 1 (2026-11-29 20:00, po biegach; wyniki z out/ana884.txt).
+CZASY.  prereg 17:00 (stat); local884.cpp 17:01; runs/jobs884.py, runs/all.sh 17:01; start biegow 17:02:13; ana884.py 17:03 (po starcie,
+  przed wynikami); ALLDONE 19:57:43.  OOM od 17:00: 0; pliki .err puste.
+ODSTEPSTWA (ujawnione).  (1) Przed startem test kodu 3000 j.a. (RR=4 GBAL=1 GRET=1 / 2, TDRAG 1000): tylko sprawdzenie kolumny Lret; niczego
+  nie strojono.  (2) Blad arytmetyki w preregu: a_2(J = 2) Ps przy Gamma 1e-3 = 0,9052 (nie 0,9085); reguly licza wzor (A) w ana884.py
+  -- bez wplywu.  (3) Biegi F i L z GBAL 0 nie maja naglowka '# 882' (ana go tam nie uzywa).  (4) Ogolnie w L skok bez oporu i bez konta
+  pola: J po skoku nie stoi na N_J (patrz POST HOC (1)); wzor liczony przy zmierzonym J -- zgodnie z preregiem.
+WERDYKTY.
+ H884c  TAK (C1, C2, C3 IDENT).
+ H884f (GLOWNA A)  TAK 12/12: a_1 zmierzone / wzor 0,9975-0,9985, a_2 / wzor 1,0000 (wodor F=0 / F=1: Gamma 5e-4 a_1 3,073e-5 / 3,081e-5,
+        2e-3 4,873e-4 / 4,882e-4, W/DX 8 1,2261e-4 / 1,2283e-4; p-Ps / o-Ps: 1,2253e-4 / 1,2277e-4, 1,9226e-3 / 1,9260e-3, 4,872e-4 /
+        4,879e-4).  Odniesienie 883 (Gamma 1e-3, W/DX 5): 0,9979 (wodor), 0,9984 (Ps).
+ H884g  TAK 4/4: a_1(2e-3)/a_1(1e-3) wodor 3,9756 (wzor 3,9742), Ps 3,9468 / 3,9467 (3,9473); a_1(1e-3)/a_1(5e-4) wodor 3,9888 (3,9873),
+        Ps 3,9757 (3,9742).
+ H884x  TAK 4/4: a_1(W/DX 8) / a_1(W/DX 5) wodor 1,0003, Ps 1,0001.
+ H884l  TAK: a_1 / wzor 0,9971-0,9990 (12/12); a_2 / wzor 1,0000-1,0042 (delta 0,01 i 0,05, 8/8); delta 0,2 a_2 3,999e-5 / 3,999e-5
+        (wodor), 1,540e-4 / 1,540e-4 (Ps).
+ H884r (GLOWNA B)  NIE (16/20).  R1 (GRET 1) 12/12 PRZEJSCIE, 1 - phi |..| <= 3,4e-8; R2 (GRET 2) f 3000 / 6000 4/4 (1 - phi 1,9e-4 wodor,
+        7,2e-5 p-Ps, 1,7e-5 o-Ps), ale f 1000 / 2000 0/4: 1 - phi 1,73e-3 (wodor F=0, F=1), 1,19e-3 (p-Ps), 1,16e-3 (o-Ps) -- klasa
+        PRZEJSCIE, lecz zejscie niezakonczone: J_k 1,00051 / 1,00068 / 1,00066, dryf -8,7e-4 / -9,3e-4, E_f(koniec) 6,2e-4 / 2,1e-4;
+        energia krazy pole -> czastka -> pole (L / |dE| 0,25 wodor, 0,28 Ps wobec 0,034 / 0,046 w R1).
+ H884k  TAK 20/20 (bilans <= 3,0e-8).
+ H884t  TAK 20/20: t_half / logistyka 0,9993-1,0008.
+ Udzial pola (R1, przeplyw L / |dE|): wodor 0,0585 / 0,0340 / 0,0199 (f 300 / 1000 / 3000; u 882/883 0,0576 / 0,0331 / 0,0183), p-Ps
+  0,0786 / 0,0464 / 0,0271, o-Ps 0,0786 / 0,0464 / 0,0271 -- pole pobiera tyle co wczesniej (+3-9 %), ale teraz oddaje to fotonowi.
+LINIE.  R1 (z blokad; foton + skok to samo do 0,3 ueV): wodor F=0 f 300 2 467 682 630,5 MHz = 121,4874 nm = 10,205515 eV, wobec Parthey
+  2011 +6,574e-4 = +6704,8 ueV (f 1000 +6671,3, f 3000 +6575,4); F=1 f 300 2 467 682 119,5 MHz, +6702,7 ueV; F=1 - F=0 -511,0 MHz (pomiar
+  -1242,85; 0,411).  p-Ps f 600 1 234 798 871,6 MHz = 242,7865 nm = 5,106718 eV, wobec Fee 1993 +9,660e-4 = +4928,3 ueV; o-Ps
+  1 234 735 236,0 MHz = 242,7990 nm = 5,106455 eV, +9,144e-4 = +4665,1 ueV.  (882 / 883: wodor -4,2e-5, p-Ps +6,8e-5.)
+  R2 f 3000 / 6000: wodor F=0 2 465 574 309,4 MHz = 121,5913 nm = 10,196796 eV, -1,975e-4 = -2014,5 ueV; p-Ps 1 233 536 107,5 MHz =
+  243,0350 nm = 5,101495 eV, -5,76e-5 = -294,1 ueV; o-Ps -296,3 ueV (zejscie niezakonczone -- nie linia koncowa).
+POST HOC (nie reguly).  (1) Bez konta pola (GBAL 0) po skoku czastka nie stoi: delta 0,01 wraca do blokady n = 2 (J 2,000003), delta 0,05
+  dryfuje w gore (wodor 1,8650 -> 1,8799, Ps -> 1,8975), delta 0,2 prawie stoi (1,5823) -- prowadzenie z darmowa energia ciagnie do n = 2
+  (jak 881); z kontem (883) czastka stoi.  (2) GLOWNE ZNALEZISKO: przy GRET 1 blokada n = 1 jest przesunieta: J_k 0,999738-0,999742
+  (wodor), 0,999665-0,999669 (Ps) zamiast 1,000000 (882), niezaleznie od f, bez dryfu (<= 3e-9).  Po przejsciu konto jest puste
+  (E_f ~ -1e-9), wiec obcinanie dodatniej pracy prowadzenia dziala stale; hipoteza (niesprawdzona): jednostronne prowadzenie przesuwa
+  punkt blokady w dol.  Skutek: energia n = 1 nizsza o ~7e-4 wzgl., linia +6,6e-4 (wodor) / +9,7e-4 (Ps) -- 16 / 14 razy dalej od pomiaru
+  niz 882.  (3) R2: zwrot do czastki tworzy obieg energii (pole oddaje, opor wypromieniowuje, prowadzenie znow pobiera), zejscie wolnieje
+  w ogonie; TEND 2e5 za krotki przy f 1000 / 2000 -- to blad planowania (przewidywano szybkie zgasniecie E_f), nie wynik o koncu.
+DECYZJA (wg preregu).  H884f, H884g, H884l TAK -> podloga a_1 to szerokosc linii pamieci pola (Lorentz w J, szerokosc Gamma T / 2 pi),
+  nie artefakt; przy f ~ 1 moc ~ 5e-4 P_QM (pomijalna).  H884r NIE (R2 f 1000 / 2000): zwrot do czastki nie zamyka bilansu w czasie biegu;
+  zwrot do promieniowania (R1) zamyka go (foton = |dE| do 1e-8), ale przesuwa blokade n = 1 (POST HOC (2)).  Dalej: wyjasnic przesuniecie
+  blokady przy pustym koncie (np. zwrot tylko z nadwyzki ponad stan blokady albo konto liczone wzgledem sredniej z obiegu), dopiero potem
+  zrodlo dwoch pierscieni.

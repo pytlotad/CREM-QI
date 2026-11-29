@@ -1,0 +1,8 @@
+AUDYT 884 -- PROVENANCE
+Drzewo bazowe: d55bec73 (audyt 883).  Silnik nietkniety.
+Pliki: prereg884.txt (17:00, UZUPELNIENIE 1 20:00), local884.cpp (= ../section-883/local883.cpp + GRET: konto pola traci 2 GAM E_f
+  (E_f > 0) od TDRAG; GRET=1 do promieniowania (kolumna Lret), GRET=2 do czastki (moc oporu P - 2 GAM E_f); GRET=0 wydruk identyczny z
+  local883), runs/jobs884.py (44 biegi: F 12, L 12, R1 12, R2 8), runs/all.sh (kompilacja local884 + local883, 3 kontrole bajtowe,
+  xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana884.py (werdykty + raport; odniesienie Gamma 1e-3 z ../section-883/runs/runs883.tar.xz).
+Biegi: 17:02:13 - 19:57:43, wyniki w runs/runs884.tar.xz (out/runs: *.txt, *.err, C1-C3 obu programow); analiza out/ana884.txt.
+Kompilacja: g++ -O3 -march=native -std=c++17, binaria w scratchpadzie s884 (usuniete).

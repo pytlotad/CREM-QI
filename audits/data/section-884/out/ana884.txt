@@ -1,0 +1,106 @@
+kontrola A_1: wodor A_1(4,0022; W 2) 0.84450 (papier 0,8445), A_1(1,0005) 0.30399 (0,3038)
+H884c (kontrola bajtowa: ['C1 IDENT', 'C2 IDENT', 'C3 IDENT']): TAK
+=== odniesienie 883 (Gamma 1e-3, W/DX 5, Z przed oporem) ===
+  F0   : J 2.000003 a 4.00220  a1 1.2257e-04 / wzor 1.2283e-04 = 0.9979  a2 0.9512 / 0.9512 = 1.0000
+  F1   : J 2.000003 a 4.00220  a1 1.2257e-04 / wzor 1.2283e-04 = 0.9979  a2 0.9511 / 0.9512 = 1.0000
+  p-Ps : J 2.000011 a 8.00008  a1 4.8714e-04 / wzor 4.8793e-04 = 0.9984  a2 0.9051 / 0.9051 = 1.0000
+  o-Ps : J 2.000011 a 8.00012  a1 4.8715e-04 / wzor 4.8794e-04 = 0.9984  a2 0.9051 / 0.9051 = 1.0000
+=== F (bez oporu, bez skoku) ===
+  F_H_F0_dx8     F0    Gamma 1.0e-03 DX 0.250  J 2.000003 a 4.00220  a1 1.2261e-04 / wzor 1.2283e-04 = 0.9982  a2 0.9512 / 0.9512 = 1.0000 T
+  F_H_F0_g05     F0    Gamma 5.0e-04 DX 0.400  J 2.000002 a 4.00220  a1 3.0729e-05 / wzor 3.0806e-05 = 0.9975  a2 0.9752 / 0.9752 = 1.0000 T
+  F_H_F0_g20     F0    Gamma 2.0e-03 DX 0.400  J 2.000012 a 4.00223  a1 4.8731e-04 / wzor 4.8817e-04 = 0.9982  a2 0.9051 / 0.9051 = 1.0000 T
+  F_H_F1_dx8     F1    Gamma 1.0e-03 DX 0.250  J 2.000003 a 4.00220  a1 1.2261e-04 / wzor 1.2283e-04 = 0.9982  a2 0.9512 / 0.9512 = 1.0000 T
+  F_H_F1_g05     F1    Gamma 5.0e-04 DX 0.400  J 2.000002 a 4.00220  a1 3.0729e-05 / wzor 3.0806e-05 = 0.9975  a2 0.9752 / 0.9752 = 1.0000 T
+  F_H_F1_g20     F1    Gamma 2.0e-03 DX 0.400  J 2.000012 a 4.00223  a1 4.8731e-04 / wzor 4.8817e-04 = 0.9982  a2 0.9051 / 0.9051 = 1.0000 T
+  F_P_pPs_dx8    p-Ps  Gamma 1.0e-03 DX 0.500  J 2.000011 a 8.00008  a1 4.8720e-04 / wzor 4.8793e-04 = 0.9985  a2 0.9051 / 0.9051 = 1.0000 T
+  F_P_pPs_g05    p-Ps  Gamma 5.0e-04 DX 0.800  J 2.000003 a 8.00002  a1 1.2253e-04 / wzor 1.2277e-04 = 0.9980  a2 0.9512 / 0.9512 = 1.0000 T
+  F_P_pPs_g20    p-Ps  Gamma 2.0e-03 DX 0.800  J 2.000048 a 8.00036  a1 1.9226e-03 / wzor 1.9260e-03 = 0.9982  a2 0.8207 / 0.8207 = 1.0000 T
+  F_P_oPs_dx8    o-Ps  Gamma 1.0e-03 DX 0.500  J 2.000011 a 8.00012  a1 4.8721e-04 / wzor 4.8794e-04 = 0.9985  a2 0.9051 / 0.9051 = 1.0000 T
+  F_P_oPs_g05    o-Ps  Gamma 5.0e-04 DX 0.800  J 2.000003 a 8.00006  a1 1.2253e-04 / wzor 1.2277e-04 = 0.9980  a2 0.9512 / 0.9512 = 1.0000 T
+  F_P_oPs_g20    o-Ps  Gamma 2.0e-03 DX 0.800  J 2.000048 a 8.00040  a1 1.9226e-03 / wzor 1.9260e-03 = 0.9982  a2 0.8207 / 0.8207 = 1.0000 T
+H884f (GLOWNA A; 12/12): TAK
+  F0   : a1(2e-3)/a1(1e-3) 3.9756 (wzor 3.9742)  a1(1e-3)/a1(5e-4) 3.9888 (wzor 3.9873) T  |  a1(DX 8)/a1(DX 5) 1.0003 T
+  F1   : a1(2e-3)/a1(1e-3) 3.9756 (wzor 3.9742)  a1(1e-3)/a1(5e-4) 3.9888 (wzor 3.9873) T  |  a1(DX 8)/a1(DX 5) 1.0003 T
+  p-Ps : a1(2e-3)/a1(1e-3) 3.9468 (wzor 3.9473)  a1(1e-3)/a1(5e-4) 3.9757 (wzor 3.9742) T  |  a1(DX 8)/a1(DX 5) 1.0001 T
+  o-Ps : a1(2e-3)/a1(1e-3) 3.9467 (wzor 3.9473)  a1(1e-3)/a1(5e-4) 3.9757 (wzor 3.9742) T  |  a1(DX 8)/a1(DX 5) 1.0001 T
+H884g (skalowanie Gamma, 4/4): TAK
+H884x (DX, 4/4): TAK
+=== L (skok, bez oporu) ===
+  L_H_F0_d01     F0    J 2.000003 a 4.00220  a1 1.2248e-04 / wzor 1.2283e-04 = 0.9972  a2 9.5115e-01 / 9.5116e-01 = 1.0000 T
+  L_H_F0_d05     F0    J 1.879862 a 3.53582  a1 1.1124e-04 / wzor 1.1148e-04 = 0.9978  a2 2.4891e-03 / 2.4873e-03 = 1.0007 T
+  L_H_F0_d20     F0    J 1.582342 a 2.50519  a1 8.5768e-05 / wzor 8.5863e-05 = 0.9989  a2 3.9989e-05 / 3.9987e-05 = 1.0000 T
+  L_H_F1_d01     F1    J 2.000003 a 4.00220  a1 1.2248e-04 / wzor 1.2283e-04 = 0.9972  a2 9.5115e-01 / 9.5116e-01 = 1.0000 T
+  L_H_F1_d05     F1    J 1.879862 a 3.53582  a1 1.1124e-04 / wzor 1.1148e-04 = 0.9978  a2 2.4891e-03 / 2.4873e-03 = 1.0007 T
+  L_H_F1_d20     F1    J 1.582342 a 2.50519  a1 8.5768e-05 / wzor 8.5863e-05 = 0.9989  a2 3.9989e-05 / 3.9987e-05 = 1.0000 T
+  L_P_pPs_d01    p-Ps  J 2.000012 a 8.00008  a1 4.8651e-04 / wzor 4.8793e-04 = 0.9971  a2 9.0513e-01 / 9.0512e-01 = 1.0000 T
+  L_P_pPs_d05    p-Ps  J 1.897540 a 7.20133  a1 4.4834e-04 / wzor 4.4944e-04 = 0.9976  a2 1.3965e-02 / 1.3906e-02 = 1.0042 T
+  L_P_pPs_d20    p-Ps  J 1.583584 a 5.01548  a1 3.4096e-04 / wzor 3.4132e-04 = 0.9990  a2 1.5403e-04 / 1.5405e-04 = 0.9999 T
+  L_P_oPs_d01    o-Ps  J 2.000012 a 8.00012  a1 4.8652e-04 / wzor 4.8794e-04 = 0.9971  a2 9.0514e-01 / 9.0514e-01 = 1.0000 T
+  L_P_oPs_d05    o-Ps  J 1.897533 a 7.20132  a1 4.4834e-04 / wzor 4.4944e-04 = 0.9976  a2 1.3963e-02 / 1.3904e-02 = 1.0042 T
+  L_P_oPs_d20    o-Ps  J 1.583576 a 5.01548  a1 3.4097e-04 / wzor 3.4133e-04 = 0.9989  a2 1.5402e-04 / 1.5404e-04 = 0.9999 T
+H884l (L: a1 12/12, a2 8/8): TAK
+=== R (prawo 882, konto pola ze zwrotem) ===
+  R1_H_F0_f300    GRET 1 F0    f   300  PRZEJSCIE J_k 0.999738 dryf -2.7e-09  dE -3.56295e-01  E_f kon -1.268e-09 max 6.806e-04  L/|dE| 0.0585 (u 882/883 0.0576)  1-phi +1.52e-08  bilans 1.9e-08  t_half/log 0.9994 (161818 / 161918) T
+  R1_H_F0_f1000   GRET 1 F0    f  1000  PRZEJSCIE J_k 0.999739 dryf -1.2e-09  dE -3.56270e-01  E_f kon -1.407e-09 max 6.735e-04  L/|dE| 0.0340 (u 882/883 0.0331)  1-phi -4.12e-09  bilans 4.5e-10  t_half/log 0.9994 (48545 / 48575) T
+  R1_H_F0_f3000   GRET 1 F0    f  3000  PRZEJSCIE J_k 0.999742 dryf -8.7e-10  dE -3.56198e-01  E_f kon -6.884e-10 max 6.536e-04  L/|dE| 0.0199 (u 882/883 0.0183)  1-phi -2.94e-08  bilans 2.7e-08  t_half/log 0.9998 (16189 / 16192) T
+  R1_H_F1_f300    GRET 1 F1    f   300  PRZEJSCIE J_k 0.999738 dryf -2.7e-09  dE -3.56295e-01  E_f kon -5.610e-10 max 6.806e-04  L/|dE| 0.0585 (u 882/883 0.0576)  1-phi +1.84e-08  bilans 1.9e-08  t_half/log 0.9994 (161818 / 161918) T
+  R1_H_F1_f1000   GRET 1 F1    f  1000  PRZEJSCIE J_k 0.999739 dryf -1.2e-09  dE -3.56270e-01  E_f kon -5.660e-10 max 6.735e-04  L/|dE| 0.0340 (u 882/883 0.0331)  1-phi -8.09e-10  bilans 7.8e-10  t_half/log 0.9994 (48545 / 48575) T
+  R1_H_F1_f3000   GRET 1 F1    f  3000  PRZEJSCIE J_k 0.999742 dryf -3.4e-10  dE -3.56197e-01  E_f kon -3.427e-10 max 6.536e-04  L/|dE| 0.0199 (u 882/883 0.0183)  1-phi -2.43e-08  bilans 2.3e-08  t_half/log 0.9998 (16189 / 16192) T
+  R1_P_pPs_f600   GRET 1 p-Ps  f   600  PRZEJSCIE J_k 0.999665 dryf +0.0e+00  dE -1.78289e-01  E_f kon -8.563e-11 max 3.887e-04  L/|dE| 0.0786 (u 882/883 0.0777)  1-phi -1.79e-09  bilans 1.3e-09  t_half/log 0.9993 (161718 / 161832) T
+  R1_P_pPs_f2000  GRET 1 p-Ps  f  2000  PRZEJSCIE J_k 0.999666 dryf -1.1e-16  dE -1.78280e-01  E_f kon -7.580e-10 max 3.840e-04  L/|dE| 0.0464 (u 882/883 0.0454)  1-phi -1.03e-08  bilans 6.1e-09  t_half/log 0.9995 (48526 / 48550) T
+  R1_P_pPs_f6000  GRET 1 p-Ps  f  6000  PRZEJSCIE J_k 0.999669 dryf +0.0e+00  dE -1.78253e-01  E_f kon -3.500e-11 max 3.709e-04  L/|dE| 0.0271 (u 882/883 0.0260)  1-phi -1.77e-08  bilans 1.7e-08  t_half/log 1.0003 (16189 / 16183) T
+  R1_P_oPs_f600   GRET 1 o-Ps  f   600  PRZEJSCIE J_k 0.999665 dryf +0.0e+00  dE -1.78279e-01  E_f kon -1.290e-10 max 3.887e-04  L/|dE| 0.0786 (u 882/883 0.0775)  1-phi -3.48e-09  bilans 2.8e-09  t_half/log 0.9993 (161718 / 161832) T
+  R1_P_oPs_f2000  GRET 1 o-Ps  f  2000  PRZEJSCIE J_k 0.999666 dryf +1.1e-16  dE -1.78270e-01  E_f kon -2.568e-10 max 3.839e-04  L/|dE| 0.0464 (u 882/883 0.0452)  1-phi -1.16e-08  bilans 1.0e-08  t_half/log 0.9995 (48526 / 48550) T
+  R1_P_oPs_f6000  GRET 1 o-Ps  f  6000  PRZEJSCIE J_k 0.999669 dryf +0.0e+00  dE -1.78243e-01  E_f kon -6.722e-10 max 3.707e-04  L/|dE| 0.0271 (u 882/883 0.0249)  1-phi -3.38e-08  bilans 3.0e-08  t_half/log 1.0003 (16189 / 16183) T
+  R2_H_F0_f1000   GRET 2 F0    f  1000  PRZEJSCIE J_k 1.000512 dryf -8.7e-04  dE -3.55670e-01  E_f kon +6.167e-04 max 9.602e-04  L/|dE| 0.2495 (u 882/883 0.0331)  1-phi +1.73e-03  bilans 1.4e-09  t_half/log 1.0001 (48578 / 48575) N
+  R2_H_F0_f3000   GRET 2 F0    f  3000  PRZEJSCIE J_k 1.000058 dryf -8.2e-05  dE -3.55909e-01  E_f kon +6.835e-05 max 8.954e-04  L/|dE| 0.1272 (u 882/883 0.0183)  1-phi +1.92e-04  bilans 2.8e-08  t_half/log 1.0002 (16195 / 16192) T
+  R2_H_F1_f1000   GRET 2 F1    f  1000  PRZEJSCIE J_k 1.000512 dryf -8.7e-04  dE -3.55670e-01  E_f kon +6.167e-04 max 9.602e-04  L/|dE| 0.2495 (u 882/883 0.0331)  1-phi +1.73e-03  bilans 1.5e-10  t_half/log 1.0001 (48578 / 48575) N
+  R2_H_F1_f3000   GRET 2 F1    f  3000  PRZEJSCIE J_k 1.000058 dryf -8.2e-05  dE -3.55909e-01  E_f kon +6.821e-05 max 8.954e-04  L/|dE| 0.1272 (u 882/883 0.0183)  1-phi +1.92e-04  bilans 2.4e-08  t_half/log 1.0002 (16195 / 16192) T
+  R2_P_pPs_f2000  GRET 2 p-Ps  f  2000  PRZEJSCIE J_k 1.000675 dryf -9.3e-04  dE -1.77900e-01  E_f kon +2.125e-04 max 4.874e-04  L/|dE| 0.2808 (u 882/883 0.0454)  1-phi +1.19e-03  bilans 5.7e-09  t_half/log 1.0000 (48548 / 48550) N
+  R2_P_pPs_f6000  GRET 2 p-Ps  f  6000  PRZEJSCIE J_k 1.000048 dryf -9.1e-05  dE -1.78076e-01  E_f kon +1.280e-05 max 4.582e-04  L/|dE| 0.1177 (u 882/883 0.0260)  1-phi +7.19e-05  bilans 1.8e-08  t_half/log 1.0008 (16196 / 16183) T
+  R2_P_oPs_f2000  GRET 2 o-Ps  f  2000  PRZEJSCIE J_k 1.000660 dryf -9.2e-04  dE -1.77898e-01  E_f kon +2.058e-04 max 4.873e-04  L/|dE| 0.2794 (u 882/883 0.0452)  1-phi +1.16e-03  bilans 1.0e-08  t_half/log 1.0000 (48548 / 48550) N
+  R2_P_oPs_f6000  GRET 2 o-Ps  f  6000  PRZEJSCIE J_k 1.000029 dryf -9.2e-05  dE -1.78076e-01  E_f kon +2.935e-06 max 4.578e-04  L/|dE| 0.1139 (u 882/883 0.0249)  1-phi +1.65e-05  bilans 3.0e-08  t_half/log 1.0008 (16196 / 16183) T
+H884r (GLOWNA B; PRZEJSCIE i 1-phi < 1e-3, 20/20): NIE
+H884k (bilans < 1e-4, 20/20): TAK
+H884t (t_half/logistyka [0,9; 1,05], 20/20): TAK
+=== RAPORT: linie (R, PRZEJSCIE) ===
+  R1_H_F0_f300    blokady   : 2,467,682,630.5 MHz = 121.4874 nm = 10.205515 eV; wobec 1S-2S +6.574e-04 = +6704.8 ueV
+  R1_H_F0_f300    foton+skok: 2,467,682,604.0 MHz = 121.4874 nm = 10.205515 eV; wobec 1S-2S +6.574e-04 = +6704.7 ueV
+  R1_H_F0_f1000   blokady   : 2,467,674,515.3 MHz = 121.4878 nm = 10.205482 eV; wobec 1S-2S +6.541e-04 = +6671.3 ueV
+  R1_H_F0_f1000   foton+skok: 2,467,674,528.6 MHz = 121.4878 nm = 10.205482 eV; wobec 1S-2S +6.541e-04 = +6671.3 ueV
+  R1_H_F0_f3000   blokady   : 2,467,651,335.9 MHz = 121.4890 nm = 10.205386 eV; wobec 1S-2S +6.447e-04 = +6575.4 ueV
+  R1_H_F0_f3000   foton+skok: 2,467,651,406.9 MHz = 121.4890 nm = 10.205386 eV; wobec 1S-2S +6.448e-04 = +6575.7 ueV
+  R1_H_F1_f300    blokady   : 2,467,682,119.5 MHz = 121.4875 nm = 10.205513 eV; wobec 1S-2S +6.572e-04 = +6702.7 ueV
+  R1_H_F1_f300    foton+skok: 2,467,682,085.5 MHz = 121.4875 nm = 10.205513 eV; wobec 1S-2S +6.572e-04 = +6702.6 ueV
+  R1_H_F1_f1000   blokady   : 2,467,674,006.4 MHz = 121.4879 nm = 10.205480 eV; wobec 1S-2S +6.539e-04 = +6669.1 ueV
+  R1_H_F1_f1000   foton+skok: 2,467,674,011.7 MHz = 121.4879 nm = 10.205480 eV; wobec 1S-2S +6.539e-04 = +6669.2 ueV
+  R1_H_F1_f3000   blokady   : 2,467,650,827.2 MHz = 121.4890 nm = 10.205384 eV; wobec 1S-2S +6.445e-04 = +6573.3 ueV
+  R1_H_F1_f3000   foton+skok: 2,467,650,886.5 MHz = 121.4890 nm = 10.205384 eV; wobec 1S-2S +6.445e-04 = +6573.5 ueV
+  R1_P_pPs_f600   blokady   : 1,234,798,871.6 MHz = 242.7865 nm = 5.106718 eV; wobec 1S-2S +9.660e-04 = +4928.3 ueV
+  R1_P_pPs_f600   foton+skok: 1,234,798,874.0 MHz = 242.7865 nm = 5.106718 eV; wobec 1S-2S +9.660e-04 = +4928.3 ueV
+  R1_P_pPs_f2000  blokady   : 1,234,795,278.1 MHz = 242.7872 nm = 5.106703 eV; wobec 1S-2S +9.631e-04 = +4913.4 ueV
+  R1_P_pPs_f2000  foton+skok: 1,234,795,290.3 MHz = 242.7872 nm = 5.106703 eV; wobec 1S-2S +9.631e-04 = +4913.5 ueV
+  R1_P_pPs_f6000  blokady   : 1,234,784,280.2 MHz = 242.7893 nm = 5.106657 eV; wobec 1S-2S +9.542e-04 = +4867.9 ueV
+  R1_P_pPs_f6000  foton+skok: 1,234,784,300.9 MHz = 242.7893 nm = 5.106658 eV; wobec 1S-2S +9.542e-04 = +4868.0 ueV
+  R1_P_oPs_f600   blokady   : 1,234,735,236.0 MHz = 242.7990 nm = 5.106455 eV; wobec 1S-2S +9.144e-04 = +4665.1 ueV
+  R1_P_oPs_f600   foton+skok: 1,234,735,240.1 MHz = 242.7990 nm = 5.106455 eV; wobec 1S-2S +9.144e-04 = +4665.1 ueV
+  R1_P_oPs_f2000  blokady   : 1,234,731,998.1 MHz = 242.7996 nm = 5.106441 eV; wobec 1S-2S +9.118e-04 = +4651.7 ueV
+  R1_P_oPs_f2000  foton+skok: 1,234,732,011.7 MHz = 242.7996 nm = 5.106441 eV; wobec 1S-2S +9.118e-04 = +4651.8 ueV
+  R1_P_oPs_f6000  blokady   : 1,234,721,941.1 MHz = 242.8016 nm = 5.106400 eV; wobec 1S-2S +9.036e-04 = +4610.1 ueV
+  R1_P_oPs_f6000  foton+skok: 1,234,721,980.7 MHz = 242.8016 nm = 5.106400 eV; wobec 1S-2S +9.037e-04 = +4610.3 ueV
+  R2_H_F0_f1000   blokady   : 2,462,593,760.5 MHz = 121.7385 nm = 10.184469 eV; wobec 1S-2S -1.406e-03 = -14341.1 ueV
+  R2_H_F0_f1000   foton+skok: 2,459,672,379.9 MHz = 121.8831 nm = 10.172388 eV; wobec 1S-2S -2.591e-03 = -26422.9 ueV
+  R2_H_F0_f3000   blokady   : 2,465,574,309.4 MHz = 121.5913 nm = 10.196796 eV; wobec 1S-2S -1.975e-04 = -2014.5 ueV
+  R2_H_F0_f3000   foton+skok: 2,465,304,311.3 MHz = 121.6046 nm = 10.195679 eV; wobec 1S-2S -3.070e-04 = -3131.1 ueV
+  R2_H_F1_f1000   blokady   : 2,462,593,583.2 MHz = 121.7385 nm = 10.184469 eV; wobec 1S-2S -1.406e-03 = -14341.8 ueV
+  R2_H_F1_f1000   foton+skok: 2,459,672,627.1 MHz = 121.8831 nm = 10.172389 eV; wobec 1S-2S -2.591e-03 = -26421.9 ueV
+  R2_H_F1_f3000   blokady   : 2,465,574,256.1 MHz = 121.5913 nm = 10.196796 eV; wobec 1S-2S -1.975e-04 = -2014.7 ueV
+  R2_H_F1_f3000   foton+skok: 2,465,305,231.7 MHz = 121.6046 nm = 10.195683 eV; wobec 1S-2S -3.066e-04 = -3127.3 ueV
+  R2_P_pPs_f2000  blokady   : 1,231,477,555.9 MHz = 243.4413 nm = 5.092982 eV; wobec 1S-2S -1.726e-03 = -8807.6 ueV
+  R2_P_pPs_f2000  foton+skok: 1,230,899,425.5 MHz = 243.5556 nm = 5.090591 eV; wobec 1S-2S -2.195e-03 = -11198.5 ueV
+  R2_P_pPs_f6000  blokady   : 1,233,536,107.5 MHz = 243.0350 nm = 5.101495 eV; wobec 1S-2S -5.764e-05 = -294.1 ueV
+  R2_P_pPs_f6000  foton+skok: 1,233,534,521.9 MHz = 243.0353 nm = 5.101489 eV; wobec 1S-2S -5.893e-05 = -300.6 ueV
+  R2_P_oPs_f2000  blokady   : 1,231,463,034.1 MHz = 243.4441 nm = 5.092922 eV; wobec 1S-2S -1.738e-03 = -8867.6 ueV
+  R2_P_oPs_f2000  foton+skok: 1,230,930,942.1 MHz = 243.5494 nm = 5.090721 eV; wobec 1S-2S -2.169e-03 = -11068.2 ueV
+  R2_P_oPs_f6000  blokady   : 1,233,535,577.4 MHz = 243.0351 nm = 5.101493 eV; wobec 1S-2S -5.807e-05 = -296.3 ueV
+  R2_P_oPs_f6000  foton+skok: 1,233,600,218.2 MHz = 243.0224 nm = 5.101761 eV; wobec 1S-2S -5.673e-06 = -28.9 ueV

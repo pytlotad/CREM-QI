@@ -12657,6 +12657,22 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Szum odczytu pola wyjaśniony; zwrot energii z pola zamyka bilans, ale przesuwa poziom n = 1 (audyt 884)
+
+883 zostawił dwie zagadki. Pierwsza: na czystym poziomie n = 2 pole pokazywało drobny ślad „n = 1” (10⁻⁴). Druga: przy wolnym
+zejściu pole zatrzymywało dla siebie coraz więcej energii fotonu. 884 zajął się obiema, osobno dla wodoru F = 0 i F = 1, p-Ps i o-Ps.
+
+* Ślad „n = 1” to nie błąd siatki, tylko pamięć pola: pole powoli zapomina, więc ostatnie okrążenie waży trochę więcej niż
+  wcześniejsze i nie wszystko się znosi. Z tego wynika prosty wzór — odczyt pola to krzywa rezonansowa wokół każdej orbity. Wzór
+  zgadza się z biegami do 0,3 % przy trzech tempach zapominania, na drobniejszej siatce i po skokach na różne orbity.
+* Dodaliśmy zwrot: energia zgromadzona w polu odpływa z tym samym tempem, z jakim pole zapomina. Gdy trafia do promieniowania,
+  foton niesie pełną energię przejścia przy każdym tempie (do 10⁻⁸). Gdy wraca do atomu, krąży między polem a atomem i zejście
+  nie kończy się w czasie biegu przy szybszym tempie.
+* Niespodzianka: przy zwrocie do promieniowania poziom n = 1 osiada odrobinę niżej (o 3·10⁻⁴), a linia wodoru odchodzi od pomiaru
+  o 7·10⁻⁴ zamiast 4·10⁻⁵ — piętnaście razy dalej niż w 882. Gdy konto pola jest puste, prowadzenie działa tylko w jedną stronę.
+
+Wniosek: bilans energii fotonu da się zamknąć, ale położenie poziomu nie może zależeć od stanu konta pola. To jest następny krok.
+
 #### Pole nie pamięta orbity, na której atom jeszcze nie był (audyt 883)
 
 W 882 moc promieniowania zależała od „mieszanki” n = 1 i n = 2 liczonej z energii atomu. 883 sprawdził, czy tę mieszankę da się

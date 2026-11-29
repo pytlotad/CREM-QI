@@ -1,0 +1,9 @@
+Audit 882 -- provenance.
+prereg882.txt   2026-11-29 12:17:05 (before code, scripts and runs); UZUPELNIENIE 1 14:44 (after runs).
+local882.cpp    = ../section-881/local881.cpp + GBAL (field energy account, guidance power clipped when the account is empty) + RR=4
+                (beat-power drag 4 PFIX p1 p2 from the particle energy); GBAL=0, RR != 4 byte-identical to local881 (C1, C2, C3).
+runs/jobs882.py, runs/all.sh   29 runs: A (GBAL + constant drag, f 1, 10, 100), J (GBAL + beat drag, seed jump delta 0,05, 3 f),
+                D (delta 0,01, middle f) x H F=0, F=1, p-Ps, o-Ps; K kappa 0.  C 137, w 2 (H) / 4 (Ps), N0 2,02, TDRAG 3e4, TEND 1,8e5.
+ana882.py       prereg verdicts + report -> out/ana882.txt (written after launch, before results).
+out/runs882.log run log.  runs/runs882.tar.xz  raw outputs (out/runs/*.txt, *.err).
+Engine untouched.  Base tree ce586872.  Build: g++ -O3 -march=native -std=c++17; LC_ALL=C.

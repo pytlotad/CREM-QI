@@ -12657,6 +12657,22 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Pole bez darmowej energii: atom spada z n = 2 na n = 1 i tam się zatrzymuje (audyt 882)
+
+881 pokazał, dlaczego atom nie świeci: siła prowadząca oddawała mu za darmo prawie całą energię, którą zabierało promieniowanie.
+882 zmienił jedną zasadę: pole może oddać atomowi tylko tyle energii, ile wcześniej od niego dostało — prowadzi tor, ale nie jest
+już niewyczerpanym źródłem. Promieniowanie dostało moc zależną od „mieszanki” n = 1 i n = 2 (najsilniejsze w połowie drogi,
+zero na samych poziomach), a mała domieszka n = 1 na starcie zastąpiła brakujące ziarno. Osobno wodór F = 0 i F = 1, p-Ps i o-Ps.
+
+* We wszystkich czterech kanałach atom schodzi z n = 2 i zatrzymuje się dokładnie na n = 1 (do milionowych części) — pierwszy raz w
+  prototypie całe przejście dzieje się samo, z kwantowaniem na obu końcach.
+* Tempo zejścia jest dokładnie takie, jak wynika z zadanego prawa mocy — poziom n = 2 przestał je hamować.
+* Energia przejścia daje linię wodoru 121,5724 nm, o 4·10⁻⁵ od zmierzonej, a pozytonium 243,004 nm, o 7·10⁻⁵ od pomiaru.
+* Pole po drodze zatrzymuje sobie 1–4 % energii przejścia, tym więcej, im wolniejsze zejście — przy realnym tempie to może zmienić
+  energię fotonu i trzeba to sprawdzić.
+
+Wciąż zadane z zewnątrz są dwie rzeczy: domieszka n = 1 na starcie i prawo mocy. Następnym krokiem jest wyliczyć je z samego pola.
+
 #### Atom w stanie n = 2 nie umie zacząć świecić (audyt 881)
 
 Prawdziwy atom wodoru w stanie 2P po ok. 1,6 ns wypromieniowuje foton i spada na n = 1. W prototypie 881 zapytał, czy to w ogóle może

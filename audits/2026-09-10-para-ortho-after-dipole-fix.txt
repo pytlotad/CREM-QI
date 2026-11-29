@@ -13752,3 +13752,21 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      (brak PRZEJSCIA).
 881c. DALEJ.  Prawo prowadzenia z bilansem energii: sila prowadzaca placi z energii pola (pole bez zewnetrznego zrodla), aby moc
      dudnienia mogla oprozniac blokade n = 2.
+
+882. PROWADZENIE Z BILANSEM ENERGII POLA (OFFLINE local882.cpp = local881 + GBAL konto energii pola + RR=4 moc dudnienia
+     4 f P_QM p1 p2; S3, OMEGA 0, C 137; SILNIK NIETKNIETY; 2026-11-29) -- GLOWNA TAK: PRZEJSCIE 2 -> 1 KONCZY SIE BLOKADA n = 1, 4 KANALY.
+     Polecenie autora: "Zrobmy 882: prowadzenie z bilansem energii pola".  Od TDRAG pole ma konto energii (start 0); gdy puste, z sily
+     prowadzacej usuwa sie skladowa wzdluz v_rel (pole oddaje tylko to, co pobralo).  Opor: moc dudnienia 4 f P_QM p1 p2 z energii czastki
+     (logistyka, zastepnik Jaynesa), ziarno p1 = delta skokiem.  Wodor w 2, Ps w 4; F = 0, F = 1, p-Ps, o-Ps.  A (opor staly jak 881),
+     J (delta 0,05, f wodor 1000 / 3000 / 10000, Ps 2000 / 6000 / 20000), D (delta 0,01), K.  29 biegow + 3 kontrole bajtowe.  Dane:
+     audits/data/section-882/ (prereg882.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana882.txt, runs/runs882.tar.xz).
+882a. WYNIKI WG PREREGU.  H882c TAK.  H882k TAK (logistyka do 5,4e-6).  H882a TAK (R = 1,0000 8/8; wodor f 1 J_k 1,994 wobec 1,99993
+     w 881 -- pole juz nie doplaca).  H882j TAK (GLOWNA: PRZEJSCIE 8/8, J_k 0,999996-1,000001, dryf <= 4e-12; takze f 1000 / 2000 i D).
+     H882t TAK (16/16, t_half / logistyka 1,000-1,002).  H882d TAK (1,560-1,561 wobec 1,561).  H882e TAK (E_f min >= -1e-9).
+     DECYZJA: z bilansem energii pola emisja 2 -> 1 dziala dynamicznie i konczy sie blokada n = 1; pozostaja ziarno i moc z dudnienia pola.
+882b. RAPORT.  Energia emitowana (wodor F = 0, f 3000): 2 465 957 722,8 MHz = 121,5724 nm = 10,198382 eV, -4,205e-5 = -428,8 ueV od
+     Parthey 2011 (880 -426,1); F = 1 -430,9 ueV; F = 1 - F = 0 -492,6 MHz (pomiar -1 242,85, 0,396).  p-Ps 243,0043 nm = 5,102139 eV,
+     +6,85e-5 = +349,7 ueV od Fee 1993; o-Ps +2,12e-5 = +108,3 ueV.  Energia n = 1 wobec 880 w +-35 ueV.
+     POST HOC: tempo = logistyka do 0,2 % (prowadzenie nie zmienia tempa); pole pobiera 0,7-4,5 % energii przejscia (rosnie przy malym
+     f ~ f^-0,6 -- przy f 1 foton moglby byc wyraznie mniejszy od E_2 - E_1); Ps f 1 TRZYMA2 tylko przez tolerancje.
+882c. DALEJ.  Moc z dudnienia pola zamiast prawa zadanego (p1, p2 z pierscieni pola) i udzial pola w energii przejscia przy malym f.

@@ -1,0 +1,99 @@
+AUDYT 882 -- PROWADZENIE Z BILANSEM ENERGII POLA: CZY BLOKADA n = 2 USTEPUJE, GDY POLE NIE MA ZEWNETRZNEGO ZRODLA ENERGII,
+I CZY PRZEJSCIE 2 -> 1 KONCZY SIE BLOKADA n = 1
+(OFFLINE local882.cpp = ../section-881/local881.cpp + GBAL (konto energii pola) + RR=4 (opor o mocy dudnienia 4 f P_QM p1 p2); SILNIK NIETKNIETY).
+PREREG 2026-11-29 12:17 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 882: prowadzenie z bilansem energii pola".
+JUZ PRZED PREREGIEM (ujawnione): 881 -- przy w 2 (wodor) / 4 (Ps), C 137, opor o stalej mocy f P_QM: blokada n = 2 trzyma przy f 1, 10
+  (4/4 kanaly), sila prowadzaca zwraca 98,9 % (wodor) / 97,8 % (Ps) zabranej energii (B -0,011 / -0,022); przesuniecie J_phi liniowe
+  -7,5e-5 na P_QM; prog wodor 10-100, Ps 100-300 (POST HOC); po zerwaniu zejscie swobodne (t_tr / t_free 1,006-1,069); blokada n = 1 nie
+  lapie przy stalym oporze.  880 -- blokada n = 1 przy w 2 / 4 lapie od gory i od dolu, wychwyt wodor ~44 700, Ps ~23 000 (kolowe, N0 1,02).
+RACHUNEK NA PAPIERZE (przy planowaniu).
+  (A) Prawo prowadzenia z bilansem (GBAL=1).  Od t = TDRAG pole ma konto energii E_f, start 0 (energia zgromadzona przy przygotowaniu
+      blokady nie jest dostepna).  Moc sily prowadzacej na ruch wzgledny w = F_g . v_rel; dE_f / dt = -w.  Jesli E_f <= 0 i w > 0
+      (pole mialoby placic bez pokrycia), z F_g usuwa sie skladowa wzdluz v_rel (F_g -> F_g - (w / |v_rel|^2) v_rel, moc 0); skladowa
+      poprzeczna zostaje.  Decyzja raz na krok RK4 (E_f z poczatku kroku).  Pole moze wiec oddac tylko to, co wczesniej pobralo od czastki.
+      Konsekwencja wprost z konstrukcji (nie wynik): przy oporze o mocy P sum W_g <= 0 po oknie, wiec E(TEND) - E(TDRAG) <= -P (TEND - TDRAG)
+      z dokladnoscia kroku -- stosunek R = (E(TEND) - E(TDRAG)) / (-P (TEND - TDRAG)) >= 1 (w 881 R ~ 0,011-0,022).
+  (B) Moc dudnienia (RR=4, zastepnik Jaynesa).  p_2 = (E - E_1) / (E_2 - E_1) obciete do [0, 1], p_1 = 1 - p_2, E_n = -mu / (2 n^2) (Bohr;
+      E z energii chwilowej czastki), P = 4 f P_QM p_1 p_2 (maksimum f P_QM przy p_1 = p_2 = 1/2 jak 881; P_QM = hbar omega_21 A, wodor
+      A = 6,2649e8 s^-1 = 1,5154e-8 / j.a. -- odniesienie dokladne QM (wyjatek dla temp E1 wodoru); Ps A = 7,581e-9 -- skalowanie ~ mu, nie
+      pomiar).  Bez sily prowadzacej (kappa 0): hbar omega dp_2 / dt = -P -> dp_2 / dt = -4 f A p_1 p_2 (logistyka):
+      ln(p_2 / p_1) maleje liniowo z tempem k = 4 f A.  Czysty n = 2 (p_1 = 0): P = 0, brak startu (881 (A)); ziarno p_1 = delta:
+      t_half (p_2 = 1/2) = ln((1 - delta) / delta) / k, t_99 (p_2 = 0,01) = t_half + ln 99 / k.  Ziarno przez skok na kolo o energii
+      E_2 - delta (E_2 - E_1): N_J = 2 / sqrt(1 + 3 delta) (niezalezne od mu): delta 0,05 -> 1,865010, delta 0,01 -> 1,970659.
+      Wodor f 1000 / 3000 / 10000 i Ps f 2000 / 6000 / 20000 (to samo k = 6,06e-5 / 1,82e-4 / 6,06e-4):
+        delta 0,05: t_half 48 575 / 16 192 / 4 858 (Ps 48 550 / 16 183 / 4 855); t_99 124 382 / 41 461 / 12 438.
+        delta 0,01 (srodkowe f): t_half 25 269 (Ps 25 256), t_99 50 538.
+      Porownanie z QM (przy f = 1): QM wykladniczo od p_2 = 1, od 0,95 do 0,5 w 0,642 / A; logistyka 0,736 / A (delta 0,05).
+  (C) Co nie wynika z konstrukcji (pytania): czy przy GBAL faza calkowita J_phi pozostaje zablokowana przy n = 2 mimo spadku energii
+      (rozjazd J_phi i J_E = sqrt(mu / (-2 E))), czy pole w ogole pobiera energie (E_f > 0) i czy blokada n = 1 lapie czastke na koncu
+      zejscia (pobor energii od gory jest dozwolony), oraz czy tempo zejscia zgadza sie z logistyka (B), czy sila prowadzaca je zmienia.
+KOD (po tym preregu): local882.cpp = local881.cpp + GBAL (A) + RR=4 (B), P liczone w deriv z energii stanu posredniego RK4; skok TJ / NJ jak
+  878.  GBAL=0 i RR != 4: wydruk identyczny z local881 (kontrola bajtowa).  Przy GBAL=1 dodatkowa kolumna E_f na koncu linii cyklu.
+BIEGI (S3: CLOCK 3, OMEGA 0, MODE 0, C 137, Gamma 1e-3, kappa domyslne; wodor w 2,0, Ps w 4,0, w / dx = 5; start kolowy N0 2,02 (blokada n = 2
+  przygotowana do TDRAG 3e4 jak 881); TEND 1,8e5; RCUT 0,3 / 0,6; kanaly wodor F = 0, F = 1, p-Ps, o-Ps; xargs -P 3, ulimit -v 2500000,
+  LC_ALL=C):
+  C : kontrola bajtowa GBAL=0 local882 wobec local881: RR=0 (wodor N0 2,02 TEND 3000), RR=3 (wodor PFIX 5,68e-6 TDRAG 1000 TEND 3000),
+      RR=0 Ps N0 1,02 e 0,85 TEND 3000 (3 pary).
+  K : kappa 0, wodor, RR=4 f 10000, skok TJ = TDRAG = 1000 na N_J 1,865010, TEND 2e4: p_2(t) wobec logistyki (B).
+  A : GBAL=1 + RR=3 (opor staly jak 881) f 1, 10, 100 x 4 kanaly (12).
+  J : GBAL=1 + RR=4, skok w TDRAG na N_J 1,865010 (delta 0,05), f wodor 1000 / 3000 / 10000, Ps 2000 / 6000 / 20000 x 4 kanaly (12).
+  D : jak J, delta 0,01 (N_J 1,970659), srodkowe f (wodor 3000, Ps 6000) x 4 kanaly (4).
+  Razem 29 + 3 pary kontrolne.
+DEFINICJE.  J_phi = J - (MS1 Phi1 + MS2 Phi2) / 2 pi na cykl (880).  p_2 na cykl z kolumny E (energia na koncu cyklu): (E - E_1) / (E_2 - E_1).
+  Okno: cykle z t >= TDRAG.  Klasa koncowa (srednia J_phi ostatnich 20 % cykli, J_k; dryf = srednia ostatnich 10 % - srednia 70-80 %):
+  TRZYMA2 -- |J_k - 2| < 0,005 i |dryf| < 0,002; PRZEJSCIE -- |J_k - 1| < 0,005 i |dryf| < 0,002; SPADEK -- STOP albo J_k < 0,9;
+  inaczej W TOKU.  t_half = pierwsze t >= TDRAG z p_2 <= 1/2, minus TDRAG.  R = (E(ostatni cykl) - E(pierwszy cykl okna)) / (-P dt)
+  (P staly, RR=3).  E_f min = najmniejsze E_f w oknie.
+REGULY.
+ H882c  C: wydruk GBAL=0 identyczny bajt w bajt z local881 (3/3).  Przewidywanie: TAK.
+ H882k  K: max |p_2 - p_2,logistyka| < 0,01 po wszystkich cyklach okna.  Przewidywanie: TAK.
+ H882a  A: f 1 i f 10 -- R >= 0,99 we wszystkich 4 kanalach (8/8) (wobec 881 R ~ 0,01-0,02).  Przewidywanie: TAK (z konstrukcji -- test
+        implementacji, nie fizyki); raport J_k, J_E, E_f min, f 100 klasa.
+ H882j (GLOWNA)  J: przy srodkowym i najwyzszym f (wodor 3000, 10000; Ps 6000, 20000; t_99 <= 41 461): PRZEJSCIE 8/8 (wodor F = 0, F = 1,
+        p-Ps, o-Ps osobno) -- przejscie 2 -> 1 konczy sie blokada n = 1.  Przewidywanie: niepewne (wychwyt n = 1 wolny, 880).
+ H882t  J + D: t_half / t_half(B) w [0,7; 1,43] we wszystkich biegach z t_half < 1,5e5 (16).  Przewidywanie: TAK.
+ H882d  D wobec J (srodkowe f): t_half(delta 0,01) / t_half(delta 0,05) w [1,25; 1,87] (logistyka 1,561), 4/4.  Przewidywanie: TAK.
+ H882e  J + D: E_f min >= -1e-3 |Delta E okna| we wszystkich biegach (konto nie schodzi pod zero ponad krok).  Przewidywanie: TAK.
+DECYZJA.  H882j TAK -> z bilansem energii pola i moca dudnienia emisja 2 -> 1 dziala dynamicznie i konczy sie na poziomie n = 1; pozostaja
+  ziarno (start, 881 (A)) i dynamiczne zrodlo mocy (dudnienie pola zamiast prawa (B)).  H882j NIE przy H882t TAK -> energia schodzi wg
+  logistyki, ale blokada n = 1 nie lapie (bilans zabiera tez sile wychwytu) -- kwantyzacja i emisja sie wykluczaja w tym prawie.
+  H882t NIE -> sila prowadzaca z bilansem zmienia tempo emisji (raport kierunku).  H882k / H882c NIE -> implementacja zla, wyniki niewazne.
+RAPORT.  Per bieg: kanal, f, delta, J_k, J_E,k, dryf, klasa, t_half, t_half(B), stosunek, E_f min, E_f koncowe, sum W_g, sum W_rr, L_k / L_0, r_min.
+  Jesli PRZEJSCIE: energia koncowa wobec blokady n = 1 z 880 (O_H1, O_P1) w ueV i emitowana energia E_2,blok - E_1,k w MHz, nm, eV wobec
+  1S-2S (Parthey 2011 wodor 2 466 061 413,187 MHz; Fee 1993 Ps 1 233 607 216,4 MHz -- odniesienie jak 880, model bez przesuniecia Lamba).
+LIMITS.  Moc (B) to prawo zadane (zastepnik Jaynesa z energii czastki), nie dudnienie pola (OMEGA=1 pod sila prowadzenia niewykonalne, 878);
+  f >= 1000 to skrocenie czasu o czynnik f (tau QM 6,6e7 j.a. poza zasiegiem); ziarno wymuszone skokiem; konto E_f to warunek nierownosci,
+  nie dynamika pola (amplituda psi nie maleje, gdy pole placi).  Kierunek oporu wzdluz predkosci wzglednej.  Plaszczyzna, MODE 0.
+UJAWNIENIE.  local882.cpp, runs/jobs882.py, runs/all.sh, ana882.py pisane po tym preregu; drzewo ce586872.
+
+UZUPELNIENIE 1 (2026-11-29 14:44, po biegach).
+CZASY.  prereg882.txt 12:17:05 (stat; naglowek poprawiony z 12:20 na 12:17 przed kodem); local882.cpp 12:17:42; runs/jobs882.py,
+  runs/all.sh 12:21:02; build 12:21:09; kontrole 12:22:15; ana882.py 12:23:13 (po starcie, przed wynikami); ALLDONE 14:43:01.
+  Brak FAIL, brak OOM, *.err puste.  Smoke (przed biegami, scratchpad): kappa 0 logistyka do 5,4e-6; GBAL f 1000 RR=3 R 0,99987, E_f min
+  -1,4e-9.  Odstepstw od preregu brak.
+WYNIKI WG PREREGU (out/ana882.txt).
+  H882c TAK (C1, C2, C3 IDENT).
+  H882k TAK (max |p_2 - logistyka| 5,41e-6).
+  H882a TAK (8/8 R = 1,0000; E_f min > -5e-12).  Wodor F = 0 = F = 1: J_k f 1 1,994026, f 10 1,942229, f 100 1,569278 (881: 1,999927 /
+        1,999239 / 1,594 W TOKU); p-Ps = o-Ps: f 1 1,997017, f 10 1,970561, f 100 1,748866.  Sila prowadzaca przestaje doplacac; J_phi
+        idzie za J_E (roznica < 5e-5).
+  H882j (GLOWNA) TAK: PRZEJSCIE 8/8 -- wodor F = 0 f 3000 J_k 1,000000, f 10000 0,999999; F = 1 1,000000 / 0,999999; p-Ps f 6000 / 20000
+        1,000001 / 1,000001; o-Ps 0,999999 / 0,999996; dryf <= 4e-12.  Takze f 1000 / 2000 i D (delta 0,01): PRZEJSCIE 8/8 (poza regula).
+  H882t TAK (16/16, t_half / t_half(B) 1,000-1,002).
+  H882d TAK (4/4, 1,560-1,561 wobec 1,561).
+  H882e TAK (16/16, E_f min >= -1,0e-9 przy |dE| 0,18-0,37).
+DECYZJA (wg preregu, H882j TAK).  Z bilansem energii pola i moca dudnienia emisja 2 -> 1 dziala dynamicznie i konczy sie blokada n = 1
+  we wszystkich czterech kanalach; pozostaja ziarno (start, 881 (A)) i dynamiczne zrodlo mocy (dudnienie pola zamiast prawa (B)).
+RAPORT.  Energia koncowa n = 1 wobec 880 (O_H1, O_P1): wodor +1,5 ... +12,1 ueV (f 1000-3000), -31 ueV (f 10000); Ps +11 ... +35 ueV,
+  -32 ueV (o-Ps f 20000).  Energia emitowana E_2,blok - E_1,k (wodor F = 0, J f 3000): 2 465 957 722,8 MHz = 121,5724 nm = 10,198382 eV,
+  -4,205e-5 = -428,8 ueV od 1S-2S Parthey 2011 (880: -426,1); F = 1 -430,9 ueV; F = 1 - F = 0 -492,6 MHz (pomiar -1 242,85 MHz, 0,396).
+  p-Ps (f 6000) 1 233 691 770,8 MHz = 243,0043 nm = 5,102139 eV, +6,85e-5 = +349,7 ueV od Fee 1993 (880: +384,5); o-Ps +2,12e-5 = +108,3 ueV
+  (880: +120,7).  Linie z 880 odtworzone przez dynamiczne przejscie do ~35 ueV.
+POST HOC (po wynikach, nie reguly).
+  (P1) Tempo zejscia = logistyka (B) do 0,2 %: sila prowadzaca z bilansem nie zmienia tempa emisji; blokada n = 2 nie stawia oporu,
+       gdy pole nie moze doplacac (881: stawiala do f ~ 10-300).
+  (P2) Pole pobiera energie przy zejsciu (konto E_f > 0 na koncu): wodor 1,18e-2 / 6,53e-3 / 2,38e-3 przy f 1000 / 3000 / 10000
+       (3,3 / 1,8 / 0,67 % |dE|), Ps 8,1e-3 / 4,5e-3 / 1,6-2,2e-3 (4,5 / 2,5 / 0,9-1,2 %).  Udzial rosnie przy malym f (~ f^-0,6):
+       przy f 1 energia oddana przez opor (foton) moglaby byc wyraznie mniejsza od E_2 - E_1 -- do sprawdzenia; konto nie wraca do zera.
+  (P3) Klasa TRZYMA2 dla A Ps f 1 (J_k 1,997017) tylko przez tolerancje 0,005; R = 1, fizycznie zejscie swobodne.
+  (P4) Kanaly: wodor F = 0 i F = 1 rozne o < 1e-6 w J_phi; p-Ps / o-Ps rozne w energii n = 1 (faza spinu, jak 880).

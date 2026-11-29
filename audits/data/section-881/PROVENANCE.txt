@@ -1,0 +1,9 @@
+Audit 881 -- provenance.
+prereg881.txt   2026-11-29 09:07:42 (before code, scripts and runs); UZUPELNIENIE 1 12:20 (after runs; two aborted starts disclosed).
+local881.cpp    = ../section-878/local878.cpp + RR=3 (constant-power drag F = -P v_rel / |v_rel|^2, P = PFIX for t >= TDRAG); RR=0 byte-identical (C1, C2).
+runs/jobs881.py, runs/all.sh   29 runs (f = P / P_QM in {1,10,100,300,1000,3000,10000} x H F=0, F=1, p-Ps, o-Ps; K kappa 0) + 2 byte controls;
+                C 137, w 2 (H) / 4 (Ps), N0 2,02, TDRAG 3e4, TEND 1,8e5, RCUT 0,3 / 0,6.
+ana881.py       prereg verdicts + report -> out/ana881.txt (written before results).
+out/runs881.log valid run log; out/runs881_abort1.log, out/runs881_abort2.log aborted starts.
+runs/runs881.tar.xz  raw outputs (out/runs/*.txt, *.err) and partial outputs of start 2 (out/runs_abort2/).
+Engine untouched.  Base tree 79c0e22a.  Build: g++ -O3 -march=native -std=c++17; LC_ALL=C.

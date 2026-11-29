@@ -13732,3 +13732,23 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      Parthey 2011), F = 1 -428,2 ueV; F = 1 - F = 0 -516,3 MHz = -2,135 ueV wobec pomiaru -1 242,85 MHz (0,415); p-Ps 1 233 700 180,4 MHz
      = 243,0027 nm = 5,102174 eV (+7,54e-5 = +384,5 ueV od Fee 1993); o-Ps +2,37e-5 = +120,7 ueV.  Przeskalowanie 879 zgodne do 3 ueV.
 880c. DALEJ.  Start emisji spontanicznej z czystego n = 2 przy w ~ 1,8-2 (pole o ostrej energii zamiast kubelkow 878).
+
+881. START EMISJI SPONTANICZNEJ Z CZYSTEGO n = 2: OPOR O STALEJ MOCY f P_QM WOBEC BLOKADY n = 2 PRZY SZEROKIM POLU (OFFLINE
+     local881.cpp = local878 + RR=3; S3, OMEGA 0, C 137; SILNIK NIETKNIETY; 2026-11-29) -- GLOWNA TAK: BLOKADA TRZYMA PRZY MOCY LINII.
+     Polecenie autora: "Zrobmy 881: start emisji spontanicznej z czystego n = 2".  Rachunek: czysty n = 2 nie ma pierscienia n = 1, wiec
+     brak dudnienia i emisji (A); sonda gornego ograniczenia (B): opor o stalej mocy P = f P_QM (P_QM = hbar omega_21 A, wodor 5,680e-9
+     j.a., dokladne QM; Ps 1,4215e-9, skalowanie ~ mu) od t 3e4 do 1,8e5; f 1 ... 10000 x F = 0, F = 1, p-Ps, o-Ps; w 2 / 4.  29 biegow
+     + 2 kontrole bajtowe.  Dane: audits/data/section-881/ (prereg881.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana881.txt,
+     runs/runs881.tar.xz).  Dwa przerwane starty ujawnione (RCUT 0,02, potem 0,3 / 0,6 na polecenie autora; klasy bez zmian).
+881a. WYNIKI WG PREREGU.  H881c TAK.  H881k TAK (dE / (-P dt) 0,99919).  H881b TAK (GLOWNA: f 1 TRZYMA2 4/4, J_k wodor 1,999927
+     F = 0 i F = 1, B -0,0111; p-Ps i o-Ps 1,999937, B -0,0219 -- pole doplaca 98-99 % mocy).  H881f TAK (f* = 100 we wszystkich czterech
+     kanalach; f 10 trzyma, f 10000 spada).  H881s TAK (14/14, t_tr / t_free 1,006-1,069 -- po zerwaniu zejscie swobodne).  H881n NIE
+     (przewidywane: f 10000 SPADEK 4/4, blokada n = 1 nie lapie).
+     DECYZJA: start emisji z czystego n = 2 zablokowany podwojnie -- bez ziarna brak dudnienia, z ziarnem moc linii nie rusza blokady,
+     a energie emisji doplaca pole.  Przejscie 2 -> 1 wymaga zmiany prawa prowadzenia.
+881b. POST HOC.  Przesuniecie blokady liniowe w f (wodor -7,6e-5 / P_QM, Ps -7,4e-5).  Ps f 100: blokada przesunieta (J_phi 1,98967,
+     dryf 3,5e-7, B -0,031), W TOKU tylko przez tolerancje 0,005; prog fizyczny Ps 100-300, wodor 10-100 P_QM (nizej niz 17-458 przy
+     w 0,25, 875).  Blokada n = 1 nie lapie w zadnym biegu (prog n = 1 < 1000 P_QM).  Kanaly spinowe zgodne do 1e-6.  Linie nie liczone
+     (brak PRZEJSCIA).
+881c. DALEJ.  Prawo prowadzenia z bilansem energii: sila prowadzaca placi z energii pola (pole bez zewnetrznego zrodla), aby moc
+     dudnienia mogla oprozniac blokade n = 2.

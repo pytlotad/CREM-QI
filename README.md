@@ -12657,6 +12657,23 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Atom w stanie n = 2 nie umie zacząć świecić (audyt 881)
+
+Prawdziwy atom wodoru w stanie 2P po ok. 1,6 ns wypromieniowuje foton i spada na n = 1. W prototypie 881 zapytał, czy to w ogóle może
+się zacząć. Odpowiedź z rachunku: w czystym stanie n = 2 pole wokół atomu zawiera tylko „pierścień” n = 2, a światło o częstości linii
+powstaje dopiero z dudnienia pierścieni n = 2 i n = 1 — nie ma czego dudnić, więc nie ma emisji. Gdyby ziarno n = 1 przyszło z zewnątrz,
+moc emisji wyniosłaby najwyżej tyle, ile przewiduje mechanika kwantowa. 881 sprawdził, czy taka moc w ogóle ruszy atom: dodał
+sztuczny hamulec o stałej mocy, od wartości kwantowej do 10 000 razy większej, osobno dla wodoru F = 0 i F = 1 oraz p-Ps i o-Ps.
+
+* Przy mocy kwantowej, a nawet 10 razy większej, atom zostaje na n = 2 we wszystkich czterech kanałach. Energię, którą zabiera hamulec,
+  w 98–99 % oddaje mu z powrotem pole prowadzące — pole płaci za emisję, której nie ma.
+* Dopiero ok. 100 razy (wodór) i 100–300 razy (pozytonium) większa moc zrywa blokadę. Wtedy atom schodzi tak szybko, jakby blokady w
+  ogóle nie było.
+* Po drodze atom nie zatrzymuje się na n = 1 — przelatuje dalej w dół.
+
+Wniosek: w tym prototypie stan wzbudzony jest za trwały. Żeby atom mógł świecić, siła prowadząca musiałaby płacić z własnej energii
+pola, a nie z niewyczerpanego źródła.
+
 #### Potwierdzone z góry: poziomy trzymają przy szerokim polu, z obu stron (audyt 880)
 
 879 doszedł do dobrego wniosku, ale dopiero po fakcie — reguła mierzyła nie tę wielkość (sam orbitalny moment pędu zamiast fazy

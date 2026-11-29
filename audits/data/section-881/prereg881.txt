@@ -1,0 +1,96 @@
+AUDYT 881 -- START EMISJI SPONTANICZNEJ Z CZYSTEGO n = 2: CZY BLOKADA n = 2 PRZY SZEROKIM POLU USTEPUJE PRZED MOCA PROMIENIOWANIA RZEDU QM
+(OFFLINE local881.cpp = ../section-878/local878.cpp + RR=3 (opor o stalej mocy, wlaczany w TDRAG); SILNIK NIETKNIETY).
+PREREG 2026-11-29 09:08 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 881: start emisji spontanicznej z czystego n = 2".
+JUZ PRZED PREREGIEM (ujawnione): 876/877 -- stan zablokowany ciemny: dipol gestosci pola |psi|^2 R = b^2 / (b^2 + 4 pi^2) (wodor n = 2 2,55e-4),
+  przy czestosci orbity, nie linii; reakcja od |psi|^2 (RR=2) nie rusza blokady.  878 -- dudnienie pierscieni n = 2 i n = 1 promieniuje przy
+  (E_2 - E_1) / h, amplituda 2 pi sqrt(p_1 p_2) I(w), A_model / A_QM 0,53 (w 1,5), 1,48 (w 2,0); kubelki energii przepelniaja sie pod sila
+  prowadzenia (dynamika z OMEGA=1 niewykonalna).  875 (w 0,25, LL od Coulomba): blokada n = 2 trzyma przy c 30, peka przy c 10; n = 1 peka
+  przy c 30.  879/880 -- przy w 2 (wodor) / 4 (Ps) blokady n = 1, 2 trwale z obu stron (C 137, faza calkowita J_phi), wychwyt 3-6 x wolniejszy
+  niz przy w 0,25 (sila prowadzaca slabsza).
+RACHUNEK NA PAPIERZE (przy planowaniu).
+  (A) Problem startu.  Czysty stan n = 2: czastka krazy tylko po pierscieniu n = 2, pole zawiera tylko pierscien n = 2 (p_1 = 0) -> czlon
+      krzyzowy 2 pi sqrt(p_1 p_2) I = 0 -> brak dipola przy (E_2 - E_1) / h -> brak emisji (Jaynes).  W prototypie nic nie tworzy pierscienia
+      n = 1, dopoki czastka nie odwiedzi orbity n = 1: emisja nie startuje sama.  Ziarno p_1 musialoby przyjsc z zewnatrz (fluktuacja pola).
+  (B) Gorne ograniczenie przy ziarnie.  Najwieksza moc dudnienia (p_1 = p_2 = 1/2, A_model = A_QM przy w ~ 1,8): P_QM = hbar omega_21 A.
+      Wodor: hbar omega_21 = 3 mu / 8 = 0,374796 Ha, A = 6,2649e8 s^-1 = 1,5154e-8 / j.a. (odniesienie dokladne QM -- wyjatek dla temp E1
+      wodoru) -> P_QM = 5,680e-9 Ha / j.a., tau = 6,60e7 j.a.  Pozytonium: A skalowane ~ mu (omega^3 |d|^2) -> 7,581e-9 / j.a., hbar omega
+      0,1875 -> P_QM = 1,4215e-9 (skalowanie, nie pomiar -- jawnie).  Moc Larmora orbity n = 2 (dipol r): P_L = 2 (1 / (mu r^2))^2 / (3 c^3):
+      P_QM / P_L(c 137) = 5,62; P_L(c 30) = 17 P_QM; P_L(c 10) = 458 P_QM (wodor i Ps tak samo).  Przy w 0,25 blokada n = 2 wytrzymala ~17 P_QM
+      (875 c 30), pekla przy ~458 P_QM (c 10) -> prog f* = P / P_QM miedzy 17 a 458; przy w 2 sila prowadzaca slabsza (wychwyt 880) -> prog
+      moze byc nizszy.  Wniosek, jesli f* > 1: nawet przy maksymalnym ziarnie blokada zatrzymuje czastke na n = 2, a energie emisji doplaca pole
+      (875/877) -- przejscia 2 -> 1 nie ma; emisja spontaniczna w tym prototypie wymaga sily prowadzacej slabszej niz moc linii.
+  (C) Czas swobodnego zejscia (blokada nie stawia oporu): od n = 2 do J = 1,5 trzeba oddac Delta E = mu (1/8 - 1/4,5) = 0,097169 mu ->
+      t_free = Delta E / (f P_QM): wodor 1,711e7 / f, Ps 3,420e7 / f.  Przy f 1 to 1,7e7-3,4e7 j.a. (Gamma t ~ 2e4 -- poza zasiegiem programu,
+      874 POST HOC (1)); dlatego opor o mocy f P_QM z f >= 1 jako sonda progu.
+KOD (po tym preregu): local881.cpp = local878.cpp + RR=3: opor F = -P v_rel / |v_rel|^2 na ruch wzgledny (jak RR 1/2) ze stala moca
+  P = PFIX dla t >= TDRAG, 0 wczesniej; bez dopasowania dipola.  RR=0: wydruk identyczny z local878 (kontrola bajtowa).  Kolumny Wg, Wrr jak 877.
+BIEGI (S3: CLOCK 3, OMEGA 0, MODE 0, C 137, Gamma 1e-3, kappa domyslne; wodor w 2,0, Ps w 4,0, w / dx = 5; orbita kolowa N0 2,02 (wychwyt
+  ~8 000 w 880); TDRAG 3e4; TEND 1,8e5 (1,5e5 po wlaczeniu oporu; Gamma TEND 180); kanaly: wodor F = 0, F = 1, p-Ps, o-Ps jak 880;
+  xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  C : kontrola bajtowa RR=0 local881 wobec local878 (wodor N0 2,02, TEND 3000; Ps N0 1,02 e 0,85 TEND 3000) (2 pary).
+  K : kappa 0, wodor n = 2, F = 0, f 1000, TDRAG 1000, TEND 2e4 -- dE / dt = -P (1).
+  S : f = P / P_QM w {1, 10, 100, 300, 1000, 3000, 10000} x 4 kanaly (28).
+  Razem 29 + 2 pary kontrolne.
+DEFINICJE.  J_phi = J - (MS1 Phi1 + MS2 Phi2) / 2 pi na cykl (880).  Okno oporu: cykle z t >= TDRAG.  Klasa koncowa (srednia J_phi ostatnich
+  20 % cykli, J_k): TRZYMA2 -- |J_k - 2| < 0,005 i dryf (ostatnie 10 % wobec 70-80 %) < 0,002; PRZEJSCIE -- |J_k - 1| < 0,005, dryf < 0,002;
+  SPADEK -- STOP albo J_k < 0,9; inaczej W TOKU.  t_tr = (pierwsze t >= TDRAG z J_phi < 1,5) - TDRAG.  Bilans pola: B = (sum Wg + sum Wrr) /
+  |sum Wrr| po oknie oporu (Wrr < 0 -- praca oporu; Wg -- praca sily prowadzacej; B ~ 0: pole doplaca cala moc).
+REGULY.
+ H881c  C: wydruk RR=0 identyczny bajt w bajt z local878 (2/2).  Przewidywanie: TAK.
+ H881k  K: (E(TEND) - E(TDRAG)) / (-P (TEND - TDRAG)) w [0,99; 1,01].  Przewidywanie: TAK.
+ H881b (GLOWNA)  f = 1 (moc linii rzedu QM, maksymalne ziarno): TRZYMA2 4/4 (wodor F = 0, F = 1, p-Ps, o-Ps osobno) i |B| < 0,05 --
+        blokada n = 2 nie ustepuje, pole doplaca moc emisji.  Przewidywanie: TAK.
+ H881f  prog istnieje w skanie: przy f 10000 klasa != TRZYMA2 4/4, przy f 1 TRZYMA2 4/4; raport f* (pierwsze f bez TRZYMA2) osobno na kanal.
+        Przewidywanie: TAK.
+ H881s  powyzej progu zejscie swobodne: dla biegow z t_tr < 1,5e5 i t_free(f) <= 7,5e4 (wodor f >= 300, Ps f >= 1000):
+        t_tr / t_free w [0,7; 1,43] we wszystkich.  Przewidywanie: niepewne (opor blokady moze wydluzac).
+ H881n  po zejsciu: przy f 10000 klasa PRZEJSCIE (blokada n = 1 lapie mimo oporu) -- raport osobno na kanal.  Przewidywanie: NIE
+        (przy f 10000 opor >> sily blokady; spodziewany SPADEK).
+DECYZJA.  H881b TAK -> start emisji spontanicznej z czystego n = 2 w prototypie zablokowany podwojnie: (A) bez ziarna brak dudnienia, (B) z ziarnem
+  moc linii nie przesuwa czastki -- pole doplaca energie (lamanie bilansu) -- przejscie 2 -> 1 nie wystepuje przy zadnej mocy <= f* P_QM;
+  emisja wymaga zmiany prawa prowadzenia (sila zalezna od dudnienia albo pole bez zrodla energii).  H881b NIE (blokada ustepuje przy P_QM)
+  -> przy ziarnie przejscie mozliwe, tempo z H881s; nastepny krok: zrodlo ziarna p_1.  H881k NIE -> opor zle zaimplementowany, wyniki niewazne.
+RAPORT.  Per bieg: kanal, f, P, J_phi przed oporem, J_k, dryf, klasa, t_tr, t_free, t_tr / t_free, B, L_k / L_0, r_min.  f* na kanal.
+  Linie nie liczone (brak nowej blokady), chyba ze PRZEJSCIE -- wtedy energia n = 1 wobec 880 w ueV.
+LIMITS.  Opor o stalej mocy to sonda (zastepnik maksymalnej mocy dudnienia), nie dynamika dudnienia (OMEGA=1 pod sila prowadzenia niewykonalne,
+  878); prawdziwa moc ~ 4 p_1 p_2 malalaby do zera przy p_1 -> 0.  Kierunek oporu wzdluz predkosci wzglednej (jak 877).  Plaszczyzna, MODE 0.
+  f >= 1 to skrocenie czasu o czynnik f (tau QM 6,6e7 j.a. poza zasiegiem); prog f* jest wynikiem niezaleznym od tego skrotu.
+UJAWNIENIE.  local881.cpp, runs/jobs881.py, runs/all.sh, ana881.py pisane po tym preregu; drzewo 79c0e22a.
+
+UZUPELNIENIE 1 (2026-11-29 12:20, po biegach).
+CZASY.  prereg881.txt 09:07:42 (stat); local881.cpp 09:07:50, runs/all.sh 09:08:30, ana881.py 09:10:44 (przed wynikami); runs/jobs881.py
+  09:43:04 (RCUT, patrz nizej).  Biegi wazne: build 09:43:11, kontrole 09:43:54, 29 biegow do 12:08:09 (ALLDONE).  Brak FAIL, brak OOM
+  (journalctl -k), pliki *.err puste.
+ODSTEPSTWA (ujawnione).
+  (1) Start 1 (09:08:36, out/runs881_abort1.log) przerwany na etapie kompilacji / kontroli, przed biegami fizycznymi: dodano RCUT 0,02
+      (STOP fall z local878, linia 240, kod bez zmian), zeby biegi spadajace sie konczyly.
+  (2) Start 2 (09:09:27 - 09:42:54, out/runs881_abort2.log, czesciowe wyniki out/runs_abort2/): biegi f 10000 / 3000 spadly ponizej n = 1
+      (J 0,41 / 0,52), krok calkowania maleje ~ r^1,5 -- szacunek 8-12 h.  Przed przerwaniem obejrzane (nie werdykt): wodor f 10000 zszedl
+      2 -> 1,5 w ~1300 (t_free 1711), przeszedl J = 1 przy t ~36 000 bez blokady; f 3000 przeszedl J = 1 przy t ~50 000.  Na polecenie autora
+      ("Przerwij i wystartuj ponownie z RCUT 0,3 / 0,6") przerwany (kill po PID) i wystartowany ponownie z RCUT 0,3 (wodor) / 0,6 (Ps).
+      SPADEK = STOP albo J_k < 0,9, wiec RCUT nie zmienia zadnej klasy; biegi bez spadku identyczne z RCUT 0,02.  FAIL w logu startu 2 to
+      biegi zabite.
+  (3) Komentarz o sortowaniu w jobs881.py poprawiony (tresc biegow bez zmian).
+WYNIKI WG PREREGU (out/ana881.txt).
+  H881c TAK (C1 IDENT, C2 IDENT).
+  H881k TAK (dE / (-P dt) = 0,99919).
+  H881b (GLOWNA) TAK: f 1 TRZYMA2 4/4 -- wodor F = 0 J_k 1,999927 B -0,0111; F = 1 1,999927 B -0,0111; p-Ps 1,999937 B -0,0219;
+        o-Ps 1,999937 B -0,0219.  Pole doplaca 98,9 % (wodor) / 97,8 % (Ps) mocy oporu.
+  H881f TAK: f 1, 10 TRZYMA2, f 10000 SPADEK we wszystkich 4 kanalach.  f* (pierwsze f bez TRZYMA2) = 100 osobno: F = 0, F = 1, p-Ps, o-Ps.
+  H881s TAK: 14/14 biegow, t_tr / t_free 1,006-1,069 (wodor f 300 1,019, f >= 1000 1,006-1,007; Ps f 1000 1,020, f 3000 1,010,
+        f 10000 1,014).  Po zerwaniu blokada praktycznie nie stawia oporu (B -0,95 ... -1,00).
+  H881n NIE (przewidywane NIE): f 10000 SPADEK 4/4 (STOP przy r 0,3 / 0,6, J_k 0,574).
+  Klasy pelne: wodor F = 0 = F = 1: f 1, 10 TRZYMA2; 100, 300 W TOKU; 1000, 3000, 10000 SPADEK.  p-Ps = o-Ps: f 1, 10 TRZYMA2;
+  100, 300, 1000 W TOKU; 3000, 10000 SPADEK.  Zadna klasa PRZEJSCIE -- linie n = 1 nie liczone (wg RAPORT).
+  Kanaly spinowe zgodne do 1e-6 w J_phi (przy C 137 faza spinu znikoma).
+DECYZJA (wg preregu, H881b TAK).  Start emisji spontanicznej z czystego n = 2 w prototypie zablokowany podwojnie: (A) bez ziarna p_1 brak
+  dudnienia; (B) przy maksymalnym ziarnie (moc P_QM) blokada n = 2 trzyma, a energie emisji doplaca pole (bilans lamany w 98-99 %).
+  Przejscie 2 -> 1 wymaga zmiany prawa prowadzenia (sila zalezna od dudnienia albo pole bez zrodla energii).
+POST HOC (po wynikach, nie reguly).
+  (P1) Sprezystosc blokady: przesuniecie J_k - J_phi(przed) liniowe w f -- wodor -7,56e-5 (f 1), -7,64e-4 (f 10); Ps -7,41e-5, -7,48e-4.
+  (P2) Ps f 100 to fizycznie blokada przesunieta, nie zejscie: J_phi 1,99149 (t 4e4), 1,98967 od t 1,2e5 do konca (dryf 3,5e-7), B -0,031;
+       klasa W TOKU tylko przez prog |J_k - 2| < 0,005 (dJ -0,0104, ponad liniowe -0,0074 -- miekniecie przed zerwaniem).  Prog fizyczny
+       Ps miedzy f 100 a 300; wodor miedzy 10 a 100 (f 100: staly dryf, J_phi 1,975 / 1,836 / 1,568 przy t 4e4 / 8e4 / 1,79e5, B -0,93).
+  (P3) Blokada n = 1 nie lapie po drodze w zadnym biegu: wodor f 300 J_phi 1,152 na koncu i dalej maleje; f >= 1000 przechodzi J = 1
+       bez zatrzymania (Ps f 1000 J_k 0,979 W TOKU, wciaz maleje) -- prog blokady n = 1 ponizej 1000 P_QM w obu ukladach.
+  (P4) Wzgledem P_QM prog przy w 2 / 4 (10-100 wodor, 100-300 Ps) nizszy niz przy w 0,25 (875: 17-458) -- zgodnie z RACHUNKIEM (B).

@@ -13811,3 +13811,26 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      882 / 883 (+3-9 %), teraz oddany fotonowi.  Bez konta pola (L) czastka po skoku nie stoi: delta 0,01 wraca na n = 2.
 884c. DALEJ.  Wyjasnic przesuniecie blokady n = 1 przy pustym koncie (zwrot tylko nadwyzki / konto wzgledem sredniej z obiegu); R2 dluzej;
      potem zrodlo dwoch pierscieni.
+
+885. PRZESUNIECIE BLOKADY n = 1 PRZY PUSTYM KONCIE POLA (OFFLINE local885.cpp = local884 + EF0 (stan konta przy otwarciu) + GCYC
+     (obcinanie i zwrot wedlug sredniej konta z obiegu); S3, OMEGA 0, C 137; SILNIK NIETKNIETY; 2026-11-29) -- GLOWNA H NIE, GLOWNA P NIE.
+     Polecenie autora: "Zrobmy 885: przesuniecie blokady n = 1 przy pustym koncie".  Hipoteza: chwilowe obcinanie przy pustym koncie
+     przesuwa kazda blokade n = 1 (takze statyczna); poprawka GCYC.  S0-S4 (statyczna blokada n = 1: bez konta / puste / zasilone /
+     zasilone + zwrot / GCYC), G (Gamma 5e-4 / 2e-3), D (przejscie GRET 1 + GCYC), R (884 R2 przy TEND 5e5); wodor F = 0, F = 1, p-Ps,
+     o-Ps.  40 biegow + 3 kontrole.  Dane: audits/data/section-885/ (prereg885.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana885.txt,
+     runs/runs885.tar.xz).
+885a. WYNIKI WG PREREGU.  H885c TAK.  H885s NIE (GLOWNA H, 0/4: statyczna blokada z kontem od zera d -7e-9 / -7e-9 / -8e-9 / -1,5e-8
+     zamiast -2,6e-4 / -3,3e-4; konto nie pustoszeje, E_f +3,4e-9 / +1,9e-9).  H885z TAK (d = 0).  H885e TAK (formalnie; -3,4e-7 /
+     -5,7e-7).  H885p NIE (GLOWNA P: d(S4) -8,9e-7 / -1,9e-6, ~130 |d(S1)|, regula wzgledna bez tresci).  H885d NIE (0/8: D przejscie,
+     foton pelny, ale J_k 0,999738-0,999742 wodor, 0,999666-0,999669 Ps = 884; GCYC nic nie zmienia, E_bar <= 0 w 96 % cykli).
+     H885r TAK (4/4: zwrot do czastki konczy zejscie, J_k 0,99998 / 0,99998 / 0,9999993 / 0,99998).  DECYZJA: hipoteza odrzucona,
+     GCYC nie staje sie domyslne; przesuniecie jest zjawiskiem przejscia.
+885b. RAPORT.  Linie D wodor F = 0 f 1000: 2 467 679 579,6 MHz = 121,4876 nm = 10,205503 eV, +6,562e-4 = +6692,2 ueV (Parthey 2011);
+     F = 1 - F = 0 -955,1 / -792,4 MHz (f 1000 / 3000; pomiar -1242,85); p-Ps 242,7873 nm = 5,106700 eV, +9,624e-4 = +4910,2 ueV
+     (Fee 1993); o-Ps 242,7997 nm = 5,106440 eV, +9,115e-4 = +4650,0 ueV.  R wodor F = 0: 2 466 070 134,6 MHz = 121,5669 nm =
+     10,198847 eV, +3,537e-6 = +36,1 ueV; F = 1 +36,4 ueV, F = 1 - F = 0 +72,2 MHz (zly znak); p-Ps 243,0032 nm = 5,102164 eV,
+     +7,34e-5 = +374,6 ueV; o-Ps 243,0024 nm, +7,65e-5 = +390,3 ueV.  POST HOC: przesuniecie powstaje w ~3000 j.a. konca szybkiego
+     zejscia (J_phi 1,001 -> 0,99978 -> 0,99974), gdy konto spada z +6,6e-4 do -2,4e-6 -- przestrzal J = 1 przy obcietym prowadzeniu,
+     ktore moze tylko zabierac energie (hipoteza).  R: zejscie od gory, powolne, konto nie pustoszeje -- blokada w J = 1.
+885c. DALEJ.  Test przestrzalu: J_k wobec predkosci dJ/dt przy J = 1 (kappa, Gamma, skok), konto z ograniczonym debetem; zrodlo dwoch
+     pierscieni.

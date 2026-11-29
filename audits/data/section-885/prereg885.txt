@@ -1,0 +1,109 @@
+AUDYT 885 -- PRZESUNIECIE BLOKADY n = 1 PRZY PUSTYM KONCIE POLA: PRZYCZYNA I POPRAWKA (KONTO WZGLEDEM SREDNIEJ Z OBIEGU)
+(OFFLINE local885.cpp = ../section-884/local884.cpp + EF0 (stan konta przy otwarciu) + GCYC (obcinanie i zwrot wedlug sredniej konta z
+ostatniego obiegu); SILNIK NIETKNIETY).
+PREREG 2026-11-29 20:04 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 885: przesuniecie blokady n = 1 przy pustym koncie".
+JUZ PRZED PREREGIEM (ujawnione): 884 R1 (GRET 1, prawo 882): po przejsciu 2 -> 1 blokada J_phi 0,999738-0,999742 (wodor F = 0 / F = 1),
+  0,999665-0,999669 (p-Ps / o-Ps), niezaleznie od f 300-6000, dryf <= 3e-9; E_f(koniec) ~ -1e-9 (konto puste).  882 (GBAL, bez zwrotu,
+  E_f(koniec) > 0): blokada 0,999996-1,000001.  884 R2 (GRET 2) f 1000 / 2000: zejscie niezakonczone przy TEND 2e5 (J 1,0005-1,0007,
+  dryf -9e-4, E_f 2-6e-4).  Linia R1 +6,6e-4 (wodor), +9,7e-4 (Ps) od pomiaru.
+RACHUNEK / HIPOTEZA (przy planowaniu).
+  (H) Obcinanie (GBAL: E_f <= 0 i w = F_g . v_rel > 0 -> usuwa skladowa F_g wzdluz v_rel) dziala chwilowo.  W blokadzie praca prowadzenia
+      oscyluje w obiegu (+ i -), srednio 0; przy pustym koncie dodatnia polowa jest stale obcinana -> prowadzenie tylko zabiera energie,
+      czastka schodzi, az nowy punkt rownowagi (sila styczna nie oddaje energii) -- blokada przesunieta w dol.  Przesuniecie nie zalezy od
+      oporu ani f (884: to samo przy f 300-6000).  Przewidywanie: statyczna blokada n = 1 bez oporu z pustym kontem daje to samo
+      przesuniecie co 884 R1 (wodor 0,99974, Ps 0,99967); z kontem zasilonym (bez zwrotu) -- brak obcinania, blokada jak bez konta;
+      z kontem zasilonym i zwrotem 2 Gamma E_f -- konto gasnie (1 / 2 Gamma = 500) i przesuniecie wraca.  Skalowania z Gamma nie licze
+      (raport).
+  (P) Poprawka GCYC: konto ma sens energetyczny tylko w bilansie obiegu, nie chwilowo.  E_bar = srednia E_f z ostatniego zakonczonego
+      obiegu (cykl programu); obcinanie gdy E_bar <= 0 (zamiast E_f <= 0), zwrot 2 Gamma max(E_bar, 0) (zamiast E_f).  W blokadzie
+      oscylacja wewnatrz obiegu nie jest obcinana ani zwracana; srednia gasnie do 0+ -> obcinanie prawie nie dziala -> blokada wraca do
+      J = 1.  Przy przejsciu doplyw do pola podnosi E_bar -> zwrot dziala jak w 884.  Cena: w obrebie jednego obiegu pole moze oddac do
+      ~ amplitudy oscylacji (energia ograniczona, bez zrodla netto).
+KOD (po tym preregu): local885.cpp = local884.cpp + EF0 (E_f startuje z EF0 zamiast 0) + GCYC=1 (E_bar uaktualniane na koncu kazdego cyklu
+  jako srednia czasowa E_f w cyklu; przed pierwszym cyklem po TDRAG E_bar = E_f).  Przy GCYC kolumna E_bar na koncu linii cyklu.
+  EF0 0 i GCYC 0: wydruk identyczny z local884 (kontrola bajtowa).
+BIEGI (S3: CLOCK 3, OMEGA 0, MODE 0, C 137, Gamma 1e-3 (S, D, R), kappa domyslne; wodor W 2,0, Ps W 4,0, W / DX = 5; RCUT 0,3 / 0,6;
+  kanaly wodor F = 0, F = 1, p-Ps, o-Ps; xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  C : kontrola bajtowa local885 (EF0 0, GCYC 0) wobec local884: RR=0 wodor N0 2,02 TEND 3000; RR=4 GBAL=1 GRET=1 (PFIX 5,68e-5 TDRAG 1000
+      TJ 1000 NJ 1,865010 TEND 3000); RR=0 Ps N0 1,02 E0 0,85 TEND 3000 (3 pary).
+  S : statyczna blokada n = 1 bez oporu (RR=0), start kolowy N0 1,00, konto od TDRAG 2e4, TEND 1e5, x 4 kanaly:
+      S0 GBAL 0;  S1 GBAL 1, EF0 0;  S2 GBAL 1, EF0 1;  S3 GBAL 1, EF0 1, GRET 1;  S4 GBAL 1, EF0 0, GRET 1, GCYC 1 (20).
+  G : jak S1 przy Gamma 5e-4 i 2e-3 x 4 (8) -- raport.
+  D : przejscie z poprawka: RR=4 GBAL 1 GRET 1 GCYC 1, N0 2,02, TDRAG 3e4, skok delta 0,05; f wodor 1000 / 3000, Ps 2000 / 6000 x 4;
+      TEND 2e5 / 1,2e5 (8).
+  R : powtorka 884 R2 (GRET 2, GCYC 0) f wodor 1000, Ps 2000 x 4, TEND 5e5 (4).
+  Razem 40 + 3 pary kontrolne.
+DEFINICJE.  J_k = srednia J_phi ostatnich 20 % cykli, dryf jak 884.  Przesuniecie d = J_k - J_k(S0) (ten sam kanal).  Klasy, foton, phi,
+  t_half jak 884.
+REGULY.
+ H885c  C: identycznosc bajt w bajt 3/3.  Przewidywanie: TAK.
+ H885s (GLOWNA H)  S1: |J_k(S1) - J_k(884 R1, ten sam kanal, srednia f)| < 3e-5 i d(S1) < -2e-4, 4/4.  Przewidywanie: TAK.
+ H885z  S2: |d(S2)| < 3e-6, 4/4 (zasilone konto nie przesuwa).  Przewidywanie: TAK.
+ H885e  S3: |d(S3) - d(S1)| < 3e-5, 4/4 (zwrot oproznia konto -> przesuniecie wraca).  Przewidywanie: TAK.
+ H885p (GLOWNA P)  S4: |d(S4)| < 0,1 |d(S1)|, 4/4.  Przewidywanie: TAK.
+ H885d  D: PRZEJSCIE, 1 - phi < 1e-3 i |J_k - J_k(S0)| < 0,1 |d(S1)|, 8/8.  Przewidywanie: TAK.
+ H885r  R: PRZEJSCIE i 1 - phi < 1e-3, 4/4.  Przewidywanie: TAK.
+DECYZJA.  H885s, H885z, H885e TAK -> przesuniecie blokady to skutek chwilowego obcinania przy pustym koncie (hipoteza potwierdzona).
+  H885p, H885d TAK -> konto wzgledem sredniej z obiegu usuwa przesuniecie i zachowuje pelna energie fotonu; GCYC staje sie domyslne dla
+  dalszych biegow z kontem pola; linia z D wobec 882 (-4,2e-5).  H885s NIE -> przyczyna inna (raport S2, S3).  H885p NIE -> poprawka
+  nie wystarcza (raport d(S4)).  H885r: czy zwrot do czastki konczy zejscie przy dluzszym biegu.  H885c NIE -> wyniki niewazne.
+RAPORT.  Per bieg: kanal, Gamma, J_k, dryf, d, E_f / E_bar (koniec, min, max), czas od TDRAG do ustalenia J (|J - J_k| < 1e-5); D, R:
+  klasa, 1 - phi, L / |dE|, t_half / logistyka, linia w MHz, nm, eV wobec 1S-2S (Parthey 2011, Fee 1993), ueV, F=1 - F=0.
+LIMITS.  E_bar z opoznieniem jednego obiegu; definicja cyklu z programu (peryapsis / kat).  Start N0 1,00 zamiast przejscia.  Plaszczyzna,
+  MODE 0.  Zwrot 2 Gamma i prawo 882 -- przyjete jak 884.
+UJAWNIENIE.  local885.cpp, runs/jobs885.py, runs/all.sh, ana885.py pisane po tym preregu; drzewo 1bdfe51e.
+
+UZUPELNIENIE 1 (2026-11-29 22:58, po biegach; reguly wyzej bez zmian).
+CZASY.  Biegi 20:05:47 - 22:51:56 (40 + 3 pary kontrolne), bez OOM (journalctl -k od 20:00: 0), pliki .err puste.
+ODSTEPSTWA (ujawnione).  (1) Przed startem test dymny kolumny E_bar (TEND 3000, wynik nieuzyty).  (2) jobs885.py dawal nazwy G jako
+  g54 / g23 (bledne ciecie napisu); poprawione sed na g05 / g20 przed startem; ustawienia Gamma bez zmian.  (3) ana885.py napisany po
+  starcie, przed wynikami.
+WERDYKTY (wodor F = 0, F = 1, p-Ps, o-Ps).
+ H885c TAK: C1, C2, C3 IDENT.
+ H885s (GLOWNA H) NIE 0/4: S1 nie przesuwa blokady: d(S1) -6,9e-9 / -6,9e-9 / -7,9e-9 / -1,5e-8 (prog < -2e-4); J_k(S1) 0,9999996 /
+   0,9999996 / 0,9999984 / 0,9999983 wobec 884 R1 0,999740 / 0,999740 / 0,999667 / 0,999667.  Konto w S1 NIE jest puste: E_f(kon)
+   +3,4e-9 (wodor), +1,9e-9 (Ps), min > 0 -- obcinanie prawie nie dziala; w statycznej blokadzie kolowej praca prowadzenia nie oscyluje
+   znakiem w obiegu (zalozenie (H) bledne).
+ H885z TAK 4/4: d(S2) = 0 dokladnie (E_f = 1,000).
+ H885e TAK 4/4: d(S3) - d(S1) -3,4e-7 / -3,4e-7 / -5,7e-7 / -5,6e-7 (konto gasnie z 1 do 2e-9; prog 3e-5 spelniony, ale przy d(S1) ~ 0
+   regula traci tresc).
+ H885p (GLOWNA P) NIE 0/4: d(S4) -8,9e-7 / -8,9e-7 / -1,85e-6 / -1,86e-6 = 128 / 129 / 233 / 127 |d(S1)|; GCYC w statyce lekko
+   pogarsza (E_bar ujemne w czesci cykli -> obcinanie).  Przesuniecia znikome (< 2e-6) -- regula wzgledna przy d(S1) ~ 1e-8 bez tresci.
+ H885d NIE 0/8: D wszystkie PRZEJSCIE, 1 - phi -6e-6 .. -1,5e-5 (< 1e-3), t_half/logistyka 0,9997-1,0005, ale blokada przesunieta jak 884:
+   d -2,62e-4 / -2,57e-4 (wodor F=0 f 1000 / 3000), -2,62e-4 / -2,57e-4 (F=1), -3,32e-4 / -3,30e-4 (p-Ps f 2000 / 6000), -3,33e-4 /
+   -3,32e-4 (o-Ps); J_k 0,999738-0,999742 / 0,999666-0,999669 = 884 R1.  GCYC nie zmienia nic.  E_bar <= 0 w 96 % cykli po przejsciu.
+ H885r TAK 4/4: R (GRET 2, TEND 5e5) PRZEJSCIE, 1 - phi 3e-8 / 4e-8 / -6e-9 / -1e-8; J_k 0,9999826 / 0,9999825 / 0,9999993 / 0,9999787
+   (d -1,7e-5 / -1,7e-5 / +9e-7 / -2,0e-5), dryf -6e-6 / -6e-6 / -2e-6 / -9e-7 (zejscie od gory jeszcze trwa resztkowo); zwrot do
+   czastki L/|dE| 0,400 / 0,400 / 0,361 / 0,346; t_half/logistyka 1,0001 / 1,0001 / 1,0000 / 1,0000.
+RAPORT Gamma (S1 przy Gamma 5e-4 / 1e-3 / 2e-3): d wodor +2,2e-7 / -6,9e-9 / -1,24e-6; p-Ps +1,23e-6 / -7,9e-9 / -4,93e-6; o-Ps
+  +1,23e-6 / -1,5e-8 / -4,94e-6 -- wszystko < 5e-6, bez prawa potegowego.
+LINIE (z blokady n = 2 przed oporem i n = 1 na koncu; pomiar 1S-2S wodor 2 466 061 413,187 MHz (Parthey 2011), Ps 1 233 607 216,4 MHz
+  (Fee 1993)).
+  D wodor F=0 f 1000: 2 467 679 579,6 MHz = 121,4876 nm = 10,205503 eV, +6,562e-4 = +6692,2 ueV;  f 3000: 2 467 650 977,2 MHz =
+    121,4890 nm = 10,205384 eV, +6,446e-4 = +6573,9 ueV.
+  D wodor F=1 f 1000: 2 467 678 624,5 MHz = 121,4876 nm = 10,205499 eV, +6,558e-4 = +6688,2 ueV;  f 3000: 2 467 650 184,9 MHz =
+    121,4890 nm = 10,205381 eV, +6,443e-4 = +6570,6 ueV.  F=1 - F=0: -955,1 / -792,4 MHz (pomiar -1242,85).
+  D p-Ps f 2000: 1 234 794 495,1 MHz = 242,7873 nm = 5,106700 eV, +9,624e-4 = +4910,2 ueV;  f 6000: 1 234 785 783,9 MHz = 242,7890 nm =
+    5,106664 eV, +9,554e-4 = +4874,2 ueV.
+  D o-Ps f 2000: 1 234 731 590,2 MHz = 242,7997 nm = 5,106440 eV, +9,115e-4 = +4650,0 ueV;  f 6000: 1 234 731 138,2 MHz = 242,7998 nm =
+    5,106438 eV, +9,111e-4 = +4648,2 ueV.  o-Ps - p-Ps -62 905 / -54 646 MHz.
+  R wodor F=0: 2 466 070 134,6 MHz = 121,5669 nm = 10,198847 eV, +3,537e-6 = +36,1 ueV;  F=1: 2 466 070 206,8 MHz = 121,5669 nm =
+    10,198847 eV, +3,566e-6 = +36,4 ueV;  F=1 - F=0 +72,2 MHz (pomiar -1242,85; zly znak).
+  R p-Ps: 1 233 697 797,7 MHz = 243,0032 nm = 5,102164 eV, +7,343e-5 = +374,6 ueV;  o-Ps: 1 233 701 590,2 MHz = 243,0024 nm = 5,102180 eV,
+    +7,650e-5 = +390,3 ueV;  o-Ps - p-Ps +3792 MHz.  (Ps +7e-5 = przesuniecie blokady n = 2 znane z 880.)
+POST HOC (nie reguly).
+  (a) Przesuniecie powstaje dynamicznie w ~3000 j.a. konca zejscia: D wodor F=0 J_phi 1,000997 (t 141 883) -> 0,999779 (+1000) ->
+      0,999738 (+3000) i dalej stale; p-Ps 1,000992 -> 0,999814 -> 0,999666.  Konto w chwili J = 1,001: +6,6e-4 (wodor), +3,8e-4
+      (p-Ps), potem do -2,4e-6 / -2,6e-6.  Odczyt: szybkie zejscie przy pustym koncie przestrzeliwuje J = 1; prowadzenie obciete moze
+      tylko zabierac energie, nie ma sily, ktora wypchnie czastke z powrotem -- blokada lapie w punkcie przestrzalu.  Hipoteza do
+      sprawdzenia, nie wynik.
+  (b) R (zwrot do czastki): zejscie od gory i powolne (J_phi 1,001 -> 1,00016 po 6e4), konto nie pustoszeje (min -1e-10), blokada
+      prawie w J = 1; linia wodoru najblizej pomiaru w serii pola lokalnego (+36 ueV wobec -426 ueV 880, -429 ueV 882), ale zwrot do
+      czastki to 35-40 % |dE| (pole oddaje czastce, opor zabiera wiecej) i struktura nadsubtelna z zlym znakiem.
+  (c) GCYC w D: E_bar <= 0 w 96 % cykli -- srednia z obiegu tez pusta, wiec obcinanie dziala jak chwilowe; poprawka nie dotyka
+      przyczyny.
+DECYZJA.  Hipoteza (H) odrzucona: puste konto w statycznej blokadzie nie przesuwa J (S1 ~ 1e-8), GCYC zbedne i NIE staje sie domyslne.
+  Przesuniecie 884 / 885 D to zjawisko przejscia (przestrzal przy obcietym prowadzeniu, post hoc (a)), niezalezne od f i od definicji
+  konta.  Zwrot do czastki (GRET 2) daje blokade bez przesuniecia i linie wodoru +3,5e-6, ale nie zamyka bilansu fotonu.  Nastepny krok:
+  test przestrzalu -- zejscie przy pustym koncie z roznym tempem konca (kappa, Gamma, krok skoku) i przy dopuszczeniu oddawania pola
+  do poziomu ujemnego ograniczonego; mierzyc J_k wobec predkosci dJ/dt przy J = 1.

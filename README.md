@@ -12657,6 +12657,22 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Poziom n = 1 przesuwa się nie przez puste konto, tylko przez zbyt szybkie lądowanie (audyt 885)
+
+W 884 poziom n = 1 po przejściu osiadał odrobinę za nisko, gdy energia z pola szła do promieniowania. Podejrzewaliśmy puste
+konto energii pola: wtedy prowadzenie może atomowi tylko zabierać energię, nigdy oddawać. 885 sprawdził to wprost, osobno dla
+wodoru F = 0 i F = 1, p-Ps i o-Ps.
+
+* Atom ustawiony od razu na n = 1, z pustym kontem, wcale się nie przesuwa (zmiana 10⁻⁸ zamiast 3·10⁻⁴). Na spokojnej orbicie
+  kołowej prowadzenie nie ma czego obcinać. Hipoteza upadła; poprawka „konto liczone średnio z okrążenia” też nic nie daje.
+* Przesunięcie rodzi się w ostatnich chwilach szybkiego zejścia: atom przelatuje przez n = 1, a prowadzenie przy pustym koncie
+  nie potrafi go zawrócić. Tak to odczytujemy po fakcie; to jeszcze nie jest sprawdzone.
+* Gdy energia z pola wraca do atomu, zejście trwa dłużej, ale atom ląduje łagodnie, od góry, dokładnie na n = 1. Linia wodoru
+  wychodzi wtedy 121,5669 nm — tylko 36 µeV od pomiaru, najbliżej w całej serii. Rozszczepienie F = 1 − F = 0 ma jednak zły znak.
+
+Wniosek: miejsce, w którym atom kończy przejście, zależy od tego, jak do niego dochodzi. Następny krok: zmierzyć, jak przesunięcie
+rośnie z prędkością lądowania.
+
 #### Szum odczytu pola wyjaśniony; zwrot energii z pola zamyka bilans, ale przesuwa poziom n = 1 (audyt 884)
 
 883 zostawił dwie zagadki. Pierwsza: na czystym poziomie n = 2 pole pokazywało drobny ślad „n = 1” (10⁻⁴). Druga: przy wolnym

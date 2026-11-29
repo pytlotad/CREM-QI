@@ -1,0 +1,8 @@
+AUDYT 885 -- PROVENANCE
+Drzewo bazowe: 1bdfe51e (audyt 884).  Silnik nietkniety.
+Pliki: prereg885.txt (20:04, UZUPELNIENIE 1 22:58), local885.cpp (= ../section-884/local884.cpp + EF0: konto pola startuje z EF0;
+  GCYC=1: obcinanie i zwrot 2 GAM E wedlug E_bar = sredniej E_f z ostatniego zakonczonego cyklu, kolumna Ebar; EF0 0 i GCYC 0 wydruk
+  identyczny z local884), runs/jobs885.py (40 biegow: R 4, D 8, S0-S4 20, G 8), runs/all.sh (kompilacja local885 + local884,
+  3 kontrole bajtowe, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana885.py (werdykty + raport).
+Biegi: 20:05:47 - 22:51:56, wyniki w runs/runs885.tar.xz (out/runs: *.txt, *.err, C1-C3 obu programow); analiza out/ana885.txt.
+Kompilacja: g++ -O3 -march=native -std=c++17, binaria w scratchpadzie s885 (usuniete).

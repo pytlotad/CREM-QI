@@ -12657,6 +12657,21 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Potwierdzone z góry: poziomy trzymają przy szerokim polu, z obu stron (audyt 880)
+
+879 doszedł do dobrego wniosku, ale dopiero po fakcie — reguła mierzyła nie tę wielkość (sam orbitalny moment pędu zamiast fazy
+całkowitej razem z precesją spinu), a w programie prędkość światła wynosiła 10 zamiast 137. 880 zapisał poprawioną regułę z góry,
+ustawił c = 137 i powtórzył test na 33 biegach, dodając nowe pytanie: czy atom zatrzaskuje się na poziomie także wtedy, gdy startuje
+nieco poniżej niego, a nie tylko powyżej.
+
+* Wszystkie 16 orbit kołowych (n = 1 i 2, wodór F = 0 i F = 1, pozytonium p-Ps i o-Ps, start nad i pod poziomem) zatrzaskuje się na
+  poziomie. Oba kierunki trafiają w ten sam stan z dokładnością do 10⁻⁷ — poziom przyciąga z obu stron.
+* Najbardziej spłaszczona orbita (e = 0,95) nie spada; n = 2 zatrzaskuje się we wszystkich kanałach.
+* Jedno potknięcie: wodór n = 1 na orbicie e = 0,85 trzyma się, ale nie zdążył się zatrzasnąć przed końcem biegu — źle oszacowałem
+  potrzebny czas.
+* Linia 1S–2S wodoru wychodzi 121,5724 nm, o 4·10⁻⁵ od pomiaru. Różnica między F = 1 a F = 0 ma dobry znak, ale jest ok. 2,4 razy za
+  mała — model nie ma oddziaływania magnetycznego spinów.
+
 #### Szerokie pole nie niszczy poziomów — tylko wolniej je chwyta (audyt 879)
 
 Po 878 groziła sprzeczność: żeby linia widmowa miała realną siłę, pierścień pola musi być szeroki jak funkcja falowa (ok. 1,8–2

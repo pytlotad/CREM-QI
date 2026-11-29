@@ -1,0 +1,7 @@
+Audit 880 -- provenance.
+prereg880.txt   2026-11-29 06:55:42 (before scripts and runs); UZUPELNIENIE 1 09:05 (after runs).
+Program         ../section-878/local878.cpp unchanged (CLOCK 3, OMEGA 0, MODE 0, C 137 explicit); no new code.
+runs/jobs880.py, runs/all.sh   33 runs (O from above, U from below, E e 0,85, R e 0,95 x n = 1, 2 x F = 0, F = 1, p-Ps, o-Ps; K).
+ana880.py       prereg verdicts + report (lock on total phase J_phi) -> out/ana880.txt (written after launch, before results).
+out/runs880.log run log.  runs/runs880.tar.xz  raw outputs (out/runs/*.txt, *.err).
+Engine untouched.  Base tree d17c2af3.  Build: g++ -O3 -march=native -std=c++17; LC_ALL=C.

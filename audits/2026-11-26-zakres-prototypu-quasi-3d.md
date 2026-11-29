@@ -67,7 +67,7 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 - Pole lokalne (871, 872): punkty stałe zgodne z 870 i dynamicznie przyciągające z okna |N − n| ≤ 0,05 (872), ale wychwyt z odległości
   ≥ 0,1 trwa ≈ 20 × biegu (871), a stan n = 1 l ≈ 0 spada na centrum (872) przy szerokim jądrze (873: przy w = 0,05 trzyma; 874: tylko orbity prawie radialne
   n = 1 z L < ħ, reguła w / r_peri obalona); promieniowanie (875): poziomy przetrwają przy c = 137, ale stan zablokowany świeci pełną mocą Larmora;
-  promieniowanie od |ψ|² (876) gasi to do (ΓT/π)², dynamicznie potwierdzone (877), ale bez przejść 2 → 1; częstość własna (878) daje linię przy (E₂ − E₁)/h tylko przy szerokim polu (w ≈ 1,8), a szerokie pole nie niszczy blokad (879, formalnie do potwierdzenia); bez dynamiki przejścia i wychwytu z daleka kandydat nie zastąpi prototypu modowego.
+  promieniowanie od |ψ|² (876) gasi to do (ΓT/π)², dynamicznie potwierdzone (877), ale bez przejść 2 → 1; częstość własna (878) daje linię przy (E₂ − E₁)/h tylko przy szerokim polu (w ≈ 1,8), a szerokie pole nie niszczy blokad (879, potwierdzone prospektywnie w 880); bez dynamiki przejścia i wychwytu z daleka kandydat nie zastąpi prototypu modowego.
 
 ## 5. Dziennik etapów
 
@@ -85,3 +85,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 877 | dynamika z reakcją od |ψ|² (MODE 0 + siła hamująca): **blokada n = 1, 2 trwa, pole nie dopłaca** (c = 137 i c = 10; 4 kanały spinowe), moc = R_p; brak przejścia 2 → 1 (bez pola 16 µs zamiast 1,6 ns, bez linii E₂ − E₁) |
 | (pole lokalne) | 878 | częstość własna pola (kubełki energii) + skok wymuszony: **dudnienie przy (E₂ − E₁)/h, tylko Δn = 1, amplituda = przekrycie pierścieni** (wodór 0,95–0,995; 4 kanały spinowe); natężenie wykładnicze w w (tempo QM przy w ≈ 1,8); częstość na zapis przesuwa blokady o 10⁻⁵ (H878e NIE) |
 | (pole lokalne) | 879 | blokady przy szerokim polu w ≈ 1,8–2 (program 878, S3): **34/34 biegów trzyma, żaden spadek** (także n = 1 e 0,95); H879o NIE formalnie (6/8 — wychwyt wodoru n = 1 ucięty), H879w TAK; POST HOC: blokada na fazie całkowitej ze spinem, po wydłużeniu wszystkie wychwyty kończą się blokadą (4 kanały spinowe) |
+| (pole lokalne) | 880 | prospektywnie, C = 137, blokada na fazie całkowitej: **kołowe n = 1, 2 zablokowane 16/16 od góry i od dołu, ten sam stan** (4 kanały spinowe); e = 0,95 bez spadku; H880e NIE (wodór n = 1 e = 0,85 — wychwyt ucięty); 1S–2S wodoru −4,2·10⁻⁵ |

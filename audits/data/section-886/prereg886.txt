@@ -1,0 +1,101 @@
+AUDYT 886 -- TEST PRZESTRZALU PRZY LADOWANIU NA n = 1 (PREDKOSC LADOWANIA PRZEZ KAPPA; KONTO POLA Z OGRANICZONYM DEBETEM)
+(OFFLINE local886.cpp = ../section-885/local885.cpp + EDEB (obcinanie dopiero przy E_f <= -EDEB); SILNIK NIETKNIETY).
+PREREG 2026-11-29 23:01 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 886: test przestrzalu przy ladowaniu na n = 1".
+JUZ PRZED PREREGIEM (ujawnione; liczone z archiwow 884 R1 i 885 D, R przed tym preregiem):
+  - 885: statyczna blokada n = 1 z pustym kontem nie przesuwa sie (d ~ 1e-8); przesuniecie powstaje w ~3000 j.a. konca zejscia.
+  - Predkosc ladowania v = -dJ_phi/dt przy J_phi = 1,001 (dopasowanie liniowe +-300 j.a.) w 884 R1 (GRET 1):
+      wodor F=0 = F=1: f 300 / 1000 / 3000: v 1,430e-6 / 1,461e-6 / 1,551e-6, d -2,621e-4 / -2,609e-4 / -2,573e-4, |d|/v 183 / 179 / 166;
+      p-Ps: f 600 / 2000 / 6000: v 1,491e-6 / 1,522e-6 / 1,609e-6, d -3,336e-4 / -3,326e-4 / -3,292e-4, |d|/v 224 / 219 / 205;
+      o-Ps: v 1,489e-6 / 1,524e-6 / 1,619e-6, d -3,337e-4 / -3,327e-4 / -3,297e-4.
+    v prawie nie zalezy od f (10x f -> +8 %): przy J = 1,001 moc oporu 4 f P_QM p1 p2 daje tylko dJ/dt ~ 6e-8 f/1000 (wodor; Ps tak
+    samo przy 2 f), czyli do ~12 % v przy f 3000.  Ladowanie napedza prowadzenie: praca prowadzenia na obieg po J = 1,001 stala
+    -8,8e-6 (wodor f 1000), -9,2e-6 (p-Ps f 2000).  Przy wzroscie v z f |d| lekko MALEJE (-2 %) -- przeciw prostemu przestrzalowi.
+  - 885 R (GRET 2): v 6,6e-8 (wodor), 4,2e-8 / 4,3e-8 (p-Ps / o-Ps), d -1,7e-5 / -1,7e-5 / +9e-7 / -2,0e-5 -- ladowanie 20-35x
+    wolniejsze, przesuniecie 15x mniejsze (przy innym koncie).
+  - d liczone wzgledem J_k(885 S0): wodor 0,9999996, Ps 0,9999984.
+RACHUNEK / HIPOTEZY (przy planowaniu).
+  Po J = 1 konto jest puste (E_f(kon) ~ -2e-6 < 0), wiec skladowa prowadzenia oddajaca energie czastce jest obcinana stale; sila
+  przywracajaca blokade (dodatnia praca) nie dziala, sila sciagajaca dziala.
+  (O) PRZESTRZAL: czastka dochodzi do J = 1 z predkoscia v napedzana prowadzeniem; pamiec pola (czas ~ 1/Gamma) sciaga dalej, zanim
+      sila zmieni znak, a zawrocic nie ma czym.  Przesuniecie d = -tau v, tau ~ 170 (wodor), ~ 210 (Ps) j.a. (z 884).  Prowadzenie ~ kappa,
+      wiec v ~ kappa i d ~ kappa.
+  (Q) ROWNOWAGA: przy obcietym prowadzeniu blokada przenosi sie tam, gdzie sciagajaca skladowa znika -- polozenie zalezy od ksztaltu
+      pamieci pola (szerokosc Lorentza Gamma T / 2 pi), nie od kappa: d nie zalezy od kappa (przy tym samym Gamma), v ~ kappa.
+  (D) DEBET: obcinanie dopiero przy E_f <= -EDEB.  Podniesienie czastki z J = 1 + d do 1 wymaga energii mu |d| / J^3 ~ mu |d|
+      (wodor 2,6e-4, Ps 1,65e-4).  EDEB 1e-3 > potrzebne -> przesuniecie znika; EDEB 1e-4 < potrzebne -> podniesienie o EDEB / mu:
+      d = d_B + EDEB / mu (wodor -2,57e-4 + 1,0e-4 = -1,57e-4; Ps -3,29e-4 + 2,0e-4 = -1,29e-4).  Cena: konto konczy z dlugiem do EDEB
+      (bez zwrotu: zwrot 2 Gamma max(E, 0)), foton wiekszy od |dE| o dlug.
+KOD (po tym preregu): local886.cpp = local885.cpp + EDEB: warunek obcinania Euse <= -EDEB (885: Euse <= 0).  EDEB 0: wydruk identyczny
+  z local885 (kontrola bajtowa).  Naglowek "# 886 EDEB" tylko gdy EDEB != 0.
+BIEGI (S3: CLOCK 3, OMEGA 0, MODE 0, C 137, Gamma 1e-3; wodor W 2,0, Ps W 4,0, W / DX = 5; RCUT 0,3 / 0,6; kanaly wodor F = 0, F = 1, p-Ps,
+  o-Ps; wszystkie jak 884 R1 f 3000 / 6000: N0 2,02, RR=4 PFIX f P_QM, TDRAG 3e4, skok TJ 3e4 NJ 1,865010, GBAL 1, GRET 1, TEND 1,2e5;
+  xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  C  : kontrola bajtowa local886 (EDEB 0) wobec local885 (EF0 0 GCYC 0): 3 pary jak 885.
+  B  : odniesienie = archiwum 884 R1 f 3000 / 6000 (local884 = local886 przy EDEB 0 bajt w bajt, przez C 884 i 885) -- bez nowego biegu:
+       J_k 0,9997423 / 0,9997423 / 0,9996692 / 0,9996687, v 1,551e-6 / 1,551e-6 / 1,609e-6 / 1,619e-6.
+  K05: KAPPA = 0,5 x domyslne (-1e-7 / mu), x 4.   K20: KAPPA = 2 x domyslne (-4e-7 / mu), x 4.
+  E1 : EDEB 1e-4, x 4.   E3: EDEB 1e-3, x 4.
+  Razem 16 + 3 pary kontrolne.
+DEFINICJE.  J_k = srednia J_phi ostatnich 20 % cykli; dryf jak 884; d = J_k - J_k(885 S0, ten sam gatunek); v jak wyzej; klasa
+  PRZEJSCIE: |J_k - 1| < 0,005 i |dryf| < 0,002; foton phi = (-sum Wrr + L) / |dE| jak 884 / 885; bilans |dE - (Wg + Wrr)| / |dE|.
+REGULY (wszystkie osobno wodor F = 0, F = 1, p-Ps, o-Ps).
+ H886c  C: identycznosc 3/3.  Przewidywanie: TAK.
+ H886v  K: v(K20) / v(B) w [1,6; 2,5] i v(K05) / v(B) w [0,4; 0,62], 4/4 (ladowanie napedza prowadzenie).  Przewidywanie: TAK.
+ H886o (GLOWNA O)  K: |d(K)| / v(K) w granicach 20 % od |d(B)| / v(B) dla K05 i K20, 4/4.  Przewidywanie: TAK.
+ H886q (alternatywa Q)  K: |d(K) / d(B) - 1| < 0,1 dla K05 i K20, 4/4.  Przewidywanie: NIE.  (Przy H886v TAK reguly O i Q wykluczaja sie.)
+ H886d (GLOWNA D)  E3: PRZEJSCIE i |d| < 3e-5, 4/4.  Przewidywanie: TAK.
+ H886p  E1: PRZEJSCIE i |d - (d(B) + EDEB / mu)| < 3e-5, 4/4.  Przewidywanie: TAK.
+ H886k  E1, E3: bilans < 1e-6 i min E_f >= -EDEB (1 + 1e-3), 8/8 (debet ograniczony).  Przewidywanie: TAK.
+DECYZJA.  H886o TAK (Q NIE) -> przesuniecie to przestrzal ladowania napedzanego prowadzeniem; poprawka musi dac sile zawracajaca
+  (debet albo zwrot do czastki).  H886q TAK -> przesuniecie to rownowaga obcietego prowadzenia, nie dynamika; kappa nie pomoze.
+  Oba NIE -> mieszane (raport d(kappa)).  H886d TAK -> ograniczony debet usuwa przesuniecie; nastepny krok: debet minimalny (prog z
+  H886p) i linia z bilansem fotonu.  H886c NIE -> wyniki niewazne.
+RAPORT.  Per bieg: klasa, J_k, d, v, |d|/v, dryf, E_f (koniec, min), dlug, 1 - phi, bilans, t_half / logistyka, linia w MHz, nm, eV
+  wobec 1S-2S (Parthey 2011: 2 466 061 413,187 MHz; Fee 1993: 1 233 607 216,4 MHz), ueV, F=1 - F=0 (pomiar -1242,85 MHz), o-Ps - p-Ps.
+LIMITS.  Jedno f (3000 / 6000); B z archiwum 884 (ta sama binarka do bajtu, inna data biegu).  Kappa zmienia tez blokade n = 2 przed oporem
+  i zatrzymanie po skoku (raport).  Debet bez zwrotu (dlug zostaje).  Plaszczyzna, MODE 0.
+UJAWNIENIE.  local886.cpp, runs/jobs886.py, runs/all.sh, ana886.py pisane po tym preregu; drzewo 95822f14.
+
+UZUPELNIENIE 1 (2026-11-30 00:05, po biegach; reguly wyzej bez zmian).
+CZASY.  Biegi 23:02:17 - 23:57:14 (16 + 3 pary kontrolne), bez OOM (journalctl -k od 23:00: 0), pliki .err puste.
+ODSTEPSTWA (ujawnione).  (1) Naglowek preregu napisany najpierw z godzina 23:08 (pozniejsza niz rzeczywista) i takim czasem pliku;
+  poprawione na 23:01 (czas zapisu) przed kodem i skryptami.  (2) ana886.py sprawdzony przed wynikami tylko na odniesieniu B (archiwum
+  884): klasa, J_k, v, bilans -- zgodne z preregiem.
+WERDYKTY (wodor F = 0, F = 1, p-Ps, o-Ps).
+ H886c TAK: C1, C2, C3 IDENT.
+ H886v TAK 4/4: v(K05)/v(B) 0,605 / 0,605 / 0,584 / 0,583; v(K20)/v(B) 1,674 / 1,674 / 1,748 / 1,741 (ladowanie napedza prowadzenie).
+ H886o (GLOWNA O) NIE 2/4: (|d|/v)/(|d|/v)_B K05 1,051 / 1,051 / 0,805 / 0,811 (T); K20 0,735 / 0,736 (N, wodor) / 0,898 / 0,901 (T, Ps).
+ H886q NIE 0/4: d/d_B K05 0,636 / 0,636 / 0,470 / 0,473; K20 1,231 / 1,231 / 1,570 / 1,569.  Przesuniecie rosnie z kappa (wbrew Q),
+   ale wolniej niz v przy wodorze K20: wykladnik d ~ v^a: wodor a = 0,90 (K05), 0,40 (K20); Ps 1,40 / 0,81.  Mieszane.
+ H886d (GLOWNA D) TAK 4/4: E3 (EDEB 1e-3) PRZEJSCIE, d +1,17e-7 / +1,14e-7 / +2,72e-6 / +1,07e-6; J_k 0,9999997 / 0,9999997 / 1,0000011 /
+   0,9999995.  Wykorzystany dlug E_f(kon) -3,97e-4 / -3,97e-4 / -1,87e-4 / -2,62e-4 (min -4,27e-4 / -4,27e-4 / -2,56e-4 / -2,62e-4).
+ H886p TAK 4/4: E1 (EDEB 1e-4) d -1,573e-4 / -1,573e-4 / -1,293e-4 / -1,298e-4 wobec przewidzianych -1,573e-4 / -1,573e-4 / -1,292e-4 /
+   -1,297e-4 (zgodnosc do 1e-7); dlug wyczerpany (E_f = -1,000e-4).
+ H886k TAK 8/8: bilans 1,6e-8 - 2,9e-8, min E_f >= -EDEB.
+ Wszystkie 16 biegow PRZEJSCIE; t_half/logistyka 0,9987-1,0058.
+FOTON.  1 - phi: B, K -6e-9 .. -4e-8; E1 -2,61e-4 (wodor) / -5,56e-4 (Ps); E3 -1,10e-3 / -1,10e-3 / -1,05e-3 / -1,47e-3: przy debecie
+  foton = |dE| + dlug (pole wchodzi w dlug, energia calkowita zachowana do 3e-8).
+LINIE (z poziomow: blokada n = 2 przed oporem i n = 1 na koncu; Parthey 2011 2 466 061 413,187 MHz, Fee 1993 1 233 607 216,4 MHz).
+  E3 wodor F=0: 2 465 957 723,5 MHz = 121,5724 nm = 10,198382 eV, -4,205e-5 = -428,8 ueV;  F=1: 2 465 957 230,8 MHz = 121,5724 nm =
+    10,198380 eV, -4,225e-5 = -430,9 ueV;  F=1 - F=0 -492,7 MHz (pomiar -1242,85).
+  E3 p-Ps: 1 233 691 771,7 MHz = 243,0043 nm = 5,102139 eV, +6,854e-5 = +349,7 ueV;  o-Ps: 1 233 633 408,0 MHz = 243,0158 nm =
+    5,101898 eV, +2,123e-5 = +108,3 ueV;  o-Ps - p-Ps -58 364 MHz.  (= 882 bez zwrotu: -4,2e-5, +6,85e-5, +2,12e-5.)
+  E1 wodor F=0: 2 466 993 371,3 MHz = 121,5214 nm = 10,202665 eV, +3,779e-4 = +3854,3 ueV;  F=1 +3852,2 ueV;  F=1 - F=0 -511,8 MHz;
+    p-Ps 242,9188 nm = 5,103936 eV, +4,208e-4 = +2146,8 ueV;  o-Ps 242,9311 nm = 5,103679 eV, +3,703e-4 = +1889,0 ueV.
+  B (884 R1 f 3000 / 6000): wodor F=0 121,4890 nm = 10,205386 eV, +6,447e-4 = +6575,4 ueV; F=1 - F=0 -508,7 MHz; p-Ps 242,7893 nm,
+    +9,542e-4 = +4867,9 ueV; o-Ps 242,8016 nm, +9,036e-4 = +4610,1 ueV.
+  K05 wodor F=0 121,5175 nm = 10,202989 eV, +4,097e-4 = +4178,5 ueV; F=1 - F=0 -503,6 MHz; p-Ps 242,8489 nm, +7,087e-4 = +3615,4 ueV;
+    o-Ps 242,8608 nm, +6,596e-4 = +3365,0 ueV.
+  K20 wodor F=0 121,4697 nm = 10,207006 eV, +8,036e-4 = +8195,9 ueV; F=1 - F=0 -491,4 MHz; p-Ps 242,6677 nm, +1,456e-3 = +7427,5 ueV;
+    o-Ps 242,6801 nm, +1,405e-3 = +7166,1 ueV.
+  Linia z fotonu (energia promieniowania) przy E3 wieksza o dlug: wodor ~ +1,1e-3 od |dE| -- linia z poziomow i z fotonu sie rozchodza.
+POST HOC (nie reguly).
+  (a) Prawo czesciowego debetu dziala do 1e-7: kazda jednostka debetu podnosi blokade o 1 / mu w J -- przesuniecie to dokladnie energia,
+      ktorej pole nie moglo oddac.  Minimalny debet usuwajacy przesuniecie ~ mu |d_B| (wodor 2,6e-4, Ps 1,65e-4); E3 zuzyl wiecej
+      (3,97e-4 wodor, 1,87e-4 / 2,62e-4 Ps) -- czesc dlugu idzie na wahania konta przy ladowaniu.
+  (b) Przy slabszym kappa blokada n = 2 przed oporem przesunieta: J_2 2,000049 (wodor), 2,000678 (Ps) wobec 2,000003 / 2,000011.
+  (c) Przesuniecie nie jest ani czystym przestrzalem (d ~ v), ani rownowaga (d stale): rosnie z kappa podliniowo przy duzym kappa.
+DECYZJA.  Glowna D TAK: ograniczony debet konta pola usuwa przesuniecie blokady n = 1 (4/4), z dokladnym prawem czesciowym (H886p).
+  Glowna O NIE i Q NIE: mechanizm mieszany (przesuniecie ~ kappa^0,4-1,4).  Cena debetu: foton wiekszy od |dE| o dlug (do 1,5e-3) --
+  linia z poziomow wraca do wartosci 882 (wodor -4,2e-5), a linia z fotonu nie.  Nastepny krok: zwrot dlugu (konto wraca do zera z tempem
+  2 Gamma w obie strony, |E_f| -> 0) -- czy blokada zostaje w J = 1 i foton = |dE| jednoczesnie.

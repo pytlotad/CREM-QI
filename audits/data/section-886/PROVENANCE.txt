@@ -1,0 +1,8 @@
+AUDYT 886 -- PROVENANCE
+Drzewo bazowe: 95822f14 (audyt 885).  Silnik nietkniety.
+Pliki: prereg886.txt (23:01, UZUPELNIENIE 1 2026-11-30 00:05), local886.cpp (= ../section-885/local885.cpp + EDEB: obcinanie prowadzenia
+  dopiero przy E_f <= -EDEB; naglowek "# 886 EDEB" gdy EDEB != 0; EDEB 0 wydruk identyczny z local885), runs/jobs886.py (16 biegow:
+  K05, K20, E1, E3 x 4 kanaly; jak 884 R1 f 3000 / 6000), runs/all.sh (kompilacja local886 + local885, 3 kontrole bajtowe, xargs -P 3,
+  ulimit -v 2500000, LC_ALL=C), ana886.py (werdykty + raport; odniesienie B = 884 R1 f 3000 / 6000 z ../section-884/runs/runs884.tar.xz).
+Biegi: 23:02:17 - 23:57:14, wyniki w runs/runs886.tar.xz (out/runs: *.txt, *.err, C1-C3 obu programow); analiza out/ana886.txt.
+Kompilacja: g++ -O3 -march=native -std=c++17, binaria w scratchpadzie s886 (usuniete).

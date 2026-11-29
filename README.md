@@ -12657,6 +12657,21 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Pole, które może pożyczyć trochę energii, przywraca poziom n = 1 (audyt 886)
+
+W 885 wyglądało na to, że atom przelatuje przez poziom n = 1, bo ląduje za szybko. 886 sprawdził to dwiema drogami, osobno dla
+wodoru F = 0 i F = 1, p-Ps i o-Ps.
+
+* Prowadzenie słabsze i silniejsze (połowa i dwa razy): atom ląduje odpowiednio wolniej i szybciej, a przesunięcie maleje i rośnie
+  — ale nie w tej samej proporcji. To nie jest czysty „przelot”; mechanizm jest mieszany.
+* Pole, które może zejść trochę „pod kreskę” (pożyczyć energię): przy małym długu poziom podnosi się dokładnie o tyle, ile przewiduje
+  rachunek, a przy większym wraca na swoje miejsce. Przesunięcie było więc po prostu energią, której puste pole nie mogło oddać atomowi.
+* Linia wodoru wraca wtedy do 121,5724 nm (−429 µeV od pomiaru, jak w 882). Haczyk: pole kończy z długiem, a foton jest przez to
+  o około 0,1 % za duży.
+
+Wniosek: wiemy, skąd bierze się przesunięcie i jak je usunąć. Następny krok: pole musi swój dług spłacić, tak by poziom i foton
+zgadzały się jednocześnie.
+
 #### Poziom n = 1 przesuwa się nie przez puste konto, tylko przez zbyt szybkie lądowanie (audyt 885)
 
 W 884 poziom n = 1 po przejściu osiadał odrobinę za nisko, gdy energia z pola szła do promieniowania. Podejrzewaliśmy puste

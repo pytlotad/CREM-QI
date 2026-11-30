@@ -1,0 +1,116 @@
+# Zakres prototypu dynamicznego — droga pola lokalnego (aktualizacja)
+
+**Szkic do akceptacji autora**, 2026-11-30, po audytach 871–891 (pole lokalne).
+
+Zastępuje plan etapów E1–E7 z `audits/2026-11-26-zakres-prototypu-quasi-3d.md` po jego akceptacji. Dziennik tamtego planu
+(868–891) zostaje bez zmian jako historia. Nowe etapy oznaczone są literą L, a ich bramki są pisane od nowa.
+
+## Cel
+
+Cel się nie zmienia: obserwable wszystkich poziomów n mają wynikać z dynamiki pola i źródła, a nie z wpisanej energii Sommerfelda.
+Chodzi o wybór stanu, rozszczepienia, zanik i kaskadę.
+
+Każdy kanał liczymy osobno: wodór F = 0 i F = 1, p-Ps i o-Ps. Wyniki porównujemy z pomiarami z cytowaniem. Jedynym wyjątkiem są
+tempa E1 wodoru, dla których odniesieniem jest dokładne tempo QM.
+
+Prototyp nie walczy o ułamki MHz, dopóki nie zgadzają się rzędy wielkości i znaki.
+
+Zmienia się droga. Plan 2026-11-26 zakładał bazę modów 2D/3D (prototyp prowadzenia guide770–784). Jego etap E1 nie przeszedł (868),
+bo wybór torusa EBK wyniósł 10/40, a stany l = 0 nie są atraktorem (869). Od 871 pracujemy na polu lokalnym bez bazy modów. W starym
+planie było ono tylko ryzykiem („kandydat na osobny prototyp”), a teraz staje się główną drogą.
+
+---
+
+## 1. Punkt wyjścia: co pole lokalne już daje (871–891)
+
+Program bazowy: `audits/data/section-888/local888.cpp`, offline, silnik nietknięty.
+
+Ustawienie odniesienia:
+- zegar S3 (CLOCK 3, OMEGA 0);
+- C = 137;
+- Γ = 10⁻³;
+- κ = −0,2 Γ²/μ;
+- jądro W = 2 (wodór) i 4 (Ps), W/DX = 5.
+
+Dla przejść dodatkowo:
+- konto pola ze spłatą długu (GRET 3), debet EDEB ≥ 10⁻⁵;
+- opór liczony od energii blokady (E1L);
+- bilans od włączenia oporu (PSUM).
+
+| obszar | stan | audyty |
+|---|---|---|
+| poziomy | blokady na fazie całkowitej J_φ = J − s są dynamicznie przyciągające (n = 1, 2, 3; od góry i od dołu, ten sam stan; 4 kanały) | 872, 879, 880 |
+| ciemność | stan zablokowany prawie nie promieniuje: R = (ΓT/π)², a przy reakcji od \|ψ\|² pole nie dopłaca | 876, 877 |
+| przejście 2 → 1 | kończy się blokadą n = 1 w J = 1 do 2,6·10⁻⁶; foton = \|ΔE\| do 7·10⁻⁷; dług pola ≤ 2,3·10⁻⁷; linia z poziomów = linia z fotonu | 882–888 |
+| energia poziomu | E = Bohr(J_φ + s), gdzie s to precesja Thomasa–BMT w obiegu (wzór do 4·10⁻⁵, ~1/c², ~1/L²); linia = Bohr + spin + J_φ (reszta ≤ 10⁻⁹ Ha) | 889, 890 |
+| relatywistyka | MODE 1 na orbitach kołowych = Sommerfeld do 0,3 %; elipsy w toku (892) | 890, 892 |
+| elipsy | przesunięcie energii elips to składnik prowadzenia ~κ, więc energię elips bierzemy z ekstrapolacji κ → 0 | 891 |
+
+**Czego brakuje** (powód tej aktualizacji):
+
+1. **Kwantowane jest tylko J.** L jest swobodne i zależy od startu (890: L_k/L0 do 0,15 %). Nie ma drugiej liczby kwantowej, a więc
+   ani stanów S, ani rozróżnienia 2S i 2P.
+2. **Prototyp jest płaski.** Orbita nie wybiera płaszczyzny w 3D, nie ma kierunku L ani precesji płaszczyzny.
+3. **Spin daje złą strukturę:**
+   - skalowanie ~1/(n³L²);
+   - F = 1 − F = 0 równe 3/8 wartości Fermiego;
+   - spin elektronu przesuwa linię wodoru o −84,8 GHz, a Dirac daje +30,1 GHz (przeciwny znak).
+4. **Przejście ma ręczny wyzwalacz i ręczne tempo.** Jest skok TJ/NJ i prawo oporu 4f·P_QM·p₁p₂. Pole samo nie wytwarza ani
+   momentu przejścia, ani częstości ω₂₁ (883).
+5. **Przesunięcia J_φ zależą od historii blokady:** w linii wodoru +5 258 MHz statycznie wobec +931 MHz dynamicznie (889).
+
+## 2. Etapy
+
+Każdy etap to osobny audyt (lub seria) z preregiem i bramką. Następny etap ruszamy dopiero po przejściu poprzedniego.
+Tor L7 jest równoległy (patrz decyzja (b)).
+
+| etap | co dodaje | bramka |
+|---|---|---|
+| **L0** rdzeń (zamknięty) | blokady J, ciemność, przejście z bilansem, rozkład poziomów, MODE 1 kołowe | spełnione w 872–891 (tabela w punkcie 1); odniesienie dla dalszych etapów |
+| **L1** kwantowanie L w płaszczyźnie | druga faza zegara, kątowa (apsydalna), tak by pole blokowało dwa działania, J_r i L (warunek EBK dla dwóch działań, w tym kandydat Langera L = l + ½); bez spinu, potem 4 kanały | (i) z mimośrodów startowych e ∈ [0; 0,9] blokady w dyskretnych L: rozrzut L_k < 1 % odstępu w ≥ 90 % biegów; (ii) dyskretne wartości to l + ½ (Langer) albo l + 1, zapisane w preregu jako alternatywy; (iii) stan o najmniejszym L przy n = 1 bez spadku na centrum przez ≥ 4 × czas wychwytu (ryzyko 872–874); (iv) energia = Bohr(n) niezależnie od L przy κ → 0 (MODE 0) |
+| **L2** quasi-3D | płaszczyzna orbity ⊥ L w 3D; pole w płaszczyźnie orbity, która obraca się z L; spin jako wektor (BMT w 3D) | (i) bez spinu płaszczyzna stała do 10⁻⁶ rad na obieg; (ii) ze spinem precesja płaszczyzny i spinu zgodna z BMT (wzór analityczny, 1 %); (iii) wynik L1 bez zmian |
+| **L3** relatywistyka dla stanów (n, L) | MODE 1 dla stanów z L1; precesja apsyd jako obserwabla | wodór bez spinu: energia (κ → 0) = Sommerfeld dla kwantowanych (n, L) do 1 %; tempo precesji apsyd = Sommerfeld (znak, 1 %); Ps tylko raport (dwa ciała, Breit) |
+| **L4** struktura subtelna | rozszczepienie stanów o tym samym n i różnym L, z relatywistyką i spinem | najpierw rząd i znak, potem 10⁻³: 2P₃/₂ − 2P₁/₂ = 10 969,045(15) MHz (Hagley i Pipkin, PRL 72, 1172 (1994)) = 45,364 µeV = 2,7331 cm; przesunięcie Lamba 2S₁/₂ − 2P₁/₂ = 1 057,845(9) MHz (Lundeen i Pipkin, PRL 46, 232 (1981)) tylko jako raport (QED, nie cel) |
+| **L5** spin: postać sprzężenia | zmiana sposobu, w jaki spin wchodzi w fazę (obecnie MS·Φ w zegarze), tak by stany S (L z L1) miały sprzężenie kontaktowe | wodór F = 0 / F = 1: 1S 1 420,405 751 768(1) MHz (Hellwig i in., IEEE Trans. Instrum. Meas. IM-19, 200 (1970)) i 2S 177,556 834 3(67) MHz (Kolachevsky i in., PRL 102, 213002 (2009)) do 10 %, stosunek 2S/1S = 1/8 do 1 %; linia 1S–2S F = 1 − F = 0 wobec −1 242,85 MHz; znak członu spinowego jak u Diraca |
+| **L6** pozytonium | równe masy, dwa spiny, odrzut, anihilacja wirtualna | rozszczepienie 1S p-Ps / o-Ps 203 389,10(74) MHz (Ritter i in., PRA 30, 1331 (1984)) co do rzędu, potem 10 %; n = 2: ν₀ (Gurung, PRL 125, 073002 (2020)), ν₁ (Hagena, PRL 71, 2887 (1993)), ν₂ (Sheldon, PRL 131, 043001 (2023)) co do rzędu; 1S–2S 1 233 607 216,4 MHz (Fee i in., PRL 70, 1397 (1993)); blokada elipsy Ps w MODE 1 (890) |
+| **L7** wyzwalacz i źródło energii przejścia (tor równoległy) | zamiast skoku TJ/NJ i prawa oporu: przejście wytwarzane przez samo pole; kandydaci: szum pola o widmie ~ω³ (SED) albo zarodek pierścienia niższej orbity, który daje dudnienie przy ω₂₁ | (i) tempo ucieczki z blokady n = 2 skaluje się jak ω₂₁³ \|d₂₁\|² (wykładnik 1 ± 0,1 w ω, Γ, C); (ii) wodór 2p → 1s: τ = 1,600(4) ns (Bickel i Goodman, Phys. Rev. 148, 1 (1966)) co do rzędu, potem 10 %; (iii) widmo oddawanej mocy wąskie przy ω₂₁ (szerokość < 10⁻³ ω₂₁), a nie świergot ω_orb; (iv) bilans L0 bez zmian (foton = \|ΔE\| do 10⁻⁶); (v) reguła Δl = ±1 dopiero po L1 |
+| **L8** decyzja o produkcji | co przenieść do silnika, z wyłącznikiem | reguły 848 (bajt w bajt, walidacja 72/72) |
+
+Pozytonium, pomiary czasów życia (raport w L7):
+- o-Ps: λ = 7,0401(7) µs⁻¹ (Vallery, Zitzewitz i Gidley, PRL 90, 203402 (2003));
+- p-Ps: λ = 7,9909(17) ns⁻¹ (Al-Ramadhan i Gidley, PRL 72, 1632 (1994)).
+
+## 3. Decyzje
+
+- **(a)** Program bazowy to linia `local871 → … → local888`; każdy etap to nowy plik w `audits/data/section-NNN`, z kontrolą bajtową
+  wobec poprzednika przy wyłączonych nowych opcjach.
+- **(b)** L7 nie blokuje L1–L6. Bramka L7 (v) (Δl = ±1) czeka na L1.
+- **(c)** Prototyp pozostaje offline; silnik dopiero w L8.
+- **(d)** Kolejność: L1 najpierw. Od kwantowania L zależą L2–L6 i reguła wyboru w L7.
+- **(e)** Prototyp modowy (guide770–784, 868–869) jest zamrożony: E1 w starym planie niezaliczony i zamknięty. Wyniki 778–780 (wybór
+  torusa przez pętlę lokalną) i licznik kaustyk −π/2 (869: faza Maslova wymagana) są wskazówką dla L1.
+- **(f)** Energia poziomów eliptycznych: zawsze ekstrapolacja κ → 0 (891), osobno w każdym kanale.
+- **(g)** Etykiety kanałów zostają z decyzji (e) starego planu:
+  - od L1 wodór n ≥ 2 jako (n, L, j, F);
+  - pozytonium jako (S, J);
+  - odpowiedniość F = 0 ↔ p-Ps i F = 1 ↔ o-Ps obowiązuje tylko w stanach S.
+
+## 4. Ryzyka
+
+- **L1:** jeden zegar fazy kwantuje tylko J (890). Druga faza może nie dać się zbudować tak, by pole lokalne ją pamiętało. Wtedy L
+  pozostanie importem i trzeba to zapisać. Licznik kaustyk z 869 wskazuje kierunek, ale w 868 nie wystarczył.
+- **L1:** spadek stanów o małym L przy n = 1 (872–874: przy szerokim jądrze spadają tylko orbity prawie radialne). Jeśli stan S
+  ma L = ½ (Langer), może być na granicy.
+- **L2:** koszt. Pole w obracającej się płaszczyźnie jest tanie, pełne pole 3D nie (7,8 GB RAM; jeden stan = jeden proces,
+  `ulimit -v`).
+- **L4–L5:** obecne sprzężenie spinu ma zły znak i współczynnik 3/8 Fermiego (889–890). Bez zmiany postaci w L5 struktura
+  subtelna i nadsubtelna nie przejdą bramek, nawet przy poprawnym L.
+- **L7:** skala tempa. Γ = 10⁻³ ustala sztywność blokady, a A ≈ 1,5·10⁻⁸ j.a. jest pięć rzędów mniejsze. Szum, który otwiera
+  orbitę we właściwym tempie, może zaburzać położenie poziomów (do sprawdzenia w bramce (iv)).
+- **Ogólne:** przesunięcia J_φ zależą od historii (889). Każda linia musi podawać historię blokady (statyczna albo po przejściu).
+
+## 5. Dziennik etapów
+
+| etap | audyt | wynik |
+|---|---|---|
+| L0 | 871–891 | rdzeń, patrz punkt 1; 892 (elipsy MODE 1, κ → 0) w toku |

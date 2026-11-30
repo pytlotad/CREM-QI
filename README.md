@@ -12657,6 +12657,22 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Orbity wydłużone i poprawki relatywistyczne (audyt 890)
+
+889 pokazał, że model daje efekty spinu malejące jak n⁻⁵, a prawdziwy atom jak n⁻³. 890 sprawdził dwie drogi naprawy,
+osobno dla wodoru F = 0 i F = 1, p-Ps i o-Ps.
+
+* Orbity wydłużone (eliptyczne): efekt spinu zależy od momentu pędu orbity jak 1/L², dokładnie jak przewidział rachunek. Gdy
+  porównujemy poziomy o tym samym momencie pędu, rozszczepienie maleje jak n⁻³ — właściwa potęga. Ale jego wielkość (3/8
+  wartości kwantowej) i znak efektu spinu elektronu zostają złe.
+* Poprawki relatywistyczne (MODE 1): na orbitach kołowych energia zgadza się z klasycznym wzorem Sommerfelda do 0,3 %. Na orbicie
+  wydłużonej nasza przewidywana reguła kwantowania nie sprawdziła się.
+* Niespodzianka: każda orbita wydłużona ma małe, stałe przesunięcie energii, takie samo dla wodoru i pozytonium, ze spinem i bez.
+  Nie wiemy jeszcze skąd. Bez niego wynik relatywistyczny byłby bliski Sommerfelda.
+
+Wniosek: kierunek „stany o małym momencie pędu” poprawia potęgę n, ale nie znak ani wielkość efektu spinu. Następny krok:
+wyjaśnić przesunięcie energii orbit wydłużonych.
+
 #### Skąd się biorą odchyłki linii: spin, który kręci się na orbicie (audyt 889)
 
 Po 888 wiedzieliśmy, że błędy linii siedzą w samych poziomach. 889 rozłożył energię każdego poziomu na kawałki, osobno dla

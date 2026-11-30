@@ -1,0 +1,93 @@
+AUDYT 890 -- BLOKADY ORBIT ELIPTYCZNYCH (MODE 0) I RELATYWISTYCZNE (MODE 1): POTEGA n W SKLADNIKU SPINOWYM I POPRAWKA RELATYWISTYCZNA
+(PROGRAM ../section-888/local888.cpp BEZ ZMIAN; SILNIK NIETKNIETY).
+PREREG 2026-11-30 09:56 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 890: blokady orbit eliptycznych i MODE 1".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 889: energia blokady = -mu / 2 (J_phi + s)^2, s = sum MS_k c_k mu / (M_k C^2 n^2) na orbicie kolowej (24/24 do 4e-5).
+  - 880 (C 137, MODE 0): blokady eliptyczne e 0,85 / 0,95 istnieja (n = 2 LOCK; n = 1 wychwyt dlugi przy starcie N0 n + 0,02); L_k / L0
+    0,92-0,96 przy e 0,95 n = 1 (L dryfuje).  879 (C 10): faza spinowa e 0,85 / e 0 = 3,6 (wodor n = 1).
+  - 875: MODE 1 = wzajemne pola Lienarda-Wiecherta bez reakcji wlasnej; c 137 blokady przetrwaly (J_k 0,999991 / 1,999961).
+  - Kod: cykl = przejscie przez peryapsis dla E0 >= 0,1, kat 2 pi dla E0 < 0,1; start w peryapsis, a = N0^2 / mu, L = N0 sqrt(1 - E0^2);
+    energia MODE 1 = sum (gamma - 1) m c^2 - 1/r + czlon Darwina.
+RACHUNEK / HIPOTEZY (przy planowaniu).
+  (S) Faza spinowa na elipsie Keplera: oba wyrazy precesji (B od ruchu drugiej czastki, beta x E od wlasnego) ~ L / r^3, a
+      (L / r^3) dt = L dtheta / r = mu dtheta (1 + e cos) / L -> calka po obiegu 2 pi mu / L; razem Phi_k / 2 pi = c_k mu / (M_k C^2 L^2) (kolowa: L = n).  s = sum MS_k c_k mu / (M_k C^2 L^2),
+      E = -mu / 2 (J_phi + s)^2 nadal (energia Keplera zalezy tylko od dzialania calkowitego).  Para "kolowa n = 1 (L = 1) -> elipsa n = 2
+      z L = 1 (e = sqrt(3)/2)": skladnik spinowy linii = mu s(L = 1) (1/8 - 1), czyli ~ n^-3 zamiast n^-5.  Przewidywania (C 137, L = 1):
+      wodor F=1 - F=0 = -(7/8) mu^2 c_p / (M1 C^2) = -466,0 MHz (model / Fermi 3/8 = 0,375; 889 kolowe -516,0); spin elektronu w linii
+      -76 821 MHz (889 kolowe -85 049); Ps o-Ps - p-Ps -57 603 MHz (889 -63 775).
+  (R) MODE 1 bez spinu (wodor, czastka probna z mu; odrzut ~ m/M ponizej 0,2 % poprawki): energia Sommerfelda
+      E = mu C^2 [(1 + alpha^2 / N^2)^(-1/2) - 1], alpha = 1/C.  Blokada trzyma dzialanie w cyklu programu:
+      kolowa (cykl katowy 2 pi): 2 pi L = 2 pi J -> N = sqrt(J^2 - alpha^2) (= Sommerfeld k = n);
+      eliptyczna (cykl peryapsis): 2 pi [J_r + L^2 / sqrt(L^2 - alpha^2)] = 2 pi J (precesja peryhelium wchodzi w dzialanie obiegu)
+        -> N = J - alpha^2 / sqrt(L^2 - alpha^2)  (Sommerfeld: N = J - L + sqrt(L^2 - alpha^2)).
+      Przewidywania (C 137, J = n, L = 1): E - E_Bohr: kolowa n = 1 -6,6565e-6, kolowa n = 2 -4,1602e-7, elipsa n = 2 L = 1 -5,4086e-6 Ha
+      (Sommerfeld -2,0802e-6).  Linia kolowa 1 -> elipsa 2: Bohr +8 211 MHz (+3,33e-6); Sommerfeld = Dirac 1S-2S przy alpha = 1/137:
+      +30 111 MHz (+11 alpha^2 / 48 = 1,221e-5); kolowa 1 -> kolowa 2: +41 060 MHz (+15 alpha^2 / 48).
+BIEGI (statyczne blokady: RR 0, GBAL 0; S3: CLOCK 3, OMEGA 0, Gamma 1e-3, kappa domyslne, C 137, WDELAY 0; wodor W 2,0, Ps W 4,0, W / DX = 5;
+  RCUT 0,3 / 0,6; TEND 6e4; xargs -P 3, ulimit -v 2500000, LC_ALL=C).  Kanaly: wodor Z (bez spinu), F=0, F=1; Ps Z, p-Ps, o-Ps.
+  A (MODE 0): elipsa n = 1 (N0 1,00, E0 0,6: L 0,8) i n = 2 (N0 2,00, E0 0,8660254: L 1) x 6 kanalow (12).
+  B (MODE 1): kolowa n = 1, kolowa n = 2, elipsa n = 2 (E0 0,8660254) x 6 kanalow (18).
+  Razem 30.  Odniesienie: 889 (MODE 0 kolowe n = 1, 2) z archiwum.
+DEFINICJE.  Srednie ostatnich 20 % cykli: J_k (J_phi), s_k = J_tot - J_phi, E_k, L_k (kolumna L).  Klasa: blokada gdy |dryf J_phi| < 1e-6.
+  Linie: E_k(n = 2) - E_k(n = 1); para "kolowa 1 -> elipsa 2" (MODE 0: kolowa n = 1 z 889).
+REGULY (osobno wodor F = 0, F = 1, p-Ps, o-Ps tam, gdzie dotyczy).
+ H890s (GLOWNA S)  A, biegi ze spinem (8): |s_k / s_przewid(L_k) - 1| < 1 %; p-Ps |s_k| < 1e-9.  Przewidywanie: TAK.
+ H890e  A (12): |E_k + mu / 2 (J_k + s_k)^2| < 3e-9 Ha.  Przewidywanie: TAK.
+ H890k  A (12): |L_k / L0 - 1| < 1 %.  Przewidywanie: niepewne.
+ H890f  wodor F=1 - F=0 linii "kolowa 1 (889) -> elipsa 2 (A)" w granicach 1 % od wzoru z L_k (~ -466 MHz); Ps o-Ps - p-Ps w granicach 1 %
+        od wzoru (~ -57 603 MHz).  Przewidywanie: TAK.
+ H890r (GLOWNA R)  B wodor Z (3): |E_k - E_przewid(J_k, L_k)| < 3 % |E_przewid - E_Bohr(J_k)| (kwantowanie w cyklu programu; elipsa:
+        N = J - alpha^2 / sqrt(L^2 - alpha^2)).  Przewidywanie: TAK.
+ H890q  B wodor Z: linia kolowa 1 -> elipsa 2 minus Bohr(J_k) = przewidywana (z J_k, L_k) +- 5 % (~ +8 211 MHz).  Przewidywanie: TAK.
+DECYZJA.  H890s, H890f TAK -> skladnik spinowy ~ 1 / (n^3 L^2): przy stanach o rownym L potega n jak w QM (n^-3), wspolczynnik 3/8
+  Fermiego i znak spinu elektronu bez zmian (stany kolowe / eliptyczne maja L != 0; stany S z L = 0 nie istnieja w tym modelu).
+  H890r TAK -> MODE 1 daje poprawke relatywistyczna Sommerfelda z kwantowaniem dzialania w obiegu programu; dla elipsy precesja peryhelium
+  wchodzi w dzialanie i linia 1S-2S modelu jest +3,3e-6 zamiast Diraca +1,22e-5.  H890r NIE -> raport (Sommerfeld?).  Nastepny krok zalezy:
+  definicja cyklu (katowy dla elips: Sommerfeld) i stany o L -> 0.
+RAPORT.  Per bieg: J_k, s_k, s_przewid, L_k / L0, E_k i rozklad (Bohr, J_phi, spin, relatywistyczny), dryf; linie w MHz, nm, eV wobec
+  1S-2S (Parthey 2011: 2 466 061 413,187 MHz; Fee 1993: 1 233 607 216,4 MHz), ueV, F=1 - F=0 (pomiar -1242,85 MHz), o-Ps - p-Ps;
+  porownanie (teoria, nie odniesienie): Dirac / Sommerfeld +30 111 MHz.  Ps MODE 1 -- raport (dwa ciala rownej masy, bez przewidywania).
+LIMITS.  Statyczne blokady z startu dokladnego (N0 = n); jedno C; MODE 1 bez reakcji wlasnej; przewidywanie R dla czastki probnej z mu.
+UJAWNIENIE.  runs/jobs890.py, runs/all.sh, ana890.py pisane po tym preregu; drzewo 59d414e1.
+
+UZUPELNIENIE 1 (2026-11-30 11:05, po biegach; reguly wyzej bez zmian).
+CZASY.  Biegi 09:56:25 - 10:54:08 (30), bez OOM (journalctl -k od 09:50: 0), pliki .err puste.
+ODSTEPSTWA (ujawnione).  ana890.py napisany po starcie, przed wynikami (pierwsza wersja z nieuzywana funkcja pomocnicza, usunieta przed
+  wynikami); galaz p-Ps wybierana po nazwie (lekcja z 889).
+WERDYKTY (wodor F = 0, F = 1, p-Ps, o-Ps).
+ H890s (GLOWNA S) TAK 8/8: s_k / s_przewid(L_k) 0,99996 / 0,99994 (wodor F=0 e1 / e2), 0,99996 / 0,99994 (F=1), 0,99998 / 0,99993 (o-Ps);
+   p-Ps s = 0 dokladnie.  Faza spinowa ~ 1/L^2.
+ H890e NIE 0/12: E_k - E_B(J_k + s_k) = +1,697e-6 Ha (n = 1, e 0,6) i +8,22e-7 Ha (n = 2, e 0,866) -- ta sama wartosc we wszystkich kanalach,
+   ze spinem i bez, w wodorze i Ps (Ps +1,696e-6 / +8,19e-7); na orbitach kolowych 889 <= 2,5e-9.
+ H890k TAK 12/12: L_k / L0 0,99854-0,99983.
+ H890f TAK: wodor F=1 - F=0 (kolowa 1 -> elipsa 2) -465,9 MHz wobec wzoru -465,9 (z L_k); Ps o-Ps - p-Ps -57 578,0 wobec -57 578,4.
+ H890r (GLOWNA R) NIE 2/3: wodor bez spinu MODE 1: kolowa n = 1 E - E_B -6,6557e-6 wobec -6,6565e-6 (0,9999 T), kolowa n = 2 -4,1468e-7
+   wobec -4,1602e-7 (0,9968 T); elipsa n = 2 -1,4425e-6 wobec przewidzianego -5,4184e-6 (0,266 N; Sommerfeld -2,0851e-6).
+ H890q NIE: linia kolowa 1 -> elipsa 2 minus Bohr(J_k) +34 301,3 MHz wobec +8 146,2 (Sommerfeld +30 078,6; Dirac przy C 137 +30 111).
+MODE 1 -- raport.  Wodor ze spinem: kolowe jak bez spinu + s (F=0 n = 1 E - E_B -6,655e-6).  Ps: kolowa n = 1 E - E_B -4,167e-6 (wzor
+  czastki probnej -3,33e-6 -- dwa ciala rownej masy), n = 2 -2,60e-7 (-2,08e-7); elipsa n = 2 BEZ BLOKADY: J_phi - 2 = -5,80e-4, dryf
+  +3,9e-6, L_k / L0 1,0042 (3 kanaly).
+LINIE (Parthey 2011 2 466 061 413,187 MHz, Fee 1993 1 233 607 216,4 MHz).
+  Wodor bez spinu: MODE 0 kolowa 1 -> elipsa 2: 2 466 031 142,4 MHz = 121,5688 nm = 10,198685 eV, -1,2275e-5 = -125,2 ueV;
+    MODE 1 kolowa 1 -> elipsa 2: 2 466 067 252,3 MHz = 121,5670 nm = 10,198835 eV, +2,368e-6 = +24,1 ueV;
+    MODE 1 kolowa 1 -> kolowa 2: 2 466 085 190,1 MHz = 121,5661 nm = 10,198909 eV, +9,642e-6 = +98,3 ueV.
+  Wodor F=0: MODE 0 kolowa 1 -> elipsa 2 121,5726 nm, -4,332e-5 = -441,8 ueV; MODE 1 kolowa 1 -> elipsa 2 2 465 990 695,9 MHz = 121,5708 nm =
+    10,198518 eV, -2,868e-5 = -292,5 ueV; MODE 1 kolowa 1 -> kolowa 2 121,5703 nm, -2,474e-5 = -252,3 ueV.
+  Wodor F=1: MODE 1 kolowa 1 -> elipsa 2 121,5708 nm, -2,887e-5 = -294,4 ueV.  F=1 - F=0: MODE 0 / MODE 1 kolowa 1 -> elipsa 2 -465,9 /
+    -465,7 MHz; kolowa 1 -> kolowa 2 -516,3 / -515,8 MHz (pomiar -1242,85).
+  Ps: MODE 0 kolowa 1 -> elipsa 2 p-Ps 243,0081 nm = 5,102061 eV, +5,326e-5 = +271,7 ueV; o-Ps 243,0194 nm = 5,101823 eV, +6,59e-6 = +33,6 ueV;
+    o-Ps - p-Ps -57 578 MHz.  MODE 1 kolowa 1 -> kolowa 2: p-Ps 242,9769 nm, +1,814e-4 = +925,6 ueV; o-Ps 242,9895 nm, +1,297e-4 = +661,8 ueV.
+    (MODE 1 elipsa Ps bez blokady -- linia bez znaczenia.)
+POST HOC (nie reguly).
+  (a) Przesuniecie energii elips w MODE 0 (+1,697e-6 n = 1 e 0,6; +8,22e-7 n = 2 e 0,866) jest takie samo w wodorze i Ps, ze spinem i bez --
+      skladnik spoza J_phi i spinu, zalezny od ksztaltu orbity (kandydaci: sila prowadzenia na elipsie, definicja cyklu peryapsis).
+      Niewyjasnione.
+  (b) Po odjeciu (a) elipsa MODE 1: -1,4425e-6 - 8,22e-7 = -2,265e-6 wobec Sommerfelda -2,085e-6 (9 %) i przewidywania -5,418e-6; linia
+      kolowa 1 -> elipsa 2 +34 301 - 5 410 = +28 891 MHz wobec Sommerfelda +30 079 (-4 %).  Czyli precesja peryhelium chyba NIE wchodzi do
+      dzialania obiegu tak, jak zalozylem -- do sprawdzenia po wyjasnieniu (a).
+  (c) MODE 1 kolowe = Sommerfeld k = n do 0,3 % -- relatywistyczna energia kinetyczna dziala; linia wodoru bez spinu kolowa 1 -> elipsa 2
+      +24 ueV od pomiaru.
+DECYZJA.  Glowna S TAK: skladnik spinowy ~ 1 / (n^3 L^2) -- dla stanow o rownym L potega n jak w QM, ale wspolczynnik Fermiego 3/8 (F=1 - F=0
+  -466 MHz, 0,375 pomiaru) i znak spinu elektronu bez zmian.  Glowna R NIE: MODE 1 odtwarza Sommerfelda na orbitach kolowych, na elipsie
+  przewidywane kwantowanie z precesja odrzucone; wynik elips zaklocony przesunieciem (a).  Ps elipsa MODE 1 bez blokady.  Nastepny krok:
+  wyjasnic (a) -- elipsy MODE 0 przy kappa x 0,5 / x 2 i Gamma, dzialanie z elementow orbity wobec kolumny J; potem MODE 1 elipsy.

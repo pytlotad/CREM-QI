@@ -1,0 +1,7 @@
+AUDYT 890 -- PROVENANCE
+Drzewo bazowe: 59d414e1 (audyt 889).  Silnik nietkniety.  Program ../section-888/local888.cpp bez zmian.
+Pliki: prereg890.txt (09:56, UZUPELNIENIE 1 11:05), runs/jobs890.py (30 biegow statycznych: A MODE 0 elipsy n = 1 e 0,6 i n = 2 e 0,8660254;
+  B MODE 1 kolowe n = 1, 2 i elipsa n = 2; kanaly wodor Z, F0, F1, Ps Z, pPs, oPs), runs/all.sh (kompilacja local888, xargs -P 3,
+  ulimit -v 2500000, LC_ALL=C), ana890.py (werdykty + raport; 889 kolowe z ../section-889/runs/runs889.tar.xz).
+Biegi: 09:56:25 - 10:54:08, wyniki w runs/runs890.tar.xz (out/runs: *.txt, *.err); analiza out/ana890.txt.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s890 (usuniete).

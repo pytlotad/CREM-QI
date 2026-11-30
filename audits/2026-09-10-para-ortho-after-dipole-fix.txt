@@ -13883,3 +13883,20 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      +351,4 ueV; o-Ps 243,0168 nm = 5,101877 eV, +1,718e-5 = +87,6 ueV (Fee 1993); o-Ps - p-Ps -63 768 MHz.  POST HOC: blokada po
      ladowaniu J 1,0000002 / 1,0000010 nad statyczna -- E1L ze statyki za nisko o 6e-7 - 2,6e-6 w J, stad resztkowy obieg.
 888c. DALEJ.  Rozklad energii blokad n = 1 i n = 2 na skladniki (spin, prowadzenie, J_phi) wobec -4,3e-5 i -516 MHz; E1L samouzgodnione.
+
+889. ROZKLAD ENERGII BLOKAD n = 1 I n = 2 NA SKLADNIKI (PROGRAM ../section-888/local888.cpp BEZ ZMIAN; S3, OMEGA 0, MODE 0; SILNIK
+     NIETKNIETY; 2026-11-30) -- GLOWNE S I L TAK.
+     Polecenie autora: "Zrobmy 889: rozklad energii blokad na skladniki".  Rachunek z kodu: blokada trzyma J_phi = J_tot - s, s = faza
+     precesji Thomasa-BMT w obiegu; na orbicie kolowej s = sum MS_k c_k mu / (M_k C^2 n^2), c_k = (g_k/2 - 1/2) M_inna / MT + (g_k/2) M_k / MT;
+     E = -mu / 2 (J_phi + s)^2.  28 statycznych blokad (spin kazdej czastki osobno, n = 1, 2, C 137 / 274), osobno wodor F = 0, F = 1, p-Ps,
+     o-Ps; odniesienie dynamiczne 888 A4.  Dane: audits/data/section-889/ (prereg889.txt z UZUPELNIENIEM 1, PROVENANCE.txt,
+     out/ana889.txt, runs/runs889.tar.xz).
+889a. WYNIKI WG PREREGU.  H889s TAK (GLOWNA S, 24/24: s / wzor - 1 <= 4e-5).  H889c TAK (1/c^2: 0,25000-0,25001).  H889f TAK (F = 1 - F = 0
+     -516,3 MHz wobec -516,0; o-Ps - p-Ps -63 769,7 wobec -63 774,6).  H889l TAK (GLOWNA L, 4/4: linia 888 A4 = Bohr + spin + J_phi, reszta
+     <= 1e-9 Ha wodor, 5,6e-9 Ha Ps).  H889z NIE (3/4) i H889e NIE (22/28): Ps n = 1 reszta +2,5e-9 Ha (prog 2e-9), takze bez spinu.
+     Ujawnione: ana889 v1 wybieral galaz p-Ps warunkiem == 0 (numerycznie -2,7e-16), poprawione po wynikach zgodnie z tekstem regul.
+889b. RAPORT.  Wodor F = 0 statycznie: Bohr 2 466 038 423,7 MHz - 84 790,9 (spin) + 5 257,9 (J_phi) = 2 465 958 889,9 MHz = 121,5724 nm =
+     10,198387 eV, -4,157e-5 = -424,0 ueV (Parthey 2011); bez spinu -7,19e-6 = -73,3 ueV.  p-Ps 243,0025 nm, +7,62e-5 = +388,7 ueV; o-Ps
+     243,0150 nm, +2,45e-5 = +125,0 ueV (Fee 1993).  Model / Fermi dla F = 1 - F = 0 = (3/8)(31/32)/(7/8) = 0,4152 (n^-5 wobec n^-3).  Dla
+     porownania (teoria): Dirac +30 094 MHz w linii wodoru, spin modelu -84 791 MHz.
+889c. DALEJ.  Potega n i znak: blokady o malym L (orbity eliptyczne), MODE 1; usunac zaleznosc J_phi od historii.

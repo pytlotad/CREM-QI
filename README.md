@@ -12657,6 +12657,22 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Skąd się biorą odchyłki linii: spin, który kręci się na orbicie (audyt 889)
+
+Po 888 wiedzieliśmy, że błędy linii siedzą w samych poziomach. 889 rozłożył energię każdego poziomu na kawałki, osobno dla
+wodoru F = 0 i F = 1, p-Ps i o-Ps, włączając spin każdej cząstki osobno.
+
+* Spin cząstki obraca się na każdym okrążeniu o mały kąt (precesja Thomasa). Model trzyma stałą całą fazę, więc orbita musi
+  się minimalnie poszerzyć, żeby ten kąt wyrównać — i poziom idzie w górę. Prosty wzór przewiduje ten kąt do 0,004 % w 24
+  przypadkach, a przy dwukrotnie większej prędkości światła daje dokładnie ćwierć efektu.
+* Cała odchyłka linii wodoru od prostego wzoru Bohra i całe rozszczepienie F = 1 − F = 0 to ten jeden efekt plus małe
+  przesunięcia samych blokad.
+* To, że rozszczepienie wychodziło 0,415 wartości zmierzonej, okazało się czystą arytmetyką: model daje efekt malejący jak
+  n⁻⁵, a prawdziwy atom jak n⁻³. Przypadkowo trafiona liczba, nie trafiona fizyka.
+
+Wniosek: znamy każdy składnik linii z dokładnością do miliardowej części hartree. Brakuje fizyki stanów, w których elektron
+prawie nie krąży (moment pędu bliski zera), i poprawek relatywistycznych — tam jest następny krok.
+
 #### Poziom, foton i pole wreszcie się zgadzają (audyt 888)
 
 Po 887 zostały dwie rysy: foton wodoru wyglądał na odrobinę za mały, a na poziomie n = 1 wciąż krążył mały strumień energii.

@@ -1,0 +1,9 @@
+AUDYT 888 -- PROVENANCE
+Drzewo bazowe: b95e2f95 (audyt 887).  Silnik nietkniety.
+Pliki: prereg888.txt (07:43, UZUPELNIENIE 1 08:50), local888.cpp (= ../section-887/local887.cpp + E1L / E2L: energie odniesienia prawa oporu
+  882, domyslnie -MU/2, -MU/8; PSUM=1: sumy Wrr, Wg od TDRAG i linia "# 888 SUM" na koncu; nieustawione: wydruk identyczny z local887),
+  runs/jobs888.py (16 biegow: R4, A4, A5, A0 x 4 kanaly; E1L z 885 S0), runs/all.sh (kompilacja local888 + local887, 3 kontrole bajtowe,
+  xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana888.py (werdykty + raport; odniesienie B = 884 R1 f 3000 / 6000 z
+  ../section-884/runs/runs884.tar.xz).
+Biegi: 07:44:15 - 08:40:58, wyniki w runs/runs888.tar.xz (out/runs: *.txt, *.err, C1-C3 obu programow); analiza out/ana888.txt.
+Kompilacja: g++ -O3 -march=native -std=c++17, binaria w scratchpadzie s888 (usuniete).

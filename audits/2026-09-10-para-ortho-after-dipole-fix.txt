@@ -13867,3 +13867,19 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      POST HOC: na blokadzie n = 1 staly obieg 2,4e-9 / j.a. (opor -> promieniowanie -> pole -> czastka), bo energia blokady lezy 1,3e-5 Ha
      nad -mu/2 i prawo 882 nie gasnie; czesc niedoboru (6,8e-6 Ha) niewyjasniona.
 887c. DALEJ.  Prawo oporu liczone od energii blokady (p2 = 0 na blokadzie n = 1); foton = |dE| do 1e-6 w 4/4?
+
+888. OPOR LICZONY OD ENERGII BLOKADY n = 1 (OFFLINE local888.cpp = local887 + E1L / E2L (energie odniesienia prawa oporu 882) + PSUM
+     (sumy od TDRAG); S3, OMEGA 0, C 137; SILNIK NIETKNIETY; 2026-11-30) -- GLOWNA M TAK (4/4).
+     Polecenie autora: "Zrobmy 888: opor liczony od energii blokady".  Przed preregiem: niedobor fotonu 887 = artefakt okna (konto -6,8e-6
+     juz w obiegu skoku).  R4 (887 X4, okno od TDRAG), A4 / A5 / A0 (E1L = blokada 885 S0, EDEB 1e-4 / 1e-5 / 0); GRET 3; wodor F = 0, F = 1,
+     p-Ps, o-Ps.  16 biegow + 3 kontrole.  Dane: audits/data/section-888/ (prereg888.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana888.txt,
+     runs/runs888.tar.xz).
+888a. WYNIKI WG PREREGU.  H888c TAK.  H888w NIE (blad znaku w preregu; poprawny znak: tozsamosc konta do 7e-9 16/16, post hoc).
+     H888r TAK.  H888m TAK (GLOWNA M, 4/4: blokada d <= 2,6e-6, dlug <= 2,3e-7, 1 - phi_TD -6,3e-7 .. -6,8e-7).  H888s NIE (opor koncowy
+     -7e-6 / -3,7e-6 > 1e-6; obieg zmniejszony 5-7x).  H888t TAK (debet 1e-5 to samo).  H888z TAK (bez debetu przesuniecie jak 884).
+     DECYZJA: GRET 3 + maly debet + E1L = odniesienie dla przejsc; linia z poziomow = linia z fotonu do 7e-7.
+888b. RAPORT.  A4 linie: wodor F = 0 2 465 954 554,1 MHz = 121,5726 nm = 10,198369 eV, -4,333e-5 = -441,9 ueV (Parthey 2011; foton
+     -435,5 ueV); F = 1 -444,1 ueV; F = 1 - F = 0 -515,7 MHz (pomiar -1242,85; 0,415); p-Ps 243,0043 nm = 5,102141 eV, +6,887e-5 =
+     +351,4 ueV; o-Ps 243,0168 nm = 5,101877 eV, +1,718e-5 = +87,6 ueV (Fee 1993); o-Ps - p-Ps -63 768 MHz.  POST HOC: blokada po
+     ladowaniu J 1,0000002 / 1,0000010 nad statyczna -- E1L ze statyki za nisko o 6e-7 - 2,6e-6 w J, stad resztkowy obieg.
+888c. DALEJ.  Rozklad energii blokad n = 1 i n = 2 na skladniki (spin, prowadzenie, J_phi) wobec -4,3e-5 i -516 MHz; E1L samouzgodnione.

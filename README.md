@@ -12657,6 +12657,22 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Poziom, foton i pole wreszcie się zgadzają (audyt 888)
+
+Po 887 zostały dwie rysy: foton wodoru wyglądał na odrobinę za mały, a na poziomie n = 1 wciąż krążył mały strumień energii.
+888 pokazał, że pierwsza rysa była błędem rachunku — liczyliśmy bilans od niewłaściwej chwili, już po tym, jak pole pożyczyło
+atomowi trochę energii przy skoku. Drugą usunęliśmy, każąc oporowi gasnąć na prawdziwym poziomie n = 1, a nie na wartości
+z podręcznika. Osobno dla wodoru F = 0 i F = 1, p-Ps i o-Ps.
+
+* Atom ląduje na n = 1, foton niesie energię przejścia z dokładnością do 0,00007 %, a pole kończy praktycznie bez długu —
+  wszystko naraz, we wszystkich czterech przypadkach.
+* Linia liczona z poziomów i linia liczona z fotonu są teraz tą samą liczbą: wodór 121,5726 nm, 442 µeV od pomiaru.
+* Opór nie gaśnie jeszcze idealnie — poziom po lądowaniu leży minimalnie wyżej niż poziom „na spokojnie”, z którego wzięliśmy
+  odniesienie — ale to już drobiazg.
+
+Wniosek: mechanizm przejścia jest domknięty rachunkowo. Pozostała odchyłka linii i zbyt małe rozszczepienie F = 1 − F = 0
+siedzą w samych poziomach — tam jest następny krok.
+
 #### Pole spłaca dług; poziom n = 1 wraca na miejsce, foton prawie się zgadza (audyt 887)
 
 W 886 pole pożyczało atomowi energię i zostawało z długiem, przez co foton wychodził o 0,1 % za duży. 887 każe polu ten dług

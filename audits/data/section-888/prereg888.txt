@@ -1,0 +1,94 @@
+AUDYT 888 -- OPOR LICZONY OD ENERGII BLOKADY n = 1 (p2 = 0 NA BLOKADZIE) PRZY SPLACIE DLUGU POLA
+(OFFLINE local888.cpp = ../section-887/local887.cpp + E1L (energia odniesienia n = 1 w prawie oporu 882) + PSUM (sumy od TDRAG);
+SILNIK NIETKNIETY).
+PREREG 2026-11-30 07:43 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 888: opor liczony od energii blokady".
+JUZ PRZED PREREGIEM (ujawnione; z archiwow 885 i 887, liczone przed tym preregiem):
+  - Energia statycznej blokady n = 1 (885 S0, bez konta, srednia ostatnich 20 %, odchylenie w obiegu < 1e-10): wodor F=0 -0,4997149468,
+    F=1 -0,4997148658 (-mu/2 = -0,4997278397: blokada wyzej o 1,289e-5 / 1,297e-5); p-Ps -0,2500008187 (o 8,2e-7 NIZEJ niz -1/4), o-Ps
+    -0,2499908142 (wyzej o 9,19e-6).  Blokada dynamiczna 887 X3: -0,4997148179 / -0,4997147405 / -0,2499994455 / -0,2499902626 (wyzej
+    od S0 o 1,3e-7 / 1,3e-7 / 1,4e-6 / 5,5e-7).
+  - Niedobor fotonu 887 rozlozony: konto mialo juz na koncu pierwszego obiegu po skoku (TJ = TDRAG) E_f = -6,81e-6 (wodor), -9,3e-7 /
+    -9,4e-7 (Ps) -- prowadzenie z debetem dalo czastce energie w obiegu skoku, PRZED oknem analizy (okno od konca tego obiegu).  Wtedy
+    |dE| - foton = E_f(kon) - E_f(okno) = -1,19e-6 + 6,81e-6 = 5,62e-6 (wodor), zgodnie z 1 - phi 1,58e-5; Ps 4,9e-6 / 3e-7 tak samo.
+    Tozsamosc konta (E_f + sum Wg + L = 0 od okna) sprawdzona w X3 / X0 do 8e-9.  "Niewyjasnione 6,8e-6" z 887 = artefakt okna.
+  - Staly dlug na koncu 887 X3 (E_f -1,19e-6 wodor, -8,8e-7 o-Ps, -5,4e-8 p-Ps) i staly obieg opor -> promieniowanie -> pole -> czastka
+    2,4e-9 / j.a. w wodorze: energia blokady powyzej -mu/2 daje p2 > 0 na blokadzie.  W p-Ps blokada ponizej -1/4 (p2 = 0) i dlug ~ 0.
+RACHUNEK / HIPOTEZA (przy planowaniu).
+  Prawo 882: P = 4 f P_QM p1 p2, p2 = (E - E1L) / (E2L - E1L) obciete do [0, 1].  882-887: E1L = -mu/2.  Tu E1L = energia blokady n = 1
+  z 885 S0 (ten sam kanal, wartosc niezalezna od biegow 888).  Na blokadzie dynamicznej p2 ~ (E_k - E1L) / (3 mu / 8): wodor 3,4e-7,
+  p-Ps 1,5e-5, o-Ps 5,9e-6 -> opor 2,3e-11 / 5,1e-10 / 2,0e-10 / j.a.  Staly dlug = opor / 2 Gamma: wodor ~ 1e-8, p-Ps ~ 2,6e-7,
+  o-Ps ~ 1e-7 (wobec 1,19e-6 / ~0 / 8,8e-7 w 887).  Gdy p-Ps ladowalo ponizej -1/4, w 888 jego E1L wyzej o 8e-7 niz -1/4, wiec opor
+  na koncu nieco wiekszy (przewidywane).
+  Okno od TDRAG (PSUM): E_TD = energia po skoku (linia "# JUMP"), sumy Wrr, Wg od TDRAG, konto od 0.  Wtedy 1 - phi_TD = -E_f(kon) / |dE_TD|
+  z definicji (tozsamosc konta); foton = |dE| wtedy i tylko wtedy, gdy dlug splacony.
+  Przesuniecie przy EDEB 0 (obcinanie) zostaje -- E1L nie dotyka mechanizmu 886.
+KOD (po tym preregu): local888.cpp = local887.cpp + E1L, E2L (env; domyslnie -MU/2, -MU/8 -- wydruk identyczny z local887) + PSUM=1: sumy
+  Wrr, Wg od TDRAG (ten sam warunek co konto) i linia "# 888 SUM t E Ef Lret WrrTD WgTD" na koncu.  PSUM 0: brak linii.
+BIEGI (S3: CLOCK 3, OMEGA 0, MODE 0, C 137, Gamma 1e-3, kappa domyslne; wodor W 2,0, Ps W 4,0, W / DX = 5; RCUT 0,3 / 0,6; kanaly wodor
+  F = 0, F = 1, p-Ps, o-Ps; wszystkie jak 887: N0 2,02, RR=4, f 3000 / 6000, TDRAG 3e4, skok TJ 3e4 NJ 1,865010, GBAL 1, GRET 3, PSUM 1,
+  TEND 1,2e5; xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  C : kontrola bajtowa local888 (E1L, E2L, PSUM nieustawione) wobec local887: 3 pary jak 885-887.
+  R4: E1L domyslne, EDEB 1e-4 (powtorka 887 X4 z oknem od TDRAG).
+  A4: E1L = blokada 885 S0, EDEB 1e-4 (GLOWNA).   A5: E1L = blokada, EDEB 1e-5.   A0: E1L = blokada, EDEB 0.   Kazde x 4.
+  Razem 16 + 3 pary kontrolne.
+DEFINICJE.  J_k, dryf, d = J_k - J_k(885 S0), klasa, t_r jak 887.  dE_TD = E(kon) - E_TD; foton_TD = -WrrTD + Lret(kon); phi_TD =
+  foton_TD / |dE_TD|.  Opor koncowy = sum Wrr ostatnich 20 % cykli.  Linia z poziomow jak 886 / 887; linia z fotonu = phi_TD x
+  (E_2(przed oporem) - E_k) (raport).
+REGULY (wszystkie osobno wodor F = 0, F = 1, p-Ps, o-Ps).
+ H888c  C: identycznosc 3/3.  Przewidywanie: TAK.
+ H888w  R4, A4, A5, A0: |(1 - phi_TD) + E_f(kon) / |dE_TD|| < 1e-7, 16/16 (okno od TDRAG zamyka ksiegowanie).  Przewidywanie: TAK.
+ H888r  R4: |J_k - J_k(887 X4)| < 1e-6 i E_f(kon) w granicach 10 % od 887 X4 (wodor -1,19e-6, o-Ps -8,8e-7; p-Ps |E_f| < 2e-7), 4/4.
+        Przewidywanie: TAK.
+ H888m (GLOWNA M)  A4: PRZEJSCIE, |d| < 3e-5, |E_f(kon)| < 3e-7 i |1 - phi_TD| < 2e-6, 4/4.  Przewidywanie: TAK.
+ H888s  A4: |opor koncowy| < 1e-6, 4/4 (R4 wodor ~ 6e-5).  Przewidywanie: TAK.
+ H888t  A5: PRZEJSCIE, |d| < 3e-5 i |1 - phi_TD| < 2e-6, 4/4.  Przewidywanie: TAK.
+ H888z  A0: |d - d_B| < 3e-5, 4/4 (d_B: 884 R1 f 3000 / 6000).  Przewidywanie: TAK.
+DECYZJA.  H888m TAK -> konto pola ze splata (GRET 3, maly debet) i opor od energii blokady daja przejscie 2 -> 1 z blokada w J = 1 i fotonem
+  = |dE| do 1e-6; linia z poziomow = linia z fotonu; nastepny krok: odchylka linii (-4,2e-5 wodor) i struktura nadsubtelna (rozklad
+  energii blokad n = 1 i n = 2 na skladniki: spin, prowadzenie, J_phi).  H888m NIE -> raport, gdzie zostaje dlug.  H888c NIE -> niewazne.
+RAPORT.  Per bieg: klasa, J_k, d, dryf, t_r, E_TD, dE_TD, E_f (koniec, min), 1 - phi_TD, opor koncowy, L / |dE|, t_half / logistyka; linie
+  z poziomow i z fotonu w MHz, nm, eV wobec 1S-2S (Parthey 2011: 2 466 061 413,187 MHz; Fee 1993: 1 233 607 216,4 MHz), ueV, F=1 - F=0
+  (pomiar -1242,85 MHz), o-Ps - p-Ps.
+LIMITS.  E1L skalibrowane na statycznej blokadzie 885 (inna historia niz blokada po przejsciu, roznica 1e-7 - 1e-6); E2L = -mu/8 (blokada
+  n = 2 wyzej o ~1e-6 -- start prawa oporu nieznacznie przesuniety, raport t_half).  Jedno f.  Plaszczyzna, MODE 0.
+UJAWNIENIE.  local888.cpp, runs/jobs888.py, runs/all.sh, ana888.py pisane po tym preregu; drzewo b95e2f95.
+
+UZUPELNIENIE 1 (2026-11-30 08:50, po biegach; reguly wyzej bez zmian).
+CZASY.  Biegi 07:44:15 - 08:40:58 (16 + 3 pary kontrolne), bez OOM (journalctl -k od 07:40: 0), pliki .err puste.
+ODSTEPSTWA (ujawnione).  (1) Naglowek preregu napisany z 07:44, plik zapisany 07:43:45 -- poprawione na 07:43 przed kodem.  (2) ana888.py
+  napisany po starcie, przed wynikami (pierwsza wersja z bledem skladni, poprawiony przed wynikami).  (3) BLAD ZNAKU W PREREGU: z tozsamosci
+  konta foton_TD = |dE_TD| - E_f(kon), wiec 1 - phi_TD = +E_f(kon) / |dE_TD|, nie -E_f / |dE|.  Regula H888w zostala oceniona tak, jak ja
+  zapisano (NIE); poprawny znak sprawdzony po fakcie (nizej).
+WERDYKTY (wodor F = 0, F = 1, p-Ps, o-Ps).
+ H888c TAK: C1, C2, C3 IDENT.
+ H888w NIE 4/16 (jak zapisano; przechodzi tylko A0): (1 - phi_TD) + E_f / |dE_TD| = -6,7e-6 / -6,7e-6 / -6,5e-7 / -9,9e-6 (R4), -1,3e-6
+   (A4, A5, 4/4 kanaly).  POST HOC, znak poprawny: (1 - phi_TD) - E_f / |dE_TD| <= 7,2e-9 w 16/16 (wodor 6,6e-9 - 7,2e-9, Ps <= 1,1e-10).
+ H888r TAK 4/4: R4 J_k 0,9999997 / 0,9999997 / 1,0000011 / 0,9999995, E_f(kon) -1,19e-6 / -1,19e-6 / -5,8e-8 / -8,8e-7 = 887 X4.
+ H888m (GLOWNA M) TAK 4/4: A4 PRZEJSCIE, d +5,99e-7 / +5,99e-7 / +2,59e-6 / +2,59e-6; E_f(kon) -2,28e-7 / -2,28e-7 / -1,20e-7 / -1,15e-7;
+   1 - phi_TD -6,34e-7 / -6,34e-7 / -6,75e-7 / -6,48e-7.  Foton = |dE| do 7e-7 we wszystkich kanalach.
+ H888s NIE 0/4: opor koncowy (ostatnie 20 %) -7,05e-6 / -7,05e-6 / -3,73e-6 / -3,73e-6 (prog 1e-6); R4 -3,7e-5 / -3,7e-5 / -1,8e-6 / -2,8e-5
+   -- obieg zmniejszony 5x w wodorze i 7x w o-Ps, w p-Ps 2x wiekszy (przewidziane w rachunku), ale nie zgaszony.
+ H888t TAK 4/4: A5 d jak A4, 1 - phi_TD -6,4e-7 / -6,4e-7 / -6,9e-7 / -6,7e-7, t_r 12 883 / 12 883 / 11 155 / 11 168.
+ H888z TAK 4/4: A0 d - d_B +1,3e-7 / +1,3e-7 / -2,9e-8 / +4,1e-7 (obcinanie bez debetu dalej przesuwa).
+ Wszystkie 16 PRZEJSCIE; t_half/logistyka 0,9998-1,0058.
+LINIE A4 (= A5 do 3 MHz; Parthey 2011 2 466 061 413,187 MHz, Fee 1993 1 233 607 216,4 MHz).
+  Z poziomow: wodor F=0 2 465 954 554,1 MHz = 121,5726 nm = 10,198369 eV, -4,333e-5 = -441,9 ueV; F=1 2 465 954 038,4 MHz = 121,5726 nm =
+    10,198366 eV, -4,354e-5 = -444,1 ueV; F=1 - F=0 -515,7 MHz (pomiar -1242,85); p-Ps 1 233 692 177,0 MHz = 243,0043 nm = 5,102141 eV,
+    +6,887e-5 = +351,4 ueV; o-Ps 1 233 628 409,5 MHz = 243,0168 nm = 5,101877 eV, +1,718e-5 = +87,6 ueV; o-Ps - p-Ps -63 768 MHz.
+  Z fotonu: wodor F=0 2 465 956 117,0 MHz = 121,5725 nm = 10,198375 eV, -4,270e-5 = -435,5 ueV; F=1 2 465 955 601,3 MHz, -4,291e-5 =
+    -437,6 ueV; F=1 - F=0 -515,7 MHz; p-Ps 1 233 693 009,6 MHz = 243,0041 nm = 5,102144 eV, +6,955e-5 = +354,8 ueV; o-Ps 1 233 629 209,1 MHz
+    = 243,0167 nm = 5,101880 eV, +1,783e-5 = +91,0 ueV; o-Ps - p-Ps -63 801 MHz.  Linia z fotonu = linia z poziomow do 7e-7.
+  R4 (prawo od -mu/2): wodor F=0 poziomy -428,8 ueV, foton (okno od TDRAG) -394,9 ueV; F=1 - F=0 -492,7 / -444,3 MHz.
+  A0: wodor F=0 121,4890 nm = 10,205382 eV, +6,444e-4 = +6571,8 ueV; p-Ps +9,542e-4, o-Ps +9,025e-4 (przesuniecie 884).
+POST HOC (nie reguly).
+  (a) Blokada po ladowaniu A4 lezy J 1,0000002 (wodor), 1,0000010 (Ps) -- nad blokada statyczna 885 S0 (0,9999996 / 0,9999984), wiec
+      E_k > E1L i opor nie gasnie calkiem: staly dlug -2,3e-7 / -1,2e-7, obieg ~ 4,6e-10 / j.a. (wodor).  Kalibracja E1L z blokady
+      statycznej jest o 6e-7 - 2,6e-6 w J za nisko wobec blokady dynamicznej.
+  (b) Przy oknie od TDRAG 887 X4 (= R4) daje foton WIEKSZY od |dE| o dlug (1 - phi_TD -3,3e-6 wodor); niedobor 1,58e-5 z 887 byl
+      artefaktem okna (patrz JUZ PRZED PREREGIEM).
+  (c) Zmiana E1L przesuwa linie wodoru o -13 ueV (-428,8 -> -441,9) i F=1 - F=0 o -23 MHz; o-Ps -21 ueV, p-Ps +1,7 ueV.
+DECYZJA.  Glowna M TAK: konto pola ze splata z promieniowania (GRET 3, debet 1e-4 lub 1e-5) i opor liczony od energii blokady n = 1 daja
+  przejscie 2 -> 1 z blokada w J = 1 (do 2,6e-6) i fotonem = |dE| do 7e-7 w 4/4 kanalach; linia z poziomow = linia z fotonu.  Ustawienie
+  GRET 3 + EDEB 1e-5 + E1L staje sie odniesieniem dla dalszych przejsc.  Resztkowy obieg (H888s NIE) do usuniecia samouzgodnionym E1L
+  (energia blokady po ladowaniu, nie statycznej).  Nastepny krok: rozklad energii blokad n = 1 i n = 2 na skladniki (spin, prowadzenie,
+  J_phi) wobec odchylki linii wodoru -4,3e-5 i struktury nadsubtelnej -516 MHz (0,415 pomiaru).

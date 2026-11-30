@@ -12657,6 +12657,23 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Orbity wydłużone z poprawkami relatywistycznymi — prawie Sommerfeld (audyt 892)
+
+Po 891 wiemy, jak odjąć wpływ siły prowadzącej: liczy się energię przy trzech siłach i przedłuża prostą do zera. 892 zrobił to dla
+relatywistycznych orbit wydłużonych, osobno dla wodoru bez spinu, F = 0 i F = 1 oraz p-Ps i o-Ps.
+
+* Wodór: energia orbity n = 1 wypada 2,3 % od klasycznego wzoru Sommerfelda, orbity n = 2 — 9 %. Zgodnie z planem wymagaliśmy 5 %
+  dla obu, więc główny test nie przeszedł. Druga możliwość (obrót orbity wliczony w jej „działanie”) odpada zdecydowanie.
+* Relatywistyczna część linii z orbity kołowej n = 1 na wydłużoną n = 2 to +28 843 MHz wobec +30 082 MHz u Sommerfelda (4 % różnicy).
+* Linia wodoru bez spinu trafia w zmierzone przejście 1S–2S z dokładnością 0,6 µeV — ale to zbieg okoliczności: drobne przesunięcia
+  orbit w modelu przypadkiem zastępują przesunięcie Lamba, którego model nie zawiera. F = 0 i F = 1 leżą około 318 µeV niżej, a ich
+  rozszczepienie (−466 MHz) jest wciąż za małe wobec pomiaru (−1243 MHz).
+* Pozytonium: żadna orbita wydłużona nie ustala się — przy dwóch równych masach coś powoli wypycha orbitę, a pole przytrzymuje ją tym
+  słabiej, im słabsza siła prowadząca.
+
+Wniosek: model liczy działanie orbity jak Sommerfeld, z małą resztą o nieznanym źródle. Pozytonium na orbitach wydłużonych to osobny
+problem do rozwiązania.
+
 #### Zagadkowe przesunięcie orbit wydłużonych wyjaśnione (audyt 891)
 
 W 890 każda orbita wydłużona miała małą, stałą nadwyżkę energii. 891 sprawdził, skąd się bierze, osobno dla wodoru F = 0 i F = 1,

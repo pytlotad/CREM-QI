@@ -13929,3 +13929,19 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 891b. RAPORT.  D (n = 1) przy e 0 / 0,3 / 0,6 / 0,8 (POST HOC E8R, RCUT 0,15 / 0,3): <= 2,5e-9 / 1,10e-6 / 1,70e-6 / 1,44e-6 Ha -- niemonotoniczne;
      prawie rowne w wodorze i Ps.  Odjecie D od elips MODE 1 w 890 uzasadnione.
 891c. DALEJ.  MODE 1 elipsy z ekstrapolacja kappa -> 0 wobec Sommerfelda; blokada elipsy Ps w MODE 1.
+
+892. ELIPSY W MODE 1 Z EKSTRAPOLACJA kappa -> 0 (PROGRAM ../section-888/local888.cpp BEZ ZMIAN; S3, C 137; SILNIK NIETKNIETY; 2026-11-30)
+     -- GLOWNA S NIE (3/6).
+     Polecenie autora: "Zrobmy 892: elipsy MODE 1 z ekstrapolacja kappa -> 0".  Energia elips MODE 1 (wodor n = 1 e 0,6 i n = 2 e 0,866; Ps
+     to samo) przy kappa x 0,5 / x 1 / x 2, ekstrapolowana liniowo do kappa 0, wobec Sommerfelda (S: dzialanie J_r + L) i wariantu z precesja
+     peryhelium w dzialaniu (P).  33 biegi; wodor Z, F = 0, F = 1, Ps Z, p-Ps, o-Ps.
+     Dane: audits/data/section-892/ (prereg892.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana892.txt, runs/runs892.tar.xz).
+892a. WYNIKI WG PREREGU.  H892l TAK (D liniowe w kappa, reszta <= 1,6e-9).  H892s NIE (GLOWNA S 3/6: R0 / S = 1,0233 przy n = 1 TAK, 1,0900 przy
+     n = 2 NIE; Z, F=0, F=1 jednakowo).  H892p NIE (R0 / P 0,29 / 0,42).  H892q TAK (czesc relatywistyczna linii kolowa 1 -> elipsa 2 +28 843 MHz
+     wobec Sommerfelda +30 082, -4,1 %).  H892b NIE (0/18: elipsy Ps w MODE 1 nie blokuja; odstep J ~ 1 / kappa).
+892b. LINIE.  Wodor bez spinu 2 466 061 279,6 MHz = 121,5673 nm = 10,198810 eV, wobec 1S-2S -133,6 MHz = -0,6 ueV -- PRZYPADEK (przesuniecia
+     blokad J_phi != n -5 987 MHz zastepuja Lamba, ktorego model nie ma); F=0 -317,0 ueV, F=1 -319,0 ueV, F=1 - F=0 -466,1 MHz (pomiar -1242,85).
+     Ps bez blokady (raport): p-Ps -2177,6 ueV, o-Ps -2416,3 ueV.
+892c. POST HOC.  Nadwyzka wiazania R0 - S -3,1e-7 (n = 1) / -1,9e-7 Ha (n = 2), nie stala czesc precesji (0,9 % / 5,6 % drogi S -> P); Ps: L
+     rosnie o 1,3-1,5 %, pchanie rownowazone tym slabiej, im mniejsze kappa.  DECYZJA: dzialanie = J_r + L (bez precesji) z reszta ~1-3e-7 Ha;
+     dalej diagnostyka reszty (MODE 1 przy kappa 0) albo L1 (kwantowanie L) wg szkicu zakresu 2026-11-30.

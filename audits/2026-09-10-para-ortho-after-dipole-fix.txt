@@ -13979,3 +13979,23 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 894c. DECYZJA.  MODE 1 z energia Jacksona i zegarem kanonicznym: blokowane elipsy wodoru = Sommerfeld + poprawka dwoch cial do 0,5 % bez
      poprawek po fakcie; program bazowy MODE 1 odtad local894 (EFIX 1, CANON 1).  Elipsy Ps nie blokuja -- rozpraszanie LW niezalezne od
      definicji dzialania.  Dalej: zwrot energii rozpraszania (GBAL / GRET) w Ps albo L1 (po akceptacji szkicu zakresu 2026-11-30).
+
+895. ZWROT ENERGII ROZPRASZANIA WZAJEMNYCH POL LW (CZLON 1/c^3) W MODE 1 (PROGRAM local895.cpp = local894 + XRET; SILNIK NIETKNIETY;
+     2026-11-30) -- GLOWNA B NIE (15/18: Ps n = 1 9/9, n = 2 bez kappa x 0,5); BRAK BLOKAD Ps = ROZPRASZANIE LW.
+     Polecenie autora: "Zrobmy 895: zwrot energii rozpraszania LW w Ps".  XRET x: sila przeciwna do wzajemnego czlonu 1/c^3 pola opoznionego
+     (F1 = -(2 / 3c^3) a2-kropka, F2 = -(2 / 3c^3) a1-kropka; pole wzajemne czasowo symetryczne do tego rzedu).  96 biegow: K (kappa 0, XRET 0 / 1 / -1,
+     c / e 0,6 / n = 2 e 0,866) 54, B (XRET 1, macierz 894) 42; wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps.
+     Dane: audits/data/section-895/ (prereg895.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana895.txt, out/ana895_posthoc.txt, runs/runs895.tar.xz).
+895a. WYNIKI WG PREREGU.  H895r TAK 18/18 (zostaje +1,7-11 % tempa, znak dodatni; zwrot = przewidywanie do 0,3 %, zmierzone rozpraszanie
+     0,90-0,98 wzoru).  H895d TAK (2,02-2,11).  H895b NIE 15/18 (P1 9/9, P2 k 1 i k 2 blokuja, k 0,5 dryf -1,4e-5).  H895j NIE 0/6 (rozrzut
+     2,1e-5 / 8,7e-5 wobec 2,4e-4 / 7,7e-4).  H895c TAK (Ps kolowe -1,10e-6; 894 -3,41e-5).  H895p TAK, H895s TAK (R0 / R_ref 0,997-1,005).
+     H895k NIE 15/21 (wodor W2 +2,6e-6 / +1,3e-6: odstepy 894 zawieraly czesc ~ 1 / kappa).
+895b. LINIE (kolowa 1 -> elipsa 2, L 1).  Wodor bez spinu 2 466 064 411,5 MHz = 121,5672 nm = 10,198823 eV (+12,4 ueV wobec Parthey 2011;
+     przypadek), F = 0 -304,1 ueV, F = 1 -306,0 ueV, F=1 - F=0 -465,2 MHz (pomiar -1242,85).  Ps (punkt k 0,5 bez blokady): p-Ps +551,5 ueV,
+     o-Ps +312,9 ueV wobec Fee 1993; o-Ps - p-Ps -57 696 MHz.
+895c. POST HOC.  Odstep blokady = a + S (dE/dt) / kappa, S stale w kappa do 2 %: wodor -5,1e-5 (kolowa) / -7,9e-5 (e 0,6) / -5,4e-3 (n = 2),
+     Ps -4,07e-4 / -5,8e-4 / -4,09e-2 (Ps / wodor 7,4-8,0; n = 2 / n = 1 ~70).  a (n = 1): wodor +1,30e-5, Ps +1,37e-5.  Kolowy wodor: 15 %
+     odstepu z rozpraszania (przewidywanie z rozmowy "<= 1e-7" NIE).
+895d. DECYZJA.  Brak blokad elips Ps = rozpraszanie wzajemnych pol LW (po zwrocie 15/18; luka = nadmiar zwrotu 9 % przy najmiekszej orbicie).
+     Blokada MODE 1 placi za rozpraszanie bledem fazy (przesuwa linie).  XRET poza programem bazowym do decyzji autora (rozpraszanie moze byc
+     fizyczne -- czas zycia Ps, po dodaniu spinow).  Dalej: wodor z samoreakcja (LL), sztywnosc S od W, Gamma.

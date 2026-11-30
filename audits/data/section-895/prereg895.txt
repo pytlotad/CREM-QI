@@ -1,0 +1,89 @@
+AUDYT 895 -- ZWROT ENERGII ROZPRASZANIA WZAJEMNYCH POL LW (CZLON 1/c^3) W MODE 1: CZY ELIPSY Ps ZACZNA BLOKOWAC
+(PROGRAM local895.cpp = ../section-894/local894.cpp + PRZELACZNIK XRET; SILNIK NIETKNIETY).
+PREREG 2026-11-30 15:32 (przed programem, skryptami i biegami).  Polecenie autora: "Zrobmy 895: zwrot energii rozpraszania LW w Ps".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 893: wzajemne pola LW (MODE 1, kappa 0) rozpraszaja dE/dt = -(4 / (3 M mu c^3)) <r^-4> (Ps: polowa dipola; wodor 2 mu / M dipola);
+    zmierzone tempo 0,895-0,984 przewidywania (Ps c 0,984, e3 0,970, e6 0,931, e2 0,916; wodor 0,895-0,963), zalezne od kroku ~5 %.
+  - 894 (EFIX 1, CANON 1, XRET brak): wodor blokuje, R0 / R_ref 1,005 / 1,002 / 0,9993; elipsy Ps bez blokady (0/18), J_phi - n
+    -3,08e-4 / -1,44e-4 / -6,66e-5 (n = 1) i -1,09e-3 / -5,81e-4 / -3,21e-4 (n = 2) przy k 0,5 / 1 / 2; Ps kolowe J_phi - 1 = -3,41e-5, dryf 0;
+    wodor kolowe -4,79e-7.  Linia Ps (bez blokady) p-Ps -1 176,8 ueV, o-Ps -1 415,4 ueV wobec Fee 1993.
+  - Przelaczniki GBAL / GRET (882-887) dotycza konta pola dla sily prowadzenia przy oporze RR, nie pol LW -- nie uzyte.
+RACHUNEK / HIPOTEZY.  Rozwiniecie pola opoznionego ladunku q w strefie bliskiej: czlon jednorodny rzedu 1/c^3 E = (2 q / (3 c^3)) a-kropka
+  (Landau-Lifszyc par. 75); w polu przyspieszonym ten czlon ma znak przeciwny, w polu czasowo symetrycznym (1/2 opoznione + 1/2 przyspieszone,
+  Wheeler-Feynman / Fokker) znika.  Wzajemna sila tego rzedu przy q1 q2 = -1: F1 = -(2 / (3 c^3)) a2-kropka, F2 = -(2 / (3 c^3)) a1-kropka,
+  srednia moc -(4 / (3 M mu c^3)) <r^-4> (= 893).  XRET = x dodaje x razy sile przeciwna, z a-kropka z pochodnej sily Coulomba
+  (a2-kropka = dF2/dt / M2, a1-kropka = -dF2/dt / M1, dF2/dt = -(v_rel / r^3 - 3 (r.v_rel) r / r^5)):
+     F1 += x (2 / (3 M2 c^3)) dF2/dt,   F2 -= x (2 / (3 M1 c^3)) dF2/dt.
+  x = 1: zwrot (pole wzajemne czasowo symetryczne do rzedu 1/c^3; reszta rozpraszania = roznica miedzy pelnym LW a jego rozwinieciem, ~ 2-10 %
+  tempa wg 893, znak dodatni -- uklad zyskuje energie).  x = -1: kontrola znaku (podwojone rozpraszanie).  Energia i dzialanie bez zmian
+  (sila nie ma potencjalu).
+  (Z) Brak blokad elips Ps w 892 / 894 to wylacznie rozpraszanie LW: po zwrocie elipsy Ps blokuja, odstep J_phi - n nie zalezy od kappa
+      (jak w wodorze), kolowe Ps |J_phi - 1| maleje do poziomu wodoru; wodor bez zmian (jego odstepy niezalezne od kappa, 894).
+BIEGI (MODE 1, EFIX 1, CANON 1, DIAG 1, S3: CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, WDELAY 0, RR 0, GBAL 0; wodor W 2,0, Ps W 4,0, W / DX = 5;
+  RCUT 0,3 / 0,6; kanaly wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps; xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  K (kappa 0, tempo rozpraszania): orbity c (n = 1, e 0), e6 (n = 1, e 0,6), e2 (n = 2, e 0,8660254), wodor i Ps, 3 kanaly, XRET 0 / 1 / -1;
+     TEND 4 x 893 (wodor n = 1 1200, n = 2 6000; Ps n = 1 2400, n = 2 12000) (54).
+  B (blokady, XRET 1, TEND 6e4): macierz 894 -- kolowa n = 1 (k 1), elipsy n = 1 (e 0,6) i n = 2 (e 0,866) przy k 0,5 / 1 / 2, wodor i Ps,
+     3 kanaly, kappa = k x (-0,2 Gamma^2 / mu) (42).   Razem 96.  Odniesienie bez zwrotu: 894 (archiwum, ana894.txt).
+DEFINICJE.  K: dE/dt = nachylenie E_J(t) (najmniejsze kwadraty, cykle 2 .. ostatni, jak 893); przewidywanie -(4 / (3 M mu c^3)) <r^-4>
+  (Kepler nominalny).  B: jak 894 -- srednie ostatnich 20 % cykli, D = E_k + mu / (2 J_tot^2), D = R0 + b k, kolowa R0 = D (k 1),
+  R_ref(J_tot, L_k) = Sommerfeld + poprawka dwoch cial; blokada |dryf J_phi| < 1e-6.
+REGULY (osobno wodor bez spinu, F = 0, F = 1; Ps bez spinu, p-Ps, o-Ps).
+ H895r  K, XRET 1: |dE/dt| < 0,15 |dE/dt(XRET 0)|, wszystkie 18.  Przewidywanie: TAK.
+ H895d  K, XRET -1: dE/dt / dE/dt(XRET 0) w [1,8; 2,3], wszystkie 18.  Przewidywanie: TAK.
+ H895b (GLOWNA B)  B, Ps P1, P2: blokada we wszystkich 18.  Przewidywanie: TAK (n = 2 przy k 0,5 niepewne).
+ H895j  B, Ps P1, P2 (6 serii): |J_phi(k 0,5) - J_phi(k 2)| < 2e-5 (894: 2,4e-4 / 7,7e-4).  Przewidywanie: TAK.
+ H895c  B, Ps kolowe (3): |J_phi - 1| < 5e-6 (894: 3,41e-5).  Przewidywanie: TAK.
+ H895p  B, Ps C, P1, P2 (9): |R0 - R_ref| < 1 % |R_ref|.  Przewidywanie: TAK.
+ H895s  B, wodor C, W1, W2 (9): blokady i |R0 - R_ref| < 1 % |R_ref|.  Przewidywanie: TAK.
+ H895k  B, wodor (21): |J_phi(895) - J_phi(894)| < 1e-6.  Przewidywanie: TAK.
+DECYZJA.  b TAK (z r TAK) -> brak blokad elips Ps byl skutkiem rozpraszania wzajemnych pol LW; w modelu pole wzajemne czasowo symetryczne
+  do rzedu 1/c^3 (zwrot) -- XRET 1 do programu bazowego MODE 1; linie Ps kolowa 1 -> elipsa 2 z blokadami (p-Ps, o-Ps) wobec Fee 1993.
+  b NIE przy r TAK -> poza rozpraszaniem jest drugi mechanizm (raport J_phi - n, dryf).  r NIE -> zwrot nie zadzialal (raport tempa).
+RAPORT.  K: dE/dt (XRET 0 / 1 / -1) i ich stosunki, przewidywanie.  B: per bieg J_tot - n, J_phi - n, dryf, s_k, L_k / L0, E_k, D, R_ref;
+  per seria R0, b; linie kolowa 1 -> elipsa 2 wodoru i Ps w MHz, nm, eV wobec 1S-2S (Parthey 2011: 2 466 061 413,187 MHz; Fee 1993:
+  1 233 607 216,4 MHz), ueV; F=1 - F=0 (pomiar -1242,85), o-Ps - p-Ps.
+LIMITS.  a-kropka z sily Coulomba (nierelatywistycznie; blad rzedu 1/c^5); pole czasowo symetryczne tylko w czlonie 1/c^3 (nie pelne pole
+  przyspieszone); jedno C; zwrot to wybor modelowy (brak promieniowania stanow stacjonarnych), nie wynik.
+UJAWNIENIE.  local895.cpp, runs/jobs895.py, runs/all.sh, ana895.py pisane po tym preregu; drzewo 1365399f.
+
+UZUPELNIENIE 1 (2026-11-30 17:25, po biegach; reguly wyzej bez zmian).
+CZASY.  Kompilacja 15:33:20, biegi do 17:19:24 (96); bez OOM, pliki .err puste.
+ODSTEPSTWA (ujawnione).  (1) Przed startem (po preregu) kontrola kodu: XRET 0 daje wydruk identyczny bajtowo z local894 (Ps e 0,6, TEND 100,
+  kappa 0) -- bez wynikow XRET != 0.  (2) Po starcie, przed wynikami, w rozmowie z autorem zapisane przewidywanie (nie regula): kolowe wodoru
+  |J_phi - 1| <= 1e-7 i Ps <= 1e-6 przy XRET 1 (z oszacowania "odstep kolowy = koszt rownowagi LW").  (3) ana895_posthoc.py (po wynikach) -- POST HOC (a)-(b), out/ana895_posthoc.txt.  ana895.py bez zmian po wynikach.
+WERDYKTY (wodor bez spinu Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps -- wszystkie kanaly jednakowo do 3e-8 w J_phi).
+ H895r TAK 18/18: XRET 1 zostawia dE/dt = +1,7 % (Ps kolowa) / +7,4 % (Ps e 0,6) / +9,1 % (Ps n = 2) i -3,9 % / -6,6 % / -10,8 % (wodor)
+       tempa bez zwrotu, ze znakiem DODATNIM (uklad zyskuje energie); dodany czlon oddaje dokladnie moc przewidziana (x1 + przew. - x0
+       <= 0,3 %), a reszta = niedobor zmierzonego rozpraszania wobec wzoru (x0 / przew. 0,900-0,984, jak 893 przy 4 x dluzszych biegach).
+ H895d TAK 18/18: XRET -1 / XRET 0 = 2,018-2,106.
+ H895b (GLOWNA B) NIE 15/18: P1 blokuje we wszystkich (dryf 1,5-3,5e-7; 894: 1,6-7,1e-6), P2 przy k 1 i k 2 blokuje (dryf 7e-9 / 1,2e-7),
+       P2 przy k 0,5 NIE (dryf -1,4e-5) -- p-Ps, o-Ps, Z jednakowo.
+ H895j NIE 0/6: |J_phi(k 0,5) - J_phi(k 2)| 2,1e-5 (P1), 8,7e-5 (P2) wobec 2,4e-4 / 7,7e-4 w 894 -- odstep spadl 10-20 x, ale zalezy od kappa.
+ H895c TAK 3/3: Ps kolowe J_phi - 1 = -1,10e-6 (894 -3,41e-5).
+ H895p TAK 9/9: Ps R0 / R_ref 1,0005 (P1), 0,9967-0,9968 (P2, punkt k 0,5 bez blokady), 0,9992-0,9993 (kolowe).
+ H895s TAK 9/9: wodor 1,0050 (W1), 1,0018-1,0020 (W2), 0,9993-0,9994 (C), blokady wszedzie.
+ H895k NIE 15/21: W2 przy k 0,5 i k 1 zmiana J_phi +2,60e-6 / +1,29e-6 (> 1e-6); W1 +8,0e-7 / +4,0e-7 / +2,0e-7, W2 k 2 +6,4e-7, C +7,2e-8 --
+       odstepy wodoru w 894 ZAWIERALY czesc rozpraszania ~ 1 / kappa (blad przewidywania: w 894 maskowala ja druga czesc, liniowa w kappa).
+ Przewidywanie z rozmowy (2): wodor kolowy -4,07e-7 (NIE: rozpraszanie to tylko 15 % odstepu), Ps kolowy -1,10e-6 (NIE, o wlos).
+LINIE (kolowa 1 -> elipsa 2, L 1; Ps: punkt k 0,5 elipsy bez blokady -- raport).
+  Wodor bez spinu 2 466 064 411,5 MHz = 121,5672 nm = 10,198823 eV; wobec 1S-2S (Parthey 2011) +1,22e-6 = +12,4 ueV.
+  Wodor F = 0     2 465 987 891,0 MHz = 121,5709 nm = 10,198506 eV; -2,98e-5 = -304,1 ueV.
+  Wodor F = 1     2 465 987 425,8 MHz = 121,5710 nm = 10,198505 eV; -3,00e-5 = -306,0 ueV.     F=1 - F=0 -465,2 MHz (pomiar -1242,85).
+  Ps p-Ps 1 233 740 570,7 MHz = 242,9947 nm = 5,102341 eV (+1,08e-4 = +551,5 ueV wobec Fee 1993); o-Ps 1 233 682 874,8 MHz = 243,0061 nm =
+    5,102102 eV (+6,13e-5 = +312,9 ueV); o-Ps - p-Ps -57 695,9 MHz.  (894: -1 176,8 / -1 415,4 ueV.)
+  Linia wodoru bez spinu dalej przypadkiem blisko 1S-2S (elipsa L 1, nie 2S).
+POST HOC (nie reguly; out/ana895_posthoc.txt).
+  (a) Sztywnosc blokady S = Delta J_phi kappa / Delta(dE/dt) (Delta = 894 - 895) jest STALA w kappa (odpowiedz liniowa, do 2 %) i zalezy od
+      orbity i ukladu: wodor kolowa -5,1e-5, e 0,6 -7,9e-5, n = 2 -5,4e-3; Ps -4,07e-4 / -5,8e-4 / -4,09e-2.  Ps / wodor 8,0 / 7,4 / 7,6;
+      n = 2 / n = 1 68 (wodor) / 70 (Ps).  Odstep blokady = a + S (dE/dt) / kappa: koszt fazowy rownowazenia rozpraszania.
+  (b) Czesc stala a (bez rozpraszania): elipsa n = 1 wodor +1,30e-5, Ps +1,37e-5 (prawie rowne); n = 2 wodor -9,3e-6, Ps -6,2e-5; kolowe
+      wodor -4,1e-7, Ps -1,1e-6 (po odjeciu reszty).
+  (c) P2 k 0,5 bez blokady: reszta zwrotu (+4,7e-10, nadmiar 9 %) razy najmniejsza sztywnosc (n = 2) przy najmniejszym kappa.
+  (d) Kolowy wodor: odstep -4,8e-7 w 894 to w 85 % NIE rozpraszanie -- wczesniejsze oszacowanie z jednej stalej dla okregow bylo przypadkiem.
+DECYZJA.  Glowna B NIE (15/18), ale r i d TAK: brak blokad elips Ps w 892 / 894 to rozpraszanie wzajemnych pol LW -- po zwrocie blokuje 15/18,
+  odstepy maleja 10-20 x, a jedyny brak (n = 2 przy kappa x 0,5) tlumaczy nadmiar zwrotu 9 %.  Blokada MODE 1 to stan ustalony z kosztem
+  fazowym: odstep = a + S (dE/dt) / kappa, S liniowe w kappa, zalezne od orbity (n = 2 ~70 x miekkie) i ukladu (Ps ~7,5 x).  XRET NIE
+  wchodzi do programu bazowego bez decyzji autora (zwrot to wybor modelowy; autor rozwaza rozpraszanie jako fizyczne -- czas zycia Ps po
+  dodaniu spinow).  Nastepny krok (propozycja): wodor MODE 1 z samoreakcja (LL) -- czy blokady przetrwaja pelne zapotrzebowanie dipolowe
+  (919 x czlon wzajemny); sztywnosc S od W, Gamma i kappa.

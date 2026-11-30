@@ -1,0 +1,8 @@
+AUDYT 895 -- PROVENANCE
+Drzewo bazowe: 1365399f (audyt 894).  Silnik nietkniety.  Program local895.cpp = ../section-894/local894.cpp + przelacznik XRET (MODE 1: dodaje
+  XRET x sile przeciwna do wzajemnego czlonu 1/c^3 pol LW, a-kropka z pochodnej sily Coulomba); XRET 0 = 894 (sprawdzone bajtowo).
+Pliki: prereg895.txt (15:32, UZUPELNIENIE 1), local895.cpp, runs/jobs895.py (96 biegow: K -- kappa 0, XRET 0 / 1 / -1, orbity c, e6, e2 x
+  wodor / Ps x 3 kanaly (54); B -- XRET 1, macierz blokad 894 (42)), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C),
+  ana895.py (reguly; odstepy 894 z ../section-894/out/ana894.txt), ana895_posthoc.py (POST HOC, po wynikach).
+Biegi: 15:33:20 - 17:19:24, wyniki w runs/runs895.tar.xz (out/runs: *.txt, *.err); analiza out/ana895.txt, out/ana895_posthoc.txt.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s895 (usuniete).

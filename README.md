@@ -12657,6 +12657,26 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Pozytonium zaczyna się ustalać, gdy oddamy mu traconą energię (audyt 895)
+
+894 pokazał, że wydłużone orbity pozytonium nie ustalają się, bo układ powoli traci energię: pola obu cząstek działają na siebie z opóźnieniem.
+895 dodał siłę, która tę stratę oddaje — tak, jakby wzajemne pola działały symetrycznie w czasie (pół z przeszłości, pół z przyszłości, jak
+w teorii Wheelera i Feynmana). Sprawdzono osobno wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu, p-Ps i o-Ps.
+
+* Siła oddaje dokładnie tyle, ile przewiduje wzór. Prawdziwa strata w programie jest jednak o 2–10 % mniejsza od wzoru, więc po zwrocie układ
+  lekko zyskuje energię. Kontrola znaku (podwojona strata zamiast zwrotu) daje dwa razy szybsze tracenie energii, jak trzeba.
+* Pozytonium: wszystkie orbity wydłużone n = 1 się ustalają (wcześniej żadna), orbity n = 2 — przy silniejszej sile prowadzącej tak, przy
+  najsłabszej nie. Główny test wymagał wszystkich 18 orbit, więc formalnie nie przeszedł (15 z 18). Odstęp orbity kołowej zmalał 30 razy.
+* Energie zgadzają się z Sommerfeldem: pozytonium do 0,3 %, wodór do 0,5 %.
+* Niespodzianka: zmieniły się też orbity wodoru — one również płaciły za stratę energii, tylko mniej.
+* Po fakcie widać prostą regułę: odstęp orbity od liczby całkowitej to część stała plus koszt równoważenia straty, odwrotnie proporcjonalny do
+  siły prowadzącej. Orbity n = 2 są na ten koszt ok. 70 razy wrażliwsze, pozytonium ok. 7,5 raza bardziej niż wodór.
+* Linia z orbity kołowej n = 1 na wydłużoną n = 2: wodór bez spinu 121,5672 nm (12,4 µeV od pomiaru — zbieg okoliczności), F = 0 i F = 1 około
+  305 µeV niżej, rozszczepienie −465 MHz (pomiar −1243). Pozytonium orientacyjnie: p-Ps +552 µeV, o-Ps +313 µeV od pomiaru.
+
+Wniosek: wiemy już, czemu pozytonium się nie ustalało, i umiemy to usunąć. Czy usuwać — to decyzja o fizyce modelu: strata energii może mieć
+związek z krótkim życiem pozytonium. Wrócimy do tego po dodaniu spinów; do tego czasu zwrot nie wchodzi do programu bazowego.
+
 #### Poprawiony odczyt w programie: orbity wydłużone wodoru jak u Sommerfelda (audyt 894)
 
 894 wbudował w program obie poprawki znalezione w 893: właściwy znak magnetycznego członu w energii i „działanie” liczone z potencjałem

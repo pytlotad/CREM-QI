@@ -13916,3 +13916,16 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      -465,7 MHz (pomiar -1242,85).  Ps MODE 0 kolowa 1 -> elipsa 2: p-Ps +5,33e-5, o-Ps +6,6e-6 (Fee 1993); Ps elipsa MODE 1 bez blokady
      (dryf 3,9e-6).  POST HOC: po odjeciu przesuniecia elips MODE 0 elipsa MODE 1 blisko Sommerfelda (9 %), linia +28 891 wobec +30 079.
 890c. DALEJ.  Wyjasnic przesuniecie energii elips (kappa, Gamma, dzialanie z elementow orbity), potem MODE 1 elipsy i Ps.
+
+891. PRZESUNIECIE ENERGII BLOKAD ELIPTYCZNYCH (PROGRAM ../section-888/local888.cpp BEZ ZMIAN; MODE 0, S3; SILNIK NIETKNIETY; 2026-11-30)
+     -- GLOWNA G TAK.
+     Polecenie autora: "Zrobmy 891: przesuniecie energii elips".  Hipoteza G: na elipsie sila prowadzenia ma skladowa styczna, wiec srednia
+     energia mechaniczna odbiega od energii przy danym dzialaniu w pierwszym rzedzie kappa; alternatywa N: numeryka / definicja cyklu.
+     K0 (kappa 0), KH (polowa kroku), K05 / K20 (kappa x 0,5 / x 2), E3 / E8 (e 0,3 / 0,8); wodor F = 0, F = 1, p-Ps, o-Ps.  28 biegow + 4 POST HOC.
+     Dane: audits/data/section-891/ (prereg891.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana891.txt, runs/runs891.tar.xz).
+891a. WYNIKI WG PREREGU.  H891g TAK (GLOWNA G, 8/8: kappa 0 -> D <= 3e-11).  H891k TAK (D liniowe w kappa: 0,5000 / 2,0004).  H891h TAK (krok
+     nie wchodzi, 3e-11).  H891e NIE (E8 bez danych -- blad planowania: peryapsis 0,2 / 0,4 < RCUT).  DECYZJA: przesuniecie elips = skladnik
+     prowadzenia ~ kappa; energia poziomu eliptycznego z ekstrapolacji kappa -> 0.
+891b. RAPORT.  D (n = 1) przy e 0 / 0,3 / 0,6 / 0,8 (POST HOC E8R, RCUT 0,15 / 0,3): <= 2,5e-9 / 1,10e-6 / 1,70e-6 / 1,44e-6 Ha -- niemonotoniczne;
+     prawie rowne w wodorze i Ps.  Odjecie D od elips MODE 1 w 890 uzasadnione.
+891c. DALEJ.  MODE 1 elipsy z ekstrapolacja kappa -> 0 wobec Sommerfelda; blokada elipsy Ps w MODE 1.

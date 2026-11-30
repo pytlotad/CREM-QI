@@ -1,0 +1,56 @@
+AUDYT 891 -- PRZESUNIECIE ENERGII BLOKAD ELIPTYCZNYCH (E - E_B(J + s) != 0): PROWADZENIE CZY NUMERYKA / DEFINICJA CYKLU
+(PROGRAM ../section-888/local888.cpp BEZ ZMIAN; SILNIK NIETKNIETY).
+PREREG 2026-11-30 10:58 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 891: przesuniecie energii elips".
+JUZ PRZED PREREGIEM (ujawnione): 890 A (MODE 0, kappa domyslne -0,2 Gamma^2 / mu, Gamma 1e-3, TEND 6e4): E_k - E_B(J_k + s_k) = +1,697e-6 Ha
+  (n = 1, e 0,6) i +8,22e-7 Ha (n = 2, e 0,866) w kazdym kanale (wodor Z, F=0, F=1; Ps Z, p-Ps, o-Ps: +1,696e-6 / +8,19e-7); kolowe (889)
+  <= 2,5e-9.  L_k / L0 0,9985-0,9998.  Kod: E = srednia czasowa energii mechanicznej (kinetyczna + Coulomb) w cyklu, J_tot = dzialanie
+  sum p.v w cyklu / 2 pi, cykl = peryapsis -> peryapsis (E0 >= 0,1); sila prowadzenia F_g = kappa grad Re(psi e^{-i phi}).
+RACHUNEK / HIPOTEZY (przy planowaniu).
+  (G) Prowadzenie: na orbicie kolowej F_g jest promieniowa (symetria pierscienia) -- energia przy danym J zmienia sie dopiero w drugim
+      rzedzie kappa.  Na elipsie F_g ma skladowa styczna, wykonuje prace oscylujaca w obiegu; energia mechaniczna nie jest stala,
+      jej srednia czasowa rozni sie od energii zwiazanej z dzialaniem o srednia "energie prowadzenia" -- pierwszy rzad w kappa.
+      Przewidywanie: przy kappa = 0 przesuniecie znika (< 1e-8), przy kappa x 0,5 / x 2 skaluje sie liniowo (0,5 / 2).
+  (N) Numeryka / definicja cyklu (wykrywanie peryapsis na kroku, calka dzialania): przesuniecie niezalezne od kappa, zalezne od kroku.
+  Przewidywanie: G.  Raport: zaleznosc od mimosrodu (G: rosnie z e, 0 przy e -> 0).
+BIEGI (statyczne: RR 0, GBAL 0, MODE 0, S3: CLOCK 3, OMEGA 0, Gamma 1e-3, C 137; wodor W 2,0, Ps W 4,0, W / DX = 5; RCUT 0,3 / 0,6;
+  kanaly wodor F = 0, F = 1, p-Ps, o-Ps; xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  K0 : KAPPA 0, elipsa n = 1 (N0 1,00, E0 0,6) i n = 2 (N0 2,00, E0 0,8660254), TEND 1e4 (8).
+  KH : KAPPA 0, krok H 0,0025 (polowa), n = 1 e 0,6, TEND 1e4 (4).
+  K05: KAPPA 0,5 x domyslne, n = 1 e 0,6, TEND 6e4 (4).   K20: KAPPA 2 x domyslne, n = 1 e 0,6, TEND 6e4 (4).
+  E3 : kappa domyslne, n = 1 e 0,3, TEND 6e4 (4).        E8: kappa domyslne, n = 1 e 0,8, TEND 6e4 (4).
+  Razem 28.  Odniesienie: 890 A (kappa domyslne, e 0,6 / 0,866) z archiwum.
+DEFINICJE.  Srednie ostatnich 20 % cykli: J_k, s_k, E_k, L_k; przesuniecie D = E_k - E_B(J_k + s_k), E_B(J) = -mu / 2 J^2.  Dodatkowo (raport):
+  J z elementow orbity J_rr = sqrt(mu (r_min + r_max) / 2) (kolumny rmin, rmax) i E_B(J_rr) - E_k; rozrzut E w cyklu niedostepny (srednia).
+REGULY (osobno wodor F = 0, F = 1, p-Ps, o-Ps).
+ H891g (GLOWNA G)  K0: |D| < 1e-8 Ha, n = 1 i n = 2, 8/8.  Przewidywanie: TAK.
+ H891k  K05, K20: D / D(890, ten sam kanal) w [0,45; 0,55] i [1,8; 2,2], 8/8.  Przewidywanie: TAK.
+ H891h  KH: |D(KH) - D(K0)| < 1e-9 Ha, 4/4 (krok nie wchodzi).  Przewidywanie: TAK.
+ H891e  E3, E8: D(e 0,3) < D(e 0,6) < D(e 0,8) (890 jako srodek), 4/4.  Przewidywanie: TAK.
+DECYZJA.  H891g, H891k TAK -> przesuniecie elips to srednia energia prowadzenia pierwszego rzedu w kappa; energia poziomu do porownan z
+  linia = E_mech + udzial prowadzenia (do zdefiniowania), albo kappa -> 0 w pomiarze energii; MODE 1 elipsy liczyc z poprawka.  H891g NIE ->
+  numeryka / definicja (raport KH, J_rr).  Nastepny krok zalezy od wyniku.
+RAPORT.  Per bieg: J_k - n, s_k, L_k / L0, E_k, D, J_rr - J_k - s_k, E_B(J_rr) - E_k, dryf, klasa (blokada przy kappa != 0).
+LIMITS.  Przy kappa 0 brak blokady -- orbita Keplera ze startu (J = N0 dokladnie); TEND 1e4 dla K0 / KH.  Srednie czasowe w cyklu.
+UJAWNIENIE.  runs/jobs891.py, runs/all.sh, ana891.py pisane po tym preregu; drzewo 8685f29d.
+
+UZUPELNIENIE 1 (2026-11-30 11:45, po biegach; reguly wyzej bez zmian).
+CZASY.  Biegi 10:58:30 - 11:25:43 (28), ramie POST HOC E8R 11:26:12 - 11:35:31 (4); bez OOM, pliki .err puste.
+ODSTEPSTWA (ujawnione).  (1) BLAD PLANOWANIA: E8 (n = 1, e 0,8) ma peryapsis a (1 - e) = 0,2 (wodor) / 0,4 (Ps) < RCUT 0,3 / 0,6 -- 4 biegi
+  zatrzymane w pierwszym kroku ("STOP fall t 0,0004"), bez danych; H891e nieoceniona = NIE.  (2) ana891.py v2 (po wynikach): pomija pliki bez
+  danych (wersja 1 przerwala sie na nich) i wypisuje E8R.  (3) POST HOC E8R: te same ustawienia co E8, RCUT 0,15 (wodor) / 0,3 (Ps),
+  runs/jobs891_E8R.txt -- raport, nie regula.
+WERDYKTY (wodor F = 0, F = 1, p-Ps, o-Ps).
+ H891g (GLOWNA G) TAK 8/8: kappa 0: D = +3,0e-11 / +2,9e-11 (wodor e 0,6 / e 0,866), -1,9e-12 / +7,8e-12 (Ps); te same w F=0 / F=1 i p-Ps / o-Ps.
+ H891k TAK 8/8: D / D(890) = 0,5000 (kappa x 0,5) i 2,0004 / 1,9999 (kappa x 2) -- liniowo w kappa do 2e-4.
+ H891h TAK 4/4: polowa kroku przy kappa 0 zmienia D o -1,7e-11 (wodor), +3,3e-11 (Ps).
+ H891e NIE (nieoceniona, E8 bez danych).  D(e 0,3) +1,100e-6 (wodor) / +1,092e-6 (Ps); D(e 0,6) +1,697e-6 / +1,696e-6.
+POST HOC (nie reguly).
+  (a) E8R (e 0,8): D +1,440e-6 (wodor F=0, F=1), +1,434e-6 (p-Ps, o-Ps) -- D(e) NIE monotoniczne: 0 (kolowe, <= 2,5e-9) / 1,10e-6 (0,3) /
+      1,70e-6 (0,6) / 1,44e-6 (0,8) przy n = 1; skok miedzy e 0 a e 0,3 (cykl katowy wobec peryapsis?).
+  (b) D w Ha prawie takie samo w wodorze i Ps, choc kappa Ps = 2 x kappa wodoru, a W Ps = 2 x W wodoru.
+  (c) Przy kappa 0 J_rr - J_tot -3e-8 (rmin, rmax z krokow) -- definicja dzialania z elementow orbity zgodna do 1e-7.
+  (d) Wniosek dla 890: odjecie przesuniecia elips od MODE 1 bylo uzasadnione (skladnik prowadzenia, liniowy w kappa); po odjeciu elipsa MODE 1
+      lezala 9 % od Sommerfelda.
+DECYZJA.  Glowna G TAK: przesuniecie energii elips to skladnik prowadzenia pierwszego rzedu w kappa (zero przy kappa 0, liniowe do 2e-4), nie
+  numeryka.  Energia poziomu eliptycznego do porownan: ekstrapolacja kappa -> 0 (D liniowe) albo pomiar przy kappa 0 po ustaleniu blokady.
+  Nastepny krok: MODE 1 elipsy (wodor, Ps) z ekstrapolacja kappa -> 0 wobec Sommerfelda i przewidywania 890; Ps elipsa MODE 1 -- blokada.

@@ -1,0 +1,7 @@
+AUDYT 891 -- PROVENANCE
+Drzewo bazowe: 8685f29d (audyt 890).  Silnik nietkniety.  Program ../section-888/local888.cpp bez zmian.
+Pliki: prereg891.txt (10:58, UZUPELNIENIE 1 11:45), runs/jobs891.py (28 biegow: K0, KH, K05, K20, E3, E8 x 4 kanaly), runs/jobs891_E8R.txt
+  (POST HOC: E8 z RCUT 0,15 / 0,3, 4 biegi), runs/all.sh (kompilacja local888, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana891.py (v2:
+  pomija biegi bez danych, raport E8R; odniesienie 890 A z ../section-890/runs/runs890.tar.xz).
+Biegi: 10:58:30 - 11:25:43 i 11:26:12 - 11:35:31, wyniki w runs/runs891.tar.xz (out/runs: *.txt, *.err); analiza out/ana891.txt.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s891 (usuniete).

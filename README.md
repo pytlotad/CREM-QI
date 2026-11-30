@@ -12657,6 +12657,22 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Zagadkowe przesunięcie orbit wydłużonych wyjaśnione (audyt 891)
+
+W 890 każda orbita wydłużona miała małą, stałą nadwyżkę energii. 891 sprawdził, skąd się bierze, osobno dla wodoru F = 0 i F = 1,
+p-Ps i o-Ps.
+
+* Gdy wyłączymy siłę prowadzącą pola, nadwyżka znika całkowicie (do jednej stumiliardowej hartree). Gdy siłę osłabimy o połowę
+  albo wzmocnimy dwa razy, nadwyżka zmienia się dokładnie o połowę albo dwa razy.
+* Mniejszy krok obliczeń nic nie zmienia — to nie błąd numeryczny.
+* Na orbicie kołowej pole ciągnie tylko do środka i nie zmienia energii; na wydłużonej ciągnie też wzdłuż toru i raz dodaje, raz
+  zabiera energię — średnio zostaje mała nadwyżka.
+* Jeden zaplanowany test (bardzo wydłużona orbita) nie ruszył przez nasz błąd w ustawieniach; powtórzony po fakcie pokazał, że
+  nadwyżka nie rośnie po prostu z wydłużeniem.
+
+Wniosek: energię orbit wydłużonych trzeba liczyć tak, jakby siła prowadząca była zerowa (wynik jest dokładnie liniowy, więc łatwo
+to wyznaczyć). Wtedy można uczciwie porównać relatywistyczne orbity wydłużone ze wzorem Sommerfelda.
+
 #### Orbity wydłużone i poprawki relatywistyczne (audyt 890)
 
 889 pokazał, że model daje efekty spinu malejące jak n⁻⁵, a prawdziwy atom jak n⁻³. 890 sprawdził dwie drogi naprawy,

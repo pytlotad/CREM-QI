@@ -12657,6 +12657,27 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Poprawiony odczyt w programie: orbity wydłużone wodoru jak u Sommerfelda (audyt 894)
+
+894 wbudował w program obie poprawki znalezione w 893: właściwy znak magnetycznego członu w energii i „działanie” liczone z potencjałem
+wektorowym — także w zegarze, który decyduje, gdzie orbita się ustala. Sprawdzono orbitę kołową i dwie wydłużone, osobno dla wodoru
+bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu, p-Ps i o-Ps.
+
+* Wodór: wszystkie orbity się ustalają, a ich energia zgadza się z Sommerfeldem (z poprawką na ruch protonu) do 0,5 % dla orbity n = 1,
+  0,2 % dla n = 2 i 0,07 % dla kołowej — bez żadnych poprawek dopisanych po fakcie. Główny test przeszedł we wszystkich kanałach.
+* Nowy zegar przesuwa położenie orbit wodoru najwyżej o kilka miliardowych — więc małe odstępy orbit od liczb całkowitych to cecha modelu,
+  nie błąd starego odczytu.
+* Pozytonium: energia przy danej orbicie też jest dobra (do 0,8 %), ale orbity wydłużone nadal się nie ustalają — powolna utrata energii
+  przez wzajemne pola obu cząstek nie zależy od tego, jak liczymy działanie.
+* Jeden test kontrolny nie przeszedł z błędu planowania: wymagaliśmy zgodności dwóch kolumn do 10⁻¹⁴, a plik zapisuje je z 10 cyframi.
+  Kolumny zgadzają się co do ostatniej cyfry.
+* Linia z orbity kołowej n = 1 na wydłużoną n = 2: wodór bez spinu 2 466 062 485,1 MHz = 121,5673 nm = 10,198815 eV (4,4 µeV od
+  zmierzonego 1S–2S — znowu zbieg okoliczności, bo orbita końcowa to nie stan 2S), F = 0 i F = 1 około 313 µeV niżej, rozszczepienie
+  −464 MHz (pomiar −1243 MHz). Pozytonium tylko orientacyjnie: p-Ps −1177 µeV, o-Ps −1415 µeV od pomiaru.
+
+Wniosek: relatywistyczna część modelu dla wodoru jest teraz spójna i zgodna z Sommerfeldem. Do rozwiązania zostaje pozytonium na orbitach
+wydłużonych (zwrot traconej energii z pola) i kwantowanie momentu pędu.
+
 #### Reszta orbit wydłużonych to błąd odczytu, nie fizyka (audyt 893)
 
 W 892 relatywistyczne orbity wydłużone wodoru były nieco silniej związane, niż przewiduje Sommerfeld. 893 znalazł przyczynę, sprawdzając

@@ -1,0 +1,74 @@
+AUDYT 894 -- POPRAWIONA ENERGIA (ZNAK DARWINA) I ZEGAR S3 NA DZIALANIU KANONICZNYM W MODE 1: BLOKADY KOLOWE I ELIPTYCZNE, WODOR I Ps
+(PROGRAM local894.cpp = ../section-893/local893.cpp + PRZELACZNIKI EFIX, CANON; SILNIK NIETKNIETY).
+PREREG 2026-11-30 13:45 (przed programem, skryptami i biegami).  Polecenie autora: "Zrobmy 894: poprawiona energia i zegar na dzialaniu kanonicznym".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 893: energia diagnostyczna local871-893 ma czlon Darwina z odwrotnym znakiem; dzialanie (i faza zegara S3: dphi = sum p.v) mechaniczne.
+    Po poprawce elipsy MODE 1 przy kappa 0 = Sommerfeld + poprawka dwoch cial -1 / (8 M c^2 a^2) (wodor 0,1 %, Ps 0,15 % po POST HOC);
+    wzajemne pola LW rozpraszaja dE/dt = -(4 / (3 M mu c^3)) <r^-4> (Ps: polowa dipola).  dJ = J_can - J_mech: wodor 3e-8 / 5e-8, Ps 1,3e-5 / 2,3e-5.
+  - 890 B / 892 (zegar mechaniczny, kappa domyslne): Ps kolowe J_k - 1 = -3,41e-5, dryf 0; elipsy Ps bez blokady, J_k - n ~ 1 / kappa
+    (-3,08e-4 / -1,44e-4 / -6,66e-5 przy kappa x 0,5 / 1 / 2, n = 1); wodor elipsy J_k - n +1,25e-5 (n = 1) / -1,1e-5 (n = 2), niezalezne od kappa.
+RACHUNEK / HIPOTEZY.
+  EFIX 1: energia = sum (gamma - 1) m c^2 - 1 / r - (1 / (2 c^2 r)) [v1.v2 + (v1.n)(v2.n)] (Jackson).  CANON 1 (tylko MODE 1): w tempie dzialania
+  (kolumna J_tot i faza zegara S3) dodany sum q A.v / c = 2 L_D = -(1 / c^2 r) [v1.v2 + (v1.n)(v2.n)] -> blokada na J_can - s = n.
+  (K) Przy blokadzie energia jest stacjonarna (prowadzenie rownowazy rozpraszanie), wiec przesuniecie (dE/dt) T / 2 z 893 nie wystepuje; po
+      ekstrapolacji kappa -> 0 (skladnik prowadzenia ~ kappa, 891) R0 = E - E_B(J_tot) = R_ref(J_tot, L), R_ref jak w 893.
+  (B) Zegar kanoniczny nie zmienia rozpraszania LW -- elipsy Ps dalej bez blokady, odstep J ~ 1 / kappa.
+BIEGI (statyczne: RR 0, GBAL 0, MODE 1, EFIX 1, CANON 1, DIAG 1, S3: CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, WDELAY 0; wodor W 2,0, Ps W 4,0,
+  W / DX = 5; RCUT 0,3 / 0,6; kanaly wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps; kappa = k x (-0,2 Gamma^2 / mu); TEND 6e4; xargs -P 3,
+  ulimit -v 2500000, LC_ALL=C):
+  C : kolowa n = 1, k 1, wodor i Ps (6).
+  W1, W2: wodor elipsa n = 1 (e 0,6) i n = 2 (e 0,8660254), k 0,5 / 1 / 2 (18).   P1, P2: Ps te same orbity, k 0,5 / 1 / 2 (18).   Razem 42.
+DEFINICJE.  Srednie ostatnich 20 % cykli; J_tot (kanoniczne przy CANON), J_mech = J_tot - dJ; s_k jak w 889; D = E_k + mu / (2 J_tot^2);
+  dopasowanie D = R0 + b k (3 punkty); dla kolowej R0 = D (k 1; skladnik prowadzenia na okregu drugiego rzedu); R_ref(J_tot, L_k);
+  blokada: |dryf J_phi| < 1e-6 (srednia 90-100 % minus 70-80 % cykli).
+REGULY (osobno wodor F = 0, F = 1, p-Ps, o-Ps; takze bez spinu).
+ H894e  wszystkie 42: |E - EJ| < 1e-14 (kolumna energii = energia Jacksona; kontrola kodu).  Przewidywanie: TAK.
+ H894s (GLOWNA S)  wodor C, W1, W2 (9: 3 kanaly x 3 orbity): |R0 - R_ref| < 1 % |R_ref|.  Przewidywanie: TAK.
+ H894p  Ps C, P1, P2 (9): |R0 - R_ref| < 1 % |R_ref|.  Przewidywanie: kolowe TAK, elipsy NIE (bez blokady).
+ H894b  Ps P1, P2 (18): blokada we wszystkich.  Przewidywanie: NIE.
+ H894j  Ps P1, P2 (6 serii): (J_phi,k - n) przy k 0,5 / k 1 w [1,8; 2,2] i k 2 / k 1 w [0,45; 0,55].  Przewidywanie: TAK.
+ H894k  wodor W1, W2, C (9): |J_phi,k - n| tak jak w 890 / 892 (zmiana < 1e-6 wobec J_mech-owego odstepu 892 / 890: zegar kanoniczny przesuwa
+        blokade wodoru o dJ ~ 5e-8).  Przewidywanie: TAK.
+DECYZJA.  S TAK -> MODE 1 z poprawiona energia i zegarem kanonicznym daje poziomy eliptyczne wodoru = Sommerfeld + dwa ciala bez poprawek
+  po fakcie; nastepny program bazowy (local894, EFIX 1, CANON 1).  b NIE i j TAK -> brak blokad elips Ps to bilans rozpraszania LW z prowadzeniem
+  (~ 1 / kappa); potrzebny zwrot energii rozpraszania z pola (GBAL / GRET) albo silniejsze prowadzenie -- osobny audyt.  S NIE -> raport.
+RAPORT.  Per bieg: J_tot - n, dJ, J_phi - n, dryf, s_k, L_k / L0, E_k, D, R_ref, sEj; per seria R0, b; linie wodoru kolowa 1 -> elipsa 2 (E0 z
+  ekstrapolacji) i Ps (jesli blokada) w MHz, nm, eV wobec 1S-2S (Parthey 2011: 2 466 061 413,187 MHz; Fee 1993: 1 233 607 216,4 MHz), ueV;
+  F=1 - F=0 (pomiar -1242,85), o-Ps - p-Ps.
+LIMITS.  Poprawka kanoniczna L pominieta (< 1e-10); R_ref w pierwszym rzedzie 1/c^2 dla dwoch cial; jedno C.
+UJAWNIENIE.  local894.cpp, runs/jobs894.py, runs/all.sh, ana894.py pisane po tym preregu; drzewo d84d1d32.
+
+UZUPELNIENIE 1 (2026-11-30 15:25, po biegach; reguly wyzej bez zmian).
+CZASY.  Kompilacja 13:46:08, biegi do 15:21:52 (42); bez OOM, pliki .err puste.
+ODSTEPSTWA (ujawnione).  (1) BLAD PLANOWANIA H894e: kolumna E drukowana z %.9e (rozdzielczosc 1e-10 Ha przy |E| ~ 0,5, 1e-11 przy 0,06), prog
+  1e-14 nieosiagalny z samego zaokraglenia; max |E - EJ| = 5,0e-11 (wodor, P1, C) / 5,0e-12 (P2) = dokladnie pol jednostki ostatniej cyfry --
+  kolumny zgodne do druku; regula oceniona jak zapisana: NIE.  (2) Przewidywanie H894p (elipsy Ps NIE) blednie zakladalo, ze bez blokady nie da
+  sie ekstrapolowac -- D liczone z rzeczywistego J_tot biegu, wiec R0 istnieje i bez blokady.  ana894.py bez zmian po wynikach.
+WERDYKTY (wodor bez spinu Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps).
+ H894e NIE 0/42 (blad planowania (1); zgodnosc E = EJ do druku 42/42).
+ H894s (GLOWNA S) TAK 9/9: R0 / R_ref = 1,0050 (W1: Z, F=0, F=1), 1,0018-1,0020 (W2), 0,9993 (C) -- blokady TTT wszedzie, dryf <= 6,7e-7.
+ H894p TAK 9/9: Ps 1,0057 (P1), 1,0080-1,0082 (P2), 0,9993 (C) -- p-Ps i o-Ps jednakowo; elipsy BEZ blokady (patrz b), wiec R0 to energia przy
+       danym J_tot, nie energia poziomu.
+ H894b NIE 0/18: dryf J_phi 1,6e-6 - 7,1e-6 (P1), 1,9e-6 - 2,5e-5 (P2); p-Ps, o-Ps, Z jednakowo.
+ H894j NIE 3/6: P1 2,131 / 0,461 TAK (Z, p-Ps, o-Ps); P2 1,871 / 0,553 NIE (k2 / k1 o 0,003 ponad progiem; ten sam ksztalt co 892: ~ 1 / kappa,
+       lekko podliniowo).
+ H894k TAK 21/21: zegar kanoniczny przesuwa J_phi wodoru o <= 5e-9 wobec zegara mechanicznego (892 / 890).
+ Ps kolowe (CP): blokada, dryf 0, R0 / R_ref 0,9993; J_phi - 1 = -3,41e-5 jak przy zegarze mechanicznym (890 B) -- blokada siedzi przy tym
+       samym J_can, czyli J_mech przesuniete o dJ = -1,33e-5.
+LINIE (kolowa n = 1, k 1 -> elipsa n = 2, L 1, E0 z ekstrapolacji kappa -> 0).
+  Wodor bez spinu 2 466 062 485,1 MHz = 121,5673 nm = 10,198815 eV; wobec 1S-2S (Parthey 2011) +1 071,9 MHz = +4,35e-7 = +4,4 ueV.
+  Wodor F = 0     2 465 985 962,2 MHz = 121,5710 nm = 10,198498 eV; -3,06e-5 = -312,0 ueV.
+  Wodor F = 1     2 465 985 498,4 MHz = 121,5711 nm = 10,198497 eV; -3,08e-5 = -314,0 ueV.     F=1 - F=0 -463,9 MHz (pomiar -1242,85).
+  Ps (bez blokady, tylko raport): p-Ps 1 233 322 665,5 MHz = 243,0771 nm = 5,100613 eV (-2,31e-4 = -1 176,8 ueV wobec Fee 1993);
+    o-Ps 1 233 264 980,0 MHz = 243,0884 nm = 5,100374 eV (-2,77e-4 = -1 415,4 ueV); o-Ps - p-Ps -57 685,6 MHz.
+  Zgodnosc linii wodoru bez spinu (+4,4 ueV) dalej jest PRZYPADKIEM: stan koncowy to elipsa L 1 (nie 2S, L 0), a przesuniecie blokady
+  J_phi - 2 = -1,05e-5 (niezalezne od kappa i zegara, H894k) wnosi ~ -6 GHz; Dirac / Lamb nieobecne.
+POST HOC (nie reguly).
+  (a) Nachylenie b (skladnik prowadzenia) +1,759e-6 (n = 1) / +8,28e-7 (n = 2) na jednostke k -- jak w MODE 0 (891: 1,697e-6 / 8,22e-7).
+  (b) W1 R0 / R_ref 1,005 wobec 893 (kappa 0, po POST HOC) do 0,15 %: reszta R0 - R_ref -6,6e-8 Ha = -434 MHz; W2 1,002 (-4e-9 Ha).
+  (c) Ps: zegar kanoniczny nie zmienil odstepow J_phi - n (P1 -1,444e-4 przy k 1, jak 892) -- odstep wynika z rozpraszania LW, nie z
+      definicji dzialania; linia Ps przesunela sie wobec 892 (-2 178 -> -1 177 ueV p-Ps) tylko przez poprawke energii (EFIX).
+DECYZJA.  Glowna S TAK: MODE 1 z poprawiona energia Jacksona i zegarem kanonicznym daje blokowane poziomy eliptyczne wodoru = Sommerfeld +
+  poprawka dwoch cial do 0,5 % bez poprawek po fakcie (F = 0, F = 1, bez spinu).  Program bazowy MODE 1 odtad local894 z EFIX 1, CANON 1.
+  Elipsy Ps nie blokuja (b NIE), odstep ~ 1 / kappa (j 3/6, P2 o wlos poza progiem) -- bilans rozpraszania LW z prowadzeniem.  Nastepny krok:
+  zwrot energii rozpraszania z pola (GBAL / GRET) w Ps albo L1 wg szkicu zakresu 2026-11-30 (po akceptacji autora).

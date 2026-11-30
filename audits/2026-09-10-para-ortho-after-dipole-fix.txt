@@ -13962,3 +13962,20 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      elipsy MODE 1 = Sommerfeld + poprawka dwoch cial -1 / (8 M c^2 a^2).  Wzajemne pola LW rozpraszaja dE/dt = -(4 / (3 M mu c^3)) <r^-4> (Ps:
      polowa dipola) -- przyczyna braku blokady elips Ps w 892.  Dotyczy MODE 1 (890 R, 892); MODE 0 bez zmian.  Dalej: energia E_J i zegar na
      dzialaniu kanonicznym w MODE 1; L1.
+
+894. POPRAWIONA ENERGIA (ZNAK DARWINA) I ZEGAR S3 NA DZIALANIU KANONICZNYM W MODE 1 (PROGRAM local894.cpp = local893 + EFIX, CANON;
+     SILNIK NIETKNIETY; 2026-11-30) -- GLOWNA S TAK (9/9: wodor Z, F = 0, F = 1).
+     Polecenie autora: "Zrobmy 894: poprawiona energia i zegar na dzialaniu kanonicznym".  EFIX 1: energia z czlonem Darwina wg Jacksona;
+     CANON 1: w kolumnie J i fazie zegara S3 dodane sum q A.v / c (blokada na J_can - s = n).  42 biegi MODE 1, TEND 6e4: kolowa n = 1 (k 1),
+     elipsy n = 1 (e 0,6) i n = 2 (e 0,866) przy kappa x 0,5 / 1 / 2; wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps.
+     Dane: audits/data/section-894/ (prereg894.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana894.txt, runs/runs894.tar.xz).
+894a. WYNIKI WG PREREGU.  H894e NIE (blad planowania: prog 1e-14 ponizej rozdzielczosci druku %.9e; max |E - EJ| 5e-11 = pol ostatniej
+     cyfry, 42/42).  H894s TAK 9/9: R0 / R_ref 1,0050 (n = 1), 1,0018-1,0020 (n = 2), 0,9993 (kolowa), blokady wszedzie.  H894p TAK 9/9
+     (Ps do 0,8 %, elipsy bez blokady).  H894b NIE 0/18 (dryf 1,6e-6 - 2,5e-5).  H894j NIE 3/6 (P1 2,131 / 0,461; P2 1,871 / 0,553).
+     H894k TAK 21/21 (zmiana J_phi wodoru <= 5e-9).
+894b. LINIE (kolowa 1 -> elipsa 2, L 1).  Wodor bez spinu 2 466 062 485,1 MHz = 121,5673 nm = 10,198815 eV (+4,4 ueV wobec Parthey 2011;
+     przypadek), F = 0 -312,0 ueV, F = 1 -314,0 ueV, F=1 - F=0 -463,9 MHz (pomiar -1242,85).  Ps (raport): p-Ps -1 176,8 ueV, o-Ps
+     -1 415,4 ueV wobec Fee 1993; o-Ps - p-Ps -57 686 MHz.
+894c. DECYZJA.  MODE 1 z energia Jacksona i zegarem kanonicznym: blokowane elipsy wodoru = Sommerfeld + poprawka dwoch cial do 0,5 % bez
+     poprawek po fakcie; program bazowy MODE 1 odtad local894 (EFIX 1, CANON 1).  Elipsy Ps nie blokuja -- rozpraszanie LW niezalezne od
+     definicji dzialania.  Dalej: zwrot energii rozpraszania (GBAL / GRET) w Ps albo L1 (po akceptacji szkicu zakresu 2026-11-30).

@@ -1,0 +1,8 @@
+AUDYT 894 -- PROVENANCE
+Drzewo bazowe: d84d1d32 (audyt 893).  Silnik nietkniety.  Program local894.cpp = ../section-893/local893.cpp + przelaczniki EFIX (znak czlonu
+  Darwina w energii wg Jacksona 12.82) i CANON (MODE 1: w tempie dzialania i fazie zegara S3 dodane sum qA.v / c); EFIX 0, CANON 0 = 893.
+Pliki: prereg894.txt (13:45, UZUPELNIENIE 1), local894.cpp, runs/jobs894.py (42 biegi MODE 1, EFIX 1, CANON 1, DIAG 1: C, W1, W2, P1, P2 x
+  3 kanaly x kappa k 0,5 / 1 / 2), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana894.py (reguly; odstepy zegara
+  mechanicznego z ../section-892/out/ana892.txt).
+Biegi: 13:46:08 - 15:21:52, wyniki w runs/runs894.tar.xz (out/runs: *.txt, *.err); analiza out/ana894.txt.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s894 (usuniete).

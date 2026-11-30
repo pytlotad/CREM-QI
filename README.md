@@ -12657,6 +12657,20 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Pole spłaca dług; poziom n = 1 wraca na miejsce, foton prawie się zgadza (audyt 887)
+
+W 886 pole pożyczało atomowi energię i zostawało z długiem, przez co foton wychodził o 0,1 % za duży. 887 każe polu ten dług
+spłacać — tak samo jak oddaje nadwyżkę: z tempem, z jakim zapomina. Osobno dla wodoru F = 0 i F = 1, p-Ps i o-Ps.
+
+* Gdy dług spłaca promieniowanie, poziom n = 1 wraca dokładnie na swoje miejsce we wszystkich czterech przypadkach, a dług znika.
+* Wystarczy nawet bardzo mała pożyczka — trwa to tylko dłużej, i to dokładnie tyle, ile przewidział rachunek (w wodorze z
+  dokładnością do 0,2 %).
+* Foton pozytonium zgadza się z energią przejścia do kilku milionowych. W wodorze brakuje 0,0016 %: na poziomie n = 1 wciąż
+  krąży mały strumień energii, bo opór nie „wie”, gdzie dokładnie leży ten poziom, i ciągnie dalej.
+* Gdy dług spłaca sam atom, zejście nie kończy się w czasie biegu.
+
+Wniosek: konto pola ze spłatą działa. Następny krok: opór, który gaśnie dokładnie na poziomie n = 1.
+
 #### Pole, które może pożyczyć trochę energii, przywraca poziom n = 1 (audyt 886)
 
 W 885 wyglądało na to, że atom przelatuje przez poziom n = 1, bo ląduje za szybko. 886 sprawdził to dwiema drogami, osobno dla

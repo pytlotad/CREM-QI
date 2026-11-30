@@ -1,0 +1,86 @@
+AUDYT 887 -- SPLATA DLUGU POLA (ZWROT 2 GAMMA E_f W OBIE STRONY: POLE RELAKSUJE DO ZERA)
+(OFFLINE local887.cpp = ../section-886/local886.cpp + GRET 3 / 4 (zwrot ze znakiem); SILNIK NIETKNIETY).
+PREREG 2026-11-30 06:31 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 887: splata dlugu pola".
+JUZ PRZED PREREGIEM (ujawnione): 886 E3 (GRET 1, EDEB 1e-3): blokada n = 1 w J = 1 (d +1e-7 wodor, +2,7e-6 / +1,1e-6 p-Ps / o-Ps), dlug
+  na koncu -3,97e-4 (wodor), -1,87e-4 / -2,62e-4 (Ps), foton 1 - phi -1,1e-3 / -1,05e-3 / -1,47e-3; 886 E1 (EDEB 1e-4): d = d_B + EDEB / mu
+  do 1e-7, dlug wyczerpany.  B (884 R1 f 3000 / 6000): d -2,573e-4 (wodor), -3,292e-4 / -3,297e-4 (Ps); 1 - phi ~ -3e-8; E_f(kon) ~ -1e-9.
+  Zwrot GRET 1 / 2 dziala tylko przy E_f > 0 (2 Gamma max(E_f, 0)); dlug nigdy nie gasnie.
+RACHUNEK / HIPOTEZA (przy planowaniu).
+  Pole zanika z tempem Gamma (energia 2 Gamma) -- relaksacja do zera powinna dzialac w obie strony.  GRET 3: zwrot 2 Gamma E_f ze znakiem
+  do promieniowania (przy E_f < 0 promieniowanie oddaje polu; kolumna Lret maleje).  GRET 4: ze znakiem do czastki (przy E_f < 0 czastka
+  placi polu dodatkowym oporem).  Debet ograniczony jak 886 (obcinanie przy E_f <= -EDEB).
+  (M) GRET 3: dlug gasnie z czasem 1 / 2 Gamma = 500 j.a.; po ladowaniu konto -> 0, wiec foton -> |dE| (1 - phi -> 0) przy blokadzie w J = 1.
+  (A) Granica debetu ogranicza tylko dlug chwilowy, nie skumulowany: pole moze oddawac czastce stale 2 Gamma EDEB na jednostke czasu.
+      Podniesienie z J_B do 1 wymaga mu |d_B| (wodor 2,57e-4, Ps 1,65e-4), wiec kazdy EDEB > 0 w koncu przywraca J = 1, w czasie
+      t_r ~ mu |d_B| / (2 Gamma EDEB): EDEB 1e-5 -> wodor 1,29e4, Ps 8,2e3 j.a.  EDEB 1e-4 -> ~1,3e3 / 8e2 (rzedu czasu ladowania).
+  (Z) EDEB 0 z GRET 3: obcinanie przy E_f <= 0, splata podnosi konto tylko do 0- -> prowadzenie dalej obciete; przesuniecie jak B.
+  (P) GRET 4 (raport): splata z czastki obniza J, prowadzenie podnosi z konta -- obieg energii czastka <-> pole; bez sily sciagajacej
+      w statycznej blokadzie (885 S1) oczekuje zbieznosci do J = 1 i E_f -> 0, wolniejszej niz GRET 3.  Bez reguly.
+KOD (po tym preregu): local887.cpp = local886.cpp + GRET 3: Lrate = 2 GAM Euse (ze znakiem), Pret = 0; GRET 4: to samo i Pret = Lrate.
+  GRET 0-2: wydruk identyczny z local886 (kontrola bajtowa).
+BIEGI (S3: CLOCK 3, OMEGA 0, MODE 0, C 137, Gamma 1e-3, kappa domyslne; wodor W 2,0, Ps W 4,0, W / DX = 5; RCUT 0,3 / 0,6; kanaly wodor
+  F = 0, F = 1, p-Ps, o-Ps; wszystkie jak 886: N0 2,02, RR=4, f 3000 / 6000, TDRAG 3e4, skok TJ 3e4 NJ 1,865010, GBAL 1, TEND 1,2e5;
+  xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  C : kontrola bajtowa local887 wobec local886 (EDEB 0, GRET 0 / 1): 3 pary jak 885 / 886.
+  X0: GRET 3, EDEB 0.   X5: GRET 3, EDEB 1e-5.   X4: GRET 3, EDEB 1e-4.   X3: GRET 3, EDEB 1e-3.   Y3: GRET 4, EDEB 1e-3.  Kazde x 4.
+  Odniesienie B = archiwum 884 R1 f 3000 / 6000 (jak 886).  Razem 20 + 3 pary kontrolne.
+DEFINICJE.  J_k, dryf, d = J_k - J_k(885 S0), klasa, foton phi = (-sum Wrr + L) / |dE|, bilans jak 886.  t_r = czas od J_phi < 1,001 do
+  chwili, od ktorej |J_phi - J_k(885 S0)| < 3e-5 do konca (nan gdy nie nastapi).  Linia z poziomow jak 886; linia z fotonu = phi x linia
+  z poziomow (raport).
+REGULY (wszystkie osobno wodor F = 0, F = 1, p-Ps, o-Ps).
+ H887c  C: identycznosc 3/3.  Przewidywanie: TAK.
+ H887m (GLOWNA M)  X3: PRZEJSCIE, |d| < 3e-5 i |1 - phi| < 1e-5, 4/4.  Przewidywanie: TAK.
+ H887a  X4: PRZEJSCIE, |d| < 3e-5 i |1 - phi| < 1e-5, 4/4.  Przewidywanie: TAK.
+ H887t  X5: PRZEJSCIE, |d| < 3e-5 i t_r / (mu |d_B| / (2 Gamma EDEB)) w [0,5; 2], 4/4.  Przewidywanie: TAK.
+ H887z  X0: |d - d_B| < 3e-5, 4/4.  Przewidywanie: TAK.
+ H887k  X0, X5, X4, X3, Y3: bilans < 1e-6 i min E_f >= -EDEB (1 + 1e-3) - 1e-9, 20/20.  Przewidywanie: TAK.
+DECYZJA.  H887m TAK -> relaksacja konta do zera w obie strony daje jednoczesnie blokade w J = 1 i foton = |dE|; GRET 3 z debetem staje
+  sie kandydatem domyslnym; nastepny krok: linia z tego przejscia wobec pomiaru i struktura nadsubtelna.  H887t TAK -> wystarczy
+  dowolnie maly debet (prawo t_r).  H887m NIE -> raport, gdzie zostaje dlug lub przesuniecie.  H887c NIE -> wyniki niewazne.
+RAPORT.  Per bieg: klasa, J_k, d, dryf, t_r, E_f (koniec, min), 1 - phi, L / |dE|, bilans, t_half / logistyka; linie z poziomow i z
+  fotonu w MHz, nm, eV wobec 1S-2S (Parthey 2011: 2 466 061 413,187 MHz; Fee 1993: 1 233 607 216,4 MHz), ueV, F=1 - F=0 (pomiar
+  -1242,85 MHz), o-Ps - p-Ps.
+LIMITS.  Jedno f; promieniowanie oddajace polu przy GRET 3 to ksiegowanie (relaksacja do rezerwuaru o energii zero), nie model
+  absorpcji.  B z archiwum 884.  Plaszczyzna, MODE 0.
+UJAWNIENIE.  local887.cpp, runs/jobs887.py, runs/all.sh, ana887.py pisane po tym preregu; drzewo f14d5305.
+
+UZUPELNIENIE 1 (2026-11-30 07:50, po biegach; reguly wyzej bez zmian).
+CZASY.  Biegi 06:32:37 - 07:37:54 (20 + 3 pary kontrolne), bez OOM (journalctl -k od 06:30: 0), pliki .err puste.
+ODSTEPSTWA (ujawnione).  (1) Naglowek preregu napisany z 06:33, plik zapisany 06:31:59 -- poprawione na 06:31 przed kodem.
+  (2) ana887.py napisany po starcie, przed wynikami (na bazie ana886.py).
+WERDYKTY (wodor F = 0, F = 1, p-Ps, o-Ps).
+ H887c TAK: C1, C2, C3 IDENT.
+ H887m (GLOWNA M) NIE 2/4: X3 PRZEJSCIE, d +1,17e-7 / +1,14e-7 / +2,72e-6 / +1,07e-6 (blokada w J = 1, 4/4), ale 1 - phi +1,58e-5 /
+   +1,58e-5 (N, wodor) / +4,91e-6 / +2,99e-7 (T, Ps).  Dlug splacony: E_f(kon) -1,19e-6 (wodor), -5,4e-8 / -8,8e-7 (Ps); min -1,74e-4 /
+   -7,26e-5.
+ H887a NIE 2/4: X4 identycznie jak X3 (te same d i 1 - phi; dlug siegnal granicy 1e-4 w wodorze, w Ps min -7,26e-5).
+ H887t TAK 4/4: X5 (EDEB 1e-5) d jak X3; t_r 12 883 / 12 883 / 11 218 / 9 321 wobec przewidzianych 12 860 / 12 860 / 8 230 / 8 242 =
+   1,002 / 1,002 / 1,363 / 1,131.  t_r X4 / X3: 5 765 / 5 425 (wodor), 5 240 / 5 215 (Ps).
+ H887z TAK 4/4: X0 d - d_B +1,0e-8 / +9,9e-9 / +6,7e-9 / +6,3e-9 (bez debetu przesuniecie jak 884).
+ H887k NIE 16/20: bilans 1,6e-8 - 3,0e-8 we wszystkich 20; min E_f >= -EDEB(1 + 1e-3) - 1e-9 spelnione w X5, X4, X3, Y3, nie w X0
+   (min E_f -4,9e-9 / -4,9e-9 / -1,6e-9 / -1,6e-9 przy EDEB 0 -- tolerancja 1e-9 za ciasna, bez znaczenia fizycznego).
+ Y3 (GRET 4, raport): J_k 1,0000581 / 1,0000580 / 1,0000485 / 1,0000292, dryf -8e-5 .. -9e-5 (blokada jeszcze schodzi od gory),
+   E_f(kon) +6,8e-5 / +6,8e-5 / +1,3e-5 / +2,9e-6, 1 - phi +2,1e-4 / +2,1e-4 / +7,7e-5 / +2,2e-5 -- zwrot do czastki nie konczy w czasie biegu.
+LINIE X3 (= X4 = X5 do 2 MHz; Parthey 2011 2 466 061 413,187 MHz, Fee 1993 1 233 607 216,4 MHz).
+  Z poziomow: wodor F=0 2 465 957 723,5 MHz = 121,5724 nm = 10,198382 eV, -4,205e-5 = -428,8 ueV; F=1 2 465 957 230,8 MHz = 121,5724 nm =
+    10,198380 eV, -4,225e-5 = -430,9 ueV; F=1 - F=0 -492,7 MHz (pomiar -1242,85); p-Ps 1 233 691 771,7 MHz = 243,0043 nm = 5,102139 eV,
+    +6,854e-5 = +349,7 ueV; o-Ps 1 233 633 408,0 MHz = 243,0158 nm = 5,101898 eV, +2,123e-5 = +108,3 ueV; o-Ps - p-Ps -58 364 MHz.
+  Z fotonu: wodor F=0 2 465 918 830,1 MHz = 121,5743 nm = 10,198221 eV, -5,782e-5 = -589,7 ueV; F=1 2 465 918 376,3 MHz = 121,5744 nm =
+    10,198219 eV, -5,800e-5 = -591,6 ueV; F=1 - F=0 -453,9 MHz; p-Ps 1 233 685 719,4 MHz = 243,0055 nm = 5,102114 eV, +6,364e-5 =
+    +324,7 ueV; o-Ps 1 233 633 039,2 MHz = 243,0159 nm = 5,101896 eV, +2,093e-5 = +106,8 ueV; o-Ps - p-Ps -52 680 MHz.
+  X0 (jak B): wodor F=0 121,4890 nm = 10,205386 eV, +6,447e-4 = +6575,1 ueV; F=1 - F=0 -508,5 MHz; p-Ps 242,7893 nm, +9,541e-4 =
+    +4867,8 ueV; o-Ps 242,8016 nm, +9,036e-4 = +4610,0 ueV.
+  Y3 (niezakonczone): wodor F=0 121,5913 nm = 10,196795 eV, -1,976e-4 = -2015,2 ueV; p-Ps 243,0350 nm, -5,77e-5 = -294,1 ueV; o-Ps
+    243,0351 nm, -5,81e-5 = -296,3 ueV.
+POST HOC (nie reguly).
+  (a) Niedobor fotonu wodoru: po t ~ 9e4 E_f = -1,19e-6 stale (nie gasnie), Lret maleje i opor rosnie, oba 2,4e-9 / j.a. -- staly obieg:
+      opor -> promieniowanie -> pole (splata) -> czastka (prowadzenie).  Przyczyna: energia blokady n = 1 lezy 1,3e-5 Ha powyzej -mu/2
+      (wodor, E_k -0,4997148 wobec -0,4997278), wiec prawo 882 (p2 = (E - E1) / (E2 - E1) z E1 = -mu/2) daje p2 ~ 3,5e-5 i opor 2,4e-9 nie
+      gasnie; prowadzenie trzyma blokade, splata zasila pole.  Obieg sam nie zmienia phi; niedobor 5,6e-6 Ha (|dE| - foton) ustala sie przy
+      t ~ 9e4 i rozni sie od -E_f(kon) o 6,8e-6 Ha -- tej roznicy nie wyjasniam (w X0 zgodnosc do 1e-8).
+  (b) Prawo t_r = mu |d_B| / (2 Gamma EDEB) trafia w wodorze do 0,2 % -- debet dowolnie maly wystarcza, jesli czas pozwala.
+  (c) X4 = X3: przy splacie dlug nie przekracza 1,74e-4 (wodor), 7,3e-5 (Ps); debet 1e-4 obcina go chwilowo w wodorze bez skutku dla d.
+DECYZJA.  Glowna M NIE (2/4): splata dlugu z promieniowania przywraca blokade w J = 1 we wszystkich kanalach i zamyka foton Ps do 5e-6,
+  ale w wodorze zostaje niedobor 1,6e-5 zwiazany z oporem, ktory nie gasnie na blokadzie (prawo 882 liczy p2 od -mu/2, a nie od poziomu
+  blokady).  H887t TAK: dowolnie maly debet wystarcza.  GRET 3 z debetem: kandydat; nastepny krok: prawo oporu liczone od energii
+  blokady (p2 = 0 na blokadzie n = 1) i sprawdzenie, czy foton = |dE| do 1e-6 w 4/4.

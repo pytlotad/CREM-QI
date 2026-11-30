@@ -1,0 +1,8 @@
+AUDYT 887 -- PROVENANCE
+Drzewo bazowe: f14d5305 (audyt 886).  Silnik nietkniety.
+Pliki: prereg887.txt (06:31, UZUPELNIENIE 1 07:50), local887.cpp (= ../section-886/local886.cpp + GRET 3: zwrot 2 GAM E_f ze znakiem do
+  promieniowania; GRET 4: ze znakiem do czastki; GRET 0-2 wydruk identyczny z local886), runs/jobs887.py (20 biegow: X0, X5, X4, X3, Y3 x 4
+  kanaly; jak 886, f 3000 / 6000), runs/all.sh (kompilacja local887 + local886, 3 kontrole bajtowe, xargs -P 3, ulimit -v 2500000,
+  LC_ALL=C), ana887.py (werdykty + raport; odniesienie B = 884 R1 f 3000 / 6000 z ../section-884/runs/runs884.tar.xz).
+Biegi: 06:32:37 - 07:37:54, wyniki w runs/runs887.tar.xz (out/runs: *.txt, *.err, C1-C3 obu programow); analiza out/ana887.txt.
+Kompilacja: g++ -O3 -march=native -std=c++17, binaria w scratchpadzie s887 (usuniete).

@@ -1,0 +1,83 @@
+AUDYT 896 -- WODOR W MODE 1 Z SAMOREAKCJA (LL): CZY BLOKADY PRZETRWAJA PELNE ZAPOTRZEBOWANIE DIPOLOWE; TEST REGULY ODSTEPU a + S (dE/dt) / kappa
+(PROGRAM ../section-895/local895.cpp BEZ ZMIAN, XRET 0; SILNIK NIETKNIETY).
+PREREG 2026-11-30 17:28 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 896: wodor MODE 1 z samoreakcja LL".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 895 POST HOC: odstep blokady J_phi - n = a + S (dE/dt) / kappa, S stale w kappa do 2 %; wodor S = -5,11e-5 (kolowa n = 1), -7,90e-5
+    (e 0,6, n = 1), -5,36e-3 (e 0,866, n = 2); Ps 7,4-8,0 x wieksze.  Ps blokowal przy czesci rozpraszania |S dE/dt / kappa| do ~5e-5
+    (kolowe 894 -3,3e-5; P2 895 k 1 +4,8e-5), nie blokowal przy ~1e-4 i wiecej (P1 894 k 1 -1,7e-4; P2 895 k 0,5 ~ +1e-4).
+  - W rozmowie po 895 (przed tym preregiem): przy kappa domyslnym wodor z pelnym promieniowaniem dipolowym straci wszystkie blokady.
+  - Przelacznik LL (local881 i nast.): sila Abrahama-Lorentza obu czastek, a-kropka z pochodnej sily Coulomba, tau_i = 2 / (3 m_i c^3); dziala
+    niezaleznie od MODE; wydruk dodaje kolumny Wg Wrr.
+RACHUNEK / HIPOTEZY.  Moc samoreakcji -(2 / (3 c^3)) (1 / m1^2 + 1 / m2^2) <r^-4> (elektron; proton 3e-7 udzialu); z czlonem wzajemnym LW
+  (893) = pelny dipol -(2 / (3 mu^2 c^3)) <r^-4> (919 x czlon wzajemny).  Kepler nominalny, C 137:
+     kolowa n = 1: samoreakcja -2,587e-7 Ha / j.a. (wzajemny -2,82e-10);  e 0,6: -9,316e-7 (-1,01e-9);  n = 2 e 0,866: -4,446e-8 (-4,84e-11).
+  Klasyczne zapadanie kolowej orbity 15,6 ps.  Przewidywana czesc rozpraszania odstepu S dE/dt / kappa (kappa = k x (-0,2e-6 / mu)):
+     kolowa -6,6e-5 / -1,65e-5 / -4,1e-6;  e 0,6 -3,7e-4 / -9,2e-5 / -2,3e-5;  n = 2 -1,19e-3 / -3,0e-4 / -7,4e-5   (k 1 / 4 / 16).
+  (L) Blokada MODE 1 jest stanem ustalonym z kosztem fazowym: przy LL odstep przesuwa sie o S (dE/dt(LL) - dE/dt(bez LL)) / kappa (S z 895),
+      a blokada znika, gdy ta czesc przekracza ~5e-5-1e-4.  Przewidywanie: k 1 -- elipsy bez blokady, kolowa na granicy; k 16 -- kolowa i
+      e 0,6 blokuja, n = 2 na granicy.
+BIEGI (MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 0, S3: CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, WDELAY 0, RR 0, GBAL 0; wodor W 2,0, DX 0,4, RCUT 0,3;
+  kanaly wodor bez spinu Z, F = 0, F = 1; xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  K (kappa 0): orbity c (n = 1, e 0), e6 (n = 1, e 0,6), e2 (n = 2, e 0,8660254), LL 0 / 1, TEND 1200 (n = 1) / 6000 (n = 2) (18).
+  B (blokady, TEND 6e4): te same orbity, k 1 / 4 / 16, LL 0 / 1 (54).   Razem 72.
+DEFINICJE.  K: dE/dt = nachylenie E_J(t), cykle 2 .. ostatni (893 / 895).  B: srednie ostatnich 20 % cykli (894); J_phi - n; blokada
+  |dryf J_phi| < 1e-6 (srednia 90-100 % minus 70-80 % cykli); przesuniecie Delta = J_phi(LL 1) - J_phi(LL 0) przy tym samym k, orbicie, kanale;
+  przewidywanie P = S(895, orbita) (dE/dt_K(LL 1) - dE/dt_K(LL 0)) / kappa (ten sam kanal i orbita).
+REGULY (osobno wodor bez spinu, F = 0, F = 1).
+ H896r  K: dE/dt(LL 1) / (samoreakcja + wzajemny, Kepler nominalny) w [0,9; 1,1], 9/9.  Przewidywanie: TAK.
+ H896b  B, k 1, LL 1: blokada we wszystkich 9.  Przewidywanie: NIE.
+ H896s (GLOWNA S)  B: dla par (LL 0, LL 1) zablokowanych obu: |Delta / P - 1| < 0,25; co najmniej jedna para na orbite i kanal (9 kombinacji),
+        inaczej NIE.  Przewidywanie: TAK.
+ H896t  B, LL 1: blokada monotoniczna w k (po pierwszej blokadzie przy wiekszych k tez blokada) we wszystkich 9 seriach, oraz kolowa i e 0,6
+        blokuja przy k 16.  Przewidywanie: TAK.
+DECYZJA.  S TAK -> regula kosztu fazowego ilosciowo przenosi sie na samoreakcje (S wlasnoscia orbity, nie zrodla rozpraszania); stabilnosc
+  wodoru w MODE 1 przy kappa domyslnym byla skutkiem braku samoreakcji; przy pelnym dipolu przesuniecia linii z kosztu fazy rzedu
+  S dE/dt / kappa -- miara, czy droga "pole jako zrodlo energii" przez prowadzenie jest wykluczona (przesuniecia >> pomiar).  S NIE -> raport
+  (nieliniowosc / inny mechanizm).  b, t -- progi blokady.
+RAPORT.  K: dE/dt (LL 0 / 1), przewidywania.  B: per bieg J_phi - n, dryf, L_k / L0, E_k, D = E_k + mu / (2 J_tot^2), R_ref; Delta, P; przesuniecie
+  energii poziomu z kosztu fazy (mu / n^3) Delta w MHz i ueV; linia kolowa n = 1 -> elipsa n = 2 przy tym samym k, jesli obie blokuja (MHz, nm, eV
+  wobec 1S-2S Parthey 2011: 2 466 061 413,187 MHz; ueV), F=1 - F=0 (pomiar -1242,85).
+LIMITS.  Samoreakcja nierelatywistyczna (a-kropka z Coulomba); bez blokady orbita sie kurczy (kolowa ~3 % energii w 6e4, e 0,6 ~11 %); duze
+  kappa (x 16) zmienia skladnik prowadzenia (D ~ kappa) -- energie tylko raportowo; jedno C, jedno W, jedno Gamma.  Ps poza zakresem.
+UJAWNIENIE.  runs/jobs896.py, runs/all.sh, ana896.py pisane po tym preregu; drzewo 41537a77.
+
+UZUPELNIENIE 1 (2026-11-30 19:40, po biegach; reguly wyzej bez zmian).
+CZASY.  Kompilacja 17:28:35, biegi do 19:38:12 (72); bez OOM, pliki .err puste.
+ODSTEPSTWA (ujawnione).  ana896.py bez zmian po wynikach.  ana896_posthoc.py (po wynikach) -- POST HOC (a), out/ana896_posthoc.txt.
+WERDYKTY (wodor bez spinu Z, F = 0, F = 1 -- wszystkie kanaly jednakowo do 1e-8 w J_phi).
+ H896r TAK 9/9: dE/dt(LL 1) / (samoreakcja + wzajemny) 1,0011 (kolowa), 1,0018 (e 0,6), 0,9993 (n = 2); czlon wzajemny LL 0 0,96 / 0,94 / 0,90
+       wzoru (jak 893 / 895).
+ H896b NIE 3/9 (przewidywanie NIE): k 1, LL 1 blokuje tylko kolowa (J_phi - 1 = -6,675e-5, dryf <= 4e-12); e 0,6 dryf +2,1e-5, n = 2 +3,7e-5.
+ H896s (GLOWNA S) NIE 6/9: kolowa 3 / 3 pary (k 1 / 4 / 16) Delta / P = 1,0020 / 0,9977 / 0,9975 TAK; e 0,6 jedna para (k 16) 0,7625 TAK
+       (|0,7625 - 1| = 0,2375 < 0,25, o wlos); n = 2 0 par NIE (LL 1 nie blokuje przy zadnym k; k 16 dryf 1,1e-6 tuz nad progiem 1e-6).
+       Punkty bez pary (raport): e 0,6 0,754 / 0,710, n = 2 0,882 / 0,847 / 0,925.
+ H896t TAK 9/9: LL 1 blokady k 1 / 4 / 16: kolowa TTT, e 0,6 NNT, n = 2 NNN (monotoniczne; kolowa i e 0,6 przy k 16 blokuja).
+PRZESUNIECIA Z KOSZTU FAZY (energia poziomu (mu / n^3) Delta; wodor bez spinu, F = 0 i F = 1 jednakowo do 0,1 ueV).
+  Kolowa n = 1: k 1 -6,624e-5 Ha = -435 825 MHz = -1 802,4 ueV; k 4 -448,6 ueV; k 16 -112,1 ueV (= 1 / kappa).
+  e 0,6: k 16 -477,6 ueV (k 1 / 4 bez blokady).  n = 2 (bez blokad): k 16 -233,9 ueV.
+LINIE (kolowa 1 -> elipsa 2 przy tym samym k, E_k bez ekstrapolacji; regula raportu: obie blokuja -> tylko LL 0).
+  LL 0 k 1:  bez spinu 2 466 068 448,5 MHz = 121,5670 nm = 10,198840 eV, wobec 1S-2S (Parthey 2011) +2,85e-6 = +29,1 ueV;
+             F = 0 2 465 991 892,4 MHz = 121,5707 nm = 10,198523 eV, -287,5 ueV; F = 1 2 465 991 428,8 MHz = 121,5708 nm = 10,198521 eV,
+             -289,4 ueV;  F=1 - F=0 -463,7 MHz (pomiar -1242,85).  (Roznica wobec 895 +12,4 ueV: brak ekstrapolacji kappa -> 0.)
+  LL 0 k 4 / k 16 (bez spinu): +91,6 / +330,4 ueV (skladnik prowadzenia D ~ kappa).
+  LL 1 (elipsa bez blokady, raport): k 1 bez spinu 2 465 641 164,5 MHz = 121,5880 nm = 10,197073 eV, -1 738,0 ueV; F = 0 -2 056,6, F = 1
+    -2 058,5 ueV; F=1 - F=0 -467,3 MHz.  k 4 -312,2 / -631,3 / -633,3 ueV;  k 16 +219,3 / -98,7 / -100,6 ueV.
+POST HOC (nie reguly; out/ana896_posthoc.txt).
+  (a) Niedobor Delta / P na elipsach to zmiana orbity pod samoreakcja: L_k / L0 (LL 1) 1,051-1,057 (e 0,6 -> 0,534-0,542) i 1,013-1,028
+      (n = 2: e 0,866 -> 0,858-0,862) -- orbita sie okraglila, <r^-4> Keplera f(e) = (1 + e^2 / 2)(1 - e^2)^(-5/2) spada do 0,73-0,76
+      (e 0,6) i 0,87-0,93 (n = 2).  Delta / (P f(e) / f(e0)) = 0,952-1,040 (e 0,6) i 0,977-0,999 (n = 2), 18 / 18 punktow w 5 % (takze
+      bez blokady).  Regula odstep = a + S (dE/dt) / kappa przenosi sie na samoreakcje ilosciowo, jesli dE/dt liczyc na orbicie ustalonej;
+      S z 895 (rozpraszanie wzajemne, ~1000 x slabsze) obowiazuje bez zmian -- S jest wlasnoscia orbity, nie zrodla rozpraszania.
+  (b) Prog blokady: kolowa trzyma przy czesci rozpraszania -6,7e-5 (k 1), e 0,6 traci przy -6,5e-5 (k 4), trzyma przy -1,8e-5 (k 16);
+      n = 2 traci juz przy -6,9e-5 (k 16, dryf 1,1e-6 na granicy).  Zgodne z progiem Ps (~5e-5 - 1e-4), kolowa twardsza.
+  (c) Bez blokady orbita okragla sie (L rosnie), zamiast tylko kurczyc -- prowadzenie oddaje energie, ale nie moment pedu w proporcji.
+DECYZJA.  Glowna S NIE (6/9: n = 2 bez zadnej blokady z LL), ale post hoc (a) pokazuje, ze regula kosztu fazowego obowiazuje ilosciowo dla
+  samoreakcji (18 / 18 w 5 % po uwzglednieniu okraglenia orbity).  Prowadzenie MOZE pokryc pelne zapotrzebowanie dipolowe wodoru (zamiast
+  zapadania w 15,6 ps -- kolowa blokuje przy kazdym k), ale placi bledem fazy ~ S (dE/dt) / kappa: -1,8 meV w poziomie 1S przy kappa
+  domyslnym, -112 ueV przy x 16; samo zejscie do 1 ueV wymagaloby kappa ~1800 x domyslne (pomiar 1S-2S: ~4e-8 ueV) -- a skladnik prowadzenia
+  energii elips D rosnie liniowo w kappa (k 16: D / R_ref -5).  Droga "pole jako zrodlo energii przez prowadzenie" w obecnej postaci jest
+  wiec wykluczona ilosciowo dla wodoru z promieniowaniem: oba bledy (~1 / kappa i ~kappa) nie znikaja jednoczesnie.  Wniosek: energia
+  promieniowania musi wracac mechanizmem nie-fazowym (pole czasowo symetryczne / absorber, jak XRET dla czlonu wzajemnego) albo
+  samoreakcja nie dziala w stanie zwiazanym (stan stacjonarny bez promieniowania).  Nastepny krok (propozycja): XRET-podobny zwrot
+  samoreakcji (pole wlasne czasowo symetryczne, Wheeler-Feynman: promieniowanie tylko przy przejsciu) -- czy blokady wodoru i Ps wracaja
+  do a bez kosztu fazy; albo L1 wg szkicu zakresu.  XRET / zwrot LL poza programem bazowym do decyzji autora.

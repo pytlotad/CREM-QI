@@ -1,0 +1,8 @@
+AUDYT 896 -- PROVENANCE
+Drzewo bazowe: 41537a77 (audyt 895).  Silnik nietkniety.  Program ../section-895/local895.cpp bez zmian (XRET 0 = local894 EFIX 1 CANON 1),
+  przelacznik LL (sila Abrahama-Lorentza obu czastek, a-kropka z pochodnej sily Coulomba, tau_i = 2 / (3 m_i c^3)).
+Pliki: prereg896.txt (17:28, UZUPELNIENIE 1), runs/jobs896.py (72 biegi: K -- kappa 0, LL 0 / 1, orbity c, e6, e2 x wodor Z / F0 / F1 (18);
+  B -- k 1 / 4 / 16, LL 0 / 1, TEND 6e4 (54)), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana896.py (reguly; S z 895),
+  ana896_posthoc.py (POST HOC, po wynikach).
+Biegi: 17:28:35 - 19:38:12, wyniki w runs/runs896.tar.xz (out/runs: *.txt, *.err); analiza out/ana896.txt, out/ana896_posthoc.txt.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s896 (usuniete).

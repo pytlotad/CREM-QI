@@ -12657,6 +12657,27 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Wodór z pełnym promieniowaniem: prowadzenie trzyma orbitę, ale przesuwa linię (audyt 896)
+
+895 pokazał, że orbita w modelu ustala się kosztem małego „błędu fazy”, który rośnie z traconą energią. W wodorze testowaliśmy dotąd tylko
+słabą stratę przez wzajemne pola. 896 włączył pełne promieniowanie elektronu (samoreakcję) — prawie tysiąc razy silniejsze. Bez niczego, co
+je równoważy, orbita kołowa wodoru zapadłaby się w 15,6 ps. Sprawdzono osobno wodór bez spinu, F = 0 i F = 1.
+
+* Program traci energię dokładnie tak, jak przewiduje wzór (do 0,2 %).
+* Przy zwykłej sile prowadzącej orbita kołowa nadal się ustala — prowadzenie pokrywa całą stratę. Orbity wydłużone nie: e 0,6 ustala się
+  dopiero przy 16 razy silniejszym prowadzeniu, n = 2 przy żadnym ze sprawdzonych.
+* Przesunięcie orbity przez promieniowanie na orbicie kołowej zgadza się z regułą z 895 do 0,3 %, choć reguła była wyznaczona dla
+  tysiąc razy słabszej straty. Na orbitach wydłużonych przesunięcie było mniejsze (główny test formalnie nie przeszedł, 6 z 9), ale po fakcie
+  widać dlaczego: promieniowanie zaokrągla orbitę, a okrąglejsza traci mniej. Po tej poprawce zgadza się do 5 % we wszystkich 18 punktach.
+* Cena: błąd fazy przesuwa poziom 1S o −1802 µeV (−436 GHz) przy zwykłym prowadzeniu, −112 µeV przy 16 razy silniejszym. Silniejsze
+  prowadzenie psuje jednak energie orbit wydłużonych — oba błędy nie znikają naraz.
+* Linia z orbity kołowej n = 1 na wydłużoną n = 2 bez promieniowania: wodór bez spinu 121,5670 nm (+29 µeV od pomiaru, bez ekstrapolacji),
+  F = 0 i F = 1 ok. 288 µeV niżej, rozszczepienie −464 MHz (pomiar −1243). Z promieniowaniem (orbita bez ustalenia, orientacyjnie)
+  ok. −1,7 do −2,1 meV.
+
+Wniosek: sama siła prowadząca nie może być źródłem energii, którą wodór wypromieniowuje — przesunęłaby linie tysiące razy bardziej, niż
+pozwala pomiar. Energia musi wracać inaczej (np. pole symetryczne w czasie, jak zwrot z 895), albo atom w stanie ustalonym nie promieniuje.
+
 #### Pozytonium zaczyna się ustalać, gdy oddamy mu traconą energię (audyt 895)
 
 894 pokazał, że wydłużone orbity pozytonium nie ustalają się, bo układ powoli traci energię: pola obu cząstek działają na siebie z opóźnieniem.

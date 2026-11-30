@@ -13999,3 +13999,21 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 895d. DECYZJA.  Brak blokad elips Ps = rozpraszanie wzajemnych pol LW (po zwrocie 15/18; luka = nadmiar zwrotu 9 % przy najmiekszej orbicie).
      Blokada MODE 1 placi za rozpraszanie bledem fazy (przesuwa linie).  XRET poza programem bazowym do decyzji autora (rozpraszanie moze byc
      fizyczne -- czas zycia Ps, po dodaniu spinow).  Dalej: wodor z samoreakcja (LL), sztywnosc S od W, Gamma.
+
+896. WODOR W MODE 1 Z SAMOREAKCJA (LL) (PROGRAM ../section-895/local895.cpp BEZ ZMIAN, XRET 0; SILNIK NIETKNIETY; 2026-11-30) -- GLOWNA S NIE
+     (6/9: n = 2 bez blokady z LL); REGULA KOSZTU FAZOWEGO ILOSCIOWO DLA SAMOREAKCJI PO FAKCIE (18/18 w 5 %).
+     Polecenie autora: "Zrobmy 896: wodor MODE 1 z samoreakcja LL".  72 biegi: K (kappa 0, LL 0 / 1; kolowa, e 0,6, n = 2 e 0,866) 18,
+     B (k 1 / 4 / 16, LL 0 / 1, TEND 6e4) 54; wodor bez spinu Z, F = 0, F = 1.
+     Dane: audits/data/section-896/ (prereg896.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana896.txt, out/ana896_posthoc.txt, runs/runs896.tar.xz).
+896a. WYNIKI WG PREREGU.  H896r TAK 9/9 (dE/dt LL 1 = samoreakcja + wzajemny 0,999-1,002).  H896b NIE 3/9 (przewidywane: k 1 blokuje tylko
+     kolowa, J_phi - 1 = -6,675e-5).  H896s NIE 6/9 (kolowa Delta / P 1,002 / 0,998 / 0,997; e 0,6 para k 16 0,763; n = 2 0 par).  H896t TAK 9/9
+     (kolowa TTT, e 0,6 NNT, n = 2 NNN).
+896b. KOSZT FAZY I LINIE.  (mu / n^3) Delta kolowa: -1 802,4 ueV (k 1) / -448,6 (k 4) / -112,1 (k 16), F = 0 / F = 1 jednakowo.  Linia kolowa 1 ->
+     elipsa 2 (LL 0, k 1, bez ekstrapolacji): bez spinu 2 466 068 448,5 MHz = 121,5670 nm = 10,198840 eV (+29,1 ueV wobec Parthey 2011), F = 0
+     -287,5 ueV, F = 1 -289,4 ueV, F=1 - F=0 -463,7 MHz (pomiar -1242,85).  LL 1 (bez blokady): -1 738,0 / -2 056,6 / -2 058,5 ueV.
+896c. POST HOC.  Elipsy okraglaja sie pod LL (L_k / L0 1,013-1,057); z f(e) = (1 + e^2 / 2)(1 - e^2)^(-5/2) Delta / (P f / f0) 0,952-1,040,
+     18 / 18 w 5 % -- S z 895 (rozpraszanie ~1000 x slabsze) obowiazuje: S jest wlasnoscia orbity.  Bez blokady orbita sie okragla.
+896d. DECYZJA.  Prowadzenie pokrywa pelne zapotrzebowanie dipolowe wodoru (kolowa nie zapada sie), ale koszt fazy ~1 / kappa (-1,8 meV w 1S)
+     i skladnik prowadzenia D ~ kappa nie znikaja jednoczesnie -- "pole jako zrodlo energii przez prowadzenie" wykluczone ilosciowo.  Energia
+     promieniowania musi wracac niefazowo (pole czasowo symetryczne, jak XRET) albo stan zwiazany nie promieniuje.  Dalej (propozycja): zwrot
+     samoreakcji (Wheeler-Feynman) w wodorze i Ps, albo L1.  Zwroty poza programem bazowym do decyzji autora.

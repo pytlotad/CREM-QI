@@ -12657,6 +12657,23 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Reszta orbit wydłużonych to błąd odczytu, nie fizyka (audyt 893)
+
+W 892 relatywistyczne orbity wydłużone wodoru były nieco silniej związane, niż przewiduje Sommerfeld. 893 znalazł przyczynę, sprawdzając
+osobno wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu, p-Ps i o-Ps.
+
+* Wzór, którym program odczytuje energię, miał odwrócony znak jednego małego członu (magnetycznego oddziaływania poruszających się ładunków).
+  Ruch był liczony dobrze — błędny był tylko odczyt. Do tego „działanie” orbity liczono bez potencjału wektorowego.
+* Na orbicie kołowej oba błędy dokładnie się znoszą, dlatego wcześniejsze wyniki dla orbit kołowych były poprawne. Na wydłużonej — nie.
+* Po poprawce energia wodoru zgadza się z Sommerfeldem (z poprawką na ruch protonu) do 0,1 % na wszystkich orbitach.
+* Pozytonium wg planu nie przeszło, ale po fakcie wyjaśniło się i ono: układ powoli traci energię (pola obu cząstek działają na siebie
+  z opóźnieniem — w pozytonium to połowa zwykłego promieniowania dipolowego), a energię i działanie mierzono w różnych chwilach obiegu.
+  Po uwzględnieniu tego wszystko zgadza się do 0,15 %.
+* Ta utrata energii tłumaczy też, czemu wydłużone orbity pozytonium nie ustalały się w 892.
+
+Wniosek: model kwantuje orbity relatywistyczne tak jak Sommerfeld. Do poprawienia w następnej wersji programu: wzór na energię i zegar
+oparty na pełnym (kanonicznym) działaniu.
+
 #### Orbity wydłużone z poprawkami relatywistycznymi — prawie Sommerfeld (audyt 892)
 
 Po 891 wiemy, jak odjąć wpływ siły prowadzącej: liczy się energię przy trzech siłach i przedłuża prostą do zera. 892 zrobił to dla

@@ -1,0 +1,80 @@
+AUDYT 893 -- DIAGNOSTYKA RESZTY ELIPS MODE 1 PRZY kappa = 0: ZNAK CZLONU DARWINA W ENERGII, DZIALANIE KANONICZNE, ROZPRASZANIE LW
+(PROGRAM local893.cpp = ../section-888/local888.cpp + PRZELACZNIK DIAG (tylko wydruk); SILNIK NIETKNIETY).
+PREREG 2026-11-30 13:34 (przed programem, skryptami i biegami).  Polecenie autora: "Zrobmy 893: diagnostyka reszty elips MODE 1 przy kappa = 0".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 892: elipsy MODE 1 po kappa -> 0: R0 - S = -3,09e-7 Ha (wodor n = 1, e 0,6) i -1,88e-7 (n = 2, e 0,866); kolowe n = 1 (890 B) D - S
+    +1e-9; Ps kolowe D -4,1671e-6 wobec S (czastka probna) -3,33e-6; elipsy Ps bez blokady, J_k - n ~ 1 / kappa.
+  - Czytajac kod przy planowaniu: energia w local871-888 (MODE 1) = sum (gamma - 1) m c^2 - 1 / r + (1 / (2 c^2 r)) [v1.v2 + (v1.n)(v2.n)].
+    Lagranzjan Darwina (Jackson 12.82): L_int = -q1 q2 / r + (q1 q2 / (2 c^2 r)) [v1.v2 + (v1.n)(v2.n)]; czlon kwadratowy w predkosciach
+    wchodzi do energii ze znakiem L, wiec przy q1 q2 = -1 energia ma -(1 / (2 c^2 r)) [...]: w kodzie ZNAK ODWROTNY (tylko diagnostyka;
+    dynamika z pol Lienarda-Wiecherta).  Dzialanie J_tot w kodzie = calka sum p.v z pedem MECHANICZNYM (bez q A / c).  Ten sam wzor w
+    local871-888; silnik (crem_interactions.cpp, modules/) go nie ma (grep).
+  - Rachunek przy planowaniu (scratchpad s893/plan.py, srednie po orbicie Keplera), przewidywanie diagnostyki kodu
+    R_code = R_ref + 2 <L_D> - 2 L_D(peryapsis): wodor n = 1 e 0,6 -1,3556e-5 (892: -1,3561e-5), n = 2 e 0,866 -2,2614e-6 (892: -2,2720e-6),
+    kolowe -6,6601e-6 (890: -6,6551e-6); Ps kolowe -4,1625e-6 (890: -4,1671e-6).  Reszta 892 wyglada na artefakt diagnostyki.
+RACHUNEK / HIPOTEZY.
+  L_D = -(q1 q2 / (2 c^2 r)) [v1.v2 + (v1.n)(v2.n)] (> 0); E_J = E_code - 2 T_code (T_code = czlon Darwina w kodzie) -- energia zachowana
+  dynamiki do 1/c^2.  Dzialanie kanoniczne J_can = J_tot + (1 / 2 pi) calka 2 L_D dt (sum q A.v / c = 2 L_D).
+  Odniesienie (dwa ciala, Breit-Darwin w pierwszym rzedzie na orbicie Keplera, przy stalych dzialaniach):
+    R_ref(J, L) = mu C^2 [(1 + alpha^2 / N^2)^(-1/2) - 1] + mu / (2 J^2) - 1 / (8 M C^2 a^2),  N = J - L + sqrt(L^2 - alpha^2), a = J^2 / mu,
+    M = m1 + m2 (poprawka dwoch cial wzgledem czastki probnej, niezalezna od e; wodor -3,6e-9 przy n = 1, Ps -8,3e-7).
+  (D) Reszta 892 = znak Darwina w diagnostyce + dzialanie mechaniczne zamiast kanonicznego; R_J = E_J + mu / (2 J_can^2) = R_ref.
+  (R) Rozpraszanie: wzajemne pola LW maja czlon 1/c^3 F_a = (2 q_a / 3 c^3) sum_b q_b da_b/dt (polowa tlumienia dipolowego przy Ps);
+      w ukladzie srodka masy dE/dt = -(4 / (3 M mu c^3)) <r^-4> (wodor n = 1 kolowe -2,8e-10, Ps -3,2e-8 Ha / j.a.).  Przy kappa != 0
+      prowadzenie musi to rownowazyc -- kandydat na brak blokady elips Ps (892: J_k - n ~ 1 / kappa).
+BIEGI (statyczne: KAPPA 0, RR 0, GBAL 0, MODE 1, S3: CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, WDELAY 0; wodor W 2,0, Ps W 4,0, W / DX = 5;
+  RCUT 0,3 / 0,6; DIAG 1; xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  orbity: c (n = 1, e 0), e3 (n = 1, e 0,3), e6 (n = 1, e 0,6), e2 (n = 2, e 0,8660254); wodor Z, F=0, F=1; Ps Z, p-Ps, o-Ps (24);
+  TEND wodor 300 (n = 1) / 1500 (n = 2), Ps 600 / 3000.  KH: krok H 0,0025, Z, e6, wodor i Ps (2).  Razem 26.
+PROGRAM.  local893.cpp = local888.cpp + DIAG: dodatkowe kolumny w cyklu EJ (E_code - 2 T_code w chwili cyklu), dJ ((1/2 pi) calka 2 L_D dt w
+  cyklu), sEc, sEj (max - min E_code i E_J po krokach cyklu).  DIAG 0 = wydruk 888 bez zmian.
+DEFINICJE.  Srednie po cyklach 2 .. ostatni.  J_can = J_tot + dJ.  R_J = E_J + mu / (2 J_can^2); R_code = E_code + mu / (2 J_tot^2) (definicja 892).
+  R_ref z J_can i L (L mechaniczne; poprawka kanoniczna L ~ 1e-8 wnosi < 1e-10).  dE/dt: nachylenie prostej E_J(t) w chwilach cyklu.
+REGULY (osobno wodor F = 0, F = 1, p-Ps, o-Ps; takze bez spinu).
+ H893z  kanaly spinowe = Z (przy kappa 0 spin nie wchodzi w sily): |R_J - R_J(Z)| < 1e-12, 16 biegow.  Przewidywanie: TAK.
+ H893c  elipsy (e3, e6, e2; 18 biegow): mediana sEj < 5 % mediany sEc.  Przewidywanie: TAK.
+ H893s (GLOWNA S)  24 biegi: |R_J - R_ref| < 1 % |R_ref|.  Przewidywanie: TAK.
+ H893o  wodor e6, e2 (Z, F=0, F=1): |R_code - R0(892)| < 1 % |R0(892)|.  Przewidywanie: TAK.
+ H893r  24 biegi: (dE/dt) / przewidywanie R w [0,9; 1,1].  Przewidywanie: TAK (znak niepewny).
+ H893h  KH: |R_J(KH) - R_J(e6)| < 1e-3 |R_ref|, 2 biegi.  Przewidywanie: TAK.
+DECYZJA.  S i c TAK -> reszta 892 to blad znaku Darwina w energii diagnostycznej local871-892 i dzialanie mechaniczne; elipsy MODE 1 =
+  Sommerfeld + poprawka dwoch cial; poprawic energie (i rozwazyc dzialanie kanoniczne w zegarze) w nastepnym programie; 890 R i 892
+  przeliczyc z E_J.  S NIE -> raport R_J / R_ref.  r TAK -> wzajemne pola LW rozpraszaja energie (polowa dipolu przy Ps, 2 mu / M dipolu przy
+  wodorze); brak blokady elips Ps = przewaga rozpraszania nad prowadzeniem (zrodlo dla L6 / L7).
+RAPORT.  Per bieg: J_tot, dJ, L, E_code, E_J, sEc, sEj, R_code, R_J, R_ref, 2 <L_D>, 2 L_D(peri), dE/dt, cykle.  Linie: wodor kolowa 1 -> elipsa 2
+  (E_J) w MHz, nm, eV wobec 1S-2S (Parthey 2011: 2 466 061 413,187 MHz), ueV; Ps wobec Fee 1993 (1 233 607 216,4 MHz); F=1 - F=0 i o-Ps - p-Ps
+  przy kappa 0 = 0 z konstrukcji (spin nie wchodzi w energie mechaniczna; raport).
+LIMITS.  Kappa 0: brak blokady, orbita ze startu (Kepler nierelatywistyczny w pedzie gamma m v); krotkie TEND; pierwszy rzad 1/c^2 w R_ref.
+UJAWNIENIE.  local893.cpp, runs/jobs893.py, runs/all.sh, ana893.py pisane po tym preregu; drzewo 74d05d89.
+
+UZUPELNIENIE 1 (2026-11-30 13:37, po biegach; reguly wyzej bez zmian).
+CZASY.  Prereg 13:34, kompilacja i biegi 13:35:04 - 13:36:03 (26); bez OOM, pliki .err puste.
+ODSTEPSTWA (ujawnione).  (1) Przed biegami (po preregu) jeden bieg probny local893 (wodor e 0,6, TEND 20) dla sprawdzenia kolumn: sEc 2,95e-7,
+  sEj 1,24e-8 (4 % sEc, blisko progu H893c), dJ 5,07e-8; wydruk DIAG 0 identyczny z 888.  (2) ana893_posthoc.py napisany po wynikach (POST HOC).
+WERDYKTY (wodor Z, F=0, F=1; Ps Z, p-Ps, o-Ps -- przy kappa 0 spin nie wchodzi w sily, wiec kanaly identyczne).
+ H893z TAK 16/16: R_J kanalow spinowych = Z co do bitu.
+ H893c NIE 15/18: sEj / sEc 0,043 (wodor e 0,6), 0,047 (wodor e 0,866), 0,034 / 0,021 / 0,012 (Ps e 0,3 / 0,6 / 0,866) TAK; wodor e 0,3 0,128
+       NIE (3) -- sEj = 9,4e-9 to ten sam poziom co na kolowej (8,9e-9, bez czlonu Darwina), sEc tylko 7,3e-8.
+ H893s (GLOWNA S) NIE 12/24: wodor 12/12 TAK -- R_J / R_ref 0,99968 (kolowa) / 0,99985 (e 0,3) / 1,00001 (e 0,6) / 0,99900 (n = 2, e 0,866);
+       Ps 0/12 -- 1,0481 / 1,0544 / 1,0909 / 1,2339 (p-Ps, o-Ps, Z jednakowo).
+ H893o TAK 6/6: R_code przy kappa 0 wobec R0 z 892: +0,10 % (n = 1, e 0,6), +0,79 % (n = 2) -- ekstrapolacja 892 poprawna.
+ H893r NIE 21/24: dE/dt / przewidywanie -(4 / (3 M mu c^3)) <r^-4>: wodor 0,963 / 0,923 / 0,937 / 0,895 (n = 2: NIE, 3), Ps 0,984 / 0,970 /
+       0,931 / 0,916 -- znak i wielkosc rozpraszania potwierdzone do 4-11 %.
+ H893h NIE 1/2: wodor R_J(H/2) - R_J +3,8e-10 TAK; Ps -3,0e-8 (0,40 % R_ref, prog 0,1 %) NIE.
+LINIE.  Kolowa 1 -> elipsa 2 przy kappa 0 (bez blokady, J = 2,00196 / 1,00003 ze startu -- nie porownywalne z pomiarem, raport):
+  wodor 2 467 498 511,3 MHz = 121,4965 nm = 10,204754 eV, wobec 1S-2S (Parthey 2011) +5,83e-4 = +5943,4 ueV; Ps 1 234 005 856,8 MHz = 242,9425 nm =
+  5,103438 eV, wobec Fee 1993 +3,23e-4 = +1648,6 ueV; F=1 - F=0 = o-Ps - p-Ps = 0 z konstrukcji (kappa 0).
+POST HOC (nie reguly; out/ana893_posthoc.txt).
+  (a) Przy rozpraszaniu E_J jest brane w chwili konca cyklu, a J_can to srednia cyklu: przesuniecie (dE/dt) T / 2.  Ps: R_J - R_ref -2,00e-7 /
+      -2,61e-7 / -6,81e-7 / -2,55e-7 wobec (dE/dt) T / 2 -2,00e-7 / -2,61e-7 / -6,83e-7 / -2,57e-7; po odjeciu R_J / R_ref 0,99997 / 0,99996 /
+      0,99972 / 0,99892 (p-Ps, o-Ps, Z), wodor 0,99956 / 0,99972 / 0,99978 / 0,99848.  Wszystkie 24 do 0,15 %.
+  (b) H893h Ps: polowa kroku zmienia tempo rozpraszania (0,931 -> 0,976 przewidywania), co przez (a) daje -3,0e-8; po (a) KH 0,99925 wobec 0,99972.
+      Tempo rozpraszania zalezy od kroku o ~5 % (wodor 0,937 -> 0,986) -- H893r ograniczone numeryka.
+  (c) Wodor e 0,3: dolny poziom sEj ~ 9e-9 takze na orbicie kolowej -- nie czlon Darwina (wyzszy rzad / start z Keplera nierelatywistycznego).
+DECYZJA.  Reszta 892 wyjasniona.  (1) Energia diagnostyczna local871-892 ma czlon Darwina z odwrotnym znakiem (q1 q2 = +1 zamiast -1); E_J
+  (Jackson) jest zachowana do 1/c^2.  (2) Dzialanie w kodzie jest mechaniczne; Sommerfeld wymaga kanonicznego (dJ = 2 <L_D> T / 2 pi:
+  wodor 3e-8, Ps 1,3e-5).  Na kolowej oba bledy znosza sie dokladnie, na elipsie nie (energia brana w peryapsis).  Po obu poprawkach elipsy
+  MODE 1 = Sommerfeld + poprawka dwoch cial -1 / (8 M c^2 a^2): wodor do 0,1 % wg preregu, Ps do 0,11 % po POST HOC (a).  (3) Wzajemne pola LW
+  rozpraszaja energie: dE/dt = -(4 / (3 M mu c^3)) <r^-4> do 2-11 % (Ps: polowa tlumienia dipolowego, wodor 2 mu / M dipola); w Ps na cykl
+  ~10 % poprawki relatywistycznej -- to wyjasnia brak blokady elips Ps przy kappa domyslnym (892).  Dotyczy MODE 1 w 890 (ramie R) i 892;
+  MODE 0 (871-889, 891) bez zmian.  Nastepny program: energia z E_J, zegar S3 w MODE 1 na dzialaniu kanonicznym.

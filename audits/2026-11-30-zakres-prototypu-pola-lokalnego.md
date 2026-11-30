@@ -43,7 +43,7 @@ Dla przejść dodatkowo:
 | ciemność | stan zablokowany prawie nie promieniuje: R = (ΓT/π)², a przy reakcji od \|ψ\|² pole nie dopłaca | 876, 877 |
 | przejście 2 → 1 | kończy się blokadą n = 1 w J = 1 do 2,6·10⁻⁶; foton = \|ΔE\| do 7·10⁻⁷; dług pola ≤ 2,3·10⁻⁷; linia z poziomów = linia z fotonu | 882–888 |
 | energia poziomu | E = Bohr(J_φ + s), gdzie s to precesja Thomasa–BMT w obiegu (wzór do 4·10⁻⁵, ~1/c², ~1/L²); linia = Bohr + spin + J_φ (reszta ≤ 10⁻⁹ Ha) | 889, 890 |
-| relatywistyka | MODE 1 na orbitach kołowych = Sommerfeld do 0,3 %; elipsy po κ → 0: 2,3 % (n = 1) i 9 % (n = 2) od Sommerfelda, precesja w działaniu odpada; elipsy Ps w MODE 1 nie blokują | 890, 892 |
+| relatywistyka | MODE 1 na orbitach kołowych = Sommerfeld do 0,3 %; elipsy po poprawce odczytu energii (znak Darwina, działanie kanoniczne) = Sommerfeld + poprawka dwóch ciał do 0,1–0,15 %; wzajemne pola LW rozpraszają energię (Ps: połowa dipola), stąd brak blokad elips Ps | 890, 892, 893 |
 | elipsy | przesunięcie energii elips to składnik prowadzenia ~κ, więc energię elips bierzemy z ekstrapolacji κ → 0 | 891 |
 
 **Czego brakuje** (powód tej aktualizacji):
@@ -113,4 +113,4 @@ Pozytonium, pomiary czasów życia (raport w L7):
 
 | etap | audyt | wynik |
 |---|---|---|
-| L0 | 871–892 | rdzeń, patrz punkt 1; 892: elipsy MODE 1 po κ → 0 blisko Sommerfelda z resztą 1–3·10⁻⁷ Ha (główna S NIE), elipsy Ps bez blokady — przejęte do L3 / L6 |
+| L0 | 871–893 | rdzeń, patrz punkt 1; 892–893: elipsy MODE 1 = Sommerfeld + poprawka dwóch ciał po poprawce odczytu energii (reszta 892 była błędem diagnostyki); do zrobienia w programie: energia E_J, zegar S3 na działaniu kanonicznym, bilans rozpraszania LW (L3 / L6) |

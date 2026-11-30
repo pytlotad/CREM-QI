@@ -1,0 +1,9 @@
+AUDYT 893 -- PROVENANCE
+Drzewo bazowe: 74d05d89 (audyt 892).  Silnik nietkniety.  Program local893.cpp = ../section-888/local888.cpp + przelacznik DIAG (tylko wydruk:
+  kolumny EJ, dJ, sEc, sEj); DIAG 0 = wydruk 888.
+Pliki: prereg893.txt (13:34, UZUPELNIENIE 1), local893.cpp, runs/jobs893.py (26 biegow MODE 1 przy KAPPA 0: c, e3, e6, e2 x wodor / Ps x 3
+  kanaly; KH), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana893.py (reguly; R0 z ../section-892/out/ana892.txt),
+  ana893_posthoc.py (POST HOC, po wynikach).
+Biegi: 13:35:04 - 13:36:03, wyniki w runs/runs893.tar.xz (out/runs: *.txt, *.err); analiza out/ana893.txt, out/ana893_posthoc.txt.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s893 (usuniete).  Rachunek przy planowaniu: s893/plan.py (usuniety;
+  te same wzory w ana893.py: kep, Rref).

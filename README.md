@@ -12657,6 +12657,25 @@ spinem ½, czyli z trzema elementami spoza mechaniki klasycznej. Przesunięcie
 Lamba z geometrii nie wynika: reszta G3 ma znak przeciwny. Import 17/21
 zostaje, z uzasadnieniem zawężonym do drgania 3D ze spinem ½.
 
+#### Druga faza zegara: orbita czuje, gdzie powinien być moment pędu, ale idzie tam za wolno (audyt 897, etap L1)
+
+Autor przyjął nowy plan prac (droga pola lokalnego, etapy L1–L8). Pierwszy etap: w modelu ustala się dotąd tylko jedna wielkość orbity —
+całe działanie J (czyli energia, n) — a moment pędu L zostaje taki, z jakim orbita wystartowała. Kwantowa liczba l nie ma więc odpowiednika.
+897 dał źródłu drugi „zegar”, liczący tylko ruch radialny, z dodatkową ćwiartką fazy w każdym punkcie zwrotnym orbity (faza Maslova), i drugie
+pole, które ten zegar zapamiętuje. Gdyby pole blokowało oba zegary, L musiałoby przyjąć wartości l + ½ (tak jak w półklasycznym obrazie
+atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu, p-Ps i o-Ps, z orbit o różnym wydłużeniu, n = 1, 2 i 3.
+
+* Główny test nie przeszedł: żadna orbita nie ustaliła się w nowej wartości L. Ustalają się tylko orbity kołowe, ale one nie mają punktów
+  zwrotnych, więc drugi zegar na nich stoi.
+* Po fakcie: drugi zegar działa we właściwą stronę. We wszystkich 56 orbitach wydłużonych L powoli płynie ku najbliższej wartości l + ½
+  (od góry i od dołu), równo w czasie i tym szybciej, im silniejsze prowadzenie. Tyle że dojście trwałoby ok. 300 razy dłużej niż bieg.
+* Bez fazy Maslova L płynie ku wartościom całkowitym; zegar liczący ruch kątowy przy tym samym znaku siły odpycha.
+* Energie orbit się nie zmieniają. Linia z orbity kołowej n = 1 na kołową n = 2 (to nie jest stan 2S): wodór 121,5702 nm (−239 µeV),
+  rozszczepienie F −516 MHz (pomiar −1243); pozytonium p-Ps +12 µeV, o-Ps −201 µeV od pomiaru.
+
+Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
+następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
+
 #### Wodór z pełnym promieniowaniem: prowadzenie trzyma orbitę, ale przesuwa linię (audyt 896)
 
 895 pokazał, że orbita w modelu ustala się kosztem małego „błędu fazy”, który rośnie z traconą energią. W wodorze testowaliśmy dotąd tylko

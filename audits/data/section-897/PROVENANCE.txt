@@ -1,0 +1,9 @@
+AUDYT 897 -- PROVENANCE (etap L1 szkicu zakresu 2026-11-30, przyjetego przez autora)
+Drzewo bazowe: 05a78b36 (audyt 896).  Silnik nietkniety.  Program local897.cpp = ../section-895/local895.cpp + RCLK / MAS / KAPR / MTOL (druga
+  faza zrodla phi_r: RCLK 1 radialna, RCLK 2 katowa; MAS 1: -pi/2 w radialnych punktach zwrotnych; drugie pole lokalne chi, prowadzenie
+  KAPR grad Re[chi e^{-i phi_r}]; kolumny Jr nT phr); RCLK 0 = local895 (sprawdzone bajtowo, 3 konfiguracje).
+Pliki: prereg897.txt (2026-11-30 20:27, UZUPELNIENIE 1), local897.cpp, runs/jobs897.py (190 biegow: A 70, B 60, T 20, E 40), runs/all.sh
+  (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana897.py (reguly), ana897_posthoc.py (POST HOC, po wynikach).
+Biegi: 2026-11-30 20:31:15 - 2026-12-01 03:08:23, wyniki w runs/runs897.tar.xz (out/runs: *.txt, *.err); analiza out/ana897.txt,
+  out/ana897_posthoc.txt.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s897 (usuniete).

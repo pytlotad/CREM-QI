@@ -1,8 +1,8 @@
 # Zakres prototypu dynamicznego — droga pola lokalnego (aktualizacja)
 
-**Szkic do akceptacji autora**, 2026-11-30, po audytach 871–891 (pole lokalne).
+**Przyjęty przez autora 2026-11-30** (szkic z 2026-11-30, po audytach 871–891, pole lokalne). Pierwszy etap L1: audyt 897.
 
-Zastępuje plan etapów E1–E7 z `audits/2026-11-26-zakres-prototypu-quasi-3d.md` po jego akceptacji. Dziennik tamtego planu
+Zastępuje plan etapów E1–E7 z `audits/2026-11-26-zakres-prototypu-quasi-3d.md` (od audytu 897). Dziennik tamtego planu
 (868–891) zostaje bez zmian jako historia. Nowe etapy oznaczone są literą L, a ich bramki są pisane od nowa.
 
 ## Cel
@@ -114,3 +114,4 @@ Pozytonium, pomiary czasów życia (raport w L7):
 | etap | audyt | wynik |
 |---|---|---|
 | L0 | 871–896 | rdzeń, patrz punkt 1; 892–893: elipsy MODE 1 = Sommerfeld + poprawka dwóch ciał po poprawce odczytu energii (reszta 892 była błędem diagnostyki); 894: energia Jacksona i zegar S3 na działaniu kanonicznym w programie (local894, EFIX 1, CANON 1), elipsy wodoru = Sommerfeld + dwa ciała do 0,5 %; 895: rozpraszanie LW to jedyna przyczyna braku blokad Ps (zwrot XRET: 15/18), blokada płaci za rozpraszanie błędem fazy; do decyzji: zwrot czy rozpraszanie fizyczne (czas życia Ps, po spinach), samoreakcja w wodorze (L3 / L6); 896: samoreakcja LL — prowadzenie pokrywa promieniowanie wodoru tylko z kosztem fazy −1,8 meV w 1S (reguła a + S·Ė/κ ilościowo), więc energia promieniowania musi wracać niefazowo albo stan związany nie promieniuje |
+| L1 | 897 | **niezaliczony**: druga faza zegara (radialna, Maslov −π/2 w punktach zwrotnych, drugie pole χ, KAPR = κ) — 0 trafień w L = l + ½ we wszystkich kanałach (wodór Z / F = 0 / F = 1, Ps Z / p-Ps / o-Ps); blokują tylko orbity kołowe; po fakcie L ciągnięte ku l + ½ w 56/56 biegach eliptycznych, ∝ κ, czas dojścia ~5·10⁶ j.a. (~300× za wolno); zegar kątowy przy tym samym znaku odpycha; dalej skan KAPR |

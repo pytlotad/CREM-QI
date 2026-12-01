@@ -1,0 +1,90 @@
+AUDYT 897 -- ETAP L1 (SZKIC ZAKRESU 2026-11-30, PRZYJETY PRZEZ AUTORA): KWANTOWANIE L W PLASZCZYZNIE PRZEZ DRUGA FAZE ZEGARA
+(PROGRAM local897.cpp = ../section-895/local895.cpp + RCLK / MAS / KAPR; MODE 0; SILNIK NIETKNIETY).
+PREREG 2026-11-30 20:27 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy L1 wedlug szkicu zakresu, ktory akceptuje".
+JUZ PRZED PREREGIEM (ujawnione):
+  - Zegar S3 (faza zrodla phi, d phi / dt = sum p.v) i pole psi pamietaja jedno dzialanie: blokada J_phi = J_tot - s = n (872, 879, 880);
+    L swobodne, zalezne od startu (890: L_k / L0 0,9985-1,0002 w MODE 0); elipsy maja skladnik prowadzenia energii D ~ kappa (891).
+  - 869 (prototyp modowy): wybor torusa wymagal fazy Maslova -pi/2 na kaustyke; sama baza modow jej nie dala.
+  - Szkic zakresu L1: bramki (i)-(iv) (tekst nizej, doprecyzowany progami).
+KONSTRUKCJA (nowe przelaczniki, domyslnie wylaczone; RCLK 0 -> wydruk identyczny bajtowo z local895).
+  Druga faza zrodla phi_r i drugie pole lokalne chi (ta sama siatka, jadro, tlumienie GAM, opoznienie TAUEX): zrodlo pisze do psi z faza phi
+  (jak dotad) i do chi z faza phi_r.  Prowadzenie F = KAPPA grad Re[psi e^{-i phi}] + KAPR grad Re[chi e^{-i phi_r}] (KAPR domyslnie = KAPPA).
+    RCLK 1 (zegar radialny, apsydalny): d phi_r / dt = (p_rel . r^)(v_rel . r^)  (MODE 0: mu rdot^2; dzialanie radialne J_r).
+    RCLK 2 (zegar katowy): d phi_r / dt = (r x p_rel)(r x v_rel) / r^2 = L thetadot (dzialanie katowe).
+    MAS 1: phi_r -= pi/2 w kazdym radialnym punkcie zwrotnym (zmiana znaku rdot, histereza |r - r_ostatniego zwrotu| > MTOL = 1e-4 A0).
+  Na torusie Keplera J = J_r + L.  Blokada chi: przyrost phi_r w obiegu = 2 pi k, czyli
+    RCLK 1, MAS 1: J_r = n_r + 1/2  ->  przy J = n:  L = n - n_r - 1/2 = l + 1/2 (Langer; n = 1 tylko L = 1/2, e = 0,866).
+    RCLK 1, MAS 0: J_r = n_r        ->  L = l + 1 (n = 1 tylko L = 1, orbita kolowa).
+    RCLK 2, MAS 1: L - 1/2 = k       ->  L = l + 1/2 (te same wartosci co RCLK 1 MAS 1, inne wagi sily: sin^2 zamiast cos^2 kata v, r).
+  Wybor l + 1/2 / l + 1 jest wiec wpisany przez MAS (konwencja Maslova z 869), nie przewidywany przez model; L1 sprawdza, czy pole lokalne
+  dynamicznie pamieta druga faze -- czy blokada chi jest przyciagajaca, wspolistnieje z blokada J i daje dyskretne L ze wszystkich startow.
+  Przewidywanie: niepewne (dwa sterowania styczne o roznych wagach wzdluz orbity -- stabilnosc ukladu 2 x 2 nieznana; znak KAPR jak KAPPA).
+BIEGI (MODE 0, S3: CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, WDELAY 0, RR 0, GBAL 0; wodor W 2,0, Ps W 4,0, W / DX = 5; RCUT 0,05 (wodor) /
+  0,1 (Ps); kappa = KAPR = k x (-0,2 Gamma^2 / mu); TEND 6e4; starty z peryapsis, N0 = n, E0 = e; kanaly wodor Z (bez spinu), F = 0, F = 1;
+  Ps Z, p-Ps, o-Ps; xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  A (glowne): RCLK 1 MAS 1, k 1: n 1, 2 x e {0; 0,3; 0,6; 0,8; 0,9} x 6 kanalow (60) + n 3 x 5 e x (wodor Z, Ps Z) (10) = 70.
+  B (kontrola Maslova): RCLK 1 MAS 0, k 1: n 1, 2 x 5 e x 6 kanalow = 60.
+  T (zegar katowy): RCLK 2 MAS 1, k 1: n 1, 2 x 5 e x (wodor Z, Ps Z) = 20.
+  E (ekstrapolacja energii): RCLK 1 MAS 1, k 0,5 i 2: n 1, 2 x 5 e x (wodor Z, Ps Z) = 40.      Razem 190.
+DEFINICJE.  Srednie ostatnich 20 % cykli (cykl: peryapsis -> peryapsis przy E0 >= 0,1, obieg katowy przy E0 < 0,1): J_phi = J_tot - s, L_k,
+  J_r,k = (przyrost phi_r w cyklu bez skokow Maslova) / 2 pi.  Blokada: |dryf J_phi| < 1e-6 i |dryf L| < 1e-6 (srednia 90-100 % minus 70-80 %
+  cykli).  Zbior docelowy: MAS 1 L in {1/2, 3/2, 5/2}, L <= n - 1/2; MAS 0 L in {1, 2, 3}, L <= n.  Trafienie: blokada i |L_k - najblizszy
+  element zbioru| < 0,01 (1 % odstepu 1).  Czas wychwytu t_w: pierwszy cykl, od ktorego |L - L_docelowe| < 0,01 do konca.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps).
+ H897i (GLOWNA I, bramka L1 (i))  A: trafienia w >= 90 % biegow kazdego kanalu (n 1, 2: >= 9 z 10; Z: >= 14 z 15 z n 3).  Przewidywanie: niepewne.
+ H897ii (bramka (ii))  A, T: kazde zablokowane L_k lezy w zbiorze l + 1/2 (nie l + 1); B: w zbiorze l + 1.  Wszystkie zablokowane biegi.
+        Przewidywanie: TAK (konstrukcja), jesli blokady istnieja.
+ H897iii (bramka (iii))  A, n = 1 (L = 1/2, e 0,866): kazdy bieg, ktory trafil, bez STOP (spadek, r < RCUT) i TEND >= 4 t_w.  Kazdy kanal,
+        co najmniej jeden taki bieg; inaczej NIE.  Przewidywanie: niepewne (ryzyko 872-874).
+ H897iv (bramka (iv))  E + A: serie (n, e, kanal Z) trafione przy k 0,5 / 1 / 2: D = E_k + mu / (2 J_tot^2) liniowe w k, R0 (k -> 0) |R0| < 1e-8 Ha
+        (energia = Bohr dzialania bez czlonu zaleznego od L); oraz |E0 - Bohr(n)| / |Bohr(n)| < 1e-4 dla roznych L przy tym samym n
+        (E0 = ekstrapolacja E_k).  Przewidywanie: TAK.
+ H897t (raport z regula)  T: trafienia >= 90 % w wodorze Z i Ps Z.  Przewidywanie: niepewne.
+DECYZJA.  I TAK (+ iii) -> L1 zaliczony: pole lokalne kwantuje dwa dzialania; dalej L2 (quasi-3D) wg szkicu, z MAS 1 (Langer) jako konstrukcja,
+  bo daje L = l + 1/2 zgodne z 3D (L^2 ~ l(l + 1)).  I NIE -> raport mechanizmu (brak przyciagania chi / konflikt z blokada J / zakres
+  wychwytu); wg ryzyka szkicu L pozostaje importem, zapis w Model.md; ewentualnie inny wariant sily (T) lub wiekszy KAPR (osobny audyt).
+  B -- kontrola: jesli B blokuje w l + 1, a A w l + 1/2, to wartosci dyskretne wybiera faza Maslova, nie geometria.
+RAPORT.  Per bieg: n, e, kanal, J_phi - n, J_r,k, L_k, L_k - L_docelowe, dryf J_phi i L, t_w, STOP, E_k, D; histogramy L_k per arm;
+  energia E0 per (n, L), wodor i Ps, wobec Bohra (n); wodor: odstep 2S (L 1/2) - 2P (L 3/2) przy n = 2 w MHz, nm, eV, ueV (model bez
+  relatywistyki: oczekiwane 0 do D); linie (n = 1 -> n = 2) w MHz, nm, eV wobec 1S-2S (Parthey 2011: 2 466 061 413,187 MHz; Fee 1993:
+  1 233 607 216,4 MHz), ueV; F=1 - F=0 (pomiar -1242,85), o-Ps - p-Ps.
+LIMITS.  MODE 0 (bez relatywistyki: L3); plaszczyzna (2D: L2); jedno W, Gamma, C; KAPR = KAPPA; histereza MTOL ustalona przed biegami;
+  stany przy orbicie kolowej (e 0) z MAS 1 nie maja punktow zwrotnych -- wychwyt wymaga wzrostu mimosrodu od zera.
+UJAWNIENIE.  local897.cpp, runs/jobs897.py, runs/all.sh, ana897.py pisane po tym preregu; drzewo 05a78b36.  Po kodzie, przed biegami:
+  kontrola bajtowa RCLK 0 wobec local895 i bieg dymny (TEND 100) bez oceny blokad -- zapis w UZUPELNIENIU.
+
+UZUPELNIENIE 1 (2026-12-01 03:10, po biegach; reguly wyzej bez zmian).
+CZASY.  Kompilacja 2026-11-30 20:31:15, biegi do 2026-12-01 03:08:23 (190); bez OOM, pliki .err puste, zaden bieg bez STOP (r < RCUT: 0).
+ODSTEPSTWA (ujawnione).  (1) Po kodzie, przed biegami: kontrola bajtowa RCLK 0 wobec local895 -- identyczne w 3 / 3 konfiguracjach (wodor e 0,6;
+  Ps o-Ps n 2 e 0,3; wodor F=0 kolowa); bieg dymny RCLK 1 MAS 1 (wodor n 1 e 0,6, TEND 100): kolumny J_r = 0,200 (= J - L), nT = 2 na cykl --
+  bez oceny blokad.  (2) Przed biegami optymalizacja zapisu do chi (waga gaussowska i e^{i phi_r} raz na zapis) -- wydruk bajtowo ten sam co
+  przed nia (RCLK 1 i RCLK 0).  (3) ana897.py bez zmian po wynikach; ana897_posthoc.py (po wynikach) -- POST HOC, out/ana897_posthoc.txt.
+WERDYKTY (wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps -- kanaly jednakowe do 1e-4 w L; p-Ps = Z bajtowo w E_k: fazy spinu znosza sie przy rownych masach).
+ H897i (GLOWNA I, bramka L1 (i)) NIE: trafienia 0 / 15 (wodor Z), 0 / 10 (F = 0, F = 1, p-Ps, o-Ps), 0 / 15 (Ps Z).  L_k zostaje przy starcie
+       (L_k / L0 - 1 do 5e-3 przy n 1, 2); blokady (|dryf J_phi| i |dryf L| < 1e-6) tylko orbity kolowe (L = n, bez punktow zwrotnych).
+ H897ii NIE: A 10 zablokowanych, wszystkie L = n (kolowe, poza zbiorem l + 1/2); T 4, wszystkie L = n; B 15 zablokowanych, 12 w l + 1 (kolowe
+       L = n), 3 poza (Ps n 2 e 0,3: L 1,908, dryf L ponizej progu).
+ H897iii NIE: brak trafien L = 1/2 przy n = 1 (spadkow brak).
+ H897iv NIE: 0 serii (brak trafien).  Raport: D elips jak w 891 (wodor e 0,6: A 1,696e-6, B 1,699e-6; 891 1,697e-6) -- chi nie dodaje
+       mierzalnego skladnika energii.
+ H897t NIE: T 0 / 10 (wodor Z i Ps Z).
+LINIE.  Brak stanow (n, L) z regula raportu.  Raport (POST HOC): kolowa n = 1 -> kolowa n = 2 (ramie A, L = n; stan koncowy to nie 2S):
+  wodor bez spinu 2 466 003 610,7 MHz = 121,5702 nm = 10,198571 eV, wobec 1S-2S (Parthey 2011) -2,34e-5 = -239,1 ueV; F = 0 121,5743 nm =
+  10,198221 eV, -589,7 ueV; F = 1 121,5744 nm = 10,198219 eV, -591,8 ueV; F=1 - F=0 -515,8 MHz (pomiar -1242,85).  Ps bez spinu i p-Ps
+  1 233 610 177,7 MHz = 243,0204 nm = 5,101802 eV, +12,2 ueV wobec Fee 1993 (n 1 bez blokady: Maslov przy drganiu kolowej orbity, nT 1,85);
+  o-Ps 243,0306 nm = 5,101589 eV, -200,6 ueV; o-Ps - p-Ps -51 471,6 MHz.
+POST HOC (nie reguly; out/ana897_posthoc.txt).
+  (a) Zegar radialny z Maslovem (A, E) pcha L KU najblizszemu l + 1/2 w 56 / 56 (A) i 31 / 32 (E) biegach eliptycznych (e 0,6 -> L maleje ku
+      1/2, e 0,9 rosnie ku 1/2; n 2 ku 3/2 lub 1/2; n 3 ku 5/2 lub 3/2), liniowo w czasie, tempo ~ kappa (k 0,5 / 2: 0,46-0,51 / 1,9-2,4 tempa
+      k 1, wyjatek Ps n 1 e 0,3 przy tempie 2e-10).  Tempo 1e-10 - 5e-7 / j.a.; czas dojscia liniowo mediana 4,7e6 j.a. (78 x TEND), zakres
+      4e5 - 2e9.  Druga faza jest wiec pamietana i przyciaga we wlasciwa strone, ale ~300 x za slabo przy KAPR = KAPPA.
+  (b) Bez Maslova (B) 33 / 48 ku l + 1; odstepstwa przy J_r blizej 1 niz 0 (n 1 e 0,8 / 0,9: dryf ku L = 0, poza zbiorem) i przy tempie < 1e-9.
+  (c) Zegar katowy (T) przy tym samym znaku KAPR odpycha: 1 / 16 ku celowi -- waga sin^2 daje przeciwny znak sprzezenia.
+  (d) Orbity kolowe: brak punktow zwrotnych -> faza phi_r stala, brak sily na L; L = n stoi (neutralnie).  Ps n 1 kolowa: drgania r ~ MTOL
+      wyzwalaja skoki Maslova (nT 1,85 / cykl) -- blokada J traci sie (dryf 4e-6).
+  (e) n = 3: blokada J slabnie z chi (J_phi - 3 do -9e-3, dryf do 1e-3 w Ps; wodor do 1e-4) -- sila chi przy n 3 konkuruje z blokada J.
+DECYZJA.  Bramka L1 nie przeszla (I NIE, takze ii, iii, iv, t).  Mechanizm istnieje: pole lokalne pamieta druga faze (radialna z Maslovem)
+  i ciagnie L ku l + 1/2 we wszystkich eliptycznych biegach, liniowo w kappa -- ale czas wychwytu ~1e6-1e9 j.a. zamiast < 1,5e4.  Nastepny
+  krok (propozycja, osobny audyt): skan KAPR (x 30 / x 300 / x 3000 przy KAPPA domyslnym), czy wychwyt L zachodzi bez utraty blokady J i bez
+  skladnika energii ~ KAPR; zegar katowy z KAPR o przeciwnym znaku; start kolowy z malym e.  L pozostaje na razie importem (szkic zakresu,
+  ryzyko L1).

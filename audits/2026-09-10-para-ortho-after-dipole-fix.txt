@@ -14047,3 +14047,22 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      J do 2,6 -> BOX.  Czas do STOP mediana 39 178 / 4 680 / 816 j.a. przy q 300 / 3000 / 30000.  Liniowe przeniesienie z 897 bledne.
 898d. DECYZJA.  L1 niezaliczony takze w skanie; L pozostaje importem.  Skalowanie KAPR nie pomaga -- potrzebna hierarchia blokad: sila chi bez mocy
      (skladowa prostopadla do v_rel; zmienia mimosrod przy stalym J).  Zmiana konstrukcji do decyzji autora.
+899. ZWROT MOCY SAMOREAKCJI (PROGRAM local899.cpp = ../section-897/local897.cpp + SRET; MODE 1; SILNIK NIETKNIETY; 2026-12-01) -- GLOWNA A TAK
+     (KOSZT FAZY ZNIKA, |Delta / P| <= 0,5 %); BLOKADY I LINIA = 895; ELIPSY POWOLI TRACA L.
+     Polecenie autora: "dodac do programu zwrot samoreakcji, przelacznik analogiczny do XRET dla czlonu wlasnego.  Test: czy blokady wodoru i Ps
+     wracaja do czesci stalej a, bez kosztu fazy, i czy elipsy n = 2 sie blokuja"; postac wybrana przez autora: moc wzdluz v.  SRET (przy LL 1):
+     F_s = -SRET P_LL v_rel / |v_rel|^2, moc LL + zwrot = 0; SRET 0 = local897 bajtowo.  63 biegi (XRET 1): S -- macierz 895 B z LL 1 SRET 1 (42),
+     K / K0 -- kappa 0 z / bez zwrotu (12), N -- Ps LL 1 bez zwrotu (9); wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps.
+     Dane: audits/data/section-899/ (prereg899.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana899.txt, out/ana899_posthoc.txt, runs/runs899.tar.xz).
+899a. WYNIKI WG PREREGU.  H899r TAK (6 / 6, zwrot oddaje moc do 4,4e-5), H899a TAK (glowna A 18 / 18, 51 / 51 par: kolowe Delta = 0, elipsy n = 1
+     |Delta / P| 0,13-0,53 %, n = 2 <= 0,02 %; wszystkie kanaly jednakowo), H899b NIE (przewidywane: wodor 9 / 9, Ps 6 / 9 -- k 0,5 bez blokady jak
+     895), H899c TAK (42 / 42), H899n TAK (9 / 9; Ps bez zwrotu: elipsy bez blokady, Delta / P 0,995-1,001).
+899b. LINIE (kolowa n = 1 -> elipsa n = 2, kappa -> 0).  Wodor Z 2 466 064 421,8 MHz = 121,5672 nm = 10,198823 eV, +12,4 ueV wobec Parthey 2011
+     (przypadek); F = 0 -303,9 ueV, F = 1 -305,9 ueV; F=1 - F=0 -465,0 MHz (pomiar -1242,85).  Ps p-Ps 1 233 740 628,4 MHz = 242,9947 nm =
+     5,102341 eV, +551,7 ueV wobec Fee 1993; o-Ps +313,2 ueV; o-Ps - p-Ps -57 692 MHz.  Wobec 895: <= 0,3 ueV.
+899c. POST HOC.  Na elipsie LL + zwrot = sila bez mocy prostopadla do v; L maleje liniowo bez nasycenia: wodor n = 1 e 0,6 nadwyzka -1,8e-7 / j.a.
+     (niezalezna od kappa; L / L0 0,988 przy 6e4), Ps n = 1 ~ -4,6e-8, n = 2 ~ -1e-8 (wodor) / -0,6e-8 (Ps); przy stalej energii mimosrod rosnie
+     (odwrotnie niz LL w 896).  Delta elips n = 1 (wodor +9,7e-7 = +26 ueV, stale w kappa) towarzyszy zmianie ksztaltu, nie kosztowi fazy.
+899d. DECYZJA.  Zwrot obu czlonow (XRET + SRET) usuwa rozpraszanie i koszt fazy: blokady MODE 1 przy pelnym dipolu wracaja do czesci stalej a,
+     linia = 895.  Koszt: sekularne wydluzanie elips (wodor n = 1 ~4e6 j.a.).  SRET / XRET poza programem bazowym do decyzji autora; rozpraszanie
+     fizyczne (czas zycia Ps) otwarte do etapu ze spinami.

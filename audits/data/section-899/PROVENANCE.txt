@@ -1,0 +1,11 @@
+AUDYT 899 -- PROVENANCE
+Drzewo bazowe: 89980410 (audyt 898).  Silnik nietkniety.  Program local899.cpp = ../section-897/local897.cpp + przelacznik SRET (przy LL 1:
+  sila wzdluz v_rel o mocy -SRET P_LL, P_LL = F_rr,1 . u1 + F_rr,2 . u2; czastka 2 +F_s, 1 -F_s); SRET 0 = local897 (sprawdzone bajtowo,
+  3 konfiguracje).
+Pliki: prereg899.txt (07:03, UZUPELNIENIE 1 09:14), local899.cpp, runs/jobs899.py (63 biegi: S -- LL 1 SRET 1, macierz 895 B (42); K -- kappa 0,
+  LL 1 SRET 1 (6); K0 -- kappa 0, LL 1 SRET 0 (6); N -- Ps LL 1 SRET 0 k 1 (9)), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000,
+  LC_ALL=C), ana899.py (reguly; odniesienie 895 B / K x1 z ../section-895/runs/runs895.tar.xz, S z ../section-895/out/ana895_posthoc.txt),
+  ana899_posthoc.py (POST HOC, po wynikach: L(t) na elipsach).
+Biegi: 07:04:35 - 09:12:59, wyniki w runs/runs899.tar.xz (out/runs: *.txt, *.err); analiza out/ana899.txt, out/ana899_posthoc.txt,
+  log out/runs899.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s899 (usuniete).

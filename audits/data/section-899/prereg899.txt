@@ -1,0 +1,91 @@
+AUDYT 899 -- ZWROT SAMOREAKCJI (SRET): CZY BLOKADY WODORU I Ps WRACAJA DO CZESCI STALEJ a BEZ KOSZTU FAZY I CZY ELIPSY n = 2 BLOKUJA
+(PROGRAM local899.cpp = ../section-897/local897.cpp + SRET; MODE 1; SILNIK NIETKNIETY).
+PREREG 2026-12-01 07:03 (przed kodem, skryptami i biegami).  Polecenie autora: "dodac do programu zwrot samoreakcji, przelacznik analogiczny do
+  XRET dla czlonu wlasnego.  Test: czy blokady wodoru i Ps wracaja do czesci stalej a, bez kosztu fazy, i czy elipsy n = 2 sie blokuja".
+  Postac zwrotu wybrana przez autora (pytanie przed preregiem): moc wzdluz v.
+JUZ PRZED PREREGIEM (ujawnione):
+  - LL w programie (875) jest analityczne: F_rr,i = tau_i dF_C,i / dt.  Doslowne "SRET x (-F_LL)" znosi je algebraicznie (= LL 0, wyniki znane:
+    896 LL 0, 895 XRET 1) -- dlatego autor wybral zwrot o innym ksztalcie: sila wzdluz v_rel o mocy -P_LL (P_LL = F_rr,1 . u1 + F_rr,2 . u2).
+  - 895: odstep blokady J_phi - n = a + S (dE/dt) / kappa; S (895 POST HOC): wodor kolowa -5,11e-5, e 0,6 -7,90e-5, n = 2 e 0,866 -5,36e-3;
+    Ps -4,07e-4 / -5,81e-4 / -4,09e-2.  a: elipsa n = 1 wodor +1,30e-5, Ps +1,37e-5; n = 2 wodor -9,3e-6, Ps -6,2e-5; kolowe -4,1e-7 / -1,1e-6.
+    895 B (XRET 1, LL 0): wodor blokuje 21 / 21; Ps 15 / 18 (P2 k 0,5 bez blokady: reszta zwrotu czlonu wzajemnego +9 %).
+  - 896 (wodor, XRET 0): LL 1 przy k 1 blokuje tylko kolowa; koszt fazy kolowej -6,6e-5 = -1802 ueV; tempo samoreakcji kolowa -2,587e-7,
+    e 0,6 -9,316e-7, n = 2 -4,446e-8 Ha / j.a.
+  - Przy planowaniu: w Ps (m1 = m2 = 1) moc samoreakcji obu czastek = (2 / (3 c^3)) 2 <r^-4> = moc czlonu wzajemnego (ten sam znak; dipol
+    pary d = -r) -- nie 919 x, jak w wodorze.  Ps z LL bez zwrotu ma wiec rozpraszanie jak 894 (bez XRET): przewidywane elipsy bez blokad.
+  - Na orbicie kolowej dF_C / dt jest rownolegle do v, wiec zwrot wzdluz v znosi LL dokladnie (do udzialu protonu i dryfu CM); na elipsie
+    suma LL + zwrot jest sila o mocy zero (skladowa prostopadla do v rzedu tau), zmienia ksztalt orbity, nie energie.
+KONSTRUKCJA.  SRET (domyslnie 0): przy LL 1 dodaje na ruch wzgledny F_s = (-SRET P_LL / |v_rel|^2) v_rel (czastka 2 +F_s, 1 -F_s; moc
+  -SRET P_LL).  SRET 0 -> wydruk identyczny bajtowo z local897 (sprawdzenie przed biegami).  Kolumna Wrr bez zmian (moc samego LL).
+  Calkowita moc LL + zwrot = (1 - SRET) P_LL = 0 przy SRET 1 w kazdej chwili.
+BIEGI (MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 1, S3: CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, WDELAY 0, RR 0, GBAL 0; wodor W 2,0, Ps W 4,0, W / DX = 5;
+  RCUT 0,3 / 0,6; kanaly wodor Z (bez spinu), F = 0, F = 1; Ps Z, p-Ps, o-Ps; kappa = k x (-0,2 Gamma^2 / mu); xargs -P 3, ulimit -v 2500000,
+  LC_ALL=C; ustawienia jak 895 B / K):
+  S (glowne): LL 1, SRET 1: elipsa n = 2 (e 0,8660254) i n = 1 (e 0,6) przy k 0,5 / 1 / 2, kolowa n = 1 przy k 1; TEND 6e4; 7 x 6 kanalow = 42.
+  K (kappa 0): LL 1, SRET 1, orbity c, e6, e2, kanaly Z; TEND jak 895 K (wodor 1200 / 6000, Ps 2400 / 12000) = 6.
+  K0 (kappa 0): LL 1, SRET 0, te same = 6.
+  N (kontrola Ps bez zwrotu): LL 1, SRET 0, Ps c, e6, e2 przy k 1, TEND 6e4, 3 kanaly = 9.         Razem 63.
+  Odniesienie: 895 B (XRET 1, LL 0; te same nazwy orbit / k / kanalow) i 895 K x1 z archiwum runs895.tar.xz (local899 przy SRET 0, LL 0 =
+  local895 bajtowo).
+DEFINICJE (jak 895).  Srednie ostatnich 20 % cykli; J_phi = J_tot - s; blokada |dryf J_phi| < 1e-6 (srednia 90-100 % minus 70-80 % cykli);
+  K: dE/dt = nachylenie EJ(t), cykle od 2.  Delta = J_phi(899) - J_phi(895 ref) (ta sama orbita, k, kanal); koszt bez zwrotu
+  P = S(895; orbita, uklad) x (dE/dt(K0) - dE/dt(895 K x1)) / kappa.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps).
+ H899r  K, K0: |dE/dt(K) - dE/dt(895 K x1)| < 0,02 |dE/dt(K0) - dE/dt(895 K x1)| (zwrot oddaje moc samoreakcji do 2 %), 6 / 6 (orbita x uklad).
+        Przewidywanie: TAK.
+ H899a (GLOWNA A)  S: w kazdej parze (899, 895 ref) zablokowanej obu |Delta / P| < 0,02 (koszt zredukowany >= 50 x); co najmniej jedna para
+        na orbite i kanal (3 x 6 = 18).  Przewidywanie: kolowe TAK (zwrot znosi LL dokladnie); elipsy niepewne (sila mocy zero zmienia ksztalt).
+ H899b  S, elipsa n = 2 (k 0,5 / 1 / 2): blokada 9 / 9 w wodorze i 9 / 9 w Ps.  Przewidywanie: wodor TAK, Ps NIE (k 0,5 jak w 895).
+ H899c  S: zbior blokad = zbior blokad 895 ref (42 / 42 zgodnych).  Przewidywanie: TAK.
+ H899n  N (Ps bez zwrotu, k 1): elipsy e6, e2 bez blokady (6 / 6), kolowa blokuje z |Delta / P - 1| < 0,25 (3 / 3).  Przewidywanie: TAK.
+DECYZJA.  A TAK -> zwrot mocy samoreakcji usuwa koszt fazy: blokady MODE 1 przy pelnym dipolu wracaja do czesci stalej a; stan zwiazany
+  jest bez rozpraszania przy zwrocie obu czlonow (XRET + SRET) -- kandydat do programu bazowego (decyzja autora); rozpraszanie jako fizyczne
+  (czas zycia Ps) pozostaje otwarte.  A NIE tylko na elipsach -> koszt zalezy od ksztaltu sily, nie tylko od bilansu mocy (raport Delta / P
+  i zmiany L).  b -- elipsy n = 2.
+RAPORT.  K: dE/dt (K, K0, 895 K x1), przewidywanie samoreakcji.  S, N: per bieg J_phi - n, dryf, L_k / L0, E_k, D, R_ref; Delta, P, Delta / P;
+  energia poziomu (mu / n^3) Delta w MHz i ueV; linia kolowa n = 1 (k 1) -> elipsa n = 2 (E0, kappa -> 0) jak 895, w MHz, nm, eV wobec 1S-2S
+  (Parthey 2011: 2 466 061 413,187 MHz; Fee 1993: 1 233 607 216,4 MHz), ueV, F=1 - F=0 (pomiar -1242,85), o-Ps - p-Ps; porownanie z 895.
+LIMITS.  Samoreakcja nierelatywistyczna z Coulomba; zwrot to wybor modelowy (nie wyprowadzony; analog Wheelera-Feynmana tylko w bilansie
+  mocy); jedno C, W, Gamma; elipsa n = 2 nie jest 2S (L wpisane, L1 niezaliczony 897-898).
+UJAWNIENIE.  local899.cpp, runs/jobs899.py, runs/all.sh, ana899.py pisane po tym preregu; drzewo 89980410.
+
+UZUPELNIENIE 1 (2026-12-01 09:14, po biegach; reguly wyzej bez zmian).
+CZASY.  Biegi 07:04:35 - 09:12:59 (63); bez OOM (journalctl -k), pliki .err puste, 0 FAIL.
+ODSTEPSTWA.  Brak w regulach i ana899.py.  ana899_posthoc.py (po wynikach, nie reguly): poprawiony klucz nazwy odniesienia 895 (bez
+  przedrostka ramienia) po KeyError -- tylko POST HOC.
+WERDYKTY (wodor bez spinu Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps -- kanaly jednakowe do druku w kazdej regule).
+ H899r TAK 6/6: zwrot oddaje moc samoreakcji do |K - x1| / |K0 - x1| <= 4,4e-5 (Ps e6), w wodorze <= 7,5e-7; tempo K = tempo 895 K x1
+       (+1,07e-11 / +6,30e-11 / +4,73e-12 wodor c / e6 / e2; Ps +5,35e-10 / +8,06e-9 / +4,66e-10 -- reszta XRET z 895).
+       Samoreakcja (K0 - x1): wodor -2,590e-7 / -9,333e-7 / -4,442e-8, Ps -3,243e-8 / -1,168e-7 / -5,568e-9 Ha / j.a.
+ H899a (GLOWNA A) TAK 18/18 (orbita x kanal), 51/51 par zablokowanych obu:
+       kolowe (wodor 3, Ps 3): Delta = 0 do druku (J_phi - 1 = -4,07e-7 wodor, -1,096e-6 Ps, jak 895; koszt bez zwrotu P -6,6e-5 / -3,3e-5);
+       elipsa n = 1 wodor |Delta / P| 0,0013 / 0,0026 / 0,0050 (k 0,5 / 1 / 2; Delta +9,3e-7 - +9,8e-7, stale w kappa = +25 - +27 ueV);
+       elipsa n = 2 wodor <= 1e-4 (Delta +3,6e-8 - +4,1e-8 = +0,12 - +0,14 ueV);
+       elipsa n = 1 Ps 0,0033 / 0,0040 / 0,0053 (Delta +1,12e-6 / +6,8e-7 / +4,5e-7 = +15,2 / +9,2 / +6,1 ueV);
+       elipsa n = 2 Ps (k 1, 2) <= 2e-4 (Delta +5e-8 - +8e-8 = +0,09 - +0,14 ueV).
+ H899b NIE (przewidywane): wodor 9/9 blokuje (dryf <= 6,6e-7 przy k 0,5), Ps 6/9 -- k 0,5 bez blokady (dryf -1,4e-5), jak 895 (ref tez bez
+       blokady, J_phi - 2 +5,04e-5 wobec 895 +5,04e-5): reszta zwrotu czlonu wzajemnego z 895, nie samoreakcja.
+ H899c TAK 42/42: zbior blokad S = zbior blokad 895 ref.
+ H899n TAK 9/9: Ps z LL bez zwrotu -- elipsy e6, e2 bez blokady (dryf +3,4e-6 / +3,9e-6), kolowa blokuje z Delta / P 0,9999 / 0,9999 /
+       1,0002; takze elipsy Delta / P 0,995 / 1,001 (regula 895 odstep = a + S dE/dt / kappa trzyma bez blokady).
+LINIE (kolowa n = 1, k 1 -> elipsa n = 2, E0 ekstrapolowane kappa -> 0).
+  Wodor Z    2 466 064 421,8 MHz = 121,5672 nm = 10,198823 eV; wobec 1S-2S (Parthey 2011) +3 008,6 MHz = +1,220e-6 = +12,4 ueV.
+  Wodor F=0  2 465 987 920,9 MHz = 121,5709 nm = 10,198507 eV; -2,980e-5 = -303,9 ueV.
+  Wodor F=1  2 465 987 455,9 MHz = 121,5710 nm = 10,198505 eV; -2,999e-5 = -305,9 ueV.   F=1 - F=0 -465,0 MHz (pomiar -1242,85).
+  Ps Z / p-Ps 1 233 740 628,4 MHz = 242,9947 nm = 5,102341 eV; wobec 1S-2S (Fee 1993) +1,0815e-4 = +551,7 ueV (elipsa n = 2 k 0,5 bez blokady).
+  o-Ps       1 233 682 936,8 MHz = 243,0061 nm = 5,102103 eV; +6,138e-5 = +313,2 ueV.   o-Ps - p-Ps -57 691,7 MHz.
+  Wobec 895 ref (LL 0): wodor +10 / +30 / +30 MHz (+0,04 / +0,12 / +0,12 ueV), Ps +58 / +62 MHz (+0,2 / +0,3 ueV) -- linia jest linia 895;
+  zgodnosc wodoru Z do 12,4 ueV nadal przypadkiem (895 / 894).
+POST HOC (nie reguly; out/ana899_posthoc.txt).
+  (a) Sila LL + zwrot (moc zero, skladowa prostopadla do v) na elipsie zmienia L liniowo, bez nasycenia: wodor n = 1 e 0,6 dL/dt -1,7e-7 /
+      -1,5e-7 / -1,2e-7 (k 0,5 / 1 / 2) wobec 895 +1,7e-8 / +3,1e-8 / +5,9e-8 -- nadwyzka -1,8e-7 / j.a. niezalezna od kappa (L / L0 0,988 przy
+      TEND 6e4); przy stalej energii L maleje = mimosrod rosnie (odwrotnie niz LL w 896, ktore okraglalo).  Ps n = 1 nadwyzka ~ -4,6e-8;
+      elipsy n = 2 ~ -1e-8 - -2e-8 (wodor), -0,6e-8 (Ps).  Skala czasu wodor n = 1: L / |dL/dt| ~ 4e6 j.a.
+  (b) Delta elipsy n = 1 (wodor +9,7e-7, stale w kappa) towarzyszy spadkowi L -- przesuniecie blokady wynika ze zmiany ksztaltu, nie z
+      kosztu fazy (P ~ 1 / kappa, Delta nie).
+  (c) Kolowe: Delta = 0 do druku -- zwrot wzdluz v znosi LL dokladnie (dF / dt rownolegle do v).
+DECYZJA.  Glowna A TAK: zwrot mocy samoreakcji usuwa koszt fazy (|Delta / P| <= 0,5 %, we wszystkich kanalach); blokady MODE 1 przy pelnym
+  dipolu (LL + XRET + SRET) wracaja do czesci stalej a, zbior blokad i linia = 895.  Elipsy n = 2: wodor blokuje, Ps przy k 0,5 nie -- to
+  reszta XRET, nie samoreakcja.  Koszt zwrotu: na elipsach zostaje sila bez mocy, ktora sekularnie zmniejsza L (mimosrod rosnie, ~4e6 j.a.
+  w wodorze n = 1) -- w horyzoncie biegow nieszkodliwa, w dlugim czasie niszczy elipse; zwrot obu czlonow jest kandydatem do programu
+  bazowego tylko z tym zastrzezeniem (decyzja autora).  Rozpraszanie jako fizyczne (czas zycia Ps) pozostaje otwarte.

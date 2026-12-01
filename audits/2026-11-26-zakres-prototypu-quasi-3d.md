@@ -105,3 +105,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 896 | samoreakcja LL w wodorze (MODE 1): orbita kołowa blokuje przy każdym κ, elipsy przy ×16 (e 0,6) lub wcale (n = 2); przesunięcie blokady = S·ΔĖ/κ z S z 895 (kołowa 0,3 %, elipsy 5 % po okrągleniu orbity); koszt fazy −1802 µeV w 1S przy κ domyślnym — prowadzenie nie jest źródłem energii promieniowania |
 | (pole lokalne) | 897 | plan zastąpiony; L1 nowego planu: druga faza zegara (radialna z Maslovem) ciągnie L ku l + ½, ∝ κ, ~300× za wolno; bramka L1 niezaliczona |
 | (pole lokalne) | 898 | skan KAPR (300–30000·κ): L1 nadal niezaliczony — silna druga siła niszczy blokadę J (spadki, ucieczki) |
+| (pole lokalne) | 899 | zwrot mocy samoreakcji wzdłuż v (SRET, MODE 1): koszt fazy znika (|Δ/P| ≤ 0,5 %, 18/18), blokady i linia = 895; elipsy powoli tracą L (siła bez mocy) |

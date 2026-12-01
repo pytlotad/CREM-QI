@@ -12676,6 +12676,30 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Zwrot promieniowania elektronu: orbity bez kosztu, ale elipsy powoli się wydłużają (audyt 899)
+
+896 pokazał, że gdy elektron wodoru promieniuje (samoreakcja), prowadzenie trzyma orbitę tylko za cenę „błędu fazy”, który przesuwa
+poziom 1S o −1,8 meV — tysiące razy więcej, niż pozwala pomiar. 899 dodał do programu przełącznik, który tę wypromieniowaną moc oddaje
+z powrotem: siłę wzdłuż prędkości, dokładnie tak dużą, by łączna moc promieniowania i zwrotu była w każdej chwili zerem (analogicznie do
+zwrotu wzajemnych pól z 895). Sprawdzono wodór bez spinu, F = 0, F = 1 oraz pozytonium bez spinu, p-Ps i o-Ps.
+
+* Zwrot oddaje energię co do kilku stutysięcznych — tempo strat wraca do tego, co było bez promieniowania.
+* Główny test przeszedł we wszystkich kanałach: koszt fazy znika. Na orbitach kołowych orbita ustala się dokładnie tam, gdzie bez
+  promieniowania; na wydłużonych przesunięcie spada poniżej 0,5 % dawnego kosztu.
+* Te same orbity blokują co w 895. Wydłużone orbity n = 2 wodoru blokują wszystkie; w pozytonium przy najsłabszym prowadzeniu nie — ale
+  to resztka z 895 (wzajemne pola), nie promieniowanie elektronu.
+* Kontrola: pozytonium z promieniowaniem bez zwrotu traci blokady orbit wydłużonych, a przesunięcia zgadzają się z regułą z 895 do 0,5 %.
+* Linia z orbity kołowej n = 1 na wydłużoną n = 2 jest taka jak w 895: wodór bez spinu 121,5672 nm (10,198823 eV, +12,4 µeV od pomiaru
+  — zgodność przypadkowa), F = 0 i F = 1 ok. 304–306 µeV niżej, rozszczepienie −465 MHz (pomiar −1243); pozytonium p-Ps +552 µeV,
+  o-Ps +313 µeV.
+* Po fakcie: na orbitach wydłużonych promieniowanie razem ze zwrotem nie zmienia energii, ale zmienia kształt orbity. Moment pędu
+  powoli i równomiernie maleje, więc orbita się wydłuża (w wodorze n = 1 o ok. 1 % na 60 000 jednostek czasu; nie zależy od siły
+  prowadzenia). W czasie biegów to nie szkodzi, ale w długim czasie orbita by się rozpadła.
+
+Wniosek: jeśli energia promieniowania wraca (oba zwroty naraz), atom w stanie ustalonym nie traci energii, a model daje te same orbity
+i linie co bez promieniowania. Zostaje pytanie, czy samo powolne wydłużanie elips jest do przyjęcia. Włączenie zwrotów do programu
+bazowego — do decyzji autora.
+
 #### Silniejsza druga siła: moment pędu się ustawia, ale orbita traci energię (audyt 898, etap L1)
 
 Po 897 druga faza zegara ciągnęła moment pędu we właściwą stronę, tylko za wolno. 898 sprawdził, czy wystarczy wzmocnić drugą siłę:

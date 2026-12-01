@@ -1,0 +1,141 @@
+=== per ramie i q: spadki (STOP r < RCUT), czas, odchylenie J_r od n_r + 1/2 (koniec), J_phi - n (koniec) ===
+  A q  +3000 k 1.0: biegi 55, STOP 55 (t mediana 4680, zakres 1729-45847); |J_r - (n_r + 1/2)| mediana 0.023; |J_phi - n| mediana 0.780
+  C q  +3000 k 1.0: biegi 4, STOP 2 (t mediana 22722, zakres 14872-30571); |J_r - (n_r + 1/2)| mediana 0.493; |J_phi - n| mediana 0.731
+  E q  +3000 k 0.5: biegi 8, STOP 7 (t mediana 5596, zakres 3133-41240); |J_r - (n_r + 1/2)| mediana 0.026; |J_phi - n| mediana 0.191
+  E q  +3000 k 2.0: biegi 8, STOP 8 (t mediana 3862, zakres 914-21600); |J_r - (n_r + 1/2)| mediana 0.057; |J_phi - n| mediana 0.775
+  Q q   +300 k 1.0: biegi 16, STOP 6 (t mediana 39178, zakres 15269-57504); |J_r - (n_r + 1/2)| mediana 0.009; |J_phi - n| mediana 0.093
+  Q q +30000 k 1.0: biegi 16, STOP 16 (t mediana 816, zakres 357-5337); |J_r - (n_r + 1/2)| mediana 0.061; |J_phi - n| mediana 0.528
+  T q  -3000 k 1.0: biegi 16, STOP 15 (t mediana 4504, zakres 1288-26588); |J_r - (n_r + 1/2)| mediana 0.055; |J_phi - n| mediana 0.674
+=== J_r zablokowane (|J_r - (n_r + 1/2)| < 0,02 na koncu) i J utrzymane (|J_phi - n| < 0,01 na koncu, bez STOP) ===
+  A q  +3000 k 1.0: J_r przy n_r + 1/2 24/55; J utrzymane 0/55; oba 0/55; L koncowe przy STOP 2.58, 0.31, 0.31, 0.31, 0.31, 2.25, 2.56, 0.36, 2.57, 0.31, 0.31, 0.31, 0.31, 2.25, 2.56, 0.36, 2.58, 0.31, 0.31, 0.31, 0.31, 2.25, 2.56, 0.36, 2.93, 0.31, 1.72, 0.37, 2.49, 0.31, 0.31, 0.31, 0.32, 2.31, 2.57, 0.43, 3.09, 0.32, 0.52, 2.47, 0.31, 0.31, 0.31, 0.32, 2.31, 2.57, 0.43, 2.49, 0.31, 0.31, 0.31, 0.32, 2.31, 2.57, 0.43
+  C q  +3000 k 1.0: J_r przy n_r + 1/2 0/4; J utrzymane 2/4; oba 0/4; L koncowe przy STOP 2.72, 2.46
+  E q  +3000 k 0.5: J_r przy n_r + 1/2 4/8; J utrzymane 1/8; oba 0/8; L koncowe przy STOP 0.31, 0.31, 0.34, 2.47, 0.31, 0.31, 0.36
+  E q  +3000 k 2.0: J_r przy n_r + 1/2 3/8; J utrzymane 0/8; oba 0/8; L koncowe przy STOP 2.54, 0.31, 0.33, 0.44, 2.26, 0.32, 0.35, 1.00
+  Q q   +300 k 1.0: J_r przy n_r + 1/2 10/16; J utrzymane 5/16; oba 0/16; L koncowe przy STOP 2.38, 2.51, 0.32, 2.33, 2.45, 0.33
+  Q q +30000 k 1.0: J_r przy n_r + 1/2 3/16; J utrzymane 0/16; oba 0/16; L koncowe przy STOP 2.24, 0.32, 0.92, 0.32, 0.38, 1.83, 0.43, 1.05, 1.85, 0.66, 1.25, 0.32, 1.01, 2.62, 0.53, 0.50
+  T q  -3000 k 1.0: J_r przy n_r + 1/2 0/16; J utrzymane 0/16; oba 0/16; L koncowe przy STOP 0.52, 0.52, 0.52, 0.52, 1.76, 1.62, 0.58, 0.62, 0.53, 0.53, 0.53, 0.52, 1.78, 0.64, 0.65
+=== per bieg: start -> t 2000 -> koniec ===
+  A_H_F0_n1_e3           q  +3000 n 1 L0 0.954 | t 2000: J-n +0.002 L 0.956 J_r 0.046 | koniec t 45847: J-n +1.601 L 2.581 J_r 0.021 STOP
+  A_H_F0_n1_e6           q  +3000 n 1 L0 0.800 | t 2003: J-n -0.001 L 0.794 J_r 0.206 | koniec t 25939: J-n -0.185 L 0.310 J_r 0.505 STOP
+  A_H_F0_n1_e8           q  +3000 n 1 L0 0.600 | t 2006: J-n +0.012 L 0.504 J_r 0.505 | koniec t 2798: J-n -0.193 L 0.311 J_r 0.496 STOP
+  A_H_F0_n1_e9           q  +3000 n 1 L0 0.436 | t 2001: J-n -0.175 L 0.321 J_r 0.504 | koniec t 2059: J-n -0.192 L 0.311 J_r 0.497 STOP
+  A_H_F0_n2_e3           q  +3000 n 2 L0 1.908 | t 2004: J-n -0.037 L 1.863 J_r 0.100 | koniec t 21068: J-n -1.177 L 0.313 J_r 0.509 STOP
+  A_H_F0_n2_e6           q  +3000 n 2 L0 1.600 | t 2063: J-n +0.692 L 2.268 J_r 0.416 | koniec t 3492: J-n +0.817 L 2.249 J_r 0.570 STOP
+  A_H_F0_n2_e8           q  +3000 n 2 L0 1.200 | t 2018: J-n -0.057 L 1.456 J_r 0.472 | koniec t 6138: J-n +1.008 L 2.560 J_r 0.434 STOP
+  A_H_F0_n2_e9           q  +3000 n 2 L0 0.872 | t 2046: J-n +0.284 L 0.901 J_r 1.381 | koniec t 3097: J-n -0.114 L 0.363 J_r 1.523 STOP
+  A_H_F1_n1_e3           q  +3000 n 1 L0 0.954 | t 2000: J-n +0.002 L 0.956 J_r 0.046 | koniec t 45838: J-n +1.595 L 2.575 J_r 0.021 STOP
+  A_H_F1_n1_e6           q  +3000 n 1 L0 0.800 | t 2003: J-n -0.001 L 0.794 J_r 0.206 | koniec t 25939: J-n -0.185 L 0.311 J_r 0.504 STOP
+  A_H_F1_n1_e8           q  +3000 n 1 L0 0.600 | t 2006: J-n +0.012 L 0.504 J_r 0.505 | koniec t 2798: J-n -0.193 L 0.311 J_r 0.496 STOP
+  A_H_F1_n1_e9           q  +3000 n 1 L0 0.436 | t 2001: J-n -0.175 L 0.321 J_r 0.504 | koniec t 2059: J-n -0.192 L 0.311 J_r 0.497 STOP
+  A_H_F1_n2_e3           q  +3000 n 2 L0 1.908 | t 2004: J-n -0.037 L 1.863 J_r 0.100 | koniec t 21068: J-n -1.177 L 0.313 J_r 0.509 STOP
+  A_H_F1_n2_e6           q  +3000 n 2 L0 1.600 | t 2063: J-n +0.692 L 2.268 J_r 0.416 | koniec t 3492: J-n +0.817 L 2.249 J_r 0.570 STOP
+  A_H_F1_n2_e8           q  +3000 n 2 L0 1.200 | t 2018: J-n -0.057 L 1.456 J_r 0.472 | koniec t 6138: J-n +1.008 L 2.560 J_r 0.434 STOP
+  A_H_F1_n2_e9           q  +3000 n 2 L0 0.872 | t 2046: J-n +0.284 L 0.901 J_r 1.381 | koniec t 3097: J-n -0.114 L 0.363 J_r 1.523 STOP
+  A_H_Z_n1_e3            q  +3000 n 1 L0 0.954 | t 2000: J-n +0.002 L 0.956 J_r 0.046 | koniec t 45804: J-n +1.603 L 2.582 J_r 0.021 STOP
+  A_H_Z_n1_e6            q  +3000 n 1 L0 0.800 | t 2003: J-n -0.001 L 0.793 J_r 0.206 | koniec t 25939: J-n -0.184 L 0.311 J_r 0.504 STOP
+  A_H_Z_n1_e8            q  +3000 n 1 L0 0.600 | t 2006: J-n +0.012 L 0.504 J_r 0.505 | koniec t 2798: J-n -0.193 L 0.311 J_r 0.496 STOP
+  A_H_Z_n1_e9            q  +3000 n 1 L0 0.436 | t 2001: J-n -0.174 L 0.321 J_r 0.504 | koniec t 2059: J-n -0.192 L 0.311 J_r 0.497 STOP
+  A_H_Z_n2_e3            q  +3000 n 2 L0 1.908 | t 2004: J-n -0.037 L 1.863 J_r 0.100 | koniec t 21068: J-n -1.177 L 0.313 J_r 0.509 STOP
+  A_H_Z_n2_e6            q  +3000 n 2 L0 1.600 | t 2063: J-n +0.692 L 2.268 J_r 0.416 | koniec t 3492: J-n +0.817 L 2.250 J_r 0.570 STOP
+  A_H_Z_n2_e8            q  +3000 n 2 L0 1.200 | t 2018: J-n -0.057 L 1.456 J_r 0.472 | koniec t 6140: J-n +1.009 L 2.562 J_r 0.434 STOP
+  A_H_Z_n2_e9            q  +3000 n 2 L0 0.872 | t 2046: J-n +0.284 L 0.901 J_r 1.381 | koniec t 3097: J-n -0.114 L 0.363 J_r 1.523 STOP
+  A_H_Z_n3_e3            q  +3000 n 3 L0 2.862 | t 2161: J-n -0.038 L 2.808 J_r 0.154 | koniec t 14671: J-n +0.407 L 2.935 J_r 0.457 STOP
+  A_H_Z_n3_e6            q  +3000 n 3 L0 2.400 | t 2016: J-n -0.622 L 1.834 J_r 0.541 | koniec t 6634: J-n -2.192 L 0.311 J_r 0.497 STOP
+  A_H_Z_n3_e8            q  +3000 n 3 L0 nan | t 2065: J-n +0.322 L 1.717 J_r 1.494 | koniec t 2065: J-n +0.322 L 1.717 J_r 1.494 STOP
+  A_H_Z_n3_e9            q  +3000 n 3 L0 1.308 | t 2122: J-n -0.230 L 1.257 J_r 1.501 | koniec t 4927: J-n -1.091 L 0.372 J_r 1.538 STOP
+  A_P_Z_n1_e3            q  +3000 n 1 L0 0.954 | t 2005: J-n +0.006 L 0.960 J_r 0.046 | koniec t 20307: J-n +1.508 L 2.491 J_r 0.024 STOP
+  A_P_Z_n1_e6            q  +3000 n 1 L0 0.800 | t 2005: J-n -0.002 L 0.786 J_r 0.213 | koniec t 13912: J-n -0.194 L 0.312 J_r 0.493 STOP
+  A_P_Z_n1_e8            q  +3000 n 1 L0 0.600 | t 2002: J-n -0.125 L 0.365 J_r 0.508 | koniec t 2213: J-n -0.187 L 0.311 J_r 0.501 STOP
+  A_P_Z_n1_e9            q  +3000 n 1 L0 0.436 | t 2001: J-n -0.179 L 0.322 J_r 0.498 | koniec t 2035: J-n -0.189 L 0.313 J_r 0.496 STOP
+  A_P_Z_n2_e3            q  +3000 n 2 L0 1.908 | t 2085: J-n -0.075 L 1.815 J_r 0.111 | koniec t 11509: J-n -1.153 L 0.325 J_r 0.521 STOP
+  A_P_Z_n2_e6            q  +3000 n 2 L0 1.600 | t 2196: J-n +0.690 L 2.329 J_r 0.361 | koniec t 3246: J-n +0.780 L 2.314 J_r 0.453 STOP
+  A_P_Z_n2_e8            q  +3000 n 2 L0 1.200 | t 2130: J-n +0.402 L 1.913 J_r 0.449 | koniec t 4680: J-n +0.943 L 2.575 J_r 0.378 STOP
+  A_P_Z_n2_e9            q  +3000 n 2 L0 0.872 | t 2119: J-n +0.255 L 0.725 J_r 1.516 | koniec t 2342: J-n +0.067 L 0.428 J_r 1.621 STOP
+  A_P_Z_n3_e3            q  +3000 n 3 L0 2.862 | t 2303: J-n -0.046 L 2.791 J_r 0.164 | koniec t 19696: J-n +0.500 L 3.091 J_r 0.424 STOP
+  A_P_Z_n3_e6            q  +3000 n 3 L0 2.400 | t 2093: J-n -0.701 L 1.719 J_r 0.554 | koniec t 6437: J-n -2.163 L 0.318 J_r 0.518 STOP
+  A_P_Z_n3_e8            brak danych
+  A_P_Z_n3_e9            q  +3000 n 3 L0 nan | t 1729: J-n -0.933 L 0.519 J_r 1.543 | koniec t 1729: J-n -0.933 L 0.519 J_r 1.543 STOP
+  A_P_oPs_n1_e3          q  +3000 n 1 L0 0.954 | t 2005: J-n +0.006 L 0.960 J_r 0.046 | koniec t 20292: J-n +1.491 L 2.474 J_r 0.024 STOP
+  A_P_oPs_n1_e6          q  +3000 n 1 L0 0.800 | t 2005: J-n -0.002 L 0.786 J_r 0.213 | koniec t 13913: J-n -0.194 L 0.311 J_r 0.494 STOP
+  A_P_oPs_n1_e8          q  +3000 n 1 L0 0.600 | t 2002: J-n -0.125 L 0.365 J_r 0.508 | koniec t 2213: J-n -0.187 L 0.311 J_r 0.501 STOP
+  A_P_oPs_n1_e9          q  +3000 n 1 L0 0.436 | t 2001: J-n -0.180 L 0.321 J_r 0.498 | koniec t 2035: J-n -0.190 L 0.313 J_r 0.496 STOP
+  A_P_oPs_n2_e3          q  +3000 n 2 L0 1.908 | t 2085: J-n -0.075 L 1.815 J_r 0.111 | koniec t 11510: J-n -1.153 L 0.325 J_r 0.521 STOP
+  A_P_oPs_n2_e6          q  +3000 n 2 L0 1.600 | t 2196: J-n +0.690 L 2.329 J_r 0.361 | koniec t 3246: J-n +0.780 L 2.314 J_r 0.453 STOP
+  A_P_oPs_n2_e8          q  +3000 n 2 L0 1.200 | t 2130: J-n +0.402 L 1.913 J_r 0.449 | koniec t 4680: J-n +0.943 L 2.575 J_r 0.378 STOP
+  A_P_oPs_n2_e9          q  +3000 n 2 L0 0.872 | t 2119: J-n +0.255 L 0.725 J_r 1.516 | koniec t 2342: J-n +0.067 L 0.428 J_r 1.621 STOP
+  A_P_pPs_n1_e3          q  +3000 n 1 L0 0.954 | t 2005: J-n +0.006 L 0.960 J_r 0.046 | koniec t 20307: J-n +1.508 L 2.491 J_r 0.024 STOP
+  A_P_pPs_n1_e6          q  +3000 n 1 L0 0.800 | t 2005: J-n -0.002 L 0.786 J_r 0.213 | koniec t 13912: J-n -0.194 L 0.312 J_r 0.493 STOP
+  A_P_pPs_n1_e8          q  +3000 n 1 L0 0.600 | t 2002: J-n -0.125 L 0.365 J_r 0.508 | koniec t 2213: J-n -0.187 L 0.311 J_r 0.501 STOP
+  A_P_pPs_n1_e9          q  +3000 n 1 L0 0.436 | t 2001: J-n -0.179 L 0.322 J_r 0.498 | koniec t 2035: J-n -0.189 L 0.313 J_r 0.496 STOP
+  A_P_pPs_n2_e3          q  +3000 n 2 L0 1.908 | t 2085: J-n -0.075 L 1.815 J_r 0.111 | koniec t 11509: J-n -1.153 L 0.325 J_r 0.521 STOP
+  A_P_pPs_n2_e6          q  +3000 n 2 L0 1.600 | t 2196: J-n +0.690 L 2.329 J_r 0.361 | koniec t 3246: J-n +0.780 L 2.314 J_r 0.453 STOP
+  A_P_pPs_n2_e8          q  +3000 n 2 L0 1.200 | t 2130: J-n +0.402 L 1.913 J_r 0.449 | koniec t 4680: J-n +0.943 L 2.575 J_r 0.378 STOP
+  A_P_pPs_n2_e9          q  +3000 n 2 L0 0.872 | t 2119: J-n +0.255 L 0.725 J_r 1.516 | koniec t 2342: J-n +0.067 L 0.428 J_r 1.621 STOP
+  C_H_Z_n1_e1            q  +3000 n 1 L0 0.995 | t 2003: J-n +0.005 L 1.000 J_r 0.005 | koniec t 30571: J-n +1.721 L 2.720 J_r 0.002 STOP
+  C_H_Z_n2_e1            q  +3000 n 2 L0 1.990 | t 2008: J-n -0.002 L 1.988 J_r 0.010 | koniec t 59974: J-n -0.003 L 1.985 J_r 0.012 
+  C_P_Z_n1_e1            q  +3000 n 1 L0 0.995 | t 2013: J-n +0.014 L 1.009 J_r 0.005 | koniec t 14872: J-n +1.459 L 2.461 J_r 0.004 STOP
+  C_P_Z_n2_e1            q  +3000 n 2 L0 1.990 | t 2013: J-n +0.004 L 1.994 J_r 0.010 | koniec t 59999: J-n +0.004 L 1.993 J_r 0.011 
+  E_H_Z_n1_e3_k05        q  +3000 n 1 L0 0.954 | t 2003: J-n +0.001 L 0.955 J_r 0.046 | koniec t 59998: J-n +0.001 L 0.950 J_r 0.051 
+  E_H_Z_n1_e3_k20        q  +3000 n 1 L0 0.954 | t 2006: J-n +0.003 L 0.957 J_r 0.046 | koniec t 21600: J-n +1.556 L 2.536 J_r 0.022 STOP
+  E_H_Z_n1_e9_k05        q  +3000 n 1 L0 0.436 | t 2001: J-n -0.030 L 0.465 J_r 0.503 | koniec t 3567: J-n -0.190 L 0.310 J_r 0.499 STOP
+  E_H_Z_n1_e9_k20        q  +3000 n 1 L0 0.436 | t 1224: J-n -0.182 L 0.312 J_r 0.504 | koniec t 1224: J-n -0.182 L 0.312 J_r 0.504 STOP
+  E_H_Z_n2_e3_k05        q  +3000 n 2 L0 1.908 | t 2032: J-n -0.018 L 1.886 J_r 0.096 | koniec t 41240: J-n -1.191 L 0.310 J_r 0.499 STOP
+  E_H_Z_n2_e3_k20        q  +3000 n 2 L0 1.908 | t 2034: J-n -0.080 L 1.810 J_r 0.110 | koniec t 10881: J-n -1.156 L 0.327 J_r 0.516 STOP
+  E_H_Z_n2_e9_k05        q  +3000 n 2 L0 0.872 | t 2036: J-n +0.092 L 0.918 J_r 1.174 | koniec t 5596: J-n -0.118 L 0.338 J_r 1.542 STOP
+  E_H_Z_n2_e9_k20        q  +3000 n 2 L0 0.872 | t 1747: J-n +0.007 L 0.442 J_r 1.555 | koniec t 1747: J-n +0.007 L 0.442 J_r 1.555 STOP
+  E_P_Z_n1_e3_k05        q  +3000 n 1 L0 0.954 | t 2008: J-n +0.003 L 0.957 J_r 0.046 | koniec t 40808: J-n +1.495 L 2.475 J_r 0.022 STOP
+  E_P_Z_n1_e3_k20        q  +3000 n 1 L0 0.954 | t 2001: J-n +0.014 L 0.969 J_r 0.046 | koniec t 9977: J-n +1.279 L 2.263 J_r 0.027 STOP
+  E_P_Z_n1_e9_k05        q  +3000 n 1 L0 0.436 | t 2009: J-n -0.052 L 0.440 J_r 0.506 | koniec t 3133: J-n -0.192 L 0.310 J_r 0.497 STOP
+  E_P_Z_n1_e9_k20        q  +3000 n 1 L0 0.436 | t 1129: J-n -0.179 L 0.320 J_r 0.499 | koniec t 1129: J-n -0.179 L 0.320 J_r 0.499 STOP
+  E_P_Z_n2_e3_k05        q  +3000 n 2 L0 1.908 | t 2053: J-n -0.035 L 1.865 J_r 0.100 | koniec t 22135: J-n -1.178 L 0.311 J_r 0.510 STOP
+  E_P_Z_n2_e3_k20        q  +3000 n 2 L0 1.908 | t 2038: J-n -0.165 L 1.696 J_r 0.139 | koniec t 5976: J-n -1.090 L 0.348 J_r 0.560 STOP
+  E_P_Z_n2_e9_k05        q  +3000 n 2 L0 0.872 | t 2109: J-n +0.269 L 0.927 J_r 1.339 | koniec t 3846: J-n -0.092 L 0.362 J_r 1.543 STOP
+  E_P_Z_n2_e9_k20        q  +3000 n 2 L0 nan | t 914: J-n +0.460 L 1.003 J_r 1.437 | koniec t 914: J-n +0.460 L 1.003 J_r 1.437 STOP
+  Q_H_Z_n1_e3_q300       q   +300 n 1 L0 0.954 | t 2006: J-n +0.000 L 0.954 J_r 0.046 | koniec t 59995: J-n +0.000 L 0.953 J_r 0.047 
+  Q_H_Z_n1_e3_q30000     q +30000 n 1 L0 0.954 | t 2001: J-n +0.073 L 1.029 J_r 0.044 | koniec t 3844: J-n +1.250 L 2.235 J_r 0.028 STOP
+  Q_H_Z_n1_e6_q300       q   +300 n 1 L0 0.800 | t 2005: J-n -0.000 L 0.799 J_r 0.201 | koniec t 59995: J-n -0.000 L 0.781 J_r 0.219 
+  Q_H_Z_n1_e6_q30000     q +30000 n 1 L0 0.800 | t 2000: J-n +0.003 L 0.687 J_r 0.316 | koniec t 2933: J-n -0.175 L 0.317 J_r 0.506 STOP
+  Q_H_Z_n1_e8_q300       q   +300 n 1 L0 0.600 | t 2005: J-n +0.002 L 0.593 J_r 0.409 | koniec t 60000: J-n -0.058 L 0.442 J_r 0.500 
+  Q_H_Z_n1_e8_q30000     q +30000 n 1 L0 0.600 | t 488: J-n +0.424 L 0.918 J_r 0.549 | koniec t 488: J-n +0.424 L 0.918 J_r 0.549 STOP
+  Q_H_Z_n1_e9_q300       q   +300 n 1 L0 0.436 | t 2004: J-n -0.007 L 0.452 J_r 0.541 | koniec t 60000: J-n -0.066 L 0.434 J_r 0.500 
+  Q_H_Z_n1_e9_q30000     q +30000 n 1 L0 0.436 | t 447: J-n -0.184 L 0.321 J_r 0.492 | koniec t 447: J-n -0.184 L 0.321 J_r 0.492 STOP
+  Q_H_Z_n2_e3_q300       q   +300 n 2 L0 1.908 | t 2006: J-n -0.003 L 1.904 J_r 0.093 | koniec t 59971: J-n -0.007 L 1.882 J_r 0.112 
+  Q_H_Z_n2_e3_q30000     q +30000 n 2 L0 1.908 | t 2013: J-n -0.451 L 0.982 J_r 0.538 | koniec t 2397: J-n -1.057 L 0.379 J_r 0.559 STOP
+  Q_H_Z_n2_e6_q300       q   +300 n 2 L0 1.600 | t 2026: J-n +0.013 L 1.529 J_r 0.484 | koniec t 37084: J-n +0.881 L 2.384 J_r 0.495 STOP
+  Q_H_Z_n2_e6_q30000     q +30000 n 2 L0 nan | t 357: J-n +0.244 L 1.833 J_r 0.432 | koniec t 357: J-n +0.244 L 1.833 J_r 0.432 STOP
+  Q_H_Z_n2_e8_q300       q   +300 n 2 L0 1.200 | t 2045: J-n -0.011 L 1.234 J_r 0.756 | koniec t 54162: J-n +1.002 L 2.507 J_r 0.493 STOP
+  Q_H_Z_n2_e8_q30000     q +30000 n 2 L0 1.200 | t 807: J-n -1.028 L 0.426 J_r 0.539 | koniec t 807: J-n -1.028 L 0.426 J_r 0.539 STOP
+  Q_H_Z_n2_e9_q300       q   +300 n 2 L0 0.872 | t 2035: J-n +0.015 L 0.880 J_r 1.135 | koniec t 24609: J-n -0.176 L 0.319 J_r 1.502 STOP
+  Q_H_Z_n2_e9_q30000     q +30000 n 2 L0 nan | t 387: J-n +0.434 L 1.052 J_r 1.386 | koniec t 387: J-n +0.434 L 1.052 J_r 1.386 STOP
+  Q_P_Z_n1_e3_q300       q   +300 n 1 L0 0.954 | t 2012: J-n +0.000 L 0.954 J_r 0.046 | koniec t 59990: J-n +0.000 L 0.953 J_r 0.048 
+  Q_P_Z_n1_e3_q30000     q +30000 n 1 L0 0.954 | t 1868: J-n +0.860 L 1.848 J_r 0.036 | koniec t 1868: J-n +0.860 L 1.848 J_r 0.036 STOP
+  Q_P_Z_n1_e6_q300       q   +300 n 1 L0 0.800 | t 2010: J-n -0.000 L 0.799 J_r 0.201 | koniec t 59992: J-n +0.000 L 0.753 J_r 0.247 
+  Q_P_Z_n1_e6_q30000     q +30000 n 1 L0 0.800 | t 1499: J-n +0.171 L 0.663 J_r 0.437 | koniec t 1499: J-n +0.171 L 0.663 J_r 0.437 STOP
+  Q_P_Z_n1_e8_q300       q   +300 n 1 L0 0.600 | t 2013: J-n +0.005 L 0.586 J_r 0.419 | koniec t 59993: J-n -0.080 L 0.419 J_r 0.500 
+  Q_P_Z_n1_e8_q30000     q +30000 n 1 L0 0.600 | t 430: J-n +0.621 L 1.245 J_r 0.528 | koniec t 430: J-n +0.621 L 1.245 J_r 0.528 STOP
+  Q_P_Z_n1_e9_q300       q   +300 n 1 L0 0.436 | t 2008: J-n -0.022 L 0.481 J_r 0.497 | koniec t 59998: J-n -0.105 L 0.394 J_r 0.500 
+  Q_P_Z_n1_e9_q30000     q +30000 n 1 L0 0.436 | t 419: J-n -0.187 L 0.325 J_r 0.483 | koniec t 419: J-n -0.187 L 0.325 J_r 0.483 STOP
+  Q_P_Z_n2_e3_q300       q   +300 n 2 L0 1.908 | t 2000: J-n -0.006 L 1.900 J_r 0.094 | koniec t 59951: J-n -0.219 L 1.604 J_r 0.177 
+  Q_P_Z_n2_e3_q30000     q +30000 n 2 L0 1.908 | t 1412: J-n -0.028 L 1.005 J_r 0.954 | koniec t 1412: J-n -0.028 L 1.005 J_r 0.954 STOP
+  Q_P_Z_n2_e6_q300       q   +300 n 2 L0 1.600 | t 2041: J-n +0.014 L 1.499 J_r 0.514 | koniec t 41272: J-n +0.821 L 2.329 J_r 0.489 STOP
+  Q_P_Z_n2_e6_q30000     q +30000 n 2 L0 nan | t 825: J-n +0.776 L 2.621 J_r 0.163 | koniec t 825: J-n +0.776 L 2.621 J_r 0.163 STOP
+  Q_P_Z_n2_e8_q300       q   +300 n 2 L0 1.200 | t 2073: J-n -0.025 L 1.271 J_r 0.704 | koniec t 57504: J-n +0.943 L 2.453 J_r 0.486 STOP
+  Q_P_Z_n2_e8_q30000     q +30000 n 2 L0 1.200 | t 708: J-n -0.914 L 0.533 J_r 0.537 | koniec t 708: J-n -0.914 L 0.533 J_r 0.537 STOP
+  Q_P_Z_n2_e9_q300       q   +300 n 2 L0 0.872 | t 2060: J-n +0.032 L 0.891 J_r 1.141 | koniec t 15269: J-n -0.158 L 0.331 J_r 1.507 STOP
+  Q_P_Z_n2_e9_q30000     q +30000 n 2 L0 0.872 | t 2016: J-n -0.599 L 1.232 J_r 0.157 | koniec t 5337: J-n -0.918 L 0.501 J_r 0.562 STOP
+  T_H_Z_n1_e3            q  -3000 n 1 L0 0.954 | t 2002: J-n -0.002 L 0.938 J_r 0.938 | koniec t 18930: J-n +1.012 L 0.520 J_r 0.523 STOP
+  T_H_Z_n1_e6            q  -3000 n 1 L0 0.800 | t 2003: J-n +0.008 L 0.751 J_r 0.751 | koniec t 7144: J-n +0.859 L 0.518 J_r 0.522 STOP
+  T_H_Z_n1_e8            q  -3000 n 1 L0 0.600 | t 1828: J-n +0.797 L 0.518 J_r 0.523 | koniec t 1828: J-n +0.797 L 0.518 J_r 0.523 STOP
+  T_H_Z_n1_e9            q  -3000 n 1 L0 0.436 | t 1534: J-n +0.970 L 0.518 J_r 0.522 | koniec t 1534: J-n +0.970 L 0.518 J_r 0.522 STOP
+  T_H_Z_n2_e3            q  -3000 n 2 L0 1.908 | t 2000: J-n +0.079 L 1.976 J_r 1.976 | koniec t 26588: J-n +0.616 L 1.759 J_r 1.760 STOP
+  T_H_Z_n2_e6            q  -3000 n 2 L0 1.600 | t 1796: J-n +0.675 L 1.618 J_r 1.623 | koniec t 1796: J-n +0.675 L 1.618 J_r 1.623 STOP
+  T_H_Z_n2_e8            q  -3000 n 2 L0 1.200 | t 2038: J-n -0.166 L 1.108 J_r 1.109 | koniec t 14353: J-n -0.448 L 0.580 J_r 0.569 STOP
+  T_H_Z_n2_e9            q  -3000 n 2 L0 0.872 | t 2018: J-n +0.024 L 0.524 J_r 0.510 | koniec t 4504: J-n -0.259 L 0.621 J_r 0.600 STOP
+  T_P_Z_n1_e3            q  -3000 n 1 L0 0.954 | t 2002: J-n -0.005 L 0.918 J_r 0.918 | koniec t 10057: J-n +0.907 L 0.531 J_r 0.539 STOP
+  T_P_Z_n1_e6            q  -3000 n 1 L0 0.800 | t 2005: J-n +0.023 L 0.683 J_r 0.683 | koniec t 4103: J-n +0.751 L 0.533 J_r 0.541 STOP
+  T_P_Z_n1_e8            q  -3000 n 1 L0 0.600 | t 1437: J-n +0.667 L 0.528 J_r 0.536 | koniec t 1437: J-n +0.667 L 0.528 J_r 0.536 STOP
+  T_P_Z_n1_e9            q  -3000 n 1 L0 0.436 | t 1288: J-n +0.749 L 0.520 J_r 0.526 | koniec t 1288: J-n +0.749 L 0.520 J_r 0.526 STOP
+  T_P_Z_n2_e3            q  -3000 n 2 L0 1.908 | t 2003: J-n +0.101 L 1.987 J_r 1.985 | koniec t 11757: J-n +0.569 L 1.785 J_r 1.790 STOP
+  T_P_Z_n2_e6            q  -3000 n 2 L0 1.600 | t 2084: J-n +0.016 L 1.325 J_r 1.344 | koniec t 59972: J-n -0.673 L 1.248 J_r 1.247 
+  T_P_Z_n2_e8            q  -3000 n 2 L0 1.200 | t 2061: J-n -0.229 L 1.022 J_r 1.022 | koniec t 7012: J-n -0.202 L 0.637 J_r 0.592 STOP
+  T_P_Z_n2_e9            q  -3000 n 2 L0 0.872 | t 2040: J-n +0.024 L 0.586 J_r 0.543 | koniec t 2748: J-n -0.060 L 0.648 J_r 0.587 STOP

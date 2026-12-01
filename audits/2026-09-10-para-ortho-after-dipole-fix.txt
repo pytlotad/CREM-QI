@@ -14033,3 +14033,17 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      (1 / 16).  Kolowe bez punktow zwrotnych -- neutralne.  n = 3: blokada J slabnie (Ps do -9e-3).  D elips bez zmian (891).
 897d. DECYZJA.  L1 niezaliczony; L pozostaje importem.  Mechanizm drugiej fazy istnieje i ma wlasciwy znak, ale przy KAPR = kappa jest ~300 x za
      slaby.  Dalej (propozycja): skan KAPR (x 30 / 300 / 3000), zegar katowy z przeciwnym znakiem, start kolowy z malym e.
+
+898. ETAP L1, SKAN KAPR (PROGRAM ../section-897/local897.cpp BEZ ZMIAN; MODE 0; SILNIK NIETKNIETY; 2026-12-01) -- GLOWNA I NIE (0 trafien);
+     PRZY q >= 300 DRUGA BLOKADA NISZCZY BLOKADE J (SPADKI I UCIECZKI); OKNA KAPR BRAK.
+     Polecenie autora: "Zrobmy 898: skan KAPR".  KAPR = q x KAPPA.  124 biegi: A (q 3000, 6 kanalow, n 1, 2 (3), e 0,3-0,9) 56, Q (q 300 / 30000,
+     Z) 32, T (RCLK 2, q -3000) 16, C (e 0,1) 4, E (k 0,5 / 2) 16; wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps.
+     Dane: audits/data/section-898/ (prereg898.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana898.txt, out/ana898_posthoc.txt, runs/runs898.tar.xz).
+898a. WYNIKI WG PREREGU.  H898i NIE (0 / 12 wodor Z, 0 / 8 F = 0, F = 1, p-Ps, o-Ps, 0 / 12 Ps Z; A 56 / 56 STOP: 34 spadki, 22 BOX), H898ii NIE
+     (0 blokad w 124 biegach), H898iii NIE, H898iv NIE (0 serii), H898j NIE, H898s NIE (0 / 0 / 0), H898t NIE (0 / 16), H898c NIE (0 / 4).
+898b. LINIE.  Brak stanow (n, L); linie raportowe 897 bez zmian.
+898c. POST HOC.  Blokada chi ustala J_r = n_r + 1/2 (A 24 / 55, Q q 300 10 / 16; wodor n 1 e 0,8 J_r 0,505 przy t 2000), zegar katowy z odwroconym
+     znakiem L 0,52; ale sila chi wykonuje prace -- J (blokada psi) odchodzi: J_r i J jednoczesnie 0 / 124; n = 1: J 0,81, L 0,31 -> spadek; e 0,3:
+     J do 2,6 -> BOX.  Czas do STOP mediana 39 178 / 4 680 / 816 j.a. przy q 300 / 3000 / 30000.  Liniowe przeniesienie z 897 bledne.
+898d. DECYZJA.  L1 niezaliczony takze w skanie; L pozostaje importem.  Skalowanie KAPR nie pomaga -- potrzebna hierarchia blokad: sila chi bez mocy
+     (skladowa prostopadla do v_rel; zmienia mimosrod przy stalym J).  Zmiana konstrukcji do decyzji autora.

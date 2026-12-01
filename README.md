@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Silniejsza druga siła: moment pędu się ustawia, ale orbita traci energię (audyt 898, etap L1)
+
+Po 897 druga faza zegara ciągnęła moment pędu we właściwą stronę, tylko za wolno. 898 sprawdził, czy wystarczy wzmocnić drugą siłę:
+300, 3000 i 30 000 razy, w wodorze bez spinu, F = 0 i F = 1 oraz w pozytonium bez spinu, p-Ps i o-Ps, z orbit o różnym wydłużeniu.
+
+* Główny test znowu nie przeszedł: żadna orbita nie ustaliła się w nowej wartości L, przy żadnej sile i w żadnym kanale.
+* Powód jest inny niż w 897. Silna druga siła działa szybko — drugi zegar ustawia się na swojej wartości w ciągu kilkuset obiegów —
+  ale przy tym zmienia energię orbity. Pierwsza blokada (ta, która trzyma energię, n) zostaje rozbita: orbita albo spada na centrum
+  (34 z 56 biegów ramienia głównego), albo ucieka (22 z 56). Przy najsłabszym wzmocnieniu część orbit przeżywa, ale energia odpływa
+  i nie wraca.
+* Zegar liczący ruch kątowy, z odwróconym znakiem siły, też ustawia moment pędu (ok. 0,52) — i też kosztem energii.
+* Linii nie ma (żaden stan nie powstał); linie z 897 bez zmian.
+
+Wniosek: nie ma takiej siły, która byłaby dość mocna, a jednocześnie nie psuła blokady energii. Druga siła musiałaby zmieniać tylko
+kształt orbity, a nie jej energię (np. działać prostopadle do prędkości, jak siła magnetyczna). To zmiana konstrukcji — do decyzji autora.
+Moment pędu L pozostaje wpisany z zewnątrz.
+
 #### Wodór z pełnym promieniowaniem: prowadzenie trzyma orbitę, ale przesuwa linię (audyt 896)
 
 895 pokazał, że orbita w modelu ustala się kosztem małego „błędu fazy”, który rośnie z traconą energią. W wodorze testowaliśmy dotąd tylko

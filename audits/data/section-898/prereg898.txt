@@ -1,0 +1,88 @@
+AUDYT 898 -- ETAP L1, SKAN KAPR: CZY DRUGA FAZA ZEGARA (RADIALNA Z MASLOVEM) WYCHWYTUJE L = l + 1/2 PRZY SILNIEJSZYM PROWADZENIU chi
+(PROGRAM ../section-897/local897.cpp BEZ ZMIAN; MODE 0; SILNIK NIETKNIETY).
+PREREG 2026-12-01 05:27 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 898: skan KAPR".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 897 (KAPR = KAPPA = -0,2 Gamma^2 / mu, k 1): L1 NIE.  POST HOC: zegar radialny z Maslovem ciagnie L ku najblizszemu l + 1/2 w 56 / 56
+    biegach eliptycznych, liniowo w czasie, tempo ~ kappa (k 0,5 / 2: x 0,46-0,51 / x 1,9-2,4); tempo 2e-10 - 4e-7 / j.a.; zegar katowy
+    (RCLK 2) przy tym samym znaku odpycha (1 / 16 ku celowi); orbity kolowe neutralne (brak punktow zwrotnych); n = 3: blokada J slabnie
+    (J_phi - 3 do -9e-3 w Ps).
+  - Liniowe przeniesienie temp 897 (|L_cel - L_k| / |tempo| / q, kanaly Z; po planowaniu, przed tym preregiem) -- czas dojscia przy
+    KAPR = q x KAPPA:
+      q 300:  wodor n 1: e 0,3 1,0e6, e 0,6 2,7e5, e 0,8 1,6e4, e 0,9 5,8e3; n 2: 2,6e5 / 3,2e3 / 1,6e4 / 3,2e4; n 3: 1,7e5 / 4,0e3 / 9,2e3 / 3,1e3.
+              Ps    n 1: 7,1e6 / 1,5e5 / 8,6e3 / 2,7e3;          n 2: 1,4e5 / 1,4e3 / 7,4e3 / 1,6e4; n 3: 8,0e4 / 2,7e3 / 4,8e3 / 1,6e3.
+      q 3000: dziesiec razy krocej (wodor n 1 e 0,3 1,0e5; Ps n 1 e 0,3 7,1e5; pozostale 1,4e2 - 2,7e4).
+    Przy TEND 6e4 i wymogu TEND >= 4 t_w (t_w <= 1,5e4) liniowo przy q 3000 nie zdaza: wodor n 1 e 0,3 i e 0,6 (2,7e4), n 2 e 0,3 (2,6e4),
+    n 3 e 0,3 (1,7e4); Ps n 1 e 0,3 (7,1e5) i e 0,6 (1,5e4, na granicy).  Zegar katowy z przeciwnym znakiem: liniowo jak wyzej (te same
+    moduly temp, 897 T).  Zachowanie przy duzym KAPR (nieliniowosc, utrata blokady J, spadek) nieznane.
+KONSTRUKCJA.  Jak 897 (RCLK 1: d phi_r / dt = (p_rel . r^)(v_rel . r^), MAS 1: phi_r -= pi/2 w radialnych punktach zwrotnych, MTOL 1e-4 A0;
+  prowadzenie F = KAPPA grad Re[psi e^{-i phi}] + KAPR grad Re[chi e^{-i phi_r}]); jedyna zmiana: KAPR = q x KAPPA (q -- nowy parametr,
+  nie wyprowadzony).  Cel blokady chi przy J = n: L = l + 1/2 (wpisane przez MAS 1, nie przewidywane).
+BIEGI (MODE 0, S3: CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, WDELAY 0, RR 0, GBAL 0; wodor W 2,0, Ps W 4,0, W / DX = 5; RCUT 0,05 (wodor) /
+  0,1 (Ps); KAPPA = k x (-0,2 Gamma^2 / mu); TEND 6e4; starty z peryapsis, N0 = n, E0 = e; kanaly wodor Z (bez spinu), F = 0, F = 1;
+  Ps Z, p-Ps, o-Ps; xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  A (glowne): RCLK 1 MAS 1, q 3000, k 1: n 1, 2 x e {0,3; 0,6; 0,8; 0,9} x 6 kanalow (48) + n 3 x 4 e x (wodor Z, Ps Z) (8) = 56.
+  Q (skan):   RCLK 1 MAS 1, q 300 i q 30000, k 1: n 1, 2 x 4 e x (wodor Z, Ps Z) = 32.
+  T (zegar katowy, znak odwrocony): RCLK 2 MAS 1, q -3000, k 1: n 1, 2 x 4 e x (wodor Z, Ps Z) = 16.
+  C (prawie kolowe): RCLK 1 MAS 1, q 3000, k 1, e 0,1: n 1, 2 x (wodor Z, Ps Z) = 4.
+  E (energia, kappa -> 0): RCLK 1 MAS 1, q 3000 (KAPR = 3000 x KAPPA), k 0,5 i 2: n 1, 2 x e {0,3; 0,9} x (wodor Z, Ps Z) = 16.   Razem 124.
+  Przed biegami (po skryptach): bieg dymny q 30000 (wodor i Ps, n 1 e 0,6, TEND 100) bez oceny -- zapis w UZUPELNIENIU.
+DEFINICJE (jak 897).  Srednie ostatnich 20 % cykli (cykl peryapsis -> peryapsis): J_phi = J_tot - s, L_k, J_r,k.  Blokada: |dryf J_phi| < 1e-6
+  i |dryf L| < 1e-6 (srednia 90-100 % minus 70-80 % cykli).  Zbior docelowy: L in {1/2, 3/2, 5/2}, L <= n - 1/2.  Trafienie: blokada i
+  |L_k - najblizszy element| < 0,01.  Czas wychwytu t_w: pierwszy cykl, od ktorego |L - L_docelowe| < 0,01 do konca.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps).
+ H898i (GLOWNA I, bramka L1 (i))  A: trafienia >= 90 % biegow kazdego kanalu (n 1, 2: 8 z 8; Z z n 3: >= 11 z 12) i TEND >= 4 t_w w kazdym
+        trafieniu.  Przewidywanie: NIE (liniowo starty e 0,3 i wodor n 1 e 0,6 za wolne; oczekiwane wodor Z ~8 / 12, Ps Z ~10 / 12).
+ H898ii (bramka (ii))  A, Q, T, C, E: kazde zablokowane L_k w zbiorze l + 1/2.  Przewidywanie: TAK.
+ H898iii (bramka (iii))  A, n = 1: kazdy bieg trafiony L = 1/2 bez STOP (r < RCUT) i z TEND >= 4 t_w; w kazdym kanale co najmniej jeden.
+        Przewidywanie: TAK (e 0,8 / 0,9: liniowo t_w ~ 3e2 - 2e3).
+ H898iv (bramka (iv))  E + A, kanaly Z: serie (n, e) trafione przy k 0,5 / 1 / 2 (q staly): D = E_k + mu / (2 J_tot^2) liniowe w k, |R0| < 1e-8 Ha
+        i |E0 - Bohr(n)| / |Bohr(n)| < 1e-4 (E0 -- ekstrapolacja E_k), co najmniej jedna seria w wodorze i w Ps.  Przewidywanie: TAK.
+ H898j  A, Q, C, E: w kazdym trafieniu |J_phi - n| < 1e-3 (blokada J zachowana przy duzym KAPR).  Przewidywanie: TAK.
+ H898s (skala)  Q + A, kanaly Z: liczba trafien rosnie z q (q 300 <= q 3000 <= q 30000) w wodorze i w Ps; dla par (n, e) trafionych przy
+        q 3000 i q 30000 stosunek t_w(30000) / t_w(3000) w [0,05; 0,2] w >= 80 % par.  Przewidywanie: TAK (wychwyt liniowy w KAPR).
+ H898t  T: trafienia >= 90 % (7 z 8) w wodorze Z i w Ps Z.  Przewidywanie: niepewne (897: odpychanie przy znaku +).
+ H898c  C: trafienia 4 / 4.  Przewidywanie: niepewne (tempa przy e 0,1 nieznane; 897 e 0,3 najwolniejsze).
+DECYZJA.  I TAK (+ iii, iv) -> bramka L1 zaliczona przy q 3000 (q jako nowy parametr do uzasadnienia: stosunek KAPR / KAPPA).
+  I NIE, ale s TAK i iv TAK -> wychwyt istnieje i skaluje sie z KAPR; zaliczenie wymaga q, przy ktorym wszystkie starty zdazaja (osobny
+  audyt z q z tego skanu); raport progowego q per (n, e).  I NIE i s NIE (nieliniowosc, utrata blokady J, spadki) -> mechanizm chi nie
+  skaluje sie; L pozostaje importem.  T, C -- raport wariantow (zegar katowy z odwroconym znakiem; start prawie kolowy).
+RAPORT.  Per bieg: n, e, kanal, q, J_phi - n, J_r,k, L_k, L_k - L_cel, dryf J_phi i L, t_w, STOP, E_k, D; histogramy L_k per ramie; tempo
+  poczatkowe dryfu L (pierwsze 10 % cykli) wobec q; energia E0 per (n, L) wobec Bohra(n); wodor: odstep (2, 1/2) - (2, 3/2) w MHz, nm, eV,
+  ueV (MODE 0, bez relatywistyki: oczekiwane 0 do D); linie (1, 1/2) -> (2, 1/2) w MHz, nm, eV wobec 1S-2S (Parthey 2011:
+  2 466 061 413,187 MHz; Fee 1993: 1 233 607 216,4 MHz), ueV; F=1 - F=0 (pomiar -1242,85), o-Ps - p-Ps.
+LIMITS.  MODE 0 (bez relatywistyki: L3); plaszczyzna (2D: L2); jedno W, Gamma, C, MTOL; q wolny parametr -- zaliczenie przy jakims q nie
+  wyprowadza q; wybor l + 1/2 wpisany przez MAS 1.  Kolowe (e 0) pominiete: brak punktow zwrotnych (897).
+UJAWNIENIE.  runs/jobs898.py, runs/all.sh, ana898.py pisane po tym preregu; drzewo b214b6a0.
+
+UZUPELNIENIE 1 (2026-12-01 06:40, po biegach; reguly wyzej bez zmian).
+CZASY.  Kompilacja 2026-12-01 05:27:56, biegi do 06:38:32 (124; krotko, bo 110 biegow zatrzymal STOP); bez OOM, pliki .err puste, FAIL 0.
+ODSTEPSTWA (ujawnione).  (1) Po skryptach, przed biegami: bieg dymny q 30000 (wodor i Ps, n 1 e 0,6, TEND 100) -- bez STOP, L Ps 0,800 -> 0,786
+  w 88 j.a.; bez oceny.  (2) ana898.py v2 (po wynikach): biegi z < 10 cyklami dostaja pola NaN (v1 przerwala sie na A_P_Z_n3_e8, STOP BOX przy
+  t 955); reguly bez zmian.  (3) ana898_posthoc.py (po wynikach) -- POST HOC, out/ana898_posthoc.txt.  (4) STOP ma dwa rodzaje: "fall"
+  (r < RCUT, spadek) i BOX (r > BOX - 1, ucieczka orbity, J rosnie) -- prereg mowil tylko o spadku; liczone osobno nizej.
+WERDYKTY (wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps -- kanaly jednakowe do 1e-3 w L i J).
+ H898i (GLOWNA I, bramka L1 (i)) NIE: trafienia 0 / 12 (wodor Z), 0 / 8 (F = 0, F = 1, p-Ps, o-Ps), 0 / 12 (Ps Z).  Ramie A: 56 / 56 biegow
+       zakonczonych STOP (34 spadki, 22 BOX), mediana t 4680 j.a. (1729 - 45847).
+ H898ii NIE: 0 blokad we wszystkich ramionach (124 biegi).
+ H898iii NIE: A n = 1 -- 24 / 24 biegi STOP (kanaly jednakowo), brak trafien L = 1/2.
+ H898iv NIE: 0 serii (brak trafien).
+ H898j NIE (bez trafien; raport): |J_phi - n| na koncu do 2,2 (A), 1,0 (Q), 0,34 (C), 1,1 (E); |dryf J| do 0,5.
+ H898s NIE: trafienia q 300 / 3000 / 30000 = 0 / 0 / 0 (wodor i Ps); czas do STOP maleje z q (mediany Q q 300: 39 178 (6 / 16 STOP),
+       A q 3000: 4680, Q q 30000: 816 (16 / 16 STOP)).
+ H898t NIE: T 0 / 8 (wodor Z), 0 / 8 (Ps Z); 15 / 16 STOP (4 spadki, 11 BOX).
+ H898c NIE: C 0 / 4; n 1 (wodor, Ps) ucieczka BOX (L do 2,72 / 2,46), n 2 bez STOP, ale bez wychwytu (L 1,985 / 1,993, tempo < 1e-6).
+LINIE.  Brak stanow (n, L) -- zadna orbita nie trafila, n = 1 w ramieniu A zawsze STOP.  Linie raportowe z 897 bez zmian.
+POST HOC (nie reguly; out/ana898_posthoc.txt).
+  (a) Blokada chi DZIALA, ale na zlym dzialaniu: zegar radialny ustala J_r = n_r + 1/2 (|J_r - (n_r + 1/2)| < 0,02 na koncu: A 24 / 55, Q q 300
+      10 / 16), i to szybko (wodor n 1 e 0,8, q 3000: J_r 0,505 przy t 2000) -- lecz sila chi zmienia energie, wiec przesuwa J (blokade psi), a nie
+      L przy stalym J.  J_r i J jednoczesnie w celu: 0 / 124.  Typowy koniec n = 1: J_r 0,50, J 0,81, L 0,31 -> peryapsis < RCUT -> spadek (wodor
+      i Ps, e 0,6 / 0,8 / 0,9, ten sam punkt L 0,311); start e 0,3 (J_r 0,05, daleko od 1/2): J rosnie do 2,6 -> ucieczka BOX.
+  (b) q 300: 10 / 16 bez STOP do TEND; wodor / Ps n 1 e 0,8 i 0,9: J_r = 0,500, J - 1 = -0,06 do -0,11, L 0,39 - 0,44 (nie 1/2: L = J - J_r);
+      blokada J nie wraca.  e 0,3 / 0,6: prawie bez ruchu (J utrzymane 5 / 16).  Liniowe przewidywanie z 897 (L -> 1/2 przy stalym J) bledne:
+      w 897 (q 1) dryf J byl ponizej progu, przy q >= 300 dominuje.
+  (c) Zegar katowy z odwroconym znakiem (T) przyciaga: L -> 0,52 - 0,53 (n 1, wodor i Ps, 8 / 8) -- ale tez kosztem J (J - 1 do +1,0, BOX).
+  (d) Tempo poczatkowe dryfu L ~ q (wodor n 1 e 0,6: 3,1e-6 / 3,9e-5 przy q 3000 / 30000; e 0,3 znak + przy q >= 3000).
+DECYZJA.  Bramka L1 nie przeszla rowniez w skanie KAPR (q 300 / 3000 / 30000): brak okna q -- przy q 1 (897) za wolno, przy q >= 300 druga sila
+  ustala swoje dzialanie (J_r lub L), ale niszczy blokade J (wykonuje prace), az do spadku lub ucieczki.  Skalowanie KAPR nie naprawi L1;
+  potrzebna jest hierarchia blokad: sila chi nie moze zmieniac energii.  Propozycja (osobny audyt, zmiana konstrukcji do decyzji autora):
+  skladowa sily chi prostopadla do v_rel (moc zero -- zmienia mimosrod / L przy stalej energii, nie J) i skan q.  L pozostaje importem.

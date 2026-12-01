@@ -1,0 +1,8 @@
+AUDYT 898 -- PROVENANCE (etap L1 szkicu zakresu 2026-11-30, skan KAPR)
+Drzewo bazowe: b214b6a0 (audyt 897).  Silnik nietkniety.  Program ../section-897/local897.cpp BEZ ZMIAN (kompilowany do scratchpadu s898);
+  jedyna zmiana wobec 897: KAPR = q x KAPPA (q 300 / 3000 / 30000; T: q -3000 przy RCLK 2).
+Pliki: prereg898.txt (2026-12-01 05:27, UZUPELNIENIE 1), runs/jobs898.py (124 biegi: A 56, Q 32, T 16, C 4, E 16), runs/all.sh (kompilacja,
+  xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana898.py (reguly; v2 po wynikach: NaN dla biegow < 10 cykli), ana898_posthoc.py (POST HOC).
+Biegi: 2026-12-01 05:27:56 - 06:38:32, wyniki w runs/runs898.tar.xz (out/runs: *.txt, *.err); analiza out/ana898.txt, out/ana898_posthoc.txt,
+  log out/runs898.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s898 (usuniete).

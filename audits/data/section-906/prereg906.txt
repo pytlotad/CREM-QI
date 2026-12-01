@@ -1,0 +1,82 @@
+AUDYT 906 -- ETAP L3: RELATYWISTYKA (MODE 1, PROGRAM BAZOWY ZE ZWROTAMI) DLA STANOW (n, L) Z IMPORTOWANYM L = l + 1/2:
+ENERGIA (kappa -> 0) WOBEC SOMMERFELDA I TEMPO PRECESJI APSYD
+(PROGRAM ../section-904/local904.cpp BEZ ZMIAN, D3 0 = PROGRAM BAZOWY MODE 1 local901; SILNIK NIETKNIETY).
+PREREG 2026-12-01 17:28 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 906: L3 w MODE 1 z importowanym L".
+JUZ PRZED PREREGIEM (ujawnione):
+  - Dokument zakresu, L3: "MODE 1 dla stanow z L1; precesja apsyd jako obserwabla; bramka: wodor bez spinu: energia (kappa -> 0) = Sommerfeld dla
+    kwantowanych (n, L) do 1 %; tempo precesji apsyd = Sommerfeld (znak, 1 %); Ps tylko raport (dwa ciala, Breit)".  Decyzja (d') (904): etapy po L1
+    z L importowanym.  L2 (904-905): bramki spelnione, utrata |J| od blokady psi, decyzja o przyjeciu u autora -- 906 nie uzywa D3 (orbity plaskie).
+  - 894 (local894, EFIX 1, CANON 1, MODE 1, bez promieniowania): wodor elipsy n 1 e 0,6 (L 0,8), n 2 e 0,866 (L 1) i kolowa n 1: R0 = R_ref do 0,5 %
+    (H894s TAK, 9 / 9 w Z / F=0 / F=1), R_ref = mu c^2 [(1 + alpha^2 / N^2)^-1/2 - 1] + mu / (2 J^2) - 1 / (8 M c^2 a^2), N = J - L + sqrt(L^2 - alpha^2),
+    a = J^2 / mu, alpha = 1 / c (Sommerfeld + czlon dwoch cial); D = E_k + mu / (2 J_tot^2), R0 = wyraz staly D(k) liniowo w k (k 0,5 / 1 / 2).  Ps
+    elipsy bez blokady w 894; 895 (XRET) Ps 15 / 18; 900 (XRET + SAVG + LL + SRET): blokady, L i linia = 895 we wszystkich kanalach.
+  - 900 / 901: program bazowy MODE 1 = EFIX 1 CANON 1 XRET 1 LL 1 SRET 1 SAVG 1; local904 przy D3 0 = local903 = ... = local901 (kontrole bajtowe 901-904).
+  - Czasy 900: wodor n 2 ~1-1,5 min, Ps n 2 ~6 min na 6e4 j.a. (-P 3).
+  - Kolumna "dtheta-2pi" (local871+) = kat obrotu r od peryapsis do peryapsis minus 2 pi (start z peryapsis, E0 >= 0,1).
+  - Starty z peryapsis przy L = l + 1/2 sa bardzo wydluzone (n 1 L 1/2: e 0,866, r_p 0,134; n 3 L 1/2: e 0,986, r_p 0,125) -- RCUT 0,3 / 0,6 z 894-900
+    za duze; tu RCUT 0,05 (wodor) / 0,1 (Ps).  Pole W 2 / 4 szersze niz r_p (ryzyko).
+KONSTRUKCJA.  Bez nowego kodu.  local904 skompilowany z ../section-904, D3 0 (domyslnie).  Kontrola przed biegami: local904 = local901 bajtowo w konfiguracji
+  bazowej MODE 1 (jedna konfiguracja, krotki bieg).
+BIEGI (MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 1, LL 1, SRET 1, SAVG 1; S3 CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, RR 0, GBAL 0; wodor W 2,0, Ps W 4,0, W / DX 5;
+  RCUT 0,05 / 0,1; KAPPA = k x (-0,2 Gamma^2 / mu), k 0,5 / 1 / 2; TEND 6e4; start z peryapsis, N0 = n, E0 = sqrt(1 - L^2 / n^2); xargs -P 3,
+  ulimit -v 2500000, LC_ALL=C).  Stany (n, L): (1, 1/2), (2, 1/2), (2, 3/2), (3, 1/2), (3, 3/2), (3, 5/2).
+  HZ: wodor bez spinu, 6 stanow x 3 k = 18.   HF: wodor F = 0, F = 1, stany n <= 2 (3) x 3 k = 18.
+  PZ: Ps bez spinu, 6 stanow x 3 k = 18 (tylko raport).   PF: p-Ps, o-Ps, stany n <= 2 x 3 k = 18 (tylko raport).          Razem 72.
+DEFINICJE.  Srednie ostatnich 20 % cykli: J_tot, J_phi = J_tot - (MS1 Phi1 + MS2 Phi2) / (2 pi), L_k, E_k (kolumna EJ), dphi = (dtheta - 2 pi).  Blokada:
+  |dryf J_phi| < 1e-6 (srednia 90-100 % minus 70-80 %).  D = E_k + mu / (2 J_tot^2); R0, dphi0 = wyrazy stale prostych D(k), dphi(k) (k 0,5 / 1 / 2).
+  R_ref jak 894 (J = J_tot, L = L_k, srednio po k).  Precesja Sommerfelda na okres radialny: dphi_S = 2 pi (L / sqrt(L^2 - alpha^2) - 1), L = L_k.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps tylko raport).
+ H906b  local904 (D3 0) = local901 bajtowo w konfiguracji bazowej MODE 1.  Przewidywanie: TAK.
+ H906w  wodor (HZ + HF, 36): brak STOP i blokada we wszystkich biegach.  Przewidywanie: TAK (ryzyko: L 1/2, r_p 0,13).
+ H906s (GLOWNA S, bramka L3 energia)  wodor Z 6 stanow, F = 0 i F = 1 po 3 stany: |R0 - R_ref| <= 0,01 |R_ref|.  Przewidywanie: TAK.
+ H906a (GLOWNA A, bramka L3 precesja)  wodor Z 6 stanow, F = 0 i F = 1 po 3: znak dphi0 = znak dphi_S (dodatni) i |dphi0 / dphi_S - 1| <= 0,01.
+        Przewidywanie: TAK (wodor M >> m: poprawka dwoch cial ~ m / M).
+ H906l  wodor: |L_k / L_imp - 1| <= 1e-3 we wszystkich biegach (L zostaje importowane, zwroty bez dryfu).  Przewidywanie: TAK.
+ Ps (raport): blokady, R0 / R_ref, dphi0 / dphi_S, L_k.
+DECYZJA.  w, s, a, l TAK -> bramka L3 zaliczona przy L importowanym (wodor): relatywistyka MODE 1 dla stanow (n, l + 1/2) = Sommerfeld w energii i precesji.
+  s albo a NIE -> raport (ktore stany; czy rozbieznosc rosnie z mimosrodem).  Ps raport (dwa ciala).
+RAPORT.  Per bieg: J_tot - n, J_phi - n, dryf, L_k / L_imp, E_k, D, dphi, STOP; serie: R0, R_ref, R0 / R_ref, dphi0, dphi_S, iloraz; linie z E0 (kappa -> 0):
+  wodor (1, 1/2) -> (2, 1/2) w MHz, nm, eV wobec 1S-2S (Parthey 2011: 2 466 061 413,187 MHz) i ueV, F=1 - F=0 (pomiar -1242,85 MHz); Ps (Fee 1993:
+  1 233 607 216,4 MHz), o-Ps - p-Ps; odstep (2, 1/2) - (2, 3/2) w MHz, ueV, eV (porownawczo 2P3/2 - 2P1/2 = 10 969,045 MHz, Hagley i Pipkin 1994 -- tylko
+  raport, bramka L4); odstepy n 3.
+LIMITS.  Orbity plaskie (L2 osobno); L importowane (l + 1/2, Langer; alternatywa l + 1 nie badana); jedno W, Gamma, C; pole szersze niz r_p przy L 1/2.
+UJAWNIENIE.  runs/jobs906.py, runs/all.sh, ana906.py pisane po tym preregu; drzewo 4fe29fb3.
+
+UZUPELNIENIE 1 (2026-12-01 20:33; po biegach, analiza out/ana906.txt wg ana906.py pisanego przed wynikami; POST HOC out/ana906_posthoc.txt).
+CZASY.  72 biegi MODE 1, build 17:28:54, ALLDONE 20:32:20 (3 h 03 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP, t_k >= 59659.
+ODSTEPSTWA.  (1) H906b sprawdzone przed biegami: local904 (D3 0) = local901 bajtowo (IDENT, jedna konfiguracja bazowa MODE 1, krotki bieg).
+  (2) Przebieg probny przed biegami (wodor n 1 L 1/2, 600 j.a., 5,3 s), nieoceniany.  (3) ana906.py: blad skladni (zagniezdzony f-string) poprawiony
+  funkcja why() przed wynikami.  (4) POST HOC (nie reguly): R_ref i dphi_S z L_imp zamiast L_k; ekstrapolacja L_k do kappa -> 0.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno).
+  H906b  TAK (IDENT).
+  H906w  NIE.  36 / 36 bez STOP, ale bez blokady 23 / 36: wszystkie stany L 1/2 (Z, F=0, F=1 identycznie: n 1 k 1 / 2 dryf -1,6e-6 / -2,4e-6;
+         n 2 dryf do -1,0e-2, J_tot - n do +2,6e-2; n 3 Z J_tot - n +0,11-0,13) oraz Z (3, 3/2) 3 / 3 (dryf -1,2e-4 / -4,4e-5 / -1,9e-6) i Z (3, 5/2) k 0,5 / 1.
+         Zablokowane: (2, 3/2) w Z / F=0 / F=1 (9 / 9), (1, 1/2) k 0,5, (3, 5/2) k 2.
+  H906s  NIE (GLOWNA S).  R0 / R_ref:  Z (1, 1/2) 1,0796 N, (2, 1/2) 1,549 N, (2, 3/2) 0,9958 T, (3, 1/2) 1,046 N, (3, 3/2) 1,071 N, (3, 5/2) 1,0035 T;
+         F=0 (1, 1/2) 1,0796 N, (2, 1/2) 1,549 N, (2, 3/2) 0,9958 T;  F=1 (1, 1/2) 1,0797 N, (2, 1/2) 1,554 N, (2, 3/2) 0,9957 T.
+  H906a  NIE (GLOWNA A).  dphi0 / dphi_S (znak dodatni we wszystkich):  Z (1, 1/2) 1,0829 N, (2, 1/2) 0,963 N, (2, 3/2) 0,9966 T, (3, 1/2) 0,923 N,
+         (3, 3/2) 0,9965 T, (3, 5/2) 0,9986 T;  F=0 1,0828 N / 0,964 N / 0,9966 T;  F=1 1,0828 N / 0,964 N / 0,9966 T.
+  H906l  NIE.  max |L_k / L_imp - 1| 9,55e-2 (n 2 L 1/2 k 1); L 1/2: n 1 1,003 / 1,023 / 1,058 (rosnie z k), n 2 0,90-0,96, n 3 0,94-0,99;
+         L >= 3/2: 1e-4 - 3,8e-3 ((2, 3/2) k 2 1,07e-3; (3, 3/2) k 2 3,8e-3).
+  Ps (raport; Z = p-Ps bajtowo w wydrukach): STOP 0 / 36, bez blokady 27 / 36 (zablokowane tylko (2, 3/2) Z / p-Ps / o-Ps); R0 / R_ref (2, 3/2)
+         Z / p-Ps / o-Ps 0,9961 / 0,9961 / 0,9961, dphi0 / dphi_S 0,9911; pozostale stany 0,97-1,42 (R0) i 0,86-1,05 (dphi); max |L_k / L_imp - 1| 1,31e-1.
+LINIE (E0 z ekstrapolacji kappa -> 0; stany L 1/2 bez blokady -- linie nie sa wynikiem modelu, tylko raport).
+  wodor (1, 1/2) -> (2, 1/2): Z 2 489 314 953,1 MHz = 120,4317 nm = 10,294979 eV (wobec Parthey 2011 +23 253 539,9 MHz = +9,43e-3 = +96 168,9 ueV);
+    F=0 2 488 888 954,1 MHz = 120,4523 nm = 10,293218 eV (+9,26e-3, +94 407,1 ueV); F=1 2 488 886 173,5 MHz = 120,4525 nm = 10,293206 eV (+9,26e-3,
+    +94 395,6 ueV); F=1 - F=0 -2 780,6 MHz = -11,50 ueV (pomiar -1 242,85 MHz).
+  Ps (1, 1/2) -> (2, 1/2): Z / p-Ps 1 233 926 986,0 MHz = 242,9580 nm = 5,103112 eV (wobec Fee 1993 +319 769,6 MHz = +2,59e-4 = +1 322,5 ueV);
+    o-Ps 1 233 674 119,0 MHz = 243,0078 nm = 5,102066 eV (+66 902,6 MHz = +5,42e-5 = +276,7 ueV); o-Ps - p-Ps -252 866,9 MHz = -1 045,8 ueV.
+  Odstep (2, 3/2) - (2, 1/2): wodor Z -23 540 063,6 MHz = -97 353,9 ueV (F=0 / F=1 -97 056,5 / -97 053,9 ueV) -- skutek rozjechanego (2, 1/2)
+    (E0 -0,12136 zamiast ~-0,1250), nie struktura subtelna (porownawczo 2P3/2 - 2P1/2 = 10 969,045 MHz = +45,36 ueV, Hagley i Pipkin 1994);
+    Ps Z / p-Ps -10 444,3 ueV, o-Ps -10 530,0 ueV.  n 3 wodor Z: (3, 3/2) - (3, 1/2) -134 415,4 ueV; (3, 5/2) - (3, 3/2) -36 493,35 MHz = -150,92 ueV
+    = -1,509e-4 eV.
+POST HOC (po wynikach, nie reguly).
+  (a) Rozbieznosci S i A siedza w stanach L 1/2 (e 0,866 / 0,968 / 0,986, r_p 0,13 < W 2) i w stanach bez blokady.  Wszystkie serie zablokowane
+      3 / 3 ((2, 3/2) wodor Z / F=0 / F=1, Ps Z / p-Ps / o-Ps) spelniaja obie bramki: R0 / R_ref 0,9957-0,9961, dphi0 / dphi_S 0,9911-0,9966.
+  (b) Z L_imp zamiast L_k: (2, 3/2) wodor R0 / R_ref 0,9973, dphi0 / dphi_S 0,9980 (Z / F=0 / F=1); (3, 5/2) 1,0048 / 0,9996; (3, 3/2) 1,076 / 1,0016
+      (precesja trzyma sie L_imp, energia nie -- J_tot - n -2,4e-4 bez blokady).  L 1/2 nadal poza 1 % (wodor n 1 1,033 / 1,026; n 2 1,69 / 1,11).
+  (c) L 1/2 n 1: L_k rosnie z kappa (ekstrapolacja L0 / L_imp 0,985) -- blokada psi przesuwa L, a nie tylko J (wodor; Ps 0,963).
+DECYZJA (wg preregu: s, a NIE -> raport).  Bramka L3 nie zaliczona.  Rozbieznosc rosnie z mimosrodem: stany L 1/2 (e >= 0,87) nie sa trzymane przez
+  blokade w MODE 1 (L i J odplywaja); stany L >= 3/2 z blokada sa Sommerfeldem do 0,4 % (energia) i 0,3 % (precesja, wodor) we wszystkich kanalach.
+  Kandydaci (nie testowane): pole W 2 szersze niz r_p 0,13 przy L 1/2; RCUT 0,05; zbyt krotki TEND dla blokady n 3.  Nastepny krok dla autora:
+  907 -- stany L 1/2 w MODE 1: skan W (2 / 1 / 0,5) i DX przy n 1, 2 oraz TEND 1,2e5 dla n 3; bramka L3 ograniczona do stanow zablokowanych.

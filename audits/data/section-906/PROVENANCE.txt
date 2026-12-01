@@ -1,0 +1,8 @@
+AUDYT 906 -- PROVENANCE
+Drzewo bazowe: 4fe29fb3 (audyt 905).  Silnik nietkniety.  Program ../section-904/local904.cpp bez zmian (kompilowany z tamtego katalogu), D3 0 =
+  program bazowy MODE 1 (local901: EFIX 1 CANON 1 XRET 1 LL 1 SRET 1 SAVG 1; kontrola bajtowa IDENT przed biegami).
+Pliki: prereg906.txt (17:28, UZUPELNIENIE 1 20:33), runs/jobs906.py (72 biegi MODE 1: wodor Z 6 stanow (n, L) + F=0 / F=1 n <= 2, Ps Z 6 stanow +
+  p-Ps / o-Ps n <= 2; k 0,5 / 1 / 2; TEND 6e4), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana906.py (reguly, pisany przed
+  wynikami), ana906_posthoc.py (po wynikach: R_ref i dphi_S z L_imp, ekstrapolacja L_k).
+Biegi: build 17:28:54 - ALLDONE 20:32:20, wyniki w runs/runs906.tar.xz (out/runs); analiza out/ana906.txt, out/ana906_posthoc.txt, log out/runs906.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s906 (usuniete).

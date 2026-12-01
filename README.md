@@ -12676,6 +12676,22 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Relatywistyka dla stanów kwantowych: zgadza się tam, gdzie blokada trzyma, nie trzyma przy L = ½ (audyt 906, etap L3)
+
+Etap L3 planu pyta, czy relatywistyczna wersja programu (MODE 1, program bazowy z 901) daje dla stanów (n, L) z L = l + ½ energię i tempo
+obrotu elipsy takie jak wzór Sommerfelda (z poprawką na dwa ciała), do 1 %. L jest tu wstawione z zewnątrz (import, jak w L2), bo L1 go nie
+wyznacza. Sześć stanów: (1, ½), (2, ½), (2, 3/2), (3, ½), (3, 3/2), (3, 5/2), wodór bez spinu, F = 0 i F = 1 osobno; Ps tylko raport.
+Każdy stan przy trzech siłach blokady, potem ekstrapolacja do κ → 0.
+
+Wynik wg preregu: bramka niezaliczona. Wszystkie stany L = ½ to bardzo wydłużone elipsy (mimośród 0,87–0,99, najbliższe przejście 0,13 j.a.,
+węższe niż pole o szerokości 2), i blokada ich nie utrzymuje: J odpływa, L przesuwa się o kilka procent, energia odbiega od Sommerfelda
+o 5–55 %, tempo precesji o 4–8 % — tak samo w trzech kanałach wodoru. Tam, gdzie blokada trzyma — (2, 3/2) i (3, 5/2) — wszystko się
+zgadza: energia 0,4 %, precesja 0,3 % (F = 0 i F = 1 jak bez spinu; Ps (2, 3/2) też, 0,4 % i 0,9 %). Linia 1S–2S liczona z rozjechanego
+stanu (2, ½) wychodzi 0,94 % za wysoko (wodór) i nie jest wynikiem modelu; odstęp (2, 3/2) − (2, ½) z tego samego powodu ma zły znak.
+
+Dla modelu: relatywistyka programu jest poprawna dla stanów, które blokada fazy utrzymuje. Do rozwiązania zostają stany L = ½ — kandydaci:
+pole szersze niż peryapsis, odcięcie RCUT, za krótki bieg dla n = 3. Dane: `audits/data/section-906/`.
+
 #### Utrata momentu pędu w 3D pochodzi od blokady, nie od spinu (audyt 905)
 
 W 904 długość całkowitego momentu pędu J zmieniała się w ciągu biegu o do 0,19 %, więcej niż dopuszczała reguła dodatkowa. Podejrzenie:

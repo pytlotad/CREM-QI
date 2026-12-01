@@ -112,3 +112,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 903 | skok energii w L1 nie zależy od pamięci pola ani tempa wejścia χ — funkcja stanu końcowego |
 | (pole lokalne) | 904 | etap L2 quasi-3D: precesja spinu i płaszczyzny zgodna z BMT do 1,9·10⁻³ (wodór, Ps), wynik płaski bez zmian; |J| do 1,9·10⁻³ (moment siły ψ) |
 | (pole lokalne) | 905 | utrata |J| w L2 od blokady ψ (przy κ = 0 zachowane do 10⁻⁹); ze spinem nieliniowo w κ |
+| (pole lokalne) | 906 | L3 w MODE 1: Sommerfeld do 0,4 % / 0,3 % dla stanów zablokowanych; L = ½ bez blokady — bramka niezaliczona |

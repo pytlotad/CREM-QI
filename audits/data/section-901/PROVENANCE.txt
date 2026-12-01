@@ -1,0 +1,12 @@
+AUDYT 901 -- PROVENANCE
+Drzewo bazowe: c69521f1 (audyt 900).  Silnik nietkniety.  Program local901.cpp = ../section-900/local900.cpp + przelacznik CHIP (przy RCLK != 0:
+  sila chi KAPR grad Re[chi e^{-i phi_r}] zastapiona skladowa prostopadla do v_rel, moc chi = 0; wydruk "# 901 CHIP 1"); CHIP 0 = local900
+  (sprawdzone bajtowo, 3 konfiguracje: MODE 1 LL 1 SRET 1 SAVG 1 XRET 1; MODE 1 LL 0; MODE 0 RCLK 1 MAS 1).
+Program bazowy MODE 1 od 901: local901 z EFIX 1 CANON 1 XRET 1 LL 1 SRET 1 SAVG 1 (deklaracja; domyslne wartosci w kodzie bez zmian).
+Pliki: prereg901.txt (11:28, UZUPELNIENIE 1 14:47), local901.cpp, runs/jobs901.py (108 biegow MODE 0 CHIP 1 RCLK 1 MAS 1: A q 3000 (56),
+  Q q 300 / 30000 (32), C e 0,1 (4), E k 0,5 / 2 (16); argument smoke -> bieg dymny), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000,
+  LC_ALL=C), ana901.py (reguly, pisany przed wynikami na bazie ../section-898/ana898.py), ana901_posthoc.py (po wynikach: libracja L, skok
+  energii), out/smoke901.txt (bieg dymny, bez oceny).
+Biegi: 11:29:16 - 14:40:48, wyniki w runs/runs901.tar.xz (out/runs: *.txt, *.err; out/hh: test kroku H 0,005 / 0,0025 / 0,00125, TEND 8000,
+  po wynikach); analiza out/ana901.txt, out/ana901_posthoc.txt, log out/runs901.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s901 (usuniete).

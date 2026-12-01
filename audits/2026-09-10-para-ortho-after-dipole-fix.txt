@@ -14083,3 +14083,19 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      elips n = 1 z 899 (wodor +26 ueV) znika razem z nim; oscylacja zwrotu o sredniej zero nie kosztuje fazy.
 900d. DECYZJA.  Przy pelnym dipolu i zwrocie obu czlonow (XRET + SAVG) stan zwiazany MODE 1 bez rozpraszania i bez znanego skutku ubocznego;
      kandydat do programu bazowego (XRET 1, LL 1, SRET 1, SAVG 1) -- decyzja autora.  Zwrot wyborem modelowym; czas zycia Ps otwarty (spiny).
+
+901. Program bazowy MODE 1 ze zwrotami + L1 z sila chi bez mocy (data audits/data/section-901/; local901 = local900 + CHIP; MODE 0, silnik nietkniety).
+     Polecenie autora: "zwroty do programu bazowego, potem sila chi bez mocy".  Czesc B: program bazowy MODE 1 = local901 EFIX 1 CANON 1 XRET 1
+     LL 1 SRET 1 SAVG 1 (deklaracja; CHIP 0 = local900 bajtowo 3 / 3).  Czesc A: CHIP 1 -- sila chi zegara radialnego rzutowana prostopadle do
+     v_rel (moc chi 0); 108 biegow (A q 3000 56, Q q 300 / 30000 32, C e 0,1 4, E k 0,5 / 2 16).
+901a. WERDYKTY (wg preregu; wodor Z / F=0 / F=1, Ps Z / p-Ps / o-Ps).  H901b TAK; H901w NIE (STOP 22 / 108: q 30000 16 / 16 spadki, Ps n 3 3,
+     Ps k 2 3; Ps n 2 |J - n| 1,1e-3 we wszystkich trzech kanalach Ps; wodor n 1, 2 <= 5,5e-4 w Z / F=0 / F=1); H901i NIE (GLOWNA: 0 trafien,
+     wodor Z 0/12, F=0 0/8, F=1 0/8, Ps Z 0/12, p-Ps 0/8, o-Ps 0/8); H901ii TAK; H901iii NIE; H901iv NIE; H901j TAK; H901s NIE (wodor 3/0/0
+     przy q 300/3000/30000, Ps 0/0/0); H901c NIE (0/4).
+901b. LINIE: brak (0 trafien w ramieniu A).
+901c. POST HOC.  L libruje wokol l + 1/2 bez tlumienia (q 3000 n 1: wodor 0,418-0,570 we wszystkich trzech kanalach, Ps 0,382-0,593 w Ps Z /
+     p-Ps / o-Ps; n 2 libracja 5e-4 (wodor) / 2e-3 (Ps) wokol 1,477 / 1,454); odstep srednich od l + 1/2 rosnie z q; q 300: libracja <= 2e-4,
+     3 trafienia w wodorze.  Energia Keplera skacze raz przy wychwycie (wodor n 1 -8,4e-4 = -11,5 meV, Ps n 1 -1,6e-3), niezalezna od kroku
+     (H 0,005 / 0,0025 / 0,00125: -4,324e-4 / -4,319e-4 / -4,315e-4) i od k -- zrodlo otwarte; przesuwa J.
+901d. DECYZJA.  Sila chi bez mocy chroni J przy q <= 3000, ale jest zachowawcza w L: wahadlo, nie wychwyt; bramka L1 niezaliczona, L importem.
+     Dalej (decyzja autora): zrodlo skoku energii, tlumienie libracji L (dyssypacja chi lub adiabatyczne KAPR), q 300 z dluzszym TEND.

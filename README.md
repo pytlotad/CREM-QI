@@ -12676,6 +12676,34 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Program bazowy ze zwrotami i siła χ bez mocy: L kołysze się wokół l + ½, ale się nie zatrzymuje (audyt 901)
+
+Dwie rzeczy. Po pierwsze, od 901 program bazowy pełnego dipola (MODE 1) to local901 z oboma zwrotami promieniowania (XRET 1, SRET 1, SAVG 1,
+obok EFIX 1, CANON 1, LL 1). 900 pokazał, że z tymi zwrotami blokady, momenty pędu i linia są takie same jak bez promieniowania, więc
+autor przyjął je do bazy. Wartości domyślne w kodzie się nie zmieniły (stare skrypty odtwarzają się bajt w bajt); nowy przełącznik CHIP 0
+daje wydruk identyczny z local900 w trzech konfiguracjach.
+
+Po drugie, etap L1 (kwantowanie momentu pędu) w MODE 0. W 898 siła drugiej fazy (radialnej, χ) wykonywała pracę i niszczyła blokadę
+całkowitego działania J — orbity spadały albo uciekały. 901 zostawia z tej siły tylko składową prostopadłą do prędkości względnej. Taka siła
+nie zmienia energii, więc przy stałym J może przesuwać jedynie L. 108 biegów: q = 300 / 3000 / 30 000 (KAPR = q·κ), n = 1–3, e 0,1–0,9,
+w sześciu kanałach (wodór bez spinu, F = 0, F = 1; Ps bez spinu, p-Ps, o-Ps).
+
+Wynik wg preregu: **brak kwantowania L**. Reguła główna — trafienie w L = l + ½ z blokadą w ≥ 90 % biegów każdego kanału — daje 0 trafień
+w każdym kanale. Przy q 30 000 wszystkie 16 biegów spada na centrum; przy q ≤ 3000 dla n = 1, 2 nic nie spada.
+
+Co się dzieje zamiast tego (po fakcie): L jest przyciągane do l + ½, ale go nie osiada — **kołysze się wokół niego bez tłumienia**.
+Dla n = 1 przy q 3000 L chodzi między 0,418 a 0,570 w wodorze (każdy z trzech kanałów jednakowo) i między 0,382 a 0,593 w Ps. Siła bez mocy
+działa jak sprężyna, nie jak hamulec: amplituda zależy od tego, jak daleko od celu orbita startowała. Średnie L leżą blisko celu, lecz nie
+na nim (wodór 0,497 i 1,477, Ps 0,494 i 1,454), a odstęp rośnie z q. Przy q 300 kołysanie prawie znika (≤ 2·10⁻⁴) i są trzy trafienia
+w wodorze (L 0,4989 i 1,4954), co odwraca przewidywaną zależność od q.
+
+Druga rzecz po fakcie: energia orbity skacze raz, w czasie wychwytu, i potem stoi (wodór n = 1 o −8,4·10⁻⁴ względnie, czyli −11,5 meV;
+Ps −1,6·10⁻³). Skok nie zależy od kroku całkowania (trzy kroki zgodne do 0,2 %) ani od siły pierwszej blokady, choć siła χ chwilowo nie ma
+mocy. Jego przyczyna jest otwarta — to on przesuwa J o 10⁻⁴–10⁻³.
+
+Linii nie ma (brak trafień w ramieniu głównym). L pozostaje importem. Dalej, do decyzji autora: znaleźć źródło skoku energii; dodać
+tłumienie kołysania L (kanał rozpraszający dla χ albo powolne narastanie siły); q 300 z dłuższym biegiem. Dane: `audits/data/section-901/`.
+
 #### Zwrot promieniowania uśredniony po obiegu: bez kosztu i bez wydłużania (audyt 900)
 
 899 oddawał energię promieniowania elektronu siłą wzdłuż prędkości. Koszt fazy znikał, ale orbity wydłużone powoli traciły moment pędu,

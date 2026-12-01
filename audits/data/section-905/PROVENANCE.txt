@@ -1,0 +1,8 @@
+AUDYT 905 -- PROVENANCE
+Drzewo bazowe: 7f75a4e4 (audyt 904).  Silnik nietkniety.  Program ../section-904/local904.cpp bez zmian (kompilowany z tamtego katalogu).
+Pliki: prereg905.txt (16:57, UZUPELNIENIE 1 17:24), runs/jobs905.py (18 biegow MODE 0 D3 1 SOF 1, e 0,6, n 1, TEND 3e4: 6 serii z 904 x KAPPA = k x domyslne,
+  k 1 / 0,5 / 0,25), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana905.py (reguly, pisany przed wynikami; porownanie k 1 z archiwum
+  ../section-904/runs/runs904.tar.xz), ana905_posthoc.py (po wynikach: 4 biegi KAPPA 0, out/k0).
+Biegi: 16:57:51 - 17:18:19 (+ 4 biegi KAPPA 0 po wynikach), wyniki w runs/runs905.tar.xz (out/runs, out/k0); analiza out/ana905.txt, out/ana905_posthoc.txt,
+  log out/runs905.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s905 (usuniete).

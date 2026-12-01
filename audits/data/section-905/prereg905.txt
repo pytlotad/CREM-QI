@@ -1,0 +1,58 @@
+AUDYT 905 -- L2: CZY UTRATA |J| JEST PROPORCJONALNA DO KAPPA (MOMENT SILY BLOKADY psi), A NIE SKUTKIEM SPRZEZENIA SPIN-ORBITA
+(PROGRAM ../section-904/local904.cpp BEZ ZMIAN; MODE 0, D3 1, SOF 1; SILNIK NIETKNIETY).
+PREREG 2026-12-01 16:57 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 905: test |dJ| ~ kappa".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 904 (k 1, KAPPA = -0,2 Gamma^2 / mu, TEND 3e4): H904j NIE -- max_t |J(t) - J(0)| / |J(0)| wodor jeden spin n 1 kat 30 1,04e-3, wodor F=0 kat 0
+    (T) 1,87e-3; pozostale 20 / 22 w 1e-3 (F: wodor F=0 9,7e-4, F=1 5,0e-4, o-Ps 4,4e-4, p-Ps 1,8e-4; bez spinu wodor n 1 1,2e-4, Ps n 1 1,8e-4).
+    POST HOC 904: kierunek J zachowany do 2,7e-4 rad; |J| maleje razem z L_n (wodor n 1 0,8 -> 0,7985-0,7999), takze bez spinu.
+  - 904 H904ii: precesja = BMT do 1,9e-3 (wodor n 1 kat 30 +1,85e-3 / +1,87e-3 dla S / n), odchylka rosnie z utrata |J|.
+  - 903: skok energii w L1 okazal sie funkcja stanu, nie tempa -- mozliwe, ze i utrata L jest przesunieciem rownowagi blokady niezaleznym od kappa
+    (ryzyko dla przewidywania).
+KONSTRUKCJA.  Bez zmian kodu (local904 z 904).  KAPPA = k x (-0,2 Gamma^2 / mu), k 1 / 0,5 / 0,25; reszta jak 904 (MODE 0, CLOCK 3, OMEGA 0,
+  Gamma 1e-3, C 137, RCLK 0, wodor W 2,0, Ps W 4,0, W / DX 5, RCUT 0,05 / 0,1, e 0,6, TEND 3e4, D3 1, SOF 1; xargs -P 3, ulimit -v 2500000, LC_ALL=C).
+BIEGI.  Szesc serii x k {1; 0,5; 0,25} = 18:
+  S_H  wodor jeden spin (MS2 1/2) n 1 kat 30;     S_P  Ps jeden spin n 1 kat 30;
+  T_HF0  wodor F=0 kat 0;                         T_Po  o-Ps kat 0;
+  F_HF0  wodor F=0 kat 60;                        Z_H  wodor bez spinu (k 1 / 0,5 / 0,25).
+  Biegi k 1 powtarzaja 904 (te same zmienne): S_H_S1_n1_t30, S_P_S1_n1_t30, T_H_F0_n1_t0, T_P_oPs_n1_t0, F_H_F0_n1_t60, Z_H_Z_n1.
+DEFINICJE.  dJ(k) = max_t |J(t) - J(0)| / |J(0)| (J = L_n n + S_1 + S_2, jak 904); dL(k) = (L_n(0) - L_n,kon) / L_n(0); kat J = max kat J(t) do J(0).
+  Dopasowanie po k: dJ = a + b k (najmniejsze kwadraty, 3 punkty).
+REGULY (osobno wodor jeden spin / F=0 / bez spinu, Ps jeden spin / o-Ps).
+ H905b  biegi k 1 identyczne bajtowo z wydrukami 904 (archiwum ../section-904/runs/runs904.tar.xz), 6 / 6.  Przewidywanie: TAK.
+ H905k (GLOWNA K)  w kazdej z 6 serii b > 0 i |a| <= 0,1 dJ(1) (utrata |J| proporcjonalna do kappa, zero przy kappa -> 0).  Przewidywanie: TAK.
+ H905l  to samo dla dL (b > 0, |a| <= 0,1 dL(1)) w 6 / 6.  Przewidywanie: TAK.
+ H905j  przy k 0,25 dJ <= 1e-3 w 6 / 6 (regula j z 904 spelniona przy slabszej blokadzie).  Przewidywanie: TAK.
+ H905p  S_H i S_P: przy k 0,25 |Omega / Omega_A - 1| <= 0,01 dla S i n (jak H904ii), a odchylka maleje z k (k 0,25 < k 1).  Przewidywanie: TAK.
+DECYZJA.  k TAK (i l TAK) -> utrata |J| w 904 to moment sily blokady psi ~ kappa, nie sprzezenie spin-orbita; L2 do przyjecia z ta adnotacja (decyzja autora),
+  energie i tempa przy kappa -> 0 jak w decyzji (f) zakresu.  k NIE -> utrata |J| nie znika przy kappa -> 0 (raport: wyraz staly a; jesli a ~ dJ(1),
+  przesuniecie rownowagi jak 903).
+RAPORT.  Per bieg: dJ, dL, kat J, Omega_S, Omega_n, Omega_A (S), STOP; serie: a, b, a / dJ(1); dJ / k.
+LIMITS.  MODE 0, quasi-3D, L importowane, e 0,6, n 1, jeden TEND; trzy wartosci k.
+UJAWNIENIE.  runs/jobs905.py, runs/all.sh, ana905.py pisane po tym preregu; drzewo 7f75a4e4.
+
+UZUPELNIENIE 1 (2026-12-01 17:24; po biegach, analiza out/ana905.txt wg ana905.py pisanego przed wynikami; POST HOC out/ana905_posthoc.txt).
+CZASY.  18 biegow MODE 0, start 16:57:51, ALLDONE 17:18:19 (20 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP.
+ODSTEPSTWA.  (1) Naglowek preregu poprawiony 16:58 -> 16:57 (= mtime).  (2) Po wynikach (POST HOC, nie reguly): 4 biegi kappa = 0 (te same zmienne co k 1,
+  KAPPA 0; out/k0): S_H, T_HF0, T_Po, Z_H.
+WERDYKTY (wg preregu).
+  H905b  TAK (k 1 = 904 bajtowo, 6 / 6).
+  H905k  NIE (GLOWNA K).  dJ k 1 / 0,5 / 0,25 i wyraz staly a / dJ(1):  wodor jeden spin 1,037e-3 / 5,80e-4 / 3,58e-4 (+0,125);  wodor F=0 kat 0
+         1,871e-3 / 1,051e-3 / 6,49e-4 (+0,128);  wodor F=0 kat 60 9,74e-4 / 5,40e-4 / 3,31e-4 (+0,116);  Ps jeden spin 4,89e-4 / 2,91e-4 / 1,97e-4
+         (+0,200);  o-Ps kat 0 7,22e-4 / 4,42e-4 / 3,05e-4 (+0,227);  wodor bez spinu 1,220e-4 / 5,34e-5 / 2,45e-5 (-0,080, T).  b > 0 we wszystkich.
+         Utrata |J| maleje z kappa we wszystkich seriach, ale ze spinem wolniej niz liniowo (dJ / k rosnie: wodor jeden spin 1,04e-3 / 1,16e-3 /
+         1,43e-3).
+  H905l  NIE (dL tak samo: a / dL(1) +0,115 do +0,227 w seriach ze spinem; bez spinu -0,080).
+  H905j  TAK (k 0,25: dJ 2,45e-5-6,49e-4, wszystkie <= 1e-3).
+  H905p  TAK (odchylka tempa precesji od BMT maleje z kappa: wodor S / n +1,85e-3 / +1,87e-3 (k 1) -> +6,5e-4 / +6,7e-4 (k 0,25); Ps +9,4e-4 / +9,5e-4
+         -> +3,6e-4 / +3,7e-4).
+LINIE.  Nie wyznaczane.
+POST HOC (po wynikach, nie reguly).
+  (a) kappa = 0 (bez blokady psi): |L| zachowane do 1,4e-9 (wodor), 2,0e-9 (o-Ps) w 3e4 j.a.; dJ wodor F=0 kat 0 1,4e-9, o-Ps 8,9e-10, bez spinu 1,4e-9;
+      wodor jeden spin kat 30 4,8e-6 (tylko kierunek: precesja spinu z pelnego BMT, sila z wiodacego rzedu).  Utrata |J| znika przy kappa -> 0 --
+      jest skutkiem blokady psi, nie sprzezenia spin-orbita.  Wyraz staly a z dopasowania liniowego to nieliniowosc dJ(kappa) (wykladnik lokalny ze spinem
+      0,84 -> 0,70 w wodorze jeden spin), nie granica kappa -> 0.
+  (b) Bez spinu dJ ~ kappa^1,1-1,2; ze spinem ~ kappa^0,7-0,9 -- blokada psi hamuje L silniej (wzglednie), gdy sila spin-orbita zmienia ksztalt orbity.
+DECYZJA (wg preregu: k NIE -> raport wyrazu stalego).  Prerejestrowana postac (liniowa z zerowym wyrazem stalym) nie trzyma sie w seriach ze spinem;
+  POST HOC kappa = 0 pokazuje jednak, ze utrata |J| w 904 w calosci pochodzi od blokady psi (zero do 1e-9 bez niej), a regula j 904 jest spelniona przy
+  k 0,25.  Dla autora: przyjac L2 (bramki i, ii, iii' z 904; utrata |J| = moment sily blokady, -> 0 przy kappa -> 0, nieliniowo ze spinem) i przejsc do
+  L3 z ekstrapolacja kappa -> 0 jak w decyzji (f).

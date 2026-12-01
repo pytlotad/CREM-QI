@@ -12676,6 +12676,24 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Utrata momentu pędu w 3D pochodzi od blokady, nie od spinu (audyt 905)
+
+W 904 długość całkowitego momentu pędu J zmieniała się w ciągu biegu o do 0,19 %, więcej niż dopuszczała reguła dodatkowa. Podejrzenie:
+to nie sprzężenie spin–orbita, tylko blokada fazy ψ, która lekko hamuje orbitę. 905 powtarza sześć serii z 904 przy słabszej blokadzie
+(siła κ razy 1, ½ i ¼; program bez zmian, biegi przy pełnej sile są bajt w bajt takie jak w 904).
+
+Wynik wg preregu: utrata |J| maleje razem z κ we wszystkich seriach, a przy ¼ siły mieści się w regule z 904. Odchyłka tempa precesji od
+wzoru BMT też maleje (wodór z 0,19 % do 0,07 %, Ps z 0,10 % do 0,04 %). Przewidziana postać — dokładnie proporcjonalna do κ — sprawdziła się
+jednak tylko bez spinu; ze spinem spadek jest wolniejszy niż liniowy i prosta dopasowana do trzech punktów nie przechodzi przez zero
+(reguła główna NIE).
+
+Po fakcie puściłem te same biegi bez blokady (κ = 0): moment pędu L jest wtedy zachowany do 10⁻⁹, a J także (poza drobnym przechyłem
+kierunku 5·10⁻⁶ przy spinie odchylonym, z różnicy między pełnym wzorem BMT a siłą liczoną w najniższym rzędzie). Czyli sprzężenie
+spin–orbita zachowuje J, a całą utratę z 904 robi blokada — ze spinem jej efekt zależy od κ nieliniowo (mniej więcej jak κ^0,7–0,9).
+
+Do decyzji autora: przyjąć etap L2 (bramki spełnione w 904) i przejść do L3, licząc energie i tempa z ekstrapolacją do κ → 0.
+Dane: `audits/data/section-905/`.
+
 #### Orbita w trzech wymiarach i spin jako wektor: precesja zgodna z BMT (audyt 904, etap L2)
 
 Do tej pory orbita leżała w stałej płaszczyźnie, a spin był tylko znakiem ±½ wzdłuż osi prostopadłej do niej: wchodził w fazę zegara, ale nie

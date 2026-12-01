@@ -1,0 +1,8 @@
+AUDYT 903 -- PROVENANCE
+Drzewo bazowe: c39cc191 (audyt 902).  Silnik nietkniety.  Program local903.cpp = ../section-902/local902.cpp + przelacznik KRAMP (> 0: sila chi
+  x min(1, t / KRAMP) przed rzutem CHIP; naglowek "# 903 KRAMP"); KRAMP 0 = local902 (sprawdzone bajtowo, 3 konfiguracje).
+Pliki: prereg903.txt (15:23, UZUPELNIENIE 1 16:11), local903.cpp, runs/jobs903.py (44 biegi MODE 0 CHIP 1 RCLK 1 MAS 1 WDG 1, e 0,8, TEND 3e4:
+  G Gamma 5e-4 / 1e-3 / 2e-3 sprzezenia stale (12), M Gamma 5e-4 / 2e-3 KAPPA ~ Gamma^2 (8), R KRAMP 0 / 2000 / 8000 (24)), runs/all.sh
+  (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana903.py (reguly, pisany przed wynikami).
+Biegi: 15:24:43 - 16:11:14, wyniki w runs/runs903.tar.xz (out/runs: *.txt, *.err); analiza out/ana903.txt, log out/runs903.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s903 (usuniete).

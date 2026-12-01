@@ -1,0 +1,73 @@
+AUDYT 903 -- SKOK ENERGII W L1: SKAN GAMMA (PAMIEC POLA psi) I ADIABATYCZNE NARASTANIE KAPR (TEMPO WYCHWYTU L)
+(PROGRAM local903.cpp = ../section-902/local902.cpp + KRAMP; MODE 0; SILNIK NIETKNIETY).
+PREREG 2026-12-01 15:23 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 903: skan Gamma i adiabatyczne KAPR".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 902: skok energii przy wychwycie L (CHIP 1, q 3000, Gamma 1e-3) = praca sily psi (13 / 13, do 3e-5), chi bez pracy; wodor Z n 1 e 0,8
+    dE -4,207e-4 Ha (-11,45 meV), n 2 -3,93e-5; Ps Z n 1 -3,950e-4, n 2 -1,25e-5; F=0 / F=1 n 1 -3,656e-4 / -3,654e-4, n 2 -3,857e-5;
+    p-Ps = Ps Z; o-Ps n 1 -3,520e-4, n 2 -1,199e-5 (TEND 2e4).  q 300: wodor n 1 -1,50e-4, n 2 -7,07e-6; Ps n 1 -1,48e-4, n 2 -9,96e-6.
+    Skok startuje, gdy chi doprowadza L do l + 1/2 (q 3000 t ~1000-2000; q 300 t ~10000-14000).  Bez chi psi sama 1e-6-5e-5 |E0|.
+  - 902 H902e: prog bezwzgledny 1e-9 Ha za ciasny wobec bledu calkowania energii (~1e-8 Ha przy H 0,005) -- tu prog 1e-7 Ha.
+  - Kod: pole psi i chi gasna z Gamma (GAM, domyslnie 1e-3); amplituda nasycenia pola ~ 1 / Gamma, czas pamieci 1 / Gamma; KAPPA domyslne
+    -0,2 Gamma^2 / mu (w 897-902 podawane jawnie dla Gamma 1e-3).  Biegi 901-902 ~3 min / 3e4 j.a.
+KONSTRUKCJA.  local903 = local902 + KRAMP.  KRAMP > 0: sila chi mnozona przez min(1, t / KRAMP) (liniowe narastanie od 0 do KAPR w czasie
+  KRAMP; przed rzutem CHIP); naglowek "# 903 KRAMP <wartosc>".  KRAMP 0 -> wydruk identyczny bajtowo z local902 (sprawdzenie przed biegami,
+  3 konfiguracje: MODE 0 RCLK 1 MAS 1 CHIP 1 WDG 1; MODE 1 LL 1 SRET 1 SAVG 1 XRET 1 EFIX 1 CANON 1; MODE 0 RCLK 0 ze spinem).
+BIEGI (MODE 0, jak 902: S3 CLOCK 3, OMEGA 0, C 137, wodor W 2,0, Ps W 4,0, W / DX 5, RCUT 0,05 / 0,1, RCLK 1, MAS 1, CHIP 1, WDG 1, e 0,8,
+  n 1 i 2, TEND 3e4; xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  G (pamiec, sprzezenia na jednostke pola stale): KAPPA = -0,2 x 1e-6 / mu, KAPR = 3000 x KAPPA, Gamma 5e-4 / 1e-3 / 2e-3 x (wodor Z, Ps Z)
+    x n 1, 2 = 12.  (Sila ~ amplituda ~ 1 / Gamma: G nie rozdziela pamieci od sily -- ujawnione.)
+  M (skalowanie modelu): KAPPA = -0,2 Gamma^2 / mu, KAPR = 3000 x KAPPA, Gamma 5e-4 / 2e-3 x (wodor Z, Ps Z) x n 1, 2 = 8 (Gamma 1e-3 = G).
+  R (narastanie, Gamma 1e-3, sprzezenia jak 902 D): KRAMP 2000 i 8000 x (wodor Z, Ps Z) x n 1, 2 = 8; KRAMP 8000 x (F=0, F=1, p-Ps, o-Ps)
+    x n 1, 2 = 8; KRAMP 0 (odniesienie) x (F=0, F=1, p-Ps, o-Ps) x n 1, 2 = 8 (Z bez narastania = G Gamma 1e-3).        Razem 44.
+DEFINICJE (jak 902).  dE = E12_kon - E0, W = W_psi + W_chi, R = dE - W.  Skok: |dE| / |E0| >= 1e-5.  Sr. L: srednia ostatnich 20 % cykli.
+  Seria: ten sam (kanal, n).
+REGULY (osobno wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps).
+ H903b  bajtowa zgodnosc KRAMP 0 z local902 3 / 3.  Przewidywanie: TAK.
+ H903e  wszystkie biegi bez STOP: max_t |R| <= 0,02 max_t |dE| + 1e-7 Ha.  Przewidywanie: TAK.
+ H903w  wszystkie biegi ze skokiem: |W_psi - dE| <= 0,02 |dE| (skok nadal praca psi).  Przewidywanie: TAK.
+ H903g (GLOWNA G)  G: w kazdej serii (wodor Z, Ps Z) x (n 1, 2) bez STOP |dE(5e-4)| > |dE(1e-3)| > |dE(2e-3)| (dluzsza pamiec i silniejsze pole
+        -> wiekszy skok).  Przewidywanie: TAK (hipoteza opoznienia pola, 902 POST HOC b).
+ H903m  M: raport wykladnika |dE| ~ Gamma^a (seria 5e-4 / 1e-3 / 2e-3); regula: znak a taki sam we wszystkich 4 seriach.  Przewidywanie:
+        niepewne (pamiec ~ 1 / Gamma, sila ~ Gamma, tempo wychwytu ~ Gamma).
+ H903r (GLOWNA R)  R: w kazdej serii (6 kanalow x n 1, 2): |dE(KRAMP 8000)| < |dE(KRAMP 0)|, a w Z dodatkowo |dE(8000)| < |dE(2000)| < |dE(0)|.
+        Przewidywanie: TAK (wolniejsze wejscie chi -> wolniejsza zmiana ksztaltu -> mniejsza praca psi).
+ H903l  R: sr. L w 0,05 od l + 1/2 we wszystkich biegach KRAMP 8000 bez STOP (wychwyt nadal zachodzi).  Przewidywanie: TAK.
+DECYZJA.  g TAK i r TAK -> skok jest skutkiem opoznienia pola psi wobec szybkiej zmiany ksztaltu orbity; narastanie KAPR jako srodek zaradczy
+  (raport resztkowego skoku w meV).  r NIE -> skok nie zalezy od tempa wejscia chi (raport); g NIE -> pamiec pola nie jest przyczyna (raport).
+RAPORT.  Per bieg: dE (Ha, |E0|, meV), W_psi, W_chi, max |R|, sr. L - (l + 1/2), J_phi - n, J_r, STOP, czas startu skoku (pierwszy cykl z
+  dE < -0,1 |dE_kon|); serie G i M z wykladnikiem; R: skok wobec KRAMP; dE jako przesuw poziomu (wodor i Ps, meV i ueV).
+LIMITS.  MODE 0 (L3), plaszczyzna (L2), e 0,8 tylko, Gamma i KRAMP w trzech wartosciach; kanaly spinowe tylko w R; jedno W, C, MTOL; q 3000.
+UJAWNIENIE.  local903.cpp, runs/jobs903.py, runs/all.sh, ana903.py pisane po tym preregu; drzewo c39cc191.
+
+UZUPELNIENIE 1 (2026-12-01 16:11; po biegach, analiza out/ana903.txt wg ana903.py pisanego przed wynikami).
+CZASY.  44 biegi MODE 0, start 15:24:43, ALLDONE 16:11:14 (47 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste.
+ODSTEPSTWA.  (1) Naglowek preregu poprawiony 15:24 -> 15:23 (= mtime).  (2) H903b sprawdzone przed biegami: IDENT 3 / 3 (MODE 0 RCLK 1 MAS 1
+  CHIP 1 WDG 1; MODE 1 LL 1 SRET 1 SAVG 1 XRET 1 EFIX 1 CANON 1; MODE 0 RCLK 0 ze spinem MS 0,5); krotki bieg KRAMP 200 (TEND 400, bez
+  oceny): L 0,598 / 0,593 / 0,586 przy t 132 / 258 / 383 -- narastanie dziala.
+WERDYKTY (wg preregu; kanaly wodor Z / F = 0 / F = 1, Ps Z / p-Ps / o-Ps).
+  H903b  TAK.
+  H903e  TAK (max |R| 2,1e-8 Ha we wszystkich biegach bez STOP).
+  H903w  TAK (44 / 44 ze skokiem -- skok nadal praca psi; chi <= 7e-18 Ha).
+  H903g  NIE (GLOWNA G).  Gamma 5e-4 / 1e-3 / 2e-3 przy stalych sprzezeniach: wodor Z n 1 STOP (spadek t 4981) / -11,50 / -17,08 meV; Ps Z n 1
+         STOP (t 3403) / -10,73 / -16,91 meV; wodor Z n 2 +0,159 / -1,070 / -0,968 meV; Ps Z n 2 +2,539 / -0,358 / -0,721 meV.  W n 1 skok
+         ROSNIE przy krotszej pamieci (Gamma 2e-3) -- odwrotnie niz hipoteza opoznienia pola; przy Gamma 5e-4 (pole x 2) spadek na centrum.
+  H903m  NIE.  Skalowanie modelu (KAPPA ~ Gamma^2): wodor Z n 1 -6,28 / -11,50 / -21,37 meV (a +0,88), n 2 -0,723 / -1,070 / -0,706 (a -0,02);
+         Ps Z n 1 -5,78 / -10,73 / STOP (t 2260); Ps Z n 2 -0,534 / -0,358 / +4,47 meV (a +1,53).
+  H903r  NIE (GLOWNA R).  Narastanie chi nie zmienia skoku: dE(KRAMP 8000) / dE(KRAMP 0) = 0,995-1,004 we wszystkich 12 seriach; wodor Z n 1
+         -11,50 / -11,46 / -11,45 meV (KRAMP 0 / 2000 / 8000), F=0 -9,996 / -9,952, F=1 -9,984 / -9,937; n 2 Z -1,070 / -1,071 / -1,070, F=0
+         -1,050 / -1,050, F=1 -1,050 / -1,050; Ps Z i p-Ps n 1 -10,73 / -10,74 / -10,77, o-Ps -9,561 / -9,602; n 2 Z i p-Ps -0,358 / -0,357 /
+         -0,358, o-Ps -0,343 / -0,343.  Wychwyt pozniej (t_skok wodor n 1 1612 / 2561 / 4679), skok ten sam.
+  H903l  TAK (12 / 12: sr. L po narastaniu = bez narastania do 1e-4: wodor 0,4970-0,4971 / 1,4774, Ps 0,4948 / 1,4542).
+LINIE.  Nie wyznaczane (diagnostyka); skok -10 do -21 meV w n 1.
+POST HOC (po wynikach, nie reguly).
+  (a) Skok jest funkcja stanu koncowego, nie drogi: ten sam przy trzykrotnie innym czasie wejscia chi (do 0,5 %), a zalezny od koncowej sily
+      chi (q 300 / 3000 w 902: wodor n 1 -4,08 / -11,45 meV) i od Gamma (ktora zmienia ksztalt i sile pola).  Ani pamiec pola, ani tempo.
+  (b) Kandydat (niesprawdzony): sila chi (prostopadla do v, typu magnetycznego) zmienia relacje miedzy energia a dzialaniem na obieg; blokada psi
+      trzyma faze zegara S3 (Sum p.v), wiec po wlaczeniu chi przestawia energie tak, by zegar znow pasowal -- nowa rownowaga E(chi).  Zgodne z
+      902 (c): bez psi J_phi - n przesuwa sie przy stalej energii.
+  (c) Biegi bez skoku ujemnego (dE > 0): wodor n 2 Gamma 5e-4 (+0,16 meV, sr L 1,471), Ps n 2 Gamma 5e-4 (+2,54 meV), Ps n 2 M Gamma 2e-3
+      (+4,47 meV, sr L 1,435, J - n +1,8e-3).
+DECYZJA (wg preregu: g NIE i r NIE -> ani pamiec pola, ani tempo wejscia chi).  Skok to przestawienie rownowagi blokady psi przy wlaczonej sile chi
+  (funkcja stanu).  Narastanie KAPR nie jest srodkiem zaradczym.  Dla autora: (1) zmierzyc dzialanie na obieg (katowy i radialny) i energie przy
+  stalej sile chi bez psi (czy E(J) przesuwa sie o skok), (2) sila psi bez mocy, (3) inny ksztalt sily chi (np. tylko moment, bez zmiany
+  zegara S3).

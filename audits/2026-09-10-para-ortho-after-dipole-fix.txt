@@ -14112,3 +14112,15 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      -- tempo, nie dL; kandydat: pamiec pola psi 1 / Gamma.  Odstep L od l + 1/2 wlasnoscia chi (ten sam bez psi).  Czesc przesuwu J_phi 901
      to pomiar dzialania na obieg katowy przy sile chi.
 902d. DECYZJA.  Zrodlo ustalone: praca blokady psi wyzwolona wychwytem L.  Dalej (autor): skan Gamma / adiabatyczne KAPR, psi bez mocy, pomiar J.
+
+903. Skok energii w L1: skan Gamma i narastanie chi (data audits/data/section-903/; local903 = local902 + KRAMP, sila chi x min(1, t / KRAMP); MODE 0,
+     CHIP 1, WDG 1, silnik nietkniety).  Polecenie autora: "skan Gamma i adiabatyczne KAPR".  44 biegi: G Gamma 5e-4 / 1e-3 / 2e-3 sprzezenia stale
+     (12), M KAPPA ~ Gamma^2 (8), R KRAMP 0 / 2000 / 8000 (24); e 0,8, n 1, 2.
+903a. WERDYKTY.  H903b TAK; H903e TAK (max |R| 2,1e-8); H903w TAK (44 / 44 skok = praca psi); H903g NIE (GLOWNA: n 1 skok rosnie przy krotszej
+     pamieci -- wodor Z -11,50 -> -17,08 meV, Ps Z -10,73 -> -16,91 meV; Gamma 5e-4 spadek); H903m NIE; H903r NIE (GLOWNA: KRAMP 8000 / 0 =
+     0,995-1,004 -- wodor Z / F=0 / F=1, Ps Z / p-Ps / o-Ps, n 1 i 2); H903l TAK (L wychwycone tak samo).
+903b. LINIE: nie wyznaczane (diagnostyka).
+903c. POST HOC.  Skok = funkcja stanu koncowego (sila chi na koncu: q, Gamma), nie drogi; kandydat: chi (typu magnetycznego) zmienia relacje
+     energia -- zegar S3, blokada psi przestawia energie do nowej rownowagi.
+903d. DECYZJA.  Ani pamiec pola, ani tempo; narastanie KAPR nie pomaga.  Dalej (autor): dzialanie i energia przy stalej chi bez psi, psi bez mocy,
+     inny ksztalt chi.

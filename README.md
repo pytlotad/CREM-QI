@@ -12676,6 +12676,28 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Skok energii nie zależy od drogi: ani pamięć pola, ani tempo (audyt 903)
+
+902 pokazał, że skok energii przy wychwycie L to praca pierwszej blokady (ψ). Wyglądało, że skok rośnie z siłą χ, więc hipoteza brzmiała:
+pole ψ „pamięta” orbitę przez ~1/Γ, a kiedy χ szybko zmienia jej kształt, siła z nieaktualnego pola wykonuje pracę. 903 sprawdza to na dwa
+sposoby. Po pierwsze zmienia Γ (czas pamięci pola) dwukrotnie w obie strony. Po drugie włącza siłę χ powoli — liniowo w ciągu 2000 albo
+8000 j.a. (nowy przełącznik KRAMP; przy KRAMP 0 program jest bajtowo taki jak w 902).
+
+Wynik (44 biegi, wg preregu): **hipoteza odrzucona w obu postaciach**.
+
+- Powolne włączanie χ opóźnia wychwyt L (w wodorze n = 1 z t ≈ 1600 do ≈ 4700 j.a.), ale skok zostaje taki sam do 0,5 % — w każdym
+  kanale: wodór bez spinu −11,50 / −11,45 meV, F = 0 −10,00 / −9,95, F = 1 −9,98 / −9,94; Ps bez spinu i p-Ps −10,73 / −10,77 meV,
+  o-Ps −9,56 / −9,60 meV (n = 1; dla n = 2 też bez zmian, ok. −1,05 meV w wodorze i −0,35 meV w Ps). L jest wychwytywane tak samo.
+- Krótsza pamięć pola (Γ 2·10⁻³) daje w n = 1 skok **większy** (wodór −17,1 meV, Ps −16,9 meV), a dłuższa (Γ 5·10⁻⁴) kończy się spadkiem
+  na centrum. To odwrotnie niż przewiduje hipoteza opóźnienia.
+- Bilans nadal zamyka się na pracy siły ψ we wszystkich 44 biegach.
+
+Co z tego wynika (po fakcie): skok jest **funkcją stanu końcowego** — zależy od tego, jak silna jest siła χ po wychwycie, a nie od tego, jak
+szybko do niego doszło. Kandydat, jeszcze niesprawdzony: siła χ, prostopadła do prędkości (jak siła magnetyczna), zmienia związek między
+energią orbity a tempem zegara fazy; pierwsza blokada trzyma ten zegar, więc przestawia energię do nowej równowagi. Powolne włączanie χ
+nie jest więc lekarstwem. Dalej, do decyzji autora: zmierzyć działanie i energię przy stałej sile χ bez ψ, siła ψ bez mocy, albo inny
+kształt siły χ. Dane: `audits/data/section-903/`.
+
 #### Skąd skok energii: pracę wykonuje pierwsza blokada, nie druga (audyt 902)
 
 W 901 energia orbity przy wychwycie L przez siłę χ skakała jednorazowo o około −11 meV, choć siła χ chwilowo nie ma mocy. 902 dodaje

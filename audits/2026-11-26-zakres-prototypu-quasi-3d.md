@@ -110,3 +110,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 901 | program bazowy MODE 1 = local901 ze zwrotami (XRET, SRET, SAVG); L1 z siłą χ bez mocy: L libruje wokół l + ½ bez wychwytu, 0 trafień w każdym kanale |
 | (pole lokalne) | 902 | skok energii w L1 = praca siły ψ (blokady J) wyzwolona wychwytem L przez χ; χ bez pracy |
 | (pole lokalne) | 903 | skok energii w L1 nie zależy od pamięci pola ani tempa wejścia χ — funkcja stanu końcowego |
+| (pole lokalne) | 904 | etap L2 quasi-3D: precesja spinu i płaszczyzny zgodna z BMT do 1,9·10⁻³ (wodór, Ps), wynik płaski bez zmian; |J| do 1,9·10⁻³ (moment siły ψ) |

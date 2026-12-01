@@ -12676,6 +12676,36 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Orbita w trzech wymiarach i spin jako wektor: precesja zgodna z BMT (audyt 904, etap L2)
+
+Do tej pory orbita leżała w stałej płaszczyźnie, a spin był tylko znakiem ±½ wzdłuż osi prostopadłej do niej: wchodził w fazę zegara, ale nie
+mógł się obrócić i nie działał na orbitę. 904 robi krok do trzech wymiarów (etap L2 planu), w wersji „quasi-3D”: ruch dalej liczy się
+w płaszczyźnie, ale ta płaszczyzna może się obracać razem z momentem pędu L, a pole ψ obraca się razem z nią. Spin jest teraz wektorem
+i obraca się według wzoru Bargmanna–Michela–Telegdiego (BMT) w polu elektrycznym i magnetycznym partnera. Orbita dostaje z powrotem siłę
+spin–orbita wynikającą z tego samego wzoru, więc całkowity moment pędu J = L + S jest zachowany. Wszystko to są nowe przełączniki
+(D3, SOF, TILT); bez nich program daje bajt w bajt to samo co wcześniej.
+
+Autor zdecydował, że L2 rusza mimo niezaliczonego L1: moment pędu L jest na razie brany z warunku startu, a warunek „wynik L1 bez zmian”
+zastępuje do czasu zaliczenia L1 warunek „płaskie wyniki bez zmian”.
+
+Wynik (38 biegów, MODE 0):
+
+- Przy spinie wzdłuż L i bez siły spinowej trójwymiarowy program daje wynik płaski **identyczny do ostatniej cyfry** w sześciu kanałach
+  (wodór bez spinu, F = 0, F = 1; Ps bez spinu, p-Ps, o-Ps).
+- Bez spinu płaszczyzna stoi — tu z samej konstrukcji, więc to sprawdzenie kodu, nie fizyki.
+- **Precesja zgodna z BMT**: przy spinie odchylonym od L o 30°, 60° albo 90° spin i płaszczyzna orbity obracają się wokół J z tempem
+  przewidzianym wzorem analitycznym k⟨r⁻³⟩|J| z dokładnością do 0,19 % (wodór i Ps, n = 1 i 2; np. wodór n = 1 przy 60°: 5,926·10⁻⁵
+  wobec 5,920·10⁻⁵ na jednostkę czasu). Kąt między spinem a płaszczyzną się nie zmienia. Bramka wymagała 1 %.
+- Z dwoma spinami: w o-Ps płaszczyzna i oba spiny obracają się razem, w p-Ps wkłady obu spinów się znoszą i płaszczyzna stoi.
+- Reguła dodatkowa — długość J zachowana do 10⁻³ — nie przeszła w 2 z 22 biegów (do 1,9·10⁻³). Po fakcie: kierunek J jest zachowany
+  (do 2,7·10⁻⁴ rad), a długość maleje razem z L, bo blokada fazy ψ lekko hamuje orbitę — to samo dzieje się bez spinu.
+- Spin ustawiony wzdłuż L z siłą spinową podnosi energię (wodór +685 µeV, o-Ps +510 µeV przy L = 0,8 wziętym z warunku startu) — znak taki
+  jak u Diraca dla L·S > 0, ok. 1,2 × średnia energia spin–orbita. To tylko test znaku: prawdziwy stan 1S ma L = 0, a struktura subtelna to
+  etap L4.
+
+Bramki L2 są spełnione; formalnie etap nie przeszedł przez regułę dodatkową o długości J. Decyzja należy do autora: przyjąć L2 z tym
+zastrzeżeniem albo sprawdzić w osobnym teście, że utrata |J| maleje razem z siłą blokady. Dane: `audits/data/section-904/`.
+
 #### Skok energii nie zależy od drogi: ani pamięć pola, ani tempo (audyt 903)
 
 902 pokazał, że skok energii przy wychwycie L to praca pierwszej blokady (ψ). Wyglądało, że skok rośnie z siłą χ, więc hipoteza brzmiała:

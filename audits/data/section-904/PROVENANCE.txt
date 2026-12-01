@@ -1,0 +1,11 @@
+AUDYT 904 -- PROVENANCE
+Drzewo bazowe: 791c4d8c (audyt 903).  Silnik nietkniety.  Program local904.cpp = ../section-903/local903.cpp + przelaczniki D3, SOF, TILT (MODE 0,
+  quasi-3D: stan plaski w bazie plaszczyzny orbity (e1, e2, n) calkowanej RK4, spiny wektorami 3D z pelnym BMT, zegar -= sum S . Omega; SOF 1:
+  sila spin-orbita z H_SO = sum k_i L . S_i / r^3 w wiodacym rzedzie, obrot plaszczyzny omega_perp = (K - K_n n) / r^3; TILT: kat spinu do n;
+  naglowek "# 904", kolumny "nx ny nz S1x S1y S1z S2x S2y S2z Ln EH r3m"); D3 0 = local903 (sprawdzone bajtowo, 3 konfiguracje).
+Pliki: prereg904.txt (16:20, UZUPELNIENIE 1 16:54), local904.cpp, runs/jobs904.py (38 biegow MODE 0, e 0,6: P D3 0 / D3 1 SOF 0, 6 kanalow, TEND 1e4 (12);
+  Z bez spinu (4); S jeden spin, kat 30 / 60 / 90, n 1, 2 (12); F dwa spiny kat 60 (4); T kat 0 z sila, 6 kanalow (6); TEND 3e4), runs/all.sh
+  (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana904.py (reguly, pisany przed wynikami; poprawka parsowania nazw po pierwszym
+  uruchomieniu), ana904_posthoc.py (po wynikach: rozklad dJ).
+Biegi: 16:23:07 - 16:53:11, wyniki w runs/runs904.tar.xz (out/runs: *.txt, *.err); analiza out/ana904.txt, out/ana904_posthoc.txt, log out/runs904.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s904 (usuniete).

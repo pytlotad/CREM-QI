@@ -1,0 +1,98 @@
+AUDYT 904 -- ETAP L2 (QUASI-3D): PLASZCZYZNA ORBITY PROSTOPADLA DO L, POLE W PLASZCZYZNIE OBRACAJACEJ SIE Z L, SPIN JAKO WEKTOR (BMT)
+Z PELNYM SPRZEZENIEM SPIN-ORBITA (PROGRAM local904.cpp = ../section-903/local903.cpp + D3 / SOF / TILT; MODE 0; SILNIK NIETKNIETY).
+PREREG 2026-12-01 16:20 (przed kodem, skryptami i biegami).  Polecenie autora: "A moze to: L2 quasi-3D -- plaszczyzna orbity prostopadla do L,
+spin jako wektor; bramka: plaszczyzna stala bez spinu; precesja zgodna z BMT do 1 %".  Decyzje autora (AskUserQuestion 2026-12-01):
+"L2 z L importowanym", "Pelne sprzezenie spin-orbita", "MODE 0".
+JUZ PRZED PREREGIEM (ujawnione):
+  - Dokument zakresu (2026-11-30) decyzja (d): nastepny etap dopiero po zaliczeniu poprzedniego; L1 niezaliczony (897-903).  Autor zmienia (d):
+    L2 rusza rownolegle z L importowanym (warunek startu).  Bramka L2 (iii) "wynik L1 bez zmian" zastapiona do czasu zaliczenia L1 przez (iii'):
+    "plaskie wyniki L0 bez zmian" (D3 1 bez spinu albo ze spinem wzdluz L i bez sily spinowej = program plaski).
+  - Dzis (local871-903) spin to znak MS = +-1/2 wzdluz z: wchodzi tylko w faze zegara (-MS Omega_z, Thomas-BMT z chwilowego pola Coulomba
+    i Biota-Savarta partnera, 877); na orbite nie dziala zadna sila spinowa.  Czastka 1: ladunek +1 (jadro / pozyton), czastka 2: -1.
+  - Rachunek przed kodem (wiodacy rzad v^2 / c^2, srodek masy, MODE 0): BMT spinu i w polu partnera (E Coulomba, B Biota-Savarta) daje
+    Omega_i = k_i L / r^3, k_i = [(g_i - 1) / (2 m_i^2) + g_i / (2 m_1 m_2)] / c^2, L = r x p (p pedu wzglednego).  To odpowiada hamiltonianowi
+    H_SO = sum_i k_i (L . S_i) / r^3 (dS_i/dt = Omega_i x S_i).  Rownania (K = sum k_i S_i): dr/dt = p / mu + (K x r) / r^3,
+    dp/dt = -r / r^3 + 3 r (L . K) / r^5 + (K x p) / r^3, dL/dt = (K x L) / r^3; J = L + S_1 + S_2 zachowane.  Ruch = ruch plaski w ukladzie
+    obracajacym sie z omega = K / r^3; skladowa omega wzdluz n = L / |L| daje czlony w plaszczyznie, skladowa prostopadla obraca plaszczyzne.
+  - Jeden spin s: S i L precesuja wokol J z tempem Omega_A = k_s <r^-3> |J|, <r^-3> = mu^3 / (n^3 L^3) (Kepler, srednia po czasie).
+    Wodor n 1 e 0,6 (L 0,8), spin elektronu, kat 60 st: Omega_A ~ 5,9e-5 / j.a.; Ps n 1 ~ 2e-5 / j.a.; n 2 ~ 1e-6 (wodor).
+KONSTRUKCJA (quasi-3D).  local904 = local903 + D3, SOF, TILT.  D3 1 (MODE 0): stan plaski (x1, x2, p1, p2) liczony we wspolrzednych plaszczyzny
+  orbity (baza e1, e2, normalna n, trzymane w stanie i calkowane RK4: de/dt = omega_perp x e, omega_perp = (K - (K . n) n) / r^3, przy SOF 0
+  omega_perp = 0); pole psi (i chi) w tych wspolrzednych, wiec obraca sie z plaszczyzna.  Spiny S_1, S_2 wektory 3D (|S_i| = |MS_i|), poczatkowo
+  S_i = MS_i (sin TILT, 0, cos TILT) przy n = z; dS_i/dt = Omega_i x S_i, Omega_i z pelnego wzoru BMT (jak 877: (g/2 - 1 + 1/gamma) B,
+  (g/2 - gamma/(gamma+1)) beta x E) z wektorow 3D (r i predkosci inercjalne = predkosci w plaszczyznie + omega_perp x x_i).  Zegar:
+  dphi -= S_1 . Omega_1 + S_2 . Omega_2 (przy S wzdluz z = dawne MS Omega_z).  SOF 1: sila spin-orbita z H_SO (wiodacy rzad, k_i jak wyzej):
+  w plaszczyznie predkosci u_2 += (M1 / MT) w, u_1 -= (M2 / MT) w, w = (K_n / r^3) n x r, i pedy dp_2 += F, dp_1 -= F,
+  F = 3 r L_n K_n / r^5 + (K_n / r^3) n x p; obrot plaszczyzny omega_perp.  Po kazdym kroku: baza ortonormalizowana (Gram-Schmidt), |S_i|
+  przywracane (ujawnione).  Wydruk (D3 1): naglowek "# 904 D3 SOF TILT k1 k2"; kolumny n(3) S1(3) S2(3) L_n EH r3m (EH = E + H_SO z pedow
+  kanonicznych; r3m = srednia 1 / r^3 w cyklu).  D3 0 -> wydruk identyczny bajtowo z local903.  Plaszczyzna bez spinu (K = 0) stala Z KONSTRUKCJI
+  (omega_perp = 0) -- bramka (i) w quasi-3D jest sprawdzeniem kodu, nie fizyki (ujawnione).
+BIEGI (MODE 0, ustawienia jak 901-903 bez zegara radialnego: S3 CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, KAPPA domyslne -0,2 Gamma^2 / mu
+  (k 1), RCLK 0, wodor W 2,0, Ps W 4,0, W / DX 5, RCUT 0,05 / 0,1, starty z peryapsis; L importowane z warunku startu; xargs -P 3,
+  ulimit -v 2500000, LC_ALL=C).  Kanaly: wodor Z (bez spinu), F = 0 (MS1 -1/2, MS2 +1/2), F = 1 (+1/2, +1/2); Ps Z, p-Ps, o-Ps (jak 901);
+  "jeden spin" (wodor: tylko elektron MS2 1/2; Ps: tylko czastka 2 MS2 1/2) -- kanal testowy BMT.
+  P (plaskie, bramka iii'): D3 1 SOF 0 TILT 0 i D3 0, 6 kanalow, n 1 e 0,6, TEND 1e4 (12).
+  Z (bez spinu, bramka i): D3 1 SOF 1, wodor Z i Ps Z, n 1, 2, e 0,6, TEND 3e4 (4).
+  S (GLOWNE, bramka ii): D3 1 SOF 1, jeden spin, wodor i Ps, n 1, 2, e 0,6, TILT 30 / 60 / 90, TEND 3e4 (12).
+  F (dwa spiny): D3 1 SOF 1 TILT 60, wodor F = 0, F = 1, p-Ps, o-Ps, n 1, e 0,6, TEND 3e4 (4).
+  T (spin wzdluz L z sila): D3 1 SOF 1 TILT 0, 6 kanalow, n 1, e 0,6, TEND 3e4 (6).                                       Razem 38.
+DEFINICJE.  J(t) = L_n n + S_1 + S_2; J^ = kierunek sredniej J.  Kat precesji wektora X (S_s albo n) wokol J^: atan2 skladowych X prostopadlych
+  do J^ w stalej bazie; rozwiniety; tempo Omega_X = nachylenie prostej (najmniejsze kwadraty) po wszystkich cyklach.  Omega_A = k_s <r^-3>_K |J(0)|,
+  <r^-3>_K = mu^3 / (N0^3 L0^3), L0 = N0 sqrt(1 - E0^2); raport tez z <r^-3> zmierzonym (srednia r3m).
+REGULY (osobno wodor i Ps; kanaly wodor Z / F = 0 / F = 1, Ps Z / p-Ps / o-Ps, jeden spin).
+ H904b  D3 0 = local903 bajtowo 3 / 3 (MODE 0 RCLK 1 MAS 1 CHIP 1 WDG 1 KRAMP; MODE 1 LL 1 SRET 1 SAVG 1 XRET 1 EFIX 1 CANON 1; MODE 0 ze spinem).
+        Przewidywanie: TAK.
+ H904p (bramka iii')  P: D3 1 SOF 0 TILT 0 wobec D3 0 -- kolumny 1-13 identyczne lub max wzgledna roznica <= 1e-10, 6 / 6 kanalow.  Przewidywanie: TAK.
+ H904i (bramka i)  Z: bez spinu |n - z| <= 1e-6 rad na obieg (max po biegu / liczba cykli) i |n - z| <= 1e-6 na koncu, 4 / 4.  Przewidywanie: TAK
+        (z konstrukcji).
+ H904ii (GLOWNA, bramka ii)  S: w kazdym biegu bez STOP |Omega_S / Omega_A - 1| <= 0,01 i |Omega_n / Omega_A - 1| <= 0,01; 12 / 12 (wodor 6, Ps 6).
+        Przewidywanie: TAK (n 2: precesja ~0,05 rad w biegu -- dokladnosc pomiaru niepewna).
+ H904j  S, F, T: |J(t) - J(0)| / |J(0)| <= 1e-3 przez caly bieg.  Przewidywanie: TAK (precesja z pelnego BMT, sila z wiodacego rzedu: roznica
+        O(v^2 / c^2) wzgledem sprzezenia).
+ H904f  F: raport (tempa precesji S_1, S_2, n; brak prostego wzoru dla dwoch spinow); regula: J jak H904j.
+ T (raport): przesuniecie energii EH wobec biegu bez spinu i wobec <H_SO>_K = sum k_i L0 MS_i <r^-3>_K (podglad struktury subtelnej w MODE 0;
+        bez reguly).
+DECYZJA.  b, p, i, ii, j TAK -> bramka L2 zaliczona przy L importowanym (iii' zamiast iii); quasi-3D ze spinem wektorowym i sprzezeniem spin-orbita
+  do dalszych etapow (L3-L5 z L importowanym, L1 rownolegle).  ii NIE -> raport (gdzie: tempo S czy plaszczyzny; wodor czy Ps; n).
+RAPORT.  Per bieg: Omega_S, Omega_n, Omega_A (Kepler i zmierzone <r^-3>), ilorazy, |dJ| / |J|, kat S-L poczatkowy i koncowy, EH, J_phi - n, STOP;
+  T: przesuniecie poziomu w MHz, nm (wzgledem linii nie wyznaczane), eV i ueV.
+LIMITS.  MODE 0 (L3); quasi-3D (pole tylko w plaszczyznie orbity; pelne pole 3D poza zakresem); L importowane; sila spin-orbita w wiodacym rzedzie,
+  precesja z pelnego BMT; bez spinu jadra w kanale "jeden spin"; e 0,6 tylko; jedno W, Gamma, C.
+UJAWNIENIE.  local904.cpp, runs/jobs904.py, runs/all.sh, ana904.py pisane po tym preregu; drzewo 791c4d8c.
+
+UZUPELNIENIE 1 (2026-12-01 16:54; po biegach, analiza out/ana904.txt wg ana904.py pisanego przed wynikami; POST HOC out/ana904_posthoc.txt).
+CZASY.  38 biegow MODE 0, start 16:23:07, ALLDONE 16:53:11 (30 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP.
+ODSTEPSTWA.  (1) Naglowek preregu 16:20 = mtime (bez poprawki).  (2) H904b sprawdzone przed biegami: IDENT 3 / 3 (MODE 0 RCLK 1 MAS 1
+  CHIP 1 WDG 1 KRAMP 200; MODE 1 LL 1 SRET 1 SAVG 1 XRET 1 EFIX 1 CANON 1; MODE 0 ze spinem MS 0,5 / 0,5 Ps); D3 1 SOF 0 TILT 0 (wodor F=0,
+  TEND 1000) = D3 0 w kolumnach 1-13 do 0.  (3) Bieg dymny (wodor jeden spin, n 1 e 0,6, kat 60, TEND 3000, bez oceny): Omega_S 5,9199e-5,
+  Omega_n 5,9200e-5, Omega_A 5,9200e-5, |dJ| / |J| 1,4e-4; 15 s / 3000 j.a.  (4) ana904.py: blad parsowania nazw ramienia Z (4 czlony nazwy)
+  poprawiony po pierwszym uruchomieniu (par = '' gdy brak piatego czlonu) -- reguly i progi bez zmian.  (5) Sila psi (blokada J) dziala na L
+  takze w 3D; L_n nie jest stale (POST HOC).
+WERDYKTY (wg preregu).
+  H904b   TAK.
+  H904p   TAK (bramka iii'): D3 1 SOF 0 TILT 0 = D3 0 do 0 (kolumny 1-13, wszystkie cykle) -- wodor Z / F=0 / F=1, Ps Z / p-Ps / o-Ps (6 / 6).
+  H904i   TAK (bramka i, z konstrukcji): bez spinu |n - z| = 0 w 4 / 4 (wodor Z n 1, 2; Ps Z n 1, 2).
+  H904ii  TAK (GLOWNA, bramka ii): 12 / 12, |Omega / Omega_A - 1| <= 1,9e-3 dla spinu i plaszczyzny:
+          wodor n 1 kat 30 / 60 / 90: S +1,85e-3 / +1,08e-3 / +1,1e-4, n +1,87e-3 / +1,10e-3 / +1,4e-4 (Omega_A 6,558e-5 / 5,920e-5 / 4,917e-5 /j.a.);
+          wodor n 2: S +3,5e-4 / +3,2e-4 / +2,8e-4, n +3,6e-4 / +3,3e-4 / +2,9e-4 (Omega_A 1,668e-6 / 1,547e-6 / 1,365e-6, precesja 0,04-0,05 rad);
+          Ps n 1: S +9,4e-4 / +6,3e-4 / +2,0e-4, n +9,5e-4 / +6,4e-4 / +2,1e-4 (Omega_A 2,459e-5 / 2,220e-5 / 1,844e-5);
+          Ps n 2: S +7,0e-4 / +6,7e-4 / +6,3e-4, n +7,1e-4 / +6,8e-4 / +6,4e-4 (Omega_A 6,25e-7 / 5,80e-7 / 5,12e-7).  Kat S-n staly (30 / 60 / 90 st).
+  H904j   NIE: 20 / 22 (S, F, T) w 1e-3; ZLE wodor jeden spin n 1 kat 30 (1,04e-3) i wodor F=0 kat 0 z sila (T, 1,87e-3).  F: wodor F=0 9,7e-4,
+          F=1 5,0e-4, o-Ps 4,4e-4, p-Ps 1,8e-4; T: wodor Z 1,2e-4, F=1 8,4e-4, Ps Z 1,8e-4, p-Ps 1,8e-4, o-Ps 7,2e-4.
+  H904f   raport (dwa spiny, kat 60, n 1): wodor F=0 Omega_n 2,825e-5, S_e 4,195e-5, S_p 1,08e-7; F=1 Omega_n 4,300e-5, S_e 6,675e-5, S_p 2,11e-7;
+          o-Ps Omega_n = Omega_S1 = Omega_S2 = 3,056e-5 (k <r^-3> |J| 3,053e-5, +1,0e-3); p-Ps: S_1 = -S_2, K = 0 -- plaszczyzna stoi, spiny
+          1,564e-5 (= k <r^-3> |J| 1,563e-5).
+LINIE.  Nie wyznaczane (L importowane; struktura subtelna to L4).  T (raport, MODE 0, L 0,8 importowane, spin wzdluz L z sila): przesuniecie EH
+  wobec Z: wodor F=0 +2,518e-5 Ha = +165 655 MHz = +685,1 ueV, F=1 +2,532e-5 Ha = +166 627 MHz = +689,1 ueV (<H_SO>_K +565,6 / +569,1 ueV,
+  iloraz 1,21); p-Ps 0 (K = 0); o-Ps +1,874e-5 Ha = +123 274 MHz = +509,8 ueV (<H_SO>_K +425,4 ueV, 1,20).  Fizycznie 1S ma L = 0 -- liczby
+  dotycza orbity L 0,8, tylko jako test znaku i rzedu (znak dodatni dla spinu wzdluz L, jak L.S > 0 u Diraca).
+POST HOC (po wynikach, nie reguly).
+  (a) Niezachowanie J to dlugosc, nie kierunek: kierunek J zachowany do <= 2,7e-4 rad we wszystkich biegach (przy kacie 0 dokladnie);
+      |J| maleje monotonicznie razem z L_n (wodor n 1 0,8 -> 0,7985-0,7999) -- moment sily psi na orbicie, obecny tez bez spinu (Z: 1,2e-4
+      wodor, 1,8e-4 Ps, 5,2e-4 Ps n 2) i wiekszy, gdy sila spin-orbita zmienia ksztalt orbity (T wodor F=0 1,9e-3).
+  (b) Odchylka temp precesji rosnie przy malym kacie (wodor n 1 1,9e-3 przy 30 st) razem ze zmiana L_n (|J| maleje w biegu, tempo ~ |J|).
+  (c) Przesuniecie T przekracza <H_SO>_K o ~20 % w obu ukladach -- blokada psi trzyma zegar (z czlonem -S . Omega), nie energie.
+DECYZJA (wg preregu: b, p, i, ii TAK, j NIE).  Bramki L2 (i), (ii), (iii') spelnione: plaszczyzna bez spinu stala, precesja spinu i plaszczyzny
+  zgodna z BMT do 1,9e-3 (wodor i Ps, n 1 i 2, trzy katy), plaski wynik L0 bez zmian (do 0).  Regula dodatkowa H904j NIE (|J| do 1,9e-3) --
+  wg regul decyzyjnych preregu L2 nie jest formalnie zaliczony; POST HOC wskazuje moment sily psi na L, nie sprzezenie spinowe.  Dla autora:
+  przyjac L2 z zastrzezeniem (j) albo powtorzyc j przy kappa -> 0 (k 0,5 / 0,25) jako prerejestrowany test, ze |dJ| ~ kappa.

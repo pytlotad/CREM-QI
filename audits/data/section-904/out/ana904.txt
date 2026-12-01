@@ -1,0 +1,54 @@
+=== H904p (bramka iii'): D3 1 SOF 0 TILT 0 wobec D3 0, kolumny 1-13, max wzgledna roznica <= 1e-10 ===
+  H Z  : cykle 1589 / 1589, max wzgl. roznica 0.00e+00 T
+  H F0 : cykle 1589 / 1589, max wzgl. roznica 0.00e+00 T
+  H F1 : cykle 1589 / 1589, max wzgl. roznica 0.00e+00 T
+  P Z  : cykle 794 / 794, max wzgl. roznica 0.00e+00 T
+  P pPs: cykle 794 / 794, max wzgl. roznica 0.00e+00 T
+  P oPs: cykle 794 / 794, max wzgl. roznica 0.00e+00 T
+H904p: TAK
+=== H904i (bramka i): bez spinu |n - z| <= 1e-6 na obieg i na koncu ===
+  Z_H_Z_n1: max |n - z| 0.00e+00, na obieg 0.00e+00, cykle 4771  T
+  Z_H_Z_n2: max |n - z| 0.00e+00, na obieg 0.00e+00, cykle 595  T
+  Z_P_Z_n1: max |n - z| 0.00e+00, na obieg 0.00e+00, cykle 2386  T
+  Z_P_Z_n2: max |n - z| 0.00e+00, na obieg 0.00e+00, cykle 297  T
+H904i: TAK
+=== H904ii (GLOWNA, bramka ii): jeden spin, |Omega_S / Omega_A - 1| <= 0,01 i |Omega_n / Omega_A - 1| <= 0,01 ===
+  H n1 kat 30: Omega_A 6.557581e-05 (z <r^-3> zmierz. 6.573345e-05), Omega_S 6.569710e-05 (+1.85e-03), Omega_n 6.569835e-05 (+1.87e-03), precesja w biegu 1.971 rad, |dJ|/|J| 1.0e-03, kat S-n 30.00 -> 30.00 st T
+  H n1 kat 60: Omega_A 5.920014e-05 (z <r^-3> zmierz. 5.928590e-05), Omega_S 5.926409e-05 (+1.08e-03), Omega_n 5.926543e-05 (+1.10e-03), precesja w biegu 1.778 rad, |dJ|/|J| 6.9e-04, kat S-n 60.00 -> 60.00 st T
+  H n1 kat 90: Omega_A 4.917257e-05 (z <r^-3> zmierz. 4.918201e-05), Omega_S 4.917786e-05 (+1.08e-04), Omega_n 4.917938e-05 (+1.39e-04), precesja w biegu 1.475 rad, |dJ|/|J| 1.0e-04, kat S-n 90.00 -> 90.00 st T
+  H n2 kat 30: Omega_A 1.668196e-06 (z <r^-3> zmierz. 1.668988e-06), Omega_S 1.668780e-06 (+3.50e-04), Omega_n 1.668797e-06 (+3.61e-04), precesja w biegu 0.050 rad, |dJ|/|J| 2.4e-04, kat S-n 30.00 -> 30.00 st T
+  H n2 kat 60: Omega_A 1.547396e-06 (z <r^-3> zmierz. 1.548083e-06), Omega_S 1.547892e-06 (+3.21e-04), Omega_n 1.547909e-06 (+3.31e-04), precesja w biegu 0.046 rad, |dJ|/|J| 2.4e-04, kat S-n 60.00 -> 60.00 st T
+  H n2 kat 90: Omega_A 1.365215e-06 (z <r^-3> zmierz. 1.365765e-06), Omega_S 1.365597e-06 (+2.80e-04), Omega_n 1.365612e-06 (+2.91e-04), precesja w biegu 0.041 rad, |dJ|/|J| 2.4e-04, kat S-n 90.00 -> 90.00 st T
+  P n1 kat 30: Omega_A 2.458538e-05 (z <r^-3> zmierz. 2.461483e-05), Omega_S 2.460847e-05 (+9.39e-04), Omega_n 2.460879e-05 (+9.52e-04), precesja w biegu 0.738 rad, |dJ|/|J| 4.9e-04, kat S-n 30.00 -> 30.00 st T
+  P n1 kat 60: Omega_A 2.219505e-05 (z <r^-3> zmierz. 2.221315e-05), Omega_S 2.220895e-05 (+6.27e-04), Omega_n 2.220926e-05 (+6.41e-04), precesja w biegu 0.666 rad, |dJ|/|J| 3.6e-04, kat S-n 60.00 -> 60.00 st T
+  P n1 kat 90: Omega_A 1.843555e-05 (z <r^-3> zmierz. 1.844072e-05), Omega_S 1.843921e-05 (+1.98e-04), Omega_n 1.843949e-05 (+2.13e-04), precesja w biegu 0.553 rad, |dJ|/|J| 1.5e-04, kat S-n 90.00 -> 90.00 st T
+  P n2 kat 30: Omega_A 6.254323e-07 (z <r^-3> zmierz. 6.260025e-07), Omega_S 6.258694e-07 (+6.99e-04), Omega_n 6.258743e-07 (+7.07e-04), precesja w biegu 0.019 rad, |dJ|/|J| 4.4e-04, kat S-n 30.00 -> 30.00 st T
+  P n2 kat 60: Omega_A 5.801426e-07 (z <r^-3> zmierz. 5.806617e-07), Omega_S 5.805339e-07 (+6.74e-04), Omega_n 5.805385e-07 (+6.82e-04), precesja w biegu 0.017 rad, |dJ|/|J| 4.6e-04, kat S-n 60.00 -> 60.00 st T
+  P n2 kat 90: Omega_A 5.118401e-07 (z <r^-3> zmierz. 5.122862e-07), Omega_S 5.121648e-07 (+6.34e-04), Omega_n 5.121690e-07 (+6.42e-04), precesja w biegu 0.015 rad, |dJ|/|J| 5.0e-04, kat S-n 90.00 -> 90.00 st T
+H904ii: TAK
+=== H904j: |J(t) - J(0)| / |J(0)| <= 1e-3 (S, F, T) ===
+  F_H_F0_n1_t60: |dJ|/|J| 9.74e-04 T
+  F_H_F1_n1_t60: |dJ|/|J| 5.02e-04 T
+  F_P_oPs_n1_t60: |dJ|/|J| 4.40e-04 T
+  F_P_pPs_n1_t60: |dJ|/|J| 1.81e-04 T
+  S_H_S1_n1_t30: |dJ|/|J| 1.04e-03 N
+  T_H_F0_n1_t0: |dJ|/|J| 1.87e-03 N
+  T_H_F1_n1_t0: |dJ|/|J| 8.36e-04 T
+  T_H_Z_n1_t0: |dJ|/|J| 1.22e-04 T
+  T_P_Z_n1_t0: |dJ|/|J| 1.81e-04 T
+  T_P_oPs_n1_t0: |dJ|/|J| 7.22e-04 T
+  T_P_pPs_n1_t0: |dJ|/|J| 1.81e-04 T
+  S: max |dJ|/|J| 1.04e-03
+H904j: NIE
+=== H904f: dwa spiny (kat 60, n 1) -- raport temp precesji wokol J ===
+  F_H_F0_n1_t60: Omega_n +2.825012e-05, Omega_S1 +1.081986e-07, Omega_S2 +4.194530e-05; k1 <r^-3> |J| 1.265e-07, k2 <r^-3> |J| 4.170e-05; |J| 0.8000, |dJ|/|J| 9.7e-04
+  F_H_F1_n1_t60: Omega_n +4.299539e-05, Omega_S1 +2.113935e-07, Omega_S2 +6.674919e-05; k1 <r^-3> |J| 2.469e-07, k2 <r^-3> |J| 8.142e-05; |J| 1.5620, |dJ|/|J| 5.0e-04
+  F_P_oPs_n1_t60: Omega_n +3.056058e-05, Omega_S1 +3.056022e-05, Omega_S2 +3.056022e-05; k1 <r^-3> |J| 3.053e-05, k2 <r^-3> |J| 3.053e-05; |J| 1.5620, |dJ|/|J| 4.4e-04
+  F_P_pPs_n1_t60: Omega_n +nan, Omega_S1 +1.563603e-05, Omega_S2 +1.563603e-05; k1 <r^-3> |J| 1.563e-05, k2 <r^-3> |J| 1.563e-05; |J| 0.8000, |dJ|/|J| 1.8e-04
+=== RAPORT T: spin wzdluz L z sila (SOF 1, kat 0): przesuniecie energii EH wobec kanalu Z (srednie ostatnich 20 % cykli) i <H_SO>_K ===
+  H F0 : dEH +2.517680e-05 Ha = +165655.41 MHz = +685.096 ueV; <H_SO>_K +2.078589e-05 Ha = +136764.58 MHz = +565.613 ueV; dJ_tot +4.32e-06; E (bez H_SO) kanal - Z -1.430e-04
+  H F1 : dEH +2.532445e-05 Ha = +166626.88 MHz = +689.113 ueV; <H_SO>_K +2.091236e-05 Ha = +137596.74 MHz = +569.054 ueV; dJ_tot +4.34e-06; E (bez H_SO) kanal - Z -1.439e-04
+  P pPs: dEH +0.000000e+00 Ha = +0.00 MHz = +0.000 ueV; <H_SO>_K +0.000000e+00 Ha = +0.00 MHz = +0.000 ueV; dJ_tot +0.00e+00; E (bez H_SO) kanal - Z +0.000e+00
+  P oPs: dEH +1.873557e-05 Ha = +123274.16 MHz = +509.821 ueV; <H_SO>_K +1.563332e-05 Ha = +102862.29 MHz = +425.404 ueV; dJ_tot +6.12e-06; E (bez H_SO) kanal - Z -1.076e-04
+=== wszystkie biegi: STOP ===
+  biegi 38, STOP 0

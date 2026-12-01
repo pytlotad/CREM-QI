@@ -1,0 +1,84 @@
+AUDYT 902 -- ZRODLO SKOKU ENERGII PRZY WYCHWYCIE L W ETAPIE L1 (SILA chi BEZ MOCY): BILANS PRACY SIL psi I chi
+(PROGRAM local902.cpp = ../section-901/local901.cpp + WDG; MODE 0; SILNIK NIETKNIETY).
+PREREG 2026-12-01 14:52 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 902: zrodlo skoku energii".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 901 (CHIP 1: sila chi rzutowana prostopadle do v_rel, q 3000): energia Keplera skacze raz przy wychwycie i potem stoi -- wodor n 1 e 0,6-0,9
+    dE/|E| -8,4e-4 (Z), -7,3e-4 (F=0, F=1), n 2 -3,2e-4; Ps n 1 -1,6e-3 (Z, p-Ps), -1,4e-3 (o-Ps), n 2 -2,1e-4; q 300 wodor n 1 -3,0e-4,
+    Ps n 1 -5,9e-4; e 0,3 i e 0,1 (bez wychwytu) ~1e-6.  Krok H 0,005 / 0,0025 / 0,00125: -4,324e-4 / -4,319e-4 / -4,315e-4 (t 8000).
+  - KOREKTA 901 POST HOC (c): wniosek "niezalezny od k -- nie sila psi" jest nieuprawniony.  W ramieniu E 901 KAPR = 3000 x KAPPA, wiec k
+    skalowalo OBIE sily (psi i chi) naraz; niezaleznosc od k mowi tylko, ze skok nie zalezy od wspolnej skali sprzezen.  Sila psi
+    (KAPPA grad Re[psi e^{-i phi}]) NIE jest rzutowana i moze wykonywac prace.
+  - Kod local901: moc na ruchu wzglednym = F_g . v_rel (d.dp1 = F1 - F_g, d.dp2 = F2 + F_g), F_g = KAPPA grad_psi + F_chi; w MODE 0 bez
+    LL / RR / GBAL praca F_g nie jest liczona ani drukowana.  Energia w wydruku = energia Keplera (MODE 0).
+  - 901: L libruje wokol l + 1/2 bez tlumienia (wodor n 1 +-0,075, Ps +-0,105).
+KONSTRUKCJA.  local902 = local901 + WDG.  WDG 1: w deriv moc psi w_psi = (KAPPA grad_psi) . v_rel i moc chi w_chi = F_chi . v_rel (po rzucie
+  CHIP), calkowane jak RK4 (wagi 1, 2, 2, 1) w W_psi, W_chi od t = 0; naglowek "# 902 WDG 1 E0 <energia startu>"; dwie dodatkowe kolumny
+  "Wps Wch" (narastajaco, w chwili wydruku energii).  WDG 0 -> wydruk identyczny bajtowo z local901 (sprawdzenie przed biegami, 3 konfiguracje:
+  MODE 0 RCLK 1 MAS 1 CHIP 1; MODE 1 LL 1 SRET 1 SAVG 1 XRET 1; MODE 0 RCLK 0); WDG 1 -> pierwsze kolumny identyczne z WDG 0 (dynamika
+  nietknieta).  Bez zmian fizyki.
+BIEGI (MODE 0, ustawienia jak 901: S3 CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, wodor W 2,0, Ps W 4,0, W / DX 5, RCUT 0,05 / 0,1, RCLK 1, MAS 1,
+  CHIP 1, KAPPA = k_psi x (-0,2 Gamma^2 / mu), KAPR = q x (-0,2 Gamma^2 / mu); TEND 2e4 (skok w 901 konczy sie przed t ~ 5000); WDG 1;
+  xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  D (glowne): q 3000, k_psi 1: n 1, 2 x e 0,8 x 6 kanalow (wodor Z / F=0 / F=1, Ps Z / p-Ps / o-Ps) (12) + n 1, 2 x e 0,3 x (wodor Z, Ps Z) (4) = 16.
+  Q: q 300, k_psi 1: n 1, 2 x e 0,8 x (wodor Z, Ps Z) = 4.
+  P (bez psi): q 3000, k_psi 0 (KAPPA = 0): n 1, 2 x e 0,8 x (wodor Z, Ps Z) = 4.
+  N (bez chi): q 0 (KAPR = 0), k_psi 1: n 1, 2 x e 0,8 x (wodor Z, Ps Z) = 4.
+  H (krok): jak D n 1 e 0,8 (wodor Z, Ps Z) przy H 0,0025 = 2.                                                      Razem 30.
+DEFINICJE.  dE(t) = E(t) - E0 (kolumna E, naglowek E0); W(t) = W_psi + W_chi; reszta R(t) = dE - W.  Wartosci koncowe: ostatni wydruk.
+  Skok: |dE_kon| / |E0| >= 1e-5.  L0, L_kon jak 901 (kolumna L).
+REGULY (osobno wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps).
+ H902b  bajtowa zgodnosc WDG 0 z local901 3 / 3 i WDG 1 = WDG 0 w kolumnach 1-13 i Jr nT phr.  Przewidywanie: TAK.
+ H902e (bilans)  wszystkie biegi: max_t |R(t)| <= 0,02 max_t |dE(t)| + 1e-9 Ha.  Przewidywanie: TAK.
+ H902x (GLOWNA X: kto wykonuje prace)  D, biegi ze skokiem: |W_chi,kon| <= 0,01 |dE_kon| i |W_psi,kon - dE_kon| <= 0,02 |dE_kon| w kazdym
+        biegu ze skokiem (skok = praca sily psi).  Przewidywanie: TAK (rzut chi zeruje jego moc w kazdym etapie RK4).
+ H902p  P (bez psi): |dE_kon| / |E0| < 1e-6 w 4 / 4 (sama sila chi bez mocy nie zmienia energii).  Przewidywanie: TAK.
+        Raport: |L_kon - L0| (czy chi bez psi przesuwa L).
+ H902n  N (bez chi): |dE_kon| / |E0| < 1e-5 w 4 / 4 (sama blokada psi przy starcie J = n nie przesuwa energii).  Przewidywanie: TAK.
+ H902h  H: |dE_kon(H 0,0025) / dE_kon(H 0,005) - 1| <= 0,01 i H902e w obu.  Przewidywanie: TAK.
+DECYZJA.  x TAK, p TAK, n TAK -> skok = praca sily psi wywolana zmiana ksztaltu orbity (L) przez chi; blokada psi przesuwa J (energie)
+  w odpowiedzi na zmiane L -- raport zaleznosci dE od dL (nachylenie dE / dL w D i Q) jako wskazanie, czy cel blokady psi zalezy od L.
+  x NIE z W_chi ~ dE -> rzut chi nie zeruje pracy (raport: gdzie w RK4).  e NIE -> energia w wydruku nie jest calka pracy sil (raport).
+RAPORT.  Per bieg: dE_kon, W_psi,kon, W_chi,kon, max |R|, dE / |E0|, L0 -> L_kon, J_phi - n, J_r; przebieg dE, W_psi, L w czasie (co 10 %
+  cykli); nachylenie dE / dL w czasie wychwytu; dE w meV (wodor: x 27,211 eV / Ha x 1e3; Ps tak samo) i jako przesuw linii.
+LIMITS.  MODE 0 (L3), plaszczyzna (L2), jedno W, Gamma, C, MTOL; q wolny parametr; TEND 2e4 krotszy niz 901 (skok przed 5000); kanaly
+  spinowe tylko w D.
+UJAWNIENIE.  local902.cpp, runs/jobs902.py, runs/all.sh, ana902.py pisane po tym preregu; drzewo 7245dd56.
+
+UZUPELNIENIE 1 (2026-12-01 15:19; po biegach, analiza out/ana902.txt wg ana902.py pisanego przed wynikami).
+CZASY.  30 biegow MODE 0, start 14:54:13, ALLDONE 15:18:48 (25 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste.
+ODSTEPSTWA.  (1) Naglowek preregu poprawiony 14:53 -> 14:52 (= mtime).  (2) WDG 1 drukuje trzy kolumny "E12 Wps Wch" zamiast dwoch
+  (dodatkowo energia z 12 cyframi; E w kolumnie 7 ma 9 cyfr) -- ujawnione, analiza uzywa E12.  (3) H902b sprawdzone przed biegami:
+  IDENT 3 / 3 (MODE 0 RCLK 1 MAS 1 CHIP 1; MODE 1 LL 1 SRET 1 SAVG 1 XRET 1 EFIX 1 CANON 1; MODE 0 RCLK 0 ze spinem MS 0,5) i WDG 1 =
+  WDG 0 w kolumnach 1-16.  (4) Bieg dymny (wodor Z n 1 e 0,8 q 3000, TEND 400, bez oceny): dE +1,0638e-6, W_psi +1,0637e-6, W_chi ~1e-21.
+WERDYKTY (wg preregu; kanaly wodor Z / F = 0 / F = 1, Ps Z / p-Ps / o-Ps).
+  H902b  TAK.
+  H902e  NIE (formalnie): 28 / 30 TAK; ZLE oba biegi P n 1 (bez psi, W = 0): max |R| = max |dE| = 1,1e-8 (wodor) / 6,5e-9 Ha (Ps) > 1e-9
+         -- prog bezwzgledny za ciasny wobec bledu calkowania energii (ten sam 1,1e-8 w D n 1; przy H 0,0025 3,7e-10, ~h^5).  W biegach ze
+         skokiem |R| / |dE| <= 3e-5 (wodor Z / F=0 / F=1 n 1 2,6e-5 / 3,0e-5 / 3,0e-5; Ps Z / p-Ps / o-Ps n 1 1,7e-5 / 1,7e-5 / 1,9e-5).
+  H902x  TAK (GLOWNA): 13 / 13 biegow ze skokiem -- skok = praca sily psi: |W_psi - dE| / |dE| <= 3e-5, |W_chi| / |dE| <= 2e-14.
+         wodor Z n 1 dE -4,207e-4 Ha (-8,42e-4 |E0|, -11,45 meV), n 2 -3,93e-5 (-1,07 meV); F=0 n 1 -3,656e-4 (-9,95 meV), n 2 -1,050 meV;
+         F=1 n 1 -3,654e-4 (-9,94 meV), n 2 -1,050 meV; Ps Z i p-Ps n 1 -3,950e-4 (-10,75 meV), n 2 -0,340 meV; o-Ps n 1 -3,520e-4
+         (-9,58 meV), n 2 -0,326 meV; Ps Z n 2 e 0,3 +1,26e-5 |E0| (+0,021 meV, tez psi).
+  H902p  TAK: bez psi energia stoi (|dE| / |E0| <= 2,5e-8 w 4 / 4), a L sie przesuwa (|L_kon - L0| 0,032 / 0,269 wodor n 1 / 2; 0,176 / 0,223
+         Ps) -- do tych samych L co z psi w n 2 (wodor 1,4776 wobec 1,4773, Ps 1,4543 wobec 1,4544).
+  H902n  NIE: bez chi (sama blokada psi) dE / |E0| wodor n 1 +3,5e-6, n 2 -1,07e-5; Ps n 1 +4,5e-6, n 2 -5,3e-5 -- psi sama przesuwa energie
+         o 1e-6-5e-5 (n 2 ponad prog 1e-5); L stoi (|dL| <= 6e-4).
+  H902h  TAK: dE(H 0,0025) / dE(H 0,005) - 1 = 3,6e-4 (wodor), 1,7e-4 (Ps).
+LINIE.  Nie wyznaczane (audyt diagnostyczny).  Skok jako przesuw poziomu: wodor 1 (n 1) -9,9 do -11,4 meV, (n 2) -1,05 do -1,07 meV;
+  Ps n 1 -9,6 do -10,7 meV, n 2 -0,33 do -0,34 meV -- rzedy ponad przesunieciem Lamba (1S wodoru ~8,17 GHz = 33,8 ueV).
+POST HOC (po wynikach, nie reguly).
+  (a) Czas: praca psi jest mala i dodatnia (do +1e-5 |E0|), dopoki L idzie ku celowi; skok ujemny zaczyna sie, gdy L dochodzi do l + 1/2
+      (J_r ~ 1/2): wodor n 1 q 3000 t ~1000-2000 (dE -3,2e-4 przy t 2004, minimum -1,83e-3 przy t 4011, potem powrot do -8,4e-4); q 300
+      t ~10000-14000 (-3,4e-4, potem -3,0e-4).  Skok wywoluje wychwyt chi, wykonuje go psi.
+  (b) Skok rosnie z q przy tym samym dL (wodor n 1: dL ~ -0,1, dE -1,5e-4 Ha przy q 300, -4,2e-4 przy q 3000; n 2 -7,1e-6 / -3,9e-5) --
+      zalezy od tempa zmiany ksztaltu orbity, nie od samego dL.  Kandydat (niesprawdzony): pamiec pola psi (1 / Gamma = 1000 j.a.) nie
+      nadaza za zmiana ksztaltu orbity; sila psi z pola zapisanego dla starej orbity wykonuje prace.  Nachylenia dE / dL z regresji slabo
+      skorelowane (|r| 0,1-0,97) -- nie opisuja zaleznosci.
+  (c) Pomiar J: w P (bez psi, energia stala) J_phi - n w n 2 -2,3e-4 (wodor) / -8,7e-4 (Ps) -- czesc przesuwu J_phi z 901 to pomiar dzialania
+      na obieg katowy przy sile chi, nie zmiana energii.  W D przesuw J zgodny z energia Keplera (wodor n 1 dE / (2 |E|) = 4,2e-4, J - n -4,3e-4).
+  (d) Odstep L od l + 1/2 (901 POST HOC b) jest wlasnoscia sily chi: ten sam bez psi.
+DECYZJA (wg preregu: x TAK, p TAK, n NIE -- regula decyzyjna zakladala n TAK).  Zrodlo skoku ustalone: praca sily psi (blokady J), nie chi i nie
+  krok calkowania; uruchamia ja wychwyt L przez chi i rosnie z q.  Sama blokada psi przesuwa energie o rzad-dwa mniej (n NIE).  Dla autora:
+  (1) test pamieci pola psi: skan Gamma przy stalym q (skok ~ 1 / Gamma?) i adiabatyczne narastanie KAPR (skok ~ tempo?); (2) sila psi
+  bez mocy w L1 (energia i J dokladnie stale, ale wtedy J nie jest wychwytywane dynamicznie -- import J z warunku startu); (3) korekta
+  pomiaru J przy sile chi (dzialanie na obieg radialny lub energia Keplera zamiast obiegu katowego).

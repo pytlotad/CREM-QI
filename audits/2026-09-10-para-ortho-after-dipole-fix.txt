@@ -14099,3 +14099,16 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      (H 0,005 / 0,0025 / 0,00125: -4,324e-4 / -4,319e-4 / -4,315e-4) i od k -- zrodlo otwarte; przesuwa J.
 901d. DECYZJA.  Sila chi bez mocy chroni J przy q <= 3000, ale jest zachowawcza w L: wahadlo, nie wychwyt; bramka L1 niezaliczona, L importem.
      Dalej (decyzja autora): zrodlo skoku energii, tlumienie libracji L (dyssypacja chi lub adiabatyczne KAPR), q 300 z dluzszym TEND.
+
+902. Zrodlo skoku energii przy wychwycie L w L1 (data audits/data/section-902/; local902 = local901 + WDG, tylko diagnostyka: praca sil psi i chi
+     na ruchu wzglednym; MODE 0, CHIP 1, silnik nietkniety).  Polecenie autora: "zrodlo skoku energii".  KOREKTA 901c: "niezalezny od k -- nie psi"
+     nieuprawnione (ramie E skalowalo psi i chi razem).  30 biegow: D q 3000 (16), Q q 300 (4), P bez psi (4), N bez chi (4), H krok 0,0025 (2).
+902a. WERDYKTY.  H902b TAK; H902x TAK (GLOWNA: 13 / 13 biegow ze skokiem -- skok = praca psi, |W_psi - dE| / |dE| <= 3e-5, |W_chi| / |dE| <= 2e-14;
+     wodor Z n 1 -11,45 meV, F=0 -9,95, F=1 -9,94, n 2 ~-1,05; Ps Z / p-Ps n 1 -10,75 meV, o-Ps -9,58, n 2 ~-0,33); H902e NIE (prog 1e-9 Ha
+     za ciasny wobec bledu calkowania 1e-8 w P n 1); H902p TAK (bez psi |dE| / |E0| <= 2,5e-8, L sie przesuwa); H902n NIE (sama psi 1e-6-5e-5);
+     H902h TAK (3,6e-4 / 1,7e-4).
+902b. LINIE: nie wyznaczane (diagnostyka); skok -10 meV rzedy ponad Lambem.
+902c. POST HOC.  Skok startuje, gdy chi doprowadza L do l + 1/2; rosnie z q przy tym samym dL (wodor n 1 -1,5e-4 / -4,2e-4 Ha przy q 300 / 3000)
+     -- tempo, nie dL; kandydat: pamiec pola psi 1 / Gamma.  Odstep L od l + 1/2 wlasnoscia chi (ten sam bez psi).  Czesc przesuwu J_phi 901
+     to pomiar dzialania na obieg katowy przy sile chi.
+902d. DECYZJA.  Zrodlo ustalone: praca blokady psi wyzwolona wychwytem L.  Dalej (autor): skan Gamma / adiabatyczne KAPR, psi bez mocy, pomiar J.

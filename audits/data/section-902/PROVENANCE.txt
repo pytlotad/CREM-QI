@@ -1,0 +1,9 @@
+AUDYT 902 -- PROVENANCE
+Drzewo bazowe: 7245dd56 (audyt 901).  Silnik nietkniety.  Program local902.cpp = ../section-901/local901.cpp + przelacznik WDG (tylko diagnostyka:
+  praca sily psi KAPPA grad Re[psi e^{-i phi}] i sily chi (po rzucie CHIP) na ruchu wzglednym, w = F . v_rel, calkowana z wagami RK4 od t = 0;
+  naglowek "# 902 WDG 1 E0", kolumny "E12 Wps Wch"); WDG 0 = local901 (sprawdzone bajtowo, 3 konfiguracje), WDG 1 = WDG 0 w kolumnach 1-16.
+Pliki: prereg902.txt (14:52, UZUPELNIENIE 1 15:19), local902.cpp, runs/jobs902.py (30 biegow MODE 0 CHIP 1 RCLK 1 MAS 1 WDG 1, TEND 2e4:
+  D q 3000 (16), Q q 300 (4), P KAPPA 0 (4), N KAPR 0 (4), H krok 0,0025 (2)), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000,
+  LC_ALL=C), ana902.py (reguly, pisany przed wynikami).
+Biegi: 14:54:13 - 15:18:48, wyniki w runs/runs902.tar.xz (out/runs: *.txt, *.err); analiza out/ana902.txt, log out/runs902.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s902 (usuniete).

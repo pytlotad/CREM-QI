@@ -12676,6 +12676,30 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Skąd skok energii: pracę wykonuje pierwsza blokada, nie druga (audyt 902)
+
+W 901 energia orbity przy wychwycie L przez siłę χ skakała jednorazowo o około −11 meV, choć siła χ chwilowo nie ma mocy. 902 dodaje
+do programu wyłącznie licznik (WDG): całkuje pracę siły ψ (pierwszej blokady, trzymającej J) i siły χ (drugiej, ustawiającej L) na
+ruchu względnym. Dynamika jest nietknięta — przy WDG 0 wydruk jest bajtowo taki jak w 901.
+
+Najpierw sprostowanie: w 901 napisałem, że skok nie zależy od k, więc nie pochodzi od siły ψ. To było nieuprawnione — w tamtym ramieniu
+k zmieniało jednocześnie obie siły.
+
+Wynik (30 biegów, wg preregu): **skok to praca siły ψ**. We wszystkich 13 biegach ze skokiem praca ψ równa się zmianie energii do
+3·10⁻⁵, a praca χ jest na poziomie zaokrągleń (10⁻¹⁴ skoku). Tak jest w każdym kanale: wodór bez spinu −11,45 meV, F = 0 i F = 1
+−9,95 i −9,94 meV (n = 1; n = 2 ok. −1,05 meV); Ps bez spinu i p-Ps −10,75 meV, o-Ps −9,58 meV (n = 1; n = 2 ok. −0,33 meV).
+Z wyłączoną siłą ψ energia stoi (do 2,5·10⁻⁸), a χ i tak przesuwa L do tych samych wartości. Z wyłączoną siłą χ sama blokada ψ też
+nieco zmienia energię, ale 10–100 razy mniej (to przewidywanie się nie sprawdziło). Reguła bilansu formalnie nie przeszła tylko dlatego,
+że jej próg bezwzględny był ciaśniejszy niż błąd całkowania energii (10⁻⁸ Ha).
+
+Po fakcie: skok zaczyna się dokładnie wtedy, gdy χ doprowadza L do l + ½, i jest większy przy silniejszym χ, choć L zmienia się o tyle
+samo — liczy się więc tempo zmiany kształtu orbity. Kandydat, jeszcze niesprawdzony: pole ψ pamięta orbitę przez ~1000 j.a. (1/Γ) i gdy
+orbita szybko zmienia kształt, siła z „przestarzałego” pola wykonuje pracę. Dwie poboczne obserwacje: odstęp L od l + ½ z 901 jest
+własnością samej siły χ (bez ψ jest taki sam), a część przesuwu J z 901 to artefakt pomiaru działania na obieg kątowy.
+
+Dalej, do decyzji autora: skan Γ i powolne narastanie siły χ (czy skok to opóźnienie pola), siła ψ bez mocy, poprawiony pomiar J.
+Dane: `audits/data/section-902/`.
+
 #### Program bazowy ze zwrotami i siła χ bez mocy: L kołysze się wokół l + ½, ale się nie zatrzymuje (audyt 901)
 
 Dwie rzeczy. Po pierwsze, od 901 program bazowy pełnego dipola (MODE 1) to local901 z oboma zwrotami promieniowania (XRET 1, SRET 1, SAVG 1,

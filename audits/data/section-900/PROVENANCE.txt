@@ -1,0 +1,10 @@
+AUDYT 900 -- PROVENANCE
+Drzewo bazowe: ab21104e (audyt 899).  Silnik nietkniety.  Program local900.cpp = ../section-899/local899.cpp + przelacznik SAVG (przy LL 1,
+  SRET != 0: zwrot usredniony po obiegu F_s = a v_rel + c phi^, a, c stale w obiegu, z calek poprzedniego obiegu: srednia moc i sredni
+  moment sily LL oddane; wydruk "# 900 k a c IP IPr IN INr"); SAVG 0 = local899 (sprawdzone bajtowo, 3 konfiguracje).
+Pliki: prereg900.txt (09:23, UZUPELNIENIE 1 11:23), local900.cpp, runs/jobs900.py (60 biegow: S -- LL 1 SRET 1 SAVG 1, macierz 895 B (42);
+  K -- kappa 0, Z, TEND 2e4: KA SAVG 1, KV SAVG 0 (zwrot 899), KN LL 0 (18)), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000,
+  LC_ALL=C), ana900.py (reguly; odniesienia 895 B / K x1 z ../section-895/runs/runs895.tar.xz, 899 S / K0 z ../section-899/runs/runs899.tar.xz,
+  S z ../section-895/out/ana895_posthoc.txt).
+Biegi: 09:24:44 - 11:21:28, wyniki w runs/runs900.tar.xz (out/runs: *.txt, *.err); analiza out/ana900.txt, log out/runs900.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s900 (usuniete).

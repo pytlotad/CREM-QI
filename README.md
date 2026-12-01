@@ -12676,6 +12676,28 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Zwrot promieniowania uśredniony po obiegu: bez kosztu i bez wydłużania (audyt 900)
+
+899 oddawał energię promieniowania elektronu siłą wzdłuż prędkości. Koszt fazy znikał, ale orbity wydłużone powoli traciły moment pędu,
+bo taka siła oddaje energię, a nie oddaje momentu pędu w tej samej proporcji, w jakiej promieniowanie go zabiera. 900 oddaje w każdym
+obiegu średnio dokładnie tyle energii i tyle momentu pędu, ile promieniowanie zabrało w obiegu poprzednim. Siła zwrotu jest stała przez
+cały obieg (składowa wzdłuż prędkości i składowa poprzeczna do promienia), więc chwilowo nie znosi promieniowania, tylko średnio.
+(Zwrot dokładnie w kształcie samego promieniowania znosiłby je w każdej chwili i był równoważny wyłączeniu promieniowania — to już znamy z 895.)
+Sprawdzono wodór bez spinu, F = 0, F = 1 oraz pozytonium bez spinu, p-Ps i o-Ps.
+
+* Bilans się zgadza: średnia moc i średni moment siły zwrotu znoszą promieniowanie do kilku stutysięcznych.
+* Bez prowadzenia (κ = 0) widać, skąd było wydłużanie w 899: zwrot wzdłuż prędkości sam zabierał moment pędu. Zwrot uśredniony usuwa to
+  milion razy — moment pędu zachowuje się tak jak bez promieniowania.
+* Główny test przeszedł we wszystkich kanałach: orbity ustalają się tam, gdzie bez promieniowania (różnica do kilku setnych µeV;
+  w wodorze n = 1 5000 razy mniej niż w 899). Te same orbity blokują co w 895 i 899.
+* Linia z orbity kołowej n = 1 na wydłużoną n = 2 jest taka jak bez promieniowania: wodór bez spinu 121,5672 nm (10,198823 eV, +12,2 µeV
+  od pomiaru — zgodność przypadkowa), F = 0 i F = 1 ok. 304–306 µeV niżej, rozszczepienie −459 MHz (pomiar −1243); pozytonium p-Ps +551 µeV,
+  o-Ps +313 µeV.
+
+Wniosek: gdy oba rodzaje promieniowania (własne i wzajemne pola) wracają średnio w obiegu, atom w stanie ustalonym nie traci energii,
+a orbity, ich kształt i linie są takie jak bez promieniowania — bez znanego skutku ubocznego. Włączenie tego zwrotu do programu bazowego —
+do decyzji autora. Sam zwrot jest założeniem modelu, nie wynikiem.
+
 #### Zwrot promieniowania elektronu: orbity bez kosztu, ale elipsy powoli się wydłużają (audyt 899)
 
 896 pokazał, że gdy elektron wodoru promieniuje (samoreakcja), prowadzenie trzyma orbitę tylko za cenę „błędu fazy”, który przesuwa

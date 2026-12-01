@@ -14066,3 +14066,20 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 899d. DECYZJA.  Zwrot obu czlonow (XRET + SRET) usuwa rozpraszanie i koszt fazy: blokady MODE 1 przy pelnym dipolu wracaja do czesci stalej a,
      linia = 895.  Koszt: sekularne wydluzanie elips (wodor n = 1 ~4e6 j.a.).  SRET / XRET poza programem bazowym do decyzji autora; rozpraszanie
      fizyczne (czas zycia Ps) otwarte do etapu ze spinami.
+900. ZWROT SAMOREAKCJI USREDNIONY PO OBIEGU (PROGRAM local900.cpp = ../section-899/local899.cpp + SAVG; MODE 1; SILNIK NIETKNIETY; 2026-12-01)
+     -- WSZYSTKIE REGULY TAK: KOSZT FAZY I WYDLUZANIE ELIPS ZNIKAJA; BLOKADY, L I LINIA = 895.
+     Polecenie autora: "Zrobmy 900: zwrot rozlozony jak samoreakcja"; doslowna postac (-F_LL) = LL 0 -- ujawnione, autor wybral zwrot usredniony
+     po obiegu.  SAVG: F_s = a v_rel + c phi^, a, c stale w obiegu, z calek poprzedniego obiegu (srednia moc i sredni moment sily LL oddane);
+     SAVG 0 = local899 bajtowo.  60 biegow (XRET 1): S -- macierz 895 B z SAVG 1 (42), K -- kappa 0: KA SAVG 1, KV zwrot 899, KN LL 0 (18);
+     wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps.
+     Dane: audits/data/section-900/ (prereg900.txt z UZUPELNIENIEM 1, PROVENANCE.txt, out/ana900.txt, runs/runs900.tar.xz).
+900a. WYNIKI WG PREREGU.  H900p TAK (48 / 48, netto <= 2,5e-5 LL), H900l TAK (4 / 4, dryf L z 899 usuniety ~1e6 x), H900e TAK (6 / 6), H900s TAK
+     (18 / 18, L elips n = 1 = 895 do 1e-5), H900a TAK (glowna A 18 / 18, 51 / 51 par, |Delta / P| <= 3e-5), H900d TAK (Delta n = 1 <= 1,6e-3 x 899),
+     H900c TAK (42 / 42); wszystkie kanaly jednakowo.
+900b. LINIE (kolowa n = 1 -> elipsa n = 2, kappa -> 0).  Wodor Z 2 466 064 352,0 MHz = 121,5672 nm = 10,198823 eV, +12,2 ueV wobec Parthey 2011
+     (przypadek); F = 0 -304,3 ueV, F = 1 -306,2 ueV; F=1 - F=0 -459,2 MHz (pomiar -1242,85).  Ps p-Ps 1 233 740 490,6 MHz = 242,9947 nm =
+     5,102341 eV, +551,2 ueV wobec Fee 1993; o-Ps +312,6 ueV; o-Ps - p-Ps -57 697 MHz.  Wobec 895: <= 0,3 ueV.
+900c. POST HOC.  Dryf L z 899 to moment sily zwrotu wzdluz v (widoczny przy kappa 0 bez prowadzenia: wodor e 0,6 -1,81e-7 / j.a.); przesuniecie
+     elips n = 1 z 899 (wodor +26 ueV) znika razem z nim; oscylacja zwrotu o sredniej zero nie kosztuje fazy.
+900d. DECYZJA.  Przy pelnym dipolu i zwrocie obu czlonow (XRET + SAVG) stan zwiazany MODE 1 bez rozpraszania i bez znanego skutku ubocznego;
+     kandydat do programu bazowego (XRET 1, LL 1, SRET 1, SAVG 1) -- decyzja autora.  Zwrot wyborem modelowym; czas zycia Ps otwarty (spiny).

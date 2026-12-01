@@ -106,3 +106,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 897 | plan zastąpiony; L1 nowego planu: druga faza zegara (radialna z Maslovem) ciągnie L ku l + ½, ∝ κ, ~300× za wolno; bramka L1 niezaliczona |
 | (pole lokalne) | 898 | skan KAPR (300–30000·κ): L1 nadal niezaliczony — silna druga siła niszczy blokadę J (spadki, ucieczki) |
 | (pole lokalne) | 899 | zwrot mocy samoreakcji wzdłuż v (SRET, MODE 1): koszt fazy znika (|Δ/P| ≤ 0,5 %, 18/18), blokady i linia = 895; elipsy powoli tracą L (siła bez mocy) |
+| (pole lokalne) | 900 | zwrot samoreakcji uśredniony po obiegu (SAVG: średnia moc i moment siły): koszt fazy i wydłużanie elips znikają, blokady, L i linia = 895 we wszystkich kanałach |

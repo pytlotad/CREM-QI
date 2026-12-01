@@ -1,0 +1,86 @@
+AUDYT 900 -- ZWROT SAMOREAKCJI USREDNIONY PO OBIEGU (SAVG): MOC I MOMENT SILY LL ODDANE SREDNIO; CZY ZNIKA WYDLUZANIE ELIPS Z 899
+(PROGRAM local900.cpp = ../section-899/local899.cpp + SAVG; MODE 1; SILNIK NIETKNIETY).
+PREREG 2026-12-01 09:23 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 900: zwrot rozlozony jak samoreakcja"; postac wybrana
+  przez autora (pytanie przed preregiem): usredniony po obiegu.
+JUZ PRZED PREREGIEM (ujawnione):
+  - Zwrot dokladnie w ksztalcie samoreakcji (-F_LL w kazdej chwili) znosi LL algebraicznie (= LL 0 = 895); to samo kazdy zwrot w plaszczyznie
+    orbity znoszacy chwilowo i moc, i moment sily LL (sila o mocy zero i momencie zero w 2D = 0 poza punktami zwrotnymi).  Propozycja po 899
+    ("rozlozona jak samoreakcja") byla w tej postaci pusta -- ujawnione autorowi przed wyborem.
+  - 899 (SRET wzdluz v, chwilowo): koszt fazy znika (|Delta / P| <= 0,5 %), blokady = 895; POST HOC: sila LL + zwrot (moc zero) zmniejsza L
+    sekularnie: wodor n = 1 e 0,6 dL/dt nadwyzka -1,8e-7 / j.a. (niezalezna od kappa), Ps n = 1 ~ -4,6e-8, n = 2 ~ -1e-8 / -0,6e-8;
+    Delta elips n = 1 (wodor +9,7e-7 stale w kappa, Ps +4,5e-7 - +1,1e-6) towarzyszy zmianie ksztaltu.
+  - Zwrot wzdluz v oddaje moc, ale jego moment sily (a (r x v)) nie rowna sie momentowi LL -- stad dryf L.  Kierunek r^ z pytania do
+    autora nie ma momentu sily; dlatego drugi kierunek to phi^ (prostopadly do r w plaszczyznie), nie r^ (zmiana jawna tutaj).
+KONSTRUKCJA.  SAVG 1 (z LL 1, SRET != 0; zastepuje zwrot chwilowy 899): na ruch wzgledny F_s = a v_rel + c phi^ (czastka 2 +F_s, 1 -F_s;
+  phi^ = z x r^), a, c stale w obiegu; na koncu kazdego obiegu (perycentrum, kolowe: obrot r o 2 pi) z calek tego obiegu:
+    a <v^2> + c <v_phi> = -SRET <P_LL>,   a <(r x v)_z> + c <r> = -SRET <N_LL>,
+  P_LL = F_rr,1 . u1 + F_rr,2 . u2, N_LL = sum (x_i - X_cm) x F_rr,i (z); stale stosowane w nastepnym obiegu (pierwszy obieg: a = c = 0).
+  Srednia moc i sredni moment sily LL + zwrot = 0 do zmiany orbity miedzy obiegami; chwilowo zostaje sila o sredniej zero.
+  Wydruk co obieg: "# 900 k a c IP IPr IN INr" (calki obiegu: moc LL, moc zwrotu, moment LL, moment zwrotu).  SAVG 0 -> wydruk identyczny
+  bajtowo z local899 (sprawdzenie przed biegami).
+BIEGI (MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 1, LL 1, SRET 1, S3: CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, RR 0, GBAL 0; wodor W 2,0, Ps W 4,0,
+  W / DX = 5; RCUT 0,3 / 0,6; kanaly wodor Z (bez spinu), F = 0, F = 1; Ps Z, p-Ps, o-Ps; kappa = k x (-0,2 Gamma^2 / mu); xargs -P 3,
+  ulimit -v 2500000, LC_ALL=C; ustawienia jak 899 S):
+  S (glowne): SAVG 1, macierz 895 B / 899 S: elipsa n = 2 (e 0,8660254) i n = 1 (e 0,6) przy k 0,5 / 1 / 2, kolowa n = 1 przy k 1; TEND 6e4;
+    7 x 6 kanalow = 42.
+  K (kappa 0, kanaly Z, orbity c, e6, e2, wodor i Ps, TEND 2e4): KA -- SAVG 1; KV -- SAVG 0 SRET 1 (zwrot 899); KN -- LL 0 (= 895 XRET 1);
+    3 x 6 = 18.                                                                                                   Razem 60.
+  Odniesienia: 895 B (LL 0) z runs895.tar.xz, 899 S (SRET wzdluz v) i 899 K0 (LL 1 bez zwrotu, kappa 0) z runs899.tar.xz.
+DEFINICJE (jak 899).  Srednie ostatnich 20 % cykli; J_phi = J_tot - s; blokada |dryf J_phi| < 1e-6; Delta = J_phi(900) - J_phi(895 ref);
+  P = S(895) x (dE/dt(899 K0) - dE/dt(895 K x1)) / kappa (jak 899).  K: dE/dt, dL/dt = nachylenia EJ(t), L(t) z linii cykli od 2.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps).
+ H900p  S i KA (48 biegow): w ostatnich 20 % obiegow |sum (IP + IPr)| < 0,01 |sum IP| i |sum (IN + INr)| < 0,01 |sum IN| (zwrot oddaje
+        srednia moc i moment sily).  Przewidywanie: TAK.
+ H900l  K, elipsy e6, e2, wodor i Ps (4): |dL/dt(KA) - dL/dt(KN)| < 0,05 |dL/dt(KV) - dL/dt(KN)| (dryf L z 899 usuniety >= 20 x).
+        Przewidywanie: TAK.
+ H900e  K, 6 orbit x uklad: |dE/dt(KA) - dE/dt(KN)| < 0,02 |dE/dt(899 K0) - dE/dt(895 K x1)|.  Przewidywanie: TAK.
+ H900s  S, elipsy n = 1 (W1, P1; 18): |L_k / L0 (900) - L_k / L0 (895)| < 0,1 |L_k / L0 (899) - L_k / L0 (895)|.  Przewidywanie: TAK.
+ H900a (GLOWNA A)  S: w kazdej parze (900, 895 ref) zablokowanej obu |Delta / P| < 0,02; co najmniej jedna para na orbite i kanal (18).
+        Przewidywanie: TAK.
+ H900d  S, elipsy n = 1 (W1, P1), pary zablokowane: |Delta(900)| < 0,2 |Delta(899)|.  Przewidywanie: TAK (niepewne: Delta 899 przypisane
+        zmianie ksztaltu tylko POST HOC).
+ H900c  S: zbior blokad = zbior blokad 895 ref (42 / 42).  Przewidywanie: TAK (Ps elipsa n = 2 k 0,5 bez blokady jak 895 / 899).
+DECYZJA.  p, l, s, a TAK -> zwrot usredniony usuwa i koszt fazy, i sekularne wydluzanie: kandydat do programu bazowego (razem z XRET;
+  decyzja autora).  l NIE -> dryf L nie pochodzi z momentu sily zwrotu wzdluz v (raport).  a NIE -> oscylacja o sredniej zero kosztuje faze.
+RAPORT.  K: dE/dt, dL/dt (KA, KV, KN), czas wydluzania L / |dL/dt|.  S: per bieg J_phi - n, dryf, L_k / L0 (900, 899, 895), Delta, P,
+  Delta / P, (mu / n^3) Delta w ueV; linia kolowa n = 1 (k 1) -> elipsa n = 2 (E0, kappa -> 0) w MHz, nm, eV wobec 1S-2S (Parthey 2011:
+  2 466 061 413,187 MHz; Fee 1993: 1 233 607 216,4 MHz), ueV, F=1 - F=0 (pomiar -1242,85), o-Ps - p-Ps; porownanie z 895 i 899.
+LIMITS.  Srednia z poprzedniego obiegu (opoznienie jednego obiegu); kierunki v i phi^ to wybor (nie wyprowadzone); zwrot to wybor modelowy
+  (analog Wheelera-Feynmana tylko w bilansie sredniej mocy i momentu); jedno C, W, Gamma; elipsa n = 2 nie jest 2S (L wpisane).
+UJAWNIENIE.  local900.cpp, runs/jobs900.py, runs/all.sh, ana900.py pisane po tym preregu; drzewo ab21104e.
+
+UZUPELNIENIE 1 (2026-12-01 11:23, po biegach; reguly wyzej bez zmian).
+CZASY.  Biegi 09:24:44 - 11:21:28 (60); bez OOM (journalctl -k), pliki .err puste, 0 FAIL.
+ODSTEPSTWA.  Brak (program, ustawienia, ana900.py bez zmian po wynikach; w ana900.py przed wynikami rozdzielone katalogi rozpakowania
+  archiwow 895 / 899).
+WERDYKTY (wodor bez spinu Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps -- kanaly jednakowe do druku w kazdej regule).
+ H900p TAK 48/48: moc netto / moc LL <= 1,3e-5, moment netto / moment LL <= 2,5e-5 (najwiekszy wodor n = 2 przy k 2; rosnie z kappa:
+       -3,8e-6 / -7,2e-6 / -1,3e-5 przy k 0,5 / 1 / 2 -- prowadzenie zmienia orbite miedzy obiegami).
+ H900l TAK 4/4: (KA - KN) / (KV - KN) w dL/dt: wodor e6 +1,5e-6, e2 +6,0e-7; Ps e6 -1,0e-6, e2 +3,4e-6 (dryf L z 899 usuniety
+       ~1e6 x).  KV - KN: wodor e6 -1,809e-7, e2 -2,27e-8; Ps e6 -4,49e-8, e2 -5,69e-9 / j.a. (czas L0 / |dL/dt|: 4,4e6 / 4,4e7 / 1,8e7 /
+       1,8e8 j.a.); KA: >= 3e12 j.a.
+ H900e TAK 6/6: (KA - KN) / samoreakcja <= 3,1e-6 (wodor c / e6 / e2 -1,5e-9 / +3,2e-9 / +4,1e-7; Ps -3,1e-7 / -1,5e-6 / -3,1e-6).
+ H900s TAK 18/18: L_k / L0 elips n = 1 = 895 do 1e-5 (wodor 1,00054 / 1,00150 / 1,00327 wobec 895 1,00054 / 1,00149 / 1,00326, 899
+       0,98816 / 0,98920 / 0,99114; Ps 0,99894 / 0,99935 / 1,00009 = 895, 899 0,99587 / 0,99628 / 0,99704).
+ H900a (GLOWNA A) TAK 18/18 (orbita x kanal), 51/51 par: |Delta / P| <= 3e-5; kolowe Delta = 0; elipsa n = 1 wodor Delta -1,7e-10 -
+       -2,2e-10 (-0,005 ueV), Ps -5,6e-10 - -1,8e-9 (-0,008 - -0,025 ueV); elipsa n = 2 wodor +5e-9 - +7e-9 (+0,02 ueV), Ps -7e-9 - -1e-8
+       (-0,01 - -0,02 ueV).
+ H900d TAK 18/18: |Delta(900)| / |Delta(899)| elips n = 1: wodor ~2e-4, Ps ~1,6e-3.
+ H900c TAK 42/42: zbior blokad = 895 (Ps elipsa n = 2 k 0,5 bez blokady we wszystkich trzech: 895, 899, 900).
+LINIE (kolowa n = 1, k 1 -> elipsa n = 2, E0 ekstrapolowane kappa -> 0).
+  Wodor Z    2 466 064 352,0 MHz = 121,5672 nm = 10,198823 eV; wobec 1S-2S (Parthey 2011) +2 938,8 MHz = +1,192e-6 = +12,2 ueV.
+  Wodor F=0  2 465 987 829,0 MHz = 121,5709 nm = 10,198506 eV; -2,984e-5 = -304,3 ueV.
+  Wodor F=1  2 465 987 369,8 MHz = 121,5710 nm = 10,198504 eV; -3,003e-5 = -306,2 ueV.   F=1 - F=0 -459,2 MHz (pomiar -1242,85).
+  Ps Z / p-Ps 1 233 740 490,6 MHz = 242,9947 nm = 5,102341 eV; wobec 1S-2S (Fee 1993) +1,0804e-4 = +551,2 ueV (elipsa n = 2 k 0,5 bez blokady).
+  o-Ps       1 233 682 793,9 MHz = 243,0061 nm = 5,102102 eV; +6,127e-5 = +312,6 ueV.   o-Ps - p-Ps -57 696,7 MHz.
+  Wobec 895 ref (LL 0): wodor -59 / -62 / -56 MHz (-0,24 / -0,26 / -0,23 ueV), Ps -80 / -81 MHz (-0,3 ueV) -- linia = linia 895;
+  zgodnosc wodoru Z do 12 ueV nadal przypadkiem.
+POST HOC (nie reguly).
+  (a) Dryf L z 899 pochodzil w calosci z momentu sily zwrotu wzdluz v: przy kappa 0 widoczny wprost (KV), bez prowadzenia; zwrot
+      oddajacy sredni moment sily usuwa go do poziomu KN (LL 0).
+  (b) Przesuniecie elips n = 1 w 899 (wodor +26 ueV) znika razem z dryfem L -- potwierdza przypisanie go zmianie ksztaltu (899 POST HOC b).
+  (c) Oscylacja zwrotu o sredniej zero (w obiegu) nie kosztuje fazy: Delta / P <= 3e-5.
+DECYZJA.  Wszystkie reguly TAK: zwrot samoreakcji usredniony po obiegu (moc i moment sily) usuwa i koszt fazy, i sekularne wydluzanie elips;
+  z XRET blokady MODE 1 przy pelnym dipolu (LL + XRET + SAVG) sa takie jak bez promieniowania (895) we wszystkich kanalach, linia = 895.
+  Kandydat do programu bazowego: XRET 1 + LL 1 SRET 1 SAVG 1 (decyzja autora).  Zwrot pozostaje wyborem modelowym (nie wyprowadzony);
+  rozpraszanie jako fizyczne (czas zycia Ps) otwarte do etapu ze spinami.

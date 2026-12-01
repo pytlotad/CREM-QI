@@ -1,0 +1,155 @@
+=== K (kappa 0, Z, TEND 2e4): KA SAVG 1, KV zwrot 899 (wzdluz v), KN LL 0; dE/dt [Ha/j.a.], dL/dt [1/j.a.] ===
+  H c : dE/dt KA +1.0768e-11 KV +1.0763e-11 KN +1.0768e-11 | samoreakcja (899 K0 - 895 x1) -2.5899e-07 (KA - KN) / samoreakcja -1.45e-09 T
+         dL/dt KA +1.0670e-11 KV +1.0669e-11 KN +1.0670e-11 | (KA - KN) / (KV - KN) +6.713e-01  | L0 / |dL/dt - KN|: KV 3.790e+15 KA 5.645e+15 j.a.
+  H e6: dE/dt KA +6.2472e-11 KV +6.3064e-11 KN +6.2475e-11 | samoreakcja (899 K0 - 895 x1) -9.3334e-07 (KA - KN) / samoreakcja +3.18e-09 T
+         dL/dt KA +2.1643e-11 KV -1.8090e-07 KN +2.1914e-11 | (KA - KN) / (KV - KN) +1.498e-06 T | L0 / |dL/dt - KN|: KV 4.422e+06 KA 2.953e+12 j.a.
+  H e2: dE/dt KA +4.7452e-12 KV +4.7542e-12 KN +4.7636e-12 | samoreakcja (899 K0 - 895 x1) -4.4417e-08 (KA - KN) / samoreakcja +4.14e-07 T
+         dL/dt KA +1.1711e-12 KV -2.2697e-08 KN +1.1846e-12 | (KA - KN) / (KV - KN) +5.967e-07 T | L0 / |dL/dt - KN|: KV 4.406e+07 KA 7.383e+13 j.a.
+  P c : dE/dt KA +5.3469e-10 KV +5.3468e-10 KN +5.3468e-10 | samoreakcja (899 K0 - 895 x1) -3.2426e-08 (KA - KN) / samoreakcja -3.13e-07 T
+         dL/dt KA +1.0695e-09 KV +1.0694e-09 KN +1.0694e-09 | (KA - KN) / (KV - KN) +nan  | L0 / |dL/dt - KN|: KV inf KA 5.661e+13 j.a.
+  P e6: dE/dt KA +8.0517e-09 KV +8.0944e-09 KN +8.0515e-09 | samoreakcja (899 K0 - 895 x1) -1.1680e-07 (KA - KN) / samoreakcja -1.52e-06 T
+         dL/dt KA +3.2956e-09 KV -4.1639e-08 KN +3.2956e-09 | (KA - KN) / (KV - KN) -1.007e-06 T | L0 / |dL/dt - KN|: KV 1.780e+07 KA 1.768e+13 j.a.
+  P e2: dE/dt KA +4.6586e-10 KV +4.6597e-10 KN +4.6585e-10 | samoreakcja (899 K0 - 895 x1) -5.5679e-09 (KA - KN) / samoreakcja -3.08e-06 T
+         dL/dt KA +2.4098e-10 KV -5.4490e-09 KN +2.4100e-10 | (KA - KN) / (KV - KN) +3.421e-06 T | L0 / |dL/dt - KN|: KV 1.757e+08 KA 5.137e+13 j.a.
+H900l (4): TAK
+H900e (6): TAK
+=== H900p: bilans mocy i momentu sily w ostatnich 20 % obiegow (S i KA) ===
+  KA_H_Z_c       moc netto / LL +1.09e-09  moment netto / LL +1.08e-09 T
+  KA_H_Z_e2      moc netto / LL -2.85e-09  moment netto / LL +7.71e-09 T
+  KA_H_Z_e6      moc netto / LL -7.50e-10  moment netto / LL +1.18e-11 T
+  KA_P_Z_c       moc netto / LL -1.34e-07  moment netto / LL -1.34e-07 T
+  KA_P_Z_e2      moc netto / LL -4.31e-07  moment netto / LL +3.15e-06 T
+  KA_P_Z_e6      moc netto / LL -3.52e-07  moment netto / LL +3.98e-08 T
+  S_CP_Z         moc netto / LL +1.60e-10  moment netto / LL +1.59e-10 T
+  S_CP_oPs       moc netto / LL +1.49e-10  moment netto / LL +1.54e-10 T
+  S_CP_pPs       moc netto / LL +1.60e-10  moment netto / LL +1.59e-10 T
+  S_C_F0         moc netto / LL -1.12e-09  moment netto / LL -9.77e-10 T
+  S_C_F1         moc netto / LL -2.36e-09  moment netto / LL -2.40e-09 T
+  S_C_Z          moc netto / LL +4.10e-09  moment netto / LL +4.08e-09 T
+  S_P1_Z_k05     moc netto / LL +1.03e-06  moment netto / LL +1.21e-06 T
+  S_P1_Z_k10     moc netto / LL +4.93e-07  moment netto / LL +5.76e-07 T
+  S_P1_Z_k20     moc netto / LL -5.43e-07  moment netto / LL -6.33e-07 T
+  S_P1_oPs_k05   moc netto / LL +1.03e-06  moment netto / LL +1.21e-06 T
+  S_P1_oPs_k10   moc netto / LL +4.91e-07  moment netto / LL +5.75e-07 T
+  S_P1_oPs_k20   moc netto / LL -5.43e-07  moment netto / LL -6.34e-07 T
+  S_P1_pPs_k05   moc netto / LL +1.03e-06  moment netto / LL +1.21e-06 T
+  S_P1_pPs_k10   moc netto / LL +4.93e-07  moment netto / LL +5.76e-07 T
+  S_P1_pPs_k20   moc netto / LL -5.43e-07  moment netto / LL -6.33e-07 T
+  S_P2_Z_k05     moc netto / LL +7.53e-06  moment netto / LL +1.38e-05 T
+  S_P2_Z_k10     moc netto / LL +8.08e-06  moment netto / LL +1.54e-05 T
+  S_P2_Z_k20     moc netto / LL +1.26e-05  moment netto / LL +2.40e-05 T
+  S_P2_oPs_k05   moc netto / LL +7.50e-06  moment netto / LL +1.38e-05 T
+  S_P2_oPs_k10   moc netto / LL +8.08e-06  moment netto / LL +1.54e-05 T
+  S_P2_oPs_k20   moc netto / LL +1.26e-05  moment netto / LL +2.40e-05 T
+  S_P2_pPs_k05   moc netto / LL +7.53e-06  moment netto / LL +1.38e-05 T
+  S_P2_pPs_k10   moc netto / LL +8.08e-06  moment netto / LL +1.54e-05 T
+  S_P2_pPs_k20   moc netto / LL +1.26e-05  moment netto / LL +2.40e-05 T
+  S_W1_F0_k05    moc netto / LL -6.09e-07  moment netto / LL -7.11e-07 T
+  S_W1_F0_k10    moc netto / LL -1.19e-06  moment netto / LL -1.39e-06 T
+  S_W1_F0_k20    moc netto / LL -2.24e-06  moment netto / LL -2.61e-06 T
+  S_W1_F1_k05    moc netto / LL -6.09e-07  moment netto / LL -7.11e-07 T
+  S_W1_F1_k10    moc netto / LL -1.19e-06  moment netto / LL -1.39e-06 T
+  S_W1_F1_k20    moc netto / LL -2.24e-06  moment netto / LL -2.61e-06 T
+  S_W1_Z_k05     moc netto / LL -6.09e-07  moment netto / LL -7.11e-07 T
+  S_W1_Z_k10     moc netto / LL -1.19e-06  moment netto / LL -1.39e-06 T
+  S_W1_Z_k20     moc netto / LL -2.24e-06  moment netto / LL -2.61e-06 T
+  S_W2_F0_k05    moc netto / LL -3.81e-06  moment netto / LL -7.27e-06 T
+  S_W2_F0_k10    moc netto / LL -7.23e-06  moment netto / LL -1.38e-05 T
+  S_W2_F0_k20    moc netto / LL -1.29e-05  moment netto / LL -2.45e-05 T
+  S_W2_F1_k05    moc netto / LL -3.81e-06  moment netto / LL -7.27e-06 T
+  S_W2_F1_k10    moc netto / LL -7.23e-06  moment netto / LL -1.38e-05 T
+  S_W2_F1_k20    moc netto / LL -1.29e-05  moment netto / LL -2.45e-05 T
+  S_W2_Z_k05     moc netto / LL -3.81e-06  moment netto / LL -7.27e-06 T
+  S_W2_Z_k10     moc netto / LL -7.23e-06  moment netto / LL -1.38e-05 T
+  S_W2_Z_k20     moc netto / LL -1.29e-05  moment netto / LL -2.45e-05 T
+H900p (48): TAK  (max |moc| 1.29e-05, max |moment| 2.45e-05)
+=== S (LL 1, SRET 1, SAVG 1) wobec 895 ref (LL 0) i 899 S (zwrot wzdluz v): blokady, Delta, P, Delta / P, L ===
+  S_C_Z          J_phi-n -4.0700e-07 dryf +1.1e-16 B | ref -4.0700e-07 B | Delta +0.000e+00 (899 +0.000e+00)  P -6.615e-05 Delta/P -0.00000 T | L_k/L0 1.00000 (895 1.00000, 899 1.00000)  | (mu/n^3) Delta +0.000 ueV | E_k -0.49973490236 D/R_ref 0.9994 
+    -> H C Z: par 1, T
+  S_C_F0         J_phi-n -4.0709e-07 dryf +0.0e+00 B | ref -4.0709e-07 B | Delta +0.000e+00 (899 +0.000e+00)  P -6.615e-05 Delta/P -0.00000 T | L_k/L0 1.00001 (895 1.00001, 899 1.00001)  | (mu/n^3) Delta +0.000 ueV | E_k -0.49972159926 D/R_ref 0.9993 
+    -> H C F0: par 1, T
+  S_C_F1         J_phi-n -4.0707e-07 dryf +1.1e-16 B | ref -4.0707e-07 B | Delta +0.000e+00 (899 +0.000e+00)  P -6.615e-05 Delta/P -0.00000 T | L_k/L0 1.00001 (895 1.00001, 899 1.00001)  | (mu/n^3) Delta +0.000 ueV | E_k -0.49972151833 D/R_ref 0.9993 
+    -> H C F1: par 1, T
+  S_W1_Z_k05     J_phi-n +1.3320e-05 dryf -8.7e-08 B | ref +1.3321e-05 B | Delta -1.943e-10 (899 +9.838e-07) T P -7.367e-04 Delta/P +0.00000 T | L_k/L0 1.00054 (895 1.00054, 899 0.98816) T | (mu/n^3) Delta -0.005 ueV | E_k -0.49972698670 D/R_ref 0.9369 
+  S_W1_Z_k10     J_phi-n +1.3011e-05 dryf -1.3e-07 B | ref +1.3011e-05 B | Delta -1.922e-10 (899 +9.688e-07) T P -3.683e-04 Delta/P +0.00000 T | L_k/L0 1.00150 (895 1.00149, 899 0.98920) T | (mu/n^3) Delta -0.005 ueV | E_k -0.49972641384 D/R_ref 0.8727 
+  S_W1_Z_k20     J_phi-n +1.2444e-05 dryf -2.4e-07 B | ref +1.2444e-05 B | Delta -1.744e-10 (899 +9.290e-07) T P -1.842e-04 Delta/P +0.00000 T | L_k/L0 1.00327 (895 1.00326, 899 0.99114) T | (mu/n^3) Delta -0.005 ueV | E_k -0.49972522327 D/R_ref 0.7435 
+    -> H W1 Z: par 3, T
+  S_W1_F0_k05    J_phi-n +1.3318e-05 dryf -8.7e-08 B | ref +1.3318e-05 B | Delta -2.158e-10 (899 +9.754e-07) T P -7.367e-04 Delta/P +0.00000 T | L_k/L0 1.00058 (895 1.00057, 899 0.98820) T | (mu/n^3) Delta -0.006 ueV | E_k -0.49970622506 D/R_ref 0.9369 
+  S_W1_F0_k10    J_phi-n +1.3009e-05 dryf -1.3e-07 B | ref +1.3009e-05 B | Delta -2.028e-10 (899 +9.645e-07) T P -3.683e-04 Delta/P +0.00000 T | L_k/L0 1.00153 (895 1.00153, 899 0.98924) T | (mu/n^3) Delta -0.006 ueV | E_k -0.49970569160 D/R_ref 0.8727 
+  S_W1_F0_k20    J_phi-n +1.2441e-05 dryf -2.4e-07 B | ref +1.2442e-05 B | Delta -1.776e-10 (899 +9.268e-07) T P -1.842e-04 Delta/P +0.00000 T | L_k/L0 1.00331 (895 1.00330, 899 0.99118) T | (mu/n^3) Delta -0.005 ueV | E_k -0.49970457433 D/R_ref 0.7435 
+    -> H W1 F0: par 3, T
+  S_W1_F1_k05    J_phi-n +1.3318e-05 dryf -8.7e-08 B | ref +1.3318e-05 B | Delta -1.846e-10 (899 +9.753e-07) T P -7.367e-04 Delta/P +0.00000 T | L_k/L0 1.00058 (895 1.00057, 899 0.98820) T | (mu/n^3) Delta -0.005 ueV | E_k -0.49970609862 D/R_ref 0.9369 
+  S_W1_F1_k10    J_phi-n +1.3009e-05 dryf -1.3e-07 B | ref +1.3009e-05 B | Delta -1.952e-10 (899 +9.645e-07) T P -3.683e-04 Delta/P +0.00000 T | L_k/L0 1.00153 (895 1.00153, 899 0.98924) T | (mu/n^3) Delta -0.005 ueV | E_k -0.49970556545 D/R_ref 0.8727 
+  S_W1_F1_k20    J_phi-n +1.2441e-05 dryf -2.4e-07 B | ref +1.2442e-05 B | Delta -1.968e-10 (899 +9.267e-07) T P -1.842e-04 Delta/P +0.00000 T | L_k/L0 1.00331 (895 1.00330, 899 0.99118) T | (mu/n^3) Delta -0.005 ueV | E_k -0.49970444849 D/R_ref 0.7435 
+    -> H W1 F1: par 3, T
+  S_W2_Z_k05     J_phi-n -8.5596e-06 dryf -6.7e-07 B | ref -8.5648e-06 B | Delta +5.213e-09 (899 +4.062e-08)  P -2.380e-03 Delta/P -0.00000 T | L_k/L0 0.99768 (895 0.99766, 899 0.99642)  | (mu/n^3) Delta +0.018 ueV | E_k -0.12493471414 D/R_ref 0.8070 
+  S_W2_Z_k10     J_phi-n -9.1902e-06 dryf +8.9e-10 B | ref -9.1975e-06 B | Delta +7.318e-09 (899 +4.038e-08)  P -1.190e-03 Delta/P -0.00001 T | L_k/L0 0.99845 (895 0.99842, 899 0.99719)  | (mu/n^3) Delta +0.025 ueV | E_k -0.12493437877 D/R_ref 0.6094 
+  S_W2_Z_k20     J_phi-n -9.9289e-06 dryf -2.5e-08 B | ref -9.9347e-06 B | Delta +5.778e-09 (899 +3.665e-08)  P -5.950e-04 Delta/P -0.00001 T | L_k/L0 0.99975 (895 0.99973, 899 0.99850)  | (mu/n^3) Delta +0.020 ueV | E_k -0.12493364320 D/R_ref 0.2128 
+    -> H W2 Z: par 3, T
+  S_W2_F0_k05    J_phi-n -8.5583e-06 dryf -6.6e-07 B | ref -8.5641e-06 B | Delta +5.794e-09 (899 +3.624e-08)  P -2.372e-03 Delta/P -0.00000 T | L_k/L0 0.99771 (895 0.99768, 899 0.99645)  | (mu/n^3) Delta +0.020 ueV | E_k -0.12493304291 D/R_ref 0.8066 
+  S_W2_F0_k10    J_phi-n -9.1886e-06 dryf +6.7e-10 B | ref -9.1954e-06 B | Delta +6.890e-09 (899 +3.840e-08)  P -1.186e-03 Delta/P -0.00001 T | L_k/L0 0.99847 (895 0.99844, 899 0.99721)  | (mu/n^3) Delta +0.023 ueV | E_k -0.12493271110 D/R_ref 0.6095 
+  S_W2_F0_k20    J_phi-n -9.9272e-06 dryf -2.5e-08 B | ref -9.9333e-06 B | Delta +6.144e-09 (899 +3.639e-08)  P -5.931e-04 Delta/P -0.00001 T | L_k/L0 0.99978 (895 0.99975, 899 0.99853)  | (mu/n^3) Delta +0.021 ueV | E_k -0.12493197890 D/R_ref 0.2124 
+    -> H W2 F0: par 3, T
+  S_W2_F1_k05    J_phi-n -8.5583e-06 dryf -6.6e-07 B | ref -8.5640e-06 B | Delta +5.711e-09 (899 +3.574e-08)  P -2.372e-03 Delta/P -0.00000 T | L_k/L0 0.99771 (895 0.99768, 899 0.99645)  | (mu/n^3) Delta +0.019 ueV | E_k -0.12493303195 D/R_ref 0.8063 
+  S_W2_F1_k10    J_phi-n -9.1884e-06 dryf +7.1e-10 B | ref -9.1956e-06 B | Delta +7.203e-09 (899 +3.875e-08)  P -1.186e-03 Delta/P -0.00001 T | L_k/L0 0.99847 (895 0.99844, 899 0.99721)  | (mu/n^3) Delta +0.024 ueV | E_k -0.12493270061 D/R_ref 0.6094 
+  S_W2_F1_k20    J_phi-n -9.9271e-06 dryf -2.5e-08 B | ref -9.9334e-06 B | Delta +6.277e-09 (899 +3.613e-08)  P -5.929e-04 Delta/P -0.00001 T | L_k/L0 0.99978 (895 0.99975, 899 0.99853)  | (mu/n^3) Delta +0.021 ueV | E_k -0.12493196877 D/R_ref 0.2124 
+    -> H W2 F1: par 3, T
+  S_CP_Z         J_phi-n -1.0960e-06 dryf +0.0e+00 B | ref -1.0960e-06 B | Delta +0.000e+00 (899 +0.000e+00)  P -3.303e-05 Delta/P -0.00000 T | L_k/L0 0.99999 (895 0.99999, 899 0.99999)  | (mu/n^3) Delta +0.000 ueV | E_k -0.25000470796 D/R_ref 0.9993 
+    -> P CP Z: par 1, T
+  S_CP_pPs       J_phi-n -1.0960e-06 dryf +0.0e+00 B | ref -1.0960e-06 B | Delta +0.000e+00 (899 +0.000e+00)  P -3.303e-05 Delta/P -0.00000 T | L_k/L0 0.99999 (895 0.99999, 899 0.99999)  | (mu/n^3) Delta +0.000 ueV | E_k -0.25000470796 D/R_ref 0.9993 
+    -> P CP pPs: par 1, T
+  S_CP_oPs       J_phi-n -1.0974e-06 dryf -1.1e-16 B | ref -1.0974e-06 B | Delta +0.000e+00 (899 +0.000e+00)  P -3.301e-05 Delta/P -0.00000 T | L_k/L0 1.00001 (895 1.00001, 899 1.00001)  | (mu/n^3) Delta +0.000 ueV | E_k -0.24999470300 D/R_ref 0.9992 
+    -> P CP oPs: par 1, T
+  S_P1_Z_k05     J_phi-n +3.8741e-05 dryf +3.5e-07 B | ref +3.8742e-05 B | Delta -1.771e-09 (899 +1.117e-06) T P -3.415e-04 Delta/P +0.00001 T | L_k/L0 0.99894 (895 0.99894, 899 0.99587) T | (mu/n^3) Delta -0.024 ueV | E_k -0.24998728860 D/R_ref 0.8865 
+  S_P1_Z_k10     J_phi-n +2.5388e-05 dryf +2.8e-07 B | ref +2.5389e-05 B | Delta -9.634e-10 (899 +6.798e-07) T P -1.707e-04 Delta/P +0.00001 T | L_k/L0 0.99935 (895 0.99935, 899 0.99628) T | (mu/n^3) Delta -0.013 ueV | E_k -0.24999311112 D/R_ref 0.7736 
+  S_P1_Z_k20     J_phi-n +1.7989e-05 dryf +1.5e-07 B | ref +1.7990e-05 B | Delta -5.592e-10 (899 +4.507e-07) T P -8.537e-05 Delta/P +0.00001 T | L_k/L0 1.00009 (895 1.00009, 899 0.99704) T | (mu/n^3) Delta -0.008 ueV | E_k -0.24999510532 D/R_ref 0.5473 
+    -> P P1 Z: par 3, T
+  S_P1_pPs_k05   J_phi-n +3.8741e-05 dryf +3.5e-07 B | ref +3.8742e-05 B | Delta -1.771e-09 (899 +1.117e-06) T P -3.415e-04 Delta/P +0.00001 T | L_k/L0 0.99894 (895 0.99894, 899 0.99587) T | (mu/n^3) Delta -0.024 ueV | E_k -0.24998728860 D/R_ref 0.8865 
+  S_P1_pPs_k10   J_phi-n +2.5388e-05 dryf +2.8e-07 B | ref +2.5389e-05 B | Delta -9.634e-10 (899 +6.798e-07) T P -1.707e-04 Delta/P +0.00001 T | L_k/L0 0.99935 (895 0.99935, 899 0.99628) T | (mu/n^3) Delta -0.013 ueV | E_k -0.24999311112 D/R_ref 0.7736 
+  S_P1_pPs_k20   J_phi-n +1.7989e-05 dryf +1.5e-07 B | ref +1.7990e-05 B | Delta -5.592e-10 (899 +4.507e-07) T P -8.537e-05 Delta/P +0.00001 T | L_k/L0 1.00009 (895 1.00009, 899 0.99704) T | (mu/n^3) Delta -0.008 ueV | E_k -0.24999510532 D/R_ref 0.5473 
+    -> P P1 pPs: par 3, T
+  S_P1_oPs_k05   J_phi-n +3.8722e-05 dryf +3.5e-07 B | ref +3.8723e-05 B | Delta -1.820e-09 (899 +1.110e-06) T P -3.414e-04 Delta/P +0.00001 T | L_k/L0 0.99900 (895 0.99900, 899 0.99592) T | (mu/n^3) Delta -0.025 ueV | E_k -0.24997163404 D/R_ref 0.8865 
+  S_P1_oPs_k10   J_phi-n +2.5376e-05 dryf +2.8e-07 B | ref +2.5377e-05 B | Delta -9.612e-10 (899 +6.763e-07) T P -1.707e-04 Delta/P +0.00001 T | L_k/L0 0.99941 (895 0.99940, 899 0.99634) T | (mu/n^3) Delta -0.013 ueV | E_k -0.24997746476 D/R_ref 0.7735 
+  S_P1_oPs_k20   J_phi-n +1.7982e-05 dryf +1.5e-07 B | ref +1.7983e-05 B | Delta -5.815e-10 (899 +4.489e-07) T P -8.534e-05 Delta/P +0.00001 T | L_k/L0 1.00015 (895 1.00014, 899 0.99710) T | (mu/n^3) Delta -0.008 ueV | E_k -0.24997947981 D/R_ref 0.5472 
+    -> P P1 oPs: par 3, T
+  S_P2_Z_k05     J_phi-n +5.0246e-05 dryf -1.4e-05 - | ref +5.0388e-05 - | Delta -1.425e-07 (899 +1.330e-07)  P -1.140e-03 Delta/P +0.00013  | L_k/L0 0.99800 (895 0.99798, 899 0.99768)  | (mu/n^3) Delta -0.242 ueV | E_k -0.06249754738 D/R_ref 0.6275 
+  S_P2_Z_k10     J_phi-n -1.0355e-05 dryf +1.1e-08 B | ref -1.0346e-05 B | Delta -9.092e-09 (899 +8.077e-08)  P -5.699e-04 Delta/P +0.00002 T | L_k/L0 0.99779 (895 0.99777, 899 0.99747)  | (mu/n^3) Delta -0.015 ueV | E_k -0.06250092330 D/R_ref 0.2519 
+  S_P2_Z_k20     J_phi-n -3.6269e-05 dryf +1.1e-07 B | ref -3.6263e-05 B | Delta -6.605e-09 (899 +5.036e-08)  P -2.849e-04 Delta/P +0.00002 T | L_k/L0 0.99731 (895 0.99730, 899 0.99699)  | (mu/n^3) Delta -0.011 ueV | E_k -0.06250172613 D/R_ref -0.4929 
+    -> P P2 Z: par 2, T
+  S_P2_pPs_k05   J_phi-n +5.0246e-05 dryf -1.4e-05 - | ref +5.0388e-05 - | Delta -1.425e-07 (899 +1.330e-07)  P -1.140e-03 Delta/P +0.00013  | L_k/L0 0.99800 (895 0.99798, 899 0.99768)  | (mu/n^3) Delta -0.242 ueV | E_k -0.06249754738 D/R_ref 0.6275 
+  S_P2_pPs_k10   J_phi-n -1.0355e-05 dryf +1.1e-08 B | ref -1.0346e-05 B | Delta -9.092e-09 (899 +8.077e-08)  P -5.699e-04 Delta/P +0.00002 T | L_k/L0 0.99779 (895 0.99777, 899 0.99747)  | (mu/n^3) Delta -0.015 ueV | E_k -0.06250092330 D/R_ref 0.2519 
+  S_P2_pPs_k20   J_phi-n -3.6269e-05 dryf +1.1e-07 B | ref -3.6263e-05 B | Delta -6.605e-09 (899 +5.036e-08)  P -2.849e-04 Delta/P +0.00002 T | L_k/L0 0.99731 (895 0.99730, 899 0.99699)  | (mu/n^3) Delta -0.011 ueV | E_k -0.06250172613 D/R_ref -0.4929 
+    -> P P2 pPs: par 2, T
+  S_P2_oPs_k05   J_phi-n +4.9950e-05 dryf -1.4e-05 - | ref +5.0091e-05 - | Delta -1.417e-07 (899 +1.311e-07)  P -1.139e-03 Delta/P +0.00012  | L_k/L0 0.99803 (895 0.99802, 899 0.99771)  | (mu/n^3) Delta -0.241 ueV | E_k -0.06249631063 D/R_ref 0.6276 
+  S_P2_oPs_k10   J_phi-n -1.0368e-05 dryf +1.6e-08 B | ref -1.0358e-05 B | Delta -9.932e-09 (899 +7.932e-08)  P -5.697e-04 Delta/P +0.00002 T | L_k/L0 0.99782 (895 0.99781, 899 0.99750)  | (mu/n^3) Delta -0.017 ueV | E_k -0.06249966803 D/R_ref 0.2517 
+  S_P2_oPs_k20   J_phi-n -3.6276e-05 dryf +1.1e-07 B | ref -3.6269e-05 B | Delta -7.245e-09 (899 +4.922e-08)  P -2.849e-04 Delta/P +0.00003 T | L_k/L0 0.99734 (895 0.99733, 899 0.99702)  | (mu/n^3) Delta -0.012 ueV | E_k -0.06250046944 D/R_ref -0.4930 
+    -> P P2 oPs: par 2, T
+H900s (18): TAK
+H900a (GLOWNA A, 18): TAK
+H900d: TAK
+H900c (42): TAK
+=== linie: kolowa n = 1 (k 1) -> elipsa n = 2 (E0, kappa -> 0); 900, 895 ref, 899 ===
+  900 SAVG  H Z  : 2,466,064,352.0 MHz = 121.5672 nm = 10.198823 eV, wobec 1S-2S +1.1917e-06 = +12.2 ueV  (blokady c B, e2 BBB)
+  900 SAVG  H F0 : 2,465,987,829.0 MHz = 121.5709 nm = 10.198506 eV, wobec 1S-2S -2.9839e-05 = -304.3 ueV  (blokady c B, e2 BBB)
+  900 SAVG  H F1 : 2,465,987,369.8 MHz = 121.5710 nm = 10.198504 eV, wobec 1S-2S -3.0025e-05 = -306.2 ueV  (blokady c B, e2 BBB)
+  900 SAVG  P Z  : 1,233,740,490.6 MHz = 242.9947 nm = 5.102341 eV, wobec 1S-2S +1.0804e-04 = +551.2 ueV  (blokady c B, e2 -BB)
+  900 SAVG  P pPs: 1,233,740,490.6 MHz = 242.9947 nm = 5.102341 eV, wobec 1S-2S +1.0804e-04 = +551.2 ueV  (blokady c B, e2 -BB)
+  900 SAVG  P oPs: 1,233,682,793.9 MHz = 243.0061 nm = 5.102102 eV, wobec 1S-2S +6.1265e-05 = +312.6 ueV  (blokady c B, e2 -BB)
+  900 SAVG: wodor F=1 - F=0 -459.2 MHz (pomiar -1242,85)
+  900 SAVG: Ps o-Ps - p-Ps -57696.7 MHz
+  895 ref   H Z  : 2,466,064,411.5 MHz = 121.5672 nm = 10.198823 eV, wobec 1S-2S +1.2158e-06 = +12.4 ueV  (blokady c B, e2 BBB)
+  895 ref   H F0 : 2,465,987,891.0 MHz = 121.5709 nm = 10.198506 eV, wobec 1S-2S -2.9814e-05 = -304.1 ueV  (blokady c B, e2 BBB)
+  895 ref   H F1 : 2,465,987,425.8 MHz = 121.5710 nm = 10.198505 eV, wobec 1S-2S -3.0002e-05 = -306.0 ueV  (blokady c B, e2 BBB)
+  895 ref   P Z  : 1,233,740,570.7 MHz = 242.9947 nm = 5.102341 eV, wobec 1S-2S +1.0810e-04 = +551.5 ueV  (blokady c B, e2 -BB)
+  895 ref   P pPs: 1,233,740,570.7 MHz = 242.9947 nm = 5.102341 eV, wobec 1S-2S +1.0810e-04 = +551.5 ueV  (blokady c B, e2 -BB)
+  895 ref   P oPs: 1,233,682,874.8 MHz = 243.0061 nm = 5.102102 eV, wobec 1S-2S +6.1331e-05 = +312.9 ueV  (blokady c B, e2 -BB)
+  895 ref: wodor F=1 - F=0 -465.2 MHz (pomiar -1242,85)
+  895 ref: Ps o-Ps - p-Ps -57695.9 MHz
+  899 SRET  H Z  : 2,466,064,421.8 MHz = 121.5672 nm = 10.198823 eV, wobec 1S-2S +1.2200e-06 = +12.4 ueV  (blokady c B, e2 BBB)
+  899 SRET  H F0 : 2,465,987,920.9 MHz = 121.5709 nm = 10.198507 eV, wobec 1S-2S -2.9801e-05 = -303.9 ueV  (blokady c B, e2 BBB)
+  899 SRET  H F1 : 2,465,987,455.9 MHz = 121.5710 nm = 10.198505 eV, wobec 1S-2S -2.9990e-05 = -305.9 ueV  (blokady c B, e2 BBB)
+  899 SRET  P Z  : 1,233,740,628.4 MHz = 242.9947 nm = 5.102341 eV, wobec 1S-2S +1.0815e-04 = +551.7 ueV  (blokady c B, e2 -BB)
+  899 SRET  P pPs: 1,233,740,628.4 MHz = 242.9947 nm = 5.102341 eV, wobec 1S-2S +1.0815e-04 = +551.7 ueV  (blokady c B, e2 -BB)
+  899 SRET  P oPs: 1,233,682,936.8 MHz = 243.0061 nm = 5.102103 eV, wobec 1S-2S +6.1381e-05 = +313.2 ueV  (blokady c B, e2 -BB)
+  899 SRET: wodor F=1 - F=0 -465.0 MHz (pomiar -1242,85)
+  899 SRET: Ps o-Ps - p-Ps -57691.7 MHz

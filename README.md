@@ -12676,6 +12676,25 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Linia 1S–2S trafia w cel, ale cel jest zły (audyt 911)
+
+W 910 stan 2S — bardzo wydłużona orbita — przy słabszej blokadzie fazy nie trzymał L. 911 daje mu blokady dwa, cztery i osiem razy
+mocniejsze (te same trzy słabe siły χ, ta sama podwójna granica) i pierwszy raz liczy linię 1S–2S inaczej: nie z surowej energii biegu,
+którą psuje to, że J orbity nie jest dokładnie równe n, tylko z odchyłki od energii przy J = n. Wodór bez spinu, F = 0 i F = 1 osobno,
+Ps p-Ps i o-Ps jako raport.
+
+Przy mocniejszych blokadach 2S trzyma L (tylko najsłabsza przekracza próg dryfu o włos), a wkład χ do precesji jest znów liniowy. W
+granicy precesja 2S wynosi jednak 0,94 Sommerfelda, a energia jest o 7,5 % (11 µeV) głębsza od celu — obie główne reguły NIE.
+
+Linia 1S–2S wychodzi 121,5594 nm i zgadza się z celem modelu do 3·10⁻⁷ (3 µeV) — odchyłki 1S i 2S prawie się znoszą. Ale sam cel jest
+o 6,5·10⁻⁵ (660 µeV) od pomiaru. Zauważyłem to jeszcze przed wynikami: od 906 stany S celują we wzór Sommerfelda z momentem ½, a poziom
+Diraca, który zgadza się z doświadczeniem do przesunięcia Lamba, odpowiada momentowi 1. Z takim celem linia wodoru byłaby od pomiaru o
+2,9·10⁻⁶, czyli dokładnie o efekt QED, którego model nie zawiera.
+
+Dla modelu: procedura i miara linii działają, ale stany S celują w złą strukturę subtelną. Zanim linia 1S–2S stanie się bramką,
+trzeba zdecydować, czy stan 1S ma być orbitą z momentem 1, czy z momentem ½ i poprawką spinową sprowadzającą go do Diraca (decyzja
+autora). Dane: `audits/data/section-911/`.
+
 #### Stan 1S wytrzymuje granicę, stan 2S jeszcze nie (audyt 910)
 
 909 znalazł po fakcie, że wkład zegara χ do precesji rośnie liniowo z jego siłą. 910 zapisuje to z góry i rozszerza na n = 2: stany

@@ -1,0 +1,73 @@
+AUDYT 911 -- STAN (2, 1/2) Z MOCNIEJSZA BLOKADA psi: k 2 / 4 / 8 (ZAMIAST 0,5 / 1 / 2), PODWOJNA GRANICA kappa -> 0 I q -> 0 LINIOWO;
+LINIA 1S-2S Z ODCHYLEK D (PRZY J = n) RAZEM Z (1, 1/2) Z AUDYTU 910
+(PROGRAM ../section-904/local904.cpp BEZ ZMIAN, D3 0, PROGRAM BAZOWY MODE 1 + RCLK 1 MAS 1 CHIP 1; SILNIK NIETKNIETY).
+PREREG 2026-12-02 17:46 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 911: (2, 1/2) z k 2 / 4 / 8".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 910 (k 0,5 / 1 / 2, q 10 / 30 / 100): (2, 1/2) (e 0,968) nietrzymane przy k 0,5 / 1 (wodor L_k / L_imp 1,044-1,053 / 1,004-1,012, dryf L i dryf J
+    -3,3e-3 / -1,0e-2, J_tot 2,026 / 2,006; Ps 1,008 / 1,002).  k 2: wodor q 30 trzymane (L 0,998), q 10 dryf J -1,1e-6 (prog 1e-6), q 100 dryf J -1,1e-6
+    (L 0,991); Ps k 2 q 10 i 30 trzymane, q 100 L 0,982.  Przy k 2 D / R_ref wodor 0,887-0,900, Ps 0,544-0,553 (pojedyncze biegi, bez granicy).
+  - 910 (1, 1/2): granica R00 / R_ref wodor Z 1,0088 (-7,97 ueV), F=0 1,0086, F=1 1,0086; dphi00 / dphi_S 1,003; Ps p-Ps / o-Ps 0,9883 / 0,9881, 0,998.
+  - 910 POST HOC: linie z E_k odchylone ~1e-4 przez J_tot != n (E_k ~ -mu / 2 J_tot^2); dlatego tu linia glowna z D.
+  - 905: utrata |J| rosnie z kappa nieliniowo (ze spinem ~kappa^0,7-0,9) -- ryzyko dla prostej w k przy dlugim ramieniu ekstrapolacji (k 2 -> 0).
+  - 910 (2, 1/2): (dphi0 - dphi_S) / q -3,2e-5 / -2,8e-5 / -2,4e-5 (biegi nietrzymane); dphi_S(L 1/2) = 6,697e-4 na okres.
+  - Czas ~9-10 min na bieg (910).
+KONSTRUKCJA.  Bez nowego kodu.  Jak 910 (MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 1, LL 1, SRET 1, SAVG 1; S3 CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, RR 0,
+  GBAL 0; wodor W 2,0, Ps W 4,0, DX = W / 5; RCUT 0,05 / 0,1; KAPPA = k x (-0,2 Gamma^2 / mu), k 2 / 4 / 8; KAPR = q x KAPPA(k = 1) (bez zmian wzgledem
+  910); RCLK 1, MAS 1, CHIP 1; TEND 6e4; start z peryapsis, N0 = 2, E0 = sqrt(1 - 1/16); xargs -P 3, ulimit -v 2500000, LC_ALL=C).
+BIEGI.  Stan (2, 1/2) x q 10 / 30 / 100 x k 2 / 4 / 8 = 9 na kanal; wodor Z / F=0 / F=1: 27; Ps p-Ps / o-Ps (tylko raport): 18.  Razem 45.
+  Biegi k 2 powtarzaja 910 (te same zmienne i nazwy).  (1, 1/2) nie liczone ponownie -- granice R00 z 910 (runs910.tar.xz, ana910.py).
+DEFINICJE.  Per bieg jak 910 (srednie ostatnich 20 % cykli; dryf J_phi, dryf L, L_k, J_r, E_k, D = E_k + mu / 2 J_tot^2, dphi).  Per (kanal, q): R0(q),
+  dphi0(q), E0(q) = wyrazy stale prostych D(k), dphi(k), E_k(k) po k 2 / 4 / 8.  Granica q -> 0: prosta w q przez trzy punkty -> R00, dphi00, E00.
+  Odniesienie jak 910: R_ref (894) z J = srednie J_tot, L = L_imp = 1/2; dphi_S = 2 pi (L / sqrt(L^2 - alpha^2) - 1).
+  Trzymanie L przy q (jak 910): 3 / 3 biegi bez STOP, |L_k / L_imp - 1| <= 1e-2, |dryf L| <= 1e-4, |dryf J_phi| < 1e-6.
+  Linia z D (glowna): f_D = [(-mu / 8 + R00(2, 1/2)) - (-mu / 2 + R00(1, 1/2))] x Hartree (6,579683920502e9 MHz), R00(1, 1/2) z 910 tym samym kanalem.
+  Odniesienie modelowe (raport): f_ref = to samo z R_ref przy J = n (Dirac + odrzut wg R_ref, C 137, bez QED).
+REGULY (osobno wodor Z, F = 0, F = 1; Ps p-Ps, o-Ps tylko raport).
+ H911b  biegi k 2 = 910 bajtowo (archiwum ../section-910/runs/runs910.tar.xz), 15 / 15 (wszystkie kanaly).  Przewidywanie: TAK.
+ H911h  L trzymane przy q 10 / 30 / 100 (3 / 3 biegi k 2 / 4 / 8) w Z / F=0 / F=1.  Przewidywanie: NIE dla q 10 i 100 przez biegi k 2 (910: dryf J
+        -1,1e-6), reszta TAK -- ryzyko w obie strony (k 8 moze tracic |J| silniej, 905).
+ H911q  liniowosc: max / min z |dphi0(q) - dphi_S| / q po q 10 / 30 / 100 <= 1,3.  Przewidywanie: TAK.
+ H911a (GLOWNA A)  dphi00 > 0 i |dphi00 / dphi_S - 1| <= 0,01 w Z / F=0 / F=1.  Przewidywanie: niepewne (dlugie ramie k).
+ H911s (GLOWNA S)  |R00 - R_ref| <= 0,01 |R_ref| w Z / F=0 / F=1.  Przewidywanie: niepewne (k 2: D / R_ref 0,89-0,90).
+ H911l  linia 1S-2S z D: |f_D - 2 466 061 413,187 MHz| <= 1e-5 x tej wartosci (Parthey 2011) w Z / F=0 / F=1.  Przewidywanie: TAK, jesli s TAK (odchylka
+        energii 1 % = ~1,5 ueV w 2S i ~9 ueV w 1S, czyli ~2,5 GHz = 1e-6; QED (Lamb 1S - 2S ~7 GHz) poza modelem).
+DECYZJA.  h, a, s TAK -> stan 2S przechodzi procedure L3 przy k 2 / 4 / 8; linia z D jako pierwsza linia 1S-2S L3 (l TAK).  s TAK, a NIE -> energia i linia,
+  precesja do dalszej pracy.  h NIE -> raport, ktore biegi traca L.  s NIE -> raport (kandydat: nieliniowosc w kappa -- POST HOC parabola w k).
+RAPORT.  Per bieg, per q, granice; LINIE: wodor 1S-2S z D (i z E00) w MHz, nm, eV, wobec Parthey 2011 w MHz, wzgl., ueV; f_D - f_ref; F=1 - F=0 z D
+  (pomiar -1 242,85 MHz); Ps p-Ps / o-Ps 1S-2S z D wobec Fee 1993 (1 233 607 216,4 MHz), o-Ps - p-Ps.
+LIMITS.  Orbity plaskie; L importowane jako cel i start; jedno W, Gamma, C (137, nie 137,036); trzy k i trzy q; (1, 1/2) z innej serii k (0,5 / 1 / 2).
+UJAWNIENIE.  runs/jobs911.py, runs/all.sh, ana911.py pisane po tym preregu; drzewo d22abca4.
+
+UZUPELNIENIE 1 (2026-12-02 19:45; po biegach, analiza out/ana911.txt wg ana911.py pisanego przed wynikami; POST HOC out/ana911_posthoc.txt wg ana911_posthoc.py).
+CZASY.  45 biegow, build 17:47:12, ALLDONE 19:44:27 (1 h 57 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP.
+ODSTEPSTWA.  (1) Przed wynikami (biegi w toku, bez danych 911): czesc ana911.py liczaca granice (1, 1/2) sprawdzona na archiwum 910 (te same liczby co
+  ana910).  (2) Przed wynikami policzone samo odniesienie f_ref (wzor, bez danych): Sommerfeld przy L = 1/2 daje 1S-2S wodoru 2 466 221 864,2 MHz, czyli
+  +160 451 MHz = +6,5e-5 wobec Parthey 2011 (Ps +1,46e-4 wobec Fee 1993) -- przewidywanie H911l ("TAK, jesli s TAK") bylo bledne z zalozenia, bo cel
+  L = 1/2 nie jest poziomem Diraca (k = j + 1/2 = 1).  Regula zostaje bez zmian; ujawnione autorowi przed wynikami.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno -- wszedzie te same do 3e-3 wzgl.).
+  H911b  TAK (biegi k 2 = 910 bajtowo, 15 / 15).
+  H911h  NIE (Z / F=0 / F=1).  Tylko biegi k 2: q 10 i q 100 dryf J -1,0e-6 do -1,1e-6 (prog < 1e-6).  k 4 i k 8 trzymane przy kazdym q (L_k / L_imp
+         0,990-1,0013, dryf L <= 4,4e-5, dryf J <= 6,2e-7); q 30 trzymane 3 / 3.  J_tot 2,000019 / 1,999973 / 1,999831 (Z, q 10 / 30 / 100).
+  H911q  TAK (max / min |dphi0 - dphi_S| / q 1,080 w Z / F=0 / F=1; (dphi0 - dphi_S) / q -2,50e-5 / -2,49e-5 / -2,32e-5).
+  H911a  NIE (GLOWNA A).  dphi00 / dphi_S Z 0,9400, F=0 0,9398, F=1 0,9398 (parabola w k 0,942).
+  H911s  NIE (GLOWNA S).  R00 / R_ref Z 1,0746 (R00 - R_ref -10,98 ueV, R_ref -147,20 ueV), F=0 1,0761 (-11,20), F=1 1,0764 (-11,25); parabola w k 1,073-1,078.
+  H911l  NIE (Z / F=0 / F=1; z zalozenia, ODSTEPSTWO 2).  1S-2S z D: Z 2 466 221 112,8 MHz = 121,559440 nm = 10,1994710 eV, wobec Parthey 2011
+         +159 699,6 MHz = +6,476e-5 = +660,47 ueV; F=0 2 466 220 985,6 MHz (+6,471e-5, +659,94 ueV); F=1 2 466 220 978,0 MHz (+6,470e-5, +659,91 ueV).
+         Wobec wlasnego odniesienia f_ref (Sommerfeld L = 1/2): Z -751,5 MHz = -3,108 ueV, F=0 -878,6 MHz = -3,634 ueV, F=1 -886,3 MHz = -3,665 ueV
+         (3,0e-7 -- odchylki energii 1S -7,97 i 2S -10,98 ueV w duzej mierze sie znosza).
+  Ps (raport): (2, 1/2) trzymane przy q 10 i 30, q 100 L 0,980-0,982; R00 / R_ref p-Ps 0,9170 (+6,23 ueV), o-Ps 0,9162 (+6,29 ueV); dphi00 / dphi_S
+         0,842 / 0,842; liniowosc 1,110.
+LINIE.  Wodor 1S-2S z D jak wyzej; z E00 Z 2 465 796 747,6 MHz = 121,5804 nm = 10,197716 eV (-1,07e-4; J_tot != n jak 910).  F=1 - F=0 z D -7,7 MHz =
+  -0,032 ueV (pomiar -1 242,85 MHz).  Ps 1S-2S z D: p-Ps 1 233 787 714,3 MHz = 242,985446 nm = 5,1025360 eV (wobec Fee 1993 +180 497,9 MHz = +1,463e-4 =
+  +746,48 ueV; wobec f_ref +84,9 MHz = +0,351 ueV), o-Ps 1 233 787 681,7 MHz = 242,985452 nm = 5,1025359 eV (+180 465,3 MHz = +1,463e-4 = +746,34 ueV;
+  wobec f_ref +52,4 MHz); o-Ps - p-Ps -32,6 MHz = -0,135 ueV.
+POST HOC (po wynikach, nie reguly).
+  (a) Odniesienie: Sommerfeld z k = j + 1/2 = 1 (= Dirac dla S1/2, C 137) daje 1S-2S wodoru 2 466 068 556,8 MHz = 121,566960 nm, wobec Parthey 2011
+      +7 143,6 MHz = +2,90e-6 = +29,54 ueV (to przesuniecie Lamba 1S - 2S, QED poza modelem); przy C 137,036 +7 127,8 MHz.  Cel L = 1/2: +6,5e-5.
+      R(1S) przy L = 1/2 -219 030 MHz, przy k = 1 -43 821 MHz (5 razy mniej).  Ps (k = 1, C 137) +103 717 MHz = +8,4e-5 (Ps ma inne poprawki alfa^4).
+  (b) Model trzyma wlasny cel do 3e-7 w linii, ale cel jest zly o 6,5e-5: stany L = 1/2 odtwarzaja Sommerfelda z polcalkowitym k, a nie Diraca.
+  (c) Odchylki energii granicznej stanow L = 1/2 wodoru: 1S -7,97 ueV, 2S -10,98 ueV; L = 3/2 (910) -0,20 ueV -- przesuniecie dotyczy L = 1/2, nie n.
+DECYZJA (wg preregu: h NIE -> raport, ktore biegi traca L: tylko k 2 przy q 10 i 100, o 1e-7 ponad prog; s NIE -> raport).  Stan 2S w granicy:
+  energia 7,5 % (11 ueV) glebiej niz cel, precesja 0,94; linia 1S-2S z D zgodna z celem do 3e-7, ale cel L = 1/2 odbiega od pomiaru o 6,5e-5,
+  a cel Diraca (k = 1) -- o 2,9e-6 (Lamb).  Dla autora: decyzja o celu stanow S -- L = 1 (Dirac, k = j + 1/2) zamiast L = 1/2, albo L = 1/2 z poprawka
+  spinowa, ktora ma sprowadzic Sommerfelda do Diraca; dopiero potem linia 1S-2S z D jako bramka.

@@ -1,0 +1,10 @@
+AUDYT 907 -- PROVENANCE
+Drzewo bazowe: 3f163ad8 (audyt 906).  Silnik nietkniety.  Program ../section-904/local904.cpp bez zmian (kompilowany z tamtego katalogu), D3 0 =
+  program bazowy MODE 1 (local901); kontrola B = 906 bajtowo (H907b).
+Pliki: prereg907.txt (2026-12-01 21:14, UZUPELNIENIE 1 2026-12-02), runs/jobs907.py (76 biegow MODE 1: B 1, W 36 (wodor Z / F=0 / F=1, (1, 1/2), (2, 1/2),
+  W 1,0 / 0,5), D 9 ((2, 3/2) W 0,5), T 12 (wodor Z (3, 1/2), (3, 3/2), W 2,0 / 0,5, TEND 1,2e5), P 18 (Ps Z / p-Ps / o-Ps W 1,0); DX = W / 5; k 0,5 / 1 / 2),
+  runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana907.py (reguly, pisany przed wynikami; serie W 2,0 z ../section-906/runs/runs906.tar.xz),
+  ana907_posthoc.py (po wynikach: ekstrapolacja L_k, R_ref i dphi_S z L_imp i L0).
+Biegi: build 2026-12-01 21:15:23 - ALLDONE 2026-12-02 01:03:44, wyniki w runs/runs907.tar.xz (out/runs); analiza out/ana907.txt, out/ana907_posthoc.txt,
+  log out/runs907.log.  Pomiar czasu przed preregiem (3 x 600 j.a.) w scratchpadzie s907 (usuniety).
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s907 (usuniete).

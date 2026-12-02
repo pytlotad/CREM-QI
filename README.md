@@ -12676,6 +12676,22 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Węższe pole nie ratuje stanów L = ½ (audyt 907)
+
+W 906 wszystkie stany L = ½ — bardzo wydłużone elipsy, przelatujące 0,13 j.a. od jądra — wypadały z blokady fazy. Pierwsze podejrzenie:
+pole, którym orbita „pisze” fazę, ma szerokość 2 j.a., czyli dużo więcej niż ten najbliższy przelot. 907 zwęża je do 1 i 0,5 j.a. (koszt
+rachunku okazał się od tego niezależny) i dla n = 3 wydłuża bieg dwukrotnie; wodór bez spinu, F = 0 i F = 1 osobno, Ps raport.
+
+Wynik wg preregu: nie pomaga. Węższe pole trzyma całkowity moment pędu J lepiej, ale sam moment orbitalny L ucieka jeszcze bardziej —
+w stanie (1, ½) o kilka procent przy szerokości 2, o 10–29 % przy 1 i o 31–60 % przy 0,5, i tym więcej, im silniejsza blokada. Orbita
+się zaokrągla: blokada, ciągnąc przy jądrze, zmienia jej mimośród. Energia i tempo precesji nie zbliżają się do Sommerfelda. Stany o
+większym L znoszą każde pole (zgodność do 1 %), choć przy szerokości 0,5 też lekko przesuwają L. Linia 1S–2S liczona przy 0,5 wypada
+zaskakująco blisko pomiaru (+1,5·10⁻⁵), ale to nie zasługa stanów: energia zależy prawie tylko od J, które blokada trzyma, a L odpłynęło.
+
+Dla modelu: szerokość pola nie jest przyczyną kłopotu i zostaje 2. Stanów L = ½ nie da się utrzymać samym importem L jako warunkiem
+początkowym — trzeba je albo wyłączyć z bramki L3 (zaliczając ją dla L ≥ 3/2), albo dodać trzymanie L w wersji relatywistycznej
+(decyzja autora). Dane: `audits/data/section-907/`.
+
 #### Relatywistyka dla stanów kwantowych: zgadza się tam, gdzie blokada trzyma, nie trzyma przy L = ½ (audyt 906, etap L3)
 
 Etap L3 planu pyta, czy relatywistyczna wersja programu (MODE 1, program bazowy z 901) daje dla stanów (n, L) z L = l + ½ energię i tempo

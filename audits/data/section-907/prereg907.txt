@@ -1,0 +1,92 @@
+AUDYT 907 -- STANY L = 1/2 W MODE 1 (PROGRAM BAZOWY ZE ZWROTAMI, L IMPORTOWANE): CZY WEZSZE POLE W I DLUZSZY BIEG PRZYWRACAJA BLOKADE,
+A Z NIA ZGODNOSC Z SOMMERFELDEM (BRAMKA L3)
+(PROGRAM ../section-904/local904.cpp BEZ ZMIAN, D3 0 = PROGRAM BAZOWY MODE 1 local901; SILNIK NIETKNIETY).
+PREREG 2026-12-01 21:14 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 907: stany L = 1/2 w MODE 1".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 906 (W 2,0 / DX 0,4 wodor, W 4,0 / DX 0,8 Ps, RCUT 0,05 / 0,1, TEND 6e4, k 0,5 / 1 / 2): bramka L3 niezaliczona.  Wszystkie stany L 1/2 bez blokady
+    (wodor Z / F=0 / F=1 identycznie): n 1 dryf J_phi -1,0e-6 / -1,6e-6 / -2,4e-6, L_k / L_imp 1,003 / 1,023 / 1,058; n 2 dryf do -1,0e-2, J_tot - n do
+    +2,6e-2, L_k / L_imp 0,90-0,96; n 3 J_tot - n +0,11-0,13.  R0 / R_ref L 1/2 1,05-1,55, dphi0 / dphi_S 0,92-1,08.  Z (3, 3/2) bez blokady (dryf
+    -1,2e-4 / -4,4e-5 / -1,9e-6; R0 / R_ref 1,071, precesja 0,9965).  Zablokowane (2, 3/2) Z / F=0 / F=1: R0 / R_ref 0,9958, dphi0 / dphi_S 0,9966;
+    Z (3, 5/2) 1,0035 / 0,9986.  Ps: zablokowane tylko (2, 3/2).
+  - Kandydaci 906 (nietestowani): pole W 2 szersze niz r_p 0,134 (n 1), 0,127 (n 2: a 4,00, e 0,968), 0,125 (n 3); RCUT; TEND dla n 3.
+  - RCUT w local904 tylko zatrzymuje bieg przy r < RCUT (zaden bieg 906 nie zatrzymany) -- nie wplywa na dynamike; nie skanowany.
+  - Pomiar czasu przed preregiem (wodor Z n 2 L 1/2 k 1, 600 j.a., nieoceniany): W 2,0 / 1,0 / 0,5 (DX = W / 5): 3,34 / 3,22 / 3,28 s, 19-20 MB --
+    koszt nie zalezy od W; ~5,5 min na 6e4 j.a. (-P 3: ~3 rownolegle).
+KONSTRUKCJA.  Bez nowego kodu.  local904 skompilowany z ../section-904, D3 0.  Wszystko jak 906 (MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 1, LL 1, SRET 1,
+  SAVG 1; S3 CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, RR 0, GBAL 0; RCUT 0,05 / 0,1; KAPPA = k x (-0,2 Gamma^2 / mu), k 0,5 / 1 / 2; start z peryapsis,
+  N0 = n, E0 = sqrt(1 - L^2 / n^2); xargs -P 3, ulimit -v 2500000, LC_ALL=C) poza W, DX = W / 5 i TEND.
+BIEGI.
+  B   kontrola: H_Z_n1_L1_k10 przy W 2,0, TEND 6e4 = wydruk 906 (archiwum ../section-906/runs/runs906.tar.xz).                                      1
+  W   wodor Z / F=0 / F=1, stany (1, 1/2), (2, 1/2), W 1,0 i 0,5, TEND 6e4 (W 2,0 = 906):  3 x 2 x 2 x 3 k =                                       36
+  D   wodor Z / F=0 / F=1, stan (2, 3/2), W 0,5, TEND 6e4 (do odstepu (2, 3/2) - (2, 1/2) przy tym samym W):  3 x 3 k =                          9
+  T   wodor Z, stany (3, 1/2), (3, 3/2), W 2,0 i 0,5, TEND 1,2e5:  2 x 2 x 3 k =                                                                   12
+  P   Ps Z / p-Ps / o-Ps, stany (1, 1/2), (2, 1/2), W 1,0 (DX 0,2), TEND 6e4 (tylko raport; 906: W 4,0):  3 x 2 x 3 k =                           18
+                                                                                                                                         Razem 76.
+DEFINICJE (jak 906).  Srednie ostatnich 20 % cykli: J_tot, J_phi = J_tot - (MS1 Phi1 + MS2 Phi2) / (2 pi), L_k, E_k (kolumna EJ), dphi = dtheta - 2 pi.
+  Blokada: |dryf J_phi| < 1e-6 (srednia 90-100 % minus 70-80 % cykli).  D = E_k + mu / (2 J_tot^2); R0, dphi0 = wyrazy stale prostych D(k), dphi(k).
+  R_ref jak 894 / 906 (J = J_tot, L = L_k, srednio po k); dphi_S = 2 pi (L / sqrt(L^2 - alpha^2) - 1), L = L_k.  Seria = (kanal, stan, W) x 3 k.
+  Dobra seria: 3 / 3 biegi bez STOP, z blokada i |L_k / L_imp - 1| <= 1e-3.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps tylko raport).
+ H907b  bieg B = 906 bajtowo.  Przewidywanie: TAK.
+ H907w (GLOWNA W)  istnieje W z {1,0; 0,5}, przy ktorym wszystkie 6 serii L 1/2 ramienia W (Z / F=0 / F=1 x (1, 1/2), (2, 1/2)) sa dobre.
+        Raport per W i seria.  Przewidywanie: TAK przy W 0,5 (pole wezsze niz r_p ~0,13 tylko czesciowo -- ryzyko).
+ H907m  maksymalny |dryf| po 18 biegach L 1/2 n 1, 2 wodoru maleje monotonicznie W 2,0 (906) -> 1,0 -> 0,5.  Przewidywanie: TAK.
+ H907s (GLOWNA S)  przy najmniejszym W spelniajacym w (jesli w NIE: przy W 0,5, raport): w 6 seriach L 1/2 n 1, 2 |R0 - R_ref| <= 0,01 |R_ref|.
+        Przewidywanie: TAK.
+ H907a (GLOWNA A)  tamze: dphi0 > 0 i |dphi0 / dphi_S - 1| <= 0,01.  Przewidywanie: TAK.
+ H907t  ramie T: przy ktoryms W serie Z (3, 1/2) i (3, 3/2) sa dobre, a dla dobrych serii S i A (1 %) jak wyzej.  Przewidywanie: TAK (3, 3/2) przy W 2,0
+        z dluzszym biegiem; (3, 1/2) tylko przy W 0,5 (ryzyko).
+ H907d  ramie D: serie (2, 3/2) przy W 0,5 dobre i S, A (1 %) w Z / F=0 / F=1 (wezsze pole nie psuje stanu, ktory przy W 2 dzialal).  Przewidywanie: TAK.
+ Ps (raport): blokady, L_k, R0 / R_ref, dphi0 / dphi_S przy W 1,0 wobec 906 (W 4,0).
+DECYZJA.  w, s, a TAK -> stany L 1/2 n 1, 2 w MODE 1 = Sommerfeld przy wezszym polu; bramka L3 zaliczona dla wodoru n <= 2 (n 3 wg t) przy tym W;
+  pytanie do autora: W jako parametr modelu (zaleznosc od n / r_p).  w NIE -> L 1/2 nie do utrzymania samym W (raport: dryf wobec W; kandydaci: Gamma,
+  ksztalt zrodla przy peryapsis).
+RAPORT.  Per bieg jak 906 (J_tot - n, J_phi - n, dryf, L_k / L_imp, E_k, D, dphi, STOP); per seria R0, R_ref, dphi0, dphi_S, ilorazy, blokady; LINIE z E0
+  (kappa -> 0) przy W z reguly s: wodor (1, 1/2) -> (2, 1/2) w MHz, nm, eV wobec 1S-2S (Parthey 2011: 2 466 061 413,187 MHz) i ueV, F=1 - F=0 (pomiar
+  -1242,85 MHz); odstep (2, 3/2) - (2, 1/2) przy W 0,5 w MHz, ueV, eV (porownawczo 2P3/2 - 2P1/2 = 10 969,045 MHz, Hagley i Pipkin 1994 -- tylko raport,
+  bramka L4); Ps (1, 1/2) -> (2, 1/2) przy W 1,0 wobec Fee 1993 (1 233 607 216,4 MHz), o-Ps - p-Ps.
+LIMITS.  Orbity plaskie; L importowane (l + 1/2); jedno Gamma, C; DX zawsze W / 5; Ps tylko W 1,0.
+UJAWNIENIE.  runs/jobs907.py, runs/all.sh, ana907.py pisane po tym preregu; drzewo 3f163ad8.
+
+UZUPELNIENIE 1 (2026-12-02 01:04; po biegach, analiza out/ana907.txt wg ana907.py pisanego przed wynikami; POST HOC out/ana907_posthoc.txt).
+CZASY.  76 biegow, build 21:15:23 (2026-12-01), ALLDONE 01:03:44 (2026-12-02; 3 h 48 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste,
+  0 STOP.
+ODSTEPSTWA.  (1) Literowka w JUZ PRZED PREREGIEM (r_p n 2) poprawiona przed skryptami, mtime zachowany.  (2) Probny przebieg ana907.py na niepelnych
+  danych w trakcie biegow (tylko kontrola dzialania, wyniki nieogladane poza bledem KeyError).  (3) Serie W 2,0 wodoru wziete z archiwum 906 (jak w preregu).
+  (4) POST HOC (nie reguly): ekstrapolacja L_k i J_tot do kappa -> 0, R_ref i dphi_S z L_imp i z L0.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno -- we wszystkich seriach te same do 1e-3).
+  H907b  TAK (B = 906 bajtowo).
+  H907w  NIE (GLOWNA W).  Zadna seria L 1/2 n 1, 2 nie jest dobra przy zadnym W, w Z, F=0 i F=1.  Wezsze pole wzmacnia blokade J (W 0,5: dryf n 1
+         -1,6e-6 / -6,5e-7 / -4,1e-7, n 2 -2,0e-4 / -6,0e-6 / -1,1e-6), ale L odplywa coraz bardziej: L_k / L_imp n 1 W 2,0 1,003-1,058, W 1,0
+         1,097-1,291, W 0,5 1,306-1,598 (rosnie z k); n 2 W 1,0 0,925-1,092, W 0,5 1,020-1,423.
+  H907m  NIE (max |dryf| W 2,0 / 1,0 / 0,5: 1,02e-2 / 1,03e-2 / 1,99e-4 -- spadek dopiero przy 0,5).
+  H907s  NIE (GLOWNA S; przy W 0,5): R0 / R_ref Z / F=0 / F=1 (1, 1/2) 1,1135 / 1,1135 / 1,1135, (2, 1/2) 1,3317 / 1,3316 / 1,3328.
+  H907a  NIE (GLOWNA A; przy W 0,5): dphi0 / dphi_S (znak +) (1, 1/2) 1,3068 / 1,3066 / 1,3066, (2, 1/2) 1,4654 / 1,4650 / 1,4650.
+  H907t  NIE.  Z (3, 1/2) bez blokady przy W 2,0 i 0,5 (J_tot - n do +0,15).  Z (3, 3/2): W 2,0 przy TEND 1,2e5 blokada w k 2 (k 0,5 dryf -4,5e-5),
+         R0 / R_ref 0,9993 T, dphi0 / dphi_S 0,9934 T; W 0,5: dryf k 0,5 -2,9e-6, L_k / L_imp do 1,011, R0 / R_ref 0,9980 T, precesja 1,0167 N.
+  H907d  NIE.  (2, 3/2) przy W 0,5: blokada 3 / 3 (dryf <= 7e-9), S i A w 1 % (R0 / R_ref Z / F=0 / F=1 0,9976 / 0,9978 / 0,9979; dphi0 / dphi_S
+         1,0096 we wszystkich), ale L_k / L_imp 1,0015 / 1,0030 / 1,0054 > 1e-3 (przy W 2,0: 0,9989-0,9996).
+  Ps (raport, W 1,0; Z = p-Ps bajtowo): brak dobrej serii; L_k / L_imp 1,07-1,40; R0 / R_ref 1,027-1,028, dphi0 / dphi_S 1,23-1,24 (906 przy W 4,0:
+         1,03 / 0,97 i 1,05 / 1,03).
+LINIE (E0 z kappa -> 0; zadna seria L 1/2 nie jest dobra -- nie sa wynikiem modelu, tylko raport).
+  wodor (1, 1/2) -> (2, 1/2), W 1,0: Z 2 470 245 978,2 MHz = 121,3614 nm = 10,216116 eV (+1,70e-3, +17 306,0 ueV); F=0 / F=1 +15 859,5 / +15 851,4 ueV;
+    F=1 - F=0 -1 947,8 MHz = -8,055 ueV.
+  wodor (1, 1/2) -> (2, 1/2), W 0,5: Z 2 466 098 462,1 MHz = 121,5655 nm = 10,198964 eV (wobec Parthey 2011 +37 048,9 MHz = +1,50e-5 = +153,2 ueV);
+    F=0 2 465 926 085,5 MHz = 121,5740 nm = 10,198251 eV (-5,49e-5, -559,7 ueV); F=1 2 465 925 008,4 MHz = 121,5740 nm = 10,198246 eV (-5,53e-5,
+    -564,1 ueV); F=1 - F=0 -1 077,2 MHz = -4,455 ueV (pomiar -1 242,85 MHz).  Energia zalezy glownie od J (blokada trzyma J = n), nie od L --
+    zgodnosc linii nie swiadczy o stanach (L 1/2 odplynelo o 30-60 %).
+  odstep (2, 3/2) - (2, 1/2), W 0,5: Z +2 113,20 MHz = +8,739 ueV = +8,74e-6 eV; F=0 -40 553,25 MHz = -167,715 ueV; F=1 -40 779,77 MHz = -168,652 ueV
+    (porownawczo 2P3/2 - 2P1/2 = 10 969,045 MHz = +45,36 ueV, Hagley i Pipkin 1994; (2, 1/2) nie jest dobra).
+  Ps (1, 1/2) -> (2, 1/2), W 1,0: Z / p-Ps 1 233 973 345,3 MHz = 242,9489 nm = 5,103304 eV (wobec Fee 1993 +366 128,9 MHz = +2,97e-4 = +1 514,2 ueV);
+    o-Ps 1 233 805 327,8 MHz = 242,9820 nm = 5,102609 eV (+1,61e-4, +819,3 ueV); o-Ps - p-Ps -168 017,5 MHz = -694,865 ueV.
+POST HOC (po wynikach, nie reguly).
+  (a) Przyczyna L 1/2 to nie szerokosc pola: wezsze W trzyma J lepiej, a mimo to L odplywa silniej -- sila blokady psi przy peryapsis zmienia mimosrod
+      (L rosnie przy n 1, kolowanie orbity).  Odplyw L rosnie z kappa, ale ekstrapolacja do kappa -> 0 nie wraca do L_imp przy W 0,5 / 1,0
+      (L0 / L_imp n 1: 0,985 / 1,041 / 1,233 przy W 2,0 / 1,0 / 0,5; n 2: 0,951 / 0,870 / 0,910) -- nieliniowo w kappa.
+  (b) Z L0 zamiast L_k precesja L 1/2 wraca blizej Sommerfelda (n 1 W 2,0 0,9962, W 1,0 0,9715, W 0,5 0,9614), energia nie (0,81-1,67).
+  (c) Stany L >= 3/2 sa stabilne przy kazdym W: (3, 3/2) W 2,0 przy TEND 1,2e5 z L0 R0 / R_ref 1,0047, dphi0 / dphi_S 1,0000; (2, 3/2) W 0,5 z L_imp
+      0,9901 / 1,0029.  Przy W 0,5 L tych stanow tez rosnie z k (do 1 %).
+DECYZJA (wg preregu: w NIE -> L 1/2 nie do utrzymania samym W).  Bramka L3 dla L 1/2 nadal niezaliczona; samo W tego nie naprawia, a wezsze pole
+  psuje L takze w stanach L >= 3/2 (odstepstwo > 1e-3).  W = 2 zostaje.  Dla autora: (i) przyjac L3 ograniczone do stanow L >= 3/2 (906: (2, 3/2),
+  (3, 5/2); 907: (3, 3/2) przy dluzszym biegu), z L 1/2 jako otwartym problemem; albo (ii) 908: blokada L w MODE 1 (trzymanie L = l + 1/2 sila chi /
+  zegarem radialnym jak w L1, KAPR) dla stanow L 1/2 -- import L tylko jako warunek poczatkowy nie wystarcza przy e >= 0,87.

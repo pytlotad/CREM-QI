@@ -14174,3 +14174,12 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 908b. LINIE: niewyznaczone (serie (2, 1/2) STOP albo bez blokady).
 908c. POST HOC.  Sila chi bez mocy obraca predkosc: wlasna wsteczna precesja ~q^0,46 (-1,5e-3 / -4,4e-3 na okres przy q 300 / 3000), nie znika przy kappa -> 0.
 908d. DECYZJA.  chi nie jest bierna trzymaczka L.  Autor: L3 ograniczone do L >= 3/2 albo 909 -- podwojna ekstrapolacja kappa i q -> 0 (n 1).
+
+909. Podwojna ekstrapolacja kappa i q -> 0 dla (1, 1/2) z zegarem chi (data audits/data/section-909/; local904 bez zmian, D3 0 + RCLK 1 MAS 1 CHIP 1).
+     Polecenie autora: "podwojna ekstrapolacja kappa i q -> 0".  54 biegi: wodor Z / F=0 / F=1, Ps Z / p-Ps / o-Ps x q 30 / 100 / 300 x k 0,5 / 1 / 2.
+     WERDYKTY.  H909b TAK; H909h TAK (L_k / L_imp 0,998-1,0005, dryf L <= 6e-5, J_r 0,4999-0,5002); H909m TAK (1,54e-3 / 5,4e-4 / 1,6e-4); H909s NIE (GLOWNA:
+     granica sqrt(q) 1,012 -- Z / F=0 / F=1); H909a NIE (GLOWNA: granica sqrt(q) 1,82).  Ps: energia 1,001, precesja 2,53.
+909b. LINIE: brak (tylko n 1).  R0 - R_ref q 30 wodor Z / F=0 / F=1 -8,03 / -7,92 / -7,90 ueV; Ps Z / p-Ps +5,63, o-Ps +5,75 ueV.
+909c. POST HOC.  Wklad chi do precesji liniowy w q ((dphi0 - dphi_S) / q wodor -5,3e-6, Ps -1,08e-5; wniosek 908 o q^0,46 bledny); granica liniowa z q 30 i 100:
+     precesja wodor 1,005, Ps 0,999; energia wodor 1,008-1,010 przy kazdym ksztalcie, Ps 0,988-0,993.
+909d. DECYZJA.  Autor: 910 -- prereg z granica liniowa w q, q 10 / 30 / 100, n 1 i 2 (linia 1S-2S), regula energii 1 %.

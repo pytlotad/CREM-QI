@@ -115,3 +115,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 906 | L3 w MODE 1: Sommerfeld do 0,4 % / 0,3 % dla stanów zablokowanych; L = ½ bez blokady — bramka niezaliczona |
 | (pole lokalne) | 907 | L = ½ w MODE 1: węższe pole nie przywraca stanów — L odpływa silniej; W = 2 zostaje |
 | (pole lokalne) | 908 | blokada L zegarem χ w MODE 1: χ sam robi precesję (wsteczną), silny — spadek; bramka L3 dla L = ½ nadal niezaliczona |
+| (pole lokalne) | 909 | (1, ½) z χ wygaszanym w granicy: precesja Sommerfelda do 0,5 % po fakcie (granica liniowa w q); prerejestrowany kształt √q NIE |

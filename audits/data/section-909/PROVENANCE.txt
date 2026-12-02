@@ -1,0 +1,8 @@
+AUDYT 909 -- PROVENANCE
+Drzewo bazowe: d7cf8bd6 (audyt 908).  Silnik nietkniety.  Program ../section-904/local904.cpp bez zmian (kompilowany z tamtego katalogu), D3 0,
+  program bazowy MODE 1 + RCLK 1 MAS 1 CHIP 1 (KAPR = q x KAPPA(k 1), stale w serii k); Z q 300 = 908 bajtowo (H909b).
+Pliki: prereg909.txt (2026-12-02 07:03, UZUPELNIENIE 1), runs/jobs909.py (54 biegi MODE 1, n 1 L 1/2: wodor Z / F=0 / F=1 i Ps Z / p-Ps / o-Ps x q 30 / 100 / 300
+  x k 0,5 / 1 / 2), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana909.py (reguly, pisany przed wynikami), ana909_posthoc.py (po wynikach:
+  ksztalt zaleznosci od q).
+Biegi: build 07:03:50 - ALLDONE 10:11:20, wyniki w runs/runs909.tar.xz (out/runs); analiza out/ana909.txt, out/ana909_posthoc.txt, log out/runs909.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s909 (usuniete).

@@ -1,0 +1,62 @@
+AUDYT 909 -- PODWOJNA EKSTRAPOLACJA (kappa -> 0 I q -> 0) DLA STANU (1, 1/2) W MODE 1 Z BLOKADA L ZEGAREM RADIALNYM chi BEZ MOCY:
+CZY ENERGIA I PRECESJA APSYD W GRANICY ZNIKAJACEGO TRZYMANIA SA SOMMERFELDEM
+(PROGRAM ../section-904/local904.cpp BEZ ZMIAN, D3 0, PROGRAM BAZOWY MODE 1 + RCLK 1 MAS 1 CHIP 1; SILNIK NIETKNIETY).
+PREREG 2026-12-02 07:03 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 909: podwojna ekstrapolacja kappa i q -> 0".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 908 (KAPR = q x KAPPA(k 1), stale w serii k; wodor (1, 1/2)): q 300 (tylko Z): L_k / L_imp 0,99805 (k 0,5 / 1 / 2 te same do 1e-5), dryf L +3,4e-5,
+    dryf J <= 1e-7, J_r 0,50016, R0 / R_ref 1,0012, dphi na okres -8,72e-4 / -8,73e-4 / -8,76e-4 (dphi0 / dphi_S -1,30); q 3000: L 0,994, dryf L 2-5e-4,
+    R0 / R_ref 0,607, dphi -3,76e-3 (-5,54); q 30000 spadek.  Bez chi (906, q 0): L odplywa (1,003-1,058), dphi0 +6,87e-4 (1,083), R0 / R_ref 1,080.
+    POST HOC 908: wklad chi do precesji ~q^0,46 (dwa punkty).  dphi_S(L 1/2) = 6,34e-4 na okres (wodor).
+  - Czas: ~9 min na bieg 6e4 j.a. z chi (908).
+KONSTRUKCJA.  Bez nowego kodu.  Jak 908: MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 1, LL 1, SRET 1, SAVG 1; S3 CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, RR 0, GBAL 0;
+  wodor W 2,0, Ps W 4,0, DX = W / 5; RCUT 0,05 / 0,1; KAPPA = k x (-0,2 Gamma^2 / mu), k 0,5 / 1 / 2; KAPR = q x KAPPA(k = 1) (stale w serii k);
+  RCLK 1, MAS 1, CHIP 1; TEND 6e4; start z peryapsis n 1, L 1/2 (E0 = sqrt(3) / 2); xargs -P 3, ulimit -v 2500000, LC_ALL=C.
+BIEGI.
+  H   wodor Z / F=0 / F=1, (1, 1/2), q 30 / 100 / 300 x k 0,5 / 1 / 2 =                                    27   (Z q 300 = powtorzenie 908)
+  P   Ps Z / p-Ps / o-Ps, (1, 1/2), q 30 / 100 / 300 x k 0,5 / 1 / 2 (tylko raport) =                      27
+                                                                                                    Razem 54.
+DEFINICJE.  Per bieg jak 908 (srednie ostatnich 20 % cykli; dryf J_phi, dryf L, L_k, J_r, E_k, dphi).  Per (kanal, q): R0(q), dphi0(q) = wyrazy stale
+  prostych D(k), dphi(k) (kappa -> 0).  Granica q -> 0: prosta w sqrt(q) przez trzy punkty q 30 / 100 / 300 (najmniejsze kwadraty) -> R00, dphi00;
+  porownawczo prosta w q.  Odniesienie przy L = L_imp = 1/2 (cel trzymania): R_ref (894) z J = srednie J_tot, L = 1/2; dphi_S = 2 pi (L / sqrt(L^2 -
+  alpha^2) - 1), L = 1/2.  Trzymanie L przy q: wszystkie 3 biegi bez STOP, |L_k / L_imp - 1| <= 1e-2, |dryf L| <= 1e-4, |dryf J_phi| < 1e-6.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps tylko raport).
+ H909b  Z q 300 = 908 bajtowo (3 / 3).  Przewidywanie: TAK.
+ H909h  L trzymane przy q 30, 100 i 300 (definicja wyzej) w Z / F=0 / F=1.  Przewidywanie: niepewne (q 30: chi ~10 x slabsze niz w 908 q 300).
+ H909m  |dphi0(q) - dphi_S| maleje monotonicznie q 300 -> 100 -> 30 (Z / F=0 / F=1).  Przewidywanie: TAK.
+ H909s (GLOWNA S)  |R00 - R_ref| <= 0,01 |R_ref| (Z / F=0 / F=1).  Przewidywanie: TAK (908 q 300 juz 1,0012).
+ H909a (GLOWNA A)  dphi00 > 0 i |dphi00 / dphi_S - 1| <= 0,01 (Z / F=0 / F=1).  Przewidywanie: niepewne (ksztalt zaleznosci od q nieznany).
+DECYZJA.  h, s, a TAK -> stan (1, 1/2) z trzymaniem L znikajacym w granicy = Sommerfeld; procedura podwojnej ekstrapolacji do przeniesienia na n 2
+  (910).  s TAK, a NIE -> energia z trzymania w porzadku, precesja nieodzyskiwalna ta droga (raport ksztaltu dphi0(q)); wtedy L3 dla L >= 3/2.
+  h NIE -> przy malym q L nie trzymane (raport progu).
+RAPORT.  Per bieg (J_tot - n, dryfy, L_k / L_imp, J_r, E_k, D, dphi, STOP); per (kanal, q): R0, dphi0, ilorazy; granice R00, dphi00 (sqrt(q) i q).
+LIMITS.  Tylko n 1 -- linii nie ma (1S-2S wymaga n 2); trzy punkty q, ksztalt zaleznosci zalozony (sqrt(q) z 908, dwa punkty); orbity plaskie;
+  L importowane jako cel i start.
+UJAWNIENIE.  runs/jobs909.py, runs/all.sh, ana909.py pisane po tym preregu; drzewo d7cf8bd6.
+
+UZUPELNIENIE 1 (2026-12-02 10:12; po biegach, analiza out/ana909.txt wg ana909.py pisanego przed wynikami; POST HOC out/ana909_posthoc.txt).
+CZASY.  54 biegi, build 07:03:50, ALLDONE 10:11:20 (3 h 07 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP.
+ODSTEPSTWA.  Brak.  POST HOC (nie reguly): inne ksztalty granicy q -> 0 (prosta w q, prosta przez q 30 i 100, parabola).
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno -- wszedzie te same do 3e-4).
+  H909b  TAK (Z q 300 = 908 bajtowo, 3 / 3).
+  H909h  TAK (Z / F=0 / F=1).  L trzymane przy q 30 / 100 / 300: L_k / L_imp 1,0004-1,0005 / 0,9997-0,9998 / 0,9981 (k 0,5 / 1 / 2 te same do 2e-5),
+         dryf L +4,7e-5 / +6,1e-5 / +3,4e-5, J_r 0,4999 / 0,49997 / 0,5002, dryf J <= 1e-7; bez STOP.
+  H909m  TAK (Z / F=0 / F=1).  |dphi0 - dphi_S| q 300 / 100 / 30: 1,54e-3 / 5,40e-4 / 1,60e-4 (dphi_S(L 1/2) = 6,697e-4 na okres).
+         dphi0 / dphi_S: -1,300 / +0,193 / +0,762 (Z; F=0 / F=1 -1,301 / +0,193 / +0,761).
+  H909s  NIE (GLOWNA S).  Granica w sqrt(q): R00 / R_ref Z 1,0120, F=0 1,0119, F=1 1,0119 (o 0,2 % poza 1 %).  Per q: 1,0090 / 1,0096 / 1,0043 (q 30 / 100 / 300).
+  H909a  NIE (GLOWNA A).  Granica w sqrt(q): dphi00 / dphi_S Z / F=0 / F=1 +1,819 (zalozony ksztalt sqrt(q) zly -- POST HOC (a)).
+  Ps (raport; Z = p-Ps bajtowo): L trzymane (L_k / L_imp 0,996-1,001, dryf L <= 6e-6); granica sqrt(q) R00 / R_ref Z / p-Ps 1,0014, o-Ps 1,0010;
+         dphi00 / dphi_S 2,527 / 2,527; |dphi0 - dphi_S| maleje z q (3,0e-3 / 1,1e-3 / 3,2e-4).
+LINIE.  Nie ma (tylko n 1; 1S-2S wymaga n 2).  Energia: R0 - R_ref przy q 30 wodor Z -8,03 ueV (F=0 -7,92, F=1 -7,90; R_ref -905,85 ueV), Ps Z / p-Ps
+  +5,63 ueV, o-Ps +5,75 ueV (R_ref -475,5 ueV).
+POST HOC (po wynikach, nie reguly).
+  (a) Wklad chi do precesji jest LINIOWY w q, nie ~sqrt(q): (dphi0 - dphi_S) / q wodor -5,32e-6 / -5,40e-6 / -5,13e-6 (q 30 / 100 / 300; Z, F=0, F=1
+      jednakowo), Ps -1,08e-5 / -1,08e-5 / -9,92e-6.  Ksztalt q^0,46 z 908 wynikal z dwoch punktow, z ktorych q 3000 juz nasycony -- blad wniosku
+      908 (POST HOC (a) tam).  Granica dphi00 / dphi_S: prosta w q (3 punkty) wodor 0,974, Ps 0,904; prosta przez q 30 i 100 wodor 1,005 (Z / F=0 /
+      F=1), Ps 0,999 (Z / p-Ps / o-Ps 0,998-0,999); parabola wodor 1,012, Ps 1,021.  Z najmniejszymi q precesja (1, 1/2) w granicy = Sommerfeld
+      do ~1 % -- wniosek po fakcie, do potwierdzenia preregiem.
+  (b) Energia: R00 / R_ref wodor 1,008-1,010 przy kazdym ksztalcie (prosta w q 1,010, q 30-100 1,0085, parabola 1,008) -- stale ~0,9 % ponad
+      Sommerfelda (~-8 ueV), w Z / F=0 / F=1 jednakowo; Ps 0,988-0,993.  W granicy L trzymane, ale nie zablokowane wg 906 (dryf L ~5e-5 > 1e-6).
+DECYZJA (wg preregu: s NIE, a NIE -> raport; precesja nieodzyskiwalna w ksztalcie sqrt(q)).  Prerejestrowany ksztalt byl zly; POST HOC wklad chi
+  jest liniowy w q i granica z q 30 / 100 daje precesje Sommerfelda do 0,5 % (wodor) i 0,1 % (Ps), energia ~0,9 % za nisko (wodor).  Dla autora:
+  910 -- prereg z granica liniowa w q i mniejszymi q (10 / 30 / 100), n 1 i n 2 (wtedy linia 1S-2S i odstep (2, 3/2) - (2, 1/2)), regula energii
+  1 % (ryzyko: 0,9 % blisko progu) oraz pytanie o zrodlo stalego przesuniecia energii (dryf L).

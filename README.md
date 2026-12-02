@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Gdy trzymanie L wygasza się w granicy, precesja wraca do Sommerfelda — po fakcie (audyt 909)
+
+908 pokazał, że zegar radialny χ trzyma L stanu (1, ½), ale sam obraca orbitę. 909 próbuje go „wyłączyć w granicy”: trzy coraz słabsze
+siły χ (30, 100 i 300 razy siła blokady fazy), każda przy trzech siłach blokady, i podwójna ekstrapolacja do zera. Wodór bez spinu,
+F = 0 i F = 1 osobno, Ps raport.
+
+Wynik wg preregu: trzymanie działa przy każdej sile (L w 0,2 % od celu, bez spadków), a precesja zbliża się do Sommerfelda, im słabsze χ.
+Ale granicę liczyłem w kształcie podpatrzonym w 908 (pierwiastek z siły χ) i ta wychodzi źle: energia 1,2 % za daleko, precesja 1,8 raza
+za duża — obie główne reguły NIE, we wszystkich trzech kanałach jednakowo.
+
+Po fakcie widać dlaczego: wkład χ do precesji jest po prostu proporcjonalny do jego siły — kształt z 908 wziął się z dwóch punktów, z których
+jeden był już nasycony, i tamten wniosek był błędny. Z prostą przez dwa najsłabsze χ precesja w granicy zgadza się z Sommerfeldem do
+0,5 % w wodorze i 0,1 % w Ps. Energia wodoru zostaje natomiast stale ok. 0,9 % (8 µeV) głębsza.
+
+Dla modelu: pierwsza droga, na której stan 1S daje relatywistyczną precesję orbity — ale to wynik po fakcie. Następny krok to prereg z
+granicą liniową, słabszym χ i stanem n = 2, czyli z linią 1S–2S (decyzja autora). Dane: `audits/data/section-909/`.
+
 #### Trzymanie L zegarem radialnym psuje to, co miało mierzyć (audyt 908)
 
 Skoro stany L = ½ same nie trzymają kształtu orbity (906–907), 908 dokłada drugą blokadę, znaną z etapu L1: zegar fazy radialnej χ z

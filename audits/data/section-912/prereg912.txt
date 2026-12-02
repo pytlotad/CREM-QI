@@ -1,0 +1,73 @@
+AUDYT 912 -- CEL ENERGII PROTOTYPU JAK W SILNIKU: POZIOM = BOHR + CZESC KLASYCZNA PRZY L LANGERA (PROTOTYP: D00) + IMPORTY SILNIKA
+(DARWIN / k = j + 1/2 DLA STANOW S, LAMB, NADSUBTELNA); LINIA 1S-2S WODORU I Ps BEZ NOWYCH BIEGOW (ARCHIWA 910 I 911).
+PREREG 2026-12-02 20:01 (przed skryptami).  Polecenie autora: "Zrobmy 912: cel jak w silniku".
+JUZ PRZED PREREGIEM (ujawnione):
+  - Silnik (modules/crem_collapse.hpp): orbita L = (l + 1/2) hbar (start Langera, 353); energia poziomu ponad Bohrem levelFineStructureEnergy =
+    breitLevelFineStructureEnergy + Lamb (import 24 Ps, 25 wodor); w pasmie S (0 < L < hbar, 517, wszystkie pary) breitLevelFineStructureEnergy(a, hbar),
+    czyli k = j + 1/2 = 1 (= E_rel(hbar/2) + kontakt Darwina, import 17/21); dla l >= 1 interpolacja spin-orbita (import 21) -- tu nieuzywana;
+    reszta Sommerfelda dokladna (810) poza Ps; nadsubtelna / anihilacja wirtualna przez spinCouplingEnergy.
+  - 911 POST HOC: cel prototypu od 906 (Sommerfeld przy L = 1/2) = Klein-Gordon (870 H870r), roznica do k = 1 w 1S wodoru 175,2 GHz = Darwin.  Rachunek
+    w odpowiedzi do autora (po 911, przed tym preregiem): linia z D911 przesunieta na k = 1 i Lamb silnika -738,7 MHz = -3,0e-7 od Parthey 2011.
+  - 721: Parthey 2011 2 466 061 413,187035 MHz to SRODEK CIEZKOSCI nadsubtelnej; linia F = 1 = srodek - 310,712 MHz.  W 909-911 porownywalem z tym
+    srodkiem wszystkie kanaly (blad dla F = 0 / F = 1, ponizej 1,3e-7).  Silnik 721: srodek 1S-2S +3,94 MHz (przed 810).
+  - Wartosci prototypu (R00, E00, D00 granic) znane z 910 / 911: wodor (1, 1/2) R00 - R_ref -7,97 / -7,78 / -7,79 ueV (Z / F=0 / F=1), (2, 1/2) -10,98 /
+    -11,20 / -11,25 ueV, (2, 3/2) -0,20 / -0,23 / -0,23 ueV; Ps (1, 1/2) +5,55 / +5,66 ueV, (2, 1/2) +6,23 / +6,29 ueV.
+KONSTRUKCJA.  Bez biegow.  Sonda p912.cpp (#include modules/crem_collapse.hpp, jak p721 / p640) w dwoch trybach srodowiska:
+  (A) domyslny silnik: pairBindingEnergy, levelFineStructureEnergy(a = n^2 a_B, L = (l + 1/2) hbar) = F_eng, spinCouplingEnergy dla spinow
+      rownoleglych (F = 1 / o-Ps) i antyrownoleglych (F = 0 / p-Ps) wzdluz osi L = U_F1, U_F0 (jak p721 / p640; Ps gSingletChannelEligible jak 640);
+  (B) czesc klasyczna przy L Langera: CREM_NO_SOMMERFELD_S=1 CREM_NO_S_CONTACT_ENERGY=1 CREM_NO_H_LAMB=1 CREM_NO_PS_LAMB=1 -> F_cl = levelFineStructure-
+      Energy(a, L) (kinetyczna + orbita-orbita + reszta Sommerfelda, bez kontaktu i bez Lamba).
+  Stany: wodor i Ps, (1, 1/2), (2, 1/2), (2, 3/2).  Import silnika I = F_eng + U_kanal - F_cl (Z: U = 0; wodor F=0 / F=1: U_F0 / U_F1; Ps p-Ps / o-Ps).
+  Prototyp: D00 = R00 z granic 910 (stany (1, 1/2), (2, 3/2); ana910) i 911 ((2, 1/2); ana911), liczone na nowo z archiwow tym samym kodem.
+  Skala alfa: prototyp ma C = 137, silnik alfa^-1 = 137,035999; D00 i R_ref mnozone przez s^2 = (137 / alfa^-1_silnika)^2 (rzad alfa^2; reszta alfa^4
+  ~1e-4 wzgl. tej poprawki).
+  Poziom prototypu: E = -B / n^2 + s^2 D00 + I (B = pairBindingEnergy silnika).  Linia 1S-2S = E(2, 1/2) - E(1, 1/2).  Linia silnika: to samo z F_cl
+  w miejscu s^2 D00.  Roznica prototyp - silnik = s^2 [D00(2S) - D00(1S)] - [F_cl(2S) - F_cl(1S)].
+ODNIESIENIA (pomiary).  Wodor: Z -> srodek 2 466 061 413,187 MHz (Parthey i in., PRL 107, 203001 (2011)); F = 1 -> srodek - 310,712 MHz =
+  2 466 061 102,475 MHz; F = 0 -> srodek + 932,137 MHz = 2 466 062 345,324 MHz (z nadsubtelnych 1S 1 420,406 MHz i 2S 177,557 MHz: F = 1 -
+  F = 0 = -1 242,85 MHz).  Ps: o-Ps 1^3S1 - 2^3S1 1 233 607 216,4 MHz (Fee i in., PRL 70, 1397 (1993)); p-Ps -- brak pomiaru (raport wobec silnika).
+REGULY (wodor Z / F=0 / F=1 osobno; Ps p-Ps / o-Ps tylko raport).
+ H912c  sonda (kontrola silnika): linia 1S-2S silnika wobec pomiaru w 10 MHz w Z / F=0 / F=1; F=1 - F=0 silnika w 1 MHz od -1 242,85.  Przewidywanie: TAK.
+ H912e  zgodnosc celow: |s^2 R_ref(J = n, L) - F_cl| <= 1e-3 |F_cl| w 3 stanach (wodor; Ps raport).  Przewidywanie: TAK (oba to Sommerfeld przy L
+        z odrzutem do alfa^4).
+ H912s (GLOWNA S)  |s^2 D00 - F_cl| <= 0,01 |F_cl| w 3 stanach x Z / F=0 / F=1.  Przewidywanie: NIE ((2, 1/2) ~7,5 %; (1, 1/2), (2, 3/2) T).
+ H912l (GLOWNA L)  linia 1S-2S prototypu wobec pomiaru kanalu: |f - f_pom| <= 1e-6 f_pom (2,47 GHz) w Z / F=0 / F=1.  Przewidywanie: TAK (~-0,7 GHz).
+ H912m  |linia prototypu - linia silnika| <= 1 GHz w Z / F=0 / F=1 (wklad samej dynamiki prototypu).  Przewidywanie: TAK (~-0,75 GHz).
+DECYZJA.  l TAK, m TAK -> pierwsza linia 1S-2S L3 w celu silnika (z importami silnika i reszta dynamiki prototypu w 1e-6), bramka linii zaliczona;
+  s NIE -> stan (2, 1/2) energia do dalszej pracy (reszta L = 1/2).  l NIE -> raport skladnikow (Bohr, D00, I, pomiar).
+RAPORT.  Per stan i kanal: F_eng, U, F_cl, I, s^2 R_ref, s^2 D00, odchylki w MHz i ueV; linie w MHz, nm, eV; wobec pomiaru w MHz, wzgl., ueV;
+  F=1 - F=0; Ps o-Ps wobec Fee 1993, p-Ps wobec silnika, o-Ps - p-Ps.
+LIMITS.  Tylko energia (precesja bez celu w silniku); orbity plaskie; (2, 3/2) tylko regula s (linii 2P nie licze: przypisanie j przez spin lzejszej
+  czastki w prototypie nieokreslone); skala alfa przyblizona; granice jak 910 / 911 (dlugie ramie k dla (2, 1/2)).
+UJAWNIENIE.  p912.cpp, ana912.py pisane po tym preregu; drzewo 3b14759a.
+
+UZUPELNIENIE 1 (2026-12-02 20:03; analiza out/ana912.txt wg ana912.py; sonda out/p912_{proton,positron}_{A,B}.txt wg p912.cpp; oba pisane przed wynikami).
+CZASY.  Bez biegow; sonda kilka sekund, analiza z archiwow 910 / 911 ok. 1 min.
+ODSTEPSTWA.  (1) W ana912.py poprawiona zmienna katalogu (exec z ana911.py nadpisywal D) przed pierwszym wynikiem.  (2) Sonda ustawia
+  gSingletChannelEligible = true takze dla wodoru (jak 640 dla Ps): w silniku wlacza regule F stanow S (740) -- F = 0 dostaje energie singletu;
+  zapisane po preregu, przed wynikami.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno).
+  H912c  TAK.  Linia 1S-2S silnika: Z 2 466 061 410,035 MHz (-3,152 MHz = -1,28e-9 od srodka Parthey 2011), F=0 -3,096 MHz, F=1 -3,172 MHz;
+         F=1 - F=0 silnika -1 242,925 MHz (pomiar -1 242,85).
+  H912e  TAK.  s^2 R_ref(J = n) wobec F_cl silnika: (1, 1/2) +4,3e-8, (2, 1/2) -4,3e-8, (2, 3/2) +2,2e-7 (wodor); Ps +1,1e-4 / +9,1e-5 / +1,2e-5 --
+         cel prototypu przy L Langera = czesc klasyczna silnika przy tym samym L.  F_cl(1S) -218 914,769 MHz, F_eng(1S) -35 621,957 MHz:
+         import I(1S, Z) = +183 292,812 MHz (Darwin / k = 1 +175 116,5 i Lamb +8 176,3), I(2S, Z) = +22 934,983 MHz.
+  H912s  NIE (GLOWNA S).  s^2 D00 / F_cl: (1, 1/2) Z 1,00870 / F=0 1,00836 / F=1 1,00837 T (-7,88 / -7,56 / -7,58 ueV); (2, 1/2) 1,07465 / 1,07611 /
+         1,07642 N (-10,98 / -11,20 / -11,24 ueV); (2, 3/2) 1,00754 / 1,00882 / 1,00872 T (-0,20 / -0,23 / -0,23 ueV).
+  H912l  TAK (GLOWNA L).  Linia 1S-2S prototypu (Bohr silnika + s^2 D00 + import silnika):
+         Z  2 466 060 658,988 MHz = 121,567349 nm = 10,19880741 eV; wobec srodka Parthey 2011 -754,199 MHz = -3,058e-7 = -3,119 ueV T;
+         F=0 2 466 061 464,092 MHz = 121,567310 nm = 10,19881074 eV; wobec skladowej F=0 -881,233 MHz = -3,573e-7 = -3,644 ueV T;
+         F=1 2 466 060 213,486 MHz = 121,567371 nm = 10,19880556 eV; wobec skladowej F=1 -888,990 MHz = -3,605e-7 = -3,677 ueV T.
+         F=1 - F=0 prototypu -1 250,606 MHz = -5,172 ueV (pomiar -1 242,85; silnik -1 242,925).
+  H912m  TAK.  Prototyp - silnik: Z -751,047 MHz = -3,046e-7 = -3,106 ueV, F=0 -878,137 MHz (-3,632 ueV), F=1 -885,818 MHz (-3,663 ueV)
+         (= [s^2 D00 - F_cl](2S) - [s^2 D00 - F_cl](1S), np. Z -2 655,2 - (-1 904,2)).
+  Ps (raport): s^2 D00 / F_cl (1, 1/2) p-Ps 0,9877 / o-Ps 0,9873, (2, 1/2) 0,9167 / 0,9159, (2, 3/2) 1,0369 / 1,0368.  1S-2S o-Ps prototyp
+         1 233 607 291,012 MHz = 243,020984 nm = 5,10178982 eV, wobec Fee 1993 +74,612 MHz = +6,05e-8 = +0,309 ueV (silnik +11,681 MHz);
+         p-Ps prototyp 1 233 785 282,056 MHz = 242,985925 nm = 5,10252594 eV (silnik 1 233 785 186,573; pomiaru brak); o-Ps - p-Ps -177 991,0 MHz
+         (silnik -177 958,5).
+LINIE.  Jak wyzej.  Uwaga: stan (2, 1/2) 911 nietrzymany wg definicji (tylko biegi k 2 przy q 10 i 100, dryf J -1,1e-6).
+POST HOC.  Brak nowych rachunkow.  Rozklad linii wodoru Z wzgledem pomiaru: import silnika (Darwin i Lamb; I(1S) - I(2S) = 160 357,8 MHz) znosi roznice
+  miedzy celem L = 1/2 a pomiarem (+160 354,7 MHz przy alfa silnika, 911 POST HOC); dynamika prototypu wnosi -751 MHz (-3,1 ueV), silnik sam -3,2 MHz.
+DECYZJA (wg preregu: l TAK, m TAK -> bramka linii zaliczona; s NIE -> stan (2, 1/2) energia do dalszej pracy).  Pierwsza linia 1S-2S L3 w celu
+  silnika: -3,1e-7 od pomiaru (wodor Z; F = 0 / F = 1 -3,6e-7), reszta w calosci od dynamiki prototypu (odchylki energii stanow L = 1/2: 1S -7,9,
+  2S -11,0 ueV).  Dla autora: 913 -- zrodlo odchylki energii stanow L = 1/2 (0,9 % w 1S, 7,5 % w 2S; L = 3/2 0,8 %) i precesji 2S (0,94).

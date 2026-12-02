@@ -1,0 +1,9 @@
+AUDYT 912 -- PROVENANCE
+Drzewo bazowe: 3b14759a (audyt 911).  Silnik nietkniety; bez biegow.  Sonda p912.cpp (#include modules/crem_collapse.hpp jak 721 / 640;
+  g++ -O2 -std=c++20 $(root-config --cflags) -I. -Imodules ... $(root-config --libs), z katalogu glownego; binarium w scratchpadzie, usuniete),
+  pary "proton,electron" i "positron,electron"; tryb A domyslny, tryb B CREM_NO_SOMMERFELD_S=1 CREM_NO_S_CONTACT_ENERGY=1 CREM_NO_H_LAMB=1
+  CREM_NO_PS_LAMB=1 -> out/p912_proton_A.txt, out/p912_proton_B.txt, out/p912_positron_A.txt, out/p912_positron_B.txt.
+Pliki: prereg912.txt (2026-12-02 20:01, UZUPELNIENIE 1), p912.cpp, ana912.py (granice D00 z ../section-910/runs/runs910.tar.xz i
+  ../section-911/runs/runs911.tar.xz kodem ../section-911/ana911.py) -> out/ana912.txt.
+Pomiary: Parthey i in., PRL 107, 203001 (2011) (srodek nadsubtelnej; skladowe F = 1 / F = 0 z nadsubtelnych 1S 1 420,406 i 2S 177,557 MHz);
+  Fee i in., PRL 70, 1397 (1993) (Ps 1^3S1 - 2^3S1).

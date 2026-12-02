@@ -12676,6 +12676,22 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Z celem silnika linia 1S–2S wypada 3·10⁻⁷ od pomiaru (audyt 912)
+
+911 pokazał, że prototyp celował w zły poziom stanów S. Sprawdziłem, jak to robi silnik: orbita stanu S ma tam moment ½, tak jak w
+prototypie, ale energię poziomu liczy się przy momencie 1 — różnica to człon Darwina, w silniku import — i dodaje się przesunięcie
+Lamba z teorii. 912 nie liczy nic nowego w prototypie: bierze granice energii z 910 i 911 i składa z nich poziom dokładnie tak jak
+silnik, wywołując jego własne funkcje. Przy okazji poprawiłem porównanie: pomiar Partheya to środek struktury nadsubtelnej, więc
+kanały F = 0 i F = 1 porównuję teraz z ich własnymi składowymi.
+
+Dotychczasowy cel prototypu okazał się co do liczby tym samym, co klasyczna część energii w silniku. Linia 1S–2S wodoru wychodzi
+121,567349 nm, o 3,1·10⁻⁷ (3 µeV) od pomiaru, a w kanałach F = 0 i F = 1 o 3,6·10⁻⁷; sam silnik jest od pomiaru o 1,3·10⁻⁹.
+W o-Ps różnica wobec pomiaru Fee wynosi 6·10⁻⁸. Reguła linii TAK; reguła energii stanów NIE, bo stan 2S jest wciąż 7,5 % za głęboko.
+
+Dla modelu: prototyp pasuje do silnika i daje pierwszą linię 1S–2S na tym etapie. Uczciwie trzeba jednak dodać, że drogę od poziomu
+Kleina–Gordona do pomiaru (160 GHz) przechodzą importy silnika, a dynamika prototypu wnosi tylko resztę −0,75 GHz — odchyłki energii
+stanów o momencie ½. Następny krok: skąd te odchyłki (decyzja autora). Dane: `audits/data/section-912/`.
+
 #### Linia 1S–2S trafia w cel, ale cel jest zły (audyt 911)
 
 W 910 stan 2S — bardzo wydłużona orbita — przy słabszej blokadzie fazy nie trzymał L. 911 daje mu blokady dwa, cztery i osiem razy

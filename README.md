@@ -12676,6 +12676,24 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Trzymanie L zegarem radialnym psuje to, co miało mierzyć (audyt 908)
+
+Skoro stany L = ½ same nie trzymają kształtu orbity (906–907), 908 dokłada drugą blokadę, znaną z etapu L1: zegar fazy radialnej χ z
+poprawką Maslova, który ciągnie ruch radialny ku J_r = n_r + ½. Jego siła działa prostopadle do prędkości, więc nie wykonuje pracy;
+orbita startuje już w celu, a χ ma ją tam tylko utrzymać. Trzy siły χ (300, 3000 i 30 000 razy siła blokady fazy), wodór bez spinu,
+F = 0 i F = 1 osobno, Ps raport.
+
+Wynik wg preregu: bramka niezaliczona. Silne χ rzuca orbitę na jądro — przy największej sile wszystkie stany L = ½ kończą się spadkiem,
+przy średniej (2, ½) we wszystkich kanałach. Tam, gdzie orbita przeżywa, χ rzeczywiście trzyma fazę radialną (J_r = 0,5002–0,5005) i L
+blisko celu (0,2–0,6 % od niego), a energia stanu (1, ½) przy najsłabszym χ zgadza się z Sommerfeldem do 0,12 %. Ale precesja apsyd
+jest wsteczna i kilkakrotnie większa niż relatywistyczna: siła prostopadła do prędkości obraca orbitę sama. W stanie (2, 3/2), który bez χ
+był w porządku, χ przesuwa L o 1,5 % i odwraca precesję.
+
+Dla modelu: χ nie jest bierną podpórką — mierzonej precesji nie da się oddzielić od jego siły, a jej wkład rośnie mniej więcej jak
+pierwiastek z siły χ i nie znika razem z blokadą fazy. Dalej albo zaliczyć L3 tylko dla stanów L ≥ 3/2, albo sprawdzić, czy przy
+ekstrapolacji obu sił do zera L zostaje trzymane, a precesja i energia dochodzą do Sommerfelda (decyzja autora).
+Dane: `audits/data/section-908/`.
+
 #### Węższe pole nie ratuje stanów L = ½ (audyt 907)
 
 W 906 wszystkie stany L = ½ — bardzo wydłużone elipsy, przelatujące 0,13 j.a. od jądra — wypadały z blokady fazy. Pierwsze podejrzenie:

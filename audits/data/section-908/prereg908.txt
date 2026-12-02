@@ -1,0 +1,80 @@
+AUDYT 908 -- BLOKADA L W MODE 1: ZEGAR RADIALNY chi Z MASLOVEM (SILA BEZ MOCY, CHIP 1) TRZYMA L = l + 1/2 W STANACH L = 1/2;
+ENERGIA I PRECESJA APSYD WOBEC SOMMERFELDA (BRAMKA L3)
+(PROGRAM ../section-904/local904.cpp BEZ ZMIAN, D3 0, PROGRAM BAZOWY MODE 1 + RCLK 1 MAS 1 CHIP 1; SILNIK NIETKNIETY).
+PREREG 2026-12-02 02:03 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 908: blokada L w MODE 1".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 906 / 907: stany L 1/2 (e >= 0,87) w MODE 1 z samym importem L nie sa trzymane: L odplywa (W 2: n 1 L_k / L_imp 1,003-1,058, n 2 0,90-0,96;
+    W 0,5: do 1,60), sila blokady psi zmienia mimosrod; energia i precesja 5-55 % / 4-47 % od Sommerfelda.  Stany L >= 3/2 z blokada: Sommerfeld do
+    0,4 % / 0,3 % (906 (2, 3/2), (3, 5/2); 907 (3, 3/2) TEND 1,2e5).  W 2 zostaje.
+  - 897-903 (L1, MODE 0): zegar radialny chi (RCLK 1: d phi_r / dt = (p_rel . r^)(v_rel . r^), MAS 1: phi_r -= pi / 2 w punktach zwrotnych)
+    ciagnie J_r ku n_r + 1/2; CHIP 1 (901) rzutuje sile chi prostopadle do v_rel (moc 0).  901: q 3000 -- L libruje wokol l + 1/2 bez tlumienia
+    (wodor n 1 +-0,075), 0 trafien wg reguly; skok energii przy wychwycie = praca psi (902), funkcja stanu koncowego (903).  L1 nie wyznacza L
+    samodzielnie; tu chi tylko TRZYMA L przy starcie w celu (L = L_imp, J_r = n - L = n_r + 1/2), nie szuka go.
+  - Pomiar przed preregiem (nieoceniany, tylko dzialanie i czas): wodor Z n 1 L 1/2 k 1, MODE 1 + RCLK 1 MAS 1 CHIP 1, KAPR = 3000 x KAPPA(k 1),
+    600 j.a.: dziala (L 0,498-0,505 w 600 j.a.), 5,5 s (~9 min na 6e4 j.a.).
+KONSTRUKCJA.  Bez nowego kodu.  Jak 906 (MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 1, LL 1, SRET 1, SAVG 1; S3 CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, RR 0,
+  GBAL 0; wodor W 2,0, Ps W 4,0, DX = W / 5; RCUT 0,05 / 0,1; KAPPA = k x (-0,2 Gamma^2 / mu), k 0,5 / 1 / 2; TEND 6e4; start z peryapsis, N0 = n,
+  E0 = sqrt(1 - L^2 / n^2); xargs -P 3, ulimit -v 2500000, LC_ALL=C) + RCLK 1, MAS 1, CHIP 1 (MTOL domyslne 1e-4 A0).
+  KAPR = q x KAPPA(k = 1) -- STALE w serii k (inaczej niz 901, gdzie skalowalo sie z k): ekstrapolacja kappa -> 0 dotyczy tylko psi; chi bez mocy.
+BIEGI.
+  B   kontrola: RCLK 0, H_Z_n1_L1_k10 = 906 bajtowo.                                                                                          1
+  Q   wodor Z, (1, 1/2), (2, 1/2), q 300 / 3000 / 30000:  2 x 3 x 3 k =                                                                       18
+  F   wodor F=0, F=1, (1, 1/2), (2, 1/2), q 3000 / 30000:  2 x 2 x 2 x 3 k =                                                                   24
+  D   wodor Z / F=0 / F=1, (2, 3/2), q 3000 (kontrola: chi nie psuje stanu dzialajacego; odstep od (2, 1/2)):  3 x 3 k =                        9
+  T   wodor Z, (3, 1/2), q 3000:  3 k =                                                                                                         3
+  P   Ps Z / p-Ps / o-Ps, (1, 1/2), (2, 1/2), q 3000 (tylko raport):  3 x 2 x 3 k =                                                            18
+                                                                                                                                        Razem 73.
+DEFINICJE (jak 906 / 907).  Srednie ostatnich 20 % cykli: J_tot, J_phi, L_k, E_k (EJ), dphi; J_r,k (kolumna Jr).  Blokada: |dryf J_phi| < 1e-6 i
+  |dryf L| < 1e-6 (srednia 90-100 % minus 70-80 % cykli).  Dobry bieg: bez STOP, blokada, |L_k / L_imp - 1| <= 1e-3.  Dobra seria: 3 / 3 dobre.
+  D = E_k + mu / (2 J_tot^2); R0, dphi0 = wyrazy stale prostych D(k), dphi(k); R_ref (894) i dphi_S = 2 pi (L / sqrt(L^2 - alpha^2) - 1) z L = L_k.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps Z, p-Ps, o-Ps tylko raport).
+ H908b  B = 906 bajtowo.  Przewidywanie: TAK.
+ H908h (GLOWNA H)  przy q 3000 lub przy q 30000 wszystkie 6 serii L 1/2 (Z / F=0 / F=1 x (1, 1/2), (2, 1/2)) sa dobre.  Raport per q (q 300 tylko Z).
+        Przewidywanie: TAK przy q 30000 (niepewne -- 901: libracja bez tlumienia).
+ H908s (GLOWNA S)  przy najmniejszym q spelniajacym h (jesli h NIE: q 30000, raport): 6 serii |R0 - R_ref| <= 0,01 |R_ref|.  Przewidywanie: TAK.
+ H908a (GLOWNA A)  tamze: dphi0 > 0 i |dphi0 / dphi_S - 1| <= 0,01.  Przewidywanie: TAK.
+ H908r  w dobrych seriach L 1/2: |J_r,k - (n - L_imp)| <= 1e-3 (chi trzyma Maslova).  Przewidywanie: TAK.
+ H908d  (2, 3/2) q 3000: dobra seria i S, A (1 %) w Z / F=0 / F=1.  Przewidywanie: TAK.
+ H908t  Z (3, 1/2) q 3000: dobra seria i S, A (1 %).  Przewidywanie: niepewne (906 / 907: J odplywa do +0,15).
+ Ps (raport): dobre serie, L_k, R0 / R_ref, dphi0 / dphi_S przy q 3000.
+DECYZJA.  h, s, a TAK -> bramka L3 dla wodoru n <= 2 zaliczona z blokada L (chi) przy L importowanym jako cel; linie i odstep (2, 3/2) - (2, 1/2)
+  (kandydat L4) z tych serii.  h TAK, s / a NIE -> chi trzyma L, ale relatywistyka L 1/2 rozbiezna (raport).  h NIE -> L 1/2 nie do utrzymania
+  sila chi bez mocy w MODE 1 (raport dryfu L wobec q).
+RAPORT.  Per bieg jak 906 + dryf L, J_r,k; per seria R0, R_ref, dphi0, dphi_S, ilorazy; LINIE z E0 (kappa -> 0) przy q z reguly s (i q 3000):
+  wodor (1, 1/2) -> (2, 1/2) w MHz, nm, eV wobec 1S-2S (Parthey 2011: 2 466 061 413,187 MHz) i ueV; F=1 - F=0 (pomiar -1242,85 MHz); odstep
+  (2, 3/2) - (2, 1/2) q 3000 w MHz, ueV, eV wobec 2P3/2 - 2P1/2 = 10 969,045 MHz (Hagley i Pipkin 1994; tylko raport, bramka L4); Ps (1, 1/2) ->
+  (2, 1/2) wobec Fee 1993 (1 233 607 216,4 MHz), o-Ps - p-Ps.
+LIMITS.  Orbity plaskie; L importowane jako cel i start (chi nie wyznacza L); jedno W, Gamma, C, MTOL; F i Ps bez q 300.
+UJAWNIENIE.  runs/jobs908.py, runs/all.sh, ana908.py pisane po tym preregu; drzewo f8e92ddc.
+
+UZUPELNIENIE 1 (2026-12-02 03:53; po biegach, analiza out/ana908.txt wg ana908.py pisanego przed wynikami).
+CZASY.  73 biegi, build 02:03:58, ALLDONE 03:52:03 (1 h 48 min, -P 3 -- biegi ze STOP krotkie); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste.
+  STOP (spadek r < RCUT) 30 / 73: wodor (2, 1/2) q 3000 t 2310-2312 (Z / F=0 / F=1, 9), q 30000 t 163 (9), (1, 1/2) q 30000 t 934 (9), Z (3, 1/2)
+  q 3000 t 1376 (3); Ps (2, 1/2) q 3000 t 942 (Z / p-Ps / o-Ps, 9).  Czas STOP prawie niezalezny od k (chi, nie psi).
+ODSTEPSTWA.  Brak.  (Pomiar czasu przed preregiem -- ujawniony w preregu.)
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno -- wszedzie te same do 1e-3).
+  H908b  TAK (B = 906 bajtowo).
+  H908h  NIE (GLOWNA H).  q 30000: wszystkie 18 biegow L 1/2 STOP.  q 3000: (2, 1/2) STOP w Z / F=0 / F=1; (1, 1/2) bez STOP, blokada J (dryf <= 4e-7),
+         L trzymane blisko celu (L_k / L_imp 0,9939-0,9942), ale dryf L +2,1e-4 do +5,5e-4 (bez blokady L), J_r 0,5004.  q 300 (tylko Z): (1, 1/2)
+         L_k / L_imp 0,99805, dryf L +3,4e-5, J_r 0,50016; (2, 1/2) bez blokady (dryf J do -1,0e-2).
+  H908s  NIE (GLOWNA S; q 30000 wg preregu -- brak serii).  Raport: Z (1, 1/2) q 300 R0 / R_ref 1,0012 (w 1 %), q 3000 0,607 (Z / F=0 / F=1).
+  H908a  NIE (GLOWNA A).  Precesja ujemna (wsteczna) we wszystkich seriach z chi: Z (1, 1/2) dphi0 / dphi_S q 300 -1,30, q 3000 -5,54 (F=0 / F=1
+         -5,544); bez chi (906) +1,083.
+  H908r  NIE (brak dobrych serii; J_r w seriach bez STOP 0,5002-0,5005 przy n_r + 1/2 = 0,5 -- Maslov trzymany).
+  H908d  NIE.  (2, 3/2) q 3000: chi przesuwa L o -1,5 % (L_k / L_imp 0,9849, J_r 0,5060) i odwraca precesje (dphi -1,59e-2 na okres wobec
+         dphi_S +7,7e-5); R0 / R_ref -27,8 (Z / F=0 / F=1).  Bez chi (906) ten stan byl dobry (0,9958 / 0,9966).
+  H908t  NIE (Z (3, 1/2) STOP t 1376).
+  Ps (raport, q 3000): (2, 1/2) STOP w Z / p-Ps / o-Ps; (1, 1/2) bez blokady L (dryf L do +2,6e-4), L_k / L_imp 0,989, J_r 0,5010, R0 / R_ref -0,563,
+         dphi0 / dphi_S -11,08 (Z / p-Ps), -0,565 / -11,08 (o-Ps).
+LINIE.  Nie wyznaczone: serie (2, 1/2) we wszystkich kanalach wodoru i Ps STOP albo bez blokady (q 300 tylko Z, bez blokady).
+POST HOC (po wynikach, nie reguly; liczby z tabeli per bieg w out/ana908.txt).
+  (a) Sila chi bez mocy nie jest bierna trzymaczka L: jako sila prostopadla do v obraca predkosc i nadaje wlasna, wsteczna precesje apsyd,
+      wieksza od relatywistycznej o rzad i wiecej.  Wodor Z (1, 1/2), dphi na okres (k 1): q 0 (906, dphi0 z ekstrapolacji; dphi prawie nie zalezy od k) +6,9e-4, q 300 -8,7e-4, q 3000 -3,76e-3 --
+      wklad chi -1,5e-3 / -4,4e-3, czyli ~q^0,46 (nie liniowo).  Przy KAPR stalym w serii k ekstrapolacja kappa -> 0 tego wkladu nie usuwa.
+  (b) Energia Z (1, 1/2) przy q 300 = Sommerfeld do 0,12 % mimo zlej precesji -- energia zalezy od J i L (trzymanych), precesja od sily chi.
+  (c) Silniejsze chi przyspiesza spadek: (2, 1/2) STOP po 163 j.a. (q 30000) i 2311 j.a. (q 3000); n 1 q 30000 po 934 j.a.
+DECYZJA (wg preregu: h NIE -> L 1/2 nie do utrzymania sila chi bez mocy w MODE 1).  Przy q 300 chi trzyma L w n 1 do 2e-3 (z dryfem), ale w n 2 nie;
+  silniejsze chi rzuca orbite na jadro.  Precesja apsyd przy kazdym chi jest zdominowana przez sile chi -- obserwabla L3 wymaga, by trzymanie L
+  znikalo w granicy (ekstrapolacja takze w q).  Dla autora: (i) L3 ograniczone do L >= 3/2 (906-907) i przejscie dalej z L 1/2 jako problemem
+  otwartym; albo (ii) 909: podwojna ekstrapolacja (kappa i q -> 0, q 30 / 100 / 300 przy n 1) -- czy L trzymane przy malym q, a precesja i energia
+  ida do Sommerfelda w granicy; n 2 tylko jesli n 1 sie uda.

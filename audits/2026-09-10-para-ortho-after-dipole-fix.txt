@@ -14165,3 +14165,12 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      Z / p-Ps +1 514,2 ueV, o-Ps +819,3 ueV, o-Ps - p-Ps -694,9 ueV.
 907c. POST HOC.  Odplyw L = zmiana mimosrodu sila blokady przy peryapsis, nieliniowo w kappa (L0 / L_imp n 1 0,985 / 1,041 / 1,233 przy W 2 / 1 / 0,5).
 907d. DECYZJA.  W = 2 zostaje; L 1/2 nie do utrzymania samym W.  Autor: L3 ograniczone do L >= 3/2 albo 908 -- blokada L w MODE 1.
+
+908. Blokada L w MODE 1 zegarem radialnym chi bez mocy (data audits/data/section-908/; local904 bez zmian, D3 0 + RCLK 1 MAS 1 CHIP 1, KAPR = q KAPPA(k 1)).
+     Polecenie autora: "blokada L w MODE 1".  73 biegi: B 1, Q 18 (Z q 300 / 3000 / 30000), F 24 (F=0 / F=1 q 3000 / 30000), D 9, T 3, P 18.
+     WERDYKTY.  H908b TAK; H908h NIE (GLOWNA: q 30000 wszystkie L 1/2 STOP; q 3000 (2, 1/2) STOP Z / F=0 / F=1, (1, 1/2) L 0,994 z dryfem 2-5e-4; q 300 Z (1, 1/2)
+     L 0,998, dryf 3,4e-5); H908s NIE (Z (1, 1/2) q 300 1,0012, q 3000 0,607); H908a NIE (precesja wsteczna -1,30 / -5,54 x dphi_S); H908r NIE (J_r 0,5002-0,5005);
+     H908d NIE ((2, 3/2) L -1,5 %, precesja odwrocona); H908t NIE (STOP).  Ps q 3000: (2, 1/2) STOP, (1, 1/2) L 0,989 z dryfem.
+908b. LINIE: niewyznaczone (serie (2, 1/2) STOP albo bez blokady).
+908c. POST HOC.  Sila chi bez mocy obraca predkosc: wlasna wsteczna precesja ~q^0,46 (-1,5e-3 / -4,4e-3 na okres przy q 300 / 3000), nie znika przy kappa -> 0.
+908d. DECYZJA.  chi nie jest bierna trzymaczka L.  Autor: L3 ograniczone do L >= 3/2 albo 909 -- podwojna ekstrapolacja kappa i q -> 0 (n 1).

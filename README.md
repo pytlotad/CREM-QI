@@ -12676,6 +12676,27 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Stan 1S wytrzymuje granicę, stan 2S jeszcze nie (audyt 910)
+
+909 znalazł po fakcie, że wkład zegara χ do precesji rośnie liniowo z jego siłą. 910 zapisuje to z góry i rozszerza na n = 2: stany
+(1, ½), (2, ½) i (2, 3/2), trzy słabe siły χ (10, 30 i 100 razy siła blokady fazy), każda przy trzech siłach blokady, i podwójna granica —
+najpierw blokada fazy do zera, potem χ do zera prostą. Wodór bez spinu, F = 0 i F = 1 osobno, Ps p-Ps i o-Ps jako raport; z energii
+granicznych miały wyjść linia 1S–2S i odstęp (2, 3/2) − (2, ½).
+
+Stan 1S przechodzi: precesja orbity 1,003 × Sommerfeld, energia 0,9 % (8 µeV) głębiej, we wszystkich trzech kanałach jednakowo; w Ps
+precesja 0,998, energia 1,2 % płycej. Stan (2, 3/2) ma energię w 1 %, ale nie precesję (0,936): jego precesja relatywistyczna jest tak
+mała, że wkład χ już przy najsłabszej sile jest od niej półtora raza większy i prosta nie trafia dokładnie. Stan (2, ½) — bardzo
+wydłużona orbita, mimośród 0,968 — przy słabszych blokadach fazy w ogóle nie trzyma L (5 % i 1 % za dużo), więc granica dla niego nic
+nie znaczy. Wg preregu wszystkie cztery reguły NIE, a linia 1S–2S z prerejestrowanej granicy (120,42 nm) jest o 0,95 % za wysoko i nie
+ma wartości fizycznej.
+
+Po fakcie: nawet z samych biegów z trzymaną blokadą linie odchylają się o ~10⁻⁴ (w wodorze o 1,1 meV), ale to nie fizyka, tylko
+to, że całkowite J orbity nie jest dokładnie równe n, a energia czuła na to jak 1/J².
+
+Dla modelu: procedura „trzymaj, potem wygaś w granicy” daje pierwszy stan z relatywistyczną precesją wg preregu. Do linii brakuje
+dwóch rzeczy: blokady mocnej na tyle, by utrzymać 2S (k 2 / 4 / 8), i liczenia linii z odchyłki od J = n, a nie z surowej energii
+(decyzja autora). Dane: `audits/data/section-910/`.
+
 #### Gdy trzymanie L wygasza się w granicy, precesja wraca do Sommerfelda — po fakcie (audyt 909)
 
 908 pokazał, że zegar radialny χ trzyma L stanu (1, ½), ale sam obraca orbitę. 909 próbuje go „wyłączyć w granicy”: trzy coraz słabsze

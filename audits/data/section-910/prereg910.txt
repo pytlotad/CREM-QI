@@ -1,0 +1,72 @@
+AUDYT 910 -- PODWOJNA EKSTRAPOLACJA (kappa -> 0, POTEM q -> 0 LINIOWO) DLA STANOW (1, 1/2), (2, 1/2), (2, 3/2) W MODE 1 Z BLOKADA L ZEGAREM
+RADIALNYM chi BEZ MOCY: ENERGIA I PRECESJA WOBEC SOMMERFELDA, LINIA 1S-2S I ODSTEP (2, 3/2) - (2, 1/2)
+(PROGRAM ../section-904/local904.cpp BEZ ZMIAN, D3 0, PROGRAM BAZOWY MODE 1 + RCLK 1 MAS 1 CHIP 1; SILNIK NIETKNIETY).
+PREREG 2026-12-02 10:16 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 910: granica liniowa w q, n 1 i 2".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 909 (wodor (1, 1/2), q 30 / 100 / 300; KAPR = q x KAPPA(k 1) stale w serii k): L trzymane (0,998-1,0005, dryf L <= 6e-5), wklad chi do precesji
+    liniowy w q (POST HOC: (dphi0 - dphi_S) / q -5,32e-6 / -5,40e-6 / -5,13e-6 wodor; Ps -1,08e-5 / -1,08e-5 / -9,9e-6); granica liniowa z q 30 i 100:
+    precesja wodor 1,005, Ps 0,999; z trzech punktow (q 30-300) 0,974 / 0,904.  Energia R00 / R_ref wodor 1,008-1,010 przy kazdym ksztalcie (~-8 ueV),
+    Ps 0,988-0,993.  Prerejestrowany ksztalt sqrt(q) w 909 zly (H909s, H909a NIE).
+  - 908: (2, 1/2) przy q 3000 spadek (t 2311), q 300 (Z) bez blokady J; (2, 3/2) przy q 3000: L -1,5 %, precesja odwrocona.  906: (2, 3/2) bez chi
+    dobre (R0 / R_ref 0,9958, dphi0 / dphi_S 0,9966).  Nizszych q dla n 2 nie probowano.
+  - 906-909: Ps Z = p-Ps bajtowo we wszystkich wydrukach -- tu Ps tylko p-Ps i o-Ps (Z pominiety).
+  - Czas ~9-10 min na bieg (909).
+KONSTRUKCJA.  Bez nowego kodu.  Jak 909 (MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 1, LL 1, SRET 1, SAVG 1; S3 CLOCK 3, OMEGA 0, Gamma 1e-3, C 137, RR 0,
+  GBAL 0; wodor W 2,0, Ps W 4,0, DX = W / 5; RCUT 0,05 / 0,1; KAPPA = k x (-0,2 Gamma^2 / mu), k 0,5 / 1 / 2; KAPR = q x KAPPA(k = 1); RCLK 1, MAS 1,
+  CHIP 1; TEND 6e4; start z peryapsis, N0 = n, E0 = sqrt(1 - L^2 / n^2); xargs -P 3, ulimit -v 2500000, LC_ALL=C).
+BIEGI.  Stany (1, 1/2), (2, 1/2), (2, 3/2) x q 10 / 30 / 100 x k 0,5 / 1 / 2 = 27 na kanal.
+  wodor Z / F=0 / F=1: 81;  Ps p-Ps / o-Ps (tylko raport): 54.  Razem 135.  (Wodor Z (1, 1/2) q 30 i 100 = powtorzenie 909.)
+DEFINICJE.  Per bieg jak 909 (srednie ostatnich 20 % cykli; dryf J_phi, dryf L, L_k, J_r, E_k, dphi).  Per (kanal, stan, q): R0(q), dphi0(q), E0(q) =
+  wyrazy stale prostych D(k), dphi(k), E_k(k).  Granica q -> 0: prosta w q przez trzy punkty (najmniejsze kwadraty) -> R00, dphi00, E00.
+  Odniesienie przy L = L_imp: R_ref (894) z J = srednie J_tot, L = L_imp; dphi_S = 2 pi (L / sqrt(L^2 - alpha^2) - 1), L = L_imp.
+  Trzymanie L przy q (jak 909): 3 / 3 biegi bez STOP, |L_k / L_imp - 1| <= 1e-2, |dryf L| <= 1e-4, |dryf J_phi| < 1e-6.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps p-Ps, o-Ps tylko raport).
+ H910b  wodor Z (1, 1/2) q 30 i 100 = 909 bajtowo (6 / 6).  Przewidywanie: TAK.
+ H910h  L trzymane we wszystkich 9 (stan, q) w Z / F=0 / F=1.  Przewidywanie: TAK (ryzyko (2, 1/2)).
+ H910q  liniowosc: w kazdej serii (kanal, stan) max / min z |dphi0(q) - dphi_S| / q po q 10 / 30 / 100 <= 1,3.  Przewidywanie: TAK.
+ H910a (GLOWNA A)  dphi00 > 0 i |dphi00 / dphi_S - 1| <= 0,01 w 3 stanach x Z / F=0 / F=1.  Przewidywanie: TAK.
+ H910s (GLOWNA S)  |R00 - R_ref| <= 0,01 |R_ref| w 3 stanach x Z / F=0 / F=1.  Przewidywanie: niepewne ((1, 1/2) w 909 1,008-1,010).
+DECYZJA.  h, a, s TAK -> bramka L3 zaliczona dla wodoru n <= 2 (wlacznie z L 1/2) procedura: trzymanie L chi, granica kappa -> 0 i q -> 0 liniowo;
+  linie z E00 jako pierwsze linie L3.  a TAK, s NIE -> precesja = Sommerfeld, energia z resztka (raport, kandydat: dryf L).  h NIE -> raport progu.
+RAPORT.  Per bieg, per (kanal, stan, q), granice; LINIE z E00: wodor (1, 1/2) -> (2, 1/2) w MHz, nm, eV wobec 1S-2S (Parthey 2011: 2 466 061 413,187 MHz)
+  i ueV; F=1 - F=0 (pomiar -1242,85 MHz); odstep (2, 3/2) - (2, 1/2) w MHz, ueV, eV wobec 2P3/2 - 2P1/2 = 10 969,045 MHz (Hagley i Pipkin 1994; bramka
+  L4, tylko raport); Ps p-Ps / o-Ps (1, 1/2) -> (2, 1/2) wobec Fee 1993 (1 233 607 216,4 MHz), o-Ps - p-Ps, odstep (2, 3/2) - (2, 1/2).
+LIMITS.  Orbity plaskie; L importowane jako cel i start; trzy q; jedno W, Gamma, C; Ps bez Z.
+UJAWNIENIE.  runs/jobs910.py, runs/all.sh, ana910.py pisane po tym preregu; drzewo e164b6a0.
+
+UZUPELNIENIE 1 (2026-12-02 16:49; po biegach, analiza out/ana910.txt wg ana910.py pisanego przed wynikami; POST HOC out/ana910_posthoc.txt wg ana910_posthoc.py).
+CZASY.  135 biegow, build 10:16:11, ALLDONE 16:47:23 (6 h 31 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP.
+ODSTEPSTWA.  Brak.  POST HOC (nie reguly): (2, 1/2) per k; linie z samych biegow k 2 (q -> 0 liniowo przy k 2).
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno -- wszedzie te same do 2e-3 wzgl.).
+  H910b  TAK (Z (1, 1/2) q 30 i 100 = 909 bajtowo, 6 / 6).
+  H910h  NIE (Z / F=0 / F=1).  (1, 1/2) trzymane przy q 10 / 30 / 100 (L_k / L_imp 0,9997-1,0006, dryf L <= 6,2e-5, dryf J <= 4,2e-7).
+         (2, 1/2) nietrzymane przy kazdym q: k 0,5 L_k / L_imp 1,044-1,053, k 1 1,004-1,012 (dryf L i dryf J -3,3e-3 / -1,0e-2), k 2 trzymane tylko
+         przy q 30 (q 10 dryf J -1,1e-6, q 100 L 0,991).  (2, 3/2) q 10 i 100 trzymane, q 30 nie (k 2 dryf L -1,2e-4, dryf J -1,5e-6 do -2,6e-6).
+  H910q  NIE (Z / F=0 / F=1).  max / min |dphi0 - dphi_S| / q: (1, 1/2) 1,019 / 1,017 / 1,017 T, (2, 3/2) 1,024 T, (2, 1/2) 1,340 N.
+         (dphi0 - dphi_S) / q: (1, 1/2) -5,30e-6 / -5,32e-6 / -5,40e-6, (2, 3/2) -1,11e-5 / -1,13e-5 / -1,10e-5, (2, 1/2) -3,25e-5 / -2,77e-5 / -2,42e-5.
+  H910a  NIE (GLOWNA A).  dphi00 / dphi_S: (1, 1/2) Z 1,00297, F=0 1,00274, F=1 1,00274 T; (2, 3/2) 0,9356 N (Z / F=0 / F=1); (2, 1/2) 0,832 N.
+  H910s  NIE (GLOWNA S).  R00 / R_ref: (1, 1/2) Z 1,0088 (R00 - R_ref -7,97 ueV), F=0 1,0086 (-7,78), F=1 1,0086 (-7,79) T;
+         (2, 3/2) 1,0075 / 1,0088 / 1,0087 (-0,20 / -0,23 / -0,23 ueV) T; (2, 1/2) 1,525 / 1,525 / 1,524 (-76,1 / -76,1 / -76,0 ueV) N.
+  Ps (raport): (1, 1/2) trzymane, dphi00 / dphi_S p-Ps 0,9982, o-Ps 0,9979; R00 / R_ref 0,9883 / 0,9881 (+5,55 / +5,66 ueV).  (2, 1/2) nietrzymane
+         (k 0,5 dryf J -1,1e-3), R00 / R_ref 1,0104 / 1,0096, dphi00 / dphi_S 0,829 / 0,829.  (2, 3/2) q 10 i 30 nietrzymane, R00 / R_ref 1,037 / 1,037,
+         dphi00 / dphi_S 0,905 / 0,905.
+LINIE (z E00 wg preregu; (2, 1/2) nietrzymane -- linie bez wartosci fizycznej).
+  Wodor 1S-2S: Z 2 489 465 758,5 MHz = 120,4244 nm = 10,295603 eV (wobec Parthey 2011 +23 404 345 MHz = +9,49e-3 = +96 793 ueV); F=0 2 489 058 682,0 MHz
+    (+9,33e-3); F=1 2 489 056 242,0 MHz (+9,32e-3); F=1 - F=0 -2 440,0 MHz (pomiar -1 242,85 MHz).
+  Odstep (2, 3/2) - (2, 1/2): Z -23 678 717 MHz = -97 927 ueV (wobec 10 969,045 MHz, Hagley i Pipkin 1994); F=0 / F=1 -23 616 444 / -23 616 097 MHz.
+  Ps 1S-2S: p-Ps 1 233 753 188,1 MHz = 242,9922 nm = 5,102393 eV (wobec Fee 1993 +145 972 MHz = +1,18e-4 = +603,7 ueV); o-Ps 1 233 516 064,8 MHz =
+    243,0390 nm = 5,101413 eV (-91 152 MHz = -7,39e-5 = -377,0 ueV); o-Ps - p-Ps -237 123 MHz; odstep (2, 3/2) - (2, 1/2) p-Ps -2 017 735 MHz, o-Ps -2 037 376 MHz.
+POST HOC (po wynikach, nie reguly).
+  (a) (2, 1/2) (e 0,968) traci blokade przy SLABSZEJ blokadzie psi: k 0,5 / 1 L_k / L_imp 1,05 / 1,01, J_tot 2,026 / 2,006 (wodor; Ps 1,008 / 1,002,
+      J_tot 2,0045 / 2,0015); trzymane tylko k 2.  Ekstrapolacja kappa -> 0 dla tego stanu ciagnie wiec E0 i R0 przez biegi z L i J_tot innymi niz
+      cel (stad R0 / R_ref 1,52 i E0 -0,1213 zamiast ~-0,1249).  Kolejnosc odwrotna niz w 907 (tam wezsze pole: lepsze J, gorsze L).
+  (b) Linie z samych biegow k 2 (q -> 0 liniowo): wodor 1S-2S Z 2 465 794 942,7 MHz = 121,5804 nm = 10,197708 eV (-266 471 MHz = -1,08e-4 = -1 102 ueV),
+      F=0 -2,32e-4, F=1 -2,33e-4 (F=1 - F=0 -1 846,9 MHz); Ps p-Ps 1 233 480 058,2 MHz = 243,0461 nm = 5,101264 eV (-1,03e-4 = -525,9 ueV), o-Ps
+      1 233 250 160,0 MHz (-2,89e-4 = -1 476,7 ueV).  Odchylki rzedu 1e-4 to J_tot != n (E_k ~ -mu / 2 J_tot^2: wodor (1, 1/2) J_tot 1,000063, Ps
+      (2, 1/2) 2,000715), nie fizyka -- linie z E_k wymagaja J_tot = n do ~1e-7 albo linii z D (R) zamiast z E_k.
+  (c) Stany trzymane (1, 1/2) i (2, 3/2) daja w granicy energie w 1 % (0,75-0,88 % ponad Sommerfelda, wodor); precesja Sommerfelda tylko dla (1, 1/2)
+      (1,003); dla (2, 3/2) dphi_S = 7,4e-5 na okres, wklad chi -1,1e-5 x q -- przy q 10 juz -1,5 x dphi_S, granica liniowa 0,936.
+DECYZJA (wg preregu: h NIE -> raport progu).  Granica liniowa w q dziala dla (1, 1/2) (precesja 1,003, energia 1,009 -- wodor Z / F=0 / F=1;
+  Ps precesja 0,998, energia 0,988) i dla energii (2, 3/2); nie dziala dla (2, 1/2), bo przy k 0,5 / 1 blokada nie trzyma L orbity o e 0,968.
+  Linii 1S-2S jeszcze nie ma.  Dla autora: 911 -- (2, 1/2) z k 2 / 4 / 8 (blokada trzyma tylko od k 2) i q < 10 (np. 1 / 3 / 10) dla (2, 3/2);
+  linie z D (R00) przy J = n zamiast z E_k.

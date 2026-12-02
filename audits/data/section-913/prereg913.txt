@@ -1,0 +1,75 @@
+AUDYT 913 -- POMIAR BEZ ZMIANY FIZYKI (KANDYDAT Z 903): PRZY STALEJ SILE chi I BEZ psi (KAPPA 0) DZIALANIE NA OBIEG (KATOWE L, RADIALNE J_r,
+CALKOWITE J = FAZA ZEGARA S3 / 2 pi), TEMPO ZEGARA I ENERGIA; CZY SKOK ENERGII POD BLOKADA psi = omega x PRZESUNIECIE ZEGARA
+(PROGRAM ../section-904/local904.cpp BEZ ZMIAN, D3 0, PROGRAM BAZOWY MODE 1 + RCLK 1 MAS 1 CHIP 1; SILNIK NIETKNIETY).
+PREREG 2026-12-02 20:09 (przed skryptami i biegami).  Polecenie autora: "Wrocmy jeszcze moze do uwagi: Pomiar bez zmiany fizyki.  Przy stalej sile chi i bez
+  psi zmierzyc dzialanie na obieg (katowy i radialny), tempo zegara S3 oraz energie.  Jesli zegar przesuwa sie o tyle, ile wynosi skok, kandydat jest
+  potwierdzony."  (Krok 1 z propozycji po 903.)
+KANDYDAT (903, POST HOC).  Sila chi (prostopadla do v, bez mocy) zmienia zwiazek energii orbity z tempem zegara fazy; blokada psi trzyma zegar
+  (J_phi = n), wiec przestawia energie do nowej rownowagi.  Ilosciowo (Kepler: dE / dJ = omega = 2 pi / T): skok = E_blok - E_swob =
+  omega_swob x (J_blok - J_swob), J = J_phi = J_tot - (MS1 Phi1 + MS2 Phi2) / 2 pi (jak ana910).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 902 / 903 (L1, MODE 0): skok przy wychwycie L to praca sily psi, ~-10 meV w n 1, niezalezny od drogi; 902: bez psi zmierzone J przesuwa sie mimo
+    stalej energii (wtedy nieilosciowo).
+  - 909-911 (MODE 1, chi bez mocy): E0(q) (kappa -> 0) wodor (1, 1/2) Z -0,49969759558 / -0,49970876300 / -0,49974731814 (q 10 / 30 / 100) -- liniowe
+    w q; granice R00 / R_ref (1, 1/2) 1,009, (2, 1/2) 1,075, (2, 3/2) 1,008; 912: R_ref = czesc klasyczna silnika.  Biegow z KAPPA 0 w MODE 1 z chi
+    nie bylo.  Przy KAPPA 0 sila psi jest zerowa (pole psi dalej pisane, bez wplywu na ruch).
+  - Czas ~9-10 min na bieg (910 / 911, z psi); bez psi nieznany.
+KONSTRUKCJA.  Bez nowego kodu.  Jak 910 / 911 (MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 1, LL 1, SRET 1, SAVG 1; S3 CLOCK 3, OMEGA 0, Gamma 1e-3, C 137,
+  RR 0, GBAL 0; wodor W 2,0, Ps W 4,0, DX = W / 5; RCUT 0,05 / 0,1; RCLK 1, MAS 1, CHIP 1; TEND 6e4; start z peryapsis, N0 = n, E0 = sqrt(1 - L^2/n^2);
+  xargs -P 3, ulimit -v 2500000, LC_ALL=C), ale KAPPA 0; KAPR = q x KAPPA(k = 1) jak 910 (-0,2 Gamma^2 / mu), q 0 / 10 / 30 / 100 (q 0: KAPR 0,
+  orbita swobodna).
+BIEGI.  Stany (1, 1/2), (2, 1/2), (2, 3/2) x q 0 / 10 / 30 / 100 = 12 na kanal; wodor Z / F=0 / F=1: 36; Ps p-Ps / o-Ps (tylko raport): 24.  Razem 60.
+DEFINICJE.  Per bieg (srednie ostatnich 20 % cykli, jak 910): J_swob = J_phi, J_r, L, E_swob = E_k (kolumna EJ), T = srednia dlugosc cyklu,
+  omega = 2 pi / T, tempo zegara 2 pi J_tot / T, dphi; dryfy J_phi, L, J_r, E (jak 910: srednia 90-100 % minus 70-80 %).
+  Blokada (z archiwow, kodem ana911.py): E0(q), J0(q) = wyrazy stale prostych E_k(k), J_phi(k) po k (910: (1, 1/2), (2, 3/2) k 0,5 / 1 / 2;
+  911: (2, 1/2) k 2 / 4 / 8), q 10 / 30 / 100.
+  Skok S(q) = E0(q) - E_swob(q); przewidywanie kandydata P(q) = omega_swob(q) x (J0(q) - J_swob(q)).
+REGULY (osobno wodor Z, F = 0, F = 1; Ps p-Ps, o-Ps tylko raport).
+ H913e  sila chi bez mocy: |E_swob(q) - E_swob(0)| <= 1e-8 Ha i |dryf E| <= 1e-8 Ha we wszystkich 12 biegach kanalu.  Przewidywanie: TAK.
+ H913j (GLOWNA K)  kandydat: 0,9 <= S(q) / P(q) <= 1,1 w 3 stanach x q 10 / 30 / 100 (9 / 9) w Z / F=0 / F=1.  Przewidywanie: TAK.
+ H913q  przesuniecie zegara liniowe w q: max / min z |J_swob(q) - J_swob(0)| / q po q 10 / 30 / 100 <= 1,3 w 3 stanach.  Przewidywanie: TAK.
+ H913p  precesja z samej chi: |dphi_swob(q) - dphi0(q)| <= 0,1 |dphi0(q) - dphi_S| (9 / 9; dphi0 z blokady jak 910 / 911).  Przewidywanie: TAK.
+ H913r  orbita swobodna q 0: |D_swob / R_ref(J_swob, L_swob) - 1| <= 1e-3 w 3 stanach (D = E_k + mu / 2 J^2, R_ref jak 910 przy wlasnych J, L
+        orbity).  Przewidywanie: niepewne -- TAK: odchylka 0,9 % / 7,5 % stanow L = 1/2 powstaje w blokadzie / granicy; NIE z ta sama odchylka:
+        w samej dynamice MODE 1 (pola LW, XRET, SRET) przy L = 1/2.
+DECYZJA.  j TAK -> kandydat 903 potwierdzony: skok = omega x przesuniecie zegara przez chi, a granica q -> 0 je usuwa liniowo (909-911 uzasadnione).
+  j NIE -> kandydat odrzucony (raport S / P).  r rozstrzyga, gdzie szukac reszty stanow L = 1/2 (913+: dynamika MODE 1 albo blokada).
+RAPORT.  Per bieg: J_tot, J_phi, J_r, L, J_r + L - J_tot, E_k, T, omega, tempo zegara, dphi, dryfy, STOP; per (kanal, stan, q): S, P, S / P,
+  J0 - J_swob, przesuniecie zegara J_swob(q) - J_swob(0); q 0: D_swob, R_ref, iloraz.
+LIMITS.  Orbity plaskie; L importowane jako start; trzy q (+ q 0); jedno W, Gamma, C; dE / dJ przyblizone przez omega radialne (precesja ~1e-4).
+UJAWNIENIE.  runs/jobs913.py, runs/all.sh, ana913.py pisane po tym preregu; drzewo 5450eadc.
+
+UZUPELNIENIE 1 (2026-12-02 23:04; po biegach, analiza out/ana913.txt wg ana913.py pisanego przed wynikami; POST HOC out/ana913_posthoc.txt).
+CZASY.  60 biegow MODE 1 KAPPA 0, build 20:10:03, ALLDONE 23:02:39 (2 h 53 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP.
+ODSTEPSTWA.  Brak w regulach i kodzie.  W H913r kanaly F liczone wg preregu z J_swob = J_phi; energia orbity swobodnej (KAPPA 0) idzie jednak za J_tot
+  (spin bez wplywu na ruch), wiec D z J_phi przesuwa sie o mu (J_tot - J_phi) / J^3 ~ 1,4 meV -- iloraz z J_tot w POST HOC (werdykt bez zmian: NIE).
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno, Ps p-Ps / o-Ps raport).
+  H913e  NIE (Z N, F0 N, F1 N; Ps N, N).  Stan (2, 3/2) T we wszystkich kanalach (|E(q) - E(0)| <= 1,4e-9, dryf E <= 6,6e-9).  Stany L = 1/2: E_swob(q) - E(0)
+         +2,2e-6 Ha (1S) i +2,4e-5 Ha (2S), niezalezne od q (skok wlaczenia chi, nie sila ~ q); dryf E +4,5e-6 / +4,8e-7 Ha idzie razem z dryfem J po linii
+         Keplera (dryf D = E + mu / 2 J^2: -0,004 / +0,094 ueV, POST HOC).
+  H913j  TAK (GLOWNA K; Z T, F0 T, F1 T, 9 / 9 w kazdym; Ps T, T).  S / P: (1, 1/2) 1,0056-1,0064, (2, 1/2) 1,0296-1,0311, (2, 3/2) 1,0003-1,0015;
+         Ps 1,0003-1,0215.  Reszta S - P = drugi rzad Keplera (3 mu / 2 J^4 x dJ^2 / 2 ~ 1,4e-4 Ha w 2S).
+  H913q  NIE (Z N, F0 N, F1 N; Ps N, N).  Przesuniecie zegara przez chi J_swob(q) - J_swob(0): (1, 1/2) +1,83e-6 (Z) / +2,63e-6 (F) przy q 10 / 30 / 100 --
+         stale, nie liniowe (max / min z /q = 10,0); (2, 1/2) +1,9e-4 (10,4); (2, 3/2) -4,6e-9 / -4,1e-8 / -4,6e-7 (~q^1,7; 10,2 Z, 16,0 F).
+         Liniowe w q jest tempo zegara 2 pi J_tot / T: 1S -5,4e-5 / -1,5e-4 / -5,1e-4.
+  H913p  NIE (Z N, F0 N, F1 N; Ps N, N).  Przy q 10 (stany L = 1/2) i q 30 (2S) precesja orbity swobodnej odbiega od dphi0 blokady o > 0,1 |dphi0 - dphi_S|;
+         stan (2, 3/2) T 9 / 9.
+  H913r  NIE (Z N, F0 N, F1 N; przewidywanie niepewne).  Orbita swobodna q 0 (bez psi, bez chi): D / R_ref(J, L) (1, 1/2) 1,00974 (D - R_ref -8,73 ueV),
+         (2, 1/2) 1,07971 (-11,12 ueV), (2, 3/2) 0,99843 (+0,04 ueV); F = 0 i F = 1 z J_tot identycznie (POST HOC).  To te same odchylki co granice
+         blokady 909-912 (1S 1,009 / -7,9 ueV, 2S 1,075 / -11,0 ueV, 2P3/2 1,008).  Ps (raport) p-Ps = o-Ps: 0,972 (+12,8 ueV), 0,696 (+22,0 ueV),
+         0,999 (+0,02 ueV); dryf J Ps 2e-3 (orbita swobodna Ps nie stoi).
+LINIE.  Nie wyznaczane (brak nowych poziomow; reszta 1S-2S wodoru z orbity swobodnej: -11,12 - (-8,73) = -2,39 ueV = -0,578 GHz, jak 912 -3,1 ueV
+  z blokada; linia 1S-2S z celem silnika 912: 2 466 060 658,988 MHz = 121,567349 nm = 10,19880741 eV, -3,06e-7 od Parthey 2011).
+POST HOC (po wynikach, nie reguly).
+  (a) Skok S w > 99 % (1S, 2P3/2) i 97 % (2S) to omega (n - J_swob): orbita swobodna MODE 1 startuje (N0 = n) z J_tot - n = +3,88e-3 (1S), +3,89e-2 (2S),
+      +2,46e-4 (2P3/2), Ps +1,06e-2 / +2,64e-2 / +1,2e-4, a blokada psi sprowadza J do n (J0 - n <= 1,7e-4).  Przesuniecie zegara przez chi to 1/2100 (1S),
+      1/200 (2S) i < 1/500 (2P3/2) skoku.  Relacja skok = omega x przesuniecie zegara jest wiec zwiazkiem Keplera dE / dJ = omega, a przesuniecie pochodzi
+      od startu orbity, nie od chi.  Mechanizm kandydata 903 ("chi przestawia zegar") nie jest zrodlem skoku.
+  (b) Dryf D orbity swobodnej <= 0,1 ueV (wodor) -- odchylka stanow L = 1/2 jest stacjonarna, nie narasta.
+  (c) Z chi (q 10 / 30 / 100) D / R_ref 2S maleje do 1,060 / 1,059 / 1,048 (-7,6 / -7,5 / -6,2 ueV): chi przenosi J_r -> L (L 0,500 -> 0,539);
+      1S bez zmian (-8,4 / -8,9 / -7,8 ueV).
+DECYZJA (wg preregu).  j TAK -> skok pod blokada = omega x przesuniecie J (formalnie potwierdzone 9 / 9 we wszystkich kanalach), ale POST HOC (a): przesuniecie
+  to offset startu orbity swobodnej od n, nie dzialanie chi -- granica q -> 0 w 909-911 dalej uzasadniona (skok jest funkcja stanu, jak 903).
+  r NIE -> odchylka stanow L = 1/2 (1S -8,7 ueV, 2S -11,1 ueV) jest juz w orbicie swobodnej MODE 1 bez psi i chi: szukac w dynamice (pola LW, XRET, SRET,
+  LL, rozdzielczosc pola W / DX przy peryapsis L = 1/2), nie w blokadzie ani granicy.  Do autora: 914 -- rozklad odchylki orbity swobodnej q 0 KAPPA 0
+  (1S, 2S) przez wylaczanie skladnikow dynamiki i zmiane W / DX / RCUT; biegi tanie (2-5 min).

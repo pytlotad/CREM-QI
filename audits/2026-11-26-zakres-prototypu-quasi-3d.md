@@ -119,3 +119,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 910 | granica liniowa w q wg preregu: (1, ½) precesja Sommerfelda 1,003, energia w 1 %; (2, ½) nietrzymane przy słabej blokadzie — linii 1S–2S brak |
 | (pole lokalne) | 911 | linia 1S–2S z D trafia w cel modelu do 3·10⁻⁷, ale cel Sommerfelda z L = ½ jest o 6,5·10⁻⁵ od pomiaru (Dirac: k = 1) |
 | (pole lokalne) | 912 | pierwsza linia 1S–2S w celu silnika: −3,1·10⁻⁷ od pomiaru (wodór), reszta od dynamiki prototypu −0,75 GHz |
+| (pole lokalne) | 913 | odchyłka stanów L = ½ (reszta linii 1S–2S) jest w orbicie swobodnej MODE 1, nie w blokadzie ψ ani granicy q → 0 |

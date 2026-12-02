@@ -12676,6 +12676,24 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Odchyłka stanów o momencie ½ siedzi już w swobodnej orbicie (audyt 913)
+
+W 903 pojawił się pomysł, że skok energii przy blokadzie fazy bierze się stąd, że słaba siła χ przestawia zegar orbity, a blokada go
+cofa. Sprawdziłem to bez zmiany fizyki: te same stany co w 910 i 911 puściłem bez blokady (KAPPA 0), raz bez χ, raz ze stałą siłą χ
+w trzech wielkościach, i zmierzyłem obieg kątowy i radialny, tempo zegara i energię. Wodór bez spinu, F = 0 i F = 1 osobno, Ps p-Ps
+i o-Ps jako raport; 60 biegów.
+
+Związek się zgadza: skok energii równa się częstości obiegu razy różnica J między orbitą zablokowaną a swobodną, w granicach 0,03–3 %
+we wszystkich kanałach. Ale po fakcie widać, że to zwykły Kepler, a różnica J nie pochodzi od χ: orbita swobodna od startu ma J o
+0,4 % (1S) i 2 % (2S) większe od n, a χ dokłada tylko ułamek promila tej różnicy. Pozostałe reguły NIE — χ zmienia energię stanów
+S o stałą niezależną od swojej siły i nie przesuwa zegara liniowo.
+
+Najważniejsze jest co innego: swobodna orbita, bez blokady i bez χ, ma już tę samą odchyłkę od celu co granice z 909–912 —
+1S −8,7 µeV, 2S −11,1 µeV, a stan 2P3/2 tylko +0,04 µeV. Ta odchyłka była całą resztą linii 1S–2S w 912 (−0,75 GHz) i jak widać
+nie powstaje w blokadzie ani w granicy, tylko w samej dynamice prototypu przy momencie ½. Następny krok: rozłożyć ją na składniki
+dynamiki (pola opóźnione, reakcja promieniowania, rozdzielczość pola przy peryapsis) — biegi swobodne są tanie (decyzja autora).
+Dane: `audits/data/section-913/`.
+
 #### Z celem silnika linia 1S–2S wypada 3·10⁻⁷ od pomiaru (audyt 912)
 
 911 pokazał, że prototyp celował w zły poziom stanów S. Sprawdziłem, jak to robi silnik: orbita stanu S ma tam moment ½, tak jak w

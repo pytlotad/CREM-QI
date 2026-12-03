@@ -1,0 +1,11 @@
+AUDYT 915 -- PROVENANCE
+Drzewo bazowe: 5cc489f9 (audyt 914).  Silnik nietkniety.  Program local915.cpp = ../section-904/local904.cpp + przelacznik tylko-druk EEV (domyslnie 0;
+  EEV 1 dopisuje do wiersza cyklu Eev -- Lagrange 2. stopnia przez EJ z koncow trzech ostatnich krokow w chwili zdarzenia t - tfrac -- i Eev1 -- liniowo);
+  kontrola pliku: EEV 0 bajtowo = local904 (proba), EEV 1 bez dwoch pol = 914 bajtowo (H915b, 45 / 45).  D3 0, program bazowy MODE 1 + RCLK 1 MAS 1 CHIP 1,
+  KAPPA 0, KAPR -0, TEND 3e4; warianty b (H 0,005) / H 0,0025 / LL 0, wszystkie EEV 1.
+Pliki: prereg915.txt (2026-12-03 05:10, UZUPELNIENIE 1 06:38), local915.cpp, runs/jobs915.py (45 biegow: 3 warianty x stany (1, 1/2), (2, 1/2), (2, 3/2)
+  x wodor Z / F=0 / F=1, Ps p-Ps / o-Ps), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana915.py (reguly, pisany przed wynikami;
+  funkcje z ../section-911/ana911.py; H915b wobec ../section-914/runs/runs914.tar.xz), ana915_posthoc.py (po wynikach: granica H -> 0, linie, podloga).
+Biegi: build 05:12:39 - ALLDONE 06:37:16, wyniki w runs/runs915.tar.xz (out/runs); analiza out/ana915.txt, out/ana915_posthoc.txt, log out/runs915.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s915 (usuniete).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

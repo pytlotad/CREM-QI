@@ -1,0 +1,84 @@
+AUDYT 915 -- ODCZYT ENERGII W CHWILI ZDARZENIA: CZY ODCHYLKA ORBITY SWOBODNEJ STANOW L = 1/2 (914: LINIOWA W KROKU H) TO OPOZNIENIE ODCZYTU E_k
+(PROGRAM local915.cpp = ../section-904/local904.cpp + PRZELACZNIK TYLKO-DRUK EEV; D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1, KAPPA 0, KAPR 0; SILNIK NIETKNIETY).
+PREREG 2026-12-03 05:10 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 915: odczyt energii w chwili zdarzenia".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 914 (TEND 3e4, KAPPA 0): delta = D - R_ref(J_tot, L) wodor (Z = F=0 = F=1, ruch identyczny) baza H 0,005: (1, 1/2) -8,732, (2, 1/2) -11,253,
+    (2, 3/2) +0,087 ueV; H 0,0025: -4,322 / -5,530 / +0,018 ueV (iloraz 2,02 / 2,03); ekstrapolacja H -> 0: +0,088 / +0,193 / -0,051 ueV;
+    LL 0: +0,104 / +0,176 / +0,105 ueV; SAVG 0: +0,105 / +0,174 / +0,079 ueV.  Ps (p-Ps = o-Ps) baza +17,78 / +22,18 / +0,015, H/2 +9,87 / +12,17 /
+    +0,008, H -> 0 +1,95 / +2,17 / +0,002 ueV; LL 0 +20,91 / +26,64 (w Ps nie LL, takze XRET).
+  - 914 H/2 - b (1S): J -7,7e-6, E_k -203 ueV, D +4,35 ueV, R_ref -0,06 ueV -- orbita przy innym kroku osiada przy innym J; D mierzy zgodnosc E z J.
+  - Z kodu local904 (przed preregiem): wiersz cyklu drukowany na koncu kroku, w ktorym wypadlo zdarzenie (peryapsis, interpolacja paraboliczna r po
+    3 punktach); calki cyklu (akcja -> J, L, Wg, P1, P2, SAVG) cofane o tfrac (czas po zdarzeniu, ~0,5-1,5 he), natomiast E (kol. 7) i EJ (DIAG)
+    = energy(s) w stanie PO kroku, bez cofniecia.  Krok he = H min(1, r^1,5) -- w peryapsis najkrotszy, ale tam moc LL najwieksza, a zwrot SAVG
+    (staly w cyklu) jej nie rownowazy chwilowo; blad odczytu ~ (P_LL(peri) - <P>) tfrac ~ liniowy w H.
+  - Kandydat ten byl podany w 914 POST HOC (b) jako nierozstrzygniety (H/2 zmienia tez J).
+KONSTRUKCJA.  Nowy plik local915.cpp = local904.cpp + przelacznik EEV (domyslnie 0; tylko druk, bez wplywu na ruch):
+  przy EEV 1 program pamieta (t, E_J) z konca trzech ostatnich krokow (E_J = wyrazenie kolumny EJ: EFIX ? energy : energy - 2 tdar) i w wierszu cyklu
+  dopisuje na koncu dwie kolumny:  Eev  = interpolacja Lagrange'a 2. stopnia przez te trzy punkty w chwili zdarzenia t - tfrac;
+                                   Eev1 = interpolacja liniowa miedzy dwoma punktami obejmujacymi t - tfrac (kontrola rzedu).
+  Naglowek kolumn dostaje " Eev Eev1".  EEV 0 -> wydruk bajtowo jak local904.
+  Parametry jak 914 baza (MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 1, LL 1, SRET 1, SAVG 1, CLOCK 3, OMEGA 0, C 137, RR 0, GBAL 0, RCLK 1, MAS 1, CHIP 1,
+  KAPPA 0, KAPR 0, wodor W 2,0 / Ps W 4,0, DX = W / 5, RCUT 0,05 / 0,1, TEND 3e4, start z peryapsis N0 = n, E0 = sqrt(1 - L^2 / n^2)) + EEV 1.
+BIEGI.  Warianty b (H 0,005), H (H 0,0025), L (LL 0) x stany (1, 1/2), (2, 1/2), (2, 3/2) x kanaly wodor Z / F=0 / F=1, Ps p-Ps / o-Ps = 45.
+DEFINICJE.  Jak 914 (srednie ostatnich 20 % cykli, J = J_tot, L, R_ref(J, L) Sommerfeld przy L + odrzut, C z naglowka), oraz
+  D_ev = <Eev> + mu / 2 J^2, delta_ev = D_ev - R_ref (ueV); delta (stare) = z kolumny EJ jak 914.  Linia 1S-2S z orbit swobodnych:
+  nu = nu_silnika(kanal, 912) + (delta_ev(2, 1/2) - delta_ev(1, 1/2)) [ueV -> MHz]; silnik 912: Z 2 466 061 410,035, F=0 2 466 062 342,228,
+  F=1 2 466 061 099,303, p-Ps 1 233 785 186,573, o-Ps 1 233 607 228,081 MHz.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps p-Ps, o-Ps tylko raport).
+ H915b  kontrola pliku: wydruki EEV 1 po usunieciu dwoch ostatnich pol wierszy cykli (i naglowka kolumn) identyczne bajtowo z 914 (archiwum
+        ../section-914/runs/runs914.tar.xz, warianty b / H / L), 45 / 45.  Przewidywanie: TAK.
+ H915f  kolumny Eev, Eev1 kanalow F = 0, F = 1 identyczne z Z (Ps: o-Ps = p-Ps) w kazdym wariancie i stanie.  Przewidywanie: TAK.
+ H915e (GLOWNA E)  |delta_ev(H 0,0025) - delta_ev(H 0,005)| <= 0,1 ueV w (1, 1/2), (2, 1/2), (2, 3/2) (odchylka 914 = opoznienie odczytu).
+        Przewidywanie: niepewne (kandydat TAK).
+ H915z  |delta_ev(H 0,005) - delta(914, H -> 0)| <= 0,2 ueV w 3 stanach (+0,088 / +0,193 / -0,051).  Przewidywanie: TAK, jesli e TAK.
+ H915l  bez LL: |delta_ev - delta| <= 0,02 ueV w 3 stanach (bez mocy netto odczyt nie ma znaczenia).  Przewidywanie: TAK.
+ H915m  linia 1S-2S z orbit swobodnych (wariant b, delta_ev) wobec pomiaru: |nu / nu_pom - 1| <= 1e-8 (Z wobec srodka Parthey 2011 2 466 061 413,187;
+        F = 0 wobec 2 466 062 345,324; F = 1 wobec 2 466 061 102,475 MHz).  Przewidywanie: TAK, jesli e TAK.
+ Raport bez reguly: |Eev - Eev1| (rzad interpolacji), delta_ev - delta per wariant, H/2 - b dla J, L, E, D_ev; Ps wszystko (o-Ps wobec Fee 1993
+  1 233 607 216,4 MHz; p-Ps wobec silnika), F=1 - F=0 (pomiar -1 242,85 MHz).
+DECYZJA.  e TAK (z TAK) -> odchylka L = 1/2 909-914 to opoznienie odczytu energii, dynamika MODE 1 poprawna do 0,1 ueV; granice blokady 909-912 trzeba
+  przeczytac z Eev (biegi blokady z EEV 1) i przeliczyc linie 1S-2S; potem L5a.  e NIE, ale |delta_ev| < |delta| -> czesc odczyt, reszta dynamika
+  (blad kroku w ruchu: granica H -> 0 albo zwrot SAVG w fazie); e NIE i delta_ev ~ delta -> odczyt nie jest zrodlem, zostaje dynamika.
+RAPORT.  Per bieg: J, L, E_k, <Eev>, <Eev1>, D, D_ev, R_ref, delta, delta_ev, dryfy, STOP; per (kanal, stan): delta_ev w 3 wariantach; linie w MHz, nm,
+  eV, odchylki takze w ueV.
+LIMITS.  Orbity plaskie, swobodne (bez psi, chi); jeden start; TEND 3e4; dwie wartosci H; interpolacja przez punkty konca krokow (nie z RK4 w kroku).
+UJAWNIENIE.  local915.cpp, runs/jobs915.py, runs/all.sh, ana915.py pisane po tym preregu; drzewo 5cc489f9.
+
+UZUPELNIENIE 1 (2026-12-03 06:38; po biegach, analiza out/ana915.txt wg ana915.py pisanego przed wynikami; POST HOC out/ana915_posthoc.txt).
+CZASY.  45 biegow, build 05:12:39, ALLDONE 06:37:16 (1 h 25 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP (kod wyjscia 1 skryptu
+  oczekujacego pochodzi z grep -l STOP bez trafien).
+ODSTEPSTWA.  (1) Po preregu, przed biegami: proba kodu (TEND 300, wodor (1, 1/2), baza) -- EEV 0 bajtowo = local904, EEV 1 bez dwoch pol = local904;
+  na 46 cyklach EJ - Eev = -9,06 ueV, max |Eev - Eev1| 0,04 ueV.  Liczba widziana przed biegami (ujawnione).  (2) Brak innych.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno -- liczby identyczne, bo ruch identyczny; Ps p-Ps / o-Ps raport).
+  H915b  TAK (45 / 45: wydruki EEV 1 bez dwoch ostatnich pol = 914 bajtowo, b / H / L).
+  H915f  TAK (F0 T, F1 T; Ps o-Ps = p-Ps T): Eev, Eev1 kanalow F identyczne z Z.
+  H915e  NIE (GLOWNA E; Z N, F0 N, F1 N).  delta_ev H / H/2: (1, 1/2) +0,107 / +0,113 (roznica +0,006 ueV T; stare -8,732 / -4,322); (2, 1/2) +0,174 /
+         +0,133 (-0,040 T; stare -11,253 / -5,530); (2, 3/2) +0,149 / +0,014 (-0,134 N; stare +0,087 / +0,018).  Stany L = 1/2 spelniaja regule;
+         nie spelnia jej (2, 3/2) -- na poziomie podlogi odczytu (patrz POST HOC (c)).
+  H915z  TAK (Z T, F0 T, F1 T): delta_ev(b) wobec 914 H -> 0: (1, 1/2) +0,019, (2, 1/2) -0,019, (2, 3/2) +0,200 ueV (na progu 0,2).
+  H915l  NIE (Z N, F0 N, F1 N).  LL 0: delta_ev - delta (1, 1/2) -0,003, (2, 1/2) -0,003 T; (2, 3/2) +0,047 ueV N.
+  H915m  TAK (Z T, F0 T, F1 T).  Linia 1S-2S z orbit swobodnych (b, delta_ev):
+         Z   2 466 061 426,124 MHz = 121,567312 nm = 10,19881058 eV; wobec srodka Parthey 2011 +12,937 MHz = +5,25e-9 = +0,054 ueV T;
+         F=0 2 466 062 358,317 MHz = 121,567266 nm = 10,19881443 eV; wobec skladowej F=0 +12,993 MHz = +5,27e-9 = +0,054 ueV T;
+         F=1 2 466 061 115,392 MHz = 121,567327 nm = 10,19880929 eV; wobec skladowej F=1 +12,917 MHz = +5,24e-9 = +0,053 ueV T;
+         prototyp - silnik +16,1 MHz = +0,067 ueV (stary odczyt -609 MHz); F=1 - F=0 -1 242,925 MHz = -5,1403 ueV (pomiar -1 242,85; = silnik, ruch kanalow
+         identyczny).  H/2: Z +1,79 MHz = +7,3e-10 od Parthey.
+  Ps (raport, p-Ps = o-Ps): delta_ev b / H/2 / LL 0: (1, 1/2) +20,84 / +11,44 / +20,84; (2, 1/2) +26,56 / +14,09 / +26,56; (2, 3/2) +0,017 / +0,009 /
+         +0,017 ueV -- odczyt usuwa w Ps tylko czesc LL (delta_ev b = LL 0 do 0,08 ueV), reszta liniowa w H (iloraz 1,82 / 1,89).  Linia (b): o-Ps
+         1 233 608 610,568 MHz = 243,020724 nm = 5,10179528 eV, wobec Fee 1993 +1 394,2 MHz = +1,13e-6 = +5,77 ueV; p-Ps 1 233 786 569,060 MHz =
+         242,985672 nm = 5,10253126 eV (wobec silnika +1 382,5 MHz); o-Ps - p-Ps -177 958,492 MHz (= silnik).
+LINIE.  Jak wyzej (H915m); granice blokady 909-912 nieprzeliczone (biegi blokady bez EEV).
+POST HOC (po wynikach, nie reguly).
+  (a) Granica H -> 0 z Eev: wodor 1S +0,118, 2S +0,093, (2, 3/2) -0,120 ueV; linia Z 2 466 061 403,832 MHz = 121,567313 nm = 10,19881049 eV, wobec Parthey
+      -9,355 MHz = -3,8e-9 = -0,039 ueV (F=0 -9,30, F=1 -9,38 MHz, -3,8e-9).  Ps 1S +2,040, 2S +1,617 ueV; o-Ps 1 233 607 125,846 MHz = 243,021017 nm =
+      5,10178914 eV, wobec Fee 1993 -90,6 MHz = -7,3e-8 = -0,375 ueV; p-Ps 1 233 785 084,338 MHz = 242,985964 nm = 5,10252512 eV.
+  (b) Wodor: odczyt w chwili zdarzenia usuwa cala odchylke L = 1/2 (1S -8,73 -> +0,11, 2S -11,25 -> +0,17 ueV) przy obu krokach; delta_ev = LL 0 do
+      0,003 ueV.  Odchylka 909-914 byla wiec opoznieniem odczytu energii (energy(s) po kroku, nie w t - tfrac), a nie dynamika: ruch MODE 1 w wodorze
+      jest poprawny do ~0,1 ueV, zmiana J przy H/2 (-7,7e-6) nie zmienia D_ev (+0,006 ueV).
+  (c) Podloga odczytu: rozrzut delta_ev w b / H/2 / LL 0 wynosi 0,011 (1S), 0,040 (2S), 0,138 ueV ((2, 3/2)); |Eev - Eev1| <= 0,05 ueV.  Pozostale +0,1 -
+      +0,2 ueV wspolne dla wszystkich wariantow (takze LL 0) -- ani odczyt, ani LL; rzad dokladnosci obecnego R_ref / startu orbity.  Reguly e, l nie
+      przeszly tylko w (2, 3/2), ktorego D to -26 ueV.
+  (d) Ps: po poprawce odczytu odchylka = LL 0 i nadal liniowa w H -- w Ps zostaje blad kroku w dynamice (914: XRET przy masach rownych), H -> 0 ~+2 ueV.
+DECYZJA (wg preregu: e NIE formalnie -- tylko przez (2, 3/2) na poziomie podlogi 0,1 ueV; z TAK, m TAK).  Dla stanow L = 1/2 wodoru odchylka 909-914 to
+  opoznienie odczytu energii, nie fizyka i nie dynamika; linia 1S-2S z orbit swobodnych +5e-9 od Parthey 2011 (H -> 0: -3,8e-9), F = 0 / F = 1 tak samo.
+  Do autora: 916 -- granice blokady 909-912 z EEV 1 (przeliczenie linii 1S-2S z granic), Ps osobno (blad kroku w dynamice XRET); potem L5a.

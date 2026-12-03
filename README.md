@@ -12676,6 +12676,30 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Energia czytana w chwili peryapsis: odchyłka stanów o momencie ½ znika (audyt 915)
+
+914 zostawił dwa możliwe źródła błędu kroku: albo sam ruch, albo sposób odczytu energii. Wiersz cyklu prototypu powstaje na końcu
+kroku, w którym wypadł peryapsis. Moment pędu i inne całki są cofane do chwili zdarzenia, ale energia nie — była brana ze stanu po
+kroku. W 915 dodałem do programu przełącznik, który zmienia tylko wydruk: energię interpolowaną do chwili peryapsis. Kontrola
+pliku jest czysta — poza nowymi kolumnami wydruki są bajtowo takie jak w 914. Biegi: krok bazowy, krok o połowę i bieg bez
+samoreakcji; wodór bez spinu, F = 0 i F = 1 (ruch w nich jest identyczny), Ps p-Ps i o-Ps jako raport; 45 biegów.
+
+W wodorze to rozstrzyga sprawę. Przy odczycie w chwili zdarzenia odchyłka 1S wynosi +0,107 µeV przy kroku bazowym i +0,113 µeV przy
+połowie kroku (zamiast −8,7 i −4,3 µeV), w 2S +0,17 i +0,13 µeV (zamiast −11,3 i −5,5 µeV) — tyle co bez samoreakcji i tyle co
+granica kroku zerowego z 914. Ruch prototypu w wodorze był więc poprawny; błąd siedział w odczycie energii. Reguła główna formalnie
+nie przeszła wyłącznie przez stan (2, 3/2), który między krokami różni się o 0,13 µeV — to podłoga samego odczytu (około 0,1 µeV,
+obecna także bez samoreakcji).
+
+Linia 1S–2S z orbit swobodnych (silnik plus różnica odchyłek prototypu): 2 466 061 426,1 MHz = 121,567312 nm = 10,19881058 eV, czyli
++12,9 MHz = +5,3·10⁻⁹ od środka nadsubtelnego Parthey 2011; F = 0 i F = 1 tak samo wobec swoich składowych, różnica F = 1 − F = 0
+−1 242,925 MHz (pomiar −1 242,85). W granicy kroku zerowego −3,8·10⁻⁹. W pozytonium odczyt usuwa tylko część błędu; reszta jest
+liniowa w kroku i siedzi już w dynamice (wzajemny człon pól opóźnionych przy równych masach): o-Ps +1,1·10⁻⁶ od Fee 1993 przy kroku
+bazowym, −7,3·10⁻⁸ w granicy kroku zerowego.
+
+Dla modelu: odchyłka, która od 909 do 914 wyglądała na niedokładność prototypu przy momencie ½, była sposobem odczytu energii. Granice
+blokady z 909–912 trzeba przeczytać tym samym odczytem i z nich przeliczyć linię; Ps wymaga osobno granicy kroku zerowego. Potem
+kontakt stanów S (L5a). Dane: `audits/data/section-915/`.
+
 #### Odchyłka stanów o momencie ½ to błąd kroku, nie fizyka (audyt 914)
 
 913 pokazał, że odchyłka stanów o momencie ½ jest już w swobodnej orbicie. 914 rozbiera tę orbitę na części: osobno wyłączam

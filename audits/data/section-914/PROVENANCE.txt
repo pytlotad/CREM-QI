@@ -1,0 +1,9 @@
+AUDYT 914 -- PROVENANCE
+Drzewo bazowe: 6fa324ed (audyt 913).  Silnik nietkniety.  Program ../section-904/local904.cpp bez zmian (kompilowany z tamtego katalogu), D3 0,
+  program bazowy MODE 1 + RCLK 1 MAS 1 CHIP 1, KAPPA 0, KAPR -0 (jak 913 q 0), TEND 3e4; warianty b / LL 0 / SAVG 0 / XRET 0 / H 0,0025 / C 274.
+Pliki: prereg914.txt (2026-12-02 23:12, UZUPELNIENIE 1), runs/jobs914.py (90 biegow: 6 wariantow x stany (1, 1/2), (2, 1/2), (2, 3/2) x wodor Z / F=0 /
+  F=1, Ps p-Ps / o-Ps), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana914.py (reguly, pisany przed wynikami; funkcje z
+  ../section-911/ana911.py; H914b wobec ../section-913/runs/runs913.tar.xz), ana914_posthoc.py (po wynikach: ekstrapolacja w H, orbita b / H, kolumny).
+Biegi: build 23:11:38 - ALLDONE 01:40:03, wyniki w runs/runs914.tar.xz (out/runs); analiza out/ana914.txt, out/ana914_posthoc.txt, log out/runs914.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s914 (usuniete).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

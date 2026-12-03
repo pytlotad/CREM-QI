@@ -1,0 +1,80 @@
+AUDYT 914 -- ROZKLAD ODCHYLKI ORBITY SWOBODNEJ STANOW L = 1/2 (1S -8,73 ueV, 2S -11,12 ueV; 913) NA SKLADNIKI DYNAMIKI MODE 1
+(PROGRAM ../section-904/local904.cpp BEZ ZMIAN, D3 0, PROGRAM BAZOWY MODE 1 + RCLK 1 MAS 1 CHIP 1, KAPPA 0, KAPR 0; SILNIK NIETKNIETY).
+PREREG 2026-12-02 23:12 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 914: rozklad odchylki orbity swobodnej".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 913 (TEND 6e4, q 0): D / R_ref(J_tot, L) wodor (1, 1/2) 1,00974 (D - R_ref -8,73 ueV), (2, 1/2) 1,07971 (-11,12 ueV), (2, 3/2) 0,99843 (+0,04 ueV);
+    F = 0 i F = 1 = Z (z J_tot); dryf D <= 0,1 ueV.  Ps p-Ps = o-Ps 0,972 (+12,8), 0,696 (+22,0), 0,999 (+0,02 ueV), dryf J Ps 2e-3.
+    Te same odchylki co granice blokady 909-912.
+  - Korekta propozycji z 913 (z kodu, przed preregiem): przy KAPPA 0 i KAPR 0 pole psi / chi nie dziala na ruch (pisane, bez sily), a spin przy D3 0
+    wchodzi tylko do fazy zegara -- W, DX nie moga zmienic orbity, RCUT tylko zatrzymuje bieg.  Rozdzielczosc pola odpada z konstrukcji.
+  - Z kodu: wodor w MODE 1 to prawie czastka probna w polu Coulomba protonu; czlon wzajemny 1/c^3 (XRET) dziala na proton i wchodzi do ruchu
+    wzglednego z waga ~1/1836.  LL (tau = 2 / (3 m c^3)) zabiera moc glownie w peryapsis; SAVG oddaje ja silami a v_rel + c phi^ stalymi w cyklu
+    (z calek poprzedniego cyklu) -- bilans energii i momentu zerowy na cykl, ale rozklad w czasie inny.  Energia E_k (kolumna EJ) mierzona
+    w zdarzeniu cyklu (peryapsis).  Szacunek Larmora: strata w jednym przejsciu peryapsis 1S ~1e-6 Ha (rzad odchylki 3e-7 Ha).
+  - Czas: biegi 913 q 0 ~10 min przy TEND 6e4.
+KONSTRUKCJA.  Bez nowego kodu.  Baza = 913 q 0 (MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 1, LL 1, SRET 1, SAVG 1, CLOCK 3, OMEGA 0, Gamma 1e-3, C 137,
+  RR 0, GBAL 0, RCLK 1, MAS 1, CHIP 1, KAPPA 0, KAPR 0; wodor W 2,0, Ps W 4,0, DX = W / 5, RCUT 0,05 / 0,1, H 0,005; start z peryapsis N0 = n,
+  E0 = sqrt(1 - L^2 / n^2)), ale TEND 3e4.  Warianty (jedna zmiana wobec bazy):
+    b   baza;
+    L   LL 0 (bez samoreakcji; SRET / SAVG wtedy bez dzialania);
+    S   SAVG 0 (zwrot mocy LL chwilowy, wzdluz v_rel, jak 899; moment LL nie oddawany);
+    X   XRET 0 (wzajemny czlon 1/c^3 pol LW nie znoszony);
+    H   H 0,0025 (krok o polowe);
+    C   C 274 (c dwa razy wieksze; R_ref liczone przy C 274).
+BIEGI.  6 wariantow x stany (1, 1/2), (2, 1/2), (2, 3/2) x kanaly wodor Z / F=0 / F=1, Ps p-Ps / o-Ps (tylko raport) = 90.
+DEFINICJE.  Per bieg (srednie ostatnich 20 % cykli, jak 913): J = J_tot, L, E_k; D = E_k + mu / 2 J^2; R_ref(J, L) jak 910-913 (Sommerfeld przy L
+  + odrzut, C z naglowka); delta = D - R_ref (ueV); r = D / R_ref - 1; dryf J, L, D (srednia 90-100 % minus 70-80 %).
+  W 914 wszystkie kanaly z J_tot (913: kanaly F z J_phi dawaly przesuniecie 1,4 meV -- ujawnione tam).
+  Wykladnik w c: p = log2(r(C 137) / r(C 274)) (p ~ 1: efekt 1/c^3 jak LL, p ~ 2: wyrazy 1/c^4 poza Darwinem, p ~ 0: strukturalny / numeryczny).
+REGULY (osobno wodor Z, F = 0, F = 1; Ps p-Ps, o-Ps tylko raport).
+ H914b  baza TEND 3e4: wiersze cykli identyczne bajtowo z poczatkiem plikow 913 q 0 (archiwum ../section-913/runs/runs913.tar.xz), 15 / 15.
+        Przewidywanie: TAK.
+ H914f  w kazdym wariancie i stanie kanaly F = 0 i F = 1 identyczne z Z we wszystkich kolumnach poza Phi1, Phi2 (Ps: o-Ps = p-Ps).  Przewidywanie: TAK.
+ H914n  numeryka: |delta_H - delta_b| <= 0,1 ueV w 3 stanach.  Przewidywanie: TAK.
+ H914l (GLOWNA Z)  bez LL: |r_L| <= 1e-3 w (1, 1/2), (2, 1/2) i (2, 3/2) (kandydat: odchylka = rozklad w czasie samoreakcji LL i zwrotu SAVG
+        wzgledem pomiaru w peryapsis).  Przewidywanie: niepewne (kandydat TAK).
+ H914x  XRET 0 w wodorze: |delta_X - delta_b| <= 0,1 |delta_b| w (1, 1/2) i (2, 1/2).  Przewidywanie: TAK.
+ H914c  skalowanie z c: |p - 1| <= 0,3 w (1, 1/2) i (2, 1/2).  Przewidywanie: TAK, jesli l TAK.
+ Raport bez reguly: wariant S (delta_S - delta_b), wszystkie dryfy, Ps.
+DECYZJA.  l TAK (i c TAK) -> odchylka stanow L = 1/2 to skutek samoreakcji LL ze zwrotem SAVG (efekt 1/c^3), nie strukturalny; do autora: jak
+  mierzyc / oddawac samoreakcje (np. energia srednia po cyklu, zwrot w fazie) przed L5a.  l NIE: p ~ 2 -> wyrazy 1/c^4 pol LW poza Darwinem;
+  p ~ 0 i n TAK -> strukturalne (dynamika relatywistyczna albo odniesienie R_ref przy L = 1/2); n NIE -> numeryka.
+RAPORT.  Per bieg: J, L, E_k, D, R_ref, r, delta, dryfy, STOP; per (kanal, stan): delta w kazdym wariancie i roznica wobec bazy; p.
+LIMITS.  Orbity plaskie, swobodne (bez psi, chi); jeden start; TEND 3e4; dwie wartosci c; jedna zmiana naraz (bez interakcji skladnikow).
+UJAWNIENIE.  runs/jobs914.py, runs/all.sh, ana914.py pisane po tym preregu; drzewo 6fa324ed.
+
+UZUPELNIENIE 1 (2026-12-03 01:42; po biegach, analiza out/ana914.txt wg ana914.py pisanego przed wynikami; POST HOC out/ana914_posthoc.txt).
+CZASY.  90 biegow, build 23:11:38, ALLDONE 01:40:03 (2 h 28 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP.
+ODSTEPSTWA.  (1) H914f: regula porownywala wszystkie kolumny poza Phi1, Phi2, ale Rread i amp (odczyt pola psi) zaleza od fazy zegara, a ta od spinu --
+  blad konstrukcji reguly, zauwazony po wynikach; werdykt formalny NIE, POST HOC: ruch identyczny (patrz nizej).  (2) Przewidywanie H914x opieralo sie na
+  szacunku wagi 1/1836 -- bledne (patrz werdykt).
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno -- liczby identyczne, bo ruch identyczny; Ps p-Ps / o-Ps raport).
+  H914b  TAK (15 / 15: wiersze cykli bazy = poczatek plikow 913 q 0 bajtowo).
+  H914f  NIE (formalnie: F0 N, F1 N; Ps N) -- rozne tylko Phi1, Phi2, Rread, amp (18 / 18 porownan); J, L, E, EJ, J_r i wszystkie kolumny ruchu
+         identyczne.
+  H914n  NIE (Z N, F0 N, F1 N).  Krok o polowe: delta (1, 1/2) -8,732 -> -4,322 ueV (iloraz 2,02), (2, 1/2) -11,253 -> -5,530 (2,03), (2, 3/2) +0,087 ->
+         +0,018 ueV (T).  Odchylka stanow L = 1/2 jest liniowa w kroku H -- blad numeryczny pierwszego rzedu.
+  H914l  NIE (GLOWNA Z; Z N, F0 N, F1 N).  Bez LL: (1, 1/2) +0,104 ueV, r -1,16e-4 (T); (2, 1/2) +0,176 ueV, r -1,26e-3 (N, prog 1e-3); (2, 3/2) +0,105 ueV,
+         r -3,99e-3 (N; D tego stanu to tylko -26 ueV, wiec 0,1 ueV = 4e-3).  LL 0 usuwa 101 % (1S) i 102 % (2S) odchylki bazy.
+  H914x  NIE (Z N, F0 N, F1 N).  XRET 0 w wodorze: (1, 1/2) -9,895 (-1,16 ueV wobec bazy, 13 %), (2, 1/2) -12,583 (-1,33, 12 %); dryf J -7e-5 / -8e-5
+         (orbita traci energie) -- czlon wzajemny 1/c^3 nie jest w wodorze pomijalny.
+  H914c  NIE (Z N, F0 N, F1 N).  C 274: (1, 1/2) -0,794 ueV, r 3,51e-3; (2, 1/2) -1,095 ueV, r 3,02e-2; p 1,47 / 1,42 (nie 1).
+  Raport S (SAVG 0, zwrot chwilowy): (1, 1/2) +0,105, (2, 1/2) +0,174, (2, 3/2) +0,079 ueV -- tak jak LL 0; dryf D 1S -14,6 ueV (moment LL nie oddawany).
+  Ps (raport, p-Ps = o-Ps): baza +17,78 / +22,18 / +0,015 ueV; LL 0 +20,91 / +26,64 / +0,017; S +21,96 / +26,79; X -802,1 / -275,7 / -0,88 (orbita
+         traci J 2e-2); H/2 +9,87 / +12,17 / +0,008 (iloraz 1,80 / 1,82); C +6,98 / +8,13 / +0,005; dryf J bazy 1e-3.
+LINIE.  Nie wyznaczane wg preregu.  Szacunek POST HOC (z orbit swobodnych, nie z granic blokady): po usunieciu artefaktu prototyp - silnik = +0,193 - 0,088
+  = +0,105 ueV = +25,4 MHz zamiast -751 MHz (912), linia 1S-2S Z ~ 2 466 061 435,4 MHz = 121,567311 nm = 10,19881061 eV, +22 MHz = +9e-9 od Parthey 2011
+  (F = 0 / F = 1 tak samo wobec skladowych; Ps o-Ps: H -> 0 1S +1,95, 2S +2,17 ueV, roznica +0,22 ueV = +52 MHz).
+POST HOC (po wynikach, nie reguly).
+  (a) Ekstrapolacja liniowa w kroku delta(H -> 0) = 2 delta(H/2) - delta(H): wodor (1, 1/2) +0,088, (2, 1/2) +0,193, (2, 3/2) -0,051 ueV -- tyle co
+      LL 0 (+0,104 / +0,176 / +0,105) i SAVG 0 (+0,105 / +0,174 / +0,079).  Ps +1,95 / +2,17 / +0,002 ueV.
+  (b) Artefakt wymaga chwilowej mocy niezachowawczej netto w peryapsis: znika, gdy LL wylaczone albo gdy zwrot mocy jest chwilowy (SAVG 0, moc netto 0 w
+      kazdej chwili), zostaje przy zwrocie usrednionym po cyklu (SAVG 1).  Energia E_k jest czytana w stanie po kroku, w ktorym wypadl peryapsis
+      (energy(s), bez cofniecia o tfrac), podczas gdy J jest calka cyklu przycieta do zdarzenia -- opoznienie odczytu ~he / 2 razy moc LL w peryapsis
+      (szacunek Larmora ~3 ueV, rzad zgodny) daje blad liniowy w H.  W Ps te sama role gra dodatkowo XRET (masy rowne): LL 0 nie usuwa odchylki, H -> 0 tak.
+      Mechanizm (odczyt vs dynamika) nie jest tu rozstrzygniety: H/2 - b zmienia tez J o -7,7e-6 (1S), D o +4,35 ueV przy R_ref -0,06 ueV.
+  (c) H914f: F = 0, F = 1 rozne od Z tylko w Phi1, Phi2, Rread, amp; o-Ps od p-Ps tylko w Rread, amp (6 wariantow x 3 stany).
+DECYZJA.  l NIE formalnie, ale n NIE i POST HOC (a), (b) rozstrzygaja zrodlo: odchylka stanow L = 1/2 z 909-913 (1S -8,7, 2S -11,1 ueV; cala reszta
+  linii 1S-2S w 912, -751 MHz) to blad numeryczny pierwszego rzedu w kroku, zwiazany z moca LL (i w Ps XRET) przy zwrocie SAVG, nie fizyka orbity L = 1/2.
+  Przy H -> 0 orbita swobodna trafia w R_ref (= czesc klasyczna silnika) do 0,2 ueV.  Do autora: 915 -- odczyt energii w chwili zdarzenia (interpolacja
+  do tfrac, przelacznik tylko-druk) albo granica H -> 0; potem przeliczyc granice 909-912 i linie 1S-2S; nastepnie L5a.

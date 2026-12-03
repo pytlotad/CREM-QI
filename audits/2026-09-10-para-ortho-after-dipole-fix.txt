@@ -14227,3 +14227,14 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      o 1/2100 (1S), 1/200 (2S) skoku.  Dryf D orbity swobodnej <= 0,1 ueV.  Z chi D / R_ref 2S 1,060 / 1,059 / 1,048.
 913d. DECYZJA.  Kandydat 903 formalnie TAK (Kepler), mechanizm "chi przestawia zegar" nie.  Odchylka L = 1/2 jest w dynamice MODE 1 orbity swobodnej.
      Do autora: 914 -- rozklad odchylki orbity swobodnej (LW, XRET, SRET, LL; W / DX / RCUT) dla 1S i 2S.
+914. Rozklad odchylki orbity swobodnej stanow L = 1/2 (data audits/data/section-914/; local904 bez zmian, MODE 1 KAPPA 0, TEND 3e4; warianty b, LL 0,
+     SAVG 0, XRET 0, H 0,0025, C 274; stany (1, 1/2), (2, 1/2), (2, 3/2); 90 biegow).  Polecenie autora: "Zrobmy 914: rozklad odchylki orbity swobodnej".
+     WERDYKTY (wodor Z / F=0 / F=1, liczby identyczne).  H914b TAK; H914f NIE (formalnie: rozne tylko Phi, Rread, amp); H914n NIE (H/2: 1S -8,73 -> -4,32,
+     2S -11,25 -> -5,53 ueV); H914l NIE (GLOWNA: LL 0 1S +0,10 T, 2S +0,18 ueV r -1,26e-3 N, (2, 3/2) r -4e-3 N); H914x NIE (-1,2 / -1,3 ueV); H914c NIE
+     (p 1,47 / 1,42).  Ps raport: baza +17,8 / +22,2 ueV, H/2 +9,9 / +12,2.
+914b. LINIE.  Nie wyznaczane.  Szacunek POST HOC bez artefaktu: prototyp - silnik +0,105 ueV = +25 MHz, 1S-2S Z ~2 466 061 435 MHz = 121,567311 nm =
+     10,19881061 eV, +9e-9 od Parthey 2011.
+914c. POST HOC.  H -> 0: 1S +0,088, 2S +0,193, (2, 3/2) -0,051 ueV = LL 0 / SAVG 0; artefakt pierwszego rzedu w kroku przy mocy LL netto w peryapsis
+     (zwrot SAVG usredniony), E czytane w stanie po kroku zdarzenia.  Ps H -> 0 +1,95 / +2,17 ueV (XRET przy rownych masach).
+914d. DECYZJA.  Odchylka L = 1/2 z 909-913 to blad numeryczny, nie fizyka.  Do autora: 915 -- odczyt energii w chwili zdarzenia albo granica H -> 0;
+     przeliczenie granic 909-912 i linii 1S-2S; potem L5a.

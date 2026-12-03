@@ -12676,6 +12676,24 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Odchyłka stanów o momencie ½ to błąd kroku, nie fizyka (audyt 914)
+
+913 pokazał, że odchyłka stanów o momencie ½ jest już w swobodnej orbicie. 914 rozbiera tę orbitę na części: osobno wyłączam
+samoreakcję promieniowania, jej zwrot uśredniony po cyklu i znoszenie wzajemnego członu pól opóźnionych, a do tego zmniejszam krok
+całkowania o połowę i podwajam prędkość światła. Wodór bez spinu, F = 0 i F = 1 (ruch w nich jest identyczny), Ps p-Ps i o-Ps jako
+raport; 90 biegów.
+
+Rozstrzyga krok całkowania: przy kroku o połowę odchyłka spada dokładnie o połowę — w 1S z −8,7 do −4,3 µeV, w 2S z −11,3 do −5,5 µeV.
+W granicy kroku zerowego zostaje +0,09 µeV (1S) i +0,19 µeV (2S), dokładnie tyle co w biegu bez samoreakcji. Błąd pojawia się tylko
+wtedy, gdy w peryapsis działa moc niezachowawcza netto (samoreakcja, której energię prototyp oddaje rozłożoną na cały obieg), a energia
+jest odczytywana krok po peryapsis. Prerejestrowane reguły w większości wyszły NIE — główna przez stan 2S, który bez samoreakcji
+zostaje 1,3·10⁻³ od celu — ale obraz jest jednoznaczny.
+
+Dla modelu: odchyłka, która od 909 wyglądała na niedokładność dynamiki prototypu przy momencie ½, a w 912 była całą resztą linii
+1S–2S (−751 MHz), jest artefaktem numerycznym. Bez niego orbita trafia w cel do 0,2 µeV, a szacunek linii spada do około 10⁻⁸ od
+pomiaru. Następny krok: odczyt energii w chwili zdarzenia albo granica kroku zerowego, przeliczenie 909–912 i dopiero potem kontakt
+stanów S (L5a). Dane: `audits/data/section-914/`.
+
 #### Odchyłka stanów o momencie ½ siedzi już w swobodnej orbicie (audyt 913)
 
 W 903 pojawił się pomysł, że skok energii przy blokadzie fazy bierze się stąd, że słaba siła χ przestawia zegar orbity, a blokada go

@@ -1,0 +1,81 @@
+AUDYT 917 -- ROZKLAD RESZTY 1S POD BLOKADA (+0,84 ueV Z / +1,11 ueV F PONAD ORBITE SWOBODNA, 916): ORBITA SWOBODNA PRZY J_tot = n, SLABSZE chi (q 3, 1),
+KROK H/2 POD BLOKADA (PROGRAM ../section-915/local915.cpp BEZ ZMIAN, EEV 1; D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1; SILNIK NIETKNIETY).
+PREREG 2026-12-03 14:32 (przed skryptami i biegami).  Polecenie autora: "Uruchom 917".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 916 (Eev): s^2 D00_ev - F_cl wodor 1S +0,947 / +1,215 / +1,216 ueV (Z / F=0 / F=1), 2S +0,13 / +0,17 / +0,17, (2, 3/2) -0,21 / -0,18 / -0,17 ueV;
+    granica - orbita swobodna 915: 1S +0,840 / +1,108 / +1,109, 2S -0,04 / -0,01 / -0,01 ueV.  R0 1S po kappa -> 0 przy q 10 / 30 / 100: Z +0,88 / +0,72 /
+    +0,21, F +1,15 / +0,99 / +0,48 ueV (wzgledem F_cl); parabola w k zmienia <= 0,05 ueV.  Linia 1S-2S Z -8,1e-8, F -1,04e-7 od pomiaru.
+  - 915 (Eev, orbita swobodna, start N0 = n, E0 = sqrt(1 - L^2 / n^2)): J_tot osiada przy n + 3,87e-3 (1S), n + 3,89e-2 (2S); Ps n + 6,15e-3 / n + 2,12e-2;
+    delta_ev = D_ev - R_ref(J_tot, L): 1S +0,107, 2S +0,174 ueV (H 0,005), +0,113 / +0,133 (H/2); Ps +20,8 / +26,6 (H), +11,4 / +14,1 (H/2).
+  - Blokada trzyma J = n; orbita swobodna ma J != n.  Jesli delta zalezy od J przy stalym L (np. przez R_ref(J, L) albo przez rozklad w czasie LL / SAVG),
+    orbita swobodna przy J = n powinna odtworzyc reszte blokady.  Ryzyko: w 2S przesuniecie J jest 10 x wieksze, a reszty brak.
+  - Z kodu: N0 ustala a = N0^2 / mu, E0 mimosrod; L = N0 sqrt(1 - E0^2).  Start N0' = n - (J_915 - n), E0' = sqrt(1 - L^2 / N0'^2) zachowuje L.
+KONSTRUKCJA.  Bez nowego kodu: local915 EEV 1.  Parametry wspolne jak 915 / 916 (MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 1, LL 1, SRET 1, SAVG 1, CLOCK 3,
+  OMEGA 0, C 137, RR 0, GBAL 0, RCLK 1, MAS 1, CHIP 1, wodor W 2,0 / Ps W 4,0, DX = W / 5, RCUT 0,05 / 0,1).
+  A  orbita swobodna przy J_tot = n (KAPPA 0, KAPR -0, TEND 3e4, H 0,005): stany (1, 1/2), (2, 1/2); kanaly wodor Z / F=0 / F=1, Ps p-Ps / o-Ps (10 biegow).
+     Kalibracja startu (przed biegami A, ujawniana w UZUPELNIENIU): biegi krotkie TEND 3000 kanalu Z (wodor) i p-Ps (Ps) per stan; N0' = n - (J - n)
+     z 915, potem metoda siecznych na J_tot(N0') (srednia ostatnich 20 % cykli) do |J_tot - n| <= 1e-6, najwyzej 4 iteracje; E0' = sqrt(1 - L^2 / N0'^2).
+     To samo N0' dla F=0 / F=1 (ruch = Z) i o-Ps (ruch = p-Ps).
+  B  blokada przy slabszym chi: stan (1, 1/2), q 1 i 3, k 0,5 / 1 / 2 (KAPPA = k (-0,2e-6 / mu), KAPR = q (-0,2e-6 / mu)), TEND 6e4, H 0,005; 5 kanalow (30).
+  C  blokada z krokiem H/2: stan (1, 1/2), q 10 / 30 / 100, k 0,5 / 1 / 2, TEND 6e4, H 0,0025; 5 kanalow (45).
+BIEGI.  10 + 30 + 45 = 85 (+ kalibracja).
+DEFINICJE.  Miary i granice jak ana911 / 916 z kolumna Eev (D_ev = <Eev> + mu / 2 J_tot^2; R0 = granica liniowa po k; trzymanie jak 911).
+  Reszta blokady (bez s^2): delta_L = (R00_ev - R_ref(J = n, L)) [ueV], R00_ev z granicy liniowej q -> 0; 916 (q 10 / 30 / 100, H 0,005) liczone na nowo z
+  archiwum ../section-916/runs/runs916.tar.xz.  Orbita swobodna: delta_ev = D_ev - R_ref(J_tot, L) jak 915; delta_n = D_ev - R_ref(n, L) (cel blokady).
+REGULY (osobno wodor Z, F = 0, F = 1; Ps p-Ps, o-Ps tylko raport).
+ H917c  kalibracja: |J_tot - n| <= 1e-4 w biegach A (1S i 2S).  Przewidywanie: TAK.
+ H917j (GLOWNA J)  orbita swobodna przy J = n odtwarza reszte blokady 1S: |delta_n(A, 1S) - delta_L(916, 1S)| <= 0,3 ueV.  Przewidywanie: niepewne
+        (kandydat NIE: w 2S brak reszty przy 10 x wiekszym przesunieciu J).
+ H917q  slabsze chi: 1S trzymane przy q 1 i 3 (wszystkie k) oraz R0(q) monotoniczne w q 1 / 3 / 10 / 30 / 100 (reszta rosnie przy slabszym chi).
+        Przewidywanie: niepewne.
+ H917n  krok: |delta_L(C, H/2) - delta_L(916, H)| <= 0,1 ueV w 1S.  Przewidywanie: niepewne (kandydat NIE, jesli reszta to blad kroku dynamiki blokady).
+ Raport bez reguly: R0(q) w q 1 / 3 / 10 / 30 / 100 (oba kroki), granica q -> 0 z 5 punktow (liniowo i parabola), ekstrapolacja H -> 0 granicy blokady,
+  delta_ev w A wobec 915 (zaleznosc od J), linia 1S-2S z poprawionym 1S (jesli j albo n TAK), Ps wszystko.
+DECYZJA.  j TAK -> reszta 1S to zaleznosc odchylki od J (cel / odczyt przy J != n), blokada poprawna; n NIE i H -> 0 usuwa reszte -> blad kroku dynamiki
+  pod blokada (przeliczyc granice w H -> 0); q: reszta rosnaca przy q -> 0 bez nasycenia -> wplyw chi na ruch przy slabej blokadzie (konstrukcja
+  zegara radialnego).  Wszystko NIE -> do autora z rozkladem.
+RAPORT.  Per bieg: J, L, E_k, Eev, D_ev, R_ref(J), R_ref(n), dryfy, trzymanie, STOP; per (kanal): delta_L dla q i H; linie w MHz, nm, eV, odchylki w ueV.
+LIMITS.  Tylko 1S pod blokada (2S tylko orbita swobodna A); jeden start; TEND 3e4 / 6e4; kalibracja J na krotkich biegach.
+UJAWNIENIE.  runs/jobs917.py, runs/all.sh, runs/calib917.py, ana917.py pisane po tym preregu; drzewo a7884675.
+
+UZUPELNIENIE 1 (2026-12-04 00:09; po biegach, analiza out/ana917.txt wg ana917.py pisanego przed wynikami; POST HOC out/ana917_posthoc.txt).
+CZASY.  85 biegow, build 14:38:59, ALLDONE 00:07:11 (9 h 28 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP.
+ODSTEPSTWA.  (1) Kalibracja startu A (przewidziana w preregu) wykonana po preregu, przed biegami (runs/calib917.py, log out/calib917.log, wynik
+  runs/calib917.txt): wodor 1S N0' 0,996195548854 E0' 0,864920148749 (J 1,000000882, 2 iteracje), 2S N0' 1,963335903098 E0' 0,967028389279 (3);
+  Ps 1S N0' 0,997900917279 E0' 0,865417324044 (3), 2S N0' 1,983878870566 E0' 0,967719026767 (3); biegi TEND 3000, bez ich wynikow w regulach.
+  (2) W wydruku H917q pole "trzymanie q 1 / 3 T N" to trzymanie (T) i werdykt kanalu (N) -- nie sprzecznosc.  (3) Brak innych.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno; Ps p-Ps / o-Ps raport).
+  H917c  TAK.  J_tot - n w A: 1S +1,02e-5, 2S +1,08e-5 (Z = F=0 = F=1; ruch kanalow F identyczny z Z w kolumnach ruchu).  Ps +4,0e-3 / +4,7e-3 (dryf
+         +1,0e-3 / +1,2e-3 w biegu -- kalibracja na TEND 3000 nie trzyma J w Ps).
+  H917j  NIE (GLOWNA J; Z T, F0 N, F1 N).  delta_n(A, 1S) +0,686 ueV wobec delta_L(916) Z +0,948 (roznica -0,261 T), F=0 +1,216 (-0,530 N), F=1 +1,217
+         (-0,531 N).  Ps p-Ps / o-Ps +25,88 wobec +8,95 / +9,16 ueV.
+  H917q  NIE (Z N, F0 N, F1 N; trzymanie q 1 i 3 T we wszystkich kanalach, brak monotonicznosci).  R0 - R_ref(n) q 1 / 3 / 10 / 30 / 100:
+         Z +0,836 / +0,929 / +0,879 / +0,718 / +0,209; F=0 +1,105 / +1,198 / +1,147 / +0,989 / +0,481; F=1 +1,104 / +1,200 / +1,149 / +0,989 / +0,483 ueV;
+         p-Ps +8,89 / +9,12 / +9,11 / +8,93 / +9,42; o-Ps +9,09 / +9,32 / +9,32 / +9,13 / +9,62 ueV.  Reszta nasyca sie ponizej q 10 (~ +0,9 Z, ~ +1,15 F);
+         q -> 0 z 5 pkt liniowo Z +0,916, F +1,185 (parabola +0,900 / +1,169).
+  H917n  NIE (Z N, F0 N, F1 N).  delta_L 1S przy H / H/2: Z +0,948 / +0,687 (-0,261), F=0 +1,216 / +0,952 (-0,264), F=1 +1,217 / +0,954 (-0,263) ueV;
+         ekstrapolacja H -> 0 Z +0,426, F +0,689 / +0,690 ueV.  Ps p-Ps +8,95 / +8,39 (H -> 0 +7,82), o-Ps +9,16 / +8,59 (H -> 0 +8,02) ueV.
+  Raport A wobec 915: delta_ev (wobec R_ref(J, L)) 1S +0,109, 2S +0,186 ueV przy J = n wobec +0,107 / +0,174 przy J = n + 3,9e-3 / + 3,9e-2 -- odchylka
+         orbity swobodnej nie zalezy od J.  Ale L orbity swobodnej przy J = n to 0,500192 (1S) / 0,500199 (2S), nie 1/2: delta_n = +0,686 / +0,260 ueV.
+LINIE (raport; 1S z granicy H -> 0, 2S jak 916).
+  Z   2 466 061 339,081 MHz = 121,567316 nm = 10,19881022 eV; wobec srodka Parthey 2011 -74,106 MHz = -3,01e-8 = -0,306 ueV (916: -8,12e-8);
+  F=0 2 466 062 215,714 MHz = 121,567273 nm = 10,19881384 eV; wobec skladowej F=0 -129,610 MHz = -5,26e-8 = -0,536 ueV (916: -1,04e-7);
+  F=1 2 466 060 972,587 MHz = 121,567334 nm = 10,19880870 eV; wobec skladowej F=1 -129,888 MHz = -5,27e-8 = -0,537 ueV;  F=1 - F=0 -1 243,127 MHz
+      (pomiar -1 242,85).
+  Ps: p-Ps 1 233 785 749,487 MHz = 242,985833 nm = 5,10252787 eV; o-Ps 1 233 607 745,353 MHz = 243,020895 nm = 5,10179170 eV, wobec Fee 1993 +528,95 MHz =
+      +4,29e-7 = +2,188 ueV (w Ps ekstrapolacja w H przesuwa w zla strone; dynamika Ps, 915).
+POST HOC (po wynikach, nie reguly; out/ana917_posthoc.txt).
+  (a) Rozklad kazdej granicy po kappa -> 0: D - R_ref(n, 1/2) = [R_ref(J, L) - R_ref(n, 1/2)] (polozenie orbity) + [D - R_ref(J, L)] (energia wobec
+      wlasnej orbity).  Wodor, q <= 30: polozenie +0,61 do +1,11 ueV (L - 1/2 = +0,8e-4 do +2,9e-4, J - n = +5e-5 Z / +1,2e-4 F), reszta wobec wlasnej
+      orbity tylko +0,05 do +0,18 ueV -- jak orbita swobodna (+0,109).  Granica q -> 0: krok H Z +0,948 = +0,993 + (-0,046), H/2 +0,687 = +0,751 + (-0,064),
+      H -> 0 +0,426 = +0,508 + (-0,082); F=0 / F=1 H -> 0 +0,689 = +0,777 + (-0,089) ueV.  Reszta 1S pod blokada to polozenie orbity (L > 1/2, J > n),
+      nie blad energii na orbicie; o L decyduje krok (H/2 obniza L - 1/2 o ~ 0,6e-4 przy q 10).  Kanaly F: dodatkowe J - n ~ +5e-5 (spin w fazie blokady).
+  (b) Przy q 100 rozklad jest inny (L < 1/2, reszta wobec wlasnej orbity +0,59 / +1,05 ueV przy H / H/2): silny chi znieksztalca orbite; liniowa
+      granica q -> 0 przenosi to do sumy, ale nie do rozkladu.
+  (c) Ps: reszta wobec wlasnej orbity +7,2 do +9,8 ueV (jak orbita swobodna Ps, 915) -- dynamika Ps, nie polozenie.
+  (d) Szacunek: 1S przy (J, L) = (n, 1/2) z energia jak orbita swobodna daje linie jak 915 H915m (+5e-9 od Parthey); dzisiejsza odchylka linii -3,0e-8
+      (Z) / -5,3e-8 (F) to wiec polozenie orbity 1S pod blokada (L - 1/2 i J - n), zalezne od kroku.
+DECYZJA (wg preregu: j NIE, n NIE -> zaleznosc od kroku dynamiki pod blokada; q: nasycenie, nie wplyw chi).  Reszta 1S pod blokada w wodorze to
+  przesuniecie orbity od (n, 1/2): blokada trzyma faze calkowita, ale nie L; L osiada ~2e-4 powyzej 1/2 i maleje z krokiem.  Energia na orbicie zgodna
+  z R_ref(J, L) do 0,1 ueV.  Do autora: (918a) blokada z celem L = 1/2 (albo odczyt R_ref przy zmierzonym (J, L) jako miara), z ekstrapolacja H -> 0;
+  albo (918) porownanie chi / psi z silami EM i momentow (tylko druk); potem L5a.

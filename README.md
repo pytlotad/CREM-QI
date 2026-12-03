@@ -12676,6 +12676,33 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Reszta 1S pod blokadą to położenie orbity, nie energia: L osiada nad ½ (audyt 917)
+
+Po 916 cała odchyłka linii 1S–2S siedziała w jednym miejscu: stan 1S pod blokadą wychodził o około 1 µeV wyżej niż orbita
+swobodna. W 917 rozłożyłem tę resztę na trzy możliwe źródła. Po pierwsze, orbita swobodna różni się od blokady tym, że jej
+moment całkowity J nie leży dokładnie przy n — więc wystartowałem orbitę swobodną tak, by J = n (start dobrany krótką
+kalibracją, J − n wyszło 1·10⁻⁵). Po drugie, reszta rosła przy słabszej sile χ — więc blokada przy q 1 i 3. Po trzecie,
+krok całkowania — więc blokada z krokiem o połowę. Wodór bez spinu, F = 0, F = 1 osobno, Ps jako raport; 85 biegów.
+
+Żadna z prerejestrowanych odpowiedzi nie zamknęła sprawy sama. Orbita swobodna przy J = n leży +0,69 µeV powyżej celu, blokada
++0,95 µeV (bez spinu, w progu) i +1,22 µeV (F = 0, F = 1, poza progiem). Przy słabszym χ reszta przestaje rosnąć: około
++0,9 µeV bez spinu i +1,15 µeV ze spinem. Krok o połowę obniża ją o 0,26 µeV w każdym kanale; w granicy zerowego kroku
+zostaje +0,43 µeV (bez spinu) i +0,69 µeV (F).
+
+Rozwiązanie przyszło po fakcie, z prostego rozkładu. Energię orbity można porównać z celem (n, ½) albo z wartością
+Sommerfelda dla tej orbity, którą układ naprawdę ma — przy zmierzonych J i L. Względem własnej orbity energia w wodorze
+zgadza się do 0,05–0,18 µeV, tyle co orbita swobodna. Cała reszta to położenie: pod blokadą moment orbitalny L osiada
+o 1–3·10⁻⁴ powyżej ½, a J o 5·10⁻⁵ (bez spinu) lub 1,2·10⁻⁴ (ze spinem) powyżej n. Nawet orbita swobodna przy J = n
+ma L = 0,500192. Blokada trzyma fazę całkowitą, ale nie trzyma L — a o tym, gdzie L osiada, decyduje krok.
+
+Linia 1S–2S z 1S w granicy zerowego kroku: 2 466 061 339,1 MHz = 121,567316 nm = 10,19881022 eV, czyli −74 MHz = −3,0·10⁻⁸
+od środka Parthey 2011; F = 0 i F = 1 −130 MHz = −5,3·10⁻⁸ od swoich składowych; F = 1 − F = 0 −1 243,13 MHz (pomiar
+−1 242,85). W pozytonium reszta względem własnej orbity to +7–10 µeV — tam nadal rządzi błąd samej dynamiki.
+
+Dla modelu: energia na orbicie jest dobra do 0,1 µeV; brakuje tylko tego, by stan 1S miał L dokładnie ½. Następny krok to
+blokada z celem L = ½ albo miara przy zmierzonym (J, L), z ekstrapolacją w kroku — lub, do decyzji autora, porównanie sił
+χ i ψ z siłami elektromagnetycznymi i momentów; potem kontakt stanów S (L5a). Dane: `audits/data/section-917/`.
+
 #### Granice blokady z nowym odczytem: linia 1S–2S z −3·10⁻⁷ do −8·10⁻⁸ (audyt 916)
 
 Po 915 wiadomo było, że granice blokady z 909–912 niosą ten sam błąd odczytu energii co orbita swobodna. W 916 powtórzyłem 1:1

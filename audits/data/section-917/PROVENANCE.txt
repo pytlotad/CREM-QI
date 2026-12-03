@@ -1,0 +1,11 @@
+AUDYT 917 -- PROVENANCE
+Drzewo bazowe: a7884675 (audyt 916).  Silnik nietkniety.  Program ../section-915/local915.cpp bez zmian (kompilowany z tamtego katalogu), EEV 1, D3 0,
+  MODE 1 + RCLK 1 MAS 1 CHIP 1.  A: orbita swobodna przy J_tot = n (KAPPA 0, TEND 3e4, start z kalibracji runs/calib917.txt); B: 1S blokada q 1 / 3;
+  C: 1S blokada H 0,0025, q 10 / 30 / 100; B i C k 0,5 / 1 / 2, TEND 6e4.  Odniesienie: granice 916 z ../section-916/runs/runs916.tar.xz.
+Pliki: prereg917.txt (2026-12-03 14:32, UZUPELNIENIE 1), runs/calib917.py (kalibracja startu A, siecznie po N0', biegi TEND 3000; log out/calib917.log),
+  runs/jobs917.py (85 biegow), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana917.py (reguly, pisany przed wynikami; miary i
+  granice z ../section-911/ana911.py z kolumna Eev jak 916), ana917_posthoc.py (po wynikach: rozklad granic na polozenie orbity (J, L) i energie wobec
+  R_ref(J, L)).
+Biegi: build 14:38:59 - ALLDONE 00:07:11, wyniki w runs/runs917.tar.xz (out/runs); analiza out/ana917.txt, out/ana917_posthoc.txt, log out/runs917.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s917 (usuniete).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

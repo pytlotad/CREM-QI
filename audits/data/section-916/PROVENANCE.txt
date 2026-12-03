@@ -1,0 +1,10 @@
+AUDYT 916 -- PROVENANCE
+Drzewo bazowe: afe34e37 (audyt 915).  Silnik nietkniety.  Program ../section-915/local915.cpp bez zmian (kompilowany z tamtego katalogu), EEV 1; zmienne
+  biegow dokladnie jak 910 (stany (1, 1/2), (2, 3/2); k 0,5 / 1 / 2) i 911 (stan (2, 1/2); k 2 / 4 / 8), q 10 / 30 / 100, TEND 6e4, D3 0, MODE 1 + RCLK 1
+  MAS 1 CHIP 1.  Kontrola: wydruki bez Eev, Eev1 = archiwa 910 / 911 bajtowo (H916b, 135 / 135).
+Pliki: prereg916.txt (2026-12-03 07:58, UZUPELNIENIE 1), runs/jobs916.py (135 biegow = jobs910 bez (2, 1/2) + jobs911, kazdy + EEV=1), runs/all.sh
+  (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana916.py (reguly, pisany przed wynikami; miary i granice z ../section-911/ana911.py jak 912;
+  wartosci silnika ../section-912/out/p912_*.txt), ana916_posthoc.py (po wynikach: blokada vs orbita swobodna 915, ksztalt ekstrapolacji).
+Biegi: build 07:59:21 - ALLDONE 14:26:20, wyniki w runs/runs916.tar.xz (out/runs); analiza out/ana916.txt, out/ana916_posthoc.txt, log out/runs916.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s916 (usuniete).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

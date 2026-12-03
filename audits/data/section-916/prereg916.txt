@@ -1,0 +1,71 @@
+AUDYT 916 -- GRANICE BLOKADY 909-912 Z ODCZYTEM ENERGII W CHWILI ZDARZENIA (EEV) I LINIA 1S-2S Z GRANIC
+(PROGRAM ../section-915/local915.cpp BEZ ZMIAN, EEV 1; BIEGI 910 / 911 POWTORZONE 1:1; SILNIK NIETKNIETY).
+PREREG 2026-12-03 07:58 (przed skryptami i biegami).  Polecenie autora: "Uruchom" (916 zaproponowane po 915: granice blokady z EEV i linia z granic).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 915: w orbicie swobodnej wodoru odczyt w chwili zdarzenia usuwa odchylke L = 1/2 (1S -8,73 -> +0,107, 2S -11,25 -> +0,174 ueV przy H 0,005; podloga
+    ~0,1 ueV); linia z orbit swobodnych Z +5,25e-9 od Parthey 2011, F=0 / F=1 +5,3e-9.  Ps: reszta liniowa w H (dynamika), o-Ps +1,13e-6 od Fee 1993.
+  - 912 (granice z 910 / 911, stary odczyt EJ): s^2 D00 - F_cl wodor (1, 1/2) -7,88 / -7,56 / -7,58, (2, 1/2) -10,98 / -11,20 / -11,24, (2, 3/2) -0,20 /
+    -0,23 / -0,23 ueV (Z / F=0 / F=1); linia prototypu Z -754,2 MHz = -3,06e-7 od Parthey, F=0 -881,2, F=1 -889,0 MHz; F=1 - F=0 -1 250,606 MHz
+    (pomiar -1 242,85; silnik -1 242,925); Ps o-Ps +74,6 MHz = +6,0e-8 od Fee 1993, p-Ps wobec silnika +95,5 MHz.  Trzymanie: 1S T, 2S N (911: k 2 przy
+    q 10 / 100 dryf J -1,1e-6).
+  - Granice blokady 909-912 sa prawie rowne orbitom swobodnym (913: skok pod blokada = omega (J0 - J_swob)), wiec oczekuje, ze z Eev przesuna sie o tyle
+    co orbita swobodna (+8,8 ueV 1S, +11,4 ueV 2S).  Przy KAPPA != 0 pole dziala na ruch i kanaly F roznia sie ruchem (spin w fazie zegara).
+  - Czas: 910 135 biegow 6,5 h, 911 45 biegow 2 h (TEND 6e4, -P 3).
+KONSTRUKCJA.  Bez nowego kodu: local915.cpp (= local904 + EEV tylko-druk) z EEV 1; zmienne biegow dokladnie jak 910 (stany (1, 1/2), (2, 3/2); k 0,5 / 1 /
+  2) i 911 (stan (2, 1/2); k 2 / 4 / 8), q 10 / 30 / 100 (KAPR = q KAPPA(k = 1)), TEND 6e4, MODE 1 EFIX 1 CANON 1 DIAG 1 XRET 1 LL 1 SRET 1 SAVG 1
+  CLOCK 3 OMEGA 0 C 137 RCLK 1 MAS 1 CHIP 1, wodor W 2,0 / Ps W 4,0, DX = W / 5, RCUT 0,05 / 0,1, H 0,005.
+BIEGI.  5 kanalow (wodor Z / F=0 / F=1, Ps p-Ps / o-Ps) x 3 stany x 3 q x 3 k = 135.  Nazwy jak 910 / 911 (prefiks Q / F / P).
+DEFINICJE.  Miary i granice dokladnie jak ana911 / ana912 (srednie ostatnich 20 % cykli, D = E_k + mu / 2 J_tot^2, granica liniowa kappa -> 0 (R0) po k,
+  potem liniowa q -> 0 (R00); trzymanie jak 911), raz z kolumna EJ (stary odczyt, = 912), raz z Eev (D_ev, R00_ev).  Poziom i linia jak 912:
+  E = -B / n^2 + s^2 D00 + I, s^2 = (137 / alfa^-1 silnika)^2, I = F_eng + U - F_cl z ../section-912/out/p912_*.txt; linia = E(2, 1/2) - E(1, 1/2).
+ODNIESIENIA (pomiary).  Wodor Z -> srodek Parthey 2011 2 466 061 413,187 MHz; F=1 -> 2 466 061 102,475; F=0 -> 2 466 062 345,324 MHz; F=1 - F=0 -1 242,85 MHz.
+  Ps o-Ps 1 233 607 216,4 MHz (Fee 1993); p-Ps brak pomiaru (wobec silnika).
+REGULY (wodor Z / F=0 / F=1 osobno; Ps p-Ps / o-Ps tylko raport).
+ H916b  kontrola pliku: wydruki bez dwoch ostatnich pol wierszy cykli (i naglowka kolumn) identyczne bajtowo z archiwami 910 / 911, 135 / 135.
+        Przewidywanie: TAK.
+ H916o  stary odczyt z nowych plikow odtwarza 912: |s^2 D00 - s^2 D00(912)| <= 1e-6 MHz w 3 stanach.  Przewidywanie: TAK.
+ H916s (GLOWNA S)  |s^2 D00_ev - F_cl| <= 0,5 ueV w (1, 1/2), (2, 1/2), (2, 3/2).  Przewidywanie: TAK (jak orbita swobodna 915).
+ H916l (GLOWNA L)  linia 1S-2S prototypu z granic (D00_ev) wobec pomiaru |nu / nu_pom - 1| <= 1e-8.  Przewidywanie: niepewne (915 orbita swobodna 5e-9;
+        granice niosa szum dwoch ekstrapolacji).
+ H916f  F=1 - F=0 prototypu w 1 MHz od pomiaru -1 242,85.  Przewidywanie: niepewne (912: -1 250,6; kanaly F roznia sie ruchem pod blokada).
+ Raport bez reguly: R00_ev - R00 per stan i kanal, trzymanie, Ps (linie o-Ps wobec Fee, p-Ps wobec silnika, o-Ps - p-Ps), prototyp - silnik.
+DECYZJA.  s TAK i l TAK -> L3 zamkniete w celu silnika: dynamika prototypu przy L = 1/2 i 3/2 daje czesc klasyczna silnika do 0,5 ueV, linia 1S-2S
+  1e-8 od pomiaru; dalej L5a (Darwin z dynamiki) wg (d").  s TAK, l NIE -> linia ograniczona szumem granic (raport: ktory stan).  s NIE -> pod blokada
+  zostaje czesc niezalezna od odczytu (blokada / chi), do rozkladu jak 913-914.
+RAPORT.  Per (kanal, stan): R0 po k przy kazdym q (stary / ev), R00, R00_ev, R_ref(J = n), s^2 D00_ev - F_cl (MHz, ueV), trzymanie; linie w MHz, nm, eV,
+  odchylki takze w ueV.
+LIMITS.  Te same co 910 / 911 (jeden start, TEND 6e4, dwie ekstrapolacje liniowe, H 0,005); Ps z bledem kroku w dynamice (915) -- tylko raport.
+UJAWNIENIE.  runs/jobs916.py, runs/all.sh, ana916.py pisane po tym preregu; drzewo afe34e37.
+
+UZUPELNIENIE 1 (2026-12-03 14:28; po biegach, analiza out/ana916.txt wg ana916.py pisanego przed wynikami; POST HOC out/ana916_posthoc.txt).
+CZASY.  135 biegow, build 07:59:21, ALLDONE 14:26:20 (6 h 27 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP.
+ODSTEPSTWA.  (1) Przed biegami (po preregu): sprawdzenie, ze sciezka starego odczytu ana916 na archiwach 910 / 911 odtwarza 912 (Z -7,875 / -10,981 /
+  -0,199 ueV) -- bez nowych wynikow.  (2) Brak innych.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno; Ps p-Ps / o-Ps raport).
+  H916b  TAK (135 / 135: wydruki bez Eev, Eev1 = archiwa 910 / 911 bajtowo).
+  H916o  TAK (stary odczyt z nowych plikow = 912 co do 1e-6 MHz, roznica 0 w 15 / 15).
+  H916s  NIE (GLOWNA S; Z N, F0 N, F1 N).  s^2 D00_ev - F_cl: (1, 1/2) Z +0,947 / F=0 +1,215 / F=1 +1,216 ueV N; (2, 1/2) +0,132 / +0,165 / +0,166 ueV T;
+         (2, 3/2) -0,212 / -0,175 / -0,172 ueV T.  Odczyt przesuwa granice o tyle co orbite swobodna (1S +8,82 / +8,78 / +8,80, 2S +11,11 / +11,36 / +11,41 ueV).
+  H916l  NIE (GLOWNA L; Z N, F0 N, F1 N).  Linia 1S-2S prototypu z granic (D00_ev):
+         Z   2 466 061 212,895 MHz = 121,567322 nm = 10,19880970 eV; wobec srodka Parthey 2011 -200,292 MHz = -8,12e-8 = -0,828 ueV N (stary odczyt -754,2);
+         F=0 2 466 062 088,136 MHz = 121,567279 nm = 10,19881332 eV; wobec skladowej F=0 -257,189 MHz = -1,04e-7 = -1,064 ueV N (stary -881,2);
+         F=1 2 466 060 845,242 MHz = 121,567340 nm = 10,19880818 eV; wobec skladowej F=1 -257,233 MHz = -1,04e-7 = -1,064 ueV N (stary -889,0);
+         prototyp - silnik Z -197,1 MHz, F -254,1 MHz.  Trzymanie 1S T, 2S N (jak 911).
+  H916f  TAK.  F=1 - F=0 prototypu -1 242,894 MHz = -5,1402 ueV (pomiar -1 242,85, +0,044 MHz; silnik -1 242,925; stary odczyt -1 250,606).
+  Ps (raport, p-Ps / o-Ps): s^2 D00_ev - F_cl (1, 1/2) +8,90 / +9,10, (2, 1/2) +10,09 / +10,11, (2, 3/2) -0,54 / -0,54 ueV (odczyt +3,0 / +3,8 ueV;
+         w Ps zostaje blad kroku w dynamice, 915).  o-Ps 1 233 607 471,378 MHz = 243,020949 nm = 5,10179057 eV, wobec Fee 1993 +254,98 MHz = +2,07e-7 =
+         +1,055 ueV (stary odczyt +74,6); p-Ps 1 233 785 475,144 MHz = 242,985887 nm = 5,10252673 eV (wobec silnika +288,6 MHz); o-Ps - p-Ps -178 003,8 MHz
+         (silnik -177 958,5).
+LINIE.  Jak wyzej.
+POST HOC (po wynikach, nie reguly).
+  (a) Granica blokady - orbita swobodna 915 (oba z Eev): 1S Z +0,840, F=0 +1,108, F=1 +1,109 ueV; 2S -0,042 / -0,009 / -0,008; (2, 3/2) -0,36 / -0,32 /
+      -0,32 ueV.  Cala odchylka linii (-200 / -257 MHz = -0,83 / -1,06 ueV) to ta reszta 1S pod blokada; w starym odczycie byla ta sama (912 1S -7,88 wobec
+      swobodnej -8,73).
+  (b) Ksztalt: parabola w k zamiast prostej zmienia granice o <= 0,05 ueV (1S +0,952, linia Z -204,5 MHz) -- nie ekstrapolacja w kappa.  W 1S R0 (po
+      kappa -> 0) zalezy od q: +0,88 / +0,72 / +0,21 ueV przy q 10 / 30 / 100 (Z; F +1,15 / +0,99 / +0,48), a ekstrapolacja q -> 0 daje +0,95: reszta 1S
+      rosnie przy slabszym chi.  W 2S R0 po q +0,21 / -0,03 / +0,00 ueV (bez trendu).
+  (c) Kanaly F roznia sie od Z o +0,27 ueV tylko w 1S (spin w fazie zegara pod blokada); F=1 - F=0 przez to dokladne do 0,04 MHz.
+DECYZJA (wg preregu: s NIE -> pod blokada zostaje czesc niezalezna od odczytu).  Odczyt w chwili zdarzenia usuwa z granic 909-912 caly artefakt
+  (2S i (2, 3/2) w celu do 0,2 ueV, linia -3,06e-7 -> -8,1e-8 Z, -1,04e-7 F); zostaje tylko 1S pod blokada, +0,84 ueV (Z) / +1,11 ueV (F), rosnace przy
+  q -> 0, nieobecne w orbicie swobodnej.  Do autora: 917 -- rozklad reszty 1S pod blokada (orbita swobodna startowana przy J_tot = n vs blokada; q < 10;
+  zaleznosc od kroku z EEV); potem L5a.

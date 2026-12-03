@@ -12676,6 +12676,27 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Granice blokady z nowym odczytem: linia 1S–2S z −3·10⁻⁷ do −8·10⁻⁸ (audyt 916)
+
+Po 915 wiadomo było, że granice blokady z 909–912 niosą ten sam błąd odczytu energii co orbita swobodna. W 916 powtórzyłem 1:1
+wszystkie biegi blokady z 910 i 911, z których 912 złożył linię 1S–2S, tym razem z odczytem w chwili peryapsis. Kontrola jest
+czysta: poza nowymi kolumnami wydruki są bajtowo takie jak w archiwach, a stary odczyt z nowych plików daje dokładnie liczby 912.
+Wodór bez spinu, F = 0 i F = 1 (pod blokadą ich ruch się różni), Ps p-Ps i o-Ps jako raport; 135 biegów.
+
+Nowy odczyt przesuwa granice tak samo jak orbitę swobodną: 1S o +8,8 µeV, 2S o +11,1–11,4 µeV. Stan 2S trafia teraz w część
+klasyczną silnika do 0,17 µeV, stan (2, 3/2) do 0,21 µeV. W 1S zostaje jednak +0,95 µeV (bez spinu) i +1,22 µeV (F = 0, F = 1) —
+ponad orbitę swobodną o 0,84 i 1,11 µeV. Ta reszta była już w starym odczycie, nie pochodzi z ekstrapolacji w sile blokady
+(parabola zamiast prostej zmienia ją o 0,05 µeV) i rośnie, gdy słabnie siła χ.
+
+Linia 1S–2S: 2 466 061 212,9 MHz = 121,567322 nm = 10,19880970 eV, czyli −200 MHz = −8,1·10⁻⁸ od środka Parthey 2011 (w 912:
+−754 MHz = −3,1·10⁻⁷); F = 0 i F = 1 −257 MHz = −1,04·10⁻⁷ od swoich składowych. Prerejestrowany próg 10⁻⁸ nie został osiągnięty.
+Za to różnica F = 1 − F = 0 wychodzi −1 242,894 MHz wobec zmierzonej −1 242,85 MHz (w 912 −1 250,6). W pozytonium o-Ps odchodzi od
+Fee 1993 o +2,1·10⁻⁷ — tam zostaje błąd kroku w samej dynamice, znany z 915.
+
+Dla modelu: błąd odczytu jest usunięty także z granic blokady; cała pozostała odchyłka linii to jeden składnik — około 1 µeV
+w stanie 1S pod blokadą, którego nie ma w orbicie swobodnej. Następny krok to rozłożenie tej reszty (orbita swobodna przy
+dokładnie J = n, słabsze χ, krok), potem kontakt stanów S (L5a). Dane: `audits/data/section-916/`.
+
 #### Energia czytana w chwili peryapsis: odchyłka stanów o momencie ½ znika (audyt 915)
 
 914 zostawił dwa możliwe źródła błędu kroku: albo sam ruch, albo sposób odczytu energii. Wiersz cyklu prototypu powstaje na końcu

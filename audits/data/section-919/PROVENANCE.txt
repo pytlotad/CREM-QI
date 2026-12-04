@@ -1,0 +1,10 @@
+AUDYT 919 -- PROVENANCE
+Drzewo bazowe: 29b66674 (audyt 918).  Silnik nietkniety.  Program local919.cpp = ../section-918/local918.cpp + PHD (tylko druk: PHD 1 dopisuje do linii
+  cyklu dps dpr thps cps thch cch Nps Nch; PHD 0 -> wydruk jak local918), EEV 1, PSTART 1, D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1, H 0,005, TEND 6e4.
+Pliki: prereg919.txt (2026-12-04 14:13, UZUPELNIENIE 1), local919.cpp, runs/jobs919.py (20 biegow: linie P 918 stanow (1, 1/2) k 1 q 10 / 30 / 100
+  i (2, 1/2) k 4 q 10 + PHD=1; wodor Z / F=0 / F=1, Ps p-Ps / o-Ps), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana919.py
+  (reguly, pisany przed wynikami, sprawdzony na archiwum ../section-918/runs/runs918.tar.xz; H919b wobec tego archiwum), ana919_posthoc.py (po wynikach:
+  stosunek momentow, sztywnosc, polozenie (J, L) w ueV wg R_ref).
+Biegi: build 14:15:41 - ALLDONE 15:44:37, wyniki w runs/runs919.tar.xz (out/runs); analiza out/ana919.txt, out/ana919_posthoc.txt, log out/runs919.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s919 (usuniete).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

@@ -1,0 +1,83 @@
+AUDYT 919 -- SKAD ROWNOWAGA BLOKADY (J, L) != (n, 1/2): FAZY ZEGAROW psi / chi I POLA NA CYKL, BILANS MOMENTOW NA L (TYLKO DRUK)
+(PROGRAM local919.cpp = ../section-918/local918.cpp + PRZELACZNIK TYLKO-DRUK PHD; D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1, EEV 1, PSTART 1; SILNIK NIETKNIETY).
+PREREG 2026-12-04 14:13 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 919".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 918: pod blokada 1S osiada przy L = 1/2 + 2e-4, J = n + 6,3e-5 (Z) / n + 1,16e-4 (F) niezaleznie od startu; J_p = J_tot - (MS1 Phi1 + MS2 Phi2) / 2 pi
+    jest w F takie samo jak w Z (911-918) -> psi trzyma faze zrodla lacznie ze spinem.  Precesja Sommerfelda na cykl radialny
+    p = dphi_S / 2 pi = L / sqrt(L^2 - alpha^2) - 1 = 1,07e-4 (L = 1/2, C 137); czlon L p = 5,3e-5.
+  - Z kodu (bez nowych biegow): cykl = peryapsis -> peryapsis; kolumna A = (calka Sum p.v (- 2 L_D przy CANON)) / 2 pi na cykl, J = A - L (|dtheta| - 2 pi) / 2 pi;
+    faza zrodla phi_s (CLOCK 3) = ta sama calka minus MS1 Omega1 + MS2 Omega2, wiec dphi_s / 2 pi = A - (MS1 Phi1 + MS2 Phi2) / 2 pi.  Zegar radialny
+    (RCLK 1) dphi_r / 2 pi = Jr - nTc / 4 (MAS 1: -pi/2 w kazdym punkcie zwrotu).  Wszystko to jest juz w archiwum 918 (biegi P).
+  - Szacunek z liczb 918 (nie z nowych danych): jesli psi trzyma faze zrodla na cykl radialny, x_psi = dphi_s / 2 pi - n = 0, czyli J - n = -L p = -5,3e-5
+    (zmierzone +6,3e-5: sprzecznosc); jesli na obrot katowy 2 pi, y_psi = (dphi_s / 2 pi) 2 pi / |dtheta| - n = 0, czyli J - n = (n - L) p = +5,3e-5 (1S),
+    y_psi ~ +9e-6.  W 2S (J - n +1,8e-5 przy q 10) ta sama regula dalaby y ~ -1,4e-4.
+  - Jr pod blokada 1S (916, q 10 / 100): 0,49987 / 0,49997 -> dphi_r / 2 pi = -1,35e-4 / -2,7e-5: przesuniecie L zalezy od sily chi, wiec raczej
+    rownowaga momentow (chi przeciw innemu momentowi), nie kinematyka zegara.
+KONSTRUKCJA.  local919.cpp = local918.cpp + PHD (tylko druk, domyslnie 0; PHD 0 -> wydruk identyczny z local918).  PHD 1 dopisuje do kazdej linii cyklu
+  (po kolumnach EEV) 8 kolumn: dps dpr thps cps thch cch Nps Nch.
+  dps = przyrost phi_s na cykl / 2 pi (calka dphi z wagami RK4, dzielona w chwili zdarzenia jak A); dpr = przyrost phi_r na cykl / 2 pi z krokami Maslova
+  (phi_r w chwili zdarzenia minus na poczatku cyklu).  thps, cps = arg i modul sredniej po cyklu z u_psi = psi(r) e^{-i phi_s} / |psi(r)| (faza pola wzgledem
+  zrodla w miejscu czastki; 0 = zgodnosc); thch, cch to samo dla chi i phi_r.  Nps, Nch = calki po cyklu momentu sily psi i chi (po CHIP) na ruch wzgledny,
+  (r x F)_z, z wagami RK4.  Probkowanie jak Rread (na poczatku kroku).
+  Biegi: linie P 918 (PSTART 1, H 0,005, TEND 6e4) + PHD=1: stan (1, 1/2) k 1, q 10 / 30 / 100; stan (2, 1/2) k 4, q 10; 5 kanalow (20 biegow).
+  Archiwum 918 (90 biegow P): x_psi, y_psi, dphi_r z kolumn istniejacych (bez nowych biegow).
+DEFINICJE.  Srednie z ostatnich 20 % cykli (jak trzymanie).  p_k = (|dtheta| - 2 pi) / 2 pi zmierzone.  x_psi = dps - n (lub A - spin w archiwum),
+  y_psi = dps / (1 + p_k) - n, x_chi = dpr (calkowita czesc odjeta: najblizsza liczba calkowita), y_chi = dpr / (1 + p_k) - round.
+  Bilans L na cykl: Delta L_k = Nps + Nch + N_LL + N_ret (linie "# 900": IN, INr) + reszta (sily wzajemne LW / XRET, nieprzypisane).
+REGULY (osobno wodor Z, F = 0, F = 1; Ps p-Ps, o-Ps tylko raport; reguly na 1S przy wszystkich q i k, 2S raport).
+ H919b  kontrola: 20 / 20 biegow po usunieciu 8 nowych kolumn = archiwum 918 bajtowo.  Przewidywanie: TAK.
+ H919r  psi na cykl radialny: |x_psi| <= 2e-5 w 1S (archiwum 918 i 919).  Przewidywanie: NIE (~ +1,2e-4).
+ H919a (GLOWNA A)  psi na obrot katowy: |y_psi| <= 2e-5 w 1S (archiwum 918 i 919; prog = p / 5).  Przewidywanie: TAK w 1S.
+ H919x  chi na cykl radialny: |x_chi| <= 2e-5 w 1S.  Przewidywanie: NIE (-1,35e-4 / -2,7e-5 przy q 10 / 100).
+ H919m  pole: |thps| <= 0,05 rad i |thch| <= 0,05 rad przy cps, cch >= 0,5 w 1S (biegi 919).  Przewidywanie: niepewne.
+ H919t  bilans: |Nps + Nch + N_LL + N_ret - Delta L_k| <= 0,1 max(|Nps|, |Nch|, |N_LL|) w 1S (srednie, biegi 919); raport: ktory moment rownowazy Nch.
+        Przewidywanie: niepewne (XRET / LW poza bilansem).
+ Raport bez reguly: x, y dla psi i chi wg k i q (archiwum 918 wszystkie 90), 2S, Ps; zaleznosc x_chi i momentow od q; przewidywane (J, L), gdyby psi
+  trzymal y_psi = 0 i chi x_chi = 0; szacunek linii po poprawce zegara (bez biegow).
+DECYZJA.  a TAK -> psi trzyma faze na obrot katowy: 920 = zegar psi z poprawka precesji (cel J = n) + granice.  x NIE i t wskazuje moment
+  rownowazacy chi -> 920 obejmuje tez ten moment (zwrot SAVG / LL albo psi) albo chi z celem L.  r TAK -> przesuniecie J nie z warunku fazy, do autora.
+  m NIE -> blokada trzyma niezerowa faze pola (opoznienie TAUEX / GAM) -- do autora z rozkladem.
+RAPORT.  Per bieg: x_psi, y_psi, x_chi, y_chi, p_k, thps, cps, thch, cch, Nps, Nch, N_LL, N_ret, Delta L_k, L_k, J - n, trzymanie.
+LIMITS.  Tylko druk; jeden k na stan w biegach 919; 2S tylko q 10; TEND 6e4; srednie z 20 % cykli.
+UJAWNIENIE.  local919.cpp, runs/jobs919.py, runs/all.sh, ana919.py pisane po tym preregu; drzewo 29b66674.
+
+UZUPELNIENIE 1 (2026-12-04 15:47; po biegach, analiza out/ana919.txt wg ana919.py pisanego przed wynikami; POST HOC out/ana919_posthoc.txt).
+CZASY.  20 biegow, build 14:15:41, ALLDONE 15:44:37 (1 h 29 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste.
+ODSTEPSTWA.  (1) Po preregu, przed biegami: pierwsza wersja local919 nie kompilowala sie (nieistniejaca zmienna rrateLast -> rrate; zbedna linia
+  phrNow usunieta; naglowek kolumn uzupelniony o nazwy PHD).  Proba TEND 200: PHD 0 = local918 bajtowo, PHD 1 po usunieciu 8 kolumn = local918.
+  (2) Sprawdzenie ana919 przed wynikami 919 na samym archiwum 918 (reguly r / a / x licza takze archiwum): wartosci archiwalne r / a / x i raport granic
+  byly widoczne przed biegami 919 (r NIE, a TAK, x NIE); kod regul niezmieniony po tym sprawdzeniu.  (3) Brak innych.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno; Ps p-Ps / o-Ps raport).
+  H919b  TAK (20 / 20 bajtowo po usunieciu kolumn PHD).  Kontrola wewnetrzna: dps - (A - spin) <= 6e-11.
+  H919r  NIE (Z N, F0 N, F1 N).  x_psi 1S od +2,27e-5 (q 100) do +1,13e-4 (q 10); granica q -> 0 +1,23e-4.
+  H919a  TAK (GLOWNA A; Z T, F0 T, F1 T).  y_psi 1S od +3,2e-6 do +1,47e-5 (12 biegow na kanal: 9 archiwum + 3 nowe); granica q -> 0 +1,59e-5.
+         Psi trzyma faze zrodla na obrot katowy 2 pi, nie na cykl radialny.  2S (raport): y_psi -7,9e-5 (q 10), granica -1,1e-4 -- tam nie.
+         Ps (raport): y_psi +2,3..2,5e-4, x_psi +1,6..3,4e-4 -- zadna z dwoch regul.
+  H919x  NIE (Z N, F0 N, F1 N).  x_chi 1S od -1,51e-4 do -2,6e-5 (q 10 -> 100), granica q -> 0 -1,29e-4; y_chi = x_chi w 1S (p < 1e-4).
+  H919m  NIE (Z N, F0 N, F1 N).  thps -0,098 / -0,081 / -0,022 rad, thch +0,130 / +0,100 / +0,026 rad (q 10 / 30 / 100), cps 0,803, cch 0,808
+         we wszystkich trzech kanalach wodoru.  Ps: thps -0,16 / -0,15 / -0,09, thch +0,05 / +0,03 / -0,04.
+  H919t  TAK (Z T, F0 T, F1 T).  Nps + Nch + N_LL + N_ret - dL_k 1S od -7e-8 do +4e-8 przy |N| ~ 2e-6..7e-6.  Ktory moment rownowazy Nch: Nps.
+         Nps / Nch = -1,000 / -1,001 / -0,991 (q 10 / 30 / 100): wodor 1S Nps +2,29 / +1,92 / +0,49e-6, Nch -2,29 / -1,92 / -0,50e-6.
+         N_LL = -N_ret co do 1e-9 (6,51e-6; zwrot SAVG oddaje moment LL w calosci).  2S Nps +4,06e-5, Nch -4,05e-5.  Ps: znaki odwrotne
+         (Nps -1,5 / -2,2 / -5,1e-6, Nch +1,4 / +2,1 / +5,0e-6), N_LL 3,25e-6.
+RAPORT (bez regul).  Precesja zmierzona p 1S +9,8e-5 / +8,1e-5 / +2,0e-5 (q 10 / 30 / 100; Sommerfeld przy L = 1/2: 1,07e-4).  Tozsamosc (Z):
+  J - n = x_psi - L p co do 1e-11.  Gdyby psi trzymal y_psi = 0, J - n = (n - L) p = +4,9e-5 / +4,0e-5 / +1,0e-5 (zmierzone +6,3 / +5,2 / +1,3e-5 Z;
+  F +1,16 / +1,05 / +0,67e-4); gdyby chi trzymal x_chi = 0, Jr = 1/2.  Szacunek linii po poprawce (bez biegow, R_ref): polozenie (J, L) niesie
+  w 1S Z +0,74 / +0,70 / -0,10 ueV (czesc L +0,60 / +0,58 / -0,13, czesc J +0,14 / +0,11 / +0,03), F +1,01 / +0,97 / +0,17 ueV; 2S +0,16 / +0,19 ueV
+  (q 10).  Blokada trzymajaca (J, L) = (n, 1/2) usunelaby to z 1S, czyli linia 1S-2S Z przesunelaby sie o ~ +180 MHz (+7e-8) przy q 10 --
+  szacunek, nie wynik.
+POST HOC (po wynikach, nie reguly; out/ana919_posthoc.txt).
+  (a) Rownowaga blokady = przeciaganie psi / chi.  Momenty psi i chi znosza sie co do 0,1-1 % (wodor 1S, 2S, Ps), LL i zwrot SAVG znosza sie
+      co do 1e-9; L stoi, bo psi pcha L w gore, a chi w dol (Ps odwrotnie).  Zaden z zegarow nie trzyma swojej fazy: oba pola maja faze wzgledem
+      zrodla rozna od zera (psi opoznione -0,1 rad, chi wyprzedzone +0,13 rad przy q 10).
+  (b) Sztywnosc: Nps / thps = -2,35e-5 / -2,38e-5 / -2,26e-5 i Nch / thch = -1,76e-5 / -1,93e-5 / -1,91e-5 na rad (wodor 1S, q 10 / 30 / 100) --
+      prawie stale; moment jest liniowy w fazie pola, a q zmienia glownie faze, nie sztywnosc.
+  (c) Polozenie zalezy od q, a q 100 zbliza J i L do (n, 1/2): Z J - n +1,3e-5, L - 1/2 -4,3e-5; R_ref(J, L) - R_ref(n, 1/2) -0,10 ueV.  Wodor F przy
+      q 100 ma J - n +6,7e-5 (spin wchodzi do phi_s; psi trzyma J_p, nie J_tot).
+  (d) 2S: y_psi i x_chi nie zero (-7,9e-5 / -7,4e-4), a thps / thch nie sa male w porownaniu do momentu (Nps / thps +2,4e-2) -- faza srednia
+      nie opisuje 2S; tylko raport.
+DECYZJA (wg preregu: a TAK, x NIE, t wskazuje moment rownowazacy chi = psi).  Psi trzyma faze zrodla na obrot katowy 2 pi, co z
+  precesja Sommerfelda daje J - n = (n - L) p > 0; chi trzyma faze radialna z przesunieciem i jego moment rownowazy dokladnie moment psi -- dwa zegary
+  licza rozne cykle i ciagna L w przeciwne strony.  Do autora: 920 = zegar psi z poprawka precesji (cel J = n: dphi_s / 2 pi = n + L p na cykl
+  radialny, czyli ten sam cykl co chi) + granice k, q; spodziewane: Nps i Nch jednoczesnie -> 0, (J, L) -> (n, 1/2), reszta 1S ~ +0,7 ueV mniej
+  (szacunek).  Jesli momenty nie znikna -> rownowaga nie z zegara, do autora z rozkladem.

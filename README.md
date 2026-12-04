@@ -12676,6 +12676,26 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Dwa zegary blokady liczą różne cykle: ψ na obrót kątowy, χ na cykl radialny (audyt 919)
+
+Po 918 wiedziałem, że pod blokadą stan 1S osiada przy J = n + 6·10⁻⁵ i L = ½ + 2·10⁻⁴ niezależnie od startu. Pytanie
+brzmiało: jaki warunek blokady wyznacza ten punkt. Blokada ma dwa zegary. ψ trzyma fazę źródła — całkę z Σ p·v po
+czasie; χ trzyma fazę radialną z krokiem Maslova w każdym punkcie zwrotu. Cykl liczę od peryapsis do peryapsis, a orbita
+Sommerfelda precesuje: w jednym cyklu radialnym kąt rośnie o 2π(1 + p), p ≈ 10⁻⁴. Jeśli ψ liczy fazę na cykl radialny,
+J − n powinno wyjść ujemne; jeśli na pełny obrót 2π — dodatnie, +5·10⁻⁵. Zmierzone +6·10⁻⁵.
+
+W 919 dopisałem do programu (tylko wydruk, bez przełącznika bajtowo jak 918) przyrost obu faz na cykl, fazę pola ψ i χ
+względem źródła w miejscu cząstki oraz moment sił obu pól na ruch względny. Wynik: ψ trzyma fazę na obrót kątowy do
+1,5·10⁻⁵ we wszystkich trzech kanałach wodoru (bez spinu, F = 0, F = 1) — główną regułę potwierdziłem; na cykl radialny
+nie. χ nie trzyma swojej fazy radialnej: odchodzi o −1,5·10⁻⁴ przy słabym χ i −2,6·10⁻⁵ przy silnym. Najciekawszy jest
+bilans momentu pędu: moment χ znosi moment ψ co do 0,1–1 %, a tłumienie promieniste i jego zwrot znoszą się dokładnie.
+L stoi, bo ψ pcha je w górę, a χ ściąga w dół; obie fazy pól są przy tym przesunięte (ψ −0,10 rad, χ +0,13 rad).
+
+Dla modelu: równowaga (J, L) ≠ (n, ½) to przeciąganie dwóch zegarów, które liczą różne cykle, rozsunięte przez precesję
+Sommerfelda. Szacuję (bez biegów), że położenie orbity niesie +0,74 µeV z reszty 1S, czyli około 180 MHz linii 1S–2S.
+Następny krok to zegar ψ poprawiony o precesję — liczący ten sam cykl radialny co χ, z celem J = n — i sprawdzenie, czy
+oba momenty znikają razem. Dane: `audits/data/section-919/`.
+
 #### Start orbity z momentem Sommerfelda: orbita swobodna trafia, blokada nie pamięta startu (audyt 918)
 
 Po 917 wiedziałem, że reszta stanu 1S pod blokadą to położenie orbity: moment orbitalny L stoi o około 2·10⁻⁴ nad ½.

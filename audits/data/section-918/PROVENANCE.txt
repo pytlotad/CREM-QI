@@ -1,0 +1,12 @@
+AUDYT 918 (918a) -- PROVENANCE
+Drzewo bazowe: 2d9c0ec0 (audyt 917).  Silnik nietkniety.  Program local918.cpp = ../section-915/local915.cpp + PSTART (tylko warunek poczatkowy:
+  PSTART 1 -> p_i = m_i v_i keplerowskie, Sum x x p = L; PSTART 0 -> wydruk jak local915, kontrola K 5 / 5 bajtowo jak archiwum 916), EEV 1, D3 0,
+  MODE 1 + RCLK 1 MAS 1 CHIP 1.  K: 916 1S q 10 k 1 (PSTART 0); A: orbita swobodna przy J_tot = n (TEND 3e4, start runs/calib918.txt); P: linie 916
+  stanow (1, 1/2) i (2, 1/2) + PSTART 1 (H 0,005, TEND 6e4); C: linie C 917 (1S, H 0,0025) + PSTART 1.
+Pliki: prereg918.txt (2026-12-04 00:16, UZUPELNIENIE 1), local918.cpp, runs/calib918.py (kalibracja startu A; log out/calib918.log), runs/jobs918.py
+  (150 biegow: K 5, A 10, P 90, C 45; z jobs916.py / jobs917.py), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana918.py (reguly,
+  pisany przed wynikami, sprawdzony na archiwum 916; miary z ../section-911/ana911.py z kolumna Eev, skladniki silnika ../section-912/out/p912_*.txt),
+  ana918_posthoc.py (po wynikach: L(t) przez wychwyt K vs P, kryteria trzymania, J - n wobec precesji).
+Biegi: build 00:23:58 - ALLDONE 13:58:01, wyniki w runs/runs918.tar.xz (out/runs); analiza out/ana918.txt, out/ana918_posthoc.txt, log out/runs918.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s918 (usuniete).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

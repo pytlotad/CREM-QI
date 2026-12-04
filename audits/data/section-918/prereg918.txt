@@ -1,0 +1,93 @@
+AUDYT 918 (918a) -- ORBITA 1S Z L = 1/2: START Z MOMENTEM SOMMERFELDA (r x p = L), NIE Z KEPLEROWSKA PREDKOSCIA; GRANICE BLOKADY 1S / 2S I LINIA 1S-2S
+(PROGRAM local918.cpp = ../section-915/local915.cpp + PRZELACZNIK STARTU PSTART; D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1, EEV 1; SILNIK NIETKNIETY).
+PREREG 2026-12-04 00:16 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 918a" (918a zaproponowane po 917: orbita 1S przy L = 1/2).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 917: reszta 1S pod blokada to polozenie orbity, nie energia: D - R_ref(n, 1/2) = [R_ref(J, L) - R_ref(n, 1/2)] + [D - R_ref(J, L)]; wodor q <= 30
+    drugi skladnik +0,05..0,18 ueV, pierwszy +0,6..1,1 ueV (L - 1/2 +0,8..2,9e-4).  Orbita swobodna przy J = n: L 0,500192 (1S), 0,500199 (2S).
+  - Po 917, przed tym preregiem (z kodu i archiwum 916, bez biegow): start local904 / 915 bierze w peryapsis predkosc keplerowska v_p i ustawia
+    pedy relatywistycznie p_i = m_i gamma(v_i) v_i, wiec moment Sommerfelda Sum x_i x p_i = L gamma_p, a nie L.  Przewidywanie (C 137):
+    wodor 1S L_start 0,5001853, 2S 0,5002062, (2, 3/2) 1,5000489; Ps 0,5000464 / 0,5000516 / 1,5000123.  Archiwum 916 (Q_H_Z, q 10): L w pierwszych
+    cyklach 1S 0,5001792, 2S 0,5002361, (2, 3/2) 1,5000466; pod blokada L dryfuje dalej (koniec 1S 0,500243, 2S 0,500422, (2, 3/2) 1,499841).
+  - Szacunek: dE/dL przy stalym J (Sommerfeld) ~ 2 alpha^2 mu / n^3 Ha na jednostke L przy L = 1/2: 1S +1,85e-4 -> ~+0,55 ueV, 2S ~+0,07 ueV;
+    (2, 3/2) ~0,004 ueV (pominiety w tym audycie; jego wartosci 916 obowiazuja).
+  - Dryf L pod blokada (+6e-5 w 1S przy H, -2e-5 przy H/2, 917) zostaje i zalezy od kroku; ten audyt go nie usuwa, tylko mierzy.
+KONSTRUKCJA.  local918.cpp = local915.cpp + PSTART (tylko warunek poczatkowy): PSTART 1 ustawia p_i = m_i v_i (v_i keplerowskie), czyli
+  Sum x_i x p_i = mu r_p v_p = N0 sqrt(1 - E0^2) = L dokladnie; ruch od t = 0 bez zmian w kodzie.  PSTART 0: wydruk identyczny z local915
+  (kontrola K).  Naglowek "# 918 PSTART 1" tylko przy PSTART != 0.  Parametry wspolne jak 916 / 917 (MODE 1, EFIX 1, CANON 1, DIAG 1, XRET 1, LL 1,
+  SRET 1, SAVG 1, CLOCK 3, OMEGA 0, C 137, RR 0, GBAL 0, RCLK 1, MAS 1, CHIP 1, wodor W 2,0 / Ps W 4,0, DX = W / 5, RCUT 0,05 / 0,1), EEV 1.
+  K  kontrola pliku: PSTART 0, 5 biegow 916 (1S, q 10, k 1; Z / F=0 / F=1 / p-Ps / o-Ps) -- bajtowo jak archiwum 916.
+  A  orbita swobodna przy J_tot = n, PSTART 1 (KAPPA 0, KAPR -0, TEND 3e4, H 0,005): stany (1, 1/2), (2, 1/2); 5 kanalow (10).  Kalibracja startu
+     jak 917 (calib918.py: start N0' z runs/calib917.txt 917, sieczne na J_tot(N0') w biegach TEND 3000, |J - n| <= 1e-6, najwyzej 4 iteracje), PSTART 1;
+     to samo N0' dla F=0 / F=1 i o-Ps.  Wykonana po preregu, przed biegami, ujawniana w UZUPELNIENIU.
+  P  blokada, PSTART 1, H 0,005, TEND 6e4: stan (1, 1/2) k 0,5 / 1 / 2 (jak 910), stan (2, 1/2) k 2 / 4 / 8 (jak 911); q 10 / 30 / 100; 5 kanalow (90).
+  C  blokada, PSTART 1, H 0,0025, TEND 6e4: stan (1, 1/2), k 0,5 / 1 / 2, q 10 / 30 / 100; 5 kanalow (45).
+  Linie biegow poza PSTART=1 (i H w C, N0 / E0 w A) identyczne z 916 / 917.
+BIEGI.  5 + 10 + 90 + 45 = 150 (+ kalibracja).  Kolejnosc: K, A, P, C.
+DEFINICJE.  Miary i granice jak ana911 / 916 / 917 z kolumna Eev (D_ev, R0 po k liniowo, R00 = granica liniowa q -> 0 z q 10 / 30 / 100, trzymanie jak 911).
+  Cel stanu: s^2 D00_ev - F_cl (jak 916; F_cl, I, s^2 z ../section-912/out/p912_*.txt).  Linia 1S-2S = 0,75 B + (s^2 D00 + I)(2S) - (s^2 D00 + I)(1S)
+  jak 912 / 916.  Orbita swobodna: delta_ev = D_ev - R_ref(J, L), delta_n = D_ev - R_ref(n, 1/2) (jak 917).  L_start = L w pierwszym cyklu.
+  Pomiary: Parthey 2011 (srodek 2 466 061 413,187 MHz; F=1 2 466 061 102,475; F=0 2 466 062 345,324), F=1 - F=0 -1 242,85 MHz; Fee 1993 o-Ps.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps p-Ps, o-Ps tylko raport).
+ H918b  kontrola K: 5 / 5 bajtowo jak archiwum 916.  Przewidywanie: TAK.
+ H918c  kalibracja A: |J_tot - n| <= 1e-4 (1S, 2S).  Przewidywanie: TAK.
+ H918p  start: w A i P |L_start - L| <= 2e-5 (1S, 2S; bylo +1,8e-4 / +2,4e-4).  Przewidywanie: TAK.
+ H918a  orbita swobodna przy (J, L) = (n, 1/2): |delta_n(A)| <= 0,25 ueV w 1S i 2S (917: +0,686 / +0,260).  Przewidywanie: TAK (~ +0,11 / +0,19).
+ H918s (GLOWNA S)  granice blokady przy H: |s^2 D00_ev - F_cl| <= 0,3 ueV w 1S i 2S (916: 1S +0,95 / +1,22 / +1,22, 2S +0,13 / +0,17 / +0,17).
+        Przewidywanie: niepewne (dryf L pod blokada ~+0,2 ueV w 1S; w F dodatkowe J - n).
+ H918l (GLOWNA L)  linia 1S-2S z granic przy H: |nu / nu_pom - 1| <= 1e-8 (Z wobec srodka, F=0 / F=1 wobec skladowych).  Przewidywanie: niepewne
+        (szacunek ~ -2e-8).
+ H918f  F=1 - F=0 linii w 1 MHz od -1 242,85.  Przewidywanie: TAK.
+ H918n  krok: |delta 1S (C, H/2) - delta 1S (P, H)| <= 0,1 ueV (s^2 D00_ev - F_cl).  Przewidywanie: niepewne (917: -0,26 ueV z dryfu L).
+ Raport bez reguly: linia z 1S przy H -> 0 (liniowo z H / H/2, 2S przy H); rozklad granic na polozenie (J, L) i energie wobec R_ref(J, L) (jak 917
+  post hoc) dla P i C; L_k i J - n per bieg; Ps wszystko (linie p-Ps, o-Ps wobec Fee 1993).
+DECYZJA.  s TAK i l TAK -> L3 zamkniety na poziomie silnika (1e-8): start Sommerfelda do programu bazowego, dalej L5a (Darwin z dynamiki).
+  s TAK, l NIE -> linia ograniczona dryfem L pod blokada / krokiem: granica H -> 0 jako odczyt albo blokada z celem L (919).
+  s NIE przy a TAK -> start poprawny, reszta = dryf L pod blokada (LL / SAVG / XRET): 919 -- blokada utrzymujaca L = 1/2 albo zwrot momentu w SAVG.
+  a NIE -> moment Sommerfelda to nie Sum x x p (np. czesc kanoniczna q A / c) -- do autora z rozkladem.
+RAPORT.  Per bieg: L_start, L_k, J_tot - n, E_k, D_ev, R_ref(J, L), R_ref(n, 1/2), dryfy, trzymanie, STOP; per (kanal, stan): s^2 D00_ev - F_cl
+  przy H i H/2, linie w MHz, nm, eV, odchylki w ueV.
+LIMITS.  (2, 3/2) bez nowych biegow; 2S tylko przy H; jeden start; TEND 3e4 / 6e4; kalibracja J na krotkich biegach; brak granicy H -> 0 dla 2S.
+UJAWNIENIE.  local918.cpp, runs/jobs918.py, runs/all.sh, runs/calib918.py, ana918.py pisane po tym preregu; drzewo 2d9c0ec0.
+
+UZUPELNIENIE 1 (2026-12-04 14:00; po biegach, analiza out/ana918.txt wg ana918.py pisanego przed wynikami; POST HOC out/ana918_posthoc.txt).
+CZASY.  150 biegow, build 00:23:58, ALLDONE 13:58:01 (13 h 34 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP.
+ODSTEPSTWA.  (1) Po preregu, przed biegami: proba local918 (TEND 60, 1S Z, KAPPA 0): L w pierwszym cyklu 0,500178909 przy PSTART 0, 0,499993584 przy
+  PSTART 1; przy pierwszej wersji zamiany komentarz wchlonal "s.phi = 0; s.phr = 0;" -- poprawione przed proba i przed biegami.  (2) Kalibracja A
+  (przewidziana) po preregu, przed biegami (runs/calib918.py, out/calib918.log, runs/calib918.txt): wodor 1S N0' 1,001328923450 E0' 0,866408182983
+  (J 1,000000003, 3 iteracje), 2S N0' 2,013466695701 E0' 0,968676025972 (3); Ps 1S N0' 0,999185537492 E0' 0,865789969157 (3), 2S N0' 1,996472706503
+  E0' 0,968131685037 (3).  (3) Sprawdzenie ana918 przed wynikami na archiwum 916 (biegi Q_H_Z 1S / 2S podstawione jako P): 1S +0,947, 2S +0,132 ueV,
+  linia Z 2 466 061 212,895 MHz = 916; poprawka pustej listy w H918p.  (4) Brak innych.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno; Ps p-Ps / o-Ps raport).
+  H918b  TAK (5 / 5 bajtowo jak archiwum 916).
+  H918c  TAK (J_tot - n 1S +9,4e-6, 2S +1,0e-5; Ps +4,0e-3 / +4,7e-3 z dryfem +1e-3 jak 917).
+  H918p  NIE (formalnie; Z N, F0 N, F1 N).  Start sam: L_start - 1/2 = -6,4e-6 w A (1S, 2S) i w P 1S (-6,1e-6 .. -3,7e-6); przekracza 2e-5 tylko 2S pod
+         blokada, gdzie blokada przesuwa L juz w pierwszym (dlugim) cyklu: q 10 +1,7..2,6e-5, q 30 +5,7..6,6e-5, q 100 +2,0..2,1e-4.
+  H918a  TAK (Z T, F0 T, F1 T).  delta_n(A) 1S +0,216, 2S +0,170 ueV (917: +0,686 / +0,260); delta_ev +0,102 / +0,170; L orbity 0,500032 / 0,499994.
+         Ps: +25,82 / +27,04 ueV (dynamika Ps).
+  H918s  NIE (GLOWNA S; Z N, F0 N, F1 N).  s^2 D00_ev - F_cl przy H: 1S Z +0,924, F=0 +1,193, F=1 +1,195 ueV (916: +0,947 / +1,215 / +1,216); 2S +0,116 /
+         +0,142 / +0,133 ueV (916: +0,132 / +0,165 / +0,166).  Ps 1S +8,90 / +9,10, 2S +10,09 / +10,11 ueV.  Trzymanie P 1S wodor N (tylko q 100:
+         dryf L +1,15e-4 > 1e-4), 2S T.
+  H918l  NIE (GLOWNA L; Z N, F0 N, F1 N).  Linia przy H: Z 2 466 061 214,720 MHz = 121,567322 nm = 10,19880970 eV, -198,467 MHz = -8,05e-8 = -0,821 ueV
+         od Parthey 2011; F=0 2 466 062 087,937 MHz = 121,567279 nm = 10,19881332 eV, -257,387 MHz = -1,04e-7 = -1,064 ueV; F=1 2 466 060 842,573 MHz =
+         121,567340 nm = 10,19880817 eV, -259,902 MHz = -1,05e-7 = -1,075 ueV.
+  H918f  NIE.  F=1 - F=0 -1 245,363 MHz = -5,1504 ueV (pomiar -1 242,85; 916 -1 242,894); zmiana z 2S (F=1 / F=0 roznia sie o 0,009 ueV = 2 MHz).
+  H918n  NIE (Z N, F0 N, F1 N).  1S H / H/2: Z +0,924 / +0,676 (-0,247), F=0 +1,193 / +0,950 (-0,243), F=1 +1,195 / +0,949 (-0,246) ueV; H -> 0 Z +0,429,
+         F +0,707 / +0,704 ueV (917: +0,426 / +0,689 / +0,690).  Ps -0,567 ueV, H -> 0 +7,77 / +7,97.
+LINIE (raport, 1S przy H -> 0, 2S przy H).  Z 2 466 061 334,342 MHz = 121,567316 nm = 10,19881020 eV, -78,845 MHz = -3,20e-8 = -0,326 ueV; F=0
+  2 466 062 205,629 MHz = 121,567273 nm = 10,19881380 eV, -139,695 MHz = -5,67e-8; F=1 2 466 060 961,365 MHz = 121,567335 nm = 10,19880866 eV,
+  -141,110 MHz = -5,72e-8; F=1 - F=0 -1 244,264 MHz.  Ps: p-Ps 1 233 785 749,353 MHz = 242,985833 nm = 5,10252787 eV; o-Ps 1 233 607 745,410 MHz =
+  243,020895 nm = 5,10179170 eV, +529,0 MHz = +4,29e-7 od Fee 1993 (przy H +2,07e-7).
+RAPORT ROZKLADU (q -> 0).  P 1S polozenie Z +0,855, F +1,125 / +1,127, energia +0,069 ueV (wszystkie); C 1S polozenie Z +0,721, F +0,990 / +0,992,
+  energia -0,044 / -0,040 / -0,042 ueV.  2S polozenie +0,26..0,29, energia -0,14..-0,16 ueV.  Ps energia +7,2 (1S) / +9,8 (2S) ueV.
+POST HOC (po wynikach, nie reguly; out/ana918_posthoc.txt).
+  (a) Blokada nie pamieta startu.  1S q 10 k 1: L - 1/2 w wychwycie wychyla sie do 4,8e-3 (K) / 1,4e-3 (P) przy t ~ 1000-3000 i osiada przy +2e-4
+      z obu startow (t 30000: K +1,95e-4, P +2,29e-4).  P - K: D_ev -0,077 / -0,078 / -0,074 ueV (Z / F=0 / F=1), L_k -3,7e-5, J_tot +2e-9; Ps P - K
+      0,000 ueV.  Polozenie L ~ 1/2 + 2e-4 i J - n (+6,3e-5 Z, +1,16e-4 F) to rownowaga blokady, nie warunek poczatkowy.
+  (b) J - n pod blokada jest tego rzedu co czlon precesji L dphi_S / 2 pi = +5,3e-5 (1S, L = 1/2) -- tylko zbieznosc rzedu, nie sprawdzone.
+  (c) Trzymanie N w P 1S wynika z q 100 (dryf L +1,15e-4, w P - K L dryfuje jeszcze -5,4e-5 przy q 10 do konca biegu).
+  (d) Wniosek 917 "reszta 1S = polozenie orbity" stoi, ale przyczyna 917/918a (start z gamma) dotyczy tylko orbity swobodnej: tam start Sommerfelda
+      zmniejsza delta_n 1S z +0,686 do +0,216 ueV.
+DECYZJA (wg preregu: s NIE przy a TAK -> start poprawny, reszta = L pod blokada).  Start Sommerfelda poprawia orbite swobodna (H918a TAK), granic
+  blokady prawie nie zmienia (-0,02 ueV); L 1S pod blokada osiada przy 1/2 + 2e-4 niezaleznie od startu, a J przy n + 6e-5 (Z) / n + 1,2e-4 (F).
+  Do autora: 919 -- skad rownowaga blokady (J, L) != (n, 1/2): warunek fazy psi / chi z precesja Sommerfelda (zegar CLOCK 3, Maslov MAS 1),
+  tylko druk faz na cykl; potem blokada / zegar z poprawka albo L5a.

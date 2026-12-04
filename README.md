@@ -12676,6 +12676,27 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Start orbity z momentem Sommerfelda: orbita swobodna trafia, blokada nie pamięta startu (audyt 918)
+
+Po 917 wiedziałem, że reszta stanu 1S pod blokadą to położenie orbity: moment orbitalny L stoi o około 2·10⁻⁴ nad ½.
+Zanim zaplanowałem nową siłę, przejrzałem start orbity w kodzie prototypu i znalazłem prostą przyczynę: prędkość w
+peryapsis jest keplerowska, ale pęd ustawiany relatywistycznie, p = γmv. Moment pędu Sommerfelda Σ x × p startuje więc
+od ½·γ, a nie od ½ — w 1S od 0,500185, w 2S od 0,500206. To dokładnie te liczby, które widać w pierwszych cyklach archiwum.
+
+W 918 dodałem przełącznik startu: p = mv, więc Σ x × p = ½ dokładnie (bez przełącznika wydruk jest bajtowo jak wcześniej).
+Orbita swobodna przy J = n trafia teraz w cel do +0,22 µeV w 1S i +0,17 µeV w 2S (było +0,69 i +0,26) — tę część
+przewidywania potwierdziłem. Ale pod blokadą prawie nic się nie zmieniło: 1S +0,92 µeV bez spinu i +1,19 µeV ze spinem,
+linia 1S–2S −8·10⁻⁸ od Parthey 2011, w granicy zerowego kroku −3,2·10⁻⁸ (bez spinu) i −5,7·10⁻⁸ (F = 0, F = 1).
+
+Dlaczego, pokazał przebieg w czasie. W trakcie wychwytu przez blokadę L wychyla się o 10⁻³ i więcej, a potem osiada przy
+½ + 2·10⁻⁴ — z obu startów. J osiada przy n + 6·10⁻⁵ bez spinu i n + 1,2·10⁻⁴ ze spinem, niezależnie od startu co do
+10⁻⁹. Różnica energii między startami to −0,08 µeV, w pozytonium zero. Blokada ma więc własny punkt równowagi
+(J, L) ≠ (n, ½); przesunięcie J jest tego samego rzędu co człon precesji orbity Sommerfelda (5·10⁻⁵).
+
+Dla modelu: błąd startu był prawdziwy, ale dotyczył tylko orbity swobodnej. Reszta stanu 1S i odchyłka linii pochodzą
+z warunku fazy samej blokady. Następny krok to wydruk faz ψ i χ na cykl i sprawdzenie, czy warunek blokady nie liczy
+precesji Sommerfelda; potem poprawka zegara albo kontakt stanów S (L5a). Dane: `audits/data/section-918/`.
+
 #### Reszta 1S pod blokadą to położenie orbity, nie energia: L osiada nad ½ (audyt 917)
 
 Po 916 cała odchyłka linii 1S–2S siedziała w jednym miejscu: stan 1S pod blokadą wychodził o około 1 µeV wyżej niż orbita

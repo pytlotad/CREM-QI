@@ -1,0 +1,101 @@
+=== H918b: kontrola K (PSTART 0) = archiwum 916 bajtowo ===
+  K_Q_H_Z_n1_L1_q10_k10: IDENT
+  K_F_H_F0_n1_L1_q10_k10: IDENT
+  K_F_H_F1_n1_L1_q10_k10: IDENT
+  K_P_P_pPs_n1_L1_q10_k10: IDENT
+  K_P_P_oPs_n1_L1_q10_k10: IDENT
+H918b: TAK (5 / 5)
+=== A: orbita swobodna przy J_tot = n, PSTART 1 ===
+  H Z   n1: J_tot - n +9.37e-06 (dryf +2.3e-06) L_start 0.499993583 L 0.500032401 D_ev -3.32808659e-05 delta_ev (R_ref(J, L)) +0.102 ueV, delta_n (R_ref(n, 1/2)) +0.216 ueV 
+  H Z   n2: J_tot - n +1.03e-05 (dryf +2.7e-06) L_start 0.499993622 L 0.499994439 D_ev -5.40272301e-06 delta_ev (R_ref(J, L)) +0.170 ueV, delta_n (R_ref(n, 1/2)) +0.170 ueV 
+  H F0  n1: J_tot - n +9.37e-06 (dryf +2.3e-06) L_start 0.499993583 L 0.500032401 D_ev -3.32808659e-05 delta_ev (R_ref(J, L)) +0.102 ueV, delta_n (R_ref(n, 1/2)) +0.216 ueV 
+  H F0  n2: J_tot - n +1.03e-05 (dryf +2.7e-06) L_start 0.499993622 L 0.499994439 D_ev -5.40272301e-06 delta_ev (R_ref(J, L)) +0.170 ueV, delta_n (R_ref(n, 1/2)) +0.170 ueV 
+  H F1  n1: J_tot - n +9.37e-06 (dryf +2.3e-06) L_start 0.499993583 L 0.500032401 D_ev -3.32808659e-05 delta_ev (R_ref(J, L)) +0.102 ueV, delta_n (R_ref(n, 1/2)) +0.216 ueV 
+  H F1  n2: J_tot - n +1.03e-05 (dryf +2.7e-06) L_start 0.499993622 L 0.499994439 D_ev -5.40272301e-06 delta_ev (R_ref(J, L)) +0.170 ueV, delta_n (R_ref(n, 1/2)) +0.170 ueV 
+  P pPs n1: J_tot - n +4.04e-03 (dryf +1.0e-03) L_start 0.500039884 L 0.500196070 D_ev -1.65351858e-05 delta_ev (R_ref(J, L)) +20.818 ueV, delta_n (R_ref(n, 1/2)) +25.823 ueV 
+  P pPs n2: J_tot - n +4.67e-03 (dryf +1.2e-03) L_start 0.500047585 L 0.500066072 D_ev -1.76403956e-06 delta_ev (R_ref(J, L)) +26.545 ueV, delta_n (R_ref(n, 1/2)) +27.044 ueV 
+  P oPs n1: J_tot - n +4.04e-03 (dryf +1.0e-03) L_start 0.500039884 L 0.500196070 D_ev -1.65351858e-05 delta_ev (R_ref(J, L)) +20.818 ueV, delta_n (R_ref(n, 1/2)) +25.823 ueV 
+  P oPs n2: J_tot - n +4.67e-03 (dryf +1.2e-03) L_start 0.500047585 L 0.500066072 D_ev -1.76403956e-06 delta_ev (R_ref(J, L)) +26.545 ueV, delta_n (R_ref(n, 1/2)) +27.044 ueV 
+=== H918c: |J_tot - n| <= 1e-4 w A (wodor 1S, 2S) ===
+  Z +9.4e-06 / +1.0e-05 T, F0 +9.4e-06 / +1.0e-05 T, F1 +9.4e-06 / +1.0e-05 T
+H918c: TAK   (Ps: pPs +4.0e-03 / +4.7e-03, oPs +4.0e-03 / +4.7e-03)
+=== H918p: L_start (pierwszy cykl) w A i P, |L_start - 1/2| <= 2e-5 (wodor 1S, 2S) ===
+  H Z  : 20 biegow, L_start - 1/2 od -6.42e-06 do +2.08e-04 N
+  H F0 : 20 biegow, L_start - 1/2 od -6.42e-06 do +2.08e-04 N
+  H F1 : 20 biegow, L_start - 1/2 od -6.42e-06 do +2.08e-04 N
+  P pPs: 20 biegow, L_start - 1/2 od +3.99e-05 do +9.95e-04 N
+  P oPs: 20 biegow, L_start - 1/2 od +3.99e-05 do +9.95e-04 N
+H918p: Z N, F0 N, F1 N -> NIE
+=== H918a: |delta_n(A)| <= 0,25 ueV w 1S i 2S (917: +0,686 / +0,260) ===
+  H Z  : 1S +0.216, 2S +0.170 ueV (delta_ev +0.102 / +0.170) T
+  H F0 : 1S +0.216, 2S +0.170 ueV (delta_ev +0.102 / +0.170) T
+  H F1 : 1S +0.216, 2S +0.170 ueV (delta_ev +0.102 / +0.170) T
+  P pPs: 1S +25.823, 2S +27.044 ueV (delta_ev +20.818 / +26.545) N
+  P oPs: 1S +25.823, 2S +27.044 ueV (delta_ev +20.818 / +26.545) N
+H918a: Z T, F0 T, F1 T -> TAK
+=== granice blokady (Eev): R0 po k przy q 10 / 30 / 100, R00, s^2 D00_ev - F_cl; L_k, J - n przy k srodkowym ===
+  P H Z   (1, 1/2): R0 -3.325948e-05 / -3.326089e-05 / -3.328340e-05 | R00 -3.32548392e-05 | s^2 D00_ev - F_cl +223.384 MHz = +0.924 ueV | L_k - 1/2 +2.07e-04 / +2.01e-04 / -4.31e-05 | J - n +6.3e-05 / +5.2e-05 / +1.3e-05 | trzymanie N
+  P H Z   (2, 1/2): R0 -5.401643e-06 / -5.410840e-06 / -5.408845e-06 | R00 -5.40469726e-06 | s^2 D00_ev - F_cl +28.069 MHz = +0.116 ueV | L_k - 1/2 +4.29e-04 / -1.04e-03 / -4.65e-03 | J - n +1.8e-05 / -2.9e-05 / -1.7e-04 | trzymanie T
+  P H F0  (1, 1/2): R0 -3.324960e-05 / -3.325096e-05 / -3.327356e-05 | R00 -3.32449295e-05 | s^2 D00_ev - F_cl +288.552 MHz = +1.193 ueV | L_k - 1/2 +2.60e-04 / +2.54e-04 / +9.62e-06 | J - n +1.2e-04 / +1.1e-04 / +6.7e-05 | trzymanie N
+  P H F0  (2, 1/2): R0 -5.400618e-06 / -5.409930e-06 / -5.407708e-06 | R00 -5.40375577e-06 | s^2 D00_ev - F_cl +34.261 MHz = +0.142 ueV | L_k - 1/2 +4.82e-04 / -9.83e-04 / -4.60e-03 | J - n +7.1e-05 / +2.5e-05 / -1.2e-04 | trzymanie T
+  P H F1  (1, 1/2): R0 -3.324957e-05 / -3.325084e-05 / -3.327346e-05 | R00 -3.32448672e-05 | s^2 D00_ev - F_cl +288.962 MHz = +1.195 ueV | L_k - 1/2 +2.60e-04 / +2.54e-04 / +9.94e-06 | J - n +1.2e-04 / +1.1e-04 / +6.7e-05 | trzymanie N
+  P H F1  (2, 1/2): R0 -5.400813e-06 / -5.410064e-06 / -5.407260e-06 | R00 -5.40406424e-06 | s^2 D00_ev - F_cl +32.232 MHz = +0.133 ueV | L_k - 1/2 +4.82e-04 / -9.83e-04 / -4.60e-03 | J - n +7.1e-05 / +2.5e-05 / -1.2e-04 | trzymanie T
+  P P pPs (1, 1/2): R0 -1.714920e-05 / -1.715591e-05 / -1.713814e-05 | R00 -1.71550774e-05 | s^2 D00_ev - F_cl +2,151.789 MHz = +8.899 ueV | L_k - 1/2 +3.07e-04 / +1.46e-04 / -4.39e-04 | J - n +2.9e-04 / +2.7e-04 / +2.0e-04 | trzymanie T
+  P P pPs (2, 1/2): R0 -2.374722e-06 / -2.375062e-06 / -2.322730e-06 | R00 -2.38653450e-06 | s^2 D00_ev - F_cl +2,440.358 MHz = +10.093 ueV | L_k - 1/2 -3.50e-04 / -2.76e-03 / -9.37e-03 | J - n +3.3e-04 / +2.4e-04 / -1.0e-05 | trzymanie N
+  P P oPs (1, 1/2): R0 -1.714182e-05 / -1.714853e-05 / -1.713069e-05 | R00 -1.71477215e-05 | s^2 D00_ev - F_cl +2,200.163 MHz = +9.099 ueV | L_k - 1/2 +3.86e-04 / +2.25e-04 / -3.59e-04 | J - n +3.7e-04 / +3.5e-04 / +2.8e-04 | trzymanie T
+  P P oPs (2, 1/2): R0 -2.374250e-06 / -2.374580e-06 / -2.322257e-06 | R00 -2.38605722e-06 | s^2 D00_ev - F_cl +2,443.496 MHz = +10.105 ueV | L_k - 1/2 -2.71e-04 / -2.68e-03 / -9.29e-03 | J - n +4.1e-04 / +3.2e-04 / +7.1e-05 | trzymanie N
+  C H Z   (1, 1/2): R0 -3.326325e-05 / -3.326922e-05 / -3.327371e-05 | R00 -3.32639343e-05 | s^2 D00_ev - F_cl +163.573 MHz = +0.676 ueV | L_k - 1/2 +1.70e-04 / +8.49e-05 / -2.02e-04 | J - n +6.3e-05 / +5.1e-05 / +1.3e-05 | trzymanie T
+  C H F0  (1, 1/2): R0 -3.325328e-05 / -3.325925e-05 / -3.326415e-05 | R00 -3.32538779e-05 | s^2 D00_ev - F_cl +229.706 MHz = +0.950 ueV | L_k - 1/2 +2.23e-04 / +1.38e-04 / -1.49e-04 | J - n +1.2e-04 / +1.0e-04 / +6.6e-05 | trzymanie T
+  C H F1  (1, 1/2): R0 -3.325318e-05 / -3.325929e-05 / -3.326383e-05 | R00 -3.32538991e-05 | s^2 D00_ev - F_cl +229.566 MHz = +0.949 ueV | L_k - 1/2 +2.23e-04 / +1.38e-04 / -1.49e-04 | J - n +1.2e-04 / +1.0e-04 / +6.6e-05 | trzymanie T
+  C P pPs (1, 1/2): R0 -1.716858e-05 / -1.717361e-05 / -1.714715e-05 | R00 -1.71759261e-05 | s^2 D00_ev - F_cl +2,014.683 MHz = +8.332 ueV | L_k - 1/2 +1.46e-04 / -2.81e-05 / -6.18e-04 | J - n +1.1e-04 / +9.2e-05 / +1.7e-05 | trzymanie T
+  C P oPs (1, 1/2): R0 -1.716119e-05 / -1.716621e-05 / -1.713968e-05 | R00 -1.71685538e-05 | s^2 D00_ev - F_cl +2,063.165 MHz = +8.533 ueV | L_k - 1/2 +2.26e-04 / +5.17e-05 / -5.38e-04 | J - n +1.9e-04 / +1.7e-04 / +9.6e-05 | trzymanie T
+=== H918s (GLOWNA S): |s^2 D00_ev - F_cl| <= 0,3 ueV w 1S i 2S przy H (916: 1S +0,95 / +1,22 / +1,22, 2S +0,13 / +0,17 / +0,17) ===
+  H Z  : 1S +0.924, 2S +0.116 ueV N
+  H F0 : 1S +1.193, 2S +0.142 ueV N
+  H F1 : 1S +1.195, 2S +0.133 ueV N
+  P pPs: 1S +8.899, 2S +10.093 ueV N
+  P oPs: 1S +9.099, 2S +10.105 ueV N
+H918s: Z N, F0 N, F1 N -> NIE
+=== H918l (GLOWNA L): linia 1S-2S z granic przy H, |nu / nu_pom - 1| <= 1e-8; RAPORT: 1S przy H -> 0 (2 C - P), 2S przy H ===
+  H Z   1S H    : 2,466,061,214.720 MHz = 121.567322 nm = 10.19880970 eV; wobec pomiaru -198.467 MHz = -8.048e-08 = -0.821 ueV N
+  H Z   1S H/2  : 2,466,061,274.531 MHz = 121.567319 nm = 10.19880995 eV; wobec pomiaru -138.656 MHz = -5.623e-08 = -0.573 ueV
+  H Z   1S H->0 : 2,466,061,334.342 MHz = 121.567316 nm = 10.19881020 eV; wobec pomiaru -78.845 MHz = -3.197e-08 = -0.326 ueV
+  H F0  1S H    : 2,466,062,087.937 MHz = 121.567279 nm = 10.19881332 eV; wobec pomiaru -257.387 MHz = -1.044e-07 = -1.064 ueV N
+  H F0  1S H/2  : 2,466,062,146.783 MHz = 121.567276 nm = 10.19881356 eV; wobec pomiaru -198.541 MHz = -8.051e-08 = -0.821 ueV
+  H F0  1S H->0 : 2,466,062,205.629 MHz = 121.567273 nm = 10.19881380 eV; wobec pomiaru -139.695 MHz = -5.665e-08 = -0.578 ueV
+  H F1  1S H    : 2,466,060,842.573 MHz = 121.567340 nm = 10.19880817 eV; wobec pomiaru -259.902 MHz = -1.054e-07 = -1.075 ueV N
+  H F1  1S H/2  : 2,466,060,901.969 MHz = 121.567338 nm = 10.19880841 eV; wobec pomiaru -200.506 MHz = -8.131e-08 = -0.829 ueV
+  H F1  1S H->0 : 2,466,060,961.365 MHz = 121.567335 nm = 10.19880866 eV; wobec pomiaru -141.110 MHz = -5.722e-08 = -0.584 ueV
+  P pPs 1S H    : 1,233,785,475.142 MHz = 242.985887 nm = 5.10252673 eV
+  P pPs 1S H/2  : 1,233,785,612.247 MHz = 242.985860 nm = 5.10252730 eV
+  P pPs 1S H->0 : 1,233,785,749.353 MHz = 242.985833 nm = 5.10252787 eV
+  P oPs 1S H    : 1,233,607,471.414 MHz = 243.020949 nm = 5.10179057 eV; wobec pomiaru +255.014 MHz = +2.067e-07 = +1.055 ueV
+  P oPs 1S H/2  : 1,233,607,608.412 MHz = 243.020922 nm = 5.10179114 eV; wobec pomiaru +392.012 MHz = +3.178e-07 = +1.621 ueV
+  P oPs 1S H->0 : 1,233,607,745.410 MHz = 243.020895 nm = 5.10179170 eV; wobec pomiaru +529.010 MHz = +4.288e-07 = +2.188 ueV
+H918l: Z N, F0 N, F1 N -> NIE
+=== H918f: F=1 - F=0 przy H -1,245.363 MHz = -5.1504 ueV (pomiar -1 242,85); przy H -> 0 -1,244.264 MHz N
+H918f: NIE
+  Ps o-Ps - p-Ps przy H: -178,003.728 MHz
+=== H918n: |(s^2 D00_ev - F_cl)(1S, C H/2) - (1S, P H)| <= 0,1 ueV ===
+  H Z  : H +0.924, H/2 +0.676, roznica -0.247 ueV N | H -> 0 +0.429 ueV
+  H F0 : H +1.193, H/2 +0.950, roznica -0.243 ueV N | H -> 0 +0.707 ueV
+  H F1 : H +1.195, H/2 +0.949, roznica -0.246 ueV N | H -> 0 +0.704 ueV
+  P pPs: H +8.899, H/2 +8.332, roznica -0.567 ueV N | H -> 0 +7.765 ueV
+  P oPs: H +9.099, H/2 +8.533, roznica -0.567 ueV N | H -> 0 +7.966 ueV
+H918n: Z N, F0 N, F1 N -> NIE
+=== RAPORT: rozklad granic (po kappa -> 0) na polozenie [R_ref(J, L) - R_ref(n, 1/2)] i energie [D - R_ref(J, L)], q -> 0 liniowo [ueV] ===
+  P H Z   (1, 1/2): polozenie q 10/30/100 +0.687 / +0.680 / -0.078 (q->0 +0.855) | energia +0.111 / +0.080 / +0.226 (q->0 +0.069)
+  P H Z   (2, 1/2): polozenie q 10/30/100 +0.087 / -0.355 / -1.686 (q->0 +0.259) | energia +0.113 / +0.304 / +1.690 (q->0 -0.143)
+  P H F0  (1, 1/2): polozenie q 10/30/100 +0.957 / +0.950 / +0.190 (q->0 +1.125) | energia +0.110 / +0.080 / +0.225 (q->0 +0.069)
+  P H F0  (2, 1/2): polozenie q 10/30/100 +0.117 / -0.325 / -1.656 (q->0 +0.289) | energia +0.111 / +0.298 / +1.690 (q->0 -0.148)
+  P H F1  (1, 1/2): polozenie q 10/30/100 +0.959 / +0.951 / +0.192 (q->0 +1.127) | energia +0.109 / +0.082 / +0.226 (q->0 +0.069)
+  P H F1  (2, 1/2): polozenie q 10/30/100 +0.117 / -0.324 / -1.656 (q->0 +0.290) | energia +0.105 / +0.295 / +1.702 (q->0 -0.156)
+  P P pPs (1, 1/2): polozenie q 10/30/100 +1.605 / +1.365 / +0.439 (q->0 +1.744) | energia +7.509 / +7.567 / +8.976 (q->0 +7.210)
+  P P pPs (2, 1/2): polozenie q 10/30/100 +0.128 / -0.275 / -1.530 (q->0 +0.294) | energia +10.298 / +10.692 / +13.371 (q->0 +9.810)
+  P P oPs (1, 1/2): polozenie q 10/30/100 +1.813 / +1.573 / +0.647 (q->0 +1.952) | energia +7.503 / +7.560 / +8.971 (q->0 +7.203)
+  P P oPs (2, 1/2): polozenie q 10/30/100 +0.150 / -0.253 / -1.507 (q->0 +0.317) | energia +10.289 / +10.683 / +13.360 (q->0 +9.801)
+  C H Z   (1, 1/2): polozenie q 10/30/100 +0.585 / +0.350 / -0.554 (q->0 +0.721) | energia +0.111 / +0.183 / +0.965 (q->0 -0.044)
+  C H F0  (1, 1/2): polozenie q 10/30/100 +0.854 / +0.619 / -0.285 (q->0 +0.990) | energia +0.112 / +0.185 / +0.955 (q->0 -0.040)
+  C H F1  (1, 1/2): polozenie q 10/30/100 +0.856 / +0.621 / -0.283 (q->0 +0.992) | energia +0.113 / +0.182 / +0.963 (q->0 -0.042)
+  C P pPs (1, 1/2): polozenie q 10/30/100 +0.520 / +0.260 / -0.678 (q->0 +0.657) | energia +8.067 / +8.190 / +9.848 (q->0 +7.730)
+  C P oPs (1, 1/2): polozenie q 10/30/100 +0.730 / +0.470 / -0.468 (q->0 +0.866) | energia +8.058 / +8.182 / +9.842 (q->0 +7.722)

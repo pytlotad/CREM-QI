@@ -12676,6 +12676,25 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Zegary ψ i χ to nie siły elektromagnetyczne: χ pcha radialnie, a spin w J to energia spin–orbita (audyt 921)
+
+Po 920 reszta stanu 1S siedzi w zegarze radialnym χ. Zanim go poprawię, chciałem wiedzieć, czy χ i ψ nie są po prostu
+przebraną częścią oddziaływania elektromagnetycznego — ψ częścią kulombowską, χ magnetyczną (z momentem orbitalnym i
+spinem). W 921 program tylko wypisuje, nic nie zmienia w ruchu: dla każdej siły osobno pracę, moment i pchnięcie
+radialne w jednym obiegu. Siłę spin–orbita liczę tylko do wydruku. Bez nowych kolumn wynik jest bajtowo ten sam co w 920.
+
+Odpowiedź jest jednoznaczna: nie. W stanie 1S wodoru moment χ znosi moment ψ, a moment magnetyczny pola jest od nich
+10 000 do miliona razy mniejszy, elektryczny około 70 razy. χ nie wykonuje pracy, ale pcha cząstki na zewnątrz — i to
+pchnięcie rośnie dokładnie proporcjonalnie do siły χ, tak samo w wodorze i w pozytonium. Jest 60–600 razy większe od
+magnetycznego i 3–30 razy mniejsze od spin–orbita; wodór bez spinu ma to samo przesunięcie χ co ze spinem. Wszystkie trzy
+reguły porównania (moment magnetyczny, moment elektryczny, pchnięcie radialne) wyszły NIE, zgodnie z przewidywaniem.
+
+Jedna rzecz wyszła czysto: faza spinu, która w kanałach F = 0 i F = 1 podnosiła J o 5,3·10⁻⁵, jest dokładnie energią
+spin–orbita zebraną w obiegu (zgodność do 4·10⁻⁴; w o-Ps do 1,4·10⁻⁴). To nie błąd zegara, tylko fizyka. Dla modelu:
+przesunięcie zegara χ jest jego własną cechą — stałym pchnięciem radialnym — a nie śladem siły elektromagnetycznej. Następny
+krok to poprawka samego χ (zwrot średniego pchnięcia radialnego, tak jak wcześniej zwrot strat promieniowania) albo
+granica silnego χ zamiast słabego. Dane: `audits/data/section-921/`.
+
 #### Zegar ψ z poprawką precesji: J trafia w n, L zostaje nad ½ przez zegar χ (audyt 920)
 
 919 pokazał, że blokada trzyma fazę źródła na pełny obrót kątowy 2π, a orbita precesuje, więc w jednym cyklu radialnym

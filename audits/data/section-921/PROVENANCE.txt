@@ -1,0 +1,11 @@
+AUDYT 921 -- PROVENANCE
+Drzewo bazowe: 940cf903 (audyt 920).  Silnik nietkniety.  Program local921.cpp = ../section-920/local920.cpp + FEM (tylko druk; FEM 1: praca / moment /
+  impuls radialny na cykl per skladnik sily E, B, XRET, LL, SAVG, psi, chi, spin-orbita (tylko druk), muL, h_so, L i K w chwili zdarzenia; FEM 0 ->
+  wydruk jak local920, kontrola K 5 / 5 bajtowo jak archiwum 920), EEV 1, PSTART 1, PHD 1, PCOR 1 (P) / 0 (K), D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1.
+Pliki: prereg921.txt (2026-12-05 08:58, UZUPELNIENIE 1), local921.cpp, runs/jobs921.py (25 biegow: K 5 = linie K 920 + FEM=0, P 20 = linie P 920
+  1S k 1 q 10 / 30 / 100 i 2S k 4 q 10 + FEM=1; z ../section-920/runs/jobs920.py), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C),
+  ana921.py (reguly, pisany przed wynikami; H921b wobec ../section-920/runs/runs920.tar.xz), ana921_posthoc.py (po wynikach: faza spinu wobec h_so,
+  skalowanie z q, ranking momentow).
+Biegi: build 09:00:52 - ALLDONE 10:56:17, wyniki w runs/runs921.tar.xz (out/runs, 20 MB); analiza out/ana921.txt, out/ana921_posthoc.txt, log out/runs921.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s921 (usuniete).
+Pomiary (linie z 920): Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

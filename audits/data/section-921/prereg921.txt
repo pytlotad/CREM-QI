@@ -1,0 +1,76 @@
+AUDYT 921 -- ZEGARY PSI / CHI WOBEC SIL EM I MOMENTOW (TYLKO DRUK): PRACA, MOMENT I IMPULS RADIALNY NA CYKL PER SKLADNIK SILY
+(PROGRAM local921.cpp = ../section-920/local920.cpp + PRZELACZNIK FEM (tylko druk); D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1, EEV 1, PSTART 1, PHD 1,
+PCOR 1; SILNIK NIETKNIETY).
+PREREG 2026-12-05 08:58 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 921" (po propozycji: "porownanie chi i psi z silami EM
+i silami momentow (tylko druk)"; psi jako czesc kulombowska, chi jako czesc magnetyczna; sila EM zalezy tez od momentow magnetycznych i orbitalnych).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 919 / 920: moment chi = -moment psi co do 0,1-1 % (Nps 1S k 1 +2,29 / +1,92 / +0,49e-6 przy q 10 / 30 / 100), N_LL = -N_ret; Nps ~ kappa
+    (k 0,5 / 1 / 2: +1,15 / +2,29 / +4,56e-6 przy q 10).  Fazy pol: thps -0,098, thch +0,13 rad (q 10), thch rosnie z kappa (+0,122 / +0,130 / +0,146).
+  - 920: zegar psi z PCOR trzyma J_p - n <= 1,5e-5; reszta 1S = polozenie L przy Jr = 1/2 + x_chi, x_chi -1,27 / -1,35 / -1,51e-4 (k 0,5 / 1 / 2,
+    q 10), -1,0e-4 (q 30), -2,6e-5 (q 100); w F faza spinu w J_tot +5,7..6,8e-5.  Linia Z przy H -6,31e-8, przy H -> 0 -1,54e-8 od Parthey 2011.
+  - Z kodu (bez biegow): sily w pochodnej local920 sa rozdzielone: LW pole elektryczne E i magnetyczne (1/c) u x B obu czastek, XRET (zwrot
+    wzajemnego czlonu 1/c^3), LL (reakcja promieniowania), SAVG (zwrot Sa v_rel + Sc phi^), psi (KAPPA grad), chi (KAPR grad po CHIP).  Sila
+    spin-orbita SOF istnieje tylko w D3 1; tu liczona tylko do druku ze spinem wzdluz z: K_n = k1 MS1 + k2 MS2 (k_i jak 904), F_so = (3 L_n K_n / r^5) r
+    + (K_n / r^3) z x p_rel na czastke 2 (-F_so na 1), h_so = K_n L_n / r^3.  Z: MS = 0, wiec F_so = 0.
+  - Oszacowanie (bez biegow): czesc 1/c^2 (Darwin) jest zachowawcza i niezmiennicza wzgledem obrotow, wiec jej moment na zamknietej orbicie calkuje
+    sie do ~ 0 (do precesji); psi / chi skaluja sie z kappa, sily EM nie.  Stad przy jednym kappa zgodnosc momentow chi z magnetycznym bylaby
+    przypadkowa.
+KONSTRUKCJA.  local921.cpp = local920.cpp + FEM (domyslnie 0; FEM 0 -> wydruk identyczny z local920).  FEM 1 (tylko MODE 1; ruch nietkniety):
+  dla skladnikow c = E (elektryczny LW), B (magnetyczny LW), X (XRET), L (LL), S (zwrot SAVG / SRET), p (psi), c (chi po CHIP), o (spin-orbita,
+  tylko druk) w pochodnej liczone sa szybkosci: praca W = F_1 . u_1 + F_2 . u_2, moment N = x_1 x F_1 + x_2 x F_2 (wzgledem poczatku, jak L
+  w angmom), impuls radialny I = F_rel . n, F_rel = (M1 F_2 - M2 F_1) / MT; srednia RK4 jak npr, calka na cykl dzielona w chwili zdarzenia jak Aacc.
+  Do wiersza cyklu dochodza 28 kolumn: "WE NE IE WB NB IB WX NX IX WL NL IL WS NS IS Wp Np Ip Wc Nc Ic Wo No Io muL hso Lev Kev": 24 calki (%.5e),
+  srednie na cykl muL = (1 / 2c) (x_1 x u_1 - x_2 x u_2) (orbitalny moment magnetyczny, q1 = +1, q2 = -1) i h_so (%.6e), oraz L = Sum x x p i
+  K = Sum (gamma - 1) m c^2 w chwili zdarzenia (%.12e; wstecz o tfrac szybkoscia sumy momentow / prac skladnikow ruchu).  Naglowek "# 921 FEM 1".
+  K  kontrola pliku: FEM 0, 5 biegow K z 920 (1S, q 10, k 1, PCOR 0) -- bajtowo jak archiwum 920.
+  P  FEM 1, linie P 920 (PCOR 1, PHD 1, H 0,005, TEND 6e4): stan (1, 1/2) k 1 przy q 10 / 30 / 100 i stan (2, 1/2) k 4 przy q 10; 5 kanalow (20).
+BIEGI.  5 + 20 = 25.  Kolejnosc: K, P.  Archiwum: kolumny %.5e, by archiwum zostalo < 50 MB.
+DEFINICJE.  Srednie per bieg z ostatnich 20 % cykli.  N_X dla skladnika X = srednia calka momentu na cykl; analogicznie W_X, I_X.
+  Delta L = Lev_k - Lev_{k-1}, Delta K = Kev_k - Kev_{k-1}.  Pomiary (do linii) jak 920: Parthey 2011, Fee 1993 -- tu linie nie sa liczone (biegi
+  identyczne z 920, linia 920 obowiazuje).
+REGULY (osobno wodor Z, F = 0, F = 1; Ps p-Ps, o-Ps tylko raport).
+ H921b  plik: K 5 / 5 bajtowo jak archiwum 920, a P 20 / 20 po usunieciu 28 kolumn FEM bajtowo jak archiwum 920.  Przewidywanie: TAK.
+ H921c  domkniecie: w kazdym cyklu k >= 2 biegow P |Sum_X N_X - Delta L| <= 1e-3 max_X |N_X| i |Sum_X W_X - Delta K| <= 1e-3 max_X |W_X|
+        (X bez o).  Przewidywanie: TAK.
+ H921m (GLOWNA M)  moment chi znosi moment magnetyczny LW: |N_c + N_B| <= 0,1 |N_c| w 1S przy q 10 / 30 / 100.  Przewidywanie: NIE (N_c ~ kappa,
+        N_B nie; zob. oszacowanie), niepewne co do rzedu.
+ H921e  moment psi znosi moment elektryczny + XRET: |N_p + N_E + N_X| <= 0,1 |N_p| w 1S przy q 10 / 30 / 100.  Przewidywanie: NIE.
+ H921r  impuls radialny chi jest rzedu fizycznego skladnika: 0,5 <= |I_c / I_B| <= 2 (Z, F) lub 0,5 <= |I_c / I_o| <= 2 (tylko F) w 1S przy
+        q 10 / 30 / 100 (znak raportowany).  Przewidywanie: niepewne.
+ Raport bez reguly: wszystkie W_X, N_X, I_X per bieg; stosunki do N_c / N_p; muL i h_so (F) wobec fazy spinu w J_tot (+5,7..6,8e-5) i x_chi;
+  2S; Ps.  Skalowanie z q (q 10 / 30 / 100) obok x_chi z 920.
+DECYZJA.  m TAK -> chi pelni role magnetycznej czesci oddzialywania: poprawka zegara chi budowana z czlonu magnetycznego (922).  m NIE, r TAK ->
+  chi dziala radialnie na skale sily fizycznej, ale nie jako jej moment: poprawka zegara chi przez impuls radialny.  m NIE, r NIE -> x_chi to
+  wlasnosc samego zegara (nie sily EM): dalej inna granica q (q -> nieskonczonosc) albo poprawka chi bez analogii EM; do autora.
+LIMITS.  Spin w D3 0 stale wzdluz z (bez precesji wektora); F_so i h_so liczone z p_rel kinetycznego; moment wzgledem poczatku (srodek masy
+  dryfuje o ~ 0 przy LW); jedno kappa (k 1, 2S k 4) -- skalowanie z kappa tylko z archiwum 920 (Nps, x_chi).
+UJAWNIENIE.  local921.cpp, runs/jobs921.py, runs/all.sh, ana921.py pisane po tym preregu; drzewo 940cf903.
+
+UZUPELNIENIE 1 (2026-12-05 10:59; po biegach, analiza out/ana921.txt wg ana921.py pisanego przed wynikami; POST HOC out/ana921_posthoc.txt).
+CZASY.  25 biegow, build 09:00:52, ALLDONE 10:56:17 (1 h 55 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP.
+ODSTEPSTWA.  Brak.  Proba przed biegami (TEND 300, F=0 1S q 10): FEM 0 = local920 bajtowo, FEM 1 bez kolumn = local920 bajtowo, domkniecie
+  momentow 1e-12 / prac 5e-5 wzglednie.  Archiwum runs921.tar.xz 20 MB.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno; Ps p-Ps / o-Ps raport).
+  H921b  TAK (K 5 / 5 bajtowo jak archiwum 920, P 20 / 20 po usunieciu kolumn FEM).
+  H921c  TAK (max |Sum N - dL| / max |N_X| <= 6,3e-6, max |Sum W - dK| / max |W_X| <= 1,07e-4, wodor i Ps, 1S i 2S).
+  H921m  NIE (GLOWNA M; Z N, F0 N, F1 N).  Moment magnetyczny LW N_B 1S +6,6e-12 / -1,04e-10 / -1,38e-10 (q 10 / 30 / 100) wobec N_c -2,29 / -1,92 /
+         -0,50e-6: N_B / N_c ~ 1e-6..3e-4 (wszystkie trzy kanaly wodoru jednakowo).
+  H921e  NIE (Z N, F0 N, F1 N).  (N_E + N_X) / N_p 1S -1,1e-2 / +4,7e-3 / +0,11 (q 10 / 30 / 100); N_E -3,2e-8 / +1,9e-9 / +4,7e-8, N_X +6,7..7,1e-9.
+  H921r  NIE (Z N, F0 N, F1 N).  Impuls radialny chi I_c 1S +1,155e-4 / +3,50e-4 / +1,187e-3 na cykl; I_c / I_B -58 / -175 / -593; I_c / I_o (F)
+         +0,031 / +0,095 / +0,32 (I_o +3,67e-3 F=0, +3,70e-3 F=1; Z bez spinu I_o = 0, a x_chi jak w F).
+RAPORT.  Wodor 1S q 10: momenty |N| L 6,51e-6 = S (zwrot SAVG znosi LL), c 2,29e-6 = p (zegary znosza sie nawzajem), E 3,2e-8, X 6,7e-9, B 6,6e-12,
+  o 4e-13.  Praca: psi -2,6e-9 na cykl, chi ~ 1e-24 (CHIP: bez mocy), LL -7,15e-5 = -S.  muL 1S -1,8242e-3 (wodor), 0 (Ps, rowne masy);
+  h_so 1S F=0 +5,3188e-5, F=1 +5,3511e-5, o-Ps +3,993e-5; 2S F=0 +6,64e-6, F=1 +6,68e-6, o-Ps +4,99e-6.  Ps 1S q 10: S = X = L 3,25e-6, E 3,18e-6
+  (N_E ~ -N_X), p 1,46e-6, c 1,40e-6 (zegary o znaku przeciwnym niz w wodorze), B 1,0e-10.  2S wodor: N_c -4,05e-5 (k 4), N_B -6,4e-11.
+  Linie: biegi P = biegi 920 (H921b), linia 920 obowiazuje (Z przy H -6,31e-8, przy H -> 0 -1,54e-8 od Parthey 2011; o-Ps +2,29e-7 od Fee 1993).
+POST HOC (po wynikach, nie reguly; out/ana921_posthoc.txt).
+  (a) Faza spinu w J_tot (MS1 Phi1 + MS2 Phi2) / 2 pi = <h_so> T_cyklu / 2 pi do -4,0e-4 wzglednie (wodor F=0 / F=1, 1S i 2S), -1,4e-4 (o-Ps):
+      nadwyzka J_tot - J_p ~ +5,3e-5 w kanalach F to dokladnie dzialanie oddzialywania spin-orbita na cykl (Thomas-BMT), nie blad zegara.
+  (b) I_c / q stale: 1,155 / 1,168 / 1,187e-5 (wodor), 1,186 / 1,190 / 1,185e-5 (Ps) -- chi daje na cykl staly impuls radialny na zewnatrz
+      proporcjonalny do KAPR, prawie niezalezny od ukladu; x_chi q nie jest stale (-1,35 / -3,08 / -2,63e-3), wiec x_chi nie skaluje sie jak 1 / q.
+      N_c / q maleje (-2,29e-7 / -6,4e-8 / -5,0e-9).
+  (c) Zegary psi / chi nie sa odpowiednikami sil EM: w wodorze ich momenty sa ~ 70 x wieksze od elektrycznego LW i ~ 1e5..1e6 x od magnetycznego,
+      a znosza sie wzajemnie; chi nie wykonuje pracy, a jego impuls radialny jest 60..600 x wiekszy od magnetycznego i 3..30 x mniejszy od spin-orbita.
+DECYZJA (wg preregu: m NIE, r NIE -> x_chi to wlasnosc samego zegara, nie sily EM).  Kandydat 922 (do autora): poprawka chi bez analogii EM --
+  zwrot sredniego impulsu radialnego chi na cykl (jak zwrot SAVG dla LL: chi bez mocy i bez sredniej skladowej radialnej) albo granica
+  q -> nieskonczonosc zamiast q -> 0.

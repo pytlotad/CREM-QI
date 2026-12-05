@@ -126,3 +126,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 917 | reszta 1S pod blokadą = L orbity ~2·10⁻⁴ ponad ½ (energia na orbicie do 0,1 µeV); linia 1S–2S przy H → 0 −3·10⁻⁸ od pomiaru |
 | (pole lokalne) | 918 | start Sommerfelda poprawia orbitę swobodną (+0,22 µeV), nie blokadę; reszta 1S = równowaga blokady (J, L) ≠ (n, ½) |
 | (pole lokalne) | 919 | ψ liczy obrót kątowy, χ cykl radialny; ich momenty znoszą się — stąd (J, L) ≠ (n, ½); następnie zegar ψ z poprawką precesji |
+| (pole lokalne) | 920 | zegar ψ z precesją trzyma J = n; L nad ½ niesie zegar χ (Jr < ½); linia H → 0 −1,5·10⁻⁸ |

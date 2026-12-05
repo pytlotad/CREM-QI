@@ -1,0 +1,12 @@
+AUDYT 920 -- PROVENANCE
+Drzewo bazowe: 375e5a35 (audyt 919).  Silnik nietkniety.  Program local920.cpp = ../section-919/local919.cpp + PCOR (PCOR 1: do szybkosci fazy zrodla psi
+  dochodzi Pc (p_rel . n)(v_rel . n), Pc = precesja poprzedniego cyklu; PCOR 0 -> wydruk jak local919, kontrola K 5 / 5 bajtowo jak archiwum 919),
+  EEV 1, PSTART 1, PHD 1, D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1.  K: 919 1S q 10 k 1 (PCOR 0); P: linie P 918 + PHD=1 PCOR=1 (H 0,005, TEND 6e4);
+  C: linie C 918 (H 0,0025) + PHD=1 PCOR=1.
+Pliki: prereg920.txt (2026-12-04 15:53, UZUPELNIENIE 1), local920.cpp, runs/jobs920.py (140 biegow: K 5, P 90, C 45; z jobs918.py / jobs919.py),
+  runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana920.py (reguly, pisany przed wynikami; miary z ../section-911/ana911.py z kolumna
+  Eev, skladniki silnika ../section-912/out/p912_*.txt, K i momenty 919 z ../section-919/runs/runs919.tar.xz), ana920_posthoc.py (po wynikach:
+  920 wobec 919, skalowanie z kappa).
+Biegi: build 15:57:20 - ALLDONE 05:25:10, wyniki w runs/runs920.tar.xz (out/runs); analiza out/ana920.txt, out/ana920_posthoc.txt, log out/runs920.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s920 (usuniete).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

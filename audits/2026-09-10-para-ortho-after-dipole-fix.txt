@@ -14300,3 +14300,14 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      Ps znaki odwrotne.
 919d. DECYZJA.  Rownowaga (J, L) != (n, 1/2) = przeciaganie psi (obrot katowy) i chi (cykl radialny) rozsunietych precesja.  Do autora: 920 -- zegar
      psi z poprawka precesji (dphi_s / 2 pi = n + L p na cykl radialny, cel J = n) + granice k, q.
+920. Zegar psi z poprawka precesji (data audits/data/section-920/; local920 = local919 + PCOR: dphi_s += p_{k-1} (p_r . n)(v_r . n); K kontrola PCOR 0 (5),
+     P blokada 1S / 2S przy H (90), C 1S przy H/2 (45); 140 biegow).  Polecenie autora: "Zrobmy 920".
+     WERDYKTY.  H920b TAK (5 / 5); H920c TAK (6,2e-10); H920j TAK (GLOWNA J: J_p - n 1S +3,2e-6..+1,47e-5); H920l NIE (L - 1/2 do +1,75e-4 Z / +2,3e-4 F);
+     H920t NIE (Nps jak 919); H920s NIE (GLOWNA S: 1S +0,652 / +0,923 / +0,925, 2S +0,021 / +0,057 / +0,047 ueV); H920L NIE (GLOWNA L); H920f NIE
+     (-1 245,640 MHz); H920n NIE (H/2 -0,24 ueV; H -> 0 Z +0,165, F +0,429 / +0,438).
+920b. LINIE.  Przy H: Z 2 466 061 257,646 MHz = 121,567320 nm = 10,19880988 eV, -6,31e-8 od Parthey 2011; F=0 -8,62e-8, F=1 -8,73e-8.  1S przy H -> 0:
+     Z 2 466 061 375,178 MHz = 121,567314 nm = 10,19881037 eV, -1,54e-8; F -3,78e-8 / -3,96e-8.  o-Ps przy H +2,29e-7, H -> 0 +4,51e-7 od Fee 1993.
+920c. POST HOC.  Poprawka przesuwa orbite tylko wzdluz L przy stalym Jr (fazy, p, momenty <= 1e-3; J, L -(n - L) p); J_p - n = y_psi.  Nps ∝ kappa,
+     L - 1/2 zostaje przy kappa -> 0: Jr = 1/2 + x_chi (x_chi -1,3e-4 / -1,0e-4 / -2,6e-5 przy q 10 / 30 / 100); granica q -> 0 to wzmacnia.
+920d. DECYZJA.  J = n spelnione; reszta 1S = odchylka zegara chi (+ faza spinu w J_tot w F).  Do autora: 921 -- porownanie psi / chi z silami EM
+     i momentami (tylko druk), zrodlo x_chi; potem poprawka zegara chi albo inna granica q.

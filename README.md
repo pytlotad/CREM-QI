@@ -12676,6 +12676,26 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Zegar ψ z poprawką precesji: J trafia w n, L zostaje nad ½ przez zegar χ (audyt 920)
+
+919 pokazał, że blokada trzyma fazę źródła na pełny obrót kątowy 2π, a orbita precesuje, więc w jednym cyklu radialnym
+zbiera fazę ze „za dużego” kąta. W 920 poprawiłem zegar ψ: część radialna akcji jest mnożona przez 1 + p (precesja
+zmierzona w poprzednim cyklu), tak że faza na obrót kątowy wynosi dokładnie 2π(Jr + L) = 2πJ. Bez przełącznika program
+daje bajtowo to samo co wcześniej.
+
+J trafiło w cel: J − n w stanie 1S spadło z +6·10⁻⁵ do +1,4·10⁻⁵ (przy silnym χ +3·10⁻⁶), we wszystkich trzech kanałach
+wodoru — główną regułę J potwierdziłem. Ale wszystko inne w blokadzie zostało bez zmian co do 10⁻³: fazy pól, precesja,
+momenty ψ i χ. Orbita przesunęła się tylko wzdłuż L, przy tym samym Jr; L spadło o 5·10⁻⁵, ale dalej stoi o 1,6·10⁻⁴
+nad ½. Stan 1S przy kroku H: +0,65 µeV bez spinu (było +0,92), +0,92 µeV ze spinem; linia 1S–2S −6,3·10⁻⁸ od Parthey
+2011, w granicy zerowego kroku −1,5·10⁻⁸ (było −3,2·10⁻⁸), dla F = 0 i F = 1 −3,8 i −4,0·10⁻⁸. Szacunek z 919
+(+180 MHz) był za duży, bo zakładał, że L wróci do ½; linia przesunęła się o +43 MHz.
+
+Po fakcie widać, kto trzyma L: moment ψ rośnie proporcjonalnie do siły ψ i znika w granicy κ → 0, a przesunięcie L nie.
+Niesie je zegar radialny χ, który trzyma Jr poniżej ½ — o 1,3·10⁻⁴ przy słabym χ, o 2,6·10⁻⁵ przy silnym. Granica q → 0,
+którą liczę, ten błąd wzmacnia. Dla modelu: warunek J = n jest spełniony; reszta stanu 1S to odchyłka zegara χ (a w kanałach
+ze spinem faza spinu w J). Następny krok to porównanie ψ i χ z siłami elektromagnetycznymi i momentami (tylko wydruk),
+żeby zrozumieć, czym jest odchyłka χ, zanim ją poprawię. Dane: `audits/data/section-920/`.
+
 #### Dwa zegary blokady liczą różne cykle: ψ na obrót kątowy, χ na cykl radialny (audyt 919)
 
 Po 918 wiedziałem, że pod blokadą stan 1S osiada przy J = n + 6·10⁻⁵ i L = ½ + 2·10⁻⁴ niezależnie od startu. Pytanie

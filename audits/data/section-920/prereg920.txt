@@ -1,0 +1,83 @@
+AUDYT 920 -- ZEGAR PSI Z POPRAWKA PRECESJI SOMMERFELDA (CEL J = n POD BLOKADA); GRANICE BLOKADY 1S / 2S I LINIA 1S-2S
+(PROGRAM local920.cpp = ../section-919/local919.cpp + PRZELACZNIK PCOR; D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1, EEV 1, PSTART 1, PHD 1; SILNIK NIETKNIETY).
+PREREG 2026-12-04 15:53 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 920".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 919: psi trzyma faze zrodla na obrot katowy 2 pi (y_psi = dphi_s / 2 pi / (1 + p) - n <= 1,5e-5 w 1S), chi nie trzyma fazy radialnej
+    (x_chi -1,5e-4..-2,6e-5); moment chi = -moment psi co do 0,1-1 %; w Z tozsamosc J - n = x_psi - L p (1e-11).  Polozenie (J, L) niesie w 1S
+    Z +0,74 / +0,70 / -0,10 ueV (q 10 / 30 / 100), F +1,01 / +0,97 / +0,17 ueV (szacunek R_ref).  918 przy H: 1S +0,92 (Z) / +1,19 / +1,20 (F),
+    2S +0,12 / +0,14 / +0,13 ueV; linia Z -8,05e-8 od Parthey 2011.
+  - Z kodu (bez biegow): dla ruchu wzglednego (P_cm = 0) Sum p.v = (p_r . n)(v_r . n) + czesc katowa; calka czesci radialnej na cykl = 2 pi Jr
+    (to samo wyrazenie co zegar chi RCLK 1 i kolumna Jr), czesci katowej = 2 pi L (1 + p).  Stad A = Jr + L (1 + p) (+ CANON), J = A - L p.
+    Obecny zegar na obrot katowy: (Jr + L (1 + p)) / (1 + p) = n, czyli J = n + (n - L) p - p Jr ... > n.
+KONSTRUKCJA.  local920.cpp = local919.cpp + PCOR (domyslnie 0; PCOR 0 -> wydruk identyczny z local919).  PCOR 1: do szybkosci fazy zrodla psi
+  dochodzi czlon Pc (p_rel . n)(v_rel . n), gdzie Pc = p_{k-1} = (|dtheta| - 2 pi) / 2 pi z poprzedniego cyklu (stale w cyklu; w cyklu 0 Pc = 0).
+  Wtedy faza zrodla na cykl radialny = 2 pi [Jr (1 + p) + L (1 + p)] (+ CANON, - spin), a na obrot katowy 2 pi (Jr + L) = 2 pi J: blokada
+  trzymajaca faze na obrot katowy (919) trzyma J_p = n.  Kolumny A, J_tot bez zmian definicji (calka Sum p.v); kolumna dps (PHD) zawiera czlon.
+  Naglowek "# 920 PCOR 1" tylko przy PCOR != 0.  Ruch (sily, pola chi, LL, SAVG, XRET) bez zmian w kodzie; zmienia sie tylko zrodlo psi.
+  Parametry wspolne jak 918 P / C + PHD=1.
+  K  kontrola pliku: PCOR 0, PHD 1, 5 biegow 919 (1S, q 10, k 1) -- bajtowo jak archiwum 919.
+  P  PCOR 1, H 0,005, TEND 6e4: stan (1, 1/2) k 0,5 / 1 / 2, stan (2, 1/2) k 2 / 4 / 8; q 10 / 30 / 100; 5 kanalow (90); linie P 918 + PHD=1 PCOR=1.
+  C  PCOR 1, H 0,0025, TEND 6e4: stan (1, 1/2), k 0,5 / 1 / 2, q 10 / 30 / 100; 5 kanalow (45); linie C 918 + PHD=1 PCOR=1.
+BIEGI.  5 + 90 + 45 = 140.  Kolejnosc: K, P, C.
+DEFINICJE.  Miary i granice jak ana918 (D_ev z kolumny Eev, R0 po k liniowo, R00 liniowo q -> 0, trzymanie jak 911, s^2 D00_ev - F_cl, linia
+  0,75 B + (s^2 D00 + I)(2S) - (s^2 D00 + I)(1S), skladniki silnika ../section-912/out/p912_*.txt).  J_p = J_tot - (MS1 Phi1 + MS2 Phi2) / 2 pi.
+  Srednie per bieg z ostatnich 20 % cykli.  x_psi, y_psi, x_chi, thps, thch, Nps, Nch jak 919.
+  Pomiary: Parthey 2011 (srodek 2 466 061 413,187 MHz; F=1 2 466 061 102,475; F=0 2 466 062 345,324), F=1 - F=0 -1 242,85 MHz; Fee 1993 o-Ps.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps p-Ps, o-Ps tylko raport).
+ H920b  kontrola K: 5 / 5 bajtowo jak archiwum 919.  Przewidywanie: TAK.
+ H920c  zegar: w kazdym cyklu k >= 2 biegow P |dps - (A - spin) - p_{k-1} Jr_k| <= 1e-9 (wodor 1S i 2S).  Przewidywanie: TAK.
+ H920j (GLOWNA J)  |J_p - n| <= 2e-5 w 1S we wszystkich 9 biegach P (919: +1,3..+6,9e-5).  Przewidywanie: TAK.
+ H920l  |L - 1/2| <= 5e-5 w 1S we wszystkich 9 biegach P (918: do +2,4e-4).  Przewidywanie: TAK (chi Jr = 1/2 i J = n daja L = 1/2), niepewne.
+ H920t  momenty: |Nps| <= 0,2 |Nps(919)| w 1S k 1 przy q 10 / 30 / 100 (919: +2,29 / +1,92 / +0,49e-6).  Przewidywanie: TAK.
+ H920s (GLOWNA S)  granice blokady przy H: |s^2 D00_ev - F_cl| <= 0,3 ueV w 1S i 2S.  Przewidywanie: Z TAK, F niepewne (spin w J_tot ~ +5e-5).
+ H920L (GLOWNA L)  linia 1S-2S z granic przy H: |nu / nu_pom - 1| <= 1e-8 (Z wobec srodka, F=0 / F=1 wobec skladowych).  Przewidywanie: niepewne.
+ H920f  F=1 - F=0 linii w 1 MHz od -1 242,85.  Przewidywanie: TAK.
+ H920n  krok: |delta 1S (C, H/2) - delta 1S (P, H)| <= 0,1 ueV.  Przewidywanie: niepewne (918 -0,25 ueV).
+ Raport bez reguly: y_psi, x_chi, thps, thch, Nps, Nch per bieg; J_tot - n (F); linia 1S przy H -> 0; rozklad granic na polozenie (J, L) i energie
+  wobec R_ref(J, L); 2S; Ps wszystko (linie p-Ps, o-Ps wobec Fee 1993).
+DECYZJA.  j TAK, s TAK, L TAK -> L3 zamkniety na poziomie 1e-8: PCOR do programu bazowego, dalej L5a.  j TAK, s / L NIE -> rozklad reszty
+  (polozenie vs energia) do autora.  j NIE -> blokada nie trzyma fazy na obrot katowy po zmianie zrodla (919 nie przenosi sie), do autora.
+LIMITS.  Pc z poprzedniego cyklu (opoznienie o cykl; w stanie ustalonym bez znaczenia, w wychwycie tak); czlon CANON i spin bez poprawki.
+UJAWNIENIE.  local920.cpp, runs/jobs920.py, runs/all.sh, ana920.py pisane po tym preregu; drzewo 375e5a35.
+
+UZUPELNIENIE 1 (2026-12-05 05:27; po biegach, analiza out/ana920.txt wg ana920.py pisanego przed wynikami; POST HOC out/ana920_posthoc.txt).
+CZASY.  140 biegow, build 15:57:20, ALLDONE 05:25:10 (13 h 28 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP.
+ODSTEPSTWA.  (1) Po preregu, przed biegami: pierwsza wstawka PCOR trafila miedzy "if (CLOCK == 3)" a jego "else" (else przeszlo na if (PCOR));
+  proba TEND 400 to wykryla (dps zle przy PCOR 0), linia przeniesiona za else.  Proba po poprawce: PCOR 0 = local919 bajtowo (1S q 10 k 1, Z i F=0),
+  PCOR 1 tozsamosc zegara do 5e-10.  W probie pomylilem najpierw kanal (linia 2 = F=0, sprawdzana bez fazy spinu) -- tylko proba.
+  (2) ana920 uruchomione dopiero po ALLDONE.  (3) ana920_posthoc: pierwsza wersja czytala n z niewlasciwego pola nazwy (2S jako n = 1), poprawione.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno; Ps p-Ps / o-Ps raport).
+  H920b  TAK (5 / 5 bajtowo jak archiwum 919).
+  H920c  TAK (max |dps - (A - spin) - p_{k-1} Jr_k| 6,2e-10 w 1S i 2S).
+  H920j  TAK (GLOWNA J; Z T, F0 T, F1 T).  J_p - n 1S od +3,2e-6 (q 100) do +1,47e-5 (q 10); 919: +1,3..+6,9e-5.  J_tot - n w F +5,7..+6,8e-5 (spin).
+  H920l  NIE (Z N, F0 N, F1 N).  L - 1/2 1S Z od -5,8e-5 do +1,75e-4, F od -5e-6 do +2,3e-4 (q 100 w F trzyma, q 10 / 30 nie).
+  H920t  NIE (Z N, F0 N, F1 N).  Nps 1S bez zmian wobec 919 (+2,289 / +1,924 / +0,494e-6, roznica <= 1e-3 wzglednie); Nch = -Nps jak w 919.
+  H920s  NIE (GLOWNA S; Z N, F0 N, F1 N).  1S +0,652 / +0,923 / +0,925 ueV (918: +0,924 / +1,193 / +1,195); 2S +0,021 / +0,057 / +0,047 ueV
+         (918: +0,116 / +0,142 / +0,133).  Trzymanie 1S N (dryf przy q 100 jak 918), 2S T.  Ps 1S +8,77 / +8,97, 2S +10,07 / +10,09 ueV.
+  H920L  NIE (GLOWNA L; Z N, F0 N, F1 N).  Przy H: Z 2 466 061 257,646 MHz = 121,567320 nm = 10,19880988 eV, -155,541 MHz = -6,31e-8 = -0,643 ueV
+         od Parthey 2011 (918: -8,05e-8); F=0 2 466 062 132,823 MHz = 121,567277 nm = 10,19881350 eV, -8,62e-8; F=1 2 466 060 887,183 MHz =
+         121,567338 nm = 10,19880835 eV, -8,73e-8.
+  H920f  NIE.  F=1 - F=0 -1 245,640 MHz = -5,1516 ueV (pomiar -1 242,85; 918 -1 245,363).
+  H920n  NIE (Z N, F0 N, F1 N).  1S H / H/2: Z +0,652 / +0,408 (-0,243), F=0 +0,923 / +0,676 (-0,247), F=1 +0,925 / +0,681 (-0,243) ueV;
+         H -> 0 Z +0,165, F +0,429 / +0,438 ueV (918: +0,429 / +0,707 / +0,704).
+LINIE (raport, 1S przy H -> 0, 2S przy H).  Z 2 466 061 375,178 MHz = 121,567314 nm = 10,19881037 eV, -38,009 MHz = -1,54e-8 = -0,157 ueV od Parthey
+  2011 (918: -3,20e-8); F=0 2 466 062 252,211 MHz = 121,567271 nm = 10,19881400 eV, -3,78e-8; F=1 2 466 061 004,827 MHz = 121,567332 nm =
+  10,19880884 eV, -3,96e-8; F=1 - F=0 -1 247,384 MHz.  Ps: p-Ps 1 233 785 777,162 MHz = 242,985827 nm = 5,10252798 eV; o-Ps 1 233 607 773,171 MHz =
+  243,020889 nm = 5,10179182 eV, +4,51e-7 od Fee 1993 (przy H 1 233 607 498,942 MHz, +2,29e-7); o-Ps - p-Ps przy H -178 003,785 MHz.
+RAPORT ROZKLADU (q -> 0).  P 1S polozenie Z +0,584, F +0,854 / +0,856, energia +0,068 / +0,069 / +0,069 ueV (918: polozenie +0,855 / +1,125 /
+  +1,127); C 1S polozenie Z +0,450, F +0,720 / +0,721, energia -0,04; 2S polozenie +0,17..0,20, energia -0,15.  Ps energia +7,2 (1S) / +9,8 (2S).
+  Szacunek z 919 (+0,74 ueV, ~ +180 MHz przy q 10, przy zalozeniu L -> 1/2) byl za duzy: linia przy H przesunela sie o +43 MHz.
+POST HOC (po wynikach, nie reguly; out/ana920_posthoc.txt).
+  (a) Poprawka zegara przesunela tylko orbite wzdluz L przy stalym Jr: wszystkie wielkosci blokady (p, y_psi, x_psi, x_chi, thps, thch, Nps, Nch)
+      zmienily sie o <= 1e-3 wzglednie (y_psi przy q 100 1e-2), Jr o <= 1e-7; J i L spadly o (n - L) p (1S 4,9e-5, 2S 9,7e-5).  Blokada nadal trzyma
+      faze na obrot katowy z ta sama reszta y_psi, wiec teraz J_p - n = y_psi (1S +1,4e-5, 2S -7,9e-5).
+  (b) Moment psi jest proporcjonalny do kappa (Nps / k 2,29 / 2,29 / 2,28e-6 przy q 10), fazy pol od kappa prawie niezalezne (thps -0,098 / -0,098 /
+      -0,097): przeciaganie psi / chi znika w granicy kappa -> 0, ale polozenie L - 1/2 (+1,4e-4 przy kappa -> 0, q 10) zostaje -- niesie je chi:
+      Jr = 1/2 + x_chi (x_chi -1,3e-4 / -1,0e-4 / -2,6e-5 przy q 10 / 30 / 100), czyli zegar radialny trzyma Jr ponizej 1/2 tym mniej, im silniejsze chi.
+      Granica liniowa q -> 0 wzmacnia wiec przesuniecie chi (polozenie q -> 0 +0,58 ueV wobec -0,13 przy q 100).  Ps: Nps nie skaluje sie z kappa.
+  (c) 1S: reszta przy H -> 0 Z +0,165 ueV (linia -1,5e-8); F +0,43 ueV (spin w J_tot +5e-5 bez poprawki).
+DECYZJA (wg preregu: j TAK, s / L NIE -> rozklad reszty do autora).  Zegar psi z poprawka precesji trzyma J_p przy n do y_psi (<= 1,5e-5);
+  linia Z przy H -> 0 z -3,2e-8 na -1,5e-8.  Reszta 1S to polozenie L przy stalym Jr = 1/2 + x_chi: zegar radialny chi nie trzyma Jr = 1/2 i jego
+  odchylka rosnie przy slabszym chi, a granica q -> 0 ja wzmacnia; w F dochodzi faza spinu w J_tot.  Do autora: 921 -- porownanie psi / chi z silami EM
+  i momentami (tylko druk, praca / moment / impuls radialny na cykl, z sila spin-orbita liczona tylko do druku), w tym zrodlo x_chi (faza pola chi
+  +0,13 rad); potem poprawka zegara chi albo inna granica q.

@@ -1,0 +1,84 @@
+AUDYT 922 -- ZEGAR CHI BEZ SREDNIEGO IMPULSU RADIALNEGO (ZWROT JAK SAVG DLA LL); GRANICE BLOKADY 1S / 2S I LINIA 1S-2S
+(PROGRAM local922.cpp = ../section-921/local921.cpp + PRZELACZNIK CHIR; D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1, EEV 1, PSTART 1, PHD 1, PCOR 1, FEM 1;
+SILNIK NIETKNIETY).
+PREREG 2026-12-05 11:03 (przed kodem, skryptami i biegami).  Polecenie autora: "Zrobmy 922" (po propozycji z 921: zwrot sredniego impulsu radialnego
+chi na cykl, polecany, albo granica q -> nieskonczonosc).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 920: zegar psi z PCOR trzyma J_p - n <= 1,5e-5; reszta 1S = polozenie L przy Jr = 1/2 + x_chi, x_chi 1S -1,35 / -1,03 / -0,26e-4 (q 10 / 30 / 100,
+    k 1), rosnie z kappa; 1S przy H Z +0,652, F +0,923 / +0,925 ueV, 2S +0,021 / +0,057 / +0,047 ueV; linia Z przy H -6,31e-8, przy H -> 0
+    -1,54e-8 od Parthey 2011; krok H -> H/2 przesuwa 1S o -0,24 ueV.
+  - 921: zegary nie sa silami EM; chi nie wykonuje pracy, ale daje na cykl impuls radialny na zewnatrz I_c = q x 1,16..1,19e-5 (wodor i Ps);
+    faza spinu w J_tot = <h_so> T / 2 pi (dzialanie spin-orbita, fizyczne).
+  - Z kodu (bez biegow): CHIP zostawia z sily chi tylko skladowa prostopadla do v_rel.  Wektor e = n - (n . v^) v^ jest tez prostopadly do v_rel,
+    e . n = 1 - (n . v^)^2 >= 0, a moment r x e = r (n . v^)(n x v^) zmienia znak z r' -- jego calka na cykl ~ 0.
+KONSTRUKCJA.  local922.cpp = local921.cpp + CHIR (domyslnie 0; CHIR 0 -> wydruk identyczny z local921).  CHIR 1 (z RCLK i CHIP): do sily chi po CHIP
+  dochodzi -C_b e (czastka 2 +, czastka 1 -), C_b = I_0 / G z poprzedniego cyklu, I_0 = calka (F_chi po CHIP) . n na cykl (bez zwrotu), G = calka
+  e . n na cykl; w cyklu 0 C_b = 0.  Chi nadal bez mocy; srednia skladowa radialna znika (z opoznieniem o cykl).  Kolumny Nch (PHD) i Wc Nc Ic (FEM)
+  licza sile chi ze zwrotem.  Do wiersza cyklu dochodza "Cb Ir0" (C_b uzyty w cyklu, I_0).  Naglowek "# 922 CHIR 1".  Pole chi i zegar phi_r bez zmian.
+  K  kontrola pliku: CHIR 0, linie P 921 1S q 10 k 1 (5 kanalow) -- bajtowo jak archiwum 921.
+  P  CHIR 1, linie P 920 (H 0,005, TEND 6e4) + FEM=1 CHIR=1: stan (1, 1/2) k 0,5 / 1 / 2, stan (2, 1/2) k 2 / 4 / 8; q 10 / 30 / 100; 5 kanalow (90).
+  Bez serii C (H/2): krok H -> 0 tylko jako szacunek (przesuniecie 1S miedzy H a H -> 0 wziete z 920), nie regula.
+BIEGI.  5 + 90 = 95.  Kolejnosc: K, P.  Archiwum dzielone na 1S i 2S (kazde < 50 MB).
+DEFINICJE.  Miary, granice i linia jak ana920 (D_ev z Eev, R0 po k liniowo, R00 liniowo q -> 0, trzymanie jak 911, s^2 D00_ev - F_cl, linia
+  0,75 B + (s^2 D00 + I)(2S) - (s^2 D00 + I)(1S), skladniki silnika ../section-912/out/p912_*.txt).  J_p, x_chi, y_psi jak 920.  Srednie per bieg
+  z ostatnich 20 % cykli.  Pomiary: Parthey 2011 (srodek 2 466 061 413,187 MHz; F=1 2 466 061 102,475; F=0 2 466 062 345,324), F=1 - F=0
+  -1 242,85 MHz; Fee 1993 o-Ps 1 233 607 216,4 MHz.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps p-Ps, o-Ps tylko raport).
+ H922b  kontrola K: 5 / 5 bajtowo jak archiwum 921.  Przewidywanie: TAK.
+ H922i  zwrot dziala: |Ic| <= 0,02 |Ir0| w 1S k 1 przy q 10 / 30 / 100.  Przewidywanie: TAK.
+ H922h  blokada trzyma: 0 STOP, trzymanie (jak 911) T w 1S i 2S przy wszystkich q.  Przewidywanie: niepewne (impuls radialny moze byc czescia blokady).
+ H922x  |x_chi| <= 2e-5 w 1S we wszystkich 9 biegach P (920: do -1,5e-4).  Przewidywanie: niepewne.
+ H922l  |L - 1/2| <= 5e-5 w 1S we wszystkich 9 biegach P (920: do +1,75e-4 Z, +2,3e-4 F).  Przewidywanie: niepewne.
+ H922j  |J_p - n| <= 2e-5 w 1S we wszystkich 9 biegach P (920 TAK).  Przewidywanie: TAK.
+ H922s (GLOWNA S)  granice blokady przy H: |s^2 D00_ev - F_cl| <= 0,3 ueV w 1S i 2S.  Przewidywanie: niepewne (krok H sam daje ~ +0,24 ueV w 1S).
+ H922L (GLOWNA L)  linia 1S-2S z granic przy H: |nu / nu_pom - 1| <= 1e-8 (Z wobec srodka, F=0 / F=1 wobec skladowych).  Przewidywanie: niepewne.
+ H922f  F=1 - F=0 linii przy H w 1 MHz od -1 242,85.  Przewidywanie: NIE (920 -1 245,64; zwrot nie dotyka spinu).
+ Raport bez reguly: Cb, Ir0, Ic, Nc, x_chi, L, J per bieg; rozklad granic na polozenie / energie wobec R_ref(J, L); linia 1S przy H -> 0 (szacunek
+  z przesuniecia kroku 920); 2S; Ps wszystko (linie p-Ps, o-Ps wobec Fee 1993).
+DECYZJA.  s TAK, L TAK -> L3 zamkniety na poziomie 1e-8: CHIR do programu bazowego, dalej L5a.  x TAK, s / L NIE -> zwrot naprawia zegar chi,
+  reszta gdzie indziej (krok, energia), do autora.  x NIE -> impuls radialny nie jest przyczyna x_chi: dalej granica q -> nieskonczonosc.
+  h NIE -> impuls radialny jest czescia mechanizmu blokady; do autora.
+LIMITS.  C_b z poprzedniego cyklu (opoznienie; w wychwycie zwrot moze przeszkadzac); zwrot tylko sredni na cykl (nie chwilowy); bez serii H/2.
+UJAWNIENIE.  local922.cpp, runs/jobs922.py, runs/all.sh, ana922.py pisane po tym preregu; drzewo 1fd43b75.
+UZUPELNIENIE 1 (2026-12-05 17:50; po biegach, analiza out/ana922.txt wg ana922.py pisanego przed wynikami; POST HOC out/ana922_posthoc.txt).
+CZASY.  95 biegow, build 11:04:42, ALLDONE 17:47:26 (6 h 43 min, -P 3); 0 FAIL, 0 OOM (journalctl -k), pliki .err puste, 0 STOP.
+ODSTEPSTWA.  (1) Naglowek preregu napisany najpierw z godzina 11:05 (w przyszlosci wobec zegara 11:03:25); poprawiony na 11:03 (naglowek i mtime)
+  przed kodem.  (2) ana922.py przed wynikami: parser przesuniecia kroku 920 przepisany na wyrazenie regularne (wiersze "H Z  :" ze spacja).
+  (3) ana922.py po biegach, bez zmiany regul i progow: (a) NameError D920 -> D922 w sciezce do ana911.py; (b) H922b porownywal z pustym plikiem
+  .err z archiwum 921 (ta sama nazwa bez rozszerzenia nadpisywala .txt) -- pierwszy wydruk "H922b NIE 0 / 5" falszywy; filtr .txt dodany, diff
+  K_P_Q_H_Z wobec archiwum pusty.  (4) W trakcie biegow (pytania autora o postep) obejrzane surowe srednie gotowych biegow 2S i 1S (x_chi, L, J,
+  Ic / Ir0) -- bez wplywu na reguly.  Archiwum dzielone (< 50 MB): runs/runs922_1.tar.xz (K + wodor 1S, 47 MB), runs/runs922_2.tar.xz (Ps 1S + 2S, 21 MB).
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno; Ps p-Ps / o-Ps raport).
+  H922b  TAK (K 5 / 5 bajtowo jak archiwum 921).
+  H922i  TAK (Z T, F0 T, F1 T).  1S k 1: Ic +5,1e-11 / +3,6e-10 / -2,0e-9 wobec Ir0 +1,15e-4 / +3,48e-4 / +1,17e-3 (q 10 / 30 / 100):
+         |Ic / Ir0| <= 2e-6; C_b = 3,66e-5 / 1,106e-4 / 3,713e-4 (= q x 3,7e-6); praca chi nadal ~ 1e-23.
+  H922h  TAK (Z T, F0 T, F1 T; Ps T): 0 STOP, trzymanie 1S i 2S przy wszystkich q.
+  H922x  NIE (Z N, F0 N, F1 N; 0 / 9 kazdy).  x_chi 1S od -1,60e-4 do -1,04e-4 (920: -1,6e-4 .. -2,5e-5); te same we wszystkich trzech kanalach.
+  H922l  NIE (Z N, F0 N, F1 N; 0 / 9).  L - 1/2 1S Z +1,56..+2,07e-4, F=0 / F=1 +2,09..+2,60e-4.
+  H922j  TAK (Z T, F0 T, F1 T; 9 / 9).  J_p - n 1S +1,19..+1,55e-5 (jak 920).
+  H922s  NIE (GLOWNA S; Z N, F0 N, F1 N).  Przy H: 1S Z +0,566, F=0 +0,834, F=1 +0,835 ueV; 2S Z +0,293, F=0 +0,323, F=1 +0,327 ueV
+         (920: 1S +0,652 / +0,923 / +0,925, 2S +0,021 / +0,057 / +0,047).
+  H922L  NIE (GLOWNA L; Z N, F0 N, F1 N).  Linia 1S-2S przy H: Z 2 466 061 344,008 MHz = 121,567316 nm = 10,19881024 eV, -69,18 MHz = -2,81e-8
+         = -0,286 ueV od Parthey 2011 (920 -6,31e-8); F=0 2 466 062 218,589 MHz = 121,567273 nm = 10,19881386 eV, -5,14e-8; F=1 2 466 060 976,510 MHz
+         = 121,567334 nm = 10,19880872 eV, -5,11e-8.
+  H922f  TAK (przewidywane NIE).  F=1 - F=0 przy H -1 242,079 MHz = -5,1368 ueV (pomiar -1 242,85; 920 -1 245,64).
+LINIE / RAPORT.  Szacunek H -> 0 (przesuniecie kroku z 920, nie regula): Z 2 466 061 461,765 MHz = 121,567310 nm = 10,19881073 eV, +1,97e-8 =
+  +0,201 ueV; F=0 2 466 062 338,037 MHz = 121,567267 nm = 10,19881435 eV, -2,96e-9 = -0,030 ueV; F=1 2 466 061 094,266 MHz = 121,567328 nm =
+  10,19880921 eV, -3,33e-9 = -0,034 ueV.  Ps przy H: p-Ps 1S-2S 1 233 785 544,668 MHz = 242,985873 nm = 5,10252702 eV (bez pomiaru); o-Ps
+  1 233 607 540,584 MHz = 243,020935 nm = 5,10179086 eV, +324,18 MHz = +2,63e-7 = +1,341 ueV od Fee 1993 (920 +2,29e-7); szacunek H -> 0 o-Ps
+  +4,85e-7.  Granice Ps przy H: 1S p-Ps +9,077, o-Ps +9,278, 2S +10,558 / +10,570 ueV (energia ~ +7,5 / +10,3 ueV jak 920).
+  Rozklad granic (q -> 0): 1S Z polozenie +0,436, energia +0,130 ueV (920 +0,584 / +0,068); 2S Z +0,215 / +0,078 (920 +0,174 / -0,153).
+POST HOC (po wynikach, nie reguly; out/ana922_posthoc.txt).
+  (a) Granica kappa -> 0, q -> 0 x_chi nie zmienia sie od zwrotu: 1S -1,29e-4 (920) wobec -1,27e-4 (922), wszystkie trzy kanaly wodoru; Ps -1,12 /
+      -1,10e-4.  Zwrot usuwa tylko zaleznosc od q (1S x_chi q 10 / 30 / 100: 920 -1,19 / -0,99 / -0,26e-4, 922 -1,25 / -1,20 / -1,03e-4).  W 920
+      male x_chi przy q 100 bylo skutkiem pchniecia radialnego, nie zbieznosci.  x_chi ~ -1,3e-4 to wlasnosc zegara chi w granicy.
+  (b) L - 1/2 1S q -> 0: Z +1,89e-4 -> +1,39e-4, F +2,43e-4 -> +1,92e-4; x_psi = dps - n bez zmian (+1,23e-4).
+  (c) W 922 granice prawie nie zaleza od q (1S energia +0,116 / +0,106 / +0,031 ueV, 920 +0,110 / +0,080 / +0,230); 2S w 920 (+0,021 ueV) bylo
+      zniesieniem dwoch stromych ekstrapolacji (polozenie +0,174, energia -0,153), w 922 obie gladkie i dodatnie (+0,215 / +0,078).  Poprawa linii
+      Z -6,31e-8 -> -2,81e-8 pochodzi glownie z 2S (+0,27 ueV), 1S tylko -0,09 ueV -- nie jest zblizeniem orbity do (n, 1/2).
+  (d) F=1 - F=0: w 920 roznica 2S F=1 - F=0 -0,010 ueV (-2,4 MHz) z szumu ekstrapolacji; w 922 +0,004 ueV -- rozszczepienie linii jest dane przez
+      silnik do ~ 1 MHz, H922f TAK to skutek wygladzenia, nie nowej fizyki spinu.
+DECYZJA (wg preregu: x NIE -> impuls radialny nie jest przyczyna x_chi).  Zwrot CHIR nie wchodzi do programu bazowego jako naprawa, ale
+  zostaje jako narzedzie (granice gladkie w q, wiarygodna ekstrapolacja).  Wg preregu dalej granica q -> nieskonczonosc; post hoc (a) wskazuje
+  jednak, ze x_chi w granicy nie zalezy od sily chi, wiec kandydat 923 (do autora): poprawka fazy zegara chi (odpowiednik PCOR z 920 dla
+  zegara radialnego -- precesja Sommerfelda / definicja fazy w punkcie zwrotnym) albo audyt idealnej sily wiezow.

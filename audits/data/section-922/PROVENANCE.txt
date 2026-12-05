@@ -1,0 +1,14 @@
+AUDYT 922 -- PROVENANCE
+Drzewo bazowe: 1fd43b75 (audyt 921).  Silnik nietkniety.  Program local922.cpp = ../section-921/local921.cpp + CHIR (CHIR 1, z RCLK i CHIP: do sily
+  chi dochodzi -C_b e, e = n - (n . v^) v^ (prostopadle do v_rel), C_b = I_0 / G z poprzedniego cyklu, I_0 = calka F_chi . n, G = calka e . n na cykl;
+  chi bez mocy i bez sredniego impulsu radialnego; kolumny "Cb Ir0", naglowek "# 922 CHIR 1"; CHIR 0 -> wydruk jak local921, kontrola K 5 / 5 bajtowo
+  jak archiwum 921), EEV 1, PSTART 1, PHD 1, PCOR 1, FEM 1, D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1.
+Pliki: prereg922.txt (2026-12-05 11:03, UZUPELNIENIE 1), local922.cpp, runs/jobs922.py (95 biegow: K 5 = linie P 921 1S q 10 k 1 + CHIR=0, P 90 =
+  linie P 920 + FEM=1 CHIR=1; z ../section-920/runs/jobs920.py), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana922.py
+  (reguly, pisany przed wynikami; H922b wobec ../section-921/runs/runs921.tar.xz; miary z ../section-911/ana911.py, skladniki silnika
+  ../section-912/out/p912_*.txt, przesuniecie kroku z ../section-920/out/ana920.txt), ana922_posthoc.py (po wynikach: granice kappa, q -> 0
+  x_chi, L, x_psi wobec archiwum 920).
+Biegi: build 11:04:42 - ALLDONE 17:47:26, wyniki w runs/runs922_1.tar.xz (K + wodor 1S, 47 MB) i runs/runs922_2.tar.xz (Ps 1S + 2S, 21 MB) (out/runs, kazde < 50 MB);
+  analiza out/ana922.txt, out/ana922_posthoc.txt, log out/runs922.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s922 (usuniete).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

@@ -12676,6 +12676,26 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Zabrałem zegarowi χ pchnięcie radialne — orbita nie drgnęła (audyt 922)
+
+921 pokazał, że zegar χ w każdym obiegu pcha cząstki na zewnątrz, i to proporcjonalnie do swojej siły. Naturalne podejrzenie:
+to pchnięcie trzyma orbitę 1S trochę za daleko i stąd reszta. W 922 zrobiłem z χ to samo, co dawno temu ze stratami
+promieniowania: z poprzedniego obiegu liczę średnie pchnięcie i oddaję je z powrotem siłą prostopadłą do prędkości, więc χ
+dalej nie wykonuje pracy, ale nie pcha już średnio ani na zewnątrz, ani do środka. Bez przełącznika wynik jest bajtowo ten sam co w 921.
+
+Zwrot działa świetnie — pchnięcie spada o pięć–sześć rzędów, blokada trzyma 1S i 2S bez jednego zatrzymania. Ale orbita
+zostaje tam, gdzie była: przesunięcie zegara χ w 1S dalej ok. −1,0..−1,6·10⁻⁴, L wciąż nad ½, granica 1S wodoru +0,57 µeV
+(Z) i +0,83 µeV (F = 0, F = 1). Linia 1S–2S przy kroku H wyszła 2 466 061 344,008 MHz (121,567316 nm, 10,19881024 eV), −2,8·10⁻⁸
+od pomiaru Partheya — lepiej niż w 920 (−6,3·10⁻⁸), ale uczciwie: poprawa przyszła ze stanu 2S, którego granice są teraz
+gładkie w q, a nie z 1S. Rozszczepienie F = 1 − F = 0 trafiło w 1 MHz (−1 242,08 wobec −1 242,85 MHz), ale też tylko dzięki
+wygładzeniu 2S.
+
+Najważniejsze przyszło po fakcie: granica słabego χ (κ, q → 0) daje to samo przesunięcie zegara z pchnięciem i bez niego
+(−1,29 wobec −1,27·10⁻⁴; w pozytonium −1,12 wobec −1,10·10⁻⁴). W 920 przesunięcie malało przy silnym χ tylko dlatego, że
+pchnięcie je maskowało. Dla modelu: reszta orbity nie jest skutkiem siły χ, tylko samego zegara — tego, jak liczy fazę
+radialną. Następny krok to poprawka fazy χ (tak jak w 920 poprawiłem zegar ψ o precesję) albo audyt idealnej siły więzów.
+Dane: `audits/data/section-922/`.
+
 #### Zegary ψ i χ to nie siły elektromagnetyczne: χ pcha radialnie, a spin w J to energia spin–orbita (audyt 921)
 
 Po 920 reszta stanu 1S siedzi w zegarze radialnym χ. Zanim go poprawię, chciałem wiedzieć, czy χ i ψ nie są po prostu

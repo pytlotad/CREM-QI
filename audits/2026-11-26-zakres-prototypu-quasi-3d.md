@@ -128,3 +128,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 919 | ψ liczy obrót kątowy, χ cykl radialny; ich momenty znoszą się — stąd (J, L) ≠ (n, ½); następnie zegar ψ z poprawką precesji |
 | (pole lokalne) | 920 | zegar ψ z precesją trzyma J = n; L nad ½ niesie zegar χ (Jr < ½); linia H → 0 −1,5·10⁻⁸ |
 | (pole lokalne) | 921 | zegary ψ / χ to nie siły EM (tylko druk): moment magnetyczny 10⁻⁶ momentu χ; χ = stały impuls radialny ∝ KAPR; faza spinu w J = ⟨h_so⟩ T / 2π |
+| (pole lokalne) | 922 | zwrot impulsu radialnego χ (CHIR) nie usuwa x_χ: granica κ, q → 0 −1,27·10⁻⁴ jak bez zwrotu; linia 1S–2S Z −2,81·10⁻⁸ (poprawa z 2S); reszta to faza zegara χ |

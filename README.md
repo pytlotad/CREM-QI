@@ -12676,6 +12676,26 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Zegar χ liczy teraz fazę jak zegar ψ — orbita 1S prawie wróciła, linia Z w 5·10⁻⁹ (audyt 923)
+
+Po 922 zauważyłem w danych coś, czego nie szukałem: w stanie 1S wodoru oba zegary w każdym obiegu radialnym odstają od
+ideału o tyle samo, tylko w przeciwne strony — ψ o +1,2·10⁻⁴, χ o −1,25·10⁻⁴, razem tylko −5·10⁻⁶. A zegar ψ od 920 ma w sobie
+precesję orbity (p ≈ 1,06·10⁻⁴ na obieg). Wyglądało to tak, jakby blokada pilnowała sumy obu odczytów, a precesja z ψ
+przelewała się przez nią do akcji radialnej. Jeśli tak, wystarczy, by χ liczył fazę w tym samym obracającym się układzie co ψ.
+W 923 χ odejmuje od swojej szybkości precesję razy szybkość ψ (przełącznik RCOR); bez przełącznika wynik jest bajtowo ten sam co w 922.
+
+Suma odczytów rzeczywiście się nie ruszyła (−5·10⁻⁶ jak przedtem), a akcja radialna Jr przesunęła się z −1,25·10⁻⁴ do −2,06·10⁻⁵
+poniżej ½ — 84 % drogi. Reguła główna wymagała 2·10⁻⁵, więc formalnie NIE, o włos. L spadło z +1,4·10⁻⁴ do +3·10⁻⁵ nad ½ (bez
+spinu). Granica 1S wodoru Z wynosi +0,25 µeV (było +0,57), F = 0 i F = 1 +0,52 µeV (było +0,83); 2S +0,21 / +0,25 µeV. Linia 1S–2S
+przy kroku H: kanał Z 2 466 061 400,089 MHz (121,567313 nm, 10,19881047 eV), −13 MHz = −5,3·10⁻⁹ od pomiaru Partheya — pierwszy raz
+w 10⁻⁸; F = 0 i F = 1 −2,8·10⁻⁸. Rozszczepienie F = 1 − F = 0 −1 243,48 MHz (pomiar −1 242,85). Pozytonium nie zyskało (o-Ps +2,9·10⁻⁷).
+
+Po fakcie arytmetyka jest prosta: suma odczytów to (J_p − n) + (Jr − ½), więc blokada trzyma całkowitą akcję, a po poprawce
+cała reszta Jr to dokładnie odchyłka zegara ψ, J_p − n ≈ +1,6·10⁻⁵. W kanałach ze spinem zostaje dodatkowo faza spinu w J, która
+nie ma jeszcze takiej poprawki. Uczciwie: szacunek przy H → 0 korzysta z przesunięcia kroku z 920 i daje +4,2·10⁻⁸, więc trafienie
+przy H nie jest jeszcze granicą. Dla modelu: reszta orbity 1S była w większości złą definicją fazy χ; następny krok (decyzja
+autora) to źródło J_p − n w zegarze ψ, ta sama poprawka dla fazy spinu albo seria kroków H/2. Dane: `audits/data/section-923/`.
+
 #### Zabrałem zegarowi χ pchnięcie radialne — orbita nie drgnęła (audyt 922)
 
 921 pokazał, że zegar χ w każdym obiegu pcha cząstki na zewnątrz, i to proporcjonalnie do swojej siły. Naturalne podejrzenie:

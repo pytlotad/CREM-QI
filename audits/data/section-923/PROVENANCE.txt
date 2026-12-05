@@ -1,0 +1,13 @@
+AUDYT 923 -- PROVENANCE
+Drzewo bazowe: 9715fdaa (audyt 922).  Silnik nietkniety.  Program local923.cpp = ../section-922/local922.cpp + RCOR (RCOR 1, wymaga RCLK i PCOR:
+  do szybkosci fazy zegara chi dochodzi -Pc * (szybkosc fazy psi po PCOR), Pc = p_{k-1}; odczyt chi na cykl dpr = Jr - 1/2 - p J (1 + p); kolumna Jr
+  nadal surowa akcja radialna (ArAcc liczony z szybkosci bez RCOR); naglowek "# 923 RCOR 1"; RCOR 0 -> wydruk jak local922, kontrola K 5 / 5
+  bajtowo jak archiwum 922), CHIR 1, EEV 1, PSTART 1, PHD 1, PCOR 1, FEM 1, D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1.
+Pliki: prereg923.txt (2026-12-05 18:07, UZUPELNIENIE 1 2026-12-06 00:46), local923.cpp, runs/jobs923.py (95 biegow: K 5 = linie P 922 1S q 10 k 1
+  + RCOR=0, P 90 = linie P 922 + RCOR=1; z ../section-922/runs/jobs922.py), runs/all.sh (kompilacja, xargs -P 3, ulimit -v 2500000, LC_ALL=C),
+  ana923.py (reguly, pisany przed wynikami, sprawdzony na danych 922; H923b wobec ../section-922/runs/runs922_{1,2}.tar.xz; miary z
+  ../section-911/ana911.py, skladniki silnika ../section-912/out/p912_*.txt, przesuniecie kroku z ../section-920/out/ana920.txt).
+Biegi: build 2026-12-05 18:09:26 - ALLDONE 2026-12-06 00:44:35, wyniki w runs/runs923_1.tar.xz (K + wodor 1S) i runs/runs923_2.tar.xz (Ps 1S + 2S)
+  (out/runs, kazde < 50 MB); analiza out/ana923.txt, log out/runs923.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s923 (usuniete).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

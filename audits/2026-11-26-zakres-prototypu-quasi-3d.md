@@ -134,3 +134,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 925 | reszta zegara ψ nie zależy od pamięci pola (GAM ×4): zostaje definicja fazy zegara na orbicie precesującej; Jr − ½ zależy od GAM; linie bez zmian |
 | (pole lokalne) | 926 | zegar ψ na zadanej orbicie: w kanałach F brak −S p w definicji (tłumaczy L_F), 1S Z −0,13 p na orbicie swobodnej; warunek zgodności fazy pola przy szerokim jądrze + niedopasowanie blokady w 1S tłumaczą y_ψ; linie bez zmian |
 | (pole lokalne) | 927 | w kanałach F różnica to fizyczna faza spin-orbita elektronu (sprostowanie 926); −0,13 p w 1S nie pochodzi z XRET, LL ani członu kanonicznego; linie bez zmian |
+| (pole lokalne) | 928 | −0,13 p w 1S to błąd kroku całkowania (maleje ~H³), nie zmiana L; Ps od kroku niezależne; linie bez zmian |

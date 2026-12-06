@@ -1,0 +1,50 @@
+=== H928b: K (LTH 0) bajtowo jak 926; P (LTH 1) po usunieciu 3 kolumn i naglowka 928 bajtowo jak 926 ===
+  K_F_P_Q_H_Z_n1_L1_q10_k10: IDENT
+  K_F_P_Q_H_Z_n2_L1_q10_k40: IDENT
+H928b: K 2 / 2, P 10 / 10 -> TAK
+=== per bieg (na p): y_orb, I_kor = Lth - L (1 + p), I_id = A - Jr - Lth, (Lmax - Lmin) / p, dryf J_tot ===
+  P  n1 H Z  : H 0.00500 p 1.06578e-04 | y_orb -0.1305 I_kor -0.0539 I_id -0.0765 | dL / p 0.132 | dryf +1.5e-06 | cykle 3193
+  P  n2 H Z  : H 0.00500 p 1.06579e-04 | y_orb -0.0011 I_kor -0.0087 I_id +0.0076 | dL / p 0.163 | dryf +1.8e-06 | cykle 404
+  P  n1 H F0 : H 0.00500 p 1.06578e-04 | y_orb -0.1304 I_kor -0.0539 I_id -0.0765 | dL / p 0.132 | dryf +1.5e-06 | cykle 3193
+  P  n2 H F0 : H 0.00500 p 1.06579e-04 | y_orb -0.0010 I_kor -0.0087 I_id +0.0077 | dL / p 0.163 | dryf +1.8e-06 | cykle 404
+  P  n1 H F1 : H 0.00500 p 1.06578e-04 | y_orb -0.1304 I_kor -0.0539 I_id -0.0765 | dL / p 0.132 | dryf +1.5e-06 | cykle 3193
+  P  n2 H F1 : H 0.00500 p 1.06579e-04 | y_orb -0.0010 I_kor -0.0087 I_id +0.0077 | dL / p 0.163 | dryf +1.8e-06 | cykle 404
+  P  n1 P pPs: H 0.00500 p 1.06487e-04 | y_orb +0.3131 I_kor -0.1879 I_id +0.5010 | dL / p 0.436 | dryf +6.7e-04 | cykle 1581
+  P  n2 P pPs: H 0.00500 p 1.06524e-04 | y_orb +0.3911 I_kor -0.2344 I_id +0.6256 | dL / p 0.524 | dryf +7.6e-04 | cykle 196
+  P  n1 P oPs: H 0.00500 p 1.06487e-04 | y_orb +0.3132 I_kor -0.1879 I_id +0.5011 | dL / p 0.436 | dryf +6.7e-04 | cykle 1581
+  P  n2 P oPs: H 0.00500 p 1.06524e-04 | y_orb +0.3912 I_kor -0.2344 I_id +0.6256 | dL / p 0.524 | dryf +7.6e-04 | cykle 196
+  H2 n1 H Z  : H 0.00250 p 1.06578e-04 | y_orb -0.0183 I_kor -0.0299 I_id +0.0116 | dL / p 0.080 | dryf +3.9e-07 | cykle 3193
+  H2 n2 H Z  : H 0.00250 p 1.06579e-04 | y_orb +0.0005 I_kor -0.0079 I_id +0.0084 | dL / p 0.163 | dryf +4.5e-07 | cykle 404
+  H2 n1 H F0 : H 0.00250 p 1.06578e-04 | y_orb -0.0182 I_kor -0.0299 I_id +0.0116 | dL / p 0.080 | dryf +3.9e-07 | cykle 3193
+  H2 n2 H F0 : H 0.00250 p 1.06579e-04 | y_orb +0.0005 I_kor -0.0079 I_id +0.0085 | dL / p 0.163 | dryf +4.5e-07 | cykle 404
+  H2 n1 H F1 : H 0.00250 p 1.06578e-04 | y_orb -0.0182 I_kor -0.0299 I_id +0.0116 | dL / p 0.080 | dryf +3.9e-07 | cykle 3193
+  H2 n2 H F1 : H 0.00250 p 1.06579e-04 | y_orb +0.0005 I_kor -0.0079 I_id +0.0085 | dL / p 0.163 | dryf +4.5e-07 | cykle 404
+  H2 n1 P pPs: H 0.00250 p 1.06520e-04 | y_orb +0.3128 I_kor -0.1876 I_id +0.5004 | dL / p 0.435 | dryf +1.6e-04 | cykle 1586
+  H2 n2 P pPs: H 0.00250 p 1.06528e-04 | y_orb +0.3910 I_kor -0.2344 I_id +0.6254 | dL / p 0.524 | dryf +1.9e-04 | cykle 196
+  H2 n1 P oPs: H 0.00250 p 1.06520e-04 | y_orb +0.3129 I_kor -0.1876 I_id +0.5005 | dL / p 0.435 | dryf +1.6e-04 | cykle 1586
+  H2 n2 P oPs: H 0.00250 p 1.06528e-04 | y_orb +0.3911 I_kor -0.2344 I_id +0.6255 | dL / p 0.524 | dryf +1.9e-04 | cykle 196
+  H4 n1 H Z  : H 0.00130 p 1.06578e-04 | y_orb -0.0018 I_kor -0.0238 I_id +0.0220 | dL / p 0.067 | dryf +1.1e-07 | cykle 3193
+  H4 n1 H F0 : H 0.00130 p 1.06578e-04 | y_orb -0.0018 I_kor -0.0238 I_id +0.0221 | dL / p 0.067 | dryf +1.1e-07 | cykle 3193
+  H4 n1 H F1 : H 0.00130 p 1.06578e-04 | y_orb -0.0018 I_kor -0.0238 I_id +0.0221 | dL / p 0.067 | dryf +1.1e-07 | cykle 3193
+  H4 n1 P pPs: H 0.00130 p 1.06528e-04 | y_orb +0.3127 I_kor -0.1875 I_id +0.5002 | dL / p 0.435 | dryf +4.7e-05 | cykle 1588
+  H4 n1 P oPs: H 0.00130 p 1.06528e-04 | y_orb +0.3128 I_kor -0.1875 I_id +0.5003 | dL / p 0.435 | dryf +4.7e-05 | cykle 1588
+=== H928h: 0 STOP; |dryf J_tot| <= 1e-5 (wodor) ===
+H928h: TAK (25 biegow, zle [])
+=== H928n (GLOWNA N): y_orb(H2) / y_orb(P) <= 0,35 w 1S ===
+  Z  : y_orb P -0.1305 H2 -0.0183 H4 -0.0018 | H2 / P +0.1403 H4 / H2 +0.0993
+  F0 : y_orb P -0.1304 H2 -0.0182 H4 -0.0018 | H2 / P +0.1399 H4 / H2 +0.0966
+  F1 : y_orb P -0.1304 H2 -0.0182 H4 -0.0018 | H2 / P +0.1399 H4 / H2 +0.0966
+H928n: Z T, F0 T, F1 T -> TAK
+=== H928c (GLOWNA C): P 1S |I_kor / p| >= 0,10 i |I_id / p| <= 0,02 ===
+  Z  : P: I_kor -0.0539 I_id -0.0765 H2: I_kor -0.0299 I_id +0.0116 H4: I_kor -0.0238 I_id +0.0220
+  F0 : P: I_kor -0.0539 I_id -0.0765 H2: I_kor -0.0299 I_id +0.0116 H4: I_kor -0.0238 I_id +0.0221
+  F1 : P: I_kor -0.0539 I_id -0.0765 H2: I_kor -0.0299 I_id +0.0116 H4: I_kor -0.0238 I_id +0.0221
+H928c: Z N, F0 N, F1 N -> NIE
+=== RAPORT 2S (wodor) i Ps (na p) ===
+  H Z   n2: P: y_orb -0.0011 I_kor -0.0087 I_id +0.0076 H2: y_orb +0.0005 I_kor -0.0079 I_id +0.0084
+  H F0  n2: P: y_orb -0.0010 I_kor -0.0087 I_id +0.0077 H2: y_orb +0.0005 I_kor -0.0079 I_id +0.0085
+  H F1  n2: P: y_orb -0.0010 I_kor -0.0087 I_id +0.0077 H2: y_orb +0.0005 I_kor -0.0079 I_id +0.0085
+  P pPs n1: P: y_orb +0.3131 I_kor -0.1879 I_id +0.5010 H2: y_orb +0.3128 I_kor -0.1876 I_id +0.5004 H4: y_orb +0.3127 I_kor -0.1875 I_id +0.5002
+  P pPs n2: P: y_orb +0.3911 I_kor -0.2344 I_id +0.6256 H2: y_orb +0.3910 I_kor -0.2344 I_id +0.6254
+  P oPs n1: P: y_orb +0.3132 I_kor -0.1879 I_id +0.5011 H2: y_orb +0.3129 I_kor -0.1876 I_id +0.5005 H4: y_orb +0.3128 I_kor -0.1875 I_id +0.5003
+  P oPs n2: P: y_orb +0.3912 I_kor -0.2344 I_id +0.6256 H2: y_orb +0.3911 I_kor -0.2344 I_id +0.6255

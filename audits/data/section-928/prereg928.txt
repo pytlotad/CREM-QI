@@ -1,0 +1,58 @@
+AUDYT 928 -- -0,13 p W ODCZYCIE 1S: ZMIANA L W CYKLU CZY RACHUNEK (DRUK CALKI L dtheta, KROK H / 2, H / 4; TYLKO DRUK)
+(PROGRAM local928.cpp = ../section-923/local923.cpp + PRZELACZNIK TYLKO-DRUK LTH (domyslnie 0, wydruk jak local923); SILNIK NIETKNIETY).
+PREREG 2026-12-06 15:03 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 927: druk zmiany L w cyklu + krok H / 2).
+JUZ PRZED PREREGIEM (ujawnione; z kodu local923.cpp po wynikach 927):
+  - Krok he = H min(1, r^1,5), H = 0,005 domyslnie (w peryhelium 1S r 0,134: he 2,5e-4).  Akumulatory cyklu: Ac (A) calka RK4 z (p.v - 2 L_D),
+    Jr calka RK4 z (p.n)(v.n), L_c = srednia czasowa angmom (prostokat, wartosc po kroku), dthc z atan2 co krok; cykl dzielony w minimum r
+    (interpolacja kwadratowa, tfrac).  J_tot = A - L_c p, kolumna L = L_c.
+  - Tozsamosc: y_orb = J_tot - Jr - L = I_id + I_kor, gdzie I_kor = L_th - L_c (1 + p), L_th = (1 / 2 pi) calka L dtheta (korelacja zmian L
+    w cyklu z theta'), I_id = A - Jr - L_th (reszta tozsamosci p.v = (p.n)(v.n) + L theta': czlon Darwina (927: 0,001 p) + rachunek).
+CEL.  Rozstrzygnac, czy -0,13 p w 1S (927: J_tot - Jr - L na orbicie swobodnej, niezalezne od XRET, LL, CANON) to zmiana L w cyklu (fizyka)
+  czy blad rachunku (zbiega z H).
+PROGRAM.  local928.cpp: LTH 1 dopisuje na koncu wiersza cyklu kolumny "Lth Lmin Lmax": L_th = (1 / 2 pi) suma po krokach 1/2 (L_przed + L_po)
+  dtheta (znak obrotu jak dthc; podzial w zdarzeniu jak inne akumulatory: czesc po zdarzeniu L_po (thUnw - thAt)), Lmin / Lmax = skrajne angmom
+  w cyklu; naglowek "# 928 LTH 1".  LTH 0 -> wydruk bajtowo jak local923.
+BIEGI (linie ramienia F z 926: KAPPA = KAPR = 0, TEND 20000, 1S n1 q10 k10 i 2S n2 q10 k40; wodor Z / F=0 / F=1, Ps p-Ps / o-Ps):
+  K   LTH 0: linie F 926 1S Z i 2S Z bez zmian (K_<nazwa 926>).                                              2 biegi
+  P   LTH 1, H domyslne (0,005).                                                                                10 biegow
+  H2  LTH 1, H = 0,0025.                                                                                        10 biegow
+  H4  LTH 1, H = 0,00125, tylko 1S.                                                                             5 biegow
+  razem 27.
+MIARY (ostatnie 20 % cykli; na p): y_orb = J_tot - Jr - L, I_kor = L_th - L (1 + p), I_id = A - Jr - L_th, Lmax - Lmin; dryf J_tot.
+REGULY (wodor 1S; Z / F=0 / F=1 osobno, regula TAK gdy TAK we wszystkich trzech; Ps i 2S raport):
+  H928b  K 2 / 2 bajtowo jak archiwum 926 (../section-926/runs/runs926.tar.xz); P 10 / 10 po usunieciu 3 kolumn i naglowka 928 bajtowo jak 926.
+  H928h  0 STOP; |dryf J_tot| <= 1e-5 w biegach wodoru.
+  H928n  (GLOWNA N, rachunek)  y_orb(H2) / y_orb(P) <= 0,35 w 1S  (zbieznosc co najmniej jak H^2; fizyka daje ~ 1).
+  H928c  (GLOWNA C, zmiana L)  w P 1S: |I_kor / p| >= 0,10 i |I_id / p| <= 0,02  (-0,13 p niesie korelacja zmian L z theta').
+PRZEWIDYWANIA: nieznane (927 POST HOC wskazywal raczej rachunek: n TAK, c NIE).
+DECYZJA.  n TAK -> -0,13 p to blad rachunku: dalej 929 -- skladnik zbiegajacy (I_kor czy I_id wg H2 / H4) i poprawka akumulatora (tylko druk),
+  potem jej skutek w blokadzie.  n NIE, c TAK -> mechaniczne L zmienia sie w cyklu (oddzialywanie LW): dalej odczyt z L_th zamiast L_c (tylko druk)
+  i L kanoniczne.  n NIE, c NIE -> do autora.
+LIMITS.  Orbita swobodna (bez blokady); H2 / H4 zmieniaja tez historie LW i probkowanie pola (pole bez sily); trapez w theta drugiego rzedu.
+UJAWNIENIE.  local928.cpp, runs/jobs928.py, runs/all.sh, ana928.py pisane po tym preregu; drzewo 9ca01102.
+
+UZUPELNIENIE 1 (2026-12-06 16:23; po biegach i analizie)
+CZASY.  Prereg 15:03; local928.cpp 15:04; jobs928.py / all.sh 15:04-15:05; build 15:05:08; ana928.py 15:05:32 (po starcie biegow, przed wynikami,
+  sprawdzony tylko na pustych danych); ALLDONE 16:22:29; analiza out/ana928.txt.  27 / 27 done, 0 FAIL, puste .err, 0 STOP, brak OOM (journalctl -k).
+ODSTEPSTWA.  (1) ana928.py pisany po starcie biegow (przed wynikami), test tylko na pustych danych.  (2) Test kodu local928 przed biegami: TEND 200,
+  1S Z -- LTH 0 identyczny z local923, przy LTH 1 obejrzany jeden wiersz (Lth / L - 1 = 1,065e-4 ~ p).  (3) Naglowek "# 871" drukuje H z 4 miejscami:
+  H4 pokazuje 0,0013, bieg liczony z H = 0,00125 (linia zadan); tylko druk.
+WERDYKTY (wodor Z / F=0 / F=1 osobno).
+  H928b TAK: K 2 / 2 bajtowo jak 926; P 10 / 10 po usunieciu 3 kolumn i naglowka 928 bajtowo jak 926.
+  H928h TAK: 25 biegow LTH, 0 STOP, dryf J_tot wodoru +1,5e-6 (P) / +3,9e-7 (H2) / +1,1e-7 (H4).
+  H928n (GLOWNA N) TAK: y_orb / p w 1S P / H2 / H4 = Z -0,1305 / -0,0183 / -0,0018; F0 i F1 -0,1304 / -0,0182 / -0,0018;
+    H2 / P = 0,140 (Z), 0,140 (F0, F1) <= 0,35; H4 / H2 = 0,099 / 0,097 / 0,097.
+  H928c (GLOWNA C) NIE: P 1S I_kor / p = -0,054, I_id / p = -0,077 (Z = F0 = F1 do 1e-4) -- |I_kor| < 0,10 i |I_id| > 0,02.
+RAPORT.  2S wodoru: y_orb / p -0,001 (P) / +0,0005 (H2), Z = F0 = F1.  Ps (p-Ps / o-Ps zgodne do 1e-4): y_orb / p 1S +0,313 / +0,313 / +0,313
+  (P / H2 / H4), 2S +0,391 / +0,391 -- niezalezne od kroku; I_id 1S +0,501 / +0,500 / +0,500 (Darwin +1/2 p jak 927), I_kor 1S -0,188, 2S -0,234
+  (fizyczna zmiennosc L w cyklu Ps: (Lmax - Lmin) / p 0,44 / 0,52 niezalezne od H).  Dryf J_tot Ps 6,7e-4 / 1,6e-4 / 4,7e-5 (~H^2; regula h tylko wodor).
+  Linie bez zmian od 923 (biegi bez blokady): Z 2 466 061 400,089 MHz = 121,567313 nm = 10,19881047 eV, -5,31e-9 od Parthey 2011 (-13,1 MHz,
+  -54 neV); F=0 / F=1 -2,83 / -2,85e-8; o-Ps +2,88e-7 od Fee 1993.
+POST HOC.  (a) -0,13 p w J_tot - Jr - L na orbicie swobodnej 1S to blad rachunku: maleje ~ H^3 (stosunki 0,14 i 0,10 przy H / 2), przy H / 4 juz
+  -0,002 p.  (b) Skladniki I_kor i I_id osobno nie zbiegaja do zera (H4: -0,024 / +0,022 p) -- znosza sie; podzial na nie przy H > 0 nie jest
+  fizyczny, blad siedzi w obu (L_c prostokatem i Ac w cyklu przy perycentrum, gdzie krok he ~ H r^1,5 jest najwiekszy wzgledem obrotu).
+  (Lmax - Lmin) / p w 1S wodoru 0,132 / 0,080 / 0,067 -- czesc zmiennosci L w cyklu to tez rachunek.  (c) 2S (perycentrum dalej) praktycznie
+  wolne od bledu.  (d) Odczyt y_psi ~ 0,15 p w blokadzie 1S (923-925) liczony przy H = 0,005 -- mozliwe, ze ten sam blad rachunku tam siedzi;
+  to otwarte (biegi 928 bez blokady).
+DECYZJA (wg preregu, n TAK).  929: biegi blokady 923 (P, 1S i 2S, wodor Z / F=0 / F=1, Ps) przy H / 2 i H / 4 -- czy y_psi, Jr - 1/2 i linie
+  zbiegaja z krokiem (fizyka czy rachunek w samej blokadzie); rownolegle akumulator Ac / L_c wyzszego rzedu z interpolacja perycentrum (tylko druk).

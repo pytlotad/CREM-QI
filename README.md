@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### −0,13 p to krok całkowania, nie fizyka (audyt 928)
+
+W 927 żadna siła nie ruszała odchyłki −0,13 precesji w 1S wodoru; zostały dwie możliwości: mechaniczne L naprawdę zmienia
+się w ciągu obiegu albo to rachunek. Dopisałem do programu (tylko druk) całkę L po kącie w każdym obiegu i najmniejsze
+i największe L, a potem puściłem tę samą orbitę swobodną z krokiem domyślnym, o połowę i o trzy czwarte mniejszym.
+Odpowiedź jest wyraźna: odchyłka spada z −0,130 p do −0,018 p i do −0,002 p, czyli mniej więcej z trzecią potęgą kroku,
+tak samo w kanale bez spinu i w obu kanałach nadsubtelnych. To błąd całkowania w peryhelium orbity 1S, gdzie elektron
+obraca się najszybciej względem kroku; w 2S (peryhelium dalej) błędu praktycznie nie ma. Próba podziału na „fizyczną”
+zmienność L i resztę rachunkową nie wyszła: błąd siedzi w obu częściach, a przy małym kroku znoszą się nawzajem.
+W pozytonium wynik od kroku nie zależy — tam to fizyka (człon Darwina +0,5 p i prawdziwa zmienność L w obiegu).
+Linie modelu się nie zmieniły (1S–2S Z −5,3·10⁻⁹ od Partheya, F −2,8·10⁻⁸, o-Ps +2,9·10⁻⁷ od Fee), bo te biegi były
+bez blokady.
+
+Dla modelu: odczyt zegara ψ w 1S (y_ψ ≈ 0,15 p, liczony z tym samym krokiem) może nieść ten sam błąd. Następny krok
+(929) to biegi z blokadą przy kroku H/2 i H/4 — czy y_ψ i linie się przesuwają — oraz dokładniejszy akumulator obiegu.
+Dane: `audits/data/section-928/`.
+
 #### Sprostowanie: w kanałach ze spinem to fizyka, nie księgowość; −0,13 p nie pochodzi z żadnej siły (audyt 927)
 
 W 926 napisałem, że w kanałach F zegarowi brakuje członu −S·p. Zanim go dodałem, zajrzałem do danych: faza spinu

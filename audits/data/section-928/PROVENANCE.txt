@@ -1,0 +1,11 @@
+AUDYT 928 -- PROVENANCE
+Drzewo bazowe: 9ca01102 (audyt 927).  Silnik nietkniety.  Program local928.cpp = ../section-923/local923.cpp + przelacznik druku LTH (domyslnie 0;
+  LTH 1 dopisuje kolumny Lth Lmin Lmax: Lth = (1 / 2 pi) suma 1/2 (L_przed + L_po) d theta w cyklu perycentrum-perycentrum, z podzialem przy
+  zdarzeniu; Lmin / Lmax mechanicznego L w cyklu).  Linie ramienia F z 926 (KAPPA = KAPR = 0, TEND 20000): K LTH 0 (1S Z, 2S Z), P LTH 1,
+  H2 LTH 1 H 0,0025, H4 LTH 1 H 0,00125 (1S).
+Pliki: prereg928.txt (2026-12-06 15:03, UZUPELNIENIE 1 16:23), local928.cpp, runs/jobs928.py (27 biegow; z ../section-926/runs/jobs926.py),
+  runs/all.sh (kompilacja local928.cpp, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana928.py (reguly, pisany po starcie biegow przed wynikami;
+  H928b wobec ../section-926/runs/runs926.tar.xz).
+Biegi: build 2026-12-06 15:05:08 - ALLDONE 16:22:29, wyniki w runs/runs928.tar.xz (out/runs, < 50 MB); analiza out/ana928.txt, log out/runs928.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s928 (usuniete).
+Pomiary (linie modelu bez zmian od 923): Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

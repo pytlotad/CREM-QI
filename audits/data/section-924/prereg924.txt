@@ -1,0 +1,77 @@
+AUDYT 924 -- ZRODLO ODCHYLKI ZEGARA PSI y_psi = J_p - n W 1S WODORU: GEOMETRIA JADRA POLA, PRECESJA, ZEGAR CHI CZY SIATKA
+(PROGRAM ../section-923/local923.cpp BEZ ZMIAN; D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1, EEV 1, PSTART 1, PHD 1, PCOR 1, FEM 1, CHIR 1, RCOR 1;
+ZMIENIANE TYLKO PARAMETRY W, DX, C, KAPR; SILNIK NIETKNIETY).
+PREREG 2026-12-06 01:32 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 923: zrodlo y_psi = J_p - n w zegarze psi).
+JUZ PRZED PREREGIEM (ujawnione; z archiwow 919-923 i kodu, po wynikach 923):
+  - 923: blokada trzyma J_p + Jr = n + 1/2 - 5e-6; po RCOR reszta Jr = -y_psi; y_psi (kappa -> 0) 1S +1,6e-5, nie znika przy kappa -> 0.
+  - Z out/ana923.txt i out/ana920.txt, out/ana919.txt (przeglad po wynikach 923, nie bylo reguly): w 1S wodoru y_psi / p = +0,143..+0,150 we
+    wszystkich 9 biegach 923 (q 10 / 30 / 100, k 0,5 / 1 / 2), jednakowo Z / F=0 / F=1; w 919 (bez PCOR) +0,147 / +0,145 / +0,169 przy q 10 / 30 / 100
+    (k 1), w 920 +0,15 / +0,145 / +0,18.  Wniosek wstepny: opoznienie Pc = p_{k-1} (PCOR) NIE jest zrodlem (y_psi to samo bez PCOR); psi nie ma
+    fazy Maslova (MAS dotyczy tylko chi).  W 2S y_psi / p = -1,14..-1,28 (q 10 / 30), -0,54 (q 100, p < 0); w Ps 1S J_p - n ~ 1 / kappa
+    (+5,1 / +2,5 / +1,3e-4 przy k 0,5 / 1 / 2) -- inny rezim (sila spoza blokady rownowazona sztywnoscia ~ kappa).
+  - Kod: pole psi zapisywane z jadrem Gaussa W = 2 (wodor; Ps W = 4) na siatce DX = W / 5 z opoznieniem TAUEX = 0,3 T0, GAM 1e-3; orbita 1S ma
+    apocentrum 1,87, wiec jadro jest rzedu orbity.
+  - Hipoteza (szkic, po wynikach): orbita precesuje o 2 pi p na cykl, a pole jednego przejscia obraca sie razem z nia; zgodnosc fazy kolejnych
+    przejsc w miejscu czastki wymaga dps - p m_eff = n, gdzie m_eff = katowa pochodna fazy pola jednego przejscia w miejscu czastki.  Dla waskiego
+    jadra m_eff -> L (= 1/2), dla szerokiego -> ~ n.  Wtedy J - n = (m_eff - n) p / (1 + p): y_psi / p = m_eff - n jest wlasnoscia geometrii
+    jadra (W wzgledem orbity), nie fizyki zegara.  1S: m_eff ~ 1,15; 2S (orbita 4x wieksza przy tym samym W): m_eff ~ 0,8 -- zgodne jakosciowo.
+CEL.  Rozdzielic cztery zrodla y_psi w 1S wodoru: (G) geometria jadra pola, (P) proporcjonalnosc do precesji, (X) przeciaganie z zegarem chi,
+  (D) dyskretyzacja siatki.
+BIEGI (wszystkie: stan (1, 1/2), q 10 o ile nie podano; linie jak P 923 z RCOR=1 z podmienionymi parametrami; wodor Z / F=0 / F=1, Ps p-Ps / o-Ps):
+  K   kontrola: 5 linii P 923 (1S q 10 k 1) bez zmian, nazwy K_<nazwa 923>.                                                      5 biegow
+  W16 W = 1,6, DX = 0,32 (wodor; Ps W = 3,2, DX = 0,64), k 0,5 / 1 / 2.                                                          15 biegow
+  W30 W = 3,0, DX = 0,60 (wodor; Ps W = 6,0, DX = 1,20), k 0,5 / 1 / 2.                                                          15 biegow
+  D   W bez zmian, DX = W / 10 (0,2; Ps 0,4), tylko k 1.                                                                           5 biegow
+  A   bez sily chi: KAPR = 0 (zegar chi liczony, pole chi zapisywane, sila 0), k 0,5 / 1 / 2.                                     15 biegow
+  C   C = 274 (precesja ~ 1/4), k 0,5 / 1 / 2.                                                                                     15 biegow
+  razem 70.  TEND 60000 jak 923.  Biegi tylko do pomiaru zegara; C 274 i inne W nie sa modelem fizycznym (bez linii wobec pomiaru).
+MIARY (ostatnie 20 % cykli, jak ana923): y = J_p - n, p = precesja / 2 pi na cykl, L - 1/2, Jr - 1/2, thps (faza pola psi), Nps, Nch.
+  R = y0 / p0, gdzie y0, p0 = granice liniowe k -> 0 z k 0,5 / 1 / 2 (wodor); dla D R = y / p przy k 1.  Odniesienie R_923 z tych samych
+  wzorow na biegach P 923 (q 10), osobno w kazdym kanale (~ +0,149).
+REGULY (wodor 1S; Z / F=0 / F=1 osobno, regula TAK gdy TAK we wszystkich trzech; Ps tylko raport, z dopasowaniem y = a + b / k):
+  H924b  K: 5 / 5 bajtowo jak archiwum 923 (../section-923/runs/runs923_1.tar.xz).
+  H924h  0 STOP we wszystkich 70 biegach i |J_p - n| <= 1e-3 w ostatnich 20 % w kazdym biegu wodoru (ramie A: tylko 0 STOP i J; L wolne).
+  H924c  (GLOWNA C, proporcjonalnosc do precesji)  |R_C - R_923| <= 0,02 przy p_C / p_923 w [0,15; 0,4].
+  H924w  (GLOWNA W, geometria jadra)  R_W30 - R_W16 >= 0,05  (y zalezy od szerokosci jadra i rosnie z W).
+  H924a  (zegar chi)  |R_A - R_923| <= 0,03  (y nie pochodzi z przeciagania z chi).
+  H924d  (siatka)  |R_D - R_923(k 1)| <= 0,02  (y nie jest artefaktem DX).
+PRZEWIDYWANIA (hipoteza G): c TAK, w TAK, a TAK, d TAK.  Przeciaganie z chi przewiduje a NIE (R_A ~ 0); artefakt siatki d NIE.
+DECYZJA.  c, w, a, d TAK -> y_psi to czynnik geometrii jadra (m_eff = n + R): dalej 925 -- pomiar m_eff z pola (katowa pochodna fazy pola jednego
+  przejscia w miejscu czastki, tylko druk) i poprawka PCOR z m_eff zamiast L (cel J_p = n).  c TAK, w NIE -> y ~ p, ale nie z jadra: do autora.
+  a NIE -> zrodlem jest zegar chi: dalej audyt zgodnosci chi.  d NIE -> artefakt siatki: DX = W / 10 do programu bazowego i powtorka granic.
+  c NIE -> y nie jest proporcjonalne do precesji: do autora.  h NIE w ramieniu -> to ramie bez werdyktu, reszta wg regul.
+LIMITS.  Hipoteza G sformulowana po wynikach 923 (ujawnione); W i DX zmieniaja tez pole chi; C 274 zmienia tez retardacje i spin;
+  ramie A zostawia L bez kwantowania (orbita moze dryfowac); 2S nie badany.
+UJAWNIENIE.  Prawidlowosc y_psi / p ~ 0,148 znaleziona po wynikach 923 przegladem archiwow 919-923 przed tym preregiem; runs/jobs924.py,
+  runs/all.sh, ana924.py pisane po tym preregu; drzewo daad9446.
+UZUPELNIENIE 1 (2026-12-06 07:55, po biegach i analizie out/ana924.txt).
+CZASY.  build 2026-12-06 01:32:52, ALLDONE 2026-12-06 07:53:48; 70 / 70 biegow, 0 FAIL, puste .err, 0 STOP, journalctl -k bez OOM.
+ODSTEPSTWA.  (1) ana924.py napisany po starcie biegow, przed wynikami; sprawdzony na kontroli dodatniej (kopie biegow P 923 podstawione za kazde
+  ramie: b, h, a, d TAK, c i w NIE, jak oczekiwano; katalog probny usuniety).  (2) W trakcie biegow (pytanie autora o postep, 07:14) ogladana
+  tylko liczba gotowych biegow, FAIL, .err, STOP i OOM -- bez danych.  Poza tym bez odstepstw.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno; Ps p-Ps / o-Ps raport).
+  H924b  TAK (K: 5 / 5 bajtowo jak archiwum 923).
+  H924h  TAK (W16, W30, D, A, C: 0 STOP, |J_p - n| <= 1e-3; ramie A: L - 1/2 dryfuje do +1,2..+3,8e-2, jak ujawniono w LIMITS).
+  H924c  TAK (GLOWNA C; Z T, F0 T, F1 T).  R_C +0,1629 / +0,1629 / +0,1629 wobec R_923 +0,1499 / +0,1499 / +0,1499 (roznica +0,013 <= 0,02)
+         przy p_C / p_923 = 0,233 we wszystkich trzech kanalach: y_psi jest proporcjonalne do precesji.
+  H924w  NIE (GLOWNA W; Z N, F0 N, F1 N).  R_W16 +0,1365 / +0,1364 / +0,1364, R_923 (W 2) +0,1499, R_W30 +0,1732 / +0,1732 / +0,1732;
+         R_W30 - R_W16 = +0,037 < 0,05.  R rosnie z W monotonicznie, ale slabo (dR / dW ~ +0,026); ekstrapolacja liniowa do W -> 0 daje ~ +0,10,
+         nie -1/2 (m_eff -> L), jak przewidywala hipoteza G.
+  H924a  TAK (Z T, F0 T, F1 T).  R_A +0,1539 / +0,1544 / +0,1544 (|R_A - R_923| <= 0,005) mimo dryfu L o 1e-2: y_psi nie pochodzi z zegara chi.
+  H924d  TAK (Z T, F0 T, F1 T).  y / p (k 1) przy DX = W / 10: +0,1471 / +0,1470 / +0,1470 wobec 923 +0,1464 / +0,1463 / +0,1463: nie siatka.
+LINIE / RAPORT.  Biegi tylko do pomiaru zegara (C 274 i inne W nie sa modelem fizycznym) -- bez linii wobec pomiaru; linie modelu bez zmian od 923
+  (1S-2S Z 2 466 061 400,089 MHz = 121,567313 nm = 10,19881047 eV, -5,31e-9 od Parthey 2011; F=0 / F=1 -2,83 / -2,85e-8; o-Ps +2,88e-7 od Fee 1993).
+  Ps 1S (y = a + b / k): 923 a +2,73e-6 / +2,76e-6 (p-Ps / o-Ps), R_a +0,027; W16 (W 3,2) a +1,0e-5, R_a +0,105; C 274 a +1,7e-6, R_a +0,077;
+  A a -2,9e-5, R_a -0,26 (L dryfuje -1,6e-2); W30 (W 6,0) rezim rozjechany: y +3,5e-3 przy k 0,5, a -9,4e-4 (dopasowanie a + b / k nie trzyma).
+  W Ps czesc 1 / kappa dominuje (b +1,2..2,5e-4); p-Ps i o-Ps zgodne do 1 %.  D Ps (k 1): y +2,51e-4 jak 923.
+POST HOC (po wynikach, nie reguly; arytmetyka z wierszy raportu).
+  (a) Faza pola psi w miejscu czastki thps0 (kappa -> 0) = -0,0931 / -0,1043 / -0,1173 (W16 / W2 / W30) i -0,0260 (C 274), czyli
+      thps0 ~ -g p0 / GAM z g = 0,91 / 1,00 / 1,11 / 1,07 (GAM = 1e-3 na jednostke czasu, T_1S ~ 2 pi): faza pola jest opozniona o kat precesji
+      zebrany przez pamiec pola 1 / GAM (srednio 1 / (GAM T) ~ 160 cykli).
+  (b) y0 / |thps0| = 1,50 / 1,50 / 1,57e-4 (W16 / W2 / W30), 1,52e-4 (C) -- y_psi idzie za opoznieniem fazy pola; zaleznosc od W wchodzi glownie
+      przez g (geometria), a skala przez pamiec pola.  Jesli tak, R ~ 1 / GAM -- nie sprawdzone (GAM nie zmieniane).
+  (c) Ramie A: bez sily chi L nie jest kwantowane (L - 1/2 ~ 1e-2), a y_psi / p bez zmian -- zegar psi trzyma n niezaleznie od chi.
+DECYZJA (wg preregu: c TAK, w NIE -> y ~ p, ale nie z samej szerokosci jadra: do autora).  Hipoteza G w postaci m_eff -> L przy waskim jadrze
+  odrzucona; zostaje y_psi ~ p ze slaba zaleznoscia od W, niezalezne od chi i siatki.  Kandydaci 925 (do autora): (1) zrodlo przez pamiec pola --
+  ramie GAM 5e-4 / 2e-3 (przewidywanie z post hoc (a, b): thps i R ~ 1 / GAM); (2) poprawka zegara psi o zmierzone opoznienie fazy pola
+  (dps -= thps-zaleznie) bez nowej fizyki; (3) odpowiednik RCOR dla fazy spinu w kanalach F (L_F - 1/2 = +8,5e-5, z 923).

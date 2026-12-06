@@ -12676,6 +12676,30 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Skąd bierze się odchyłka zegara ψ — z precesji widzianej przez pole z pamięcią, nie z szerokości jądra (audyt 924)
+
+Po 923 została jedna wyraźna reszta: zegar ψ w 1S wodoru liczy na obieg n + 1,6·10⁻⁵ zamiast n. Przeglądając stare dane
+zauważyłem, że ta odchyłka to zawsze ok. 0,15 precesji orbity — w każdym biegu, w każdym kanale, także bez poprawki precesji
+z 920. Moje podejrzenie: pole ψ jest zapisywane szerokim jądrem (W = 2, rzędu samej orbity), więc obraca się razem z orbitą
+i zegar dostraja się do fazy pola, a nie do idealnego n. Jeśli tak, odchyłka powinna rosnąć z szerokością jądra i przy wąskim
+jądrze zmienić znak. Nie zmieniałem programu, tylko parametry: jądro węższe i szersze, gęstsza siatka, wyłączona siła χ
+i dwukrotnie większe C (precesja ok. 4 razy mniejsza).
+
+Proporcjonalność do precesji się potwierdziła: przy C = 274 precesja spadła do 0,23, a stosunek odchyłki do precesji prawie
+się nie zmienił (0,163 wobec 0,150). Zegar χ nie jest winny — bez jego siły L odpływa o 10⁻², a stosunek zostaje 0,154.
+Siatka też nie (0,147 przy dwa razy gęstszej). Ale szerokość jądra działa słabo: 0,136 przy W 1,6, 0,173 przy W 3 —
+reguła główna chciała różnicy co najmniej 0,05, wyszło 0,037, więc NIE. Przy zerowej szerokości byłoby ok. +0,10, nie −½.
+Hipoteza w tej postaci odpada. Wodór Z, F = 0 i F = 1 dają te same liczby; pozytonium (raport) żyje w innym reżimie,
+gdzie dominuje część ~1/κ.
+
+Po fakcie znalazłem lepszy trop. Faza pola ψ w miejscu cząstki jest opóźniona dokładnie o tyle, ile orbita sprecesuje w czasie
+pamięci pola 1/GAM (ok. 160 obiegów): thps ≈ −p/GAM, z czynnikiem 0,91–1,11 zależnym od jądra. A odchyłka zegara jest w każdym
+ramieniu tym samym ułamkiem tego opóźnienia (1,5·10⁻⁴). Czyli zegar goni pole, które pamięta orbitę sprzed setek obiegów.
+Tego jeszcze nie sprawdziłem — przewiduje, że odchyłka zmaleje dwa razy przy dwa razy krótszej pamięci pola. Linie modelu się
+nie zmieniły (1S–2S Z −5,3·10⁻⁹ od Partheya, F −2,8·10⁻⁸, o-Ps +2,9·10⁻⁷ od Fee). Dla modelu: ostatnia reszta orbity 1S
+to nie fizyka zegara, tylko opóźnienie pola z pamięcią; następny krok (decyzja autora) to zmiana GAM albo poprawka zegara
+ψ o zmierzone opóźnienie fazy pola. Dane: `audits/data/section-924/`.
+
 #### Zegar χ liczy teraz fazę jak zegar ψ — orbita 1S prawie wróciła, linia Z w 5·10⁻⁹ (audyt 923)
 
 Po 922 zauważyłem w danych coś, czego nie szukałem: w stanie 1S wodoru oba zegary w każdym obiegu radialnym odstają od

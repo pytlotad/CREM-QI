@@ -1,0 +1,11 @@
+AUDYT 924 -- PROVENANCE
+Drzewo bazowe: daad9446 (audyt 923).  Silnik nietkniety.  Program ../section-923/local923.cpp bez zmian (RCOR 1, CHIR 1, EEV 1, PSTART 1, PHD 1,
+  PCOR 1, FEM 1, D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1); zmieniane tylko parametry srodowiska W, DX, C, KAPR.
+Pliki: prereg924.txt (2026-12-06 01:32, UZUPELNIENIE 1 2026-12-06 07:55), runs/jobs924.py (70 biegow z linii P 923 1S q 10: K 5 bez zmian,
+  W16 15 (W x 0,8), W30 15 (W x 1,5), D 5 (DX = W / 10, k 1), A 15 (KAPR 0), C 15 (C 274); z ../section-923/runs/jobs923.py), runs/all.sh
+  (kompilacja ../section-923/local923.cpp, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana924.py (reguly, pisany przed wynikami, sprawdzony na kontroli
+  dodatniej z danych 923; odniesienie i H924b wobec ../section-923/runs/runs923_{1,2}.tar.xz).
+Biegi: build 2026-12-06 01:32:52 - ALLDONE 2026-12-06 07:53:48, wyniki w runs/runs924_1.tar.xz (K, W16, D), runs/runs924_2.tar.xz (W30),
+  runs/runs924_3.tar.xz (A, C) (out/runs, kazde < 50 MB); analiza out/ana924.txt, log out/runs924.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s924 (usuniete).
+Pomiary (linie modelu bez zmian od 923): Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

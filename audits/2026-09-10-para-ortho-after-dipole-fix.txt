@@ -14347,3 +14347,15 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      - 2,06e-5 = -5,0e-6).  F: L - 1/2 +8,5e-5 z fazy spinu (bez odpowiednika RCOR).  Szacunek H -> 0 z kroku 920 po RCOR niepewny.
 923d. DECYZJA.  Wg preregu a TAK, r NIE -> do autora.  RCOR w programie roboczym.  Kandydaci 924: zrodlo y_psi = J_p - n; RCOR dla fazy spinu
      w F; seria H/2 z RCOR; potem L5a.
+924. Zrodlo odchylki zegara psi y_psi = J_p - n w 1S wodoru (data audits/data/section-924/; ../section-923/local923.cpp bez zmian, zmieniane tylko
+     W, DX, C, KAPR; K 5 = linie P 923 1S q 10 k 1, W16 15 (W x 0,8), W30 15 (W x 1,5), D 5 (DX = W / 10), A 15 (KAPR 0), C 15 (C 274); 70 biegow).
+     Polecenie autora: "Zrobmy 1".  Miara R = y0 / p0 (kappa -> 0); R_923 +0,1499.
+     WERDYKTY.  H924b TAK (5 / 5); H924h TAK (0 STOP); H924c TAK (GLOWNA C: R_C +0,1629 / +0,1629 / +0,1629 przy p_C / p_923 0,233); H924w NIE
+     (GLOWNA W: R_W16 +0,1365 / +0,1364 / +0,1364, R_W30 +0,1732 / +0,1732 / +0,1732, roznica +0,037 < 0,05); H924a TAK (R_A +0,154);
+     H924d TAK (y / p k 1 +0,1471 / +0,1470 / +0,1470 wobec +0,1464 / +0,1463 / +0,1463) -- wodor Z / F=0 / F=1.
+924b. RAPORT.  Linie bez zmian od 923 (Z 2 466 061 400,089 MHz = 121,567313 nm = 10,19881047 eV, -5,31e-9 od Parthey 2011; F -2,8e-8; o-Ps
+     +2,88e-7 od Fee 1993).  Ps 1S y = a + b / k: 923 a +2,7e-6, W16 +1,0e-5, C +1,7e-6, A -2,9e-5, W30 rozjechane; p-Ps / o-Ps zgodne do 1 %.
+924c. POST HOC.  thps0 ~ -g p0 / GAM (g 0,91 / 1,00 / 1,11 / 1,07 dla W16 / W2 / W30 / C): faza pola opozniona o precesje z pamieci 1 / GAM;
+     y0 / |thps0| = 1,50 / 1,50 / 1,57 / 1,52e-4.  Ekstrapolacja R do W -> 0 ~ +0,10, nie -1/2: hipoteza m_eff -> L odrzucona.
+924d. DECYZJA.  Wg preregu c TAK, w NIE -> do autora.  Kandydaci 925: ramie GAM (przewidywanie R ~ 1 / GAM), poprawka zegara psi o zmierzone
+     opoznienie fazy pola, odpowiednik RCOR dla fazy spinu w F.

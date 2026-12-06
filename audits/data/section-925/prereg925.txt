@@ -1,0 +1,61 @@
+AUDYT 925 -- PAMIEC POLA A ODCHYLKA ZEGARA PSI y_psi = J_p - n W 1S WODORU: RAMIE GAM
+(PROGRAM ../section-923/local923.cpp BEZ ZMIAN; D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1, EEV 1, PSTART 1, PHD 1, PCOR 1, FEM 1, CHIR 1, RCOR 1;
+ZMIENIANE TYLKO PARAMETRY GAM, KAPPA, KAPR; SILNIK NIETKNIETY).
+PREREG 2026-12-06 08:03 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 924: ramie GAM).
+JUZ PRZED PREREGIEM (ujawnione; z out/ana924.txt):
+  - 924: R = y0 / p0 (kappa -> 0) ~ y_psi / precesja: 923 +0,150, C 274 +0,163 (precesja x 0,23), bez sily chi +0,154, DX = W / 10 +0,147,
+    W 1,6 / 3 +0,136 / +0,173 -- y_psi ~ p, nie z chi ani z siatki, slabo od W.
+  - POST HOC 924: faza pola psi w miejscu czastki thps0 ~ -g p0 / GAM (g = -thps0 GAM / p0 = 0,91 / 1,00 / 1,11 / 1,07 dla W 1,6 / 2 / 3 / C 274),
+    y0 / |thps0| = 1,50 / 1,50 / 1,57 / 1,52e-4.  Obraz: pole pamieta orbite przez 1 / GAM (~ 160 obiegow 1S) i jest opoznione o zebrany kat
+    precesji; zegar psi idzie za ta faza.
+  - Kod: pole zapisywane bez normowania przez GAM i gasnace jak e^{-GAM t}, wiec amplituda ustalona ~ 1 / (GAM T); sila psi ~ KAPPA x pole,
+    sila chi ~ KAPR x pole chi (to samo GAM).  W liniach 923 KAPPA i KAPR podane jawnie (k 1: KAPPA -2,0011e-7, KAPR = 10 KAPPA), GAM domyslne 1e-3.
+CEL.  Sprawdzic, czy y_psi pochodzi z opoznienia fazy pola przez jego pamiec 1 / GAM.
+BIEGI (stan (1, 1/2), q 10; linie P 923 z RCOR=1 z podmienionymi parametrami; wodor Z / F=0 / F=1, Ps p-Ps / o-Ps):
+  K    kontrola: 5 linii P 923 (1S q 10 k 1) bez zmian, nazwy K_<nazwa 923>.                                                     5 biegow
+  G05  GAM = 5e-4, KAPPA i KAPR x 0,5 (sztywnosc KAPPA x amplituda pola bez zmian), k 0,5 / 1 / 2.                              15 biegow
+  G20  GAM = 2e-3, KAPPA i KAPR x 2, k 0,5 / 1 / 2.                                                                              15 biegow
+  razem 35.  TEND 60000 jak 923 (ostatnie 20 % = 12000 >= 6 / GAM przy GAM 5e-4).  Biegi tylko do pomiaru zegara (bez linii wobec pomiaru).
+MIARY (ostatnie 20 % cykli, jak ana924): y = J_p - n, p, thps (faza pola psi w miejscu czastki), L - 1/2, Jr - 1/2.
+  Granice liniowe k -> 0 z k 0,5 / 1 / 2: y0, p0, thps0; R = y0 / p0; g = -thps0 GAM / p0; c = y0 / |thps0|.  Odniesienie 923 z tych samych wzorow.
+REGULY (wodor 1S; Z / F=0 / F=1 osobno, regula TAK gdy TAK we wszystkich trzech; Ps tylko raport, y = a + b / k jak 924):
+  H925b  K: 5 / 5 bajtowo jak archiwum 923 (../section-923/runs/runs923_{1,2}.tar.xz).
+  H925h  0 STOP we wszystkich 35 biegach i |J_p - n| <= 1e-3 w ostatnich 20 % w kazdym biegu wodoru.
+  H925t  (opoznienie fazy pola ~ 1 / GAM)  g_G05 i g_G20 w [0,85; 1,15] (923: 1,00).
+  H925g  (GLOWNA G, y_psi z pamieci pola)  R_G05 / R_G20 >= 2,5 oraz R_G05 > R_923 > R_G20  (czyste 1 / GAM daje 4; y niezalezne od pamieci 1).
+  H925c  (GLOWNA C, y_psi idzie za faza pola)  c_G05 / c_923 i c_G20 / c_923 w [0,85; 1,15].
+PRZEWIDYWANIA (obraz z post hoc 924): t TAK, g TAK (R_G05 ~ +0,30, R_G20 ~ +0,075), c TAK.
+DECYZJA.  t, g, c TAK -> y_psi to opoznienie fazy pola przez pamiec: dalej 926 -- poprawka zegara psi o zmierzone opoznienie fazy pola
+  (kandydat 2 z 924), cel J_p = n.  t TAK, g NIE -> faza pola opozniona, ale zegar jej nie sledzi: do autora.  t NIE -> obraz opoznienia
+  fazy pola bledny: do autora.  g TAK, c NIE -> y zalezy od pamieci, ale nie jak thps: do autora.  h NIE w ramieniu -> to ramie bez werdyktu.
+LIMITS.  Obraz sformulowany po wynikach 924 (ujawnione); skalowanie KAPPA, KAPR ~ GAM zaklada amplitude ~ 1 / GAM (rozbieg pola trwa kilka
+  1 / GAM); GAM zmienia tez pole chi i jego opoznienie; 2S i spin (F) nie badane osobno.
+UJAWNIENIE.  runs/jobs925.py, runs/all.sh, ana925.py pisane po tym preregu; drzewo 230cc54b.
+UZUPELNIENIE 1 (2026-12-06 10:52, po biegach i analizie out/ana925.txt).
+CZASY.  build 2026-12-06 08:03:54, ALLDONE 2026-12-06 10:51:30; 35 / 35 biegow, 0 FAIL, puste .err, 0 STOP, journalctl -k bez OOM.
+ODSTEPSTWA.  ana925.py napisany po starcie biegow, przed wynikami; sprawdzony na pustych danych i na kontroli dodatniej (kopie biegow P 923
+  podstawione za G05 i G20: t TAK, c TAK, g NIE przy R_G05 / R_G20 = 1, b NIE bez K -- jak oczekiwano; katalog probny usuniety).  W trakcie biegow
+  danych nie ogladano.  Poza tym bez odstepstw.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno; Ps p-Ps / o-Ps raport).
+  H925b  TAK (K: 5 / 5 bajtowo jak archiwum 923).
+  H925h  TAK (G05 T, G20 T: 0 STOP, |J_p - n| <= 1e-3).
+  H925t  TAK (Z T, F0 T, F1 T).  g = -thps0 GAM / p0: G05 +0,963 / +0,963 / +0,963, 923 +0,999, G20 +1,029 / +1,029 / +1,029;
+         thps0 -0,2016 / -0,1043 / -0,0537 (GAM 5e-4 / 1e-3 / 2e-3) -- opoznienie fazy pola psi skaluje sie jak 1 / GAM.
+  H925g  NIE (GLOWNA G; Z N, F0 N, F1 N).  R = y0 / p0: G05 +0,1604 / +0,1603 / +0,1603, 923 +0,1499, G20 +0,1557 / +0,1556 / +0,1556;
+         R_G05 / R_G20 = 1,03 (prog 2,5; czyste 1 / GAM 4) i bez porzadku R_G05 > R_923 > R_G20.  y0 +1,68 / +1,56 / +1,62e-5.
+  H925c  NIE (GLOWNA C; Z N, F0 N, F1 N).  c = y0 / |thps0|: c_G05 / c_923 0,555, c_G20 / c_923 2,015 (w kazdym kanale): c ~ GAM.
+LINIE / RAPORT.  Biegi tylko do pomiaru zegara; linie modelu bez zmian od 923 (1S-2S Z 2 466 061 400,089 MHz = 121,567313 nm = 10,19881047 eV,
+  -5,31e-9 od Parthey 2011; F=0 / F=1 -2,83 / -2,85e-8; o-Ps +2,88e-7 od Fee 1993).  Ps 1S (y = a + b / k): G05 a +8,3e-6 / +8,3e-6 (p-Ps / o-Ps),
+  b +1,28e-4, g +1,79; 923 a +2,7e-6, b +2,53e-4, g +3,14; G20 a -6,5e-6 / -6,4e-6, b +5,00e-4, g +5,81 -- w Ps faza pola nie skaluje sie jak
+  1 / GAM (pamiec 1 / (GAM T) tylko ~ 10-40 obiegow), a czesc 1 / kappa rosnie z GAM (b ~ GAM); p-Ps i o-Ps zgodne do 1 %.
+POST HOC (po wynikach, nie reguly; arytmetyka z wierszy raportu).
+  (a) y_psi nie zalezy od pamieci pola (R 0,150..0,160 przy 4-krotnej zmianie GAM), od chi (924 A), od siatki (924 D) i slabo od W (924 W);
+      zbieznosc y0 / |thps0| w 924 byla przypadkowa (oba ~ p przy stalym GAM).  y_psi ~ 0,15 p wyglada na wlasnosc samej definicji fazy zegara psi
+      na orbicie precesujacej (1S: L = 1/2, e = 0,866; 2S: y / p ~ -1,2 przy e = 0,968).
+  (b) Jr0 - 1/2 zalezy od GAM: -0,86 / -2,06 / -2,70e-5 (GAM 5e-4 / 1e-3 / 2e-3), przy stalym y_psi; suma J_p + Jr - n - 1/2 = +0,82 / -0,50 /
+      -1,08e-5 -- stala blokady (923) zalezy od pamieci pola (faza pola chi thch 0,23 / 0,13 / 0,07 przy k 0,5 ~ 1 / GAM), w przyblizeniu liniowo
+      w 1 / GAM.  L0 - 1/2 Z +3,1 / +4,2 / +4,9e-5.
+DECYZJA (wg preregu: t TAK, g NIE -> faza pola opozniona jak 1 / GAM, ale zegar psi jej nie sledzi: do autora).  Obraz y_psi z pamieci pola
+  odrzucony; kandydat 2 z 924 (poprawka zegara psi o opoznienie fazy pola) traci podstawe.  Kandydaci 926 (do autora): (1) test definicji zegara
+  psi na zadanej orbicie Sommerfelda z precesja (bez pola, tylko druk: czy odczyt dps - p L na idealnej orbicie J = n daje y / p ~ 0,15 w 1S i
+  ~ -1,2 w 2S); (2) odpowiednik RCOR dla fazy spinu w F (L_F - 1/2 = +8,5e-5); (3) zaleznosc stalej blokady od GAM (post hoc b) jako zrodlo Jr - 1/2.

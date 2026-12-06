@@ -1,0 +1,11 @@
+AUDYT 925 -- PROVENANCE
+Drzewo bazowe: 230cc54b (audyt 924).  Silnik nietkniety.  Program ../section-923/local923.cpp bez zmian (RCOR 1, CHIR 1, EEV 1, PSTART 1, PHD 1,
+  PCOR 1, FEM 1, D3 0, MODE 1 + RCLK 1 MAS 1 CHIP 1); zmieniane tylko parametry srodowiska GAM, KAPPA, KAPR.
+Pliki: prereg925.txt (2026-12-06 08:03, UZUPELNIENIE 1 2026-12-06 10:52), runs/jobs925.py (35 biegow z linii P 923 1S q 10: K 5 bez zmian,
+  G05 15 (GAM 5e-4, KAPPA i KAPR x 0,5), G20 15 (GAM 2e-3, KAPPA i KAPR x 2); z ../section-923/runs/jobs923.py), runs/all.sh (kompilacja
+  ../section-923/local923.cpp, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana925.py (reguly, pisany przed wynikami, sprawdzony na kontroli dodatniej
+  z danych 923; odniesienie i H925b wobec ../section-923/runs/runs923_{1,2}.tar.xz).
+Biegi: build 2026-12-06 08:03:54 - ALLDONE 2026-12-06 10:51:30, wyniki w runs/runs925_1.tar.xz (K, G05) i runs/runs925_2.tar.xz (G20)
+  (out/runs, kazde < 50 MB); analiza out/ana925.txt, log out/runs925.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s925 (usuniete).
+Pomiary (linie modelu bez zmian od 923): Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

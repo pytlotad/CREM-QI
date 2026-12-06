@@ -12676,6 +12676,26 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Pamięć pola nie jest winna — odchyłka zegara ψ zostaje przy 0,15 precesji (audyt 925)
+
+W 924 zauważyłem po fakcie, że faza pola ψ w miejscu cząstki jest opóźniona o tyle, ile orbita sprecesuje w czasie pamięci
+pola, i że odchyłka zegara ψ była w każdym ramieniu tym samym ułamkiem tego opóźnienia. Prosty test: zmienić długość pamięci
+pola GAM dwa razy w górę i w dół. Żeby nie zmienić przy tym siły prowadzenia, skalowałem razem z GAM stałe sprzężenia.
+Program bez zmian; kontrola bajtowo jak 923.
+
+Połowa obrazu się zgadza: opóźnienie fazy pola skaluje się dokładnie jak 1/GAM (−0,20 / −0,10 / −0,05 rad). Ale odchyłka
+zegara się nie rusza: 0,160 / 0,150 / 0,156 precesji. Reguła główna chciała co najmniej 2,5-krotnej różnicy między
+skrajnymi ramionami, wyszło 1,03 — NIE. Zbieżność w 924 była przypadkowa: obie wielkości są proporcjonalne do precesji, gdy
+pamięć pola jest stała. Wodór Z, F = 0 i F = 1 dają te same liczby; w pozytonium pamięć pola obejmuje tylko kilkadziesiąt
+obiegów i faza pola nie skaluje się tak prosto.
+
+Po 924 i 925 lista wykluczeń jest długa: odchyłka zegara ψ nie pochodzi z drugiego zegara, z siatki, z pamięci pola i prawie
+nie z szerokości jądra. Zostaje sama definicja fazy zegara na orbicie, która precesuje — co da się sprawdzić bez pola, na
+zadanej orbicie Sommerfelda. Przy okazji wyszło coś innego: akcja radialna i stała, przy której blokada trzyma orbitę, zależą
+od GAM (Jr − ½ od −0,9 do −2,7·10⁻⁵). Linie modelu się nie zmieniły (1S–2S Z −5,3·10⁻⁹ od Partheya, F −2,8·10⁻⁸, o-Ps
++2,9·10⁻⁷ od Fee). Dla modelu: poprawka zegara o opóźnienie pola nie ma podstawy; następny krok (decyzja autora) to test
+definicji zegara ψ na idealnej orbicie, ta sama poprawka dla fazy spinu albo zależność blokady od GAM. Dane: `audits/data/section-925/`.
+
 #### Skąd bierze się odchyłka zegara ψ — z precesji widzianej przez pole z pamięcią, nie z szerokości jądra (audyt 924)
 
 Po 923 została jedna wyraźna reszta: zegar ψ w 1S wodoru liczy na obieg n + 1,6·10⁻⁵ zamiast n. Przeglądając stare dane

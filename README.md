@@ -12676,6 +12676,26 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Sprostowanie: w kanałach ze spinem to fizyka, nie księgowość; −0,13 p nie pochodzi z żadnej siły (audyt 927)
+
+W 926 napisałem, że w kanałach F zegarowi brakuje członu −S·p. Zanim go dodałem, zajrzałem do danych: faza spinu
+elektronu na jeden obieg wynosi prawie dokładnie tyle, ile precesja orbity (1,00 p). To nie jest przeoczony kąt w
+rachunku, tylko pełne sprzężenie spin-orbita elektronu (precesja Thomasa) na orbicie z L = ½. Odjęcie go nie poprawiłoby
+definicji, lecz wyrzuciło z modelu kawałek fizyki — a to decyzja autora, nie poprawka. W prawdziwym stanie S (l = 0)
+takiego sprzężenia nie ma, więc pytanie jest zasadne, ale fizyczne. Reguła tego audytu to potwierdziła we wszystkich
+wariantach: w F = 0 i F = 1 cała różnica wobec kanału Z to faza spin-orbita elektronu.
+
+Drugą część — zegar odstaje od Jr + L o −0,13 precesji w 1S — próbowałem przypisać sile. Na orbicie swobodnej wyłączałem
+po kolei zwrot wzajemnego członu 1/c³, reakcję promieniowania z jej zwrotem i człon kanoniczny. Nic nie ruszyło −0,13 p
+(wszystkie warianty −0,130…−0,132). Bez zwrotu 1/c³ orbita powoli traci energię, ale miara na obieg zostaje. W wodorze
+proton prawie stoi, więc oddziaływanie jest prawie zwykłym polem Coulomba, dla którego relatywistyczna akcja J = Jr + L
+jest dokładna. To raczej wskazuje na sam rachunek (całkowanie, podział obiegu w peryhelium) niż na fizykę. W pozytonium
+człon Darwina daje +0,5 p, a reszta ma ten sam znak co w wodorze. Linie modelu się nie zmieniły (1S–2S Z −5,3·10⁻⁹ od
+Partheya, F −2,8·10⁻⁸, o-Ps +2,9·10⁻⁷ od Fee).
+
+Dla modelu: następny krok (decyzja autora) to sprawdzenie rachunku — druk zmiany L w obiegu i krok całkowania o połowę
+mniejszy — oraz decyzja, czy stan S w modelu ma nieść sprzężenie spin-orbita elektronu. Dane: `audits/data/section-927/`.
+
 #### Zegar ψ na zadanej orbicie: dwie odchyłki rozplątane, ale kontrola nie przeszła (audyt 926)
 
 Po 924 i 925 zostało podejrzenie, że reszta zegara ψ w 1S (0,15 precesji na obieg) bierze się z samej definicji fazy

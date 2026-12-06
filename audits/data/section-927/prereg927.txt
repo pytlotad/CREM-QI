@@ -1,0 +1,65 @@
+AUDYT 927 -- DEFINICJA ODCZYTU ZEGARA PSI NA ORBICIE SWOBODNEJ: ZRODLO -0,13 p W 1S I SKLAD FAZY SPINU (TYLKO DRUK)
+(PROGRAM ../section-923/local923.cpp BEZ ZMIAN; ZMIENIANE TYLKO PRZELACZNIKI XRET, LL, CANON NA LINIACH RAMIENIA F Z 926; SILNIK NIETKNIETY).
+PREREG 2026-12-06 14:00 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 926: poprawka definicji -- czlon spinu i zrodlo -0,13 p w 1S Z).
+JUZ PRZED PREREGIEM (ujawnione; przeglad archiwum 926 runs926.tar.xz po wynikach 926, przed tym preregiem):
+  - Faza spinu na cykl: wodor Phi2 / 2 pi = 1,0023 p (elektron), Phi1 / 2 pi = 0,0030 p (proton); Ps Phi1 = Phi2 = 0,7514 p.  Roznica F - Z
+    (-0,50 p) to wiec cala faza spin-orbita elektronu MS2 Phi2 / 2 pi, nie ksiegowy kat precesji -- POST HOC (b) z 926 ("brak -S p w definicji")
+    byl zle nazwany: odjecie S p usunieloby sprzezenie spin-orbita (zmiana fizyki, decyzja autora), nie poprawilo definicji.
+  - Z 1S: J_tot - Jr - L = -0,1304 p jednakowo w Z / F=0 / F=1 (czesc orbitalna, bez spinu), 2S -0,0010 p; kolumna dJ (calka 2 L_D / 2 pi)
+    wodor +0,0011 p 1S -- czlon Darwina (u1.u2, tlumiony masa protonu) NIE jest zrodlem.  Ps: J - Jr - L +0,313 p (1S), dJ +0,501 p.
+  - Kod: L = r x p (mechaniczny, p stanu), Jr = calka (p.n)(v.n) dt, J_tot = Ac / 2 pi - L_c p, Ac = calka (p.v - 2 L_D) dt.  Tozsamosc daje
+    J_tot - Jr - L = (1 / 2 pi) calka (L - L_c) theta' dt - (calka 2 L_D) / 2 pi: reszta bez Darwina = korelacja zmian L w cyklu z theta'.
+    W cyklu L zmieniaja sily nie centralne: oddzialywanie LW (E, B -- nie wylaczalne), XRET (zwrot czlonu 1/c^3), LL + SRET / SAVG (reakcja
+    promieniowania i jej zwrot z czlonem stycznym).
+CEL.  Wskazac, ktora sila daje J_tot - Jr - L = -0,13 p w 1S, i opisac regula sklad fazy spinu w kanalach F.
+BIEGI (linie ramienia F z 926: KAPPA = KAPR = 0, TEND 20000; 1S n1 q10 k10 i 2S n2 q10 k40; wodor Z / F=0 / F=1, Ps p-Ps / o-Ps):
+  K   kontrola: linie F 926 1S Z i 2S Z bez zmian, nazwy K_<nazwa 926>.                                          2 biegi
+  NX  XRET = 0.                                                                                                     10 biegow
+  NL  LL = 0 (wylacza tez SRET / SAVG, ktore dzialaja tylko z LL).                                                 10 biegow
+  NB  XRET = 0 i LL = 0.                                                                                            10 biegow
+  NC  CANON = 0 (Ac bez -2 L_D).                                                                                    10 biegow
+  razem 42.
+MIARY (ostatnie 20 % cykli): y_orb = J_tot - Jr - L (bez spinu), p, spin s = (MS1 Phi1 + MS2 Phi2) / 2 pi, y_def = y_orb - s; dJ; dryf J_tot.
+REGULY (wodor; Z / F=0 / F=1 osobno, regula TAK gdy TAK we wszystkich trzech; Ps tylko raport):
+  H927b  K: 2 / 2 bajtowo jak archiwum 926 (../section-926/runs/runs926.tar.xz).
+  H927h  0 STOP; |dryf J_tot| w ostatnich 20 % <= 1e-5 w biegach wodoru.
+  H927s  (spin)  w kazdym ramieniu w F=0 / F=1: MS2 Phi2 / 2 pi / p w [0,48; 0,52] i |(y_def(F) - y_def(Z)) / p + s / p| <= 0,01 (Z: s = 0 -> T).
+  H927z  (GLOWNA Z)  NB: |y_orb / p| <= 0,02 w 1S i 2S  (bez XRET i LL definicja jest dokladna).
+  H927a  (przypisanie)  dokladnie jedno z NX, NL ma |y_orb / p| <= 0,02 w 1S.
+  H927c  (Darwin)  |y_orb(NC) - y_orb(926 F)| / p <= 0,01 w 1S i 2S (odniesienie: archiwum 926, -0,1304 / -0,0010 p).
+PRZEWIDYWANIA: s TAK, c TAK; z, a nieznane (zrodlo moze lezec w samym oddzialywaniu LW, ktorego nie da sie wylaczyc -- wtedy z NIE).
+DECYZJA.  z TAK i a TAK -> -0,13 p niesie wskazana sila (zmiana mechanicznego L w cyklu): dalej 928 -- odczyt z kanonicznym L lub z calka L theta'
+  (tylko druk) w blokadzie, potem linie.  z TAK, a NIE -> obie sily razem: jak wyzej z obiema.  z NIE -> zrodlo w oddzialywaniu LW (L mechaniczne
+  vs kanoniczne): 928 -- druk calki (L - L_c) theta' i L kanonicznego.  c NIE -> czlon Darwina nie jest pomijalny: do autora.  s TAK -> czlon
+  spinu w F to faza spin-orbita elektronu: decyzja fizyczna autora (zostawic / usunac dla stanow S / inaczej), nie poprawka definicji.
+LIMITS.  Orbita bez blokady (J swobodne, dryf); wylaczenie LL zmienia energie orbity w czasie (bez zwrotu); E i B LW zostaja.
+UJAWNIENIE.  runs/jobs927.py, runs/all.sh, ana927.py pisane po tym preregu; drzewo c04ac0eb.
+UZUPELNIENIE 1 (2026-12-06 14:58, po biegach i analizie out/ana927.txt).
+CZASY.  build 2026-12-06 14:00:38, ALLDONE 14:57:39; 42 / 42 biegi, 0 FAIL, puste .err, 0 STOP, journalctl -k bez OOM.
+ODSTEPSTWA.  ana927.py napisany po starcie biegow, przed wynikami; sprawdzony na kontroli dodatniej (kopie biegow F 926 podstawione za
+  wszystkie ramiona: b, h, s, c TAK, z i a NIE -- jak oczekiwano; katalog probny usuniety).  W trakcie biegow danych nie ogladano.
+WERDYKTY (wg preregu; wodor Z / F=0 / F=1 osobno; Ps p-Ps / o-Ps raport).
+  H927b  TAK (K: 2 / 2 bajtowo jak archiwum 926).
+  H927h  NIE (0 STOP, ale dryf J_tot w ostatnich 20 % w NX i NB -4,8e-5 (1S) / -5,1e-5 (2S) > 1e-5 we wszystkich kanalach: bez XRET orbita traci
+         energie -- XRET zwraca wzajemny czlon 1/c^3).  NL i NC: dryf +1,5 / +1,8e-6 jak 926.  Miara y_orb jest na cykl i dryf jej nie rusza
+         (NX -0,1309 wobec NL -0,1307), wiec werdykty z i a podane, z tym zastrzezeniem.
+  H927s  TAK (Z T, F0 T, F1 T).  We wszystkich ramionach MS2 Phi2 / 2 pi / p = +0,5012 (F=0 i F=1, 1S i 2S), s / p = +0,4996 (F=0: -1/2 Phi1 +
+         1/2 Phi2; F=1: +1/2 Phi1 + 1/2 Phi2 -- faza protonu 0,003 p), y_def(F) - y_def(Z) = -s: czlon spinu w F to faza spin-orbita elektronu.
+  H927z  NIE (GLOWNA Z; Z N, F0 N, F1 N).  NB (bez XRET i LL): y_orb / p 1S -0,1312 / -0,1312 / -0,1312, 2S -0,0016 / -0,0015 / -0,0015.
+  H927a  NIE (Z N, F0 N, F1 N).  1S y_orb / p: 926 -0,1305, NX -0,1309, NL -0,1307, NB -0,1312, NC -0,1316 -- zadna sila nie rusza -0,13 p.
+  H927c  TAK (Z T, F0 T, F1 T).  NC (bez -2 L_D): zmiana y_orb -0,0011 p (1S) / -0,0002 p (2S).
+LINIE / RAPORT.  Biegi tylko do pomiaru zegara (orbita swobodna); linie modelu bez zmian od 923 (1S-2S Z 2 466 061 400,089 MHz = 121,567313 nm =
+  10,19881047 eV, -5,31e-9 od Parthey 2011; F=0 / F=1 -2,83 / -2,85e-8; o-Ps +2,88e-7 od Fee 1993).  Ps: y_orb / p 1S +0,313 (926), NX +0,305,
+  NL +0,313, NC -0,188 (= +0,313 - dJ 0,501); 2S +0,391, NC -0,234; s / p o-Ps +0,751, p-Ps 0 (p-Ps i o-Ps y_orb zgodne do 1e-4) -- w Ps
+  czlon Darwina niesie +0,50 p, a reszta orbitalna -0,19 p (1S) / -0,23 p (2S) ma ten sam znak co wodor 1S.
+POST HOC (po wynikach, nie reguly).
+  (a) -0,13 p w 1S wodoru nie pochodzi z XRET, LL / SRET / SAVG ani z czlonu kanonicznego: zostaje oddzialywanie LW (E, B) lub sam rachunek
+      (calkowanie, podzial cyklu w peryhelium).  Proton prawie spoczywa (v_p ~ v / 1836), wiec czlony magnetyczne wzajemne sa ~ 1e-3 p; LW
+      daje prawie statyczne pole Coulomba, dla ktorego relatywistyczne J = Jr + L jest dokladne -- to wskazuje raczej na rachunek niz fizyke.
+  (b) Peryhelium 1S (r 0,134) i 2S (r 0,125) jest podobne, a y_orb rozne (-1,4e-5 wobec -1,6e-7 na cykl) -- blad rozdzielczosci w peryhelium
+      dalby podobne liczby bezwzglednie; nie rozstrzygniete.
+  (c) Faza spin-orbita elektronu Phi2 / 2 pi = 1,00 p w wodorze (w Ps 0,75 p): to fizyczne sprzezenie Thomasa-BMT na orbicie L = 1/2, nie
+      ksiegowosc -- w rzeczywistym stanie S (l = 0) sprzezenia spin-orbita nie ma; w modelu Z (L = 1/2 jak j = 1/2) moze je liczyc podwojnie.
+DECYZJA (wg preregu: z NIE -> zrodlo w oddzialywaniu LW lub poza silami; s TAK -> czlon spinu w F to decyzja fizyczna autora).  Kandydaci 928
+  (do autora): (1) druk calki (L - L_c) theta' i L kanonicznego na cykl oraz ramie krok H / 2 (rozstrzyga fizyka czy rachunek dla -0,13 p);
+  (2) decyzja o fazie spin-orbita elektronu w stanach S (zostawic / usunac / inny model) i jej skutek dla linii F (-2,8e-8).

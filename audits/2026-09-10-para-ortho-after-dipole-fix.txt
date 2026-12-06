@@ -14370,3 +14370,16 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      precesujacej.  Jr0 - 1/2 -0,86 / -2,06 / -2,70e-5, suma J_p + Jr - n - 1/2 +0,82 / -0,50 / -1,08e-5 (ok. liniowo w 1 / GAM).
 925d. DECYZJA.  Wg preregu t TAK, g NIE -> do autora.  Kandydaci 926: test zegara psi na zadanej orbicie Sommerfelda bez pola (tylko druk),
      RCOR dla fazy spinu w F, zaleznosc stalej blokady od GAM.
+926. Definicja i zgodnosc fazy zegara psi na zadanej orbicie, tylko druk (data audits/data/section-926/; F: local923 bez zmian, KAPPA = KAPR = 0,
+     1S q 10 k 1 i 2S q 10 k 4, 10 biegow; Q: coh926.py -- orbita Keplera z ciagla precesja, pole jak w silniku, bez dynamiki; POPRAWKA 1 przed
+     wynikami: kryterium nachylenia fazy S_K zamiast max |Z|).  Polecenie autora: "Zrobmy 1".
+     WERDYKTY.  H926k NIE (Q1 kolowa R 0,0000 T; Q2 1S W 0,1 -0,4103 N) -> Q bez werdyktow; H926l TAK (-0,0015); H926f NIE (y_def / p 1S Z -0,131,
+     F=0 -0,630, F=1 -0,633; 2S Z -0,001, F=0 -0,501, F=1 -0,504) -- wodor Z / F=0 / F=1.  Q (bez werdyktu): R_pred 1S W 1,6 / 2 / 3 -0,702 / -0,792 /
+     -0,898 (zmierzone +0,137 / +0,150 / +0,173), G05 / G20 -0,793 / -0,791, 2S -1,074 (zmierzone -1,133), thps_pred ~ 0,05 x zmierzonego.
+926b. RAPORT.  Linie bez zmian od 923 (Z 2 466 061 400,089 MHz = 121,567313 nm = 10,19881047 eV, -5,31e-9 od Parthey 2011; F -2,8e-8; o-Ps
+     +2,88e-7 od Fee 1993).  R_pred(W) 1S -0,41 / -0,36 / -0,22 / -0,45 / -0,70 / -0,79 / -0,90 (W 0,1..3); Ps 1S W 4 -0,79; F Ps y_def / p 1S
+     p-Ps +0,31, o-Ps -0,44.
+926c. POST HOC.  Granica waska (GAM 3e-2, p 1e-5): R_pred -> -0,50 (= L - n); Q2 zle postawiona.  F: brak -S p w J_tot - spin (F - Z = -0,500 p),
+     tlumaczy L_F - L_Z = +0,51 p z 923.  Silnik 1S obok zgodnosci o ~ p na cykl: R_pred - thps0 GAM T / (2 pi p0) = +0,17..+0,24 (1S), -1,15 (2S).
+926d. DECYZJA.  Wg preregu k NIE -> Q bez werdyktow; f NIE -> audyt definicji.  Kandydaci 927: poprawka definicji (-S p; zrodlo -0,13 p w 1S Z),
+     przyczyna niedopasowania blokady w 1S, potem PCOR z m_eff.

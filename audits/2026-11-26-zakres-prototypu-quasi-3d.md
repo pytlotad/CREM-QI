@@ -132,3 +132,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 923 | poprawka precesji w zegarze χ (RCOR): Jr − ½ −1,25·10⁻⁴ → −2,1·10⁻⁵, linia 1S–2S Z −5,3·10⁻⁹ (pierwszy raz w 10⁻⁸), F −2,8·10⁻⁸; blokada trzyma sumę akcji |
 | (pole lokalne) | 924 | źródło reszty zegara ψ (J_p − n ≈ 0,15 p): proporcjonalne do precesji, nie z χ ani siatki, słabo od szerokości jądra; po fakcie opóźnienie fazy pola przez pamięć 1/GAM; linie bez zmian |
 | (pole lokalne) | 925 | reszta zegara ψ nie zależy od pamięci pola (GAM ×4): zostaje definicja fazy zegara na orbicie precesującej; Jr − ½ zależy od GAM; linie bez zmian |
+| (pole lokalne) | 926 | zegar ψ na zadanej orbicie: w kanałach F brak −S p w definicji (tłumaczy L_F), 1S Z −0,13 p na orbicie swobodnej; warunek zgodności fazy pola przy szerokim jądrze + niedopasowanie blokady w 1S tłumaczą y_ψ; linie bez zmian |

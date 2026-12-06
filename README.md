@@ -12676,6 +12676,30 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Zegar ψ na zadanej orbicie: dwie odchyłki rozplątane, ale kontrola nie przeszła (audyt 926)
+
+Po 924 i 925 zostało podejrzenie, że reszta zegara ψ w 1S (0,15 precesji na obieg) bierze się z samej definicji fazy
+na orbicie, która precesuje. Sprawdziłem to dwiema drogami, niczego nie zmieniając w modelu. Pierwsza: silnik bez sił
+prowadzących, czyli orbita swobodna, i porównanie zegara z akcjami Jr + L. Druga: osobny rachunek, w którym orbitę zadaję
+z góry (Kepler z precesją), zapisuję na niej pole tak jak silnik i pytam, przy jakim tempie fazy kolejne przejścia się
+zgadzają. Ten rachunek najpierw sprawdziłem na orbicie kołowej — kryterium „maksimum zgodności” dawało tam lekko zły wynik,
+więc przed dalszymi rachunkami zmieniłem je na nachylenie fazy kolejnych przejść (opisane w preregu).
+
+Kontrola nie przeszła w całości: orbita kołowa daje dokładnie 0, ale druga kontrola — wąskie jądro w 1S — dała −0,41
+zamiast −0,5. Według preregu rachunek nie dostaje więc werdyktów. Po fakcie okazało się, że to kontrola była źle
+postawiona: przy tej długości pamięci stare przejścia odsuwają się o więcej niż szerokość jądra; przy krótkiej pamięci
+wychodzi −0,50. Definicja też nie przeszła: na orbicie swobodnej zegar odstaje od Jr + L o −0,13 precesji w 1S (w 2S zero),
+a w kanałach ze spinem o dodatkowe −0,5 precesji.
+
+Z tego wynikają dwie rzeczy. Kanały F: zegar liczy fazę spinu na obieg radialny razem z kątem precesji i nie odejmuje
+jej, tak jak odejmuje L·p. To dokładnie tłumaczy, czemu w 923 L w kanałach F było o 0,51 precesji większe niż w Z — to
+definicja, nie fizyka. Kanał Z: rachunek zgodności daje dla szerokiego jądra −0,7…−0,9 zamiast zmierzonych +0,14…+0,17,
+ale w 2S trafia (−1,07 wobec −1,13). Różnica w 1S to prawie dokładnie tyle, ile wynika ze zmierzonego opóźnienia fazy pola:
+silnik w 1S siedzi o ok. jedną precesję na obieg obok zgodności, w 2S w niej. Po tej poprawce przewidywanie trafia w
+0,01–0,08. Linie modelu się nie zmieniły (1S–2S Z −5,3·10⁻⁹ od Partheya, F −2,8·10⁻⁸, o-Ps +2,9·10⁻⁷ od Fee).
+Dla modelu: brak w definicji zegara (−S·p) jest do poprawienia od ręki; następny krok (decyzja autora) to ta poprawka
+razem ze źródłem −0,13 p w 1S albo pytanie, czemu blokada w 1S nie siedzi w zgodności fazy. Dane: `audits/data/section-926/`.
+
 #### Pamięć pola nie jest winna — odchyłka zegara ψ zostaje przy 0,15 precesji (audyt 925)
 
 W 924 zauważyłem po fakcie, że faza pola ψ w miejscu cząstki jest opóźniona o tyle, ile orbita sprecesuje w czasie pamięci

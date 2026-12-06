@@ -1,0 +1,94 @@
+AUDYT 926 -- DEFINICJA I ZGODNOSC FAZY ZEGARA PSI NA ZADANEJ ORBICIE PRECESUJACEJ (TYLKO DRUK)
+(SILNIK NIETKNIETY; ../section-923/local923.cpp BEZ ZMIAN W RAMIENIU F; RAMIE Q -- OSOBNY RACHUNEK PYTHON coh926.py BEZ DYNAMIKI).
+PREREG 2026-12-06 12:57 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 925: test zegara psi na zadanej orbicie Sommerfelda).
+JUZ PRZED PREREGIEM (ujawnione; po wynikach 925, z kodu local923.cpp i out/ana924.txt / out/ana925.txt):
+  - Kod: kolumna J_tot = Ac / 2 pi - L_c p, Ac = calka (p1.u1 + p2.u2 - 2 L_D) dt od peryhelium do peryhelium; tozsamosc p.v = (p.n)(v.n) +
+    L theta' daje na orbicie bez sil Ac / 2 pi = Jr + L (1 + p) - (calka 2 L_D) / 2 pi, czyli J_tot = Jr + L z dokladnoscia do czlonu Darwina.
+    Faza zrodla psi (PCOR) na cykl dps = J (1 + p).  W 923 (1S q 10, kappa -> 0, Z): J_tot - Jr - L = +1,56e-5 + 2,06e-5 - 4,23e-5 = -0,6e-5
+    (-0,06 p), w F -6,0e-5 (L_F wieksze o faze spinu) -- sama definicja J_tot nie daje y_psi = +0,15 p w Z.
+  - Pole: zapis |v_rel| dt G_W(x - r) e^{i phi} (jadro Gaussa, odciecie 3 W), widoczny po TAUEX = 0,3 T0, gasnie e^{-GAM t}; thps = arg calki
+    po cyklu z jednostkowych fazorow psi e^{-i phi} w miejscu czastki.
+  - Szkic analityczny (po 925): pole przejscia sprzed k cykli jest obrocone o 2 pi p k; najblizszy punkt starej orbity jest przesuniety wzdluz
+    stycznej o (z x r).T 2 pi p k, a faza wzdluz drogi rosnie jak |p|, wiec roznica fazy = L 2 pi p k (niezaleznie od mimosrodu).  Waskie jadro
+    -> zgodnosc przy dps = n + p L, czyli R = y / p = L - n (1S: -1/2; 2S L 1/2: -3/2; orbita kolowa n = L: 0).  Szerokie jadro usrednia wzor fazy
+    po obszarze ~ W, wiec R moze byc inne.  924 W 1,6..3 to dla 1S (a = 1) caly czas jadro szerokie; 2S (a = 4, W / a = 0,5) y / p ~ -1,2 blisko
+    granicy waskiej -3/2.  Regula H924w (liniowa ekstrapolacja do W -> 0) mogla byc zle postawiona -- hipoteza G nie jest przez 924 wykluczona.
+  - Zmiana wzgledem propozycji z 925 ("bez pola"): sama definicja jest sprawdzana bez pola i bez blokady (ramie F), a zgodnosc fazy -- z polem
+    zapisanym na zadanej orbicie, bez dynamiki (ramie Q).
+CEL.  (F) czy definicja fazy zegara psi na swobodnej orbicie daje J_tot = Jr + L; (Q) czy warunek zgodnosci fazy pola na zadanej orbicie
+  precesujacej przewiduje zmierzone R = y0 / p0 (1S W 1,6 / 2 / 3, GAM 5e-4 / 1e-3 / 2e-3, 2S) i faze thps0.
+RAMIE F (silnik local923.cpp bez zmian; linie P 923 z KAPPA = 0, KAPR = 0 -- bez sil psi i chi, pole zapisywane; TEND 20000; 10 biegow):
+  1S (n1 q10 k10) i 2S (n2 q10 k40): wodor Z / F=0 / F=1, Ps p-Ps / o-Ps.  Miary (ostatnie 20 % cykli): y_def = (J_tot - spin) - Jr - L, p, y_def / p.
+RAMIE Q (coh926.py; orbita Keplera n, L = 1/2 (e = sqrt(1 - L^2 / n^2)), mu, a = n^2 / mu, T = 2 pi n^3 / mu, obracana ciagle o 2 pi p na cykl;
+  faza zrodla phi = 2 pi (n + d) c(t), c = numer cyklu + udzial calki mu v^2 dt w cyklu; zapis |v| dt G_W e^{i phi} od t - TAUEX wstecz przez 8 / GAM,
+  gasnacy e^{-GAM wiek}; ewaluacja w 256 punktach jednego cyklu, siatka czasu T / 512 (W 0,1: T / 2048); Z(d) = suma dt psi e^{-i phi} po cyklu;
+  d* = argmax |Z(d)|; R_pred = d* / p - n (bo J = dps / (1 + p), dps = n + d); thps_pred = arg suma jednostkowych fazorow przy d*, jak w silniku):
+  Q1 kontrola: orbita kolowa n = 1 (e = 0), W 2;  Q2 kontrola: 1S, W 0,1;  Q3 1S W 1,6 / 2 / 3 (GAM 1e-3, p 1,04e-4);  Q4 1S W 2, p 2,08e-4;
+  Q5 1S W 2, GAM 5e-4 / 2e-3;  Q6 2S W 2 (p 1e-4);  raport: Ps 1S W 4 (mu 1/2), 1S W 0,25 / 0,5 / 1 (krzywa R(W)).
+  Wodor: M1 1836,15267343, M2 1.  Odniesienia zmierzone (granice kappa -> 0, Z / F=0 / F=1): 924 R_W16 +0,1365 / +0,1364 / +0,1364,
+  R_923 +0,1499 / +0,1499 / +0,1499, R_W30 +0,1732 / +0,1732 / +0,1732; 925 R_G05 +0,1604 / +0,1603 / +0,1603, R_G20 +0,1557 / +0,1556 / +0,1556;
+  thps0 924 / 925: W16 -0,0931, W2 -0,1043, W30 -0,1173, G05 -0,2016, G20 -0,0537; 2S: R z granicy liniowej k 2 / 4 / 8 biegow P 923 2S q 10
+  (archiwum ../section-923/runs/runs923_2.tar.xz), liczone w ana926.py.
+REGULY (wodor; Z / F=0 / F=1 osobno, regula TAK gdy TAK we wszystkich trzech; Ps tylko raport):
+  H926k  (kontrola rachunku Q)  Q1 |R_pred| <= 0,02  i  Q2 |R_pred + 1/2| <= 0,05.
+  H926l  (liniowosc w p)  |R_pred(Q4) - R_pred(Q3, W 2)| <= 0,01.
+  H926f  (definicja, ramie F)  |y_def / p| <= 0,05 w 1S i 2S.
+  H926r  (GLOWNA R)  |R_pred - R_meas| <= 0,03 dla 1S W 1,6 / 2 / 3.
+  H926g  (pamiec)  |R_pred - R_meas| <= 0,03 dla G05 i G20.
+  H926s  (2S)  |R_pred(Q6) - R_meas(2S)| <= 0,2.
+  H926t  (faza pola)  thps_pred w granicach +-20 % thps0 zmierzonego dla W16, W2, W30, G05, G20.
+PRZEWIDYWANIA (szkic): k TAK, l TAK, f TAK w Z (w F niepewne: faza spinu), r, g, s, t -- nieznane (szerokie jadro liczone pierwszy raz).
+DECYZJA.  k TAK i r TAK -> y_psi to warunek zgodnosci fazy pola rozmytego jadrem na orbicie precesujacej (hipoteza G w poprawnej postaci):
+  dalej do autora -- (a) PCOR z m_eff = n + R_pred zamiast L (cel J = n) albo (b) jadro wezsze wzgledem orbity / W ~ a.  k NIE -> rachunek Q
+  bledny, bez werdyktow r, g, s, t.  r NIE -> zgodnosc fazy (maksimum |Z|) nie jest warunkiem blokady: do autora.  f NIE w Z -> definicja J_tot
+  wnosi wlasny wklad: audyt definicji.
+LIMITS.  Szkic i kryterium (maksimum |Z|) sformulowane po wynikach 925 (ujawnione); orbita Q nierelatywistyczna z ciagla precesja (bez
+  Darwina, spinu, sil); zaniedbana siatka (924 D) i ksztalt fazy O(p) od PCOR; blokada w silniku moze trzymac inny warunek niz maksimum |Z|;
+  ramie F bez blokady -- orbita swobodna nie ma J = n.
+UJAWNIENIE.  coh926.py, runs/jobs926.py, runs/all.sh, ana926.py pisane po tym preregu; drzewo 6ac65048.
+POPRAWKA 1 (2026-12-06 13:00, przed wynikami ramienia Q poza Q1 i przed wynikami ramienia F; ujawniona).
+  Probny przebieg coh926.py tylko na kontroli Q1 (orbita kolowa, W 2): d* = argmax |Z| = +1,0106e-4, R_pred -0,028 (prog H926k 0,02).  Na orbicie
+  kolowej obrot wzoru jest tozsamy z przesunieciem w czasie, wiec warunek zgodnosci daje dokladnie d = n p (R = 0); odchylka pochodzi z kryterium:
+  maksimum |Z(d)| ma szerokosc ~ GAM T, a pierwsze cykle (przyciete przez TAUEX) maja inna faze i przesuwaja maksimum o ~ (GAM T)^2 / 2 pi
+  (rosnie jak GAM^2).  Kryterium glowne zmienione PRZED dalszymi rachunkami:  d_s = nachylenie fazy wkladow S_K (suma po cyklu ewaluacji wkladow
+  przejsc sprzed K cykli) wzgledem K, dopasowanie liniowe arg S_K (rozwiniete) z wagami |S_K| dla K od 3 do K_max - 2;  R_pred = d_s / p - n,
+  thps_pred liczone przy d_s.  To jest wprost m_eff z hipotezy G (m_eff = d_s / p).  argmax |Z| zostaje jako raport (R_max).  Reguly i progi bez
+  zmian; H926k liczone na nowym kryterium (Q1 i Q2 ponownie).
+UZUPELNIENIE 1 (2026-12-06 13:18, po biegach i analizie out/ana926.txt, out/coh926.txt, out/ph926.txt).
+CZASY.  Ramie F: build 2026-12-06 12:58:02, ALLDONE 13:16:40; 10 / 10 biegow, 0 FAIL, puste .err, 0 STOP, journalctl -k bez OOM.  Ramie Q:
+  coh926.py 13 przypadkow (koniec 13:11:28), ph926.py po fakcie 5 przypadkow (koniec 13:12:38).
+ODSTEPSTWA.  (1) POPRAWKA 1 (13:00): kryterium glowne Q zmienione z argmax |Z| na nachylenie fazy S_K po probnym przebiegu samej kontroli Q1,
+  przed innymi wynikami (ujawnione wyzej; argmax |Z| w raporcie jako R_max).  (2) ana926.py napisany po starcie biegow, przed wynikami, bez
+  kontroli dodatniej (pierwszy przebieg na danych).  (3) ph926.py (po fakcie) napisany po zobaczeniu Q2 w probnym przebiegu, uruchomiony po
+  zakonczeniu Q.  W trakcie biegow danych nie ogladano.
+WERDYKTY (wg preregu i POPRAWKI 1; wodor Z / F=0 / F=1 osobno; Ps p-Ps / o-Ps raport).
+  H926k  NIE.  Q1 (orbita kolowa) R_pred +0,0000 (T); Q2 (1S, W 0,1) R_pred -0,4103, |R + 1/2| = 0,090 > 0,05 (N).  -> wg preregu rachunek Q
+         bez werdyktow r, g, s, t (podane nizej jako raport).
+  H926l  TAK.  R_pred(p 2,08e-4) - R_pred(p 1,04e-4) = -0,0015.
+  H926f  NIE (Z N, F0 N, F1 N).  Orbita swobodna: y_def / p = J_tot - spin - Jr - L, przez p: 1S Z -0,131, F=0 -0,630, F=1 -0,633;
+         2S Z -0,001, F=0 -0,501, F=1 -0,504.
+  H926r  bez werdyktu (wynik NIE): R_pred 1S W 1,6 / 2 / 3 = -0,702 / -0,792 / -0,898 wobec zmierzonych +0,137 / +0,150 / +0,173 (Z = F=0 = F=1).
+  H926g  bez werdyktu (wynik NIE): R_pred G05 / G20 -0,793 / -0,791 (niezalezne od GAM, jak pomiar) wobec +0,160 / +0,156.
+  H926s  bez werdyktu (wynik TAK): R_pred 2S -1,074 wobec zmierzonego -1,133 (Z / F=0 / F=1, z biegow P 923 2S q 10, k -> 0).
+  H926t  bez werdyktu (wynik NIE): thps_pred -0,006 / -0,006 / -0,003 / -0,011 / -0,003 wobec -0,093 / -0,104 / -0,117 / -0,202 / -0,054.
+LINIE / RAPORT.  Biegi tylko do pomiaru zegara; linie modelu bez zmian od 923 (1S-2S Z 2 466 061 400,089 MHz = 121,567313 nm = 10,19881047 eV,
+  -5,31e-9 od Parthey 2011; F=0 / F=1 -2,83 / -2,85e-8; o-Ps +2,88e-7 od Fee 1993).  Krzywa R_pred(W) 1S: W 0,1 / 0,25 / 0,5 / 1 / 1,6 / 2 / 3 =
+  -0,41 / -0,36 / -0,22 / -0,45 / -0,70 / -0,79 / -0,90 (niemonotoniczna).  Ps 1S W 4 (W / a jak wodor W 2): R_pred -0,79 jak wodor.  Ramie F Ps:
+  y_def / p 1S p-Ps +0,313, o-Ps -0,438; 2S p-Ps +0,391, o-Ps -0,360 (dryf J_tot 7e-4 w 20 % -- bez blokady orbita Ps plynie).
+POST HOC (po wynikach, nie reguly).
+  (a) Granica waskiego jadra (ph926.py, krotka pamiec GAM 3e-2 i mala precesja, tak by W << promien krzywizny w peryhelium 0,134 i przesuniecie
+      przez precesje << W): R_pred W 0,1 / 0,05 / 0,02 / 0,01 = -0,4945 / -0,4984 / -0,5003 / -0,4966 -- szkic analityczny (R = L - n) potwierdzony;
+      rachunek Q jest poprawny, a kontrola Q2 byla zle postawiona (przy GAM 1e-3 stare przejscia odsuwaja sie o > W).
+  (b) Faza spinu: y_def(F) - y_def(Z) = -0,500 p w 1S i 2S -- kolumna J_tot - spin nie ma czlonu -S p (S = 1/2; faza spinu liczona na cykl
+      radialny obejmuje kat precesji, jak L p w J_tot).  W blokadzie 923 L_F - L_Z = +9,57e-5 - 4,23e-5 = +5,3e-5 = +0,51 p: "faza spinu w F"
+      (kandydat z 923 / 924 / 925) to ten brak w definicji, nie fizyka.
+  (c) 1S Z y_def = -0,13 p na orbicie swobodnej, 2S -0,001 p: definicja J_tot w 1S odchodzi od Jr + L (kandydat: czlon Darwina -2 L_D w Ac
+      lub rozjazd L kanonicznego i mechanicznego); w blokadzie 923 -0,06 p.
+  (d) Silnik w 1S nie siedzi w zgodnosci fazy, tylko obok niej: niedopasowanie eps na cykl daje opoznienie fazy pola ~ eps 2 pi / (GAM T)
+      (stad thps ~ 1 / GAM z 924 / 925).  Poprawka R_pred + (-thps0 GAM T / (2 pi p0)): 1S W 1,6 / 2 / 3 +0,211 / +0,208 / +0,209 (zmierzone +0,137 /
+      +0,150 / +0,173), G05 / G20 +0,170 / +0,239 (+0,160 / +0,156); 2S (thps 923 +0,001): -1,15 (zmierzone -1,13).  Roznice 0,01-0,08 zamiast ~ 0,95:
+      R = (geometria zgodnosci przy szerokim jadrze) + (niedopasowanie blokady ~ +1 p na cykl w 1S, ~ 0 w 2S).
+DECYZJA (wg preregu: k NIE -> Q bez werdyktow; f NIE w Z -> definicja J_tot wnosi wlasny wklad: audyt definicji).  Kandydaci 927 (do autora):
+  (1) poprawka definicji: J_tot - spin - S p (faza spinu na cykl bez kata precesji) i zrodlo -0,13 p w 1S Z (Darwin / L kanoniczne), tylko druk;
+  (2) dlaczego blokada psi w 1S siedzi o ~ p na cykl obok zgodnosci fazy (a w 2S nie); (3) PCOR z geometria zgodnosci (m_eff = n + R_pred) dopiero
+  po (2).

@@ -1,0 +1,11 @@
+AUDYT 926 -- PROVENANCE
+Drzewo bazowe: 6ac65048 (audyt 925).  Silnik nietkniety.  Ramie F: program ../section-923/local923.cpp bez zmian (linie P 923 1S q 10 k 1 i 2S q 10
+  k 4 z KAPPA = 0, KAPR = 0, TEND 20000).  Ramie Q: coh926.py (Python, numpy; orbita Keplera z ciagla precesja, pole zapisywane jak w local923,
+  bez dynamiki); po fakcie ph926.py (granica waskiego jadra, import run() z coh926.py).
+Pliki: prereg926.txt (2026-12-06 12:57, POPRAWKA 1 13:00, UZUPELNIENIE 1 13:18), runs/jobs926.py (10 biegow), runs/all.sh (kompilacja
+  ../section-923/local923.cpp, xargs -P 3, ulimit -v 2500000, LC_ALL=C), coh926.py, ph926.py, ana926.py (reguly; odniesienia z prereg926.txt,
+  2S z ../section-923/runs/runs923_2.tar.xz).
+Wyniki: ramie F build 2026-12-06 12:58:02 - ALLDONE 13:16:40, runs/runs926.tar.xz (out/runs, 20 plikow); out/coh926.txt, out/ph926.txt,
+  out/ana926.txt, out/runs926.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s926 (usuniete).
+Pomiary (linie modelu bez zmian od 923): Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

@@ -1,0 +1,10 @@
+AUDYT 930 -- PROVENANCE
+Drzewo bazowe: 173f22e3 (audyt 929).  Silnik nietkniety.  Program ../section-923/local923.cpp bez zmian; linie P 923 Ps (RCOR 1, CHIR 1, FEM 1,
+  TEND 6e4): P4 1S H = 0,00125 (bez q 10 k 1), S2 2S H = 0,0025, S4 2S H = 0,00125, K 2S p-Ps q 10 k 4 przy H.
+Pliki: prereg930.txt (2026-12-07 02:10, UZUPELNIENIE 1 12:34), runs/jobs930.py (53 biegi; z ../section-923/runs/jobs923.py), runs/all.sh
+  (kompilacja ../section-923/local923.cpp, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana930.py (reguly, pisany po starcie biegow przed wynikami;
+  H i 2S przy H z ../section-923/runs/runs923_{1,2}.tar.xz, 1S H2 i H4 q 10 k 1 z ../section-929/runs/runs929_{1,2}.tar.xz;
+  skladniki silnika ../section-912/out/p912_positron_*.txt).
+Biegi: build 2026-12-07 02:11:17 - ALLDONE 12:33:56, wyniki w runs/runs930.tar.xz (out/runs, < 50 MB); analiza out/ana930.txt, log out/runs930.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s930 (usuniete).
+Pomiary: Fee i in., PRL 70, 1397 (1993); Parthey i in., PRL 107, 203001 (2011).

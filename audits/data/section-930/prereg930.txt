@@ -1,0 +1,59 @@
+AUDYT 930 -- SERIA KROKU DLA POZYTONIUM: BLOKADA 923 W 1S I 2S PRZY H, H/2, H/4 NA PELNEJ SIATCE; LINIA o-Ps 1S-2S PRZY H -> 0
+(PROGRAM ../section-923/local923.cpp BEZ ZMIAN; LINIE P 923 Ps (RCOR 1, CHIR 1, FEM 1, TEND 6e4); SILNIK NIETKNIETY).
+PREREG 2026-12-07 02:10 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 929: seria kroku Ps na pelnej siatce 1S i 2S).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 929 (1S Ps, H2 pelna siatka, H4 q 10 k 1): R = y0 / p0 (q 10) p-Ps +5,59 / +1,41 (H / H2); bieg q 10 k 1 y / p +2,50 / +0,71 / +0,30
+    (roznice 1,79 / 0,41 -- stosunek 0,23); E1S p-Ps +8,935 -> +8,368, o-Ps +9,135 -> +8,569 ueV; energia biegu q 10 k 1 o-Ps +41,11 / +40,60 /
+    +40,40 ueV (roznice 0,52 / 0,20 -- stosunek 0,38, rzad 1,4); o-Ps (1S H2, 2S H) +3,99e-7 od Fee 1993; przy H +2,88e-7.
+  - 923: 2S Ps przy H E2S p-Ps +10,545, o-Ps +10,558 ueV; trzymanie T.  928: na orbicie swobodnej Ps y_orb niezalezne od kroku.
+  - Wodor (Z / F=0 / F=1) nie jest przedmiotem: linie bez zmian od 929 (Z -2,36e-9 od Parthey 2011, F -2,55 / -2,57e-8), tylko raport.
+KONSTRUKCJA.  local923.cpp bez zmian (H z linii zadan).  Kanaly p-Ps, o-Ps.
+  K    kontrola: linia P 923 2S p-Ps q 10 k 4 przy H (1 bieg) -- bajtowo jak archiwum 923.
+  S2   2S (k 2 / 4 / 8, q 10 / 30 / 100) przy H = 0,0025 (18 biegow).
+  S4   2S jak S2 przy H = 0,00125 (18 biegow).
+  P4   1S (k 0,5 / 1 / 2, q 10 / 30 / 100) przy H = 0,00125 bez q 10 k 1 (z archiwum 929 H4; ten sam program i linia) (16 biegow).
+  Z archiwow: 1S i 2S przy H (923), 1S przy H2 (929), 1S q 10 k 1 przy H4 (929).
+BIEGI.  1 + 18 + 18 + 16 = 53.  Kolejnosc: P4, S4, K, S2.  xargs -P 3; szacunek ~10 h.
+DEFINICJE.  Jak ana929 (ana911 / ana923): E_nS = s^2 D00_ev - F_cl (R00: k -> 0 liniowo, q -> 0 liniowo); linia 0,75 B + (s^2 D00 + I)(2S) -
+  (s^2 D00 + I)(1S) ze skladnikami silnika ../section-912/out/p912_positron_*.txt; R = y0 / p0 (q 10, k -> 0).  Linia przy kroku X: 1S i 2S
+  przy tym samym kroku.  Szacunek H -> 0: Richardson z H2, H4 rzedem z trzech krokow, osobno dla E1S i E2S (rzad = log2(|E_H - E_H2| / |E_H2 - E_H4|)).
+  Pomiar: Fee i in. 1993, o-Ps 1S-2S 1 233 607 216,4 MHz (p-Ps bez pomiaru).
+REGULY (osobno p-Ps i o-Ps).
+ H930b  K 1 / 1 bajtowo jak archiwum 923.  Przewidywanie: TAK.
+ H930h  0 STOP w 52 biegach; trzymanie (jak 911) 1S H4 i 2S H2 / H4 przy wszystkich q.  Przewidywanie: niepewne (2S przy duzym k).
+ H930c (GLOWNA C)  zbieznosc energii: |E(H4) - E(H2)| <= 0,5 |E(H2) - E(H)| w 1S i w 2S.  Przewidywanie: TAK w 1S (929: 0,38 na biegu q 10),
+        2S niepewne.
+ H930y  zbieznosc odczytu zegara psi 1S: |R(H4) - R(H2)| <= 0,5 |R(H2) - R(H)|.  Przewidywanie: TAK (929 bieg q 10: 0,23).
+ H930L (GLOWNA L)  linia o-Ps przy H4: |nu / nu_Fee - 1| <= 1e-7.  Przewidywanie: niepewne (przy H +2,9e-7, przy H2 z 2S H +4,0e-7).
+ Raport bez reguly: linie p-Ps i o-Ps przy H / H2 / H4 i szacunek H -> 0 (MHz, nm, eV; o-Ps wobec Fee w MHz, wzglednie i ueV); o-Ps - p-Ps;
+  E1S, E2S, R, Jr - 1/2, L - 1/2 przy krokach; rzedy zbieznosci; wodor -- linie z 929 bez zmian.
+DECYZJA.  c TAK, L TAK -> linia o-Ps zbiezna w 1e-7 od Fee: dalej zrodlo y_psi w blokadzie (kandydat 2 z 929) i decyzja o spin-orbita w S.
+  c TAK, L NIE -> Ps zbiezne, ale linia odstaje: rozklad linii o-Ps przy H -> 0 na skladniki silnika (I, F_cl) i blokady (s^2 D00) wobec QED (do
+  autora).  c NIE -> krok H4 nie wystarcza (rzad < 1 lub brak zbieznosci): integrator / akumulator wyzszego rzedu w Ps, do autora.
+LIMITS.  Richardson zaklada staly rzad; rzad z trzech punktow; H4 1S q 10 k 1 z archiwum 929 (deterministyczny program, bajtowo ten sam bieg).
+UJAWNIENIE.  runs/jobs930.py, runs/all.sh, ana930.py pisane po tym preregu; drzewo 173f22e3.
+
+UZUPELNIENIE 1 (2026-12-07 12:35; po biegach i analizie out/ana930.txt)
+CZASY.  Prereg 02:10; jobs930.py / all.sh 02:11:03; build 02:11:17; ana930.py 02:11:49 (po starcie biegow, przed wynikami); ALLDONE 12:33:56;
+  53 / 53 done, 0 FAIL, puste .err, 0 STOP, journalctl -k bez OOM.
+ODSTEPSTWA.  (1) ana930.py pisany po starcie biegow, przed wynikami; sprawdzony tylko na archiwach 923 / 929 (ANA_O = pusty katalog): odtworzyl
+  E1S o-Ps +9,135 / +8,569 ueV i linie o-Ps przy H +2,883e-7.  (2) H930h sprawdzane na 54 biegach (52 nowe bez K + 2 biegi H4 q 10 k 1 z archiwum
+  929) zamiast 52 -- nadzbior.  (3) Biegi ~10,4 h.
+WERDYKTY (p-Ps / o-Ps osobno).
+  H930b TAK (K 1 / 1 bajtowo jak 923).
+  H930h TAK (54 biegi, 0 STOP; trzymanie T przy H / H2 / H4 w 1S i 2S, oba kanaly).
+  H930c (GLOWNA C) NIE (p-Ps N, o-Ps N): 1S E H / H2 / H4 p-Ps +8,935 / +8,368 / +8,069, o-Ps +9,135 / +8,569 / +8,271 ueV -- stosunek 0,527 > 0,5,
+    rzad 0,92; 2S p-Ps +10,545 / +10,028 / +9,899, o-Ps +10,558 / +10,041 / +9,912 ueV -- stosunek 0,249, rzad 2,01.
+  H930y TAK: R 1S +5,59 / +1,41 / +0,50 (oba kanaly; rzad 2,2, H -> 0 +0,25); 2S +9,72 / +1,11 / -1,01 (rzad 2,0, H -> 0 -1,71).
+  H930L (GLOWNA L) NIE: o-Ps przy H4 1 233 607 624,904 MHz = 243,020918 nm = 5,10179120 eV, +408,50 MHz = +3,31e-7 = +1,689 ueV od Fee 1993.
+LINIE / RAPORT.  o-Ps przy H / H2 / H4: +2,88 / +2,98 / +3,31e-7 od Fee 1993 (1S i 2S przy tym samym kroku); szacunek H -> 0 (Richardson osobno
+  1S rzad 0,92, 2S rzad 2,01) 1 233 607 695,113 MHz = 243,020905 nm = 5,10179150 eV, +478,71 MHz = +3,88e-7 = +1,980 ueV (niepewny: rzad 1S ~1).
+  p-Ps (bez pomiaru) przy H4 1 233 785 629,019 MHz = 242,985857 nm = 5,10252737 eV; H -> 0 1 233 785 699,294 MHz.  o-Ps - p-Ps -178 004,1 MHz
+  (= -736,166 ueV), od kroku zmienia sie o 0,3 MHz.  Wodor bez zmian od 929 (Z -2,36e-9 od Parthey 2011, F=0 -2,55e-8, F=1 -2,57e-8).
+POST HOC.  (a) Przy tym samym kroku w 1S i 2S linia o-Ps zalezy od kroku slabo (+2,9 -> +3,3e-7): 1S i 2S przesuwaja sie razem; 929 (1S H2,
+  2S H, +4,0e-7) mieszal kroki.  (b) Energia 1S Ps zbiega z rzedem ~1 (-0,57 / -0,30 ueV), 2S z rzedem ~2 -- w 1S Ps jest skladnik bledu
+  pierwszego rzedu (wodor 1S w 929: -0,03 ueV); jego zrodlo nieznane (kandydaci: zdarzenie perycentrum, RCOR z p poprzedniego cyklu, depozyt pola
+  na krok).  (c) Odchylka linii o-Ps ~ +3 do +4e-7 jest wieksza niz caly wplyw kroku (~1e-7) -- glowna czesc to nie krok.
+DECYZJA (wg preregu, c NIE -> krok H4 nie wystarcza w 1S Ps: integrator / akumulator wyzszego rzedu w Ps, do autora).  Kandydaci 931:
+  (1) zrodlo bledu pierwszego rzedu w 1S Ps (druk skladnikow energii biegu przy H / H2 / H4 z archiwow + jeden przelacznik naraz);
+  (2) rozklad linii o-Ps (+3e-7) na skladniki silnika i blokady wobec QED; (3) zrodlo y_psi w blokadzie wodoru; (4) spin-orbita w stanach S.

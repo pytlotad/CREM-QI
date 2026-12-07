@@ -12676,6 +12676,26 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Linia o-Ps: odchyłka +3·10⁻⁷ to nie krok; w 1S pozytonium błąd pierwszego rzędu (audyt 930)
+
+W 929 linia o-Ps odeszła do +4,0·10⁻⁷ od pomiaru Fee, ale 1S liczyłem tam z mniejszym krokiem niż 2S. Teraz policzyłem
+pozytonium porządnie: oba stany, pełne siatki, trzy kroki (H, H/2, H/4), razem 53 nowe biegi, ponad dziesięć godzin.
+
+Gdy 1S i 2S mają ten sam krok, linia o-Ps zmienia się z krokiem niewiele: +2,88, +2,98 i +3,31·10⁻⁷ od pomiaru. Przy
+H/4 to 1 233 607 624,904 MHz (243,020918 nm, 5,10179120 eV), +408 MHz = +1,69 µeV od Fee; szacunek dla kroku zerowego
+wynosi około +3,9·10⁻⁷. Wynik z 929 był więc zawyżony przez mieszanie kroków, a sama odchyłka rzędu +3·10⁻⁷ nie jest
+błędem kroku — to coś w fizyce modelu pozytonium.
+
+Druga rzecz: energia 2S pozytonium zbiega z kwadratem kroku, jak należy, ale energia 1S tylko z pierwszą potęgą
+(−0,57, potem −0,30 µeV na każde połowienie). Reguła wymagała co najmniej połowienia różnic i nie przeszła o włos
+(0,53). W 1S pozytonium siedzi więc jakiś błąd pierwszego rzędu, którego w wodorze prawie nie ma. Odczyt zegara ψ w 1S
+zbiega ładnie (+5,6 → +1,4 → +0,5 p, granica ~+0,25 p). Różnica linii o-Ps − p-Ps (−178 004 MHz) od kroku nie zależy.
+Wodór się nie zmienił (Z −2,4·10⁻⁹ od Partheya, F −2,55·10⁻⁸).
+
+Dla modelu: odchyłka linii o-Ps jest fizyczna i trzeba ją rozłożyć na składniki silnika i blokady; osobno trzeba znaleźć
+źródło błędu pierwszego rzędu w 1S pozytonium. Kandydaci 931 (decyzja autora): błąd pierwszego rzędu w 1S Ps, rozkład
+linii o-Ps wobec QED, źródło y_ψ w blokadzie wodoru, faza spin-orbita w stanach S. Dane: `audits/data/section-930/`.
+
 #### Odczyt zegara ψ w blokadzie to nie krok; linia Z wodoru −2,4·10⁻⁹ (audyt 929)
 
 Po 928 było jasne, że odchyłka −0,13 p na orbicie swobodnej to błąd kroku. Pytanie brzmiało: czy ten sam błąd siedzi

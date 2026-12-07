@@ -1,0 +1,10 @@
+AUDYT 932 -- PROVENANCE
+Drzewo bazowe: 607e5e67 (audyt 931).  Silnik nietkniety.  Program ../section-923/local923.cpp bez zmian; linie P 923 Ps 1S q 10 (k 0,5 / 1 / 2,
+  TEND 6e4): K przy H; przelaczniki NR RCOR 0, NC CHIR 0, NP PCOR 0 RCOR 0 przy H i H = 0,0025 (p-Ps, o-Ps).
+Pliki: prereg932.txt (2026-12-07 13:27, UZUPELNIENIE 1), runs/jobs932.py (37 biegow; z linii P 923), runs/all.sh (kompilacja
+  ../section-923/local923.cpp, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana932.py (reguly, po starcie biegow przed wynikami; baza H z
+  ../section-923/runs/runs923_{1,2}.tar.xz, H2 z ../section-929/runs/runs929_{1,2}.tar.xz).
+Biegi: build 2026-12-07 13:28:00 - ALLDONE 17:05:55, wyniki w runs/runs932.tar.xz (out/runs, 26,6 MB); analiza out/ana932.txt, log
+  out/runs932.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s932 (usuniete).
+Pomiary (linie bez zmian): Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

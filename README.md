@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Błąd pierwszego rzędu w blokadzie pozytonium to nie poprawki zegarów (audyt 932)
+
+Skoro błąd pierwszego rzędu w energii 1S pozytonium powstaje w blokadzie (931), sprawdziłem najpierw poprawki zegarów,
+bo dwie z nich liczone są z opóźnieniem o jeden obieg — podejrzany kandydat na błąd liniowy w kroku. W blokadzie 1S przy
+q 10 (trzy κ, granica κ → 0) wyłączałem po jednej: RCOR, CHIR i PCOR (razem z RCOR, bo bez PCOR RCOR nie działa), przy
+kroku H i H/2. 36 biegów plus kontrola bajtowa z 923; bazę wziąłem z archiwów 923 i 929.
+
+Żadna poprawka nie jest źródłem błędu. Połowienie kroku zmienia energię prawie tak samo w każdym ramieniu: p-Ps −0,555
+(bez RCOR), −0,527 (bez CHIR), −0,555 µeV (bez PCOR) wobec −0,556 µeV w bazie; o-Ps identycznie. Każda poprawka
+przesuwa natomiast poziom o stałą, niezależną od kroku (RCOR +0,14, CHIR −0,08, PCOR z RCOR +0,26 µeV) — są więc
+fizycznymi poprawkami poziomu, nie artefaktem rachunku. Blokada trzymała we wszystkich biegach.
+
+Dla modelu: błąd pierwszego rzędu siedzi gdzie indziej — najpewniej w tym, jak pole jest zapisywane (depozyt |v| dt raz na
+krok, metodą prostokąta) albo jak liczy się chwilę zdarzenia blokady (bez interpolacji). Następny krok (decyzja autora) to
+przełącznik interpolowanego depozytu pola przy dwóch krokach. Linie bez zmian (wodór Z −2,4·10⁻⁹ od Parthey, F −2,55·10⁻⁸;
+o-Ps +3,3·10⁻⁷ od Fee). Dane: `audits/data/section-932/`.
+
 #### Błąd pierwszego rzędu w 1S pozytonium nie siedzi w orbicie swobodnej (audyt 931)
 
 W 930 energia 1S pozytonium zbiegała z krokiem tylko liniowo. Sprawdziłem, czy ten błąd jest już w samej orbicie

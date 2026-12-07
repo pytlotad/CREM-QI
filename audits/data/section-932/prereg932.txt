@@ -1,0 +1,54 @@
+AUDYT 932 -- BLAD PIERWSZEGO RZEDU W ENERGII 1S POZYTONIUM W BLOKADZIE: PRZELACZNIKI POPRAWEK ZEGAROW (RCOR, CHIR, PCOR) PRZY H I H/2
+(PROGRAM ../section-923/local923.cpp BEZ ZMIAN; LINIE P 923 Ps 1S q 10 (k 0,5 / 1 / 2, TEND 6e4); SILNIK NIETKNIETY).
+PREREG 2026-12-07 13:27 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 931: przelaczniki w blokadzie Ps 1S przy H i H2).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 930 / 929 / 923 (baza, RCOR 1 CHIR 1 PCOR 1 FEM 1): R0 przy q 10 (k -> 0) p-Ps H / H2 / H4 -1,715480 / -1,717524 / -1,718613e-5, o-Ps -1,714742 /
+    -1,716783 / -1,717871e-5; roznice p-Ps -2,044 / -1,089e-8 (stosunek 0,53).  Rozklad a H + b H^2 (rachunek przed preregiem z tych liczb):
+    a / 2 = 2,31e-8, czesc b w pierwszej roznicy -0,27e-8 -- pierwsza roznica to prawie caly blad pierwszego rzedu (~ -0,63 ueV), drugi rzad
+    ~ +0,07 ueV i przeciwnego znaku.  Wystarcza wiec para H, H2 przy q 10.
+  - 931: na orbicie swobodnej (KAPPA = KAPR = 0) Ps blad energii drugiego rzedu (~18 x wiekszy), grzanie przez prace pola LW; blad pierwszego
+    rzedu powstaje w blokadzie.
+  - Z kodu: RCOR wymaga RCLK i PCOR (inaczej stop); Pc liczone w zdarzeniu z |dtheta| poprzedniego cyklu (opoznienie o cykl); CHIR -- zwrot
+    sredniego impulsu radialnego chi; depozyt pola |v| dt raz na krok.
+KONSTRUKCJA.  local923.cpp bez zmian.  Kanaly p-Ps, o-Ps; linie P 923 1S q 10, k 0,5 / 1 / 2.
+  K   kontrola: P_P_P_pPs_n1_L1_q10_k10 przy H -- bajtowo jak archiwum 923.
+  NR  RCOR=0; NC  CHIR=0; NP  PCOR=0 RCOR=0 (RCOR wymaga PCOR).  Kazdy przy H i H = 0,0025 (3 x 3 k x 2 kroki x 2 kanaly = 36 biegow).
+  Baza H z archiwum 923, H2 z archiwum 929.
+BIEGI.  1 + 36 = 37.  Kolejnosc: H2 (dluzsze), K, H.  xargs -P 3; szacunek ~3,5 h.
+DEFINICJE.  Jak ana930: R0(q 10) = granica k -> 0 liniowo po k z D = <Eev> + mu / (2 <J_tot>^2) (ana911 meas / serq); dE(X) = s^2 (R0(X, H2) -
+  R0(X, H)) w ueV; trzymanie jak 911; R = y0 / p0, Jr - 1/2, L - 1/2 (k -> 0) jak ana929.
+REGULY (osobno p-Ps i o-Ps).
+ H932b  K 1 / 1 bajtowo jak 923.  Przewidywanie: TAK.
+ H932h  0 STOP w 36 biegach.  Przewidywanie: niepewne (NP: bez PCOR blokada z 919).
+ H932a (GLOWNA A)  dokladnie jeden przelacznik X z |dE(X)| <= 0,3 |dE(baza)| i trzymaniem T przy H i H2.  Przewidywanie: niepewne (RCOR / PCOR
+        z opoznieniem o cykl sa kandydatami).
+ Raport bez reguly: R0(q 10) i E (s^2 R0 - F_cl) per przelacznik przy H i H2; R, Jr - 1/2, L - 1/2; trzymanie; wodor bez nowych biegow (linie
+  z 929).
+DECYZJA.  a TAK -> blad pierwszego rzedu w poprawce X: 933 poprawka X (np. Pc z biezacego cyklu / interpolacja), potem linia Ps przy H -> 0.
+  a NIE -> nie w poprawkach zegarow: 933 schemat depozytu / probkowania pola (depozyt |v| dt raz na krok -- kandydat pierwszego rzedu), do autora.
+LIMITS.  Tylko q 10; dwa kroki (rozklad rzedow z bazy); przelacznik zmienia tez blokade (inna stala, inne polozenie) -- miara to roznica krokow.
+UJAWNIENIE.  runs/jobs932.py, runs/all.sh, ana932.py pisane po tym preregu; drzewo 607e5e67.
+
+UZUPELNIENIE 1 (2026-12-07 17:08; po biegach i analizie out/ana932.txt)
+CZASY.  Prereg 13:27; jobs932.py / all.sh 13:27:45-49; build 13:28:00; ana932.py 13:28:17 (po starcie biegow, przed wynikami; test tylko na
+  bazie z archiwow 923 / 929 -- odtwarza 930); ALLDONE 17:05:55; 37 / 37 done, 0 FAIL, puste .err, 0 STOP, bez OOM.
+ODSTEPSTWA.  (1) ana932.py po starcie biegow, przed wynikami (test na bazie archiwalnej, nie na wynikach przelacznikow).  (2) Linie zadan NR / NP
+  niosa "RCOR=1 RCOR=0" (przelacznik dopisany po linii 923; obowiazuje ostatni -- wyniki NR / NP roznia sie od bazy, Jr - 1/2 ~ -1e-4).
+  (3) Bieg trwal ~3 h 38 min (szacunek ~3,5 h).
+WERDYKTY (p-Ps / o-Ps osobno).
+  H932b TAK (K 1 / 1 bajtowo jak 923).
+  H932h TAK (36 biegow, 0 STOP; trzymanie T we wszystkich ramionach przy H i H2).
+  H932a (GLOWNA A) NIE: dE(X) / dE(baza) p-Ps NR +1,00, NC +0,95, NP +1,00 (baza -0,5558 ueV); o-Ps NR +1,00, NC +0,95, NP +1,00 (baza
+    -0,5551 ueV) -- zaden przelacznik nie zbija dE do 0,3.
+RAPORT.  E (q 10, k -> 0) H / H2 [ueV]: p-Ps B +8,907 / +8,351, NR +9,043 / +8,488, NC +8,827 / +8,300, NP +9,171 / +8,616; o-Ps B +9,107 /
+  +8,552, NR +9,244 / +8,689, NC +9,028 / +8,501, NP +9,372 / +8,817.  R = y0 / p0 H / H2: B +5,59 / +1,41, NR +5,59 / +1,41, NC +6,36 / +1,59,
+  NP +6,08 / +1,91 (we wszystkich ~H^2).  Wodor bez nowych biegow: Z -2,36e-9 od Parthey 2011, F=0 / F=1 -2,55 / -2,57e-8 (929); o-Ps +3,31e-7
+  od Fee 1993 przy H4 (930).
+POST HOC.  Przelaczniki przesuwaja poziom o stala niezalezna od kroku (X - B przy H / H2: NR +0,136 / +0,137, NC -0,080 / -0,051, NP +0,264 /
+  +0,265 ueV; p-Ps i o-Ps jednakowo) -- poprawki zegarow sa poprawkami fizycznymi poziomu, nie zrodlem bledu kroku; CHIR niesie ~5 % nachylenia
+  (0,028 ueV).  Blad pierwszego rzedu (~ -0,55 ueV na polowienie) siedzi poza RCOR / CHIR / PCOR: w schemacie pola (depozyt |v| dt raz na krok,
+  probkowanie psi / chi w zdarzeniu) albo w samym liczeniu zdarzenia blokady (faza w chwili przejscia, nie interpolowana).
+DECYZJA (wg preregu, a NIE -> nie w poprawkach zegarow: 933 schemat depozytu / probkowania pola, do autora).  Kandydaci 933: (1) blokada Ps
+  1S q 10 przy H i H2 z depozytem pola interpolowanym (trapez |v| dt miedzy krokami, przelacznik druku/schematu DEPT) -- czy usuwa blad
+  pierwszego rzedu; (2) zdarzenie blokady z interpolacja chwili przejscia perycentrum / fazy (przelacznik); (3) dyskretyzacja pracy pola LW
+  (grzanie ~H^2 orbity swobodnej, 931); (4) zrodlo y_psi w blokadzie wodoru; (5) spin-orbita w stanach S.

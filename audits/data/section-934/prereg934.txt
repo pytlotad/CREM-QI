@@ -1,0 +1,58 @@
+AUDYT 934 -- BLAD PIERWSZEGO RZEDU W ENERGII 1S POZYTONIUM W BLOKADZIE: CHWILA DOTARCIA ZAPISU DO POLA (PRZELACZNIK DARR) PRZY H I H/2
+(PROGRAM local934.cpp = ../section-933/local933.cpp + DARR, DOMYSLNIE 0 = BAJTOWO JAK local933 / local923; LINIE P 923 1S q 10 (k 0,5 / 1 / 2);
+SILNIK NIETKNIETY).
+PREREG 2026-12-07 19:23 (przed programem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 933: chwila dotarcia).
+JUZ PRZED PREREGIEM (ujawnione):
+  - Baza (930 / 932 / 933): E 1S (q 10, k -> 0) p-Ps H / H2 +8,907 / +8,351, o-Ps +9,107 / +8,552 ueV; dE(baza) -0,5558 / -0,5551 ueV
+    (~ -0,63 pierwszego, ~ +0,07 drugiego rzedu).  931 orbita swobodna, 932 RCOR / CHIR / PCOR, 933 zapis w srodku kroku (DEPT, x0,99) -- nie.
+  - Z kodu local923 / local933 (czytany przed preregiem): deposit(t) wolany raz po kroku z koncem kroku t; zapis staje sie widoczny, gdy
+    t >= t_w + TAUEX (WDELAY 0 w liniach P), wiec dotarcie jest zaokraglane w gore do granicy kroku -- srednie dodatkowe opoznienie ~he / 2
+    (blad pierwszego rzedu w opoznieniu pola); amplituda zapisu liczona z dokladna chwila dotarcia (e^{GAM tarr}), wiec przesuniete jest tylko
+    widzenie.  W krokach RK4 pole stale.
+KONSTRUKCJA.  local934.cpp = local933.cpp + DARR (domyslnie 0; DARR 0 -> wydruk bajtowo jak local933, a bez DEPT jak local923).  DARR 1: deposit
+  wolany z progiem t + he_n / 2, he_n = H min(1, r^1.5) w polozeniu po kroku (krok nastepny) -- dotarcie zaokraglane do najblizszej granicy
+  kroku, srednie dodatkowe opoznienie ~0 (blad O(he^2)).  Linia naglowka "# 934 DARR 1".  Kolumny bez zmian.  DEPT 0 we wszystkich biegach.
+  K   kontrola: P_P_P_pPs_n1_L1_q10_k10 przy H bez DARR -- bajtowo jak archiwum 923.
+  A   DARR=1, Ps p-Ps i o-Ps, k 0,5 / 1 / 2, przy H i H = 0,0025 (12 biegow).
+  W   DARR=1, wodor Z / F=0 / F=1 1S q 10, k 0,5 / 1 / 2, przy H (9 biegow); baza z archiwum 923.
+  Baza Ps H z archiwum 923, H2 z archiwum 929.
+BIEGI.  1 + 12 + 9 = 22.  Kolejnosc: A przy H2, K, A przy H, W.  xargs -P 3; szacunek ~2 h.
+DEFINICJE.  Jak ana933 (R0(q 10) = granica k -> 0 z D = <Eev> + mu / (2 <J_tot>^2); E = s^2 R0 - F_cl; dE(X) = s^2 (R0(X, H2) - R0(X, H)); trzymanie
+  jak 911).
+REGULY (osobno p-Ps i o-Ps; wodor osobno Z / F=0 / F=1).
+ H934b  K 1 / 1 bajtowo jak 923.  Przewidywanie: TAK.
+ H934h  0 STOP i trzymanie T w 21 biegach DARR.  Przewidywanie: TAK.
+ H934a (GLOWNA A)  |dE(A)| <= 0,3 |dE(baza)| w obu kanalach Ps.  Przewidywanie: niepewne.
+ H934w  wodor: |E(A, H) - E(baza, H)| <= 0,05 ueV w kazdym z Z / F=0 / F=1.  Przewidywanie: niepewne (przesuniecie opoznienia o he / 2 to
+        przesuniecie fazy pola, moze ruszyc poziom).
+ Raport bez reguly: E przy H i H2, przesuniecie poziomu A - baza; R = y0 / p0, Jr - 1/2, L - 1/2; linie bez nowych liczb, jesli a NIE.
+DECYZJA.  a TAK -> blad pierwszego rzedu to chwila dotarcia: 935 DARR 1 jako schemat bazowy (Ps 1S / 2S H / H2 / H4, nowa linia o-Ps i jej
+  granica H -> 0; wodor przy H2); do autora, czy DARR do silnika.
+  a NIE -> nie chwila dotarcia: 935 zdarzenie blokady z interpolacja chwili przejscia i fazy; do autora.
+LIMITS.  Tylko q 10; dwa kroki; DARR zmienia efektywne opoznienie o ~he / 2, wiec rusza tez poziom -- miara to roznica krokow; wodor tylko przy H.
+UJAWNIENIE.  local934.cpp, runs/jobs934.py, runs/all.sh, ana934.py pisane po tym preregu; drzewo a59b3a26.
+
+UZUPELNIENIE 1 (2026-12-07 21:36; po biegach i analizie out/ana934.txt)
+CZASY.  Prereg 19:23; local934.cpp 19:23:42 (test krotki TEND 300: DARR 0 bajtowo jak local923, DARR 1 bez bledu); jobs934.py / all.sh 19:23:48;
+  build 19:24:25; ana934.py 19:24:22 (z ana933.py przez zamiane nazw, test tylko na bazie z archiwow); ALLDONE 21:35:33; 22 / 22 done,
+  0 FAIL, puste .err, 0 STOP, bez OOM.
+ODSTEPSTWA.  (1) ana934.py po starcie kompilacji biegow (19:24:22 wobec build 19:24:25 -- tuz przed pierwszymi biegami), przed wynikami.
+  (2) Po wynikach przeczytany kod zdarzen (ponizej, POST HOC) -- zmienia kandydata DECYZJI z preregu.
+WERDYKTY.
+  H934b TAK (K 1 / 1 bajtowo jak 923).
+  H934h TAK (21 biegow DARR, 0 STOP, trzymanie T).
+  H934a (GLOWNA A) NIE: dE(A) / dE(baza) p-Ps -0,5562 / -0,5558 ueV (x1,001), o-Ps -0,5554 / -0,5551 ueV (x1,001).
+  H934w TAK: wodor A - baza przy H Z -0,0022, F=0 +0,0010, F=1 +0,0017 ueV.
+RAPORT.  A - baza Ps przy H / H2: p-Ps -0,0000 / -0,0004, o-Ps +0,0004 / -0,0000 ueV; R bez zmian (Ps +5,59 / +1,41; wodor +0,1499).  Linie bez
+  nowych liczb (wodor Z -2,36e-9 od Parthey 2011, F=0 / F=1 -2,55 / -2,57e-8 (929); o-Ps +3,31e-7 od Fee 1993 (930)).
+POST HOC.  (a) Chwila dotarcia zapisu nie ma znaczenia (< 0,001 ueV): najmlodsze widoczne zapisy (wiek 0,3 T) waza w polu tyle co inne, a
+  przesuniecie o he / 2 jednej krawedzi historii jest zaniedbywalne.  Pole jako calosc (zapis 933, dotarcie 934) nie niesie bledu pierwszego
+  rzedu Ps.  (b) Kod zdarzen (czytany po wynikach): koniec cyklu interpolowany (minimum r kwadratowo albo przejscie theta liniowo), Eev
+  Lagrange 2. stopnia -- tu bledu pierwszego rzedu nie oczekuje sie, wbrew DECYZJI preregu.  Nieinterpolowany jest skok MAS fazy chi
+  (s.phr -= pi / 2) w punktach zwrotnych promienia: stosowany po kroku, w ktorym zmienil sie znak r.v, czyli srednio ~he / 2 za pozno; przez ten
+  czas zrodlo chi zapisywane jest z faza zla o pi / 2 i sila chi liczona ze zla faza -- blad proporcjonalny do he.  (c) W 932 RCOR / CHIR / PCOR
+  nie ruszaly dE, ale skok MAS byl we wszystkich ramionach.
+DECYZJA (wg preregu a NIE -> 935 zdarzenie blokady, do autora; po POST HOC (b) kandydat doprecyzowany).  Kandydaci 935: (1) skok MAS w
+  interpolowanej chwili zwrotu (przelacznik: ulamek kroku po zwrocie liczony liniowo z r.v, faza zapisu i sily chi poprawiona o ten ulamek)
+  albo MAS 0 przy H i H2 jako proba -- blokada Ps 1S q 10; (2) dyskretyzacja pracy pola LW (931); (3) zrodlo y_psi wodoru (zapis z lewej
+  czesciowo, 933); (4) spin-orbita w S.

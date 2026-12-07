@@ -12676,6 +12676,21 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Ani chwila dotarcia zapisu do pola (audyt 934)
+
+Druga możliwość w polu: zapis staje się widoczny dopiero na granicy kroku, więc jego dotarcie zaokrągla się w górę, średnio
+o pół kroku. Przełącznik DARR robi zapis widocznym na najbliższej granicy (bez przełącznika program daje bajtowo to samo co
+wcześniej). Blokada 1S pozytonium przy H i H/2, wodór Z / F=0 / F=1 przy H — 22 biegi.
+
+Efektu nie ma: poziom pozytonium zmienia się o mniej niż 0,001 µeV, zmiana przy połowieniu kroku zostaje (−0,556 µeV),
+wodór rusza się o 0,002 µeV. Pole jako całość — zapis (933) i dotarcie (934) — nie jest źródłem błędu pierwszego rzędu.
+
+Po wynikach przeczytałem kod zdarzeń. Koniec obiegu i energia w zdarzeniu są interpolowane, więc tam błędu liniowego nie
+oczekuję (wbrew temu, co zapisałem w preregu). Nieinterpolowany jest skok fazy drugiego zegara χ o −π/2 w punktach zwrotnych
+promienia: program robi go po kroku, w którym promień zmienił kierunek, czyli średnio pół kroku za późno. Przez ten czas
+źródło χ ma fazę złą o π/2 — to błąd proporcjonalny do kroku i najlepszy następny kandydat (decyzja autora). Linie bez
+zmian (wodór Z −2,4·10⁻⁹ od Parthey, F −2,55·10⁻⁸; o-Ps +3,3·10⁻⁷ od Fee). Dane: `audits/data/section-934/`.
+
 #### Błąd pierwszego rzędu w pozytonium to też nie sposób zapisu pola (audyt 933)
 
 Następny podejrzany był w samym zapisie pola: program zapisuje źródło (położenie, fazę i wagę |v| dt) na początku każdego

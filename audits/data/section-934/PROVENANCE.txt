@@ -1,0 +1,10 @@
+AUDYT 934 -- PROVENANCE
+Drzewo bazowe: a59b3a26 (audyt 933).  Silnik nietkniety.  Program local934.cpp = ../section-933/local933.cpp + DARR (domyslnie 0 = bajtowo jak
+  local923 przy DEPT 0; DARR 1 dotarcie zapisu na najblizszej granicy kroku).  Linie P 923 1S q 10 (k 0,5 / 1 / 2): K p-Ps k 1 przy H bez DARR;
+  A DARR 1 Ps p-Ps / o-Ps przy H i H = 0,0025; W DARR 1 wodor Z / F=0 / F=1 przy H.
+Pliki: prereg934.txt (2026-12-07 19:23, UZUPELNIENIE 1), local934.cpp, runs/jobs934.py (22 biegi; z ../section-923/runs/jobs923.py), runs/all.sh
+  (kompilacja local934.cpp, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana934.py (z ana933.py; baza H z ../section-923/runs/runs923_{1,2}.tar.xz,
+  Ps H2 z ../section-929/runs/runs929_{1,2}.tar.xz).
+Biegi: build 2026-12-07 19:24:25 - ALLDONE 21:35:33, wyniki w runs/runs934.tar.xz (out/runs); analiza out/ana934.txt, log out/runs934.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s934 (usuniete).
+Pomiary (linie bez zmian): Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

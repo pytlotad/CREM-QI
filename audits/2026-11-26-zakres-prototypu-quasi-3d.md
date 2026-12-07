@@ -137,3 +137,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 928 | −0,13 p w 1S to błąd kroku całkowania (maleje ~H³), nie zmiana L; Ps od kroku niezależne; linie bez zmian |
 | (pole lokalne) | 929 | w blokadzie y_ψ ≈ +0,14 p nie jest błędem kroku; wodór zbieżny przy H/2: linia Z −2,4·10⁻⁹ od Parthey 2011, F −2,55·10⁻⁸; Ps silnie zależne od kroku (o-Ps +4,0·10⁻⁷, 2S przy H) |
 | (pole lokalne) | 930 | linia o-Ps przy tym samym kroku w 1S i 2S: +3,3·10⁻⁷ od Fee 1993 (H/4), od kroku słabo zależna — odchyłka fizyczna; 1S Ps zbiega z rzędem ~1; wodór bez zmian |
+| (pole lokalne) | 931 | orbita swobodna Ps grzeje się (~H²) przez niedopasowanie pracy pola LW i zwrotu XRET; błąd pierwszego rzędu 1S Ps powstaje w blokadzie; linie bez zmian |

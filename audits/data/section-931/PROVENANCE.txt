@@ -1,0 +1,10 @@
+AUDYT 931 -- PROVENANCE
+Drzewo bazowe: f5ca1842 (audyt 930).  Silnik nietkniety.  Program ../section-923/local923.cpp bez zmian; linie F 926 Ps 1S (KAPPA = KAPR = 0,
+  TEND 2e4): K przy H; przelaczniki NX XRET 0, NL LL 0 SRET 0 SAVG 0, NB oba, NC CANON 0 przy H i H = 0,0025 (p-Ps, o-Ps).
+Pliki: prereg931.txt (2026-12-07 12:45, UZUPELNIENIE 1), runs/jobs931.py (17 biegow; z ../section-926/runs/jobs926.py), runs/all.sh (kompilacja
+  ../section-923/local923.cpp, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana931.py (reguly, po starcie biegow przed wynikami; baza P / H2 / H4 z
+  ../section-928/runs/runs928.tar.xz, K wobec ../section-926/runs/runs926.tar.xz), ph931.py (POST HOC po wynikach: energia wzgledem R_ref(J, L)).
+Biegi: build 2026-12-07 12:45:43 - ALLDONE 13:19:42, wyniki w runs/runs931.tar.xz (out/runs, < 50 MB); analiza out/ana931.txt, out/ph931.txt,
+  log out/runs931.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s931 (usuniete).
+Pomiary (linie bez zmian): Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

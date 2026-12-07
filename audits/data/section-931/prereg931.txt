@@ -1,0 +1,56 @@
+AUDYT 931 -- ZRODLO BLEDU PIERWSZEGO RZEDU W ENERGII 1S POZYTONIUM: ORBITA SWOBODNA PRZY H / H2 / H4 (ARCHIWUM 928) I PRZELACZNIKI SIL
+(PROGRAM ../section-923/local923.cpp BEZ ZMIAN; LINIE F 926 Ps 1S (KAPPA = KAPR = 0, TEND 2e4); TYLKO DRUK; SILNIK NIETKNIETY).
+PREREG 2026-12-07 12:45 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 930: zrodlo bledu pierwszego rzedu w 1S Ps).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 930: w blokadzie (granice k, q -> 0) E1S p-Ps +8,935 / +8,368 / +8,069, o-Ps +9,135 / +8,569 / +8,271 ueV przy H / H2 / H4 (dE -0,567 / -0,299,
+    rzad 0,92); 2S rzad 2; wodor 1S w 929 -0,03 ueV na H2.
+  - 928: na orbicie swobodnej Ps y_orb (J_tot - Jr - L) niezalezne od kroku; dryf J_tot Ps 6,7e-4 / 1,6e-4 / 4,7e-5 (~H^2).  Energii (Eev) z biegow
+    928 nie ogladalem.
+  - 927: przelaczniki NX (XRET 0), NL (LL 0 z SRET / SAVG), NB (oba), NC (CANON 0) na tych liniach F; bez XRET orbita traci energie.
+  - Z kodu: krok he = H min(1, r^1,5); w Ps 1S a = 2, perycentrum ~0,27 -- przez wieksza czesc orbity he = H (w wodorze a ~ 1).
+KONSTRUKCJA.  Miara energii biegu jak ana911: D = <Eev> + mu / (2 <J_tot>^2) (srednie ostatnich 20 % cykli), E_f = s^2 D w ueV (jak E1S, bez
+  odjecia F_cl -- licza sie tylko roznice).  dE(X) = E_f(H2) - E_f(H) dla wariantu X.
+  A   analiza archiwum ../section-928/runs/runs928.tar.xz: biegi P / H2 / H4 (LTH 1, linie F 926; wydruk Eev i J_tot jak 926 -- H928b): Ps 1S
+      p-Ps / o-Ps i wodor 1S Z / F=0 / F=1 (raport).
+  K   kontrola: F_P_P_P_pPs_n1_L1_q10_k10 przy H (local923) -- bajtowo jak archiwum 926.
+  X   przelaczniki 927 na liniach F Ps 1S (p-Ps, o-Ps) przy H i H2: NX XRET=0, NL LL=0 SRET=0 SAVG=0, NB oba, NC CANON=0 (16 biegow).
+BIEGI.  1 + 16 = 17.  xargs -P 3; szacunek ~1,3 h.
+REGULY (osobno p-Ps i o-Ps; wodor Z / F=0 / F=1 tylko raport).
+ H931b  K 1 / 1 bajtowo jak 926.  Przewidywanie: TAK.
+ H931h  0 STOP w 16 biegach X.  Przewidywanie: TAK.
+ H931f (GLOWNA F)  blad jest w dynamice swobodnej: |dE_f(P) - dE_lock| <= 0,3 |dE_lock| (dE_lock = -0,567 p-Ps / -0,566 o-Ps ueV z 930)
+        i rzad E_f z H / H2 / H4 <= 1,5.  Przewidywanie: niepewne.
+ H931a (GLOWNA A)  dokladnie jeden przelacznik X z |dE(X)| <= 0,3 |dE_f(P)|.  Przewidywanie: niepewne.
+ Raport bez reguly: E_f przy H / H2 / H4, rozklad dE na czesc <Eev> i czesc mu / (2 J^2); dryf J_tot; srednie kolumn pracy W* / momentu N*
+  (FEM) przy krokach; wodor dE_f.
+DECYZJA.  f TAK, a TAK -> blad O(H) pochodzi od sily X: 932 jej dyskretyzacja (najpierw tylko druk).  f TAK, a NIE -> blad w dynamice
+  swobodnej, ale nie w jednej sile (rdzen LW / integrator / odczyt Eev): 932 do autora (np. prawo kroku he, odczyt w zdarzeniu).  f NIE -> blad
+  powstaje dopiero w blokadzie (pola psi / chi, RCOR): 932 przelaczniki w blokadzie, do autora.
+LIMITS.  Orbita swobodna bez blokady: J i L dryfuja (bez XRET mocno), D porownuje energie z akcja w tym samym oknie; X tylko przy H i H2.
+UJAWNIENIE.  runs/jobs931.py, runs/all.sh, ana931.py pisane po tym preregu; drzewo f5ca1842.
+
+UZUPELNIENIE 1 (2026-12-07 13:20; po biegach, analizie out/ana931.txt i POST HOC out/ph931.txt)
+CZASY.  Prereg 12:45; jobs931.py / all.sh 12:45:29-32; build 12:45:43; ana931.py 12:46:07 (po starcie biegow, przed wynikami; test tylko na kod
+  wyjscia, wydruk nieogladany -- zawieralby wynik F z archiwum 928); ALLDONE 13:19:42; 17 / 17 done, 0 FAIL, puste .err, 0 STOP, bez OOM;
+  ph931.py 13:20 (po wynikach).
+ODSTEPSTWA.  (1) ana931.py po starcie biegow, przed wynikami.  (2) Miara E_f reguly F (D bez odjecia R_ref(J, L)) okazala sie zaburzona dryfem
+  J_tot orbity swobodnej (J 1,0034 / 1,0011 / 1,0006 przy H / H2 / H4) -- werdykt wg preregu zostaje; POST HOC liczy energie wzgledem R_ref(J, L).
+WERDYKTY (p-Ps / o-Ps osobno; jednakowe).
+  H931b TAK (K 1 / 1 bajtowo jak 926).
+  H931h TAK (16 biegow X, 0 STOP).
+  H931f (GLOWNA F) NIE: E_f H / H2 / H4 -449,63 / -462,64 / -465,78 ueV, dE -13,01 / -3,14 (rzad 2,05) wobec dE_lock -0,567 / -0,566.
+  H931a (GLOWNA A) NIE: dE(X) / dE(P) NX +2,93, NL +1,00, NB +2,94, NC +0,68 -- zaden przelacznik nie zbija dE do 0,3.
+RAPORT.  Wodor (Z / F=0 / F=1 jednakowo) E_f dE -0,049 / -0,004 ueV (rzad 3,5).  FEM Ps przy H / H2 / H4: WE -1,665 / -1,764 / -1,784e-5,
+  WX +1,791 / +1,792 / +1,792e-5, WL = -WS (zwrot LL znosi LL); praca netto WE + WX +1,26 / +0,28 / +0,08e-6 na jednostke czasu (~H^2) --
+  orbita swobodna Ps grzeje sie (dryf J +6,7e-4 / +1,6e-4 / +4,7e-5); wodor WE + WX -2,6 / -1,0 / +0,3e-8.  Linie bez zmian (wodor Z -2,36e-9 od
+  Parthey 2011, F -2,55e-8 (929); o-Ps +3,31e-7 od Fee 1993 przy H4 (930)).
+POST HOC (ph931.py, po wynikach).  (a) Energia wzgledem R_ref(<J>, <L>) na orbicie swobodnej Ps: +21,75 / +11,49 / +8,99 ueV (dE -10,26 /
+  -2,50, rzad 2,0), wodor +0,108 / +0,106 / +0,109 (bez zbieznosci, < 0,004) -- wniosek F NIE odporny na poprawke miary: na orbicie swobodnej Ps
+  jest blad drugiego rzedu ~18 x wiekszy od bledu w blokadzie, a nie blad pierwszego rzedu z 930.  (b) Zrodlo grzania: praca pola LW
+  elektrycznego WE zalezy od kroku (~H^2), zwrot XRET nie -- niedopasowanie WE + WX; przelaczniki tego nie przypisuja (NX traci energie
+  fizycznie, NC przesuwa poziom, dE 0,59 x).  (c) Blad pierwszego rzedu z 930 powstaje wiec dopiero w blokadzie (pola psi / chi, RCOR / CHIR,
+  zbieznosc granic k -> 0) albo z oddzialywania blokady z grzaniem orbity.
+DECYZJA (wg preregu, f NIE -> blad powstaje w blokadzie: 932 przelaczniki w blokadzie, do autora).  Kandydaci 932: (1) blokada Ps 1S q 10
+  (k 0,5 / 1 / 2) przy H i H2 z jednym przelacznikiem naraz (RCOR 0, CHIR 0, PCOR 0, FEM bez znaczenia) -- ktory usuwa blad pierwszego rzedu;
+  (2) dyskretyzacja pracy pola LW (historia opoznionych polozen) -- grzanie ~H^2 orbity swobodnej Ps; (3) zrodlo y_psi w blokadzie wodoru;
+  (4) spin-orbita w stanach S.

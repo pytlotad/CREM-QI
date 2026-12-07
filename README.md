@@ -12676,6 +12676,26 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Błąd pierwszego rzędu w 1S pozytonium nie siedzi w orbicie swobodnej (audyt 931)
+
+W 930 energia 1S pozytonium zbiegała z krokiem tylko liniowo. Sprawdziłem, czy ten błąd jest już w samej orbicie
+bez blokady: wziąłem biegi orbity swobodnej z 928 (krok H, H/2, H/4) i dołożyłem 16 krótkich biegów z wyłączaną po kolei
+siłą — zwrotem członu 1/c³, reakcją promieniowania, oboma i członem kanonicznym.
+
+Wynik jest inny, niż się spodziewałem. Orbita swobodna pozytonium ma błąd energii, ale drugiego rzędu i dużo większy
+(około −10, potem −2,5 µeV na połowienie kroku, kiedy liczyć energię względem wzorca przy tej samej akcji). Orbita się
+też grzeje: akcja rośnie w trakcie biegu, tym wolniej, im mniejszy krok. Przyczyną jest niedopasowanie dwóch prac na
+obieg — pracy opóźnionego pola elektrycznego (zależnej od kroku) i zwrotu członu 1/c³ (niezależnego od kroku). Żaden
+pojedynczy przełącznik tego nie usuwa. W wodorze, gdzie proton prawie stoi, nic takiego nie ma (poniżej 0,004 µeV).
+Moja pierwsza miara z preregu była zaburzona właśnie tym dryfem akcji; poprawiona po fakcie daje ten sam wniosek.
+
+Skoro na orbicie swobodnej błąd jest drugiego rzędu, to błąd pierwszego rzędu z 930 powstaje dopiero w blokadzie —
+w polach zegarów, ich poprawkach (RCOR, CHIR) albo w tym, jak blokada kompensuje grzanie orbity. Linie modelu się nie
+zmieniły (wodór Z −2,4·10⁻⁹, F −2,55·10⁻⁸; o-Ps +3,3·10⁻⁷ od Fee).
+
+Dla modelu: następny krok (decyzja autora) to przełączniki w samej blokadzie pozytonium przy dwóch krokach; osobno warto
+poprawić dyskretyzację pracy pola LW, która grzeje swobodne pozytonium. Dane: `audits/data/section-931/`.
+
 #### Linia o-Ps: odchyłka +3·10⁻⁷ to nie krok; w 1S pozytonium błąd pierwszego rzędu (audyt 930)
 
 W 929 linia o-Ps odeszła do +4,0·10⁻⁷ od pomiaru Fee, ale 1S liczyłem tam z mniejszym krokiem niż 2S. Teraz policzyłem

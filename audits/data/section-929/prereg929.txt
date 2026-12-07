@@ -1,0 +1,74 @@
+AUDYT 929 -- KROK CALKOWANIA W BLOKADZIE 923: CZY ODCZYT ZEGARA PSI (y_psi ~ 0,15 p W 1S), Jr - 1/2 I LINIA 1S-2S ZBIEGAJA Z KROKIEM
+(PROGRAM ../section-923/local923.cpp BEZ ZMIAN; LINIE P 923 (RCOR 1, CHIR 1, FEM 1, TEND 6e4) Z H = 0,0025 I H = 0,00125; SILNIK NIETKNIETY).
+PREREG 2026-12-06 16:28 (przed skryptami i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 928: blokada 923 przy H / 2 i H / 4).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 928: na orbicie swobodnej 1S wodoru J_tot - Jr - L = -0,1305 / -0,0183 / -0,0018 p przy H / H/2 / H/4 (~H^3), Z = F0 = F1; 2S ~0; Ps +0,313 p
+    niezalezne od kroku.  Biegi bez blokady -- skutek w blokadzie nieznany.
+  - 923 (H = 0,005): y_psi = J_p - n 1S +1,19..+1,55e-5, R = y0 / p0 (q 10, k -> 0) +0,150 (924); Jr - 1/2 (k -> 0) 1S q 10 / 30 / 100
+    -2,06 / -2,00 / -1,92e-5; suma odczytow -5e-6; 1S Z +0,254, F +0,52 ueV; linia Z -5,31e-9 od Parthey 2011, F -2,8e-8; o-Ps +2,88e-7.
+  - 920 (seria C, H/2, bez RCOR / CHIR / FEM): 1S Z +0,652 -> +0,408 ueV (-0,243), F -0,247 / -0,243; przesuniecie R0 krokiem zalezy od q
+    (Z: q 10 -3,6e-9, q 30 -8,3e-9, q 100 +9,7e-9; R00 -8,9e-9) -- przesuniecia z q 10 nie mozna przeniesc na granice q -> 0, stad H/2 na pelnej
+    siatce 1S.
+  - Test pamieci przed preregiem: local923, linia P 1S Z q 10 k 1 z TEND 300 i H 0,00125: 19 MB, 15,6 s (wydruk do /dev/null, bez danych);
+    szacunek biegu H/4 z TEND 6e4 ~ 52 min, H/2 ~ 28 min.
+KONSTRUKCJA.  local923.cpp bez zmian (H z linii zadan; naglowek "# 871" drukuje H z 4 miejscami: 0,0025 / 0,0013 -- tylko druk).
+  K   kontrola: linia P 923 1S Z q 10 k 1 przy H (1 bieg) -- bajtowo jak archiwum 923.
+  H2  linie P 923 stanu (1, 1/2): q 10 / 30 / 100, k 0,5 / 1 / 2, 5 kanalow, H = 0,0025 (45 biegow).
+  H4  linie P 923 (1, 1/2) q 10 k 1, 5 kanalow, H = 0,00125 (5 biegow).
+  2S przy H z archiwum 923 (bez nowych biegow; 928: blad orbity 2S ~0).
+BIEGI.  1 + 45 + 5 = 51.  Kolejnosc: H4, K, H2.  xargs -P 3; szacunek ~8,5 h.
+DEFINICJE.  Jak ana923 / ana924: per bieg srednie ostatnich 20 % cykli; y = J_tot - spin - n (J_p - n), p = (dtheta - 2 pi) / 2 pi, Jr - 1/2;
+  granice k -> 0 liniowo; R = y0 / p0 (q 10); energia 1S s^2 D00_ev - F_cl (R00: k -> 0 po k, q -> 0 liniowo; ana911); linia
+  0,75 B + (s^2 D00 + I)(2S) - (s^2 D00 + I)(1S) ze skladnikami silnika ../section-912/out/p912_*.txt.  Odniesienie H: archiwum
+  ../section-923/runs/runs923_{1,2}.tar.xz.  Pomiary: Parthey 2011 (srodek 2 466 061 413,187 MHz; F=1 srodek -310,712; F=0 srodek +932,137),
+  F=1 - F=0 -1 242,85 MHz; Fee 1993 o-Ps 1 233 607 216,4 MHz.
+REGULY (osobno wodor Z, F = 0, F = 1; Ps p-Ps / o-Ps tylko raport).
+ H929b  K 1 / 1 bajtowo jak archiwum 923.  Przewidywanie: TAK.
+ H929h  0 STOP w 50 biegach H2 / H4; trzymanie (jak 911) 1S H2 przy q 10 / 30 / 100.  Przewidywanie: TAK.
+ H929y (GLOWNA Y)  |R(H2)| <= 0,35 |R(H)| w 1S (q 10, k -> 0; R(H) z archiwum 923).  Przewidywanie: niepewne (TAK, jesli y_psi to blad 928).
+ H929r  |(Jr - 1/2) + (J_p - n)| (k -> 0, q 10, H2) <= 1e-5 -- blokada dalej trzyma sume akcji.  Przewidywanie: TAK.
+ H929s (GLOWNA S)  |E1S(H2) - E1S(H)| <= 0,1 ueV, E1S = s^2 D00_ev - F_cl.  Przewidywanie: niepewne (920: -0,24).
+ H929L (GLOWNA L)  linia 1S-2S z 1S przy H2 i 2S przy H: |nu / nu_pom - 1| <= 1e-8 (Z wobec srodka, F=0 / F=1 wobec skladowych).
+        Przewidywanie: niepewne.
+ H929f  F=1 - F=0 linii (H2) w 1 MHz od -1 242,85.  Przewidywanie: TAK.
+ Raport bez reguly: per bieg H / H2 / H4 przy q 10 k 1: y / p, Jr - 1/2, L - 1/2, R0 biegu (energia biegu w ueV); rzad zbieznosci
+  log2(|X(H) - X(H2)| / |X(H2) - X(H4)|) i szacunek H -> 0 (Richardson tym rzedem) dla y / p i energii q 10 k 1; szacunek E1S i linii przy H -> 0
+  z pelnej siatki H2 tym rzedem; Ps wszystko (linie p-Ps, o-Ps wobec Fee 1993).
+DECYZJA.  y TAK, s TAK -> y_psi i zaleznosc linii od kroku to rachunek, przy H2 zbiezne: dalej poprawka akumulatora / krok bazowy H2 i decyzja
+  autora o fazie spin-orbita w stanach S.  y TAK, s NIE -> y_psi to rachunek, energia dalej zalezy od kroku: dalej H4 na pelnej siatce albo
+  akumulator wyzszego rzedu.  y NIE -> y_psi nie jest bledem kroku (blokada), blad 928 dotyczy tylko odczytu orbity swobodnej: do autora.
+LIMITS.  2S tylko przy H; H4 tylko q 10 k 1 (rzad zbieznosci z jednego punktu siatki); RCOR z p poprzedniego cyklu; seria nie zmienia TAUEX,
+  GAM, W (pole w jednostkach czasu, nie krokow).
+UJAWNIENIE.  runs/jobs929.py, runs/all.sh, ana929.py pisane po tym preregu; drzewo af35f233.
+
+UZUPELNIENIE 1 (2026-12-07 01:17; po biegach i analizie out/ana929.txt)
+CZASY.  Prereg 2026-12-06 16:28; jobs929.py 16:29:10, all.sh 16:29:14; build 16:29:25; ana929.py 16:30:20 (po starcie biegow, przed wynikami);
+  ALLDONE 2026-12-07 01:15:49; 51 / 51 done, 0 FAIL, puste .err, 0 STOP, journalctl -k bez OOM.
+ODSTEPSTWA.  (1) ana929.py pisany po starcie biegow, przed wynikami; sprawdzony tylko na archiwum 923 (ANA_O = pusty katalog, bez nowych danych):
+  odtworzyl R(H) +0,150, 1S Z +0,254 ueV, linie Z -5,31e-9.  (2) Pytanie autora o postep (20:54): ogladane tylko liczby done / FAIL / .err / OOM
+  i czasy -- bez danych.  (3) Biegi wolniejsze od szacunku (~8,8 h zamiast ~8,5 h).
+WERDYKTY (wodor Z / F=0 / F=1 osobno).
+  H929b TAK (K 1 / 1 bajtowo jak 923).
+  H929h TAK (50 biegow H2 / H4, 0 STOP; trzymanie 1S H2 T we wszystkich kanalach, takze Ps).
+  H929y (GLOWNA Y) NIE: R(H) / R(H2) = +0,1499 / +0,1414 (Z, F0, F1 jednakowo), H2 / H 0,943 > 0,35.  Bieg q 10 k 1: y / p +0,1464 / +0,1403 /
+    +0,1377 (H / H2 / H4), rzad 1,25, H -> 0 +0,136 -- y_psi nie jest bledem kroku.
+  H929r TAK: suma (Jr - 1/2) + (J_p - n) przy H2 -5,21 / -5,24 / -5,24e-6 (H -4,97 / -4,99 / -4,99e-6).
+  H929s (GLOWNA S) TAK: E1S H / H2 Z +0,254 / +0,224 (-0,030), F=0 +0,523 / +0,495 (-0,028), F=1 +0,525 / +0,496 (-0,029) ueV.
+  H929L (GLOWNA L) NIE (Z T, F0 N, F1 N): 1S przy H2, 2S przy H: Z 2 466 061 407,361 MHz = 121,567313 nm = 10,19881050 eV, -5,83 MHz =
+    -2,36e-9 = -0,024 ueV od Parthey 2011; F=0 2 466 062 282,402 MHz = 121,567269 nm = 10,19881412 eV, -62,92 MHz = -2,55e-8 = -0,260 ueV;
+    F=1 2 466 061 039,166 MHz = 121,567331 nm = 10,19880898 eV, -63,31 MHz = -2,57e-8 = -0,262 ueV.
+  H929f TAK: F=1 - F=0 przy H2 -1 243,236 MHz = -5,1416 ueV (pomiar -1 242,85).
+LINIE / RAPORT.  Szacunek H -> 0 (Richardson, rzad z energii biegu q 10 k 1: 4,1 / 3,5 / 4,5 -- roznice H2 - H4 ~0,004 ueV, rzad niepewny):
+  Z 2 466 061 407,800 MHz, -2,19e-9 (-0,022 ueV); F=0 -2,53e-8; F=1 -2,55e-8.  Ps -- silna zaleznosc od kroku: R(H) / R(H2) +5,59 / +1,41
+  (H2 / H 0,25); bieg q 10 k 1 y / p +2,496 / +0,709 / +0,299 (rzad 2,1, H -> 0 +0,18); Jr - 1/2 +3,0e-6 -> -1,7e-5 (k -> 0); E1S p-Ps +8,935 ->
+  +8,368, o-Ps +9,135 -> +8,569 ueV (-0,57 jak 920); linia p-Ps przy H2 1 233 785 712,966 MHz = 242,985840 nm = 5,10252772 eV (bez pomiaru);
+  o-Ps 1 233 607 708,841 MHz = 243,020902 nm = 5,10179155 eV, +492,44 MHz = +3,99e-7 = +2,037 ueV od Fee 1993 (przy H +2,88e-7; szacunek H -> 0
+  +4,69e-7); 2S Ps tylko przy H (LIMITS) -- linia Ps niepelna.  p-Ps = o-Ps w y i Jr do 1e-3.
+POST HOC.  (a) Blad kroku z 928 (-0,13 p na orbicie swobodnej) nie przenosi sie na blokade: y_psi ~ +0,14 p w 1S wodoru zostaje przy H -> 0
+  (+0,136 p), wiec to wlasnosc blokady / zegara psi (926: blokada 1S obok zgodnosci fazy pola), nie rachunek.  (b) Linia Z przy H2 -2,4e-9
+  (popr. +2,9e-9 wzgledem H); F -2,55e-8 -- reszta w F to faza spin-orbita elektronu (927), decyzja autora.  (c) W Ps duza czesc y_psi
+  (dotad "czesc 1 / kappa", 924-925) to blad kroku ~H^2: y / p 2,50 -> 0,30, H -> 0 ~ +0,18 p, blisko wodoru; energia 1S Ps i linia o-Ps
+  przesuwaja sie o -0,57 ueV / +1,1e-7 na H/2 -- Ps wymaga mniejszego kroku (takze 2S) zanim linia o-Ps cos znaczy.
+DECYZJA (wg preregu, y NIE -> do autora).  Kandydaci 930: (1) Ps: seria kroku H / H2 / H4 na pelnej siatce 1S i 2S (linia o-Ps przy H -> 0);
+  (2) zrodlo y_psi ~ +0,14 p w blokadzie 1S wodoru (przewidywanie z warunku zgodnosci fazy pola 926 a polozenie blokady); (3) decyzja autora
+  o fazie spin-orbita elektronu w stanach S (linie F -2,55e-8); krok H2 jako bazowy dla wodoru (E1S zbiezne do 0,03 ueV).

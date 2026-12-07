@@ -14405,3 +14405,15 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      (Lmax - Lmin) / p 0,13 / 0,08 / 0,07 -- czesc zmiennosci L tez rachunek.  Otwarte: czy y_psi ~ 0,15 p blokady 1S niesie ten sam blad.
 928d. DECYZJA.  Wg preregu n TAK -> rachunek.  929: blokada 923 przy H / 2 i H / 4 (y_psi, Jr - 1/2, linie); akumulator Ac / L_c wyzszego
      rzedu z interpolacja perycentrum (tylko druk).
+929. Krok calkowania w blokadzie 923, tylko druk (data audits/data/section-929/; local923 bez zmian; linie P 923 (1, 1/2): K przy H,
+     H2 H 0,0025 pelna siatka q x k, H4 H 0,00125 q 10 k 1; 51 biegow; 2S przy H z archiwum 923).  Polecenie autora: "Zrobmy 1".
+     WERDYKTY.  H929b TAK (1 / 1); H929h TAK; H929y NIE (GLOWNA Y: R +0,1499 -> +0,1414, H2 / H 0,94; bieg q 10 k 1 +0,146 / +0,140 / +0,138,
+     H -> 0 +0,136); H929r TAK (suma -5,2e-6); H929s TAK (GLOWNA S: E1S Z +0,254 -> +0,224, F +0,52 -> +0,50 ueV); H929L NIE (GLOWNA L:
+     Z -2,36e-9 T, F=0 -2,55e-8, F=1 -2,57e-8); H929f TAK (-1 243,236 MHz) -- wodor Z / F=0 / F=1.
+929b. RAPORT.  Linia Z przy H2 2 466 061 407,361 MHz = 121,567313 nm = 10,19881050 eV (-5,83 MHz = -0,024 ueV od Parthey 2011), H -> 0
+     -2,19e-9; F=0 2 466 062 282,402 MHz, F=1 2 466 061 039,166 MHz.  Ps: y / p 2,50 / 0,71 / 0,30 (~H^2, H -> 0 ~0,18); E1S -0,57 ueV;
+     o-Ps 1 233 607 708,841 MHz = 243,020902 nm = 5,10179155 eV, +3,99e-7 od Fee 1993 (2S przy H); p-Ps = o-Ps.
+929c. POST HOC.  Blad kroku z 928 nie przenosi sie na blokade: y_psi ~ +0,14 p to wlasnosc blokady (926: obok zgodnosci fazy pola).
+     W Ps "czesc 1 / kappa" y_psi (924-925) w duzej mierze blad kroku; linia Ps niezbiezna bez serii kroku w 2S.
+929d. DECYZJA.  Wg preregu y NIE -> do autora.  Kandydaci 930: seria kroku Ps (1S i 2S, pelna siatka); zrodlo y_psi w blokadzie 1S wodoru;
+     decyzja o fazie spin-orbita w stanach S (linie F); H2 jako krok bazowy wodoru.

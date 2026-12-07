@@ -12676,6 +12676,30 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Odczyt zegara ψ w blokadzie to nie krok; linia Z wodoru −2,4·10⁻⁹ (audyt 929)
+
+Po 928 było jasne, że odchyłka −0,13 p na orbicie swobodnej to błąd kroku. Pytanie brzmiało: czy ten sam błąd siedzi
+w blokadzie, czyli w odczycie zegara ψ (y_ψ ≈ +0,15 p w 1S) i w linii 1S–2S. Policzyłem więc całą siatkę biegów blokady
+1S z 923 z krokiem o połowę mniejszym, a jeden punkt także z krokiem czterokrotnie mniejszym — razem 51 biegów, prawie
+dziewięć godzin.
+
+Odpowiedź dla wodoru jest dwojaka. Odczyt zegara ψ prawie się nie rusza: +0,146 → +0,140 → +0,138 p przy H, H/2, H/4,
+z granicą około +0,136 p. To nie jest więc rachunek, tylko własność samej blokady — prawdopodobnie to, że blokada w 1S
+siedzi o około p na obieg obok warunku zgodności fazy pola (926). Energia 1S zmienia się z krokiem tylko o −0,03 µeV,
+więc krok H/2 jest dla wodoru wystarczający. Linia 1S–2S w kanale bez spinu wynosi teraz 2 466 061 407,361 MHz
+(121,567313 nm, 10,19881050 eV), czyli −2,4·10⁻⁹ od pomiaru Partheya (−5,8 MHz, −0,024 µeV). Kanały nadsubtelne F = 0
+i F = 1 zostają przy −2,55·10⁻⁸ — to faza spin-orbita elektronu z 927, o której decyzja należy do autora; różnica
+F = 1 − F = 0 wynosi −1 243,24 MHz (pomiar −1 242,85).
+
+W pozytonium jest inaczej: odczyt zegara ψ spada z +2,50 p przez +0,71 do +0,30 p, mniej więcej z kwadratem kroku,
+i dąży do około +0,18 p — blisko wodoru. To, co w 924–925 nazywałem „częścią 1/κ”, było w dużej mierze błędem kroku.
+Energia 1S pozytonium przesuwa się o −0,57 µeV, a linia o-Ps (z 2S wciąż przy starym kroku) odchodzi do +4,0·10⁻⁷ od
+pomiaru Fee — dopóki 2S nie przejdzie tej samej serii, linia pozytonium nie jest zbieżna.
+
+Dla modelu: wodór ma teraz linię Z w 2,4·10⁻⁹ od pomiaru przy zbieżnym kroku; y_ψ ≈ +0,14 p to fizyka blokady do
+wyjaśnienia. Dalej (decyzja autora): seria kroku dla pozytonium w 1S i 2S, źródło y_ψ w blokadzie, decyzja o fazie
+spin-orbita w stanach S i H/2 jako krok bazowy dla wodoru. Dane: `audits/data/section-929/`.
+
 #### −0,13 p to krok całkowania, nie fizyka (audyt 928)
 
 W 927 żadna siła nie ruszała odchyłki −0,13 precesji w 1S wodoru; zostały dwie możliwości: mechaniczne L naprawdę zmienia

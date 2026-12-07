@@ -135,3 +135,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 926 | zegar ψ na zadanej orbicie: w kanałach F brak −S p w definicji (tłumaczy L_F), 1S Z −0,13 p na orbicie swobodnej; warunek zgodności fazy pola przy szerokim jądrze + niedopasowanie blokady w 1S tłumaczą y_ψ; linie bez zmian |
 | (pole lokalne) | 927 | w kanałach F różnica to fizyczna faza spin-orbita elektronu (sprostowanie 926); −0,13 p w 1S nie pochodzi z XRET, LL ani członu kanonicznego; linie bez zmian |
 | (pole lokalne) | 928 | −0,13 p w 1S to błąd kroku całkowania (maleje ~H³), nie zmiana L; Ps od kroku niezależne; linie bez zmian |
+| (pole lokalne) | 929 | w blokadzie y_ψ ≈ +0,14 p nie jest błędem kroku; wodór zbieżny przy H/2: linia Z −2,4·10⁻⁹ od Parthey 2011, F −2,55·10⁻⁸; Ps silnie zależne od kroku (o-Ps +4,0·10⁻⁷, 2S przy H) |

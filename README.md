@@ -12676,6 +12676,22 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Skok fazy χ w chwili zwrotu: test zaburzony (audyt 935)
+
+Kandydatem po 934 był skok fazy drugiego zegara χ o −π/2 w punktach zwrotnych promienia, robiony średnio pół kroku za
+późno. Przełącznik MAST powtarza krok, w którym nastąpił zwrot, z krótszym krokiem — tak, by kończył się tuż za zwrotem
+(bez przełącznika program daje bajtowo to samo co wcześniej). Blokada 1S pozytonium przy H i H/2, wodór przy H — 22 biegi.
+
+Wynik jest gorszy, nie lepszy: zmiana energii pozytonium przy połowieniu kroku rośnie 4,2 raza (p-Ps) i 1,7 raza (o-Ps),
+a wodór przesuwa się o ponad 2 µeV, choć przy tym kroku był dotąd zbieżny do kilku setnych µeV. Po wynikach znalazłem
+przyczynę: koniec obiegu to minimum odległości w perycentrum, liczone parabolą przez trzy ostatnie punkty przy założeniu
+równych kroków. A zwrot promienia w perycentrum to dokładnie ta chwila — MAST skraca właśnie krok wokół zdarzenia i psuje
+tę interpolację. Test jest więc zaburzony i nic nie mówi o skoku fazy χ.
+
+Dla modelu: kandydat zostaje otwarty. Następny krok (decyzja autora) to powtórzyć test z parabolą dla nierównych odstępów
+i kontrolą, że bez MAST daje ona bazę. Linie bez zmian (wodór Z −2,4·10⁻⁹ od Parthey, F −2,55·10⁻⁸; o-Ps +3,3·10⁻⁷ od
+Fee). Dane: `audits/data/section-935/`.
+
 #### Ani chwila dotarcia zapisu do pola (audyt 934)
 
 Druga możliwość w polu: zapis staje się widoczny dopiero na granicy kroku, więc jego dotarcie zaokrągla się w górę, średnio

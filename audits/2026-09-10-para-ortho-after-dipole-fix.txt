@@ -14467,3 +14467,12 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
      nieinterpolowany skok MAS fazy chi (-pi / 2) w punktach zwrotnych, srednio he / 2 za pozno -- blad ~he (ujawnione: zmienia kandydata preregu).
 934d. DECYZJA.  Wg preregu a NIE -> do autora.  Kandydaci 935: skok MAS w interpolowanej chwili zwrotu (albo MAS 0 jako proba) przy H i H2;
      dyskretyzacja pracy pola LW; zrodlo y_psi wodoru; spin-orbita w S.
+935. Blad pierwszego rzedu w blokadzie Ps 1S a skok MAS fazy chi w chwili zwrotu (data audits/data/section-935/; local935 = local934 + MAST,
+     domyslnie 0 = bajtowo jak local923; linie P 923 1S q 10; M MAST 1 Ps przy H i H2, W wodor przy H; 22 biegi).  Polecenie autora: "Zrobmy 1".
+     WERDYKTY.  H935b TAK (1 / 1); H935h TAK (NLATE / NSHORT <= 0,7 %); H935m NIE (GLOWNA M: dE(M) p-Ps -2,361 (x4,25), o-Ps -0,956 (x1,72)
+     ueV); H935w NIE (wodor +2,421 / +2,088 / +2,081 ueV).
+935b. RAPORT.  E M przy H / H2 p-Ps +10,926 / +8,565, o-Ps +10,107 / +9,151 ueV; R bez zmian.  Linie bez zmian (929, 930).
+935c. POST HOC.  Artefakt: koniec cyklu (minimum r w perycentrum) interpolowany parabola przy rownych krokach; zwrot r.v = 0 w perycentrum to
+     ta sama chwila, MAST skraca krok wokol zdarzenia -- test zaburzony, skok MAS nierozstrzygniety (kod czytany po wynikach, ujawnione).
+935d. DECYZJA.  Do autora.  Kandydaci 936: MAST z parabola dla nierownych odstepow (kontrola bez MAST = baza); rozklad bledu w obiegu;
+     zbieznosc k -> 0; praca LW; y_psi wodoru; spin-orbita w S.

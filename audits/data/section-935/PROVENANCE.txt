@@ -1,0 +1,10 @@
+AUDYT 935 -- PROVENANCE
+Drzewo bazowe: f49bb8f4 (audyt 934).  Silnik nietkniety.  Program local935.cpp = ../section-934/local934.cpp + MAST (domyslnie 0 = bajtowo jak
+  local923 przy DEPT 0 DARR 0; MAST 1 powtarza krok zawierajacy zwrot r.v ze skroconym he, by skok MAS wypadl tuz za zwrotem).  Linie P 923 1S
+  q 10 (k 0,5 / 1 / 2): K p-Ps k 1 przy H bez MAST; M MAST 1 Ps p-Ps / o-Ps przy H i H = 0,0025; W MAST 1 wodor Z / F=0 / F=1 przy H.
+Pliki: prereg935.txt (2026-12-07 21:40, UZUPELNIENIE 1), local935.cpp, runs/jobs935.py (22 biegi; z ../section-923/runs/jobs923.py), runs/all.sh
+  (kompilacja local935.cpp, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana935.py (z ana934.py + NSHORT / NLATE; baza H z
+  ../section-923/runs/runs923_{1,2}.tar.xz, Ps H2 z ../section-929/runs/runs929_{1,2}.tar.xz).
+Biegi: build 2026-12-07 21:41:34 - ALLDONE 23:51:55, wyniki w runs/runs935.tar.xz (out/runs); analiza out/ana935.txt, log out/runs935.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s935 (usuniete).
+Pomiary (linie bez zmian): Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

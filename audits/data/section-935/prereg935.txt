@@ -1,0 +1,62 @@
+AUDYT 935 -- BLAD PIERWSZEGO RZEDU W ENERGII 1S POZYTONIUM W BLOKADZIE: SKOK MAS FAZY CHI W CHWILI ZWROTU (PRZELACZNIK MAST) PRZY H I H/2
+(PROGRAM local935.cpp = ../section-934/local934.cpp + MAST, DOMYSLNIE 0 = BAJTOWO JAK local923 PRZY DEPT 0 DARR 0; LINIE P 923 1S q 10
+(k 0,5 / 1 / 2); SILNIK NIETKNIETY).
+PREREG 2026-12-07 21:40 (przed programem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 934: skok MAS w
+interpolowanej chwili zwrotu).
+JUZ PRZED PREREGIEM (ujawnione):
+  - Baza: E 1S (q 10, k -> 0) p-Ps H / H2 +8,907 / +8,351, o-Ps +9,107 / +8,552 ueV; dE(baza) -0,5558 / -0,5551 ueV.  Wykluczone: orbita
+    swobodna (931), RCOR / CHIR / PCOR (932), zapis pola (933, DEPT x0,99), dotarcie zapisu (934, DARR x1,001).
+  - Z kodu (934 POST HOC, czytany po wynikach 934): skok MAS s.phr -= pi / 2 stosowany po kroku, w ktorym zmienil sie znak r.v (i |r - r_zwrotu|
+    > MTOL) -- srednio he / 2 za pozno; w tym czasie sila chi (w krokach RK4) i zapis chi (na poczatku kroku) maja faze zla o pi / 2.
+  - Z kodu deriv (czytany przed preregiem): bez skutkow ubocznych -- powtorzenie kroku RK4 jest bezpieczne.
+KONSTRUKCJA.  local935.cpp = local934.cpp + MAST (domyslnie 0; MAST 0 -> wydruk bajtowo jak local934 / local923).  MAST 1 (z RCLK i MAS): gdy
+  po kroku RK4 (przed zapisem) stan sn ma zmieniony znak r.v wobec biezacego i |r - r_zwrotu| > MTOL (ten sam warunek co skok), krok jest
+  powtarzany z he' = (x + 0,02) he, x = f0 / (f0 - f1) (zero liniowe r.v: f0 na poczatku, f1 na koncu kroku, x w [0, 1]) -- krok konczy sie
+  tuz za zwrotem, skok MAS spozniony o ~0,02 he zamiast ~he / 2 (blad pierwszego rzedu zmniejszony ~25 x).  Jedno skrocenie na krok; jesli
+  po skroceniu znak sie nie zmienil, skok w nastepnym kroku jak dotad (licznik NLATE).  Linie naglowka "# 935 MAST 1", na koncu
+  "# 935 NSHORT n NLATE m".  Kolumny bez zmian.  DEPT 0, DARR 0.
+  K   kontrola: P_P_P_pPs_n1_L1_q10_k10 przy H bez MAST -- bajtowo jak archiwum 923.
+  M   MAST=1, Ps p-Ps i o-Ps, k 0,5 / 1 / 2, przy H i H = 0,0025 (12 biegow).
+  W   MAST=1, wodor Z / F=0 / F=1 1S q 10, k 0,5 / 1 / 2, przy H (9 biegow); baza z archiwum 923.
+  Baza Ps H z archiwum 923, H2 z archiwum 929.
+BIEGI.  1 + 12 + 9 = 22.  Kolejnosc: M przy H2, K, M przy H, W.  xargs -P 3; szacunek ~2 h.
+DEFINICJE.  Jak ana934 (R0(q 10) = granica k -> 0 z D = <Eev> + mu / (2 <J_tot>^2); E = s^2 R0 - F_cl; dE(X) = s^2 (R0(X, H2) - R0(X, H)); trzymanie
+  jak 911).
+REGULY (osobno p-Ps i o-Ps; wodor osobno Z / F=0 / F=1).
+ H935b  K 1 / 1 bajtowo jak 923.  Przewidywanie: TAK.
+ H935h  0 STOP i trzymanie T w 21 biegach MAST; NLATE / NSHORT <= 1 % w kazdym biegu.  Przewidywanie: TAK.
+ H935m (GLOWNA M)  |dE(M)| <= 0,3 |dE(baza)| w obu kanalach Ps.  Przewidywanie: niepewne.
+ H935w  wodor: |E(M, H) - E(baza, H)| <= 0,05 ueV w kazdym z Z / F=0 / F=1.  Przewidywanie: niepewne.
+ Raport bez reguly: E przy H i H2, przesuniecie poziomu M - baza; R = y0 / p0, Jr - 1/2, L - 1/2; NSHORT, NLATE; linie bez nowych liczb, jesli
+  m NIE.
+DECYZJA.  m TAK -> blad pierwszego rzedu to spozniony skok MAS: 936 MAST 1 jako schemat bazowy (Ps 1S / 2S H / H2 / H4, nowa linia o-Ps i jej
+  granica H -> 0; wodor przy H2); do autora, czy MAST do silnika.
+  m NIE -> zadne zdarzenie dyskretne ani pole nie niesie bledu: 936 rozklad bledu w czasie (biegi H / H2 z drukiem calki roznicy sil psi / chi
+  po fazie obiegu) albo test zbieznosci granic k -> 0 (bieg k 0,25); do autora.
+LIMITS.  Tylko q 10; dwa kroki; skrocony krok zmienia tez siatke krokow (drugi rzad); wodor tylko przy H.
+UJAWNIENIE.  local935.cpp, runs/jobs935.py, runs/all.sh, ana935.py pisane po tym preregu; drzewo f49bb8f4.
+
+UZUPELNIENIE 1 (2026-12-07 23:53; po biegach i analizie out/ana935.txt)
+CZASY.  Prereg 21:40; local935.cpp 21:40:48 (test krotki TEND 300: MAST 0 bajtowo jak local923, MAST 1 NSHORT 47 NLATE 0); jobs935.py / all.sh
+  21:41:21; ana935.py 21:41:34 (z ana934.py + NSHORT / NLATE; test tylko na bazie z archiwow); build 21:41:34; ALLDONE 23:51:55; 22 / 22 done,
+  0 FAIL, puste .err, 0 STOP, bez OOM.
+ODSTEPSTWA.  (1) Po wynikach przeczytany kod zdarzenia cyklu (ponizej, POST HOC (b)) -- test MAST okazal sie zaburzony; werdykty wg preregu
+  zostaja.
+WERDYKTY.
+  H935b TAK (K 1 / 1 bajtowo jak 923).
+  H935h TAK (21 biegow MAST, 0 STOP, trzymanie T; NLATE / NSHORT 0,07 - 0,7 %).
+  H935m (GLOWNA M) NIE: dE(M) p-Ps -2,3608 ueV (baza -0,5558, x4,25), o-Ps -0,9558 ueV (baza -0,5551, x1,72) -- gorzej, nie lepiej.
+  H935w NIE: wodor M - baza przy H Z +2,4212, F=0 +2,0875, F=1 +2,0809 ueV.
+RAPORT.  E M przy H / H2: p-Ps +10,926 / +8,565, o-Ps +10,107 / +9,151 ueV (M - baza p-Ps +2,019 / +0,214, o-Ps +1,000 / +0,599); R bez zmian
+  (Ps +5,59 / +1,41, wodor +0,1499).  Linie bez nowych liczb (wodor Z -2,36e-9 od Parthey 2011, F=0 / F=1 -2,55 / -2,57e-8 (929); o-Ps +3,31e-7
+  od Fee 1993 (930)).
+POST HOC.  (a) Przesuniecia rzedu +1 - +2,4 ueV, rozne dla p-Ps i o-Ps, i +2,4 ueV w wodorze (zbieznym w 929 do ~0,03 ueV) to artefakt, nie
+  fizyka.  (b) Kod (czytany po wynikach): przy E0 >= 0,1 koniec cyklu to minimum r w perycentrum, interpolowane parabola przez trzy ostatnie
+  punkty przy zalozeniu rownych krokow (x w krokach od srodkowego punktu, tfrac = (1 - x) he).  Zwrot r.v = 0 w perycentrum to dokladnie
+  chwila konca cyklu, wiec MAST skraca wlasnie krok wokol zdarzenia -- odstepy sa nierowne ((x + 0,02) he i he), parabola daje zla chwile
+  zdarzenia (tfrac, thAt, Eev, podzial akumulatorow).  Test MAST jest wiec zaburzony i nie rozstrzyga o skoku MAS.  (c) W bazie kroki wokol
+  perycentrum sa prawie rowne (he ~ r^1.5, dr/dt = 0), wiec ta interpolacja nie jest zrodlem bledu pierwszego rzedu w bazie.
+DECYZJA (wg preregu m NIE -> 936 rozklad bledu w czasie albo zbieznosc k -> 0, do autora; po POST HOC (b) test MAST nierozstrzygniety).
+  Kandydaci 936: (1) MAST z parabola zdarzenia dla nierownych odstepow (interpolacja Lagrange'a przez trzy punkty w czasie) -- powtorzenie 935
+  przy H i H2 z kontrola: ta sama parabola bez MAST musi dac baze; (2) rozklad bledu w czasie obiegu (druk calek sil psi / chi po fazie);
+  (3) zbieznosc granicy k -> 0 (bieg k 0,25); (4) dyskretyzacja pracy pola LW; (5) zrodlo y_psi wodoru; (6) spin-orbita w S.

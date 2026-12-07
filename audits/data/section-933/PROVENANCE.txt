@@ -1,0 +1,10 @@
+AUDYT 933 -- PROVENANCE
+Drzewo bazowe: e5a485c8 (audyt 932).  Silnik nietkniety.  Program local933.cpp = ../section-923/local923.cpp + DEPT (domyslnie 0 = bajtowo jak
+  local923; DEPT 1 zapis pola w srodku kroku).  Linie P 923 1S q 10 (k 0,5 / 1 / 2): K p-Ps k 1 przy H bez DEPT; D DEPT 1 Ps p-Ps / o-Ps przy H
+  i H = 0,0025; W DEPT 1 wodor Z / F=0 / F=1 przy H.
+Pliki: prereg933.txt (2026-12-07 17:11, UZUPELNIENIE 1), local933.cpp, runs/jobs933.py (22 biegi; z ../section-923/runs/jobs923.py), runs/all.sh
+  (kompilacja local933.cpp, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana933.py (reguly, po starcie biegow przed wynikami; baza H z
+  ../section-923/runs/runs923_{1,2}.tar.xz, Ps H2 z ../section-929/runs/runs929_{1,2}.tar.xz).
+Biegi: build 2026-12-07 17:13:02 - ALLDONE 19:18:41, wyniki w runs/runs933.tar.xz (out/runs); analiza out/ana933.txt, log out/runs933.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s933 (usuniete).
+Pomiary (linie bez zmian): Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

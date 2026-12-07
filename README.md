@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Błąd pierwszego rzędu w pozytonium to też nie sposób zapisu pola (audyt 933)
+
+Następny podejrzany był w samym zapisie pola: program zapisuje źródło (położenie, fazę i wagę |v| dt) na początku każdego
+kroku, czyli całkuje je metodą prostokąta — a to daje błąd liniowy w kroku. Dodałem przełącznik DEPT, który zapisuje
+źródło w środku kroku (błąd kwadratowy); bez przełącznika program daje bajtowo to samo co wcześniej. Policzyłem blokadę
+1S pozytonium przy kroku H i H/2 oraz wodór (Z, F=0, F=1) przy H — 22 biegi.
+
+Zapis w środku kroku prawie nic nie zmienia. Energia 1S pozytonium przesuwa się o około 0,01 µeV, a zmiana przy połowieniu
+kroku zostaje: −0,548 µeV zamiast −0,556 µeV (p-Ps i o-Ps tak samo). Wodór rusza się o najwyżej 0,01 µeV. Jedna rzecz
+wyszła przy okazji: w wodorze faza zegara pola y_ψ/p spada przy kroku H z +0,150 do +0,142, czyli prawie do wartości,
+którą dotąd miała dopiero przy H/2 — tu zapis z lewej był częścią zależności od kroku.
+
+Dla modelu: błąd pierwszego rzędu w pozytonium nie siedzi ani w orbicie swobodnej, ani w poprawkach zegarów, ani w sposobie
+zapisu. Zostają dwa miejsca: moment, w którym zapis dociera do pola (wkład wchodzi dopiero na granicy kroku), i samo
+zdarzenie blokady (chwila przejścia bez interpolacji). Decyzja autora. Linie bez zmian (wodór Z −2,4·10⁻⁹ od Parthey,
+F −2,55·10⁻⁸; o-Ps +3,3·10⁻⁷ od Fee). Dane: `audits/data/section-933/`.
+
 #### Błąd pierwszego rzędu w blokadzie pozytonium to nie poprawki zegarów (audyt 932)
 
 Skoro błąd pierwszego rzędu w energii 1S pozytonium powstaje w blokadzie (931), sprawdziłem najpierw poprawki zegarów,

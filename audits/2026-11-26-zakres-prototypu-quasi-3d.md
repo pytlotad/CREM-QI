@@ -139,3 +139,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 930 | linia o-Ps przy tym samym kroku w 1S i 2S: +3,3·10⁻⁷ od Fee 1993 (H/4), od kroku słabo zależna — odchyłka fizyczna; 1S Ps zbiega z rzędem ~1; wodór bez zmian |
 | (pole lokalne) | 931 | orbita swobodna Ps grzeje się (~H²) przez niedopasowanie pracy pola LW i zwrotu XRET; błąd pierwszego rzędu 1S Ps powstaje w blokadzie; linie bez zmian |
 | (pole lokalne) | 932 | poprawki zegarów RCOR / CHIR / PCOR nie niosą błędu pierwszego rzędu 1S Ps (przesuwają poziom o stałą); źródło w schemacie pola lub zdarzeniu blokady; linie bez zmian |
+| (pole lokalne) | 933 | zapis pola w środku kroku (DEPT) nie usuwa błędu pierwszego rzędu 1S Ps (poziom ±0,01 µeV); w wodorze zbija zależność y_ψ od kroku; linie bez zmian |

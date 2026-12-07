@@ -1,0 +1,58 @@
+AUDYT 933 -- BLAD PIERWSZEGO RZEDU W ENERGII 1S POZYTONIUM W BLOKADZIE: ZAPIS POLA W SRODKU KROKU (PRZELACZNIK DEPT) PRZY H I H/2
+(PROGRAM local933.cpp = ../section-923/local923.cpp + DEPT, DOMYSLNIE 0 = BAJTOWO JAK local923; LINIE P 923 1S q 10 (k 0,5 / 1 / 2); SILNIK NIETKNIETY).
+PREREG 2026-12-07 17:11 (przed programem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 932: interpolowany depozyt pola).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 930 / 932 (baza): E 1S (q 10, k -> 0) p-Ps H / H2 +8,907 / +8,351, o-Ps +9,107 / +8,552 ueV; dE(baza) -0,5558 / -0,5551 ueV, z czego
+    rozklad a H + b H^2 (930) daje ~ -0,63 ueV pierwszego i ~ +0,07 ueV drugiego rzedu.
+  - 931: orbita swobodna Ps bez bledu pierwszego rzedu; 932: RCOR / CHIR / PCOR go nie niosa (dE x1,00 / x0,95 / x1,00).
+  - Z kodu local923 (czytany przed preregiem): zapis pola (fifo.push_back) na poczatku kroku -- polozenie rv = x2 - x1, faza s.phi, faza s.phr,
+    czas t, waga |v_rel(s)| he -- regula prostokata z lewej, blad O(he) w zrodle (wszystkie zapisy przesuniete o he / 2 wstecz).  Pole w
+    krokach RK4 stale (zapisy docieraja tylko na granicach krokow, deposit(t) po kroku) -- kwantowanie chwili dotarcia (TAUEX + d / C) to drugi,
+    osobny kandydat pierwszego rzedu, w tym audycie nieruszany.  Racc (Rread) probkowany na poczatku kroku -- tylko druk.
+KONSTRUKCJA.  local933.cpp = local923.cpp + DEPT (domyslnie 0; DEPT 0 -> wydruk bajtowo jak local923).  DEPT 1: zapis w srodku kroku --
+  polozenie (rv(s) + rv(sn)) / 2, faza (s.phi + sn.phi) / 2, faza chi (s.phr + sn.phr) / 2 (przed skokiem MAS), czas t + he / 2, waga
+  |(v_rel(s) + v_rel(sn)) / 2| he (regula punktu srodkowego, blad O(he^2)).  Linia naglowka "# 933 DEPT 1".  Kolumny bez zmian.
+  K   kontrola: P_P_P_pPs_n1_L1_q10_k10 przy H bez DEPT -- bajtowo jak archiwum 923.
+  D   DEPT=1, Ps p-Ps i o-Ps, k 0,5 / 1 / 2, przy H i H = 0,0025 (12 biegow).
+  W   DEPT=1, wodor Z / F=0 / F=1 1S q 10, k 0,5 / 1 / 2, przy H (9 biegow); baza z archiwum 923.
+  Baza Ps H z archiwum 923, H2 z archiwum 929.
+BIEGI.  1 + 12 + 9 = 22.  Kolejnosc: D przy H2, K, D przy H, W.  xargs -P 3; szacunek ~2 h.
+DEFINICJE.  Jak ana932: R0(q 10) = granica k -> 0 liniowo po k z D = <Eev> + mu / (2 <J_tot>^2); E = s^2 R0 - F_cl [ueV]; dE(X) = s^2 (R0(X, H2)
+  - R0(X, H)); trzymanie jak 911.
+REGULY (osobno p-Ps i o-Ps; wodor osobno Z / F=0 / F=1).
+ H933b  K 1 / 1 bajtowo jak 923 (DEPT 0 nie zmienia programu).  Przewidywanie: TAK.
+ H933h  0 STOP i trzymanie T w 21 biegach DEPT.  Przewidywanie: TAK.
+ H933d (GLOWNA D)  |dE(D)| <= 0,3 |dE(baza)| w obu kanalach Ps.  Przewidywanie: niepewne.
+ H933w  wodor: |E(D, H) - E(baza, H)| <= 0,05 ueV w kazdym z Z / F=0 / F=1 (DEPT nie rusza wodoru ponad blad kroku).  Przewidywanie: TAK.
+ Raport bez reguly: E przy H i H2 i przesuniecie poziomu E(D) - E(baza) przy H i H2; R = y0 / p0, Jr - 1/2, L - 1/2; linie bez nowych liczb, jesli
+  d NIE (wodor Z -2,36e-9 od Parthey 2011, F -2,55e-8 (929); o-Ps +3,31e-7 od Fee 1993 (930)).
+DECYZJA.  d TAK -> blad pierwszego rzedu to zapis pola z lewej: 934 DEPT 1 jako schemat bazowy (H / H2 / H4 1S i 2S Ps, nowa linia o-Ps i jej
+  granica H -> 0; wodor przy H2); do autora, czy DEPT do silnika.
+  d NIE -> zapis z lewej nie jest zrodlem: 934 kwantowanie chwili dotarcia zapisu (interpolacja wkladu na granicy TAUEX) albo zdarzenie blokady
+  z interpolacja chwili przejscia; do autora.
+LIMITS.  Tylko q 10; dwa kroki; DEPT zmienia tez poziom (inne zrodlo) -- miara to roznica krokow; wodor tylko przy H.
+UJAWNIENIE.  local933.cpp, runs/jobs933.py, runs/all.sh, ana933.py pisane po tym preregu; drzewo e5a485c8.
+
+UZUPELNIENIE 1 (2026-12-07 19:19; po biegach i analizie out/ana933.txt)
+CZASY.  Prereg 17:11; local933.cpp 17:12:06 (test krotki TEND 300: DEPT 0 bajtowo jak local923, DEPT 1 bez bledu; scratchpad usuniety);
+  jobs933.py / all.sh 17:12:16; build 17:13:02; ana933.py 17:14:05 (po starcie biegow, przed wynikami; test tylko na bazie z archiwow 923 /
+  929); ALLDONE 19:18:41; 22 / 22 done, 0 FAIL, puste .err, 0 STOP, bez OOM.
+ODSTEPSTWA.  (1) ana933.py po starcie biegow, przed wynikami.  (2) Etykieta wydruku energii wodoru (s^2 R0 bez F_cl, tylko roznice) dopisana
+  przed wynikami.
+WERDYKTY.
+  H933b TAK (K 1 / 1 bajtowo jak 923).
+  H933h TAK (21 biegow DEPT, 0 STOP, trzymanie T we wszystkich seriach).
+  H933d (GLOWNA D) NIE: dE(D) / dE(baza) p-Ps -0,5481 / -0,5558 ueV (x0,986), o-Ps -0,5479 / -0,5551 ueV (x0,987).
+  H933w TAK: wodor E(D) - E(baza) przy H Z -0,0091, F=0 -0,0062, F=1 -0,0100 ueV.
+RAPORT.  E (q 10, k -> 0) D przy H / H2: p-Ps +8,895 / +8,346, o-Ps +9,096 / +8,548 ueV; D - baza p-Ps -0,0121 / -0,0044, o-Ps -0,0115 / -0,0044
+  ueV.  R = y0 / p0: Ps D +5,58 / +1,40 (baza +5,59 / +1,41); wodor przy H D +0,1416 wobec bazy +0,1499 (Z / F=0 / F=1 jednakowo; 929: H2 +0,141,
+  H -> 0 +0,136).  Linie bez nowych liczb: wodor Z -2,36e-9 od Parthey 2011, F=0 / F=1 -2,55 / -2,57e-8 (929); o-Ps +3,31e-7 od Fee 1993 (930).
+POST HOC.  (a) Zapis pola na poczatku kroku nie jest zrodlem bledu pierwszego rzedu Ps: zapis w srodku kroku zmienia poziom o ~0,01 ueV,
+  a dE o 1,4 %.  (b) W wodorze DEPT przy H daje R = +0,1416 -- prawie wartosc z H2 (929) -- czesc zaleznosci y_psi wodoru od kroku to zapis
+  z lewej; energia wodoru rusza sie tylko o <= 0,01 ueV.  (c) Zostaja: kwantowanie chwili dotarcia zapisu (pole stale w kroku RK4, wklad wchodzi
+  na granicy kroku -- opoznienie efektywne TAUEX + ~he / 2), zdarzenie blokady (chwila przejscia i odczyt fazy bez interpolacji) oraz miara
+  energii w zdarzeniu (Eev).
+DECYZJA (wg preregu, d NIE -> zapis z lewej nie jest zrodlem: 934 kwantowanie chwili dotarcia albo zdarzenie blokady, do autora).  Kandydaci
+  934: (1) chwila dotarcia: przelacznik TAUEX - he / 2 (srednie opoznienie jak przy ciaglym dotarciu) albo dotarcie wazone ulamkiem kroku,
+  blokada Ps 1S q 10 przy H i H2 -- czy usuwa blad pierwszego rzedu; (2) zdarzenie blokady z interpolacja chwili przejscia perycentrum i fazy;
+  (3) dyskretyzacja pracy pola LW (grzanie orbity swobodnej, 931); (4) zrodlo y_psi wodoru; (5) spin-orbita w S.

@@ -145,3 +145,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 936 | skok MAS (PEVT + MAST, czysty test) nie jest źródłem błędu pierwszego rzędu Ps (dE ×1,04 / ×1,11); linie bez zmian |
 | (pole lokalne) | 937 | błąd kroku Ps nielokalny (równo po obiegu, rząd 2 w wielkościach blokady); dE = położenie J (−1,09) + poziom przy J (+0,53 µeV); linie bez zmian |
 | (pole lokalne) | 938 | błąd kroku Ps 1S pierwszego rzędu (D rząd 0,91; +1,26 µeV przy H, ~0,31 przy H/4), w poziomie przy własnym J; położenie J rząd 2; linie bez zmian |
+| (pole lokalne) | 939 | błąd kroku Ps 1S asymptotycznie drugiego rzędu (cztery kroki; rząd 1 z 930–938 przedasymptotyczny, wycofany); przy H/4 poziom 1S 0,06–0,12 µeV od granicy; linie bez zmian |

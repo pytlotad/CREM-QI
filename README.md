@@ -12676,7 +12676,31 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
-#### Błąd kroku jest pierwszego rzędu — i siedzi w poziomie, nie w położeniu J (audyt 938)
+#### Czwarty krok: błędu pierwszego rzędu nie ma (audyt 939)
+
+Od audytu 930 przyjmowaliśmy, że w blokadzie 1S pozytonium błąd kroku całkowania jest pierwszego rzędu, i przez siedem
+audytów (931–937) szukaliśmy jego źródła. Przed tym audytem dopasowanie trzech kroków w każdym κ osobno pokazało coś
+dziwnego: „człon pierwszego rzędu” skalował się jak 1/κ, a „+1,26 µeV” z 938 było liniową ekstrapolacją w κ takiego
+członu. Żeby to potwierdzić, dołożyliśmy czwarty krok, H/8, przy κ 0,5, 1 i 2 (sześć biegów, program bez zmian; kontrolny
+bieg bajtowo jak archiwum, blokada trzyma).
+
+Przewidywanie nie przeszło: energia przy H/8 wyszła wyżej niż z dopasowania trzech kroków (o 0,055 / 0,026 / 0,011 µeV
+przy κ 0,5 / 1 / 2). Kolejne różnice (p-Ps, κ 1): −0,516, −0,198, −0,058 µeV — lokalny rząd rośnie 1,4 → 1,8, a przy κ 0,5
+z 1,0 do 1,7. Model X₀ + b·h² + c·h³, bez żadnego członu liniowego, trafia wszystkie cztery kroki do 0,001 µeV w każdej z
+sześciu serii. Błąd kroku jest więc drugiego rzędu, tylko z dużym członem h³, który przy kroku H udawał rząd pierwszy.
+
+Rozkład błędu na ⟨Eev⟩ i μ/2J² (reguła z preregu) nic nie dał: przy zmianie kroku stan blokady przesuwa się i obie części
+zmieniają się o setki µeV w przeciwne strony — reguła była źle postawiona.
+
+Dla modelu: wycofujemy „błąd pierwszego rzędu w 1S pozytonium” (930), „składnik h/κ” i wniosek 938 o poziomie przy własnym J.
+Wykluczenia 931–937 pozostają poprawnymi pomiarami, ale szukały czegoś, czego asymptotycznie nie ma. Granica liczona we
+właściwej kolejności (najpierw krok → 0 przy stałym κ, potem κ → 0): p-Ps +7,935, o-Ps +8,137 µeV, o 0,19 µeV wyżej niż
+w 938. Przy kroku H/4 poziom 1S jest już tylko 0,06–0,12 µeV od granicy — krok nie tłumaczy odstępu linii o-Ps od pomiaru
+Fee (+1,69 µeV). Następny krok (decyzja autora): krok H/16 jako test rzędu 2 albo linia o-Ps i linie wodoru policzone tą
+procedurą granic. Linie bez zmian (wodór Z −2,4·10⁻⁹ od Parthey, F −2,55·10⁻⁸; o-Ps +3,3·10⁻⁷ od Fee).
+Dane: `audits/data/section-939/`.
+
+#### Błąd kroku jest pierwszego rzędu — i siedzi w poziomie, nie w położeniu J (audyt 938; wycofane w 939)
 
 Audyt 937 rozłożył zmianę energii pozytonium przy połowieniu kroku na dwie części: przesunięcie J stanu blokady wzdłuż
 odniesienia Sommerfelda i zmianę poziomu przy własnym J. Z dwóch kroków nie dało się powiedzieć, jak szybko każda z nich

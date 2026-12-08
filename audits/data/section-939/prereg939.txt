@@ -1,0 +1,76 @@
+AUDYT 939 -- SKLADNIK PIERWSZEGO RZEDU BLEDU KROKU W BLOKADZIE Ps 1S: ROZKLAD NA <Eev> I mu / 2 J^2 (ARCHIWA) I KROK H/8 PRZY k 0,5 / 1 / 2
+(PROGRAM ../section-923/local923.cpp BEZ ZMIAN; LINIE P 923 1S q 10; SILNIK NIETKNIETY).
+PREREG 2026-12-08 08:31 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 2" (kandydat 2 z 938: rozklad czesci rzedu 1 na <Eev> i
+mu / 2 J^2 z archiwow i krok H8 jako potwierdzenie rzedu).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 938: granice k -> 0 (liniowe w k 0,5 / 1 / 2) przy H / H2 / H4: E rzad 0,91; dopasowanie X0 + a h + b h^2 daje aH +1,26 ueV (oba kanaly).
+  - Po 938, przed tym preregiem (z out/ana938.txt, wartosci s^2 D - F_cl na bieg): to samo dopasowanie osobno w kazdym k daje
+      p-Ps  k 0,5 aH +1,1178 bH^2 -0,0136 | k 1 aH +0,5532 bH^2 +0,3189 | k 2 aH +0,2706 bH^2 +0,4883   (k aH +0,559 / +0,553 / +0,541)
+      o-Ps  k 0,5 aH +1,1150 bH^2 -0,0125 | k 1 aH +0,5552 bH^2 +0,3163 | k 2 aH +0,2726 bH^2 +0,4861   (k aH +0,558 / +0,555 / +0,545)
+    -- skladnik pierwszego rzedu ma postac alfa h / k (alfa H ~ 0,55 ueV); "+1,26 ueV" z 938 to liniowa w k ekstrapolacja skladnika 1 / k,
+    a granica liniowa k -> 0 przy skonczonym h nie jest granica.  Z tego samego pliku: J_tot - 1 przy H rowne ~ 1 / k (5,1 / 2,5 / 1,3e-4).
+  - Czesci <Eev> i mu / 2 J^2 osobno, kolumny Kev, Eev1, EJ: nieogladane.
+  - Kod (czytany przed preregiem): Eev = energy(s) (kinetyczna relatywistyczna + Coulomb + Darwin) w chwili zdarzenia (perycentrum), parabola
+    Lagrange'a przez trzy konce krokow; Eev1 liniowo; EJ (DIAG) = energy(s) na koncu kroku po zdarzeniu; Kev (FEM) = kinetyczna na koncu kroku
+    cofnieta liniowo o tfrac.
+KONSTRUKCJA.  Bez nowego programu: ../section-923/local923.cpp, linie P z ../section-923/runs/jobs923.py.
+  H8  p-Ps i o-Ps q 10, k 0,5 / 1 / 2, H = 0,000625 (6 biegow; rozszerzenie kandydata 2 o k 0,5 i 2 -- z powodu skladnika h / k powyzej).
+  K   kontrola: P_P_P_pPs_n1_L1_q10_k10 przy H -- bajtowo jak archiwum 923.
+  Przed biegami test pamieci: krotki bieg H8 (TEND 300) z /usr/bin/time -v, tylko do ustalenia rownoleglosci (wynik nie wchodzi do analizy).
+BIEGI.  6 + 1 = 7.  Kolejnosc: H8 k 1, k 0,5, k 2, K.  xargs -P 3 (albo mniej wg testu pamieci); szacunek ~6 h.
+DEFINICJE.  Na bieg (ostatnie 20 % cykli, jak ana911 meas): D = <Eev> + mu / (2 <J_tot>^2); A = <Eev>, B = mu / (2 <J_tot>^2); Kv = <Kev>,
+  U = A - Kv; A1 = <Eev1>, A0 = <EJ>.  Wartosci w ueV przez s^2 (D z odjeciem F_cl).  Dla kazdego k i kanalu kroki h = H, H/2, H/4, H/8.
+  Dopasowanie 3: X(h) = X0 + a h + b h^2 dokladnie przez trzy kroki; "aH" = a H.
+REGULY (osobno p-Ps i o-Ps).
+ H939b  K 1 / 1 bajtowo jak 923.  Przewidywanie: TAK.
+ H939h  0 STOP, trzymanie T w 6 biegach H8 (kryterium 911).  Przewidywanie: TAK.
+ H939o (GLOWNA O)  D(H8) przewidziane dopasowaniem 3 z (H, H2, H4) -- |D_zm - D_prz| <= 0,015 ueV w 6 / 6.  Przewidywania [ueV]:
+      p-Ps  k 0,5 +24,0001 | k 1 +40,1082 | k 2 +72,3050      o-Ps  k 0,5 +24,2052 | k 1 +40,3156 | k 2 +72,5181
+    (dla porownania: czysty rzad 1 z d2 -- p-Ps +24,0007 / +40,0933 / +72,2821; czysty rzad 2 -- +24,0700 / +40,1428 / +72,3219).
+    Przewidywanie: niepewne (TAK, jesli wyzsze rzedy male).
+ H939s  dopasowanie 3 z (H2, H4, H8): k aH (w jednostkach H) rowne w trzech k z dokladnoscia +/-15 % sredniej, w obu kanalach.  Przewidywanie: TAK.
+ H939a  dopasowanie 3 z (H, H2, H4) osobno dla A i B w kazdym k: |aH(B)| <= 0,3 |aH(D)| w 3 / 3 k, w obu kanalach (skladnik h / k w <Eev>,
+    nie w J).  Przewidywanie: TAK (J - 1 rzedu 2).
+ Raport bez reguly: aH, bH^2 dla A, B, Kv, U, A1 - A, A0 - A w kazdym k; X0 z dopasowania 3 na (H2, H4, H8) i z 4 krokow (+ c h^3);
+  E00 = granica liniowa w k wielkosci X0(k) minus F_cl (najpierw h -> 0, potem k -> 0) wobec E 938 (p-Ps +7,746, o-Ps +7,949); J_tot - 1
+  i y / p przy H8; linie bez nowych liczb.
+DECYZJA.  o TAK i s TAK -> skladnik h / k potwierdzony: 940 nowa procedura granic (h -> 0 przy stalym k, potem k -> 0) dla linii Ps 1S / 2S
+  i sprawdzenie, czy ten sam skladnik jest w wodorze; do autora.
+  o NIE -> wyzsze rzedy kroku: 940 krok H16 albo dopasowanie z 4 krokow; do autora.
+  a NIE -> skladnik h / k niesie J: 940 pomiar J w zdarzeniu; do autora.
+LIMITS.  Tylko q 10; tylko Ps 1S; dopasowania z 3 punktow bez stopni swobody (poza O).
+UJAWNIENIE.  runs/jobs939.py, runs/all.sh, ana939.py pisane po tym preregu; drzewo 7407c5d1.
+
+UZUPELNIENIE 1 (2026-12-08 11:44; po biegach i analizie out/ana939.txt)
+CZASY.  Prereg 08:31; test pamieci H8 TEND 300 (19 MB, 22 s; usuniety); runs/jobs939.py / all.sh 08:31:07; build 08:31:59; ana939.py 08:32:36 (po
+  starcie biegow, przed ich wynikami); ALLDONE 11:43:02; 7 / 7 done, 0 FAIL, puste .err, 0 STOP, bez OOM (journalctl -k od 08:31).
+ODSTEPSTWA.  (1) ana939.py testowany na archiwach przed koncem biegow -- wynik H939a (liczony z samych archiwow) byl wtedy widoczny; regula nie
+  zmieniona.  (2) Analiza dodatkowa po wynikach (POST HOC (b)): dopasowanie X0 + b h^2 + c h^3 (1 stopien swobody) i lokalne rzedy kolejnych
+  roznic -- poza preregiem.  (3) Rozszerzenie kandydata 2 o k 0,5 i 2 przy H8 -- zapisane w preregu.
+WERDYKTY.
+  H939b TAK (K 1 / 1 bajtowo jak 923).
+  H939h TAK (6 / 6: 0 STOP, trzymanie T).
+  H939o (GLOWNA O) NIE (2 / 6): D(H8) - przewidywanie p-Ps k 0,5 / 1 / 2 +0,0546 / +0,0262 / +0,0114, o-Ps +0,0546 / +0,0264 / +0,0116 ueV
+    (prog 0,015); zmierzone D(H8) p-Ps +24,0548 / +40,1344 / +72,3165, o-Ps +24,2598 / +40,3420 / +72,5298.
+  H939s NIE: dopasowanie 3 z (H2, H4, H8) k aH p-Ps +0,122 / +0,134 / +0,176, o-Ps +0,121 / +0,133 / +0,173 ueV (srednia +0,144 / +0,142).
+  H939a NIE: aH(B) = -aH(A) z dokladnoscia aH(D), np. p-Ps k 1 A -403,28 B +403,83 ueV -- czesci po ~6,8e6 ueV poruszaja sie razem z
+    polozeniem stanu blokady; patrz POST HOC (c).
+RAPORT.  Kolejne roznice D (H -> H2 -> H4 -> H8) p-Ps k 1 -0,5158 / -0,1981 / -0,0579 ueV, lokalne rzedy 1,38 / 1,77 (k 0,5: 0,99 / 1,71;
+  k 2: 1,66 / 1,82; o-Ps tak samo do 0,01).  Dopasowanie 4 krokow (+ c h^3): aH p-Ps -0,048 / -0,006 / +0,027, o-Ps -0,050 / -0,008 / +0,024
+  ueV (wobec +1,12 / +0,55 / +0,27 z trzech krokow); X0 p-Ps +24,027 / +40,114 / +72,298, o-Ps +24,232 / +40,322 / +72,512.  E00 (najpierw
+  h -> 0, potem liniowo k -> 0): p-Ps +7,935 (z 3 krokow H2-H8 +7,911), o-Ps +8,137 (+8,114) ueV; kwadratowo w k +7,944 / +8,147.
+  Eev1 - Eev <= 1e-4 ueV; EJ (koniec kroku) - Eev -3,1 / -1,6 / -0,78 / -0,39 ueV (czysto rzad 1, interpolacja w zdarzeniu go usuwa).
+  J_tot - 1 przy H8 p-Ps k 1 +1,85e-5, o-Ps +9,85e-5; y / p +0,184 (oba).  Linie bez nowych liczb.
+POST HOC.  (a) Czwarty krok obala obraz 930-938: blad kroku D nie ma skladnika pierwszego rzedu.  Lokalny rzad rosnie 1,0 -> 1,7 -> (2);
+  "rzad ~1" przy H -> H4 i "skladnik h / k" (przed preregiem) to obszar przedasymptotyczny -- trzy kroki bez czlonu h^3 przypisywaly go h.
+  (b) Model X0 + b h^2 + c h^3 (bez czlonu liniowego) trafia cztery kroki do <= 0,001 ueV we wszystkich 6 seriach (1 stopien swobody):
+  bH^2 p-Ps +2,21 / +1,42 / +1,04, cH^3 -1,26 / -0,63 / -0,32 (k 0,5 / 1 / 2; o-Ps tak samo); X0 jak wyzej do 0,006, E00 p-Ps +7,928,
+  o-Ps +8,130 ueV.  Blad przy H4: D(H4) - X0 +0,117 / +0,079 / +0,060 ueV; poziom 1S w granicy k -> 0 przy H4 +0,12 ueV ponad E00.
+  (c) Regula a byla zle postawiona: przesuniecie stanu blokady z krokiem zmienia <Eev> i mu / 2 J^2 o setki ueV w przeciwne strony;
+  podzial nie przypisuje bledu zadnej czesci.  (d) Wyszukiwanie zrodla bledu pierwszego rzedu (931-937) szukalo skladnika, ktorego
+  asymptotycznie nie ma; wykluczenia 931-937 pozostaja prawdziwe jako pomiary, ale motywacja (rzad 1) jest wycofana.  Takze 938 (b)
+  ("czesc rzedu 1 w poziomie przy wlasnym J") wycofane.  (e) E00 o-Ps - p-Ps +0,202 ueV (jak 938).
+DECYZJA (wg preregu o NIE -> 940 krok H16 albo dopasowanie z 4 krokow; do autora; dopasowanie z 4 krokow zrobione w POST HOC).
+  Kandydaci 940: (1) H16 przy k 0,5 / 1 / 2 Ps 1S -- test przewidywania modelu X0 + b h^2 + c h^3 (rzad 2 asymptotycznie);
+  (2) linia o-Ps 1S-2S z procedura h -> 0, potem k -> 0 (1S E00; 2S z serii 930) wobec Fee 1993; (3) ta sama procedura dla wodoru Z / F=0 /
+  F=1 wobec Parthey 2011; (4) praca LW; (5) spin-orbita w S.

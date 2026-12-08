@@ -1,0 +1,10 @@
+AUDYT 939 -- PROVENANCE
+Drzewo bazowe: 7407c5d1 (audyt 938).  Silnik nietkniety.  Program ../section-923/local923.cpp bez zmian (bez nowego programu).
+  Linie P 923 1S q 10: H8 p-Ps / o-Ps k 0,5 / 1 / 2 przy H = 0,000625 (6 biegow); K p-Ps k 1 przy H (bajtowo jak archiwum 923).
+  H z ../section-923/runs/runs923_{1,2}.tar.xz, H2 i H4 k 1 z ../section-929/runs/runs929_{1,2}.tar.xz, H4 k 0,5 / 2 z ../section-938/runs/runs938.tar.xz.
+Pliki: prereg939.txt (2026-12-08 08:31, UZUPELNIENIE 1 11:44), runs/jobs939.py (7 biegow; z ../section-923/runs/jobs923.py),
+  runs/all.sh (kompilacja ../section-923/local923.cpp, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana939.py (R_ref i meas / held
+  z ../section-911/ana911.py; F_cl z ../section-912/out/p912_positron_B.txt).
+Biegi: build 2026-12-08 08:31:59 - ALLDONE 11:43:02, wyniki w runs/runs939.tar.xz (out/runs); analiza out/ana939.txt, log out/runs939.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s939 (usuniete).  Test pamieci (TEND 300) w s939t, usuniety.
+Pomiary (linie bez zmian): Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

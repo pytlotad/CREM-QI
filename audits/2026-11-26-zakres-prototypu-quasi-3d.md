@@ -142,3 +142,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 933 | zapis pola w środku kroku (DEPT) nie usuwa błędu pierwszego rzędu 1S Ps (poziom ±0,01 µeV); w wodorze zbija zależność y_ψ od kroku; linie bez zmian |
 | (pole lokalne) | 934 | chwila dotarcia zapisu (DARR) bez znaczenia (< 0,001 µeV); pole nie niesie błędu pierwszego rzędu 1S Ps; kandydat: skok MAS fazy χ bez interpolacji; linie bez zmian |
 | (pole lokalne) | 935 | test skoku MAS (MAST) zaburzony przez parabolę zdarzenia przy nierównych krokach (wodór +2 µeV); skok MAS nierozstrzygnięty; linie bez zmian |
+| (pole lokalne) | 936 | skok MAS (PEVT + MAST, czysty test) nie jest źródłem błędu pierwszego rzędu Ps (dE ×1,04 / ×1,11); linie bez zmian |

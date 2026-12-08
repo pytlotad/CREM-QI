@@ -1,0 +1,62 @@
+AUDYT 936 -- SKOK MAS FAZY CHI W CHWILI ZWROTU (MAST) Z PARABOLA ZDARZENIA DLA NIEROWNYCH ODSTEPOW (PEVT) PRZY H I H/2
+(PROGRAM local936.cpp = ../section-935/local935.cpp + PEVT, DOMYSLNIE 0 = BAJTOWO JAK local923 PRZY DEPT 0 DARR 0 MAST 0; LINIE P 923 1S q 10
+(k 0,5 / 1 / 2); SILNIK NIETKNIETY).
+PREREG 2026-12-07 23:56 (przed programem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 935: MAST z parabola
+zdarzenia dla nierownych odstepow, z kontrola bez MAST).
+JUZ PRZED PREREGIEM (ujawnione):
+  - Baza: E 1S (q 10, k -> 0) p-Ps H / H2 +8,907 / +8,351, o-Ps +9,107 / +8,552 ueV; dE(baza) -0,5558 / -0,5551 ueV.
+  - 935: MAST 1 (krok skrocony do zwrotu r.v) dal dE x4,25 / x1,72 i wodor +2,1 - +2,4 ueV -- artefakt: koniec cyklu (minimum r w perycentrum,
+    E0 >= 0,1) interpolowany parabola przez trzy ostatnie punkty przy zalozeniu rownych krokow (x w krokach od srodkowego, tfrac = (1 - x) he,
+    thAt = thUnw - (1 - x) dth), a zwrot w perycentrum to ta sama chwila.
+  - Z kodu (czytany przed preregiem): rpp, rp1, rnn -- wartosci r w trzech ostatnich koncach krokow; czasy tych punktow nie sa uzywane.
+KONSTRUKCJA.  local936.cpp = local935.cpp + PEVT (domyslnie 0; PEVT 0 -> wydruk bajtowo jak local935).  PEVT 1: parabola Lagrange'a w czasie
+  przez (t_pp, r_pp), (t_p1, r_p1), (t, r_n) (rzeczywiste czasy koncow krokow); minimum tau* = (t_pp + t_p1) / 2 - f01 / (2 a) (f01, a -- ilorazy
+  roznicowe; a <= 0 -> tau* = t_p1); tfrac = t - tau*, thAt = thUnw - dth tfrac / he.  Przy rownych krokach to ta sama parabola co dotad.
+  Linia naglowka "# 936 PEVT 1".  Kolumny bez zmian.
+  K   kontrola: P_P_P_pPs_n1_L1_q10_k10 przy H bez PEVT i MAST -- bajtowo jak archiwum 923.
+  C   kontrola PEVT 1 bez MAST przy H, k 1: p-Ps, o-Ps, wodor Z / F=0 / F=1 (5 biegow) -- wobec biegow bazy z archiwum 923 (ta sama linia).
+  P   PEVT=1 MAST=1, Ps p-Ps i o-Ps, k 0,5 / 1 / 2, przy H i H = 0,0025 (12 biegow).
+  W   PEVT=1 MAST=1, wodor Z / F=0 / F=1, k 0,5 / 1 / 2, przy H (9 biegow).
+  Baza Ps H z archiwum 923, H2 z archiwum 929.
+BIEGI.  1 + 5 + 12 + 9 = 27.  Kolejnosc: P przy H2, K, C, P przy H, W.  xargs -P 3; szacunek ~2,5 h.
+DEFINICJE.  Jak ana935 (R0(q 10) = granica k -> 0 z D = <Eev> + mu / (2 <J_tot>^2); E = s^2 R0 - F_cl; dE(X) = s^2 (R0(X, H2) - R0(X, H)); trzymanie
+  jak 911).  Dla C: E_run = s^2 D pojedynczego biegu (meas), roznica wobec tego samego biegu bazy.
+REGULY (osobno p-Ps i o-Ps; wodor osobno Z / F=0 / F=1).
+ H936b  K 1 / 1 bajtowo jak 923.  Przewidywanie: TAK.
+ H936c  C: |E_run(PEVT) - E_run(baza)| <= 0,02 ueV w kazdym z 5 kanalow (nowa parabola nie zmienia bazy).  Przewidywanie: TAK.
+ H936h  0 STOP i trzymanie T w 21 biegach P / W; NLATE / NSHORT <= 1 %.  Przewidywanie: TAK.
+ H936w  wodor P / W: |E(PM, H) - E(baza, H)| <= 0,05 ueV w Z / F=0 / F=1 (artefakt 935 usuniety).  Przewidywanie: niepewne.
+ H936m (GLOWNA M)  |dE(PM)| <= 0,3 |dE(baza)| w obu kanalach Ps.  Rozstrzyga tylko przy c TAK i w TAK (inaczej test nadal zaburzony -- wtedy
+        werdykt m "nierozstrzygniety").  Przewidywanie: niepewne.
+ Raport bez reguly: E przy H i H2, przesuniecie PM - baza; R; NSHORT / NLATE; linie bez nowych liczb, jesli m nie TAK.
+DECYZJA.  m TAK (przy c, w TAK) -> blad pierwszego rzedu to spozniony skok MAS: 937 MAST + PEVT jako schemat bazowy (Ps 1S / 2S H / H2 / H4,
+  linia o-Ps i jej granica H -> 0; wodor przy H2); do autora, czy do silnika.
+  m NIE (przy c, w TAK) -> skok MAS nie jest zrodlem: 937 rozklad bledu w czasie obiegu albo zbieznosc k -> 0; do autora.
+  c lub w NIE -> interpolacja zdarzenia wciaz zaburza: 937 diagnostyka zdarzenia (druk tfrac i Eev przy MAST), do autora.
+LIMITS.  Tylko q 10; dwa kroki; kontrola C tylko k 1; wodor tylko przy H.
+UJAWNIENIE.  local936.cpp, runs/jobs936.py, runs/all.sh, ana936.py pisane po tym preregu; drzewo 5104430d.
+
+UZUPELNIENIE 1 (2026-12-08 02:33; po biegach i analizie out/ana936.txt)
+CZASY.  Prereg 2026-12-07 23:56; local936.cpp 23:56:48 (test krotki TEND 300: PEVT 0 bajtowo jak local923); jobs936.py / all.sh 23:57:29;
+  build 23:57:40; ana936.py pisany po starcie biegow, przed wynikami (z ana935.py + blok H936c; test tylko na bazie z archiwow);
+  ALLDONE 2026-12-08 02:32:03; 27 / 27 done, 0 FAIL, puste .err, 0 STOP, bez OOM.
+ODSTEPSTWA.  (1) ana936.py szukal linii "# 936 NSHORT", a program (odziedziczony z local935) drukuje "# 935 NSHORT" -- pierwszy przebieg dal
+  H936h NIE (NSHORT / NLATE "brak" w 21 biegach); po wynikach poprawiony tylko prefiks (02:32:51), reszta analizy bez zmian, liczby E / dE
+  identyczne w obu przebiegach.  (2) Reguly H936w / H936m pisza "PM" -- chodzi o ramie P (i W dla wodoru) z jobs936.py.
+WERDYKTY.
+  H936b TAK (K 1 / 1 bajtowo jak 923).
+  H936c TAK (C - baza, k 1 przy H: p-Ps -0,0004, o-Ps +0,0005, Z -0,0001, F=0 +0,0003, F=1 -0,0002 ueV; prog 0,02).
+  H936h TAK (21 biegow P / W, 0 STOP, trzymanie T; NLATE / NSHORT 0,04 - 0,7 %).
+  H936w TAK (wodor P - baza przy H: Z -0,0025, F=0 +0,0024, F=1 +0,0037 ueV; artefakt 935 +2,1 - +2,4 ueV usuniety).
+  H936m (GLOWNA M) NIE, rozstrzygajace (c i w TAK): dE(P) p-Ps -0,5781 ueV (baza -0,5558, x1,04), o-Ps -0,6182 ueV (baza -0,5551, x1,11).
+RAPORT.  E P przy H / H2: p-Ps +8,925 / +8,347, o-Ps +9,174 / +8,556 ueV (P - baza p-Ps +0,018 / -0,004, o-Ps +0,067 / +0,004); R bez zmian
+  (Ps +5,59 / +1,41, wodor +0,1499).  Linie bez nowych liczb (wodor Z -2,36e-9 od Parthey 2011, F=0 / F=1 -2,55 / -2,57e-8 (929); o-Ps
+  +3,31e-7 od Fee 1993 (930)).
+POST HOC.  (a) Skok MAS fazy chi w chwili zwrotu, przesuniety z ~he / 2 za pozno na ~0,02 he, zmienia poziom Ps przy H o 0,02 / 0,07 ueV
+  (p-Ps / o-Ps), czyli o 3 / 12 % bledu kroku -- nie jest zrodlem bledu pierwszego rzedu.  (b) Po 931 - 936 wykluczone: orbita swobodna,
+  poprawki zegarow RCOR / CHIR / PCOR, chwila zapisu i dotarcia do pola, zdarzenie konca cyklu, skok MAS.  Blad -0,556 ueV przy polowieniu
+  kroku zostaje w ciaglej czesci blokady (sily psi / chi, akumulatory) albo w granicy k -> 0.  (c) R = y0 / p0 Ps spada przy polowieniu
+  kroku x3,96 (rzad 2), a dE ma rzad 1 -- blad energii nie idzie za y_psi.
+DECYZJA (wg preregu m NIE przy c, w TAK -> 937 rozklad bledu w czasie obiegu albo zbieznosc k -> 0, do autora).
+  Kandydaci 937: (1) rozklad bledu w czasie obiegu: druk calek sil psi / chi i pracy po fazie obiegu przy H i H2 (tylko druk);
+  (2) zbieznosc granicy k -> 0 (bieg k 0,25 przy H i H2); (3) dyskretyzacja pracy pola LW; (4) zrodlo y_psi wodoru; (5) spin-orbita w S.

@@ -12676,6 +12676,24 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Ani skok fazy χ w chwili zwrotu (audyt 936)
+
+Powtórzenie testu 935 bez jego artefaktu. Przełącznik PEVT liczy chwilę końca obiegu (minimum odległości w perycentrum)
+parabolą przez rzeczywiste czasy trzech ostatnich kroków, a nie przy założeniu, że kroki są równe (bez przełącznika
+program daje bajtowo to samo co wcześniej). Najpierw kontrola: sama nowa parabola, bez skracania kroku, zmienia poziom
+o najwyżej 0,0005 µeV w p-Ps, o-Ps i trzech kanałach wodoru — w zwykłym biegu kroki wokół perycentrum są prawie równe.
+Potem PEVT razem z MAST: pozytonium przy H i H/2, wodór przy H — razem 27 biegów.
+
+Wodór wraca do bazy (Z −0,0025, F=0 +0,0024, F=1 +0,0037 µeV), więc test jest tym razem czysty. A zmiana energii
+pozytonium przy połowieniu kroku zostaje: −0,578 µeV w p-Ps (×1,04 bazy) i −0,618 µeV w o-Ps (×1,11). Skok fazy χ
+przeniesiony z pół kroku za późno na tuż za zwrot przesuwa poziom tylko o 0,02 µeV (p-Ps) i 0,07 µeV (o-Ps).
+
+Dla modelu: skok fazy χ nie jest źródłem błędu. Po sześciu audytach (931–936) wykluczone są: orbita swobodna, poprawki
+zegarów, zapis i dotarcie pola, zdarzenie końca obiegu i skok χ. Błąd pierwszego rzędu siedzi w ciągłej części blokady
+(siły pól ψ i χ, akumulatory) albo w granicy κ → 0. Następny krok (decyzja autora): rozłożyć błąd na fazy obiegu albo
+sprawdzić zbieżność granicy κ → 0. Linie bez zmian (wodór Z −2,4·10⁻⁹ od Parthey, F −2,55·10⁻⁸; o-Ps +3,3·10⁻⁷ od Fee).
+Dane: `audits/data/section-936/`.
+
 #### Skok fazy χ w chwili zwrotu: test zaburzony (audyt 935)
 
 Kandydatem po 934 był skok fazy drugiego zegara χ o −π/2 w punktach zwrotnych promienia, robiony średnio pół kroku za

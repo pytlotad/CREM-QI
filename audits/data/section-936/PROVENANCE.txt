@@ -1,0 +1,12 @@
+AUDYT 936 -- PROVENANCE
+Drzewo bazowe: 5104430d (audyt 935).  Silnik nietkniety.  Program local936.cpp = ../section-935/local935.cpp + PEVT (domyslnie 0 = bajtowo jak
+  local923 przy DEPT 0 DARR 0 MAST 0; PEVT 1 wyznacza chwile minimum r w perycentrum (koniec cyklu) parabola Lagrange'a przez rzeczywiste
+  czasy trzech ostatnich koncow krokow).  Linie P 923 1S q 10 (k 0,5 / 1 / 2): K p-Ps k 1 przy H bez PEVT i MAST; C PEVT 1 k 1 przy H (p-Ps,
+  o-Ps, wodor Z / F=0 / F=1); P PEVT 1 MAST 1 Ps p-Ps / o-Ps przy H i H = 0,0025; W PEVT 1 MAST 1 wodor Z / F=0 / F=1 przy H.
+Pliki: prereg936.txt (2026-12-07 23:56, UZUPELNIENIE 1), local936.cpp, runs/jobs936.py (27 biegow; z ../section-935/runs/jobs935.py),
+  runs/all.sh (kompilacja local936.cpp, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana936.py (z ana935.py + H936c; baza H z
+  ../section-923/runs/runs923_{1,2}.tar.xz, Ps H2 z ../section-929/runs/runs929_{1,2}.tar.xz; prefiks NSHORT poprawiony po wynikach).
+Biegi: build 2026-12-07 23:57:40 - ALLDONE 2026-12-08 02:32:03, wyniki w runs/runs936.tar.xz (out/runs); analiza out/ana936.txt, log
+  out/runs936.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s936 (usuniete).
+Pomiary (linie bez zmian): Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

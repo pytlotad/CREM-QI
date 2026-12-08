@@ -1,0 +1,79 @@
+AUDYT 937 -- ROZKLAD BLEDU KROKU W BLOKADZIE Ps 1S PO FAZIE OBIEGU (TYLKO DRUK) I PRZESUNIECIE J BLOKADY WZGLEDEM R_ref
+(PROGRAM local937.cpp = ../section-936/local936.cpp + PHB, DOMYSLNIE 0 = BAJTOWO JAK local923 PRZY DEPT 0 DARR 0 MAST 0 PEVT 0; LINIE P 923 1S
+q 10 (k 0,5 / 1 / 2); SILNIK NIETKNIETY).
+PREREG 2026-12-08 02:48 (przed programem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 936: rozklad bledu w czasie
+obiegu -- druk calek sil psi / chi i pracy po fazie obiegu przy H i H2, tylko druk).
+JUZ PRZED PREREGIEM (ujawnione):
+  - Baza (archiwa 923 H, 929 H2): E 1S (q 10, k -> 0) p-Ps H / H2 +8,907 / +8,351, o-Ps +9,107 / +8,552 ueV; dE(baza) -0,5558 / -0,5551 ueV.
+    931 - 936 wykluczyly: orbite swobodna, RCOR / CHIR / PCOR, zapis i dotarcie pola, zdarzenie konca cyklu, skok MAS.
+  - Przed tym preregiem (skrypt w scratchpadzie, archiwa 923 / 929, granice k -> 0 srednich z ostatnich 20 % cykli): dE dzieli sie na czesc
+    <Eev> i czesc mu / (2 <J_tot>^2), kazda ~ -/+ 5776 ueV, znoszace sie do -0,555 ueV (p-Ps i o-Ps jednakowo).  J_tot przy H / H2 p-Ps
+    1,000570 / 1,000144 (o-Ps 1,000649 / 1,000224), L - 1/2 +5,3e-4 / +1,2e-4 -- stan blokady przesuwa sie przy polowieniu kroku o
+    dJ ~ -4,3e-4 (rzad 2).  Srednie cykliczne FEM (k -> 0) H / H2: Wp -1,04e-6 / -0,26e-6, WE -1,69e-5 / -1,77e-5, Np -3,70e-6 / -0,85e-6,
+    Nc +3,62e-6 / +0,83e-6.
+  - Szacunek w glowie (nie liczony): dJ * dR_ref / dJ ~ -0,8 ueV, tego samego rzedu co dE -- stad regula R.  D - R_ref(J, L) nie byla liczona
+    dla blokady 1S przy H / H2 (931 liczyl ja tylko dla orbity swobodnej, ph931.py).
+KONSTRUKCJA.  local937.cpp = local936.cpp + PHB (domyslnie 0; PHB 0 -> wydruk bajtowo jak local936).  PHB 1 (tylko druk, wymaga FEM): calki
+  kroku fmr * he (26 skladowych FEM 921) i czas kroku sumowane w 8 przedzialach anomalii prawdziwej a = |thUnw - thCycStart| na poczatku kroku
+  (przedzial floor(a / (pi / 4)), obciety do 0 .. 7; 0 i 7 -- wokol perycentrum); podzial w zdarzeniu jak FMacc (czesc tfrac do nowego cyklu,
+  przedzial 0).  Po kazdym wierszu cyklu linia "# 937 k" i dla przedzialow 0 .. 7: czas, WE, Wp, W (suma 8 prac), NE, Np, Nc.  Kolumny i
+  pozostale linie bez zmian; naglowek "# 937 PHB 1".
+  K   kontrola: P_P_P_pPs_n1_L1_q10_k10 przy H bez PHB -- bajtowo jak archiwum 923.
+  P   PHB 1, Ps p-Ps i o-Ps, k 0,5 / 1 / 2, przy H i H = 0,0025 (12 biegow).
+  W   PHB 1, wodor Z / F=0 / F=1, k 1, przy H i H2 (6 biegow; raport).
+BIEGI.  1 + 12 + 6 = 19.  Kolejnosc: P przy H2, W przy H2, K, P przy H, W przy H.  xargs -P 3; szacunek ~2,5 h.
+DEFINICJE.  R0(q 10) = granica k -> 0 (liniowa w k 0,5 / 1 / 2) z D = <Eev> + mu / (2 <J_tot>^2) (ana911 meas / serq); dE = s^2 (R0(H2) - R0(H)).
+  Dr = D - R_ref(mu, M, C, <J_tot>, <L>) na bieg (srednie z ostatnich 20 % cykli, jak ph931.py; R_ref z ana911); Rr0 = granica k -> 0 z Dr;
+  dE_r = s^2 (Rr0(H2) - Rr0(H)).  Na przedzial b: srednia (ostatnie 20 % cykli) X_b, granica k -> 0, roznica dX_b = X_b(H2) - X_b(H).
+REGULY (osobno p-Ps i o-Ps; wodor osobno Z / F=0 / F=1).
+ H937b  K 1 / 1 bajtowo jak 923.  Przewidywanie: TAK.
+ H937h  Biegi P / W bez linii "# 937" i "# 937 PHB 1" bajtowo jak archiwum (H: 923, H2: 929) -- 18 / 18; suma przedzialow = kolumna FEM cyklu
+        (WE, Wp, NE, Np, Nc) z dokladnoscia 1e-9 wzgl. (+ 1e-15 bezwzgl.) w kazdym cyklu.  Przewidywanie: TAK.
+ H937r (GLOWNA R; tylko archiwa 923 / 929, liczone po preregu w ana937)  |dE_r| <= 0,3 |dE(baza)| w obu kanalach Ps -- blad kroku D to przesuniecie
+        J blokady wzdluz R_ref, nie blad energii stanu.  Przewidywanie: TAK prawdopodobne (szacunek wyzej).
+ H937p (GLOWNA P)  sum_{b = 0, 7} |dWp_b| >= 0,5 sum_b |dWp_b| w obu kanalach Ps -- roznica pracy psi miedzy H i H2 skupiona wokol perycentrum.
+        Przewidywanie: niepewne.
+ Raport bez reguly: dX_b dla czasu, WE, Wp, W, NE, Np, Nc; wodor (k 1) dX_b przy H i H2; dE_r wodoru (Z / F=0 / F=1, z archiwow, k -> 0); Dr przy
+  H / H2 / H4 (k 1, archiwa 923 / 929); linie bez nowych liczb.
+DECYZJA.  r TAK -> blad kroku D to polozenie J blokady (rzad 2), nie energia: 938 linie z poprawka na J (E przy J = n: Dr + R_ref(n, L)) przy
+  H / H2 / H4, Ps i wodor, nowa linia o-Ps; do autora.
+  r NIE, p TAK -> blad skupiony wokol perycentrum: 938 test kroku w perycentrum (krok drobniejszy przy r < r_p (1 + e)); do autora.
+  r NIE, p NIE -> blad rozlozony po obiegu: 938 zbieznosc k -> 0 (k 0,25) albo dyskretyzacja pracy LW; do autora.
+LIMITS.  Tylko q 10; dwa kroki (H4 tylko k 1 z archiwum); przedzialy po anomalii na poczatku kroku (granice kwantowane do kroku); wodor tylko k 1.
+UJAWNIENIE.  local937.cpp, runs/jobs937.py, runs/all.sh, ana937.py pisane po tym preregu; drzewo d5f7f35c.
+POPRAWKA 1 (2026-12-08 02:48; przed programem i biegami).  Kolumny FEM w wierszu cyklu drukowane sa %.5e (6 cyfr), wiec porownanie z
+  dokladnoscia 1e-9 z kolumna jest niewykonalne.  Linia "# 937 k" drukuje dodatkowo pelne sumy cyklu z akumulatora FEM (FMacc - fmr tfrac,
+  %.12e) dla WE, Wp, NE, Np, Nc.  H937h: suma przedzialow = te pelne sumy z dokladnoscia 1e-9 sum_b |X_b| + 1e-15, oraz = kolumna FEM wiersza
+  z dokladnoscia 1e-5 wzgl. (+ 1e-15).  Reszta bez zmian.
+
+UZUPELNIENIE 1 (2026-12-08 05:02; po biegach i analizie out/ana937.txt)
+CZASY.  Prereg i POPRAWKA 1 02:48; local937.cpp 02:48:50 (test krotki TEND 300: PHB 0 bajtowo jak local923, PHB 1 bez linii "# 937" bajtowo
+  jak local923, suma przedzialow = pelna suma do 3e-13); jobs937.py / all.sh 02:49:38; build 02:49:57; ana937.py 02:51:48 (po starcie
+  biegow, przed ich wynikami); ALLDONE 05:00:54; 19 / 19 done, 0 FAIL, puste .err, 0 STOP, bez OOM.
+ODSTEPSTWA.  (1) H937r liczy sie z samych archiwow: test ana937.py na archiwach (02:51, przed koncem biegow, po preregu) pokazal juz wynik r.
+  (2) Linia raportu "E_r" (odejmowala F_cl bez R_ref(1, 1/2)) zastapiona po tym tescie linia "poziom przy J = 1" (E - s^2 pos) -- tylko raport.
+  (3) POPRAWKA 1 (przed programem): porownanie z kolumna FEM %.5e tylko z dokladnoscia 1e-5.
+WERDYKTY.
+  H937b TAK (K 1 / 1 bajtowo jak 923).
+  H937h NIE wg litery: 18 / 18 biegow bez linii "# 937" bajtowo jak archiwa 923 / 929, suma przedzialow = pelna suma FEM <= 4,7e-13
+    (prog 1e-9) we wszystkich; drugi warunek (suma przedzialow = kolumna FEM do 1e-5 wzgl. |kolumny|) spelniony w 2 / 18 (max 4,9e-6 i
+    8,7e-6), w pozostalych 1,0e-5 - 6,1e-4.  Patrz POST HOC (a).
+  H937r (GLOWNA R) NIE: dE_r p-Ps +0,5312 ueV (-0,956 dE), o-Ps +0,5302 ueV (-0,955 dE); czesc polozenia s^2 d[R_ref(J, L) - R_ref(1, 1/2)]
+    -1,0870 / -1,0852 ueV.
+  H937p (GLOWNA P) NIE: udzial przedzialow 0 i 7 w sum |dWp_b| 0,045 (p-Ps i o-Ps); przedzialy 3 i 4 (apocentrum) 0,500.
+RAPORT.  Poziom przy J = 1 (k -> 0) H / H2 p-Ps +7,470 / +8,002, o-Ps +7,463 / +7,993 ueV; s^2 pos H / H2 p-Ps +1,436 / +0,349, o-Ps +1,644 /
+  +0,559 ueV.  Wodor dE_r Z -0,0115, F=0 -0,0044, F=1 -0,0061 ueV (dE -0,050 / -0,043 / -0,045).  Dr (k 1) H / H2 / H4 p-Ps +40,330 /
+  +40,259 / +40,163, o-Ps +40,327 / +40,257 / +40,161 ueV (roznice rosna, rzad -0,4); wodor Z +32,132 / +32,116 / +32,108 (rzad 1,05).
+  Przedzialy Ps (k -> 0): Wp H -1,04e-6 na cykl, dWp +7,83e-7 (H2 / H x0,25); dWp_b / Wp_b w przedzialach 0 .. 7 od -0,71 do -0,79 (rowno po
+  obiegu); dWE -8,2e-7 ~ -dWp, dW +3e-8; Np, Nc H -3,7e-6 / +3,6e-6, przy H2 x0,23, roznica w przedzialach 3 i 4 (apocentrum, tam czas);
+  okres cyklu -1,3e-3 wzgl. (= 3 dJ / J).  Wodor (k 1): Wp ~ -2,6e-9 na cykl (400 x mniej niz Ps), dWp +1,8e-9.  Linie bez nowych liczb
+  (wodor Z -2,36e-9 od Parthey 2011, F=0 / F=1 -2,55 / -2,57e-8 (929); o-Ps +3,31e-7 od Fee 1993 (930)).
+POST HOC.  (a) Kolumna FEM zgadza sie z pelna suma akumulatora do 4,9e-6 (zaokraglenie %.5e) we wszystkich biegach; niespelnienie drugiego
+  warunku h to wada miary: WE w przedzialach ~ +/-1, suma cyklu ~ 1e-6, wiec blad sumowania ~1e-13 wzgledem |kolumny| rosnie do 1e-4.  Druk
+  przedzialow jest poprawny; dane wolno czytac.  (b) Wszystkie wielkosci blokady Ps -- J - 1, y_psi / p, Wp, Np, Nc, czesc polozenia --
+  maleja przy polowieniu kroku ~4 razy (rzad 2) i rowno w calym obiegu: krok zmienia amplitude sily psi wszedzie jednakowo, nie lokalnie.
+  (c) dE = -0,556 ueV to suma dwoch czesci przeciwnych znakow: polozenie J (-1,09, rzad 2) i poziom przy wlasnym J (+0,53).  Przy k 1 Dr nie
+  zbiega z krokiem (H / H2 / H4 roznice -0,071 / -0,096 ueV); granica k -> 0 przy H4 nie byla liczona (archiwum 929 ma przy H4 tylko k 1).
+DECYZJA (wg preregu r NIE, p NIE -> 938 zbieznosc k -> 0 albo dyskretyzacja pracy LW; do autora).
+  Kandydaci 938: (1) seria k 0,5 / 2 przy H4 dla p-Ps i o-Ps (k 1 jest w 929) -- rzad bledu kroku D, Dr i poziomu przy J = 1 z trzech krokow;
+  (2) zbieznosc k -> 0 (k 0,25 przy H i H2); (3) dyskretyzacja pracy LW; (4) zrodlo y_psi wodoru; (5) spin-orbita w S.

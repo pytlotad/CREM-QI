@@ -1,0 +1,11 @@
+AUDYT 937 -- PROVENANCE
+Drzewo bazowe: d5f7f35c (audyt 936).  Silnik nietkniety.  Program local937.cpp = ../section-936/local936.cpp + PHB (tylko druk, domyslnie 0 =
+  bajtowo jak local923 przy DEPT 0 DARR 0 MAST 0 PEVT 0; PHB 1 dopisuje po kazdym wierszu cyklu linie "# 937 k" z calkami FEM i czasem w 8
+  przedzialach anomalii prawdziwej).  Linie P 923 1S q 10: K p-Ps k 1 przy H bez PHB; P PHB 1 Ps p-Ps / o-Ps k 0,5 / 1 / 2 przy H i
+  H = 0,0025; W PHB 1 wodor Z / F=0 / F=1 k 1 przy H i H = 0,0025.  Regula R liczona z archiwow 923 / 929.
+Pliki: prereg937.txt (2026-12-08 02:48, POPRAWKA 1, UZUPELNIENIE 1), local937.cpp, runs/jobs937.py (19 biegow; z ../section-923/runs/jobs923.py),
+  runs/all.sh (kompilacja local937.cpp, xargs -P 3, ulimit -v 2500000, LC_ALL=C), ana937.py (baza H z ../section-923/runs/runs923_{1,2}.tar.xz,
+  H2 / H4 z ../section-929/runs/runs929_{1,2}.tar.xz; R_ref i meas / serq z ../section-911/ana911.py).
+Biegi: build 2026-12-08 02:49:57 - ALLDONE 05:00:54, wyniki w runs/runs937*.tar.xz (out/runs); analiza out/ana937.txt, log out/runs937.log.
+Kompilacja: g++ -O3 -march=native -std=c++17, binarium w scratchpadzie s937 (usuniete).
+Pomiary (linie bez zmian): Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993).

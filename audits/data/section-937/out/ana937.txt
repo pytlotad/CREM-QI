@@ -1,0 +1,93 @@
+=== H937b: K (P_P_P_pPs_n1 q 10 k 1 przy H, bez PHB) = archiwum 923 bajtowo ===
+  K: IDENT
+H937b: TAK (1 / 1)
+=== H937h: biegi PHB bez linii '# 937' = archiwum bajtowo (18); suma przedzialow = pelna suma FEM (1e-9) i kolumna FEM (1e-5) ===
+  H  P_P_P_pPs_n1_L1_q10_k05: IDENT | cykle 4766 bez '# 937' 0 | max wzgl. do pelnej sumy 4.7e-13, do kolumny 4.9e-06 T
+  H  P_P_P_pPs_n1_L1_q10_k10: IDENT | cykle 4770 bez '# 937' 0 | max wzgl. do pelnej sumy 3.6e-13, do kolumny 8.7e-06 T
+  H  P_P_P_pPs_n1_L1_q10_k20: IDENT | cykle 4772 bez '# 937' 0 | max wzgl. do pelnej sumy 4.2e-13, do kolumny 1.5e-04 N
+  H  P_P_P_oPs_n1_L1_q10_k05: IDENT | cykle 4765 bez '# 937' 0 | max wzgl. do pelnej sumy 4.7e-13, do kolumny 2.7e-04 N
+  H  P_P_P_oPs_n1_L1_q10_k10: IDENT | cykle 4769 bez '# 937' 0 | max wzgl. do pelnej sumy 3.6e-13, do kolumny 1.5e-05 N
+  H  P_P_P_oPs_n1_L1_q10_k20: IDENT | cykle 4770 bez '# 937' 0 | max wzgl. do pelnej sumy 4.1e-13, do kolumny 1.3e-05 N
+  H2 P_P_P_pPs_n1_L1_q10_k05: IDENT | cykle 4771 bez '# 937' 0 | max wzgl. do pelnej sumy 3.2e-13, do kolumny 6.1e-04 N
+  H2 P_P_P_pPs_n1_L1_q10_k10: IDENT | cykle 4772 bez '# 937' 0 | max wzgl. do pelnej sumy 3.1e-13, do kolumny 2.7e-05 N
+  H2 P_P_P_pPs_n1_L1_q10_k20: IDENT | cykle 4773 bez '# 937' 0 | max wzgl. do pelnej sumy 4.2e-13, do kolumny 2.0e-04 N
+  H2 P_P_P_oPs_n1_L1_q10_k05: IDENT | cykle 4770 bez '# 937' 0 | max wzgl. do pelnej sumy 3.6e-13, do kolumny 6.5e-05 N
+  H2 P_P_P_oPs_n1_L1_q10_k10: IDENT | cykle 4771 bez '# 937' 0 | max wzgl. do pelnej sumy 3.2e-13, do kolumny 1.0e-05 N
+  H2 P_P_P_oPs_n1_L1_q10_k20: IDENT | cykle 4772 bez '# 937' 0 | max wzgl. do pelnej sumy 3.6e-13, do kolumny 4.3e-05 N
+  H  P_Q_H_Z_n1_L1_q10_k10: IDENT | cykle 9544 bez '# 937' 0 | max wzgl. do pelnej sumy 4.4e-13, do kolumny 3.6e-04 N
+  H  P_F_H_F0_n1_L1_q10_k10: IDENT | cykle 9543 bez '# 937' 0 | max wzgl. do pelnej sumy 4.5e-13, do kolumny 4.3e-05 N
+  H  P_F_H_F1_n1_L1_q10_k10: IDENT | cykle 9543 bez '# 937' 0 | max wzgl. do pelnej sumy 4.7e-13, do kolumny 1.4e-04 N
+  H2 P_Q_H_Z_n1_L1_q10_k10: IDENT | cykle 9544 bez '# 937' 0 | max wzgl. do pelnej sumy 4.3e-13, do kolumny 4.5e-04 N
+  H2 P_F_H_F0_n1_L1_q10_k10: IDENT | cykle 9543 bez '# 937' 0 | max wzgl. do pelnej sumy 4.2e-13, do kolumny 5.6e-05 N
+  H2 P_F_H_F1_n1_L1_q10_k10: IDENT | cykle 9543 bez '# 937' 0 | max wzgl. do pelnej sumy 4.5e-13, do kolumny 9.0e-05 N
+H937h: NIE (18 / 18)
+=== H937r (GLOWNA R, archiwa 923 / 929): dE_r = s^2 (Rr0(H2) - Rr0(H)), Dr = D - R_ref(<J_tot>, <L>); |dE_r| <= 0,3 |dE(baza)| ===
+  pPs: dE(baza) -0.5558 | dE_r +0.5312 (-0.956 dE) | czesc polozenia s^2 d[R_ref(J, L) - R_ref(1, 1/2)] -1.0870 ueV | J_tot (k -> 0) H / H2 1.0005696 / 1.0001439, L 0.5005299 / 0.5001242 | trzymanie T -> N
+  oPs: dE(baza) -0.5551 | dE_r +0.5302 (-0.955 dE) | czesc polozenia s^2 d[R_ref(J, L) - R_ref(1, 1/2)] -1.0852 ueV | J_tot (k -> 0) H / H2 1.0006490 / 1.0002237, L 0.5006093 / 0.5002041 | trzymanie T -> N
+  Z  : dE(baza) -0.0502 | dE_r -0.0115 (+0.230 dE) | czesc polozenia s^2 d[R_ref(J, L) - R_ref(1, 1/2)] -0.0386 ueV | J_tot (k -> 0) H / H2 1.0000156 / 1.0000148, L 0.5000423 / 0.5000297 | trzymanie T (wodor, raport)
+  F0 : dE(baza) -0.0434 | dE_r -0.0044 (+0.101 dE) | czesc polozenia s^2 d[R_ref(J, L) - R_ref(1, 1/2)] -0.0390 ueV | J_tot (k -> 0) H / H2 1.0000689 / 1.0000680, L 0.5000957 / 0.5000829 | trzymanie T (wodor, raport)
+  F1 : dE(baza) -0.0451 | dE_r -0.0061 (+0.136 dE) | czesc polozenia s^2 d[R_ref(J, L) - R_ref(1, 1/2)] -0.0389 ueV | J_tot (k -> 0) H / H2 1.0000692 / 1.0000683, L 0.5000960 / 0.5000832 | trzymanie T (wodor, raport)
+H937r (GLOWNA R): pPs N, oPs N -> NIE
+=== RAPORT: Dr (k 1, bez granicy k) przy H / H2 / H4 [ueV, s^2 Dr], roznice i rzad; poziom przy J = 1 (Ps, k -> 0) ===
+  pPs: Dr H / H2 / H4 +40.3300 / +40.2588 / +40.1631 | roznice -0.0712 / -0.0956 rzad -0.42
+  oPs: Dr H / H2 / H4 +40.3273 / +40.2565 / +40.1607 | roznice -0.0708 / -0.0958 rzad -0.44
+  Z  : Dr H / H2 / H4 +32.1323 / +32.1160 / +32.1082 | roznice -0.0162 / -0.0079 rzad 1.05
+  F0 : Dr H / H2 / H4 +32.1375 / +32.1204 / +32.1107 | roznice -0.0171 / -0.0097 rzad 0.81
+  F1 : Dr H / H2 / H4 +32.1377 / +32.1188 / +32.1117 | roznice -0.0189 / -0.0072 rzad 1.40
+  pPs: poziom przy J = 1 (E - s^2 pos, k -> 0) H / H2 +7.4703 / +8.0015 ueV (roznica +0.5312); E bazy H / H2 +8.9067 / +8.3508; s^2 pos H / H2 +1.4364 / +0.3493
+  oPs: poziom przy J = 1 (E - s^2 pos, k -> 0) H / H2 +7.4632 / +7.9934 ueV (roznica +0.5302); E bazy H / H2 +9.1072 / +8.5522; s^2 pos H / H2 +1.6441 / +0.5588
+=== H937p (GLOWNA P): granica k -> 0 srednich przedzialow (ostatnie 20 % cykli), dX_b = X_b(H2) - X_b(H); udzial przedzialow 0 i 7 w sum |dWp_b| >= 0,5 ===
+  pPs t : H +6.298e-02 +1.196e-01 +5.385e-01 +5.570e+00 +5.578e+00 +5.362e-01 +1.188e-01 +6.218e-02 | dX -3.764e-04 -4.990e-04 -2.017e-03 -6.431e-03 -6.296e-03 -4.528e-04 -4.673e-05 +5.919e-05 | suma dX -1.606e-02
+  pPs WE: H -5.115e-01 -1.222e+00 -1.218e+00 -5.047e-01 +5.075e-01 +1.226e+00 +1.221e+00 +5.013e-01 | dX +1.864e-03 -2.015e-03 -4.105e-03 -1.794e-03 +2.535e-06 -2.012e-04 +2.616e-03 +3.632e-03 | suma dX -8.239e-07
+  pPs Wp: H -2.635e-08 -6.327e-08 -1.897e-07 -2.001e-07 -3.168e-07 -1.840e-07 -4.060e-08 -1.934e-08 | dX +2.037e-08 +4.866e-08 +1.400e-07 +1.421e-07 +2.494e-07 +1.384e-07 +2.987e-08 +1.457e-08 | suma dX +7.833e-07
+  pPs W : H -5.115e-01 -1.222e+00 -1.218e+00 -5.047e-01 +5.075e-01 +1.226e+00 +1.221e+00 +5.013e-01 | dX +1.864e-03 -2.015e-03 -4.105e-03 -1.794e-03 +2.795e-06 -2.010e-04 +2.616e-03 +3.632e-03 | suma dX +3.306e-08
+  pPs NE: H -7.234e-07 -5.436e-07 -2.732e-07 -8.940e-08 -8.694e-08 -2.560e-07 -5.100e-07 -6.963e-07 | dX -1.003e-08 -9.236e-09 -8.769e-09 -1.322e-09 -1.059e-09 -7.874e-09 -8.091e-09 -1.378e-08 | suma dX -6.016e-08
+  pPs Np: H -2.449e-09 -1.115e-08 -1.099e-07 -1.441e-06 -2.019e-06 -1.049e-07 -5.678e-09 -1.339e-09 | dX +1.922e-09 +8.709e-09 +8.318e-08 +1.087e-06 +1.587e-06 +7.716e-08 +3.903e-09 +9.694e-10 | suma dX +2.850e-06
+  pPs Nc: H +8.149e-09 +7.793e-09 -1.296e-06 +1.820e-06 +9.711e-07 +2.067e-06 +4.787e-08 -1.747e-09 | dX +4.100e-10 +2.779e-09 +1.330e-08 -1.373e-06 -1.448e-06 +6.364e-09 +3.734e-09 +6.002e-10 | suma dX -2.794e-06
+  pPs: udzial przedzialow 0 i 7 w sum |dWp_b| 0.045 -> N; udzial przedzialow 3 i 4 (apocentrum) 0.500
+  oPs t : H +6.304e-02 +1.196e-01 +5.386e-01 +5.572e+00 +5.579e+00 +5.363e-01 +1.189e-01 +6.219e-02 | dX -4.033e-04 -4.390e-04 -1.876e-03 -6.672e-03 -6.408e-03 -2.676e-04 -4.957e-05 +7.199e-05 | suma dX -1.604e-02
+  oPs WE: H -5.117e-01 -1.221e+00 -1.217e+00 -5.047e-01 +5.075e-01 +1.226e+00 +1.221e+00 +5.010e-01 | dX +2.210e-03 -2.579e-03 -4.002e-03 -1.666e-03 -1.411e-04 -1.259e-04 +2.517e-03 +3.786e-03 | suma dX -7.614e-07
+  oPs Wp: H -2.631e-08 -6.326e-08 -1.893e-07 -2.002e-07 -3.164e-07 -1.840e-07 -4.061e-08 -1.930e-08 | dX +2.033e-08 +4.867e-08 +1.397e-07 +1.422e-07 +2.491e-07 +1.384e-07 +2.989e-08 +1.453e-08 | suma dX +7.828e-07
+  oPs W : H -5.109e-01 -1.220e+00 -1.217e+00 -5.046e-01 +5.075e-01 +1.225e+00 +1.220e+00 +5.002e-01 | dX +2.209e-03 -2.572e-03 -3.999e-03 -1.666e-03 -1.409e-04 -1.255e-04 +2.515e-03 +3.779e-03 | suma dX +9.473e-08
+  oPs NE: H -7.234e-07 -5.432e-07 -2.731e-07 -8.940e-08 -8.694e-08 -2.559e-07 -5.099e-07 -6.960e-07 | dX -9.787e-09 -9.537e-09 -8.719e-09 -1.300e-09 -1.036e-09 -7.876e-09 -8.004e-09 -1.388e-08 | suma dX -6.014e-08
+  oPs Np: H -2.443e-09 -1.117e-08 -1.098e-07 -1.440e-06 -2.018e-06 -1.049e-07 -5.684e-09 -1.332e-09 | dX +1.915e-09 +8.731e-09 +8.306e-08 +1.087e-06 +1.586e-06 +7.711e-08 +3.913e-09 +9.634e-10 | suma dX +2.848e-06
+  oPs Nc: H +8.160e-09 +7.783e-09 -1.296e-06 +1.817e-06 +9.711e-07 +2.067e-06 +4.789e-08 -1.749e-09 | dX +4.031e-10 +2.773e-09 +1.261e-08 -1.371e-06 -1.448e-06 +7.510e-09 +3.739e-09 +5.994e-10 | suma dX -2.792e-06
+  oPs: udzial przedzialow 0 i 7 w sum |dWp_b| 0.045 -> N; udzial przedzialow 3 i 4 (apocentrum) 0.500
+H937p (GLOWNA P): pPs N, oPs N -> NIE
+=== RAPORT: k 1 bez granicy -- dX_b = X_b(H2) - X_b(H) dla Ps i wodoru (Z / F=0 / F=1) ===
+  pPs t : dX -2.771e-04 -3.152e-04 -1.298e-03 -2.836e-03 -2.595e-03 +2.265e-04 +1.461e-04 +1.553e-04 | suma -6.793e-03 | H suma +1.257e+01
+  pPs WE: dX +2.376e-03 -7.343e-04 -2.773e-03 -1.252e-03 -5.221e-04 -1.623e-03 +1.419e-03 +3.109e-03 | suma -8.130e-07 | H suma -1.681e-05
+  pPs Wp: dX +1.859e-08 +4.585e-08 +1.492e-07 +1.679e-07 +2.178e-07 +1.392e-07 +3.259e-08 +1.467e-08 | suma +7.858e-07 | H suma -1.043e-06
+  pPs W : dX +2.376e-03 -7.343e-04 -2.773e-03 -1.252e-03 -5.219e-04 -1.623e-03 +1.419e-03 +3.109e-03 | suma +2.003e-09 | H suma +3.605e-08
+  pPs NE: dX -9.309e-09 -8.663e-09 -8.491e-09 -1.263e-09 -1.005e-09 -7.604e-09 -7.601e-09 -1.310e-08 | suma -5.703e-08 | H suma -3.183e-06
+  pPs Np: dX +1.618e-09 +7.611e-09 +8.284e-08 +1.131e-06 +1.448e-06 +8.256e-08 +4.827e-09 +1.050e-09 | suma +2.760e-06 | H suma -1.175e-06
+  pPs Nc: dX +4.023e-10 +2.623e-09 +9.050e-09 -1.331e-06 -1.400e-06 +1.005e-08 +3.722e-09 +5.775e-10 | suma -2.705e-06 | H suma +1.099e-06
+  oPs t : dX -3.149e-04 -2.071e-04 -1.201e-03 -3.020e-03 -2.806e-03 +4.346e-04 +1.406e-04 +1.872e-04 | suma -6.787e-03 | H suma +1.258e+01
+  oPs WE: dX +2.860e-03 -1.696e-03 -2.411e-03 -1.129e-03 -6.948e-04 -1.631e-03 +1.196e-03 +3.506e-03 | suma -7.920e-07 | H suma -1.681e-05
+  oPs Wp: dX +1.853e-08 +4.591e-08 +1.488e-07 +1.680e-07 +2.175e-07 +1.394e-07 +3.259e-08 +1.460e-08 | suma +7.853e-07 | H suma -1.042e-06
+  oPs W : dX +2.857e-03 -1.691e-03 -2.410e-03 -1.129e-03 -6.946e-04 -1.630e-03 +1.196e-03 +3.500e-03 | suma +2.243e-08 | H suma +1.675e-08
+  oPs NE: dX -8.978e-09 -9.137e-09 -8.363e-09 -1.242e-09 -9.777e-10 -7.579e-09 -7.388e-09 -1.335e-08 | suma -5.702e-08 | H suma -3.182e-06
+  oPs Np: dX +1.605e-09 +7.655e-09 +8.271e-08 +1.131e-06 +1.447e-06 +8.253e-08 +4.820e-09 +1.038e-09 | suma +2.758e-06 | H suma -1.173e-06
+  oPs Nc: dX +3.921e-10 +2.605e-09 +8.366e-09 -1.330e-06 -1.400e-06 +1.144e-08 +3.740e-09 +5.764e-10 | suma -2.703e-06 | H suma +1.097e-06
+  Z   t : dX -7.773e-05 -8.144e-05 -4.861e-04 -6.305e-04 +6.161e-04 +4.909e-04 +7.987e-05 +7.689e-05 | suma -1.202e-05 | H suma +6.286e+00
+  Z   WE: dX +3.944e-03 +4.098e-04 -2.501e-03 -1.886e-03 -1.915e-03 -2.438e-03 +4.655e-04 +3.922e-03 | suma +3.503e-09 | H suma +9.570e-08
+  Z   Wp: dX -1.791e-10 +3.735e-10 +2.962e-09 -1.747e-09 -1.780e-09 +2.280e-09 +3.069e-11 -1.375e-10 | suma +1.801e-09 | H suma -2.578e-09
+  Z   W : dX +3.944e-03 +4.098e-04 -2.501e-03 -1.886e-03 -1.915e-03 -2.438e-03 +4.656e-04 +3.922e-03 | suma +5.306e-09 | H suma +1.711e-07
+  Z   NE: dX -6.819e-07 +5.464e-06 +9.686e-06 +2.892e-06 +3.957e-07 -5.420e-06 -9.399e-06 -2.913e-06 | suma +2.438e-08 | H suma -3.951e-08
+  Z   Np: dX -2.286e-11 -1.704e-11 +6.823e-10 +1.645e-09 +5.491e-09 +6.073e-10 -5.347e-11 -2.370e-11 | suma +8.308e-09 | H suma +2.416e-06
+  Z   Nc: dX -4.631e-11 -1.241e-10 +1.630e-10 -1.520e-08 +4.207e-09 +2.681e-09 +7.728e-11 -1.627e-12 | suma -8.241e-09 | H suma -2.421e-06
+  F0  t : dX -7.535e-05 -8.172e-05 -5.012e-04 -5.798e-04 +5.762e-04 +4.945e-04 +7.961e-05 +7.570e-05 | suma -1.201e-05 | H suma +6.287e+00
+  F0  WE: dX +3.820e-03 +4.731e-04 -2.404e-03 -1.923e-03 -1.921e-03 -2.390e-03 +4.854e-04 +3.859e-03 | suma -1.624e-08 | H suma +1.024e-07
+  F0  Wp: dX -1.698e-10 +3.684e-10 +2.989e-09 -1.776e-09 -1.788e-09 +2.280e-09 +3.109e-11 -1.343e-10 | suma +1.801e-09 | H suma -2.579e-09
+  F0  W : dX +3.817e-03 +4.749e-04 -2.402e-03 -1.923e-03 -1.921e-03 -2.389e-03 +4.873e-04 +3.856e-03 | suma -1.442e-08 | H suma +1.625e-07
+  F0  NE: dX -6.876e-07 +5.450e-06 +9.683e-06 +2.895e-06 +4.011e-07 -5.406e-06 -9.395e-06 -2.915e-06 | suma +2.436e-08 | H suma -3.947e-08
+  F0  Np: dX -2.197e-11 -1.679e-11 +6.851e-10 +1.671e-09 +5.465e-09 +6.066e-10 -5.291e-11 -2.329e-11 | suma +8.313e-09 | H suma +2.415e-06
+  F0  Nc: dX -4.537e-11 -1.242e-10 +2.089e-10 -1.511e-08 +4.053e-09 +2.696e-09 +7.541e-11 -1.880e-12 | suma -8.247e-09 | H suma -2.421e-06
+  F1  t : dX -7.468e-05 -8.545e-05 -4.850e-04 -5.794e-04 +5.459e-04 +5.118e-04 +7.973e-05 +7.503e-05 | suma -1.201e-05 | H suma +6.287e+00
+  F1  WE: dX +3.786e-03 +5.913e-04 -2.526e-03 -1.885e-03 -1.970e-03 -2.326e-03 +5.042e-04 +3.825e-03 | suma +1.365e-08 | H suma +8.970e-08
+  F1  Wp: dX -1.673e-10 +3.598e-10 +2.963e-09 -1.742e-09 -1.819e-09 +2.308e-09 +3.054e-11 -1.325e-10 | suma +1.801e-09 | H suma -2.579e-09
+  F1  W : dX +3.783e-03 +5.931e-04 -2.525e-03 -1.885e-03 -1.970e-03 -2.324e-03 +5.060e-04 +3.822e-03 | suma +1.543e-08 | H suma +1.497e-07
+  F1  NE: dX -6.878e-07 +5.450e-06 +9.682e-06 +2.895e-06 +4.009e-07 -5.406e-06 -9.395e-06 -2.915e-06 | suma +2.436e-08 | H suma -3.947e-08
+  F1  Np: dX -2.172e-11 -1.870e-11 +6.829e-10 +1.684e-09 +5.455e-09 +6.070e-10 -5.278e-11 -2.306e-11 | suma +8.313e-09 | H suma +2.415e-06
+  F1  Nc: dX -4.522e-11 -1.253e-10 +1.631e-10 -1.519e-08 +4.062e-09 +2.818e-09 +7.508e-11 -1.989e-12 | suma -8.249e-09 | H suma -2.421e-06
+=== RAPORT linie: bez nowych liczb (wodor Z -2,36e-9 od Parthey 2011, F=0 / F=1 -2,55e-8 / -2,57e-8 (929); o-Ps +3,31e-7 od Fee 1993 przy H4 (930)) ===

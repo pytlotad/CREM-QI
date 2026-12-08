@@ -12676,6 +12676,28 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Gdzie w obiegu powstaje błąd kroku? Nigdzie szczególnie (audyt 937)
+
+Po sześciu wykluczeniach (931–936) pytanie brzmiało: w której części orbity pozytonium powstaje różnica między krokiem H a
+H/2? Przełącznik PHB (tylko druk; bez niego program daje bajtowo to samo co wcześniej) rozkłada całki pracy i momentu
+każdej siły na 8 przedziałów kąta od perycentrum. Ruch się nie zmienia — 18 z 18 biegów po usunięciu nowych linii jest
+bajtowo jak archiwa. Pozytonium przy trzech κ i dwóch krokach, wodór przy κ 1 — 19 biegów.
+
+Wynik: różnica nie siedzi w perycentrum (4,5 % zamiast ≥ 50 %). Praca siły pola ψ przy H/2 jest o ok. 75 % mniejsza niż
+przy H — i to jednakowo w każdym przedziale, od perycentrum po apocentrum. Krok zmienia więc amplitudę siły ψ wszędzie
+tak samo; zmalenie jest czterokrotne, czyli drugiego rzędu, tak jak odchylenie J blokady od 1 i stosunek y_ψ / p.
+
+Drugie pytanie liczyło się z archiwów: czy błąd energii to po prostu to, że stan blokady ma przy różnym kroku trochę inne
+J, a odniesienie Sommerfelda zależy od J? Nie całkiem. Samo położenie J daje −1,09 µeV, a poziom liczony przy własnym J
+przesuwa się o +0,53 µeV w przeciwną stronę; razem −0,56 µeV. Przy κ 1 ten drugi składnik nie zbiega przy H, H/2 i H/4.
+Jedna kontrola (zgodność sumy przedziałów z kolumną drukowaną sześcioma cyframi) nie przeszła tylko przez wadę samej
+miary — praca pola elektrycznego w przedziałach jest milion razy większa niż jej suma po obiegu.
+
+Dla modelu: błąd kroku nie jest lokalny i nie jest jednym zjawiskiem — to suma dwóch części o przeciwnych znakach, z
+których jedna zbiega z rzędem 2. Następny krok (decyzja autora): seria κ przy H/4, żeby z trzech kroków wyznaczyć rząd
+każdej części osobno. Linie bez zmian (wodór Z −2,4·10⁻⁹ od Parthey, F −2,55·10⁻⁸; o-Ps +3,3·10⁻⁷ od Fee).
+Dane: `audits/data/section-937/`.
+
 #### Ani skok fazy χ w chwili zwrotu (audyt 936)
 
 Powtórzenie testu 935 bez jego artefaktu. Przełącznik PEVT liczy chwilę końca obiegu (minimum odległości w perycentrum)

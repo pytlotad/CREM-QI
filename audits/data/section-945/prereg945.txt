@@ -1,0 +1,57 @@
+AUDYT 945 -- ZAMKNIECIE L3: BRAMKA L3 NA PROGRAMIE local923 (ENERGIA I PRECESJA WOBEC SOMMERFELDA) + BILANS IMPORTOW I OTWARTYCH WATKOW
+(BEZ BIEGOW; ARCHIWA 923 / 929; SILNIK NIETKNIETY).
+PREREG 2026-12-08 19:47 (przed skryptem i analiza).  Polecenie autora: "przerwijmy 944 i zamknijmy L3".
+JUZ PRZED PREREGIEM (ujawnione):
+  - Bramka L3 (dokument zakresu 2026-11-30): wodor bez spinu -- energia (k -> 0) = Sommerfeld dla kwantowanych (n, L) do 1 %; tempo precesji
+    apsyd = Sommerfeld (znak, 1 %); Ps tylko raport.
+  - Ostatnie werdykty bramki: 910 (1, 1/2) precesja 1,003, energia 1,009 T; (2, 3/2) energia 1,008 T, precesja 0,936 N; 911 (2, 1/2) precesja
+    0,940, energia 1,075 N; 915 / 916: odchylka energii L = 1/2 byla opoznieniem odczytu (EEV) -- 2S i (2, 3/2) w celu do 0,2 ueV, 1S +0,95 /
+    +1,22 ueV; 923 (program obecny): 1S Z +0,25, F +0,52 ueV; 929 krok H2: E1S -0,03 ueV; linia Z -2,36e-9 od Parthey 2011.
+  - Precesja na programie local923 (RCOR, PCOR, CHIR) nie byla raportowana w werdyktach 916 - 943; out/ana923.txt moze ja zawierac (oglad przy
+    audycie 923, nie teraz).  Stanu (2, 3/2) brak w archiwum 923 -- ostatni pomiar 910 / 916 (program local909 / local915).
+KONSTRUKCJA.  ana945.py: archiwum 923 (krok H; wodor Z / F=0 / F=1 i Ps p-Ps / o-Ps; (1, 1/2) k 0,5 / 1 / 2, (2, 1/2) k 2 / 4 / 8; q 10 / 30 / 100),
+  jak ana911: na q granica liniowa k -> 0 wielkosci D i dphi (= dtheta - 2 pi), potem granica liniowa q -> 0: R00, P00.  Cel: R_ref
+  (Sommerfeld, czesc wzgledna energii), dphi_S = 2 pi (L / sqrt(L^2 - alfa^2) - 1).  Raport dodatkowy: to samo dla 1S przy H2 (archiwum 929).
+REGULY (wodor Z, F=0, F=1 osobno; Ps tylko raport, p-Ps / o-Ps osobno).
+ H945r  odtworzenie: R00 - R_ref (1, 1/2) Z = +0,25 ueV (923) do 0,01 ueV.  Przewidywanie: TAK.
+ H945s  energia: |R00 / R_ref - 1| <= 0,01 dla (1, 1/2) i (2, 1/2) w Z, F=0, F=1.  Przewidywanie: TAK.
+ H945a (GLOWNA A)  precesja: P00 / dphi_S w [0,99; 1,01] (znak dodatni) dla (1, 1/2) i (2, 1/2) w Z, F=0, F=1.  Przewidywanie: niepewne.
+ Raport bez reguly: Ps; L trzymane (911); stan (2, 3/2) z archiwow 910 / 916; precesja 1S przy H2.
+BILANS (tekst, bez reguly): co prototyp liczy sam, co importuje (L z L1, Darwin / k = 1, Lamb, nadsubtelna, spin MS Phi), co otwarte z 913 - 944
+  (y_psi, x_chi, czlon kanoniczny / c w Ps, blad kroku rzedu 2) -- jako wejscie L5a / L6 / L1.
+DECYZJA.  s i a TAK -> L3 zamkniete (bramka spelniona na programie local923); dalej L5a wg (d'').
+  a NIE (albo s NIE) -> L3 zamkniete z wyjatkiem zapisanym jako ryzyko (precesja / energia stanow L = 1/2 poza 1 %) albo jeszcze jeden audyt
+  precesji; do autora.
+LIMITS.  Tylko krok H (blad kroku rzedu 2: przy H 1S ~0,3 ueV); bez (2, 3/2) na programie obecnym.
+UJAWNIENIE.  ana945.py pisany po tym preregu; drzewo c830debf.
+
+UZUPELNIENIE 1 -- 2026-12-08 19:50 (po analizie).
+CZASY.  ana945.py -> out/ana945.txt (19:49); post945.py (POST HOC) -> out/post945.txt.  Bez biegow.
+ODSTEPSTWA.
+  1. BLAD PREREGU w H945r: liczba 923 "+0,25 ueV" to s^2 D00 - F_cl (cel silnika, ana923), a regula porownala ja z R00 - R_ref (cel bramki 911).
+     To samo R00 (Eev, granice liniowe k i q).  POST HOC: s^2 R00 - F_cl = +0,2544 ueV (923: +0,254) = R00 - R_ref +0,2240 + (s^2 - 1) R00
+     +0,4757 + (R_ref - F_cl) -0,4454.  Odtworzenie zachodzi; werdykt wg litery NIE.
+  2. Przed post945.py w tej postaci sprawdzilem (i odrzucilem) hipoteze kolumny EJ zamiast Eev (R00 - R_ref -8,62 ueV -- nie ta wielkosc);
+     skrypt nadpisany, wynik tylko tutaj.
+WERDYKTY (wodor Z / F=0 / F=1 osobno; krok H, program local923).
+ H945r  NIE wg litery (zla wielkosc w regule; po fakcie odtworzone do 0,0004 ueV).
+ H945s  TAK: R00 / R_ref (1, 1/2) Z 0,99975, F=0 0,99958, F=1 0,99958; (2, 1/2) Z 0,99848, F=0 0,99833, F=1 0,99833 (R00 - R_ref +0,22 - +0,38 ueV).
+ H945a (GLOWNA A)  TAK: P00 / dphi_S (1, 1/2) Z 1,00120, F=0 1,00098, F=1 1,00098; (2, 1/2) Z 1,00092, F=0 1,00071, F=1 1,00071.
+RAPORT.
+  Precesja per q (k -> 0) daleko od celu (1S q 10 / 30 / 100 0,98 / 0,94 / 0,79; 2S 0,85 / 0,56 / -0,47) -- wklad zegara chi liniowy w q, granica
+  q -> 0 w celu (jak 909 - 911).  Przy H2 (1S, archiwum 929): Z 0,99978 / 1,00120, F 0,99961 / 1,00098 (energia / precesja) -- bez zmian.
+  Ps (tylko raport): 1S energia 0,9818 / 0,9816 (+8,64 / +8,75 ueV), precesja 0,9979 / 0,9976 (p-Ps / o-Ps); 2S energia 0,8598 / 0,8598
+  (+10,51 / +10,52 ueV), precesja 0,9864 / 0,9861.  Trzymanie T we wszystkich seriach.
+  (2, 3/2): na programie obecnym brak; ostatnio 910 energia 1,008 T, precesja 0,936 N (przed EEV, RCOR, PCOR); 916 energia w celu do 0,2 ueV.
+BILANS L3 (wejscie dla L5a / L5 / L6 / L1).
+  Liczy sam prototyp: ruch MODE 1 (relatywistyczny, dwa ciala, pola LW z XRET, reakcja promieniowania), blokada J (zegar psi + PCOR), blokada L
+  w stanach L = 1/2 (zegar chi + CHIR + RCOR), energia i precesja stanow (1, 1/2), (2, 1/2) = Sommerfeld w granicy k, q -> 0 (bramka).
+  Importuje: L = l + 1/2 (L1 niezaliczony, 897 - 903); Darwin / k = 1, Lamb, nadsubtelna (z silnika, 912); spin jako MS Phi w zegarze (zly znak,
+  3/8 Fermiego, 889 - 890).  Z importami: linia 1S-2S Z -2,36e-9 od Parthey 2011 (929, H2), F=0 / F=1 -2,55e-8 / -2,57e-8; o-Ps +3,48e-7 od
+  Fee 1993 (940).
+  Otwarte, przekazane dalej:  y_psi = J_p - n ~ +0,14 p (niezalezne od kroku, 924 - 929) -> L5 (faza spinu i zegar psi);  x_chi, Jr - 1/2
+  ~ -2e-5 (923) -> L1;  Ps: c = ulamek czlonu kanonicznego Darwina-Breita (e 1 % w 1S, 9 % w 2S; K wodor = 8 m / M K Ps; 942 - 943) i XRET
+  warunkiem blokady Ps -> L5a / L6;  blad kroku rzedu 2, procedura h -> 0 (939 - 940) -> standard dla dalszych etapow; 944 przerwany.
+DECYZJA.  Wg preregu (s i a TAK): L3 ZAMKNIETE -- bramka spelniona na programie local923.  Dalej L5a wg (d''): kontakt stanow S w fazie,
+  najpierw bez spinu -- Darwin z dynamiki zamiast importu (wodor 1S 175,1 GHz, 2S 21,9 GHz, 2S / 1S = 1/8 do 1 %); do autora (alternatywa:
+  powrot do L1).

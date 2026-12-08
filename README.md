@@ -12676,6 +12676,31 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Etap L3 zamknięty (audyt 945; 944 przerwany)
+
+Od audytu 913 etap L3 — relatywistyka dla kwantowanych stanów (n, L) — był „domykany” przez ponad 30 audytów. Ostatnie z nich
+(938–944) ścigały resztki rzędu µeV w pozytonium. Po rozmowie uznaliśmy, że to za wcześnie: część c pozytonium okazała się
+ułamkiem członu Darwina–Breita dwóch ciał, a ten człon zostanie przebudowany w L5a (Darwin z dynamiki) i L6 (pozytonium).
+Audyt 944 przerwałem po 3 z 61 biegów, bez analizy.
+
+Zamiast tego sprawdziłem bramkę L3 na obecnym programie, z archiwum, bez nowych biegów. Bramka mówi: w wodorze bez spinu energia
+i tempo precesji orbity muszą się zgadzać z wzorem Sommerfelda do 1 %. Wynik (wodór Z / F=0 / F=1):
+
+- **energia:** 1S 0,9998 / 0,9996 / 0,9996, 2S 0,9985 / 0,9983 / 0,9983 wartości Sommerfelda;
+- **precesja:** 1S 1,0012 / 1,0010 / 1,0010, 2S 1,0009 / 1,0007 / 1,0007.
+
+Obie bramki zdane. Jeszcze w audycie 911 precesja 2S wynosiła 0,94 — poprawki zegarów (920–923) i odczyt energii w chwili
+zdarzenia doprowadziły ją do celu. Pozytonium jest w L3 tylko raportem: precesja 0,998 (1S) i 0,986 (2S), energia 0,98 i 0,86.
+Jedna reguła kontrolna wyszła NIE z mojej winy: wpisałem do niej liczbę z audytu 923, która była inną wielkością. Po przeliczeniu
+ta sama granica daje dokładnie liczbę z 923.
+
+**L3 jest zamknięte.** Prototyp sam liczy ruch relatywistyczny dwóch ciał z polami, utrzymuje oba działania (J zegarem ψ, L
+zegarem χ) i dostaje z tego energię i precesję Sommerfelda. Nadal importuje: kwantowanie L (L1 niezaliczony), poprawkę
+Darwina, przesunięcie Lamba, strukturę nadsubtelną i postać sprzężenia spinu. Otwarte wątki przechodzą dalej: przesunięcie
+zegara ψ do L5, faza zegara χ do L1, część c pozytonium do L5a / L6. Linie bez zmian (wodór Z −2,4·10⁻⁹ od Parthey;
+o-Ps +3,48·10⁻⁷ od Fee). Następny etap (decyzja autora): L5a — Darwin z dynamiki zamiast importu. Dane:
+`audits/data/section-945/`.
+
 #### Człon kanoniczny w wodorze skaluje się dokładnie jak wzór; część c prawie (audyt 943)
 
 W 942 wyszło, że część c (energia dynamiki blokady przy własnym J) to ok. 1 % reszta znoszenia się członu kanonicznego

@@ -1,0 +1,66 @@
+AUDYT 938 -- RZAD BLEDU KROKU W BLOKADZIE Ps 1S Z TRZECH KROKOW (H, H/2, H/4; GRANICA k -> 0 PRZY KAZDYM): ENERGIA D, CZESC POLOZENIA J
+I POZIOM PRZY J = 1 (PROGRAM ../section-923/local923.cpp BEZ ZMIAN; LINIE P 923 1S q 10; SILNIK NIETKNIETY).
+PREREG 2026-12-08 06:39 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 937: seria k 0,5 / 2 przy H4 dla
+p-Ps i o-Ps; k 1 jest w archiwum 929).
+JUZ PRZED PREREGIEM (ujawnione):
+  - Granice k -> 0 (archiwa 923 H, 929 H2): E p-Ps H / H2 +8,907 / +8,351, o-Ps +9,107 / +8,552 ueV (dE -0,556 / -0,555); czesc polozenia
+    s^2 pos = s^2 [R_ref(J, L) - R_ref(1, 1/2)] p-Ps +1,436 / +0,349, o-Ps +1,644 / +0,559; poziom przy J = 1 (E - s^2 pos) p-Ps +7,470 /
+    +8,002, o-Ps +7,463 / +7,993 ueV (937).
+  - Przy k 1 (bez granicy) H / H2 / H4: Dr = s^2 (D - R_ref(J, L)) p-Ps +40,330 / +40,259 / +40,163, o-Ps +40,327 / +40,257 / +40,161 ueV
+    (roznice rosna).  Inne wielkosci H4 k 1 z archiwum 929 nie byly ogladane w tym celu.
+  - 937: wielkosci blokady (J - 1, y_psi / p, Wp, Np, Nc) maleja przy polowieniu kroku ~4 razy (rzad 2), rowno po obiegu.
+KONSTRUKCJA.  Bez nowego programu: ../section-923/local923.cpp, linie P z ../section-923/runs/jobs923.py.
+  H4  p-Ps i o-Ps q 10, k 0,5 i 2, H = 0,00125 (4 biegi); k 1 przy H4 z archiwum 929 (H4_P_P_P_{pPs,oPs}_n1_L1_q10_k10).
+  K   kontrola: P_P_P_pPs_n1_L1_q10_k10 przy H -- bajtowo jak archiwum 923.
+BIEGI.  4 + 1 = 5.  Kolejnosc: H4, K.  xargs -P 3; szacunek ~3,5 h.
+DEFINICJE.  Na bieg (ana911 meas, ostatnie 20 % cykli): D = <Eev> + mu / (2 <J_tot>^2), pos = R_ref(mu, M, C, <J_tot>, <L>) - R_ref(mu, M, C, 1, 1/2).
+  Na krok: granice k -> 0 (liniowe w k 0,5 / 1 / 2): E = s^2 R0 - F_cl, P = s^2 pos0, EJ = E - P (poziom przy J = 1).  Dla X w (E, P, EJ):
+  d1 = X(H2) - X(H), d2 = X(H4) - X(H2), rzad o = log2(|d1| / |d2|) (brak, gdy d1 i d2 roznych znakow -- wtedy "niemonotoniczne").
+REGULY (osobno p-Ps i o-Ps).
+ H938b  K 1 / 1 bajtowo jak 923.  Przewidywanie: TAK.
+ H938h  0 STOP, trzymanie T w seriach H4 (2 kanaly; kryterium 911).  Przewidywanie: TAK.
+ H938p  czesc polozenia P: d1, d2 tego samego znaku i o w [1,5; 2,5] w obu kanalach.  Przewidywanie: TAK.
+ H938j (GLOWNA J)  poziom przy J = 1 EJ: d1, d2 tego samego znaku i o >= 1,5 w obu kanalach (zbiega z rzedem >= 2).  Przewidywanie: niepewne.
+ Raport bez reguly: E, P, EJ przy H / H2 / H4, d1, d2, o; ekstrapolacja Richardsona EJ i E do H -> 0 z rzedem o (gdy monotoniczne);
+  J_tot - 1, L - 1/2, R = y / p (granice k -> 0); linie bez nowych liczb.
+DECYZJA.  j TAK -> EJ zbiega szybko: 939 linie z EJ i ekstrapolacja H -> 0 (o-Ps z serii Ps; wodor -- seria k przy H4 dla Z / F=0 / F=1);
+  do autora.
+  j NIE, EJ monotoniczne o < 1,5 -> blad poziomu przy wlasnym J niskiego rzedu: 939 rozklad EJ na czesci <Eev> i mu / 2 J^2 wzgledem R_ref
+  albo dyskretyzacja pracy LW; do autora.
+  j NIE, EJ niemonotoniczne -> granica k -> 0 przy malych krokach niewiarygodna: 939 zbieznosc k -> 0 (k 0,25) przy H2 / H4; do autora.
+LIMITS.  Tylko q 10; tylko Ps (wodor przy H4 tylko k 1); granica k -> 0 liniowa z trzech punktow.
+UJAWNIENIE.  runs/jobs938.py, runs/all.sh, ana938.py pisane po tym preregu; drzewo 6fde2973.
+
+UZUPELNIENIE 1 (2026-12-08 07:58; po biegach i analizie out/ana938.txt)
+CZASY.  Prereg 06:39:00; runs/jobs938.py / all.sh 06:39:19; build 06:39:31; ana938.py 06:39:51 (po starcie biegow, przed ich wynikami; test
+  na samych archiwach, ANA_O pusty -- bez H4 k 0,5 / 2 i bez K); ALLDONE 07:57:21 (1 h 18 min, nie ~3,5 h); 5 / 5 done, 0 FAIL, puste .err,
+  0 STOP, bez OOM (journalctl -k od 06:39).
+ODSTEPSTWA.  (1) ana938.py pisany po preregu i po starcie biegow (ujawnione w preregu), testowany tylko na archiwach.  (2) Wartosci H i H2 (E,
+  P, EJ) byly znane przed preregiem (937); nowe sa tylko wartosci H4.  (3) Dopasowanie X0 + a h + b h^2 w POST HOC nie bylo w preregu.
+WERDYKTY.
+  H938b TAK (K 1 / 1 bajtowo jak 923).
+  H938h TAK (p-Ps T, o-Ps T; 0 STOP, trzymanie T we wszystkich 6 biegach H4).
+  H938p TAK: P p-Ps +1,4364 / +0,3493 / +0,1119 ueV (d1 -1,0870, d2 -0,2375, rzad 2,19); o-Ps +1,6441 / +0,5588 / +0,3218 (d1 -1,0852,
+    d2 -0,2370, rzad 2,19).
+  H938j (GLOWNA J) NIE: EJ niemonotoniczne w obu kanalach -- p-Ps +7,4703 / +8,0015 / +7,9427 ueV (d1 +0,5312, d2 -0,0588), o-Ps +7,4632 /
+    +7,9934 / +7,9346 (d1 +0,5302, d2 -0,0588).
+RAPORT (granice k -> 0, H / H2 / H4).  E p-Ps +8,9067 / +8,3508 / +8,0545 ueV (d1 -0,5558, d2 -0,2963, rzad 0,91, Richardson z o +7,716);
+  o-Ps +9,1072 / +8,5522 / +8,2564 (d1 -0,5551, d2 -0,2958, rzad 0,91, Richardson +7,919).  J_tot - 1 p-Ps +5,70e-4 / +1,44e-4 / +5,11e-5
+  (rzad 2,20; H -> 0 +2,5e-5), o-Ps +6,49e-4 / +2,24e-4 / +1,31e-4 (rzad 2,20; H -> 0 +1,05e-4); L - 1/2 rzad 2,20 w obu (H -> 0 p-Ps
+  +1,1e-5, o-Ps +9,1e-5); R = y / p +5,59 / +1,41 / +0,50 (rzad 2,20, H -> 0 +0,25) w obu.  Przy H4 s^2 pos w k nieliniowe (p-Ps k 0,5 / 1 / 2
+  +0,112 / +0,080 / +0,081 ueV).  Linie bez nowych liczb (wodor Z -2,36e-9 od Parthey 2011, F=0 / F=1 -2,55 / -2,57e-8 (929); o-Ps +3,31e-7
+  od Fee 1993 przy H4 k 1 (930)).
+POST HOC.  (a) Dopasowanie dokladne (0 stopni swobody) X(h) = X0 + a h + b h^2 do trzech krokow, w ueV (aH, bH^2 przy h = H):
+    E   p-Ps X0 +7,746, aH +1,259, bH^2 -0,098; o-Ps X0 +7,949, aH +1,255, bH^2 -0,097.
+    P   p-Ps X0 +0,079, aH -0,275, bH^2 +1,633; o-Ps X0 +0,289, aH -0,275, bH^2 +1,630.
+    EJ  p-Ps X0 +7,668, aH +1,533, bH^2 -1,730; o-Ps X0 +7,660, aH +1,531, bH^2 -1,728.
+  Blad kroku D jest pierwszego rzedu (+1,26 ueV przy H, ~+0,31 ueV przy H4) z mala czescia drugiego rzedu.  Czesci drugiego rzedu P i EJ
+  (+1,63 / -1,73) prawie sie znosza: to jedno przesuniecie J zapisane raz w polozeniu, raz w poziomie -- podzial E = P + EJ jest przy rzedzie 2
+  ksiegowy.  Niemonotonicznosc EJ wynika z czesci pierwszego i drugiego rzedu przeciwnych znakow, nie musi byc szumem granicy k -> 0.
+  (b) Czesc pierwszego rzedu siedzi w poziomie przy wlasnym J (aH +1,53), nie w polozeniu (-0,28).  Obie wielkosci blokady (J - 1, L - 1/2,
+  R) sa czysto rzedu 2,20 -- zrodlo bledu rzedu 1 nie jest w amplitudzie sily psi.  (c) Rowne w obu kanalach (roznica aH 0,003 ueV); E0 o-Ps
+  - p-Ps +0,203 ueV.  (d) Przy H4 blad kroku poziomu 1S ~0,31 ueV wobec odstepu o-Ps od Fee +1,689 ueV (930); linii nie przeliczano.
+DECYZJA (wg preregu j NIE, EJ niemonotoniczne -> 939 zbieznosc k -> 0 (k 0,25) przy H2 / H4; do autora).
+  Kandydaci 939: (1) wg preregu: k 0,25 przy H2 i H4 dla p-Ps i o-Ps -- czy granica liniowa k -> 0 jest wiarygodna (P przy H4 nieliniowe w k);
+  (2) POST HOC: zrodlo bledu rzedu 1 w D -- rozklad czesci rzedu 1 na <Eev> i mu / 2 J^2 przy H / H2 / H4 (z archiwow, bez biegow) i krok
+  H8 przy k 1 jako potwierdzenie rzedu; (3) linie z D ekstrapolowanym H -> 0 rzedem 1 (o-Ps wobec Fee 1993); (4) dyskretyzacja pracy LW.

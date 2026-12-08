@@ -144,3 +144,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 935 | test skoku MAS (MAST) zaburzony przez parabolę zdarzenia przy nierównych krokach (wodór +2 µeV); skok MAS nierozstrzygnięty; linie bez zmian |
 | (pole lokalne) | 936 | skok MAS (PEVT + MAST, czysty test) nie jest źródłem błędu pierwszego rzędu Ps (dE ×1,04 / ×1,11); linie bez zmian |
 | (pole lokalne) | 937 | błąd kroku Ps nielokalny (równo po obiegu, rząd 2 w wielkościach blokady); dE = położenie J (−1,09) + poziom przy J (+0,53 µeV); linie bez zmian |
+| (pole lokalne) | 938 | błąd kroku Ps 1S pierwszego rzędu (D rząd 0,91; +1,26 µeV przy H, ~0,31 przy H/4), w poziomie przy własnym J; położenie J rząd 2; linie bez zmian |

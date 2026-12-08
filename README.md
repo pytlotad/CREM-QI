@@ -12676,6 +12676,30 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Błąd kroku jest pierwszego rzędu — i siedzi w poziomie, nie w położeniu J (audyt 938)
+
+Audyt 937 rozłożył zmianę energii pozytonium przy połowieniu kroku na dwie części: przesunięcie J stanu blokady wzdłuż
+odniesienia Sommerfelda i zmianę poziomu przy własnym J. Z dwóch kroków nie dało się powiedzieć, jak szybko każda z nich
+znika. Teraz doszedł trzeci krok, H/4 (cztery nowe biegi przy κ 0,5 i 2, κ 1 było już w archiwum), bez żadnej zmiany
+programu; kontrolny bieg jest bajtowo jak archiwum, blokada trzyma.
+
+Energia pozytonium 1S (granica κ → 0) przy H, H/2, H/4: p-Ps +8,907 / +8,351 / +8,055 µeV, o-Ps +9,107 / +8,552 /
++8,256 µeV. Kolejne zmiany −0,556 i −0,296 — rząd 0,91, czyli pierwszy. Część położenia J zbiega czysto z rzędem 2,19
+(+1,436 / +0,349 / +0,112 µeV w p-Ps), tak jak samo J − 1, L − ½ i odczyt zegara ψ (rząd 2,20). Poziom przy J = 1 jest
+natomiast niemonotoniczny: +7,470 / +8,002 / +7,943 µeV (o-Ps +7,463 / +7,993 / +7,935) — reguła główna nie przeszła.
+
+Po fakcie przez trzy kroki da się poprowadzić dokładnie X₀ + a·h + b·h². Wychodzi prosty obraz: błąd energii jest
+pierwszego rzędu (+1,26 µeV przy H, ok. +0,31 µeV przy H/4) i prawie cały siedzi w poziomie przy własnym J. Części drugiego
+rzędu położenia (+1,63) i poziomu (−1,73) prawie się znoszą — to jedno i to samo przesunięcie J, raz zapisane po jednej,
+raz po drugiej stronie podziału. Niemonotoniczność poziomu to więc dwa rzędy o przeciwnych znakach, niekoniecznie szum.
+Ekstrapolowana energia H → 0: p-Ps +7,746, o-Ps +7,949 µeV.
+
+Dla modelu: źródło błędu pierwszego rzędu nie jest w sile pola ψ (ta zbiega z rzędem 2), tylko w tym, jak liczony jest
+poziom przy danym J. Przy H/4 błąd ten wynosi ~0,31 µeV — ok. jednej piątej odstępu linii o-Ps od pomiaru Fee (+1,69 µeV),
+więc odstępu nie tłumaczy. Następny krok (decyzja autora): wg preregu sprawdzić granicę κ → 0 przy κ 0,25; po fakcie —
+rozłożyć część pierwszego rzędu na ⟨Eev⟩ i μ/2J² (z archiwów) albo dołożyć krok H/8. Linie bez zmian (wodór Z −2,4·10⁻⁹ od
+Parthey, F −2,55·10⁻⁸; o-Ps +3,3·10⁻⁷ od Fee). Dane: `audits/data/section-938/`.
+
 #### Gdzie w obiegu powstaje błąd kroku? Nigdzie szczególnie (audyt 937)
 
 Po sześciu wykluczeniach (931–936) pytanie brzmiało: w której części orbity pozytonium powstaje różnica między krokiem H a

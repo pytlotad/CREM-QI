@@ -1,0 +1,53 @@
+AUDYT 940 -- LINIA Ps 1S-2S Z PROCEDURA GRANIC "NAJPIERW KROK h -> 0, POTEM k -> 0, POTEM q" (BEZ NOWYCH BIEGOW; ARCHIWA 923 / 929 / 930 / 939;
+SILNIK NIETKNIETY).
+PREREG 2026-12-08 12:22 (przed analiza).  Polecenie autora: "Zrobmy 2" (kandydat 2 z 939: linia o-Ps 1S-2S z procedura h -> 0, potem k -> 0;
+1S z E00, 2S z serii 930, wobec Fee 1993).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 930: linia (ana930) nu = 3/4 B + (d2 + I2) - (d1 + I1), d = s^2 R00 HA_MHZ, R00 = granica liniowa po q (10 / 30 / 100) wielkosci R0(q) =
+    granica liniowa k -> 0 wielkosci D (1S k 0,5 / 1 / 2; 2S k 2 / 4 / 8), 1S i 2S przy tym samym kroku.  o-Ps przy H4 1 233 607 624,904 MHz
+    (+3,31e-7 od Fee 1993); p-Ps 1 233 785 629,019 MHz; 2S E H / H2 / H4 p-Ps +10,545 / +10,028 / +9,899 ueV (rzad 2,01).
+  - 939: w 1S q 10 model X0 + b h^2 + c h^3 trafia cztery kroki (H .. H8) do <= 0,001 ueV; E00 (q 10, h -> 0, potem k) p-Ps +7,935, o-Ps +8,137.
+  - Szacunek kierunku (przed analiza, z liczb 930 / 939): 1S przy H4 ok. 0,12 ueV ponad granica h -> 0, 2S ok. 0,04 -> linia o-Ps ok.
+    +1,77 ueV = ok. +3,5e-7 od Fee.
+  - Archiwum 930 zawiera 1S H4 q 10 k 0,5 / 2 (P4_); biegi H4 z 938 sa z nimi bajtowo identyczne (4 / 4, sprawdzone 12:22) -- 938 powtorzyl
+    istniejace biegi (przeoczenie 938; wynik 938 bez zmian).
+DANE.  1S: H (923), H2 (929 H2_), H4 (930 P4_ i 929 H4_ q 10 k 1), H8 (939, tylko q 10).  2S: H (923), H2 (930 S2_), H4 (930 S4_).
+PROCEDURA (glowna, "M2").  Dla kazdego stanu n, kanalu, q i k: D przy H / H2 / H4 -> X0 z modelu X0 + b h^2 + c h^3 dokladnie przez trzy
+  kroki (bez czlonu liniowego).  Potem R0(q) = granica liniowa k -> 0 wielkosci X0, potem R00 = granica liniowa po q (jak ana911 lim);
+  linia jak ana930.  Warianty raportu: "R2" (X0 + b h^2 najmniejsze kwadraty przez trzy kroki); "Q4" (1S q 10 z czterech krokow
+  X0 + b h^2 + c h^3, reszta M2); "S" (930: kroki osobno).
+REGULY (p-Ps i o-Ps osobno).
+ H940r  odtworzenie: linia przy H4 (procedura 930) = 930 do 0,001 MHz w obu kanalach.  Przewidywanie: TAK.
+ H940v  walidacja M2 w 1S q 10: |X0(M2 z H, H2, H4) - X0(4 kroki)| <= 0,01 ueV w 6 / 6 (3 k x 2 kanaly).  Przewidywanie: TAK.
+ H940s  2S czysto rzedu 2: |cH^3| <= 0,3 |bH^2| w M2 dla wszystkich q, k (9 / 9 na kanal).  Przewidywanie: TAK.
+ H940L (GLOWNA L)  o-Ps (M2): |nu / nu_Fee - 1| <= 1e-7.  Przewidywanie: NIE (ok. +3,5e-7).
+ Raport bez reguly: E1S, E2S (M2) i ich przesuniecie wobec H4; linia o-Ps i p-Ps w wariantach M2 / R2 / Q4 i przy H / H2 / H4; rozrzut
+  wariantow jako niepewnosc procedury; o-Ps - p-Ps; trzy jednostki (MHz, nm, eV), odstepy w ueV.
+DECYZJA.  L TAK -> odstep o-Ps byl bledem kroku / procedury: 941 ta sama procedura dla wodoru (Z / F=0 / F=1); do autora.
+  L NIE -> odstep o-Ps od Fee fizyczny przy niepewnosci procedury: 941 rozklad linii o-Ps na skladniki (1S / 2S, nadsubtelne, QED) albo
+  wodor ta sama procedura; do autora.
+  v NIE albo s NIE -> model kroku niewystarczajacy: 941 krok H8 dla 2S i 1S q 30 / 100; do autora.
+LIMITS.  Bez nowych biegow; M2 bez stopni swobody (walidowane tylko w 1S q 10); granice k i q liniowe z trzech punktow.
+UJAWNIENIE.  ana940.py pisany po tym preregu; drzewo 6f9ba963.
+
+UZUPELNIENIE 1 (2026-12-08 12:23; po analizie out/ana940.txt)
+CZASY.  Prereg 12:22; ana940.py 12:23:07 i jedno uruchomienie (bez biegow).  114 biegow z archiwow (923, 929, 930, 939), 0 bez trzymania / STOP.
+ODSTEPSTWA.  Brak zmian regul i kodu po wyniku.  Ujawnione w preregu: przeoczenie 938 (powtorzone biegi 930, bajtowo identyczne).
+WERDYKTY (p-Ps / o-Ps osobno).
+  H940r TAK: linia przy H4 odtworzona do 0,000 MHz (p-Ps 1 233 785 629,019, o-Ps 1 233 607 624,904 MHz).
+  H940v TAK: 1S q 10 X0(M2) - X0(4 kroki) od -0,0018 do +0,0010 ueV (6 / 6).
+  H940s TAK: 2S |cH^3| / |bH^2| <= 0,29 (9 / 9 w obu kanalach; najblizej progu q 100 k 8: 0,293).
+  H940L (GLOWNA L) NIE: o-Ps (M2) 1 233 607 645,844 MHz = 243,020914 nm = 5,10179129 eV; od Fee 1993 +429,444 MHz = +3,481e-7 = +1,7760 ueV.
+RAPORT.  Poziomy (M2, granice k i q): 1S p-Ps +7,9398, o-Ps +8,1418 ueV (H4: +8,0693 / +8,2711); 2S p-Ps +9,8564, o-Ps +9,8695 (H4: +9,8991 /
+  +9,9122).  Linia p-Ps (M2, bez pomiaru) 1 233 785 649,993 MHz = 242,985853 nm = 5,10252746 eV.  Przy H4 -> M2: 1S -0,129, 2S -0,043 ueV,
+  linia o-Ps +20,94 MHz (+0,0866 ueV).  Warianty: Q4 (1S q 10 z czterech krokow) o-Ps +429,036 MHz (M2 - Q4 0,41 MHz = 0,002 ueV); R2
+  (X0 + b h^2 bez h^3) +396,790 MHz (-32,7 MHz).  o-Ps - p-Ps (M2) -178 004,149 MHz = -736,166 ueV (przy H4 -178 004,115).  2S przy H4
+  0,024 - 0,040 ueV ponad granica; 1S 0,055 - 0,119.
+POST HOC.  (a) Wariant R2 jest w 1S wykluczony przez 939 (bez czlonu h^3 nie trafia czterech krokow); niepewnosc procedury to M2 - Q4
+  (~0,4 MHz), nie rozrzut z R2.  (b) Odstep o-Ps od Fee 1993 (+429 MHz) jest ~130 razy wiekszy niz niepewnosc pomiaru (3,2 MHz) i ~1000 razy
+  wiekszy niz niepewnosc procedury; blad kroku przesuwal linie tylko o -21 MHz (przy H4).  Odstep jest fizyczny (model), nie numeryczny.
+  (c) Szacunek kierunku z preregu (+1,77 ueV) trafiony.
+DECYZJA (wg preregu L NIE -> 941 rozklad linii o-Ps na skladniki albo wodor ta sama procedura; do autora).
+  Kandydaci 941: (1) wodor Z / F=0 / F=1 ta sama procedura (h -> 0 przy stalym k, potem k, potem q) wobec Parthey 2011 -- wymaga serii krokow
+  wodoru na pelnej siatce; (2) rozklad linii o-Ps (M2) na czesci: orbitalna (1S, 2S), nadsubtelna (U1), Darwin, wobec skladnikow QED
+  (tylko druk z archiwow); (3) praca LW; (4) spin-orbita w S.

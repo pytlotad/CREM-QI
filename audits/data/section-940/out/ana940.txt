@@ -1,0 +1,74 @@
+=== dane: 114 biegow (oczekiwane 3 kroki x 2 kanaly x 2 stany x 9 + H8 6 = 114) ===
+  bez trzymania / STOP: 0
+=== H940r: odtworzenie linii 930 przy H4 (procedura 930: kroki osobno) do 0,001 MHz ===
+  pPs: 1,233,785,629.019 MHz (930 1,233,785,629.019) T
+  oPs: 1,233,607,624.904 MHz (930 1,233,607,624.904) T
+H940r: pPs T, oPs T -> TAK
+=== H940v: 1S q 10 |X0(M2 z H, H2, H4) - X0(4 kroki)| <= 0,01 ueV ===
+  pPs k05: roznica -0.0017 ueV T
+  pPs k10: roznica -0.0002 ueV T
+  pPs k20: roznica +0.0010 ueV T
+  oPs k05: roznica -0.0018 ueV T
+  oPs k10: roznica -0.0003 ueV T
+  oPs k20: roznica +0.0009 ueV T
+H940v: TAK
+=== H940s: 2S w M2 |cH^3| <= 0,3 |bH^2| (9 / 9 na kanal); raport bH^2, cH^3 [ueV] ===
+  pPs 2S q 10 k20: bH^2 +0.6333 cH^3 +0.0222 | D(H4) - X0 +0.0399 T
+  pPs 2S q 10 k40: bH^2 +0.5382 cH^3 +0.0783 | D(H4) - X0 +0.0349 T
+  pPs 2S q 10 k80: bH^2 +0.4764 cH^3 +0.1072 | D(H4) - X0 +0.0315 T
+  pPs 2S q 30 k20: bH^2 +0.6152 cH^3 +0.0178 | D(H4) - X0 +0.0387 T
+  pPs 2S q 30 k40: bH^2 +0.5246 cH^3 +0.0744 | D(H4) - X0 +0.0340 T
+  pPs 2S q 30 k80: bH^2 +0.4704 cH^3 +0.1053 | D(H4) - X0 +0.0310 T
+  pPs 2S q100 k20: bH^2 +0.5039 cH^3 +0.0209 | D(H4) - X0 +0.0318 T
+  pPs 2S q100 k40: bH^2 +0.4165 cH^3 +0.0744 | D(H4) - X0 +0.0272 T
+  pPs 2S q100 k80: bH^2 +0.3642 cH^3 +0.1066 | D(H4) - X0 +0.0244 T
+  pPs: 9 / 9
+  oPs 2S q 10 k20: bH^2 +0.6321 cH^3 +0.0229 | D(H4) - X0 +0.0399 T
+  oPs 2S q 10 k40: bH^2 +0.5379 cH^3 +0.0780 | D(H4) - X0 +0.0348 T
+  oPs 2S q 10 k80: bH^2 +0.4747 cH^3 +0.1082 | D(H4) - X0 +0.0314 T
+  oPs 2S q 30 k20: bH^2 +0.6153 cH^3 +0.0171 | D(H4) - X0 +0.0387 T
+  oPs 2S q 30 k40: bH^2 +0.5214 cH^3 +0.0768 | D(H4) - X0 +0.0338 T
+  oPs 2S q 30 k80: bH^2 +0.4679 cH^3 +0.1072 | D(H4) - X0 +0.0309 T
+  oPs 2S q100 k20: bH^2 +0.5047 cH^3 +0.0196 | D(H4) - X0 +0.0319 T
+  oPs 2S q100 k40: bH^2 +0.4145 cH^3 +0.0757 | D(H4) - X0 +0.0271 T
+  oPs 2S q100 k80: bH^2 +0.3635 cH^3 +0.1068 | D(H4) - X0 +0.0244 T
+  oPs: 9 / 9
+H940s: pPs T, oPs T -> TAK
+=== 1S w M2: bH^2, cH^3, D(H4) - X0 [ueV] ===
+  pPs 1S q 10 k05: bH^2 +2.2215 cH^3 -1.2771 | D(H4) - X0 +0.1189
+  pPs 1S q 10 k10: bH^2 +1.4252 cH^3 -0.6320 | D(H4) - X0 +0.0792
+  pPs 1S q 10 k20: bH^2 +1.0289 cH^3 -0.3088 | D(H4) - X0 +0.0595
+  pPs 1S q 30 k05: bH^2 +2.2123 cH^3 -1.2716 | D(H4) - X0 +0.1184
+  pPs 1S q 30 k10: bH^2 +1.4171 cH^3 -0.6293 | D(H4) - X0 +0.0787
+  pPs 1S q 30 k20: bH^2 +1.0299 cH^3 -0.3132 | D(H4) - X0 +0.0595
+  pPs 1S q100 k05: bH^2 +2.1371 cH^3 -1.2670 | D(H4) - X0 +0.1138
+  pPs 1S q100 k10: bH^2 +1.3495 cH^3 -0.6378 | D(H4) - X0 +0.0744
+  pPs 1S q100 k20: bH^2 +0.9523 cH^3 -0.3157 | D(H4) - X0 +0.0546
+  oPs 1S q 10 k05: bH^2 +2.2174 cH^3 -1.2742 | D(H4) - X0 +0.1187
+  oPs 1S q 10 k10: bH^2 +1.4264 cH^3 -0.6342 | D(H4) - X0 +0.0792
+  oPs 1S q 10 k20: bH^2 +1.0308 cH^3 -0.3111 | D(H4) - X0 +0.0596
+  oPs 1S q 30 k05: bH^2 +2.2074 cH^3 -1.2682 | D(H4) - X0 +0.1181
+  oPs 1S q 30 k10: bH^2 +1.4152 cH^3 -0.6288 | D(H4) - X0 +0.0786
+  oPs 1S q 30 k20: bH^2 +1.0265 cH^3 -0.3113 | D(H4) - X0 +0.0593
+  oPs 1S q100 k05: bH^2 +2.1307 cH^3 -1.2620 | D(H4) - X0 +0.1135
+  oPs 1S q100 k10: bH^2 +1.3444 cH^3 -0.6341 | D(H4) - X0 +0.0741
+  oPs 1S q100 k20: bH^2 +0.9539 cH^3 -0.3179 | D(H4) - X0 +0.0547
+=== poziomy E = s^2 R00 - F_cl [ueV] i linie: kroki H / H2 / H4 (930) i warianty M2 / R2 / Q4 ===
+  pPs H : E1S +8.9348 E2S +10.5451 ueV | 1,233,785,575.950 MHz = 242.985867 nm = 5.10252715 eV
+  pPs H2: E1S +8.3681 E2S +10.0278 ueV | 1,233,785,587.893 MHz = 242.985865 nm = 5.10252720 eV
+  pPs H4: E1S +8.0693 E2S +9.8991 ueV | 1,233,785,629.019 MHz = 242.985857 nm = 5.10252737 eV
+  pPs M2: E1S +7.9398 E2S +9.8564 ueV | 1,233,785,649.993 MHz = 242.985853 nm = 5.10252746 eV
+  pPs R2: E1S +8.0745 E2S +9.8558 ueV | 1,233,785,617.301 MHz = 242.985859 nm = 5.10252732 eV
+  pPs Q4: E1S +7.9415 E2S +9.8564 ueV | 1,233,785,649.591 MHz = 242.985853 nm = 5.10252746 eV
+  pPs: rozrzut wariantow M2 / R2 / Q4 32.692 MHz = 0.1352 ueV
+  oPs H : E1S +9.1353 E2S +10.5578 ueV | 1,233,607,572.040 MHz = 243.020929 nm = 5.10179099 eV | Fee 1993 +355.640 MHz = +2.883e-07 = +1.4708 ueV
+  oPs H2: E1S +8.5695 E2S +10.0409 ueV | 1,233,607,583.855 MHz = 243.020927 nm = 5.10179104 eV | Fee 1993 +367.455 MHz = +2.979e-07 = +1.5197 ueV
+  oPs H4: E1S +8.2711 E2S +9.9122 ueV | 1,233,607,624.904 MHz = 243.020918 nm = 5.10179120 eV | Fee 1993 +408.504 MHz = +3.311e-07 = +1.6894 ueV
+  oPs M2: E1S +8.1418 E2S +9.8695 ueV | 1,233,607,645.844 MHz = 243.020914 nm = 5.10179129 eV | Fee 1993 +429.444 MHz = +3.481e-07 = +1.7760 ueV
+  oPs R2: E1S +8.2763 E2S +9.8690 ueV | 1,233,607,613.190 MHz = 243.020921 nm = 5.10179116 eV | Fee 1993 +396.790 MHz = +3.217e-07 = +1.6410 ueV
+  oPs Q4: E1S +8.1434 E2S +9.8695 ueV | 1,233,607,645.436 MHz = 243.020914 nm = 5.10179129 eV | Fee 1993 +429.036 MHz = +3.478e-07 = +1.7743 ueV
+  oPs: rozrzut wariantow M2 / R2 / Q4 32.654 MHz = 0.1350 ueV
+  o-Ps - p-Ps H4: -178,004.115 MHz = -736.1659 ueV
+  o-Ps - p-Ps M2: -178,004.149 MHz = -736.1660 ueV
+=== H940L (GLOWNA L): o-Ps (M2) |nu / nu_Fee - 1| <= 1e-7 ===
+H940L: o-Ps +3.481e-07 -> NIE (p-Ps bez pomiaru: raport)

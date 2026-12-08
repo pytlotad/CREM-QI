@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Linia pozytonium bez błędu kroku: odstęp od pomiaru zostaje (audyt 940)
+
+Skoro błąd kroku jest drugiego rzędu (939), można go usunąć z linii 1S–2S. Kolejność granic ma znaczenie: najpierw krok
+całkowania → 0 przy każdej sztywności blokady κ i każdym q osobno, dopiero potem κ → 0 i granica po q. Nowych biegów nie
+trzeba było — wszystkie kroki H, H/2, H/4 dla 1S i 2S są w archiwach (114 biegów). Najpierw kontrole: rachunek odtwarza linię
+z 930 co do 0,001 MHz; w 1S trzy kroki dają tę samą granicę co cztery (≤ 0,002 µeV); 2S zbiega czysto z rzędem 2.
+
+Wynik: linia o-Ps 1S–2S 1 233 607 645,844 MHz = 243,020914 nm = 5,10179129 eV, czyli +429,4 MHz = +3,48·10⁻⁷ = +1,776 µeV
+od pomiaru Fee i in. (1993) — o 21 MHz dalej niż przy kroku H/4. p-Ps (bez pomiaru): 1 233 785 649,993 MHz = 242,985853 nm =
+5,10252746 eV. Niepewność samej procedury to ok. 0,4 MHz.
+
+Dla modelu: odstęp o-Ps od pomiaru jest ok. 130 razy większy niż niepewność pomiaru i ok. 1000 razy większy niż niepewność
+rachunku. Nie jest więc błędem numerycznym, tylko własnością modelu, i trzeba go wyjaśnić fizycznie. Następny krok (decyzja
+autora): rozłożyć linię o-Ps na części (1S, 2S, nadsubtelna, Darwin) i porównać ze składnikami QED albo policzyć wodór tą
+samą procedurą granic. Wodór bez zmian (Z −2,4·10⁻⁹ od Parthey, F −2,55·10⁻⁸). Uwaga: biegi H/4 z 938 powtarzały biegi z
+930 (bajtowo identyczne) — przeoczenie bez wpływu na wynik. Dane: `audits/data/section-940/`.
+
 #### Czwarty krok: błędu pierwszego rzędu nie ma (audyt 939)
 
 Od audytu 930 przyjmowaliśmy, że w blokadzie 1S pozytonium błąd kroku całkowania jest pierwszego rzędu, i przez siedem

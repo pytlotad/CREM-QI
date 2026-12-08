@@ -146,3 +146,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 937 | błąd kroku Ps nielokalny (równo po obiegu, rząd 2 w wielkościach blokady); dE = położenie J (−1,09) + poziom przy J (+0,53 µeV); linie bez zmian |
 | (pole lokalne) | 938 | błąd kroku Ps 1S pierwszego rzędu (D rząd 0,91; +1,26 µeV przy H, ~0,31 przy H/4), w poziomie przy własnym J; położenie J rząd 2; linie bez zmian |
 | (pole lokalne) | 939 | błąd kroku Ps 1S asymptotycznie drugiego rzędu (cztery kroki; rząd 1 z 930–938 przedasymptotyczny, wycofany); przy H/4 poziom 1S 0,06–0,12 µeV od granicy; linie bez zmian |
+| (pole lokalne) | 940 | linia o-Ps bez błędu kroku: +3,48·10⁻⁷ od Fee 1993 (przy H/4 +3,31·10⁻⁷); odstęp fizyczny, nie numeryczny; wodór bez zmian |

@@ -1,0 +1,74 @@
+AUDYT 942 -- ROZKLAD CZESCI c (DYNAMIKA BLOKADY Ps PRZY WLASNYM J) NA SILY: XRET, REAKCJA PROMIENIOWANIA, CZLON KANONICZNY, MIARA DARWINA
+(PROGRAM ../section-923/local923.cpp BEZ ZMIAN; LINIE P 923 Ps 1S I 2S q 10 PRZY H; SILNIK NIETKNIETY).
+PREREG 2026-12-08 12:32 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 941: rozklad c na sily w blokadzie --
+wylaczanie XRET / LL / czlonu kanonicznego / Darwina, przy H, Ps 1S i 2S).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 941: c (granice M2, k, q) 1S +7,94, 2S +9,80 ueV, jednakowo p-Ps / o-Ps; przy H (granice k, q, bez h) c 1S +7,53, 2S +10,28 ueV; dc niesie
+    odstep linii o-Ps od Fee (+449 MHz).  Wartosci przy q 10 osobno (bez granicy q) nie byly ogladane.
+  - Kod (czytany przed preregiem): XRET = zwrot wzajemnego czlonu LW 1/c^3 (sily); LL = reakcja promieniowania (sily), z SRET / SAVG (zwrot
+    jej mocy); CANON = 2 L_D w dzialaniu J (definicja J w blokadzie, nie sila); EFIX = znak czlonu Darwina w mierze energii (energy(), Eev) --
+    ruch bez zmian.  Czlon Darwina w dynamice pochodzi z pola LW magnetycznego; przelacznika na nie brak.
+  - 927 / 931 (orbita swobodna): bez XRET orbita traci energie (dryf -4,8e-5); NX / NL / NC zmienialy dE kroku.  Czy blokada trzyma bez XRET /
+    LL -- nieznane.
+KONSTRUKCJA.  Bez nowego programu: ../section-923/local923.cpp, linie P z ../section-923/runs/jobs923.py, krok H (domyslny).
+  Ramiona X (p-Ps i o-Ps; 1S q 10 k 0,5 / 1 / 2; 2S q 10 k 2 / 4 / 8):  NX XRET=0;  NL LL=0 SRET=0 SAVG=0;  NC CANON=0;  ND EFIX=0.  4 x 12 = 48.
+  Baza B: te same linie przy H z archiwum 923.  K: P_P_P_pPs_n1_L1_q10_k10 -- bajtowo jak 923.
+BIEGI.  48 + 1 = 49.  Kolejnosc: ND, NX, NL, NC (1S przed 2S), K.  xargs -P 3; szacunek 4 - 6 h.
+DEFINICJE (q 10, krok H; ueV).  Na bieg jak ana911 meas: D, pos = R_ref(J, L) - R_ref(n, 1/2).  R0 = granica liniowa k -> 0 wielkosci D, P0 = to
+  samo dla pos.  E = s^2 R0 - F_cl, a = s^2 R_ref(n, 1/2) - F_cl, b = s^2 P0, c = E - a - b.  dc(X) = c(X) - c(B); linia: dc2S - dc1S.
+REGULY (p-Ps i o-Ps osobno).
+ H942b  K 1 / 1 bajtowo jak 923.  Przewidywanie: TAK.
+ H942h  0 STOP w 48 biegach; trzymanie (kryterium 911) raportowane osobno na ramie -- ramie bez trzymania w ktorejs serii nie wchodzi do F.
+   Regula: ND trzyma 12 / 12 (ruch jak B).  Przewidywanie: TAK.
+ H942m  ND: kolumny ruchu (t, J_tot, L, dtheta-2pi) bajtowo jak B w 12 / 12 (EFIX zmienia tylko miare).  Przewidywanie: TAK.
+ H942f (GLOWNA F)  dokladnie jedno ramie X (z trzymaniem) ma |c(X)| <= 0,3 |c(B)| w 1S i 2S, w obu kanalach.  Przewidywanie: niepewne.
+ Raport bez reguly: E, a, b, c na ramie, stan, kanal; dc(X) i udzial w linii o-Ps (MHz); dla ND czlon Darwina w Eev (c(ND) - c(B)).
+DECYZJA.  f TAK -> c niesie ta sila / ten czlon: 943 rozklad tego czlonu (skalowanie ze stosunkiem mas, n); do autora.
+  f NIE, ale jedno ramie zmienia c najbardziej -> 943 to ramie przy innym kroku / stosunku mas; do autora.
+  f NIE, zadne ramie nie rusza c (|dc| <= 0,3 |c|) -> c w pozostalych silach (pole LW E / B, blokada psi / chi): 943 skalowanie ze
+  stosunkiem mas; do autora.
+LIMITS.  Tylko krok H (c przy H rozni sie od granicy h -> 0 o ~0,4 ueV), tylko q 10 (bez granicy q); ramiona bez trzymania nieczytelne.
+UJAWNIENIE.  runs/jobs942.py, runs/all.sh, ana942.py pisane po tym preregu; drzewo 417769db.
+
+UZUPELNIENIE 1 -- 2026-12-08 15:45 (po biegach i analizie).
+CZASY.  Kompilacja 12:32:34, pierwszy bieg gotowy 12:43:44, ALLDONE 15:42:56 (49 / 49, 0 FAIL, .err puste, OOM brak w journalctl -k).  Ramiona
+  skonczone: ND 13:18, NX 14:11, NL 14:54, NC 15:38, K 15:42.  Razem 3 h 10 min (szacunek preregu 4 - 6 h; szacunek w trakcie ~19:00 za wysoki).
+  ana942.py -> out/ana942.txt; post942.py (POST HOC) -> out/post942.txt.
+ODSTEPSTWA.
+  1. ana942.py napisany po preregu i po starcie biegow, przed wynikami; jego test na archiwum (ANA_O pusty) wydrukowal czesci bazy B przy q 10
+     (1S p-Ps a -0,0507 b +1,4364 c +7,5210, 2S c +10,2569; o-Ps 1S c +7,5138, 2S c +10,2469 ueV) -- przed wynikami ramion, po preregu.
+  2. BLAD PREREGU (ramie ND puste z konstrukcji): w kodzie Eev = energy() - 2 T_D przy EFIX 0 i Eev = energy() przy EFIX 1, a energy() ma
+     +T_D / -T_D -- Eev jest ten sam w obu konwencjach.  EFIX zmienia tylko kolumny E i sEc.  Zdanie preregu "c(ND) - c(B) = 2 T_D" bylo
+     falszywe; raport Darwina z ND = 0 z konstrukcji.  Eev ND vs B bajtowo 8 / 12 (reszta rozni sie na ostatnich cyfrach zaokraglenia), D
+     zgodne do 1e-4 ueV.  Wielkosc T_D odczytana POST HOC z kolumny E (ponizej).
+  3. H942h NIE wg litery: 6 STOP (NX 1S, "fall", r -> RCUT 0,1, t 54 300 - 56 360) -- regula 0 STOP w 48 postawiona bez wiedzy, ze blokada
+     bez XRET spada.  Werdykty b, m, f liczone wg preregu bez zmian.
+WERDYKTY (p-Ps i o-Ps osobno).
+ H942b  TAK (1 / 1, K bajtowo jak 923).
+ H942h  NIE: B / ND / NL / NC trzymanie 12 / 12; NX 2 / 12 (1S 0 / 6, wszystkie STOP fall; 2S k 2 i k 4 bez trzymania, k 8 trzyma) w obu kanalach.
+ H942m  TAK (12 / 12: ruch ND bajtowo jak B).
+ H942f (GLOWNA F)  NIE: zadne ramie nie zmniejsza c.  c(X) / c(B) (p-Ps | o-Ps):  ND 1,000 / 1,000 | 1,000 / 1,000;  NL 1,000 / 1,000 |
+   1,000 / 1,000 (dc 1S +0,0009 / +0,0016, 2S +0,0004 / +0,0004 ueV);  NC 1S 97,03 | 97,08, 2S 12,00 | 12,01;  NX bez trzymania (spada).
+RAPORT (q 10, krok H, ueV; p-Ps / o-Ps).
+  B   1S E +8,9067 / +9,1072 = a -0,0507 + b +1,4364 / +1,6441 + c +7,5210 / +7,5138;  2S E +10,4608 / +10,4733 = a -0,0068 + b +0,2107 / +0,2333
+      + c +10,2569 / +10,2469.
+  ND  wszystko jak B (dc 0,0000).
+  NL  dc 1S +0,0009 / +0,0016, 2S +0,0004 / +0,0004; linia dc -0,12 / -0,29 MHz.  Reakcja promieniowania (LL, SRET, SAVG) nie niesie c.
+  NC  1S E +731,25 / +731,14 (b +1,5124 / +1,7200, c +729,79 / +729,47, dc +722,27 / +721,95);  2S E +123,28 / +123,26 (c +123,06 / +123,02,
+      dc +112,81 / +112,77);  linia dc -147 367 / -147 300 MHz (-609,5 / -609,2 ueV).  b prawie bez zmian (+0,076 / +0,012).
+  NX  1S spada (J_tot - 1 -> -0,60, L - 1/2 -> -0,20, STOP fall przy r = RCUT); 2S k 2 / 4 bez trzymania (J_tot - 2 -0,50 / -0,007),
+      k 8 trzyma (D +114,65 / +114,69 wobec B +121,40 / +121,43); czesci nieczytelne.
+  Linie bez nowych liczb (krok H, tylko q 10): o-Ps 1 233 607 645,844 MHz = 243,020914 nm = 5,10179129 eV (+3,48e-7 od Fee 1993, 940);
+  wodor Z 2 466 061 407,361 MHz = 121,567313 nm = 10,19881050 eV (-2,36e-9 od Parthey 2011), F=0 / F=1 -2,55e-8 / -2,57e-8.
+POST HOC (post942.py, po wynikach).
+  - T_D z kolumny E (E(ND) - E(B) = 2 T_D w punkcie zapisu, stala faza cyklu -- nie srednia po orbicie):  1S -9 373 / -9 366, 2S -10 961 /
+    -10 954 ueV (k -> 0).  Wielkosc w punkcie zapisu ~10 meV, tysiac razy wieksza od c; jako srednia po orbicie nieznana.
+  - CANON (2 L_D w dzialaniu J) jest jedynym ramieniem z trzymaniem, ktore rusza c: bez niego c rosnie o +722 ueV (1S) i +113 ueV (2S),
+    stosunek 6,4 (n^3 = 8).  c bazy jest reszta znoszenia sie czlonu kanonicznego (~ -720 / -110 ueV) z reszta dynamiki blokady na poziomie
+    1 %; o-Ps i p-Ps zgodne do 0,3 ueV.
+  - XRET jest warunkiem istnienia blokady Ps (1S spada po ~54 000 j.a.; 927 / 931: bez XRET orbita swobodna traci energie); jego udzialu w c
+    tym ramieniem zmierzyc sie nie da.
+DECYZJA.  f NIE, jedno ramie z trzymaniem (NC) zmienia c najbardziej -> wg preregu 943: CANON przy innym kroku / stosunku mas.  Kandydaci
+  (do autora): 1. NC w wodorze (Z, F=0, F=1, k 1, H) i Ps przy H2: czy czlon kanoniczny skaluje sie jak c (Ps / wodor 60 - 130) i jak h^2;
+  2. XRET czesciowe (XRET 0,5 / 0,75 / 0,9) w Ps 1S i 2S -- c(XRET) i granica trzymania; 3. skalowanie stosunkiem mas (M2 / M1 2, 4, 16);
+  4. srednia T_D po orbicie (druk nowej kolumny; tylko druk); 5. wodor h -> 0 (procedura 940).

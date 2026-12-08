@@ -148,3 +148,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 939 | błąd kroku Ps 1S asymptotycznie drugiego rzędu (cztery kroki; rząd 1 z 930–938 przedasymptotyczny, wycofany); przy H/4 poziom 1S 0,06–0,12 µeV od granicy; linie bez zmian |
 | (pole lokalne) | 940 | linia o-Ps bez błędu kroku: +3,48·10⁻⁷ od Fee 1993 (przy H/4 +3,31·10⁻⁷); odstęp fizyczny, nie numeryczny; wodór bez zmian |
 | (pole lokalne) | 941 | odstęp linii o-Ps od Fee niesie dynamika blokady Ps przy własnym J (+1,86 µeV); cele prototypu i silnika zgodne; linie bez zmian |
+| (pole lokalne) | 942 | część c blokady Ps to 1 % reszta znoszenia się członu kanonicznego; reakcja promieniowania jej nie niesie; bez XRET blokada Ps 1S spada; linie bez zmian |

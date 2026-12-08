@@ -12676,6 +12676,28 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Część dynamiczna blokady pozytonium to mała reszta dużego znoszenia (audyt 942)
+
+Audyt 941 pokazał, że odstęp linii o-Ps od pomiaru niesie „część c”, czyli energia dynamiki blokady pozytonium przy własnym
+momencie pędu: +7,5 µeV w 1S i +10,3 µeV w 2S przy kroku H. Teraz sprawdziłem, na czym ta część stoi, wyłączając po jednym
+członie w tych samych biegach (krok H, q 10, 1S i 2S, p-Ps i o-Ps osobno; 48 biegów i kontrola):
+
+- **reakcja promieniowania** (z jej zwrotem): c zmienia się o najwyżej 0,002 µeV — nie ma z nią nic wspólnego;
+- **zwrot wzajemnego członu Liénarda–Wiecherta 1/c³ (XRET)**: bez niego blokada pozytonium 1S po prostu spada (wszystkie
+  sześć biegów kończy się upadkiem orbity), a 2S trzyma się tylko przy najsztywniejszej blokadzie. XRET jest warunkiem
+  istnienia stanu, więc jego udziału w c tak się nie zmierzy;
+- **człon kanoniczny w działaniu J** (2 L_D): bez niego c rośnie z +7,5 do +730 µeV w 1S i z +10,3 do +123 µeV w 2S,
+  jednakowo w obu kanałach;
+- **znak członu Darwina w mierze energii**: to ramię okazało się puste z konstrukcji — miara energii zdarzeń jest w obu
+  konwencjach ta sama, a przełącznik zmienia tylko kolumnę pomocniczą. To był błąd w planie audytu; jest ujawniony.
+
+Główna reguła (dokładnie jedno ramię zmniejsza c do 30 %) — NIE. Ale obraz jest wyraźny: część c to około 1 % reszty po
+znoszeniu się członu kanonicznego (~ −720 µeV w 1S, ~ −110 µeV w 2S) z resztą dynamiki blokady. Odstęp od pomiaru jest więc
+małą różnicą dwóch dużych liczb — każda drobna niedokładność członu kanonicznego dla dwóch jednakowo ciężkich ciał przechodzi
+wprost do linii. Następny krok (decyzja autora): ten sam przełącznik w wodorze i przy mniejszym kroku, żeby sprawdzić, czy
+człon kanoniczny skaluje się tak jak c. Linie bez zmian (o-Ps +3,48·10⁻⁷ od Fee; wodór Z −2,4·10⁻⁹ od Parthey).
+Dane: `audits/data/section-942/`.
+
 #### Skąd odstęp linii o-Ps: z dynamiki blokady pozytonium (audyt 941)
 
 Linia prototypu = linia silnika (z jego importami) + różnica między 2S a 1S tego, o ile dynamika prototypu przewyższa cel

@@ -1,0 +1,11 @@
+AUDYT 942 -- PROVENANCE
+Drzewo bazowe: 417769db (audyt 941).  Silnik nietkniety.  Program ../section-923/local923.cpp bez zmian (kompilacja g++ -O3 -march=native
+  -std=c++17 do katalogu roboczego; binarka nie archiwizowana).
+Biegi: 49 = ramiona ND (EFIX=0), NX (XRET=0), NL (LL=0 SRET=0 SAVG=0), NC (CANON=0) x Ps p-Ps / o-Ps x 1S q 10 k 0,5 / 1 / 2 i 2S q 10
+  k 2 / 4 / 8 przy kroku H, plus K (P_P_P_pPs_n1_L1_q10_k10, bajtowo jak 923).  Linie z ../section-923/runs/jobs923.py, przelacznik dopisany
+  na koncu linii (ostatnie przypisanie wygrywa).  runs/jobs942.py, runs/all.sh (xargs -P 3, ulimit -v 2500000 na bieg).
+  Wyniki: runs/runs942.tar.xz (out/runs/*.txt, *.err, out/runs942.log).
+Baza B: te same 12 linii przy H z ../section-923/runs/runs923_{1,2}.tar.xz.
+Pliki: prereg942.txt (2026-12-08 12:32, UZUPELNIENIE 1 15:45), ana942.py -> out/ana942.txt, post942.py (POST HOC) -> out/post942.txt
+  (meas / held / R_ref z ../section-911/ana911.py; F_cl z ../section-912/out/p912_positron_B.txt; s z p912_proton_A.txt).
+Pomiary: Fee i in., PRL 70, 1397 (1993) (o-Ps 1S-2S 1 233 607 216,4 (3,2) MHz); Parthey i in., PRL 107, 203001 (2011) (wodor bez zmian).

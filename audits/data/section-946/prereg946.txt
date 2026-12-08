@@ -1,0 +1,79 @@
+AUDYT 946 -- L5a (1): KONTAKT STANOW S JAKO FAZA ZEGARA psi W PERYCENTRUM -- DARWIN Z DYNAMIKI ZAMIAST IMPORTU 17
+(local946 = local923 + DARW; WODOR Z / F=0 / F=1 (1, 1/2) i (2, 1/2) PELNA SIATKA q 10 / 30 / 100 x k; Ps RAPORT q 10; SILNIK NIETKNIETY).
+PREREG 2026-12-08 19:55 (przed programem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy L5a"; mechanizm wybrany przez autora (pytanie
+19:5x): "Faza kontaktowa psi".
+JUZ PRZED PREREGIEM (ujawnione):
+  - Zakres (d''): L5a = kontakt stanow S w fazie, najpierw bez spinu -- Darwin z dynamiki zamiast importu 17/21; bramka: wodor 1S 175,1 GHz,
+    2S 21,9 GHz, 2S / 1S = 1/8 do 1 %.  713 - 718: drganie ladunku na orbicie klasycznej daje kontakt 0 (droga odrzucona).
+  - Rachunek (przed preregiem): Darwin z czlonem kontaktowym orbita-orbita (import 17: (1/2m1^2 + 1/2m2^2 + 1/m1m2) = 1/(2 mu^2)) to
+    mu alfa^2 / (2 n^3) Ha = omega * alfa^2 / 2, czyli stale przesuniecie dzialania dJ = alfa^2 / 2 = 1 / (2 C^2) niezalezne od n i mas.  Blokada
+    psi trzyma faze zrodla 2 pi J + (faza dodatkowa na cykl) = 2 pi n, wiec skok fazy delta = -pi / C^2 przy kazdym perycentrum daje
+    dJ = +1 / (2 C^2) = +2,66397e-5 (C 137) i dE = +mu / (2 C^2 n^3).  Cele (alfa rzeczywiste): wodor 1S 175,0932 GHz, 2S 21,8866 GHz (mu^3
+    zamiast mu: 174,90 / 21,86 -- sam Darwin elektronu); Ps alfa^2 / (4 n^3): 1S 87,594, 2S 10,949 GHz.
+  - D (miara 911) odejmuje energie Bohra przy rzeczywistym J -- przesuniecie J w niej znika; miara 946: pelna energia Ek (Eev) i J_tot.
+  - Archiwum 923 (baza, DARW 0): bramka L3 (945); wartosci Ek / J_tot bazy wodoru przy q 30 / 100 nie byly ogladane osobno.
+KONSTRUKCJA.  local946.cpp = local923.cpp + DARW (domyslnie 0): przy kazdym zdarzeniu cyklu (perycentrum, peri przy E0 >= 0,1) s.phi -=
+  DARW * pi / C^2 (faza zrodla psi; pole i sily bez innych zmian).  Naglowek "# 946 DARW x" tylko przy DARW != 0; DARW 0 -> wyjscie bajtowo
+  jak local923.  Uwaga: skok dziala w kazdym stanie (takze l >= 1) -- wybor stanow S zostaje otwarty (L4); w tym audycie tylko stany L = 1/2.
+BIEGI.  Linie 923 (krok H) + DARW=1:  wodor Z / F=0 / F=1, (1, 1/2) k 0,5 / 1 / 2 i (2, 1/2) k 2 / 4 / 8, q 10 / 30 / 100 -> 54;
+  Ps p-Ps / o-Ps tylko q 10 -> 12;  K: P_Q_H_Z_n1_L1_q10_k10 z DARW=0 -> bajtowo jak 923.  Razem 67.  Kolejnosc: wodor 1S, wodor 2S, Ps, K.
+  xargs -P 3; szacunek 3 - 4 h.
+DEFINICJE (wodor; jednostki modelu, ueV przez s^2 jak 941).  Na serie (q, stan, n): E0 = granica liniowa k -> 0 Ek, J0 = to samo dla J_tot;
+  E00, J00 = granica liniowa q -> 0.  dE = E00(DARW 1) - E00(baza 923), dJ = J00(DARW 1) - J00(baza).  Cel modelu: dE_c = mu / (2 C^2 n^3),
+  dJ_c = 1 / (2 C^2).  GHz: s^2 dE (s = 137 / alfa^-1).
+REGULY (wodor Z, F=0, F=1 osobno; Ps tylko raport, p-Ps / o-Ps osobno).
+ H946b  K 1 / 1 bajtowo jak 923.  Przewidywanie: TAK.
+ H946h  0 STOP i trzymanie (kryterium 911) w 54 / 54 biegach wodoru.  Przewidywanie: TAK.
+ H946j  dJ / dJ_c w [0,95; 1,05] w 1S i 2S.  Przewidywanie: TAK.
+ H946d (GLOWNA D)  dE / dE_c w [0,99; 1,01] w 1S i 2S oraz dE(2S) / dE(1S) w [0,99; 1,01] x 1/8.  Przewidywanie: niepewne.
+ Raport bez reguly: per q (k -> 0) dE, dJ; zmiana L, precesji P00 / dphi_S i R00 / R_ref wzgledem 923; Ps q 10 dE wobec alfa^2 / (4 n^3);
+  linia 1S-2S przy H z Darwinem z dynamiki zamiast importu: nu(923, H) - (F_eng - F_cl)(2S - 1S) + dE(2S) - dE(1S), w MHz / nm / eV wobec Parthey
+  2011 (Z do srodka, F=0 / F=1 do skladowych).
+DECYZJA.  d TAK -> kontakt S w fazie dziala: 947 import 17 wylaczony w linii (Darwin tylko z dynamiki) + wybor stanow S (l >= 1 bez kontaktu)
+  albo czesc spinowa (kontakt nadsubtelny ta sama droga, bramki L5: 1S 1 420,4 MHz, 2S 177,56 MHz); do autora.
+  d NIE, j TAK -> blokada przesuwa J, ale energia nie idzie za nim (relatywistyka / miara): 947 rozklad; do autora.
+  j NIE -> blokada nie odpowiada na faze kontaktu pelnym dJ: 947 odpowiedz blokady (k, q); do autora.
+LIMITS.  Krok H (blad kroku rzedu 2; dE jako roznica przy tym samym kroku); wspolczynnik pi / C^2 jest wejsciem (nie wynika z modelu) -- test
+  dotyczy skalowania z n (1 / n^3 z liczenia przejsc) i odpowiedzi blokady; stany l >= 1 nie badane.
+UJAWNIENIE.  local946.cpp, runs/jobs946.py, runs/all.sh, ana946.py pisane po tym preregu; drzewo 7da4e0b4.
+
+UZUPELNIENIE 1 (2026-12-09 00:37, po biegach i analizie).
+CZASY.  Kompilacja 2026-12-08 19:56:04; 67 / 67 done, 0 FAIL, .err puste, 0 STOP, journalctl -k bez OOM; ALLDONE 2026-12-09 00:35:08 (4 h 39 min,
+  powyzej szacunku 3 - 4 h).  ana946 i post946 2026-12-09 00:35 - 00:37.
+ODSTEPSTWA.
+  - Czas pytania o mechanizm w naglowku podany niedokladnie ("19:5x"); pytanie i odpowiedz autora padly przed preregiem.
+  - local946.cpp, runs/jobs946.py, runs/all.sh, ana946.py pisane po preregu (jak zapowiedziano); ana946 sprawdzony przed wynikami na pustym
+    katalogu biegow (tylko baza 923), bez ogladania biegow DARW.
+  - Przy starcie biegow poprawiono w all.sh komentarz w linii 2 (sed, bez wplywu na biegi).
+  - BLAD PREREGU (formula linii w raporcie): "nu(923) - (F_eng - F_cl)(2S - 1S) + dE(2S) - dE(1S)" odejmuje cale I = F_eng - F_cl, a I zawiera
+    oprocz importu 17 takze Lamba / odrzut (silnik: I - dE_c 1S +8 199,6 MHz, 2S +1 048,3 MHz).  Linia wg litery preregu (ana946) jest wiec
+    zla wielkoscia (+2,90e-6 od Parthey = brak Lamba, nie wynik mechanizmu).  Poprawiona podmiana tylko importu 17 -- post946.py (POST HOC).
+  - Linia bazy liczona w ana946 granicami q, k (Z -5,31e-9) rozni sie od liczby 923 (-2,36e-9) procedura granic; wynik mechanizmu = roznica
+    dynamika - import przy tej samej procedurze.
+WERDYKTY.
+  H946b  TAK (K 1 / 1 bajtowo jak 923).
+  H946h  TAK (54 / 54: 0 STOP, trzymanie T we wszystkich seriach).
+  H946j  TAK: dJ / dJ_c  Z 1S 0,99985 2S 1,00042 | F=0 0,99964 / 1,00019 | F=1 0,99964 / 1,00022.
+  H946d (GLOWNA D)  TAK: dE / dE_c  Z 1S 0,99995 2S 1,00071, 8 x 2S / 1S 1,00075 | F=0 0,99958 / 1,00042 / 1,00084 | F=1 0,99958 / 1,00045 /
+    1,00087 (wszystko do 0,1 %, regula 1 %).
+RAPORT.
+  Wodor dE (granica k, q):  Z 1S 175,0851 GHz (+724,094 ueV; cel 175,0932), 2S 21,9021 GHz (+90,580 ueV; cel 21,8866) | F=0 175,0200 /
+    21,8959 GHz | F=1 175,0196 / 21,8965 GHz.  Per q (10 / 30 / 100) dE / dE_c staly do 2e-4.
+  Ruch: L00 - 1/2 rosnie o +2,67e-5 (= dJ) we wszystkich kanalach i stanach; P00 / dphi_S -1,1e-4 (Z 1S 1,00120 -> 1,00109); R00 / R_ref
+    -1e-4 - -1,5e-4.  Bramka L3 nadal spelniona.
+  Ps q 10 (tylko raport):  p-Ps 1S 86,914 GHz (+359,447 ueV) 0,99223, 2S 10,8865 GHz (+45,023 ueV) 0,99426 | o-Ps 1S 86,8665 GHz
+    (+359,251 ueV) 0,99169, 2S 10,8801 GHz (+44,997 ueV) 0,99369 (cel alfa^2 / (4 n^3) 87,594 / 10,949 GHz); dJ / dJ_c 0,993 - 0,995.
+  Linia wg litery preregu (zla wielkosc, patrz ODSTEPSTWA): Z +7 161,7 MHz = +2,90e-6 od Parthey 2011; F=0 / F=1 tak samo.
+POST HOC (post946.py; podmiana tylko importu 17: nu = nu(923) + (dE - dE_c)(2S) - (dE - dE_c)(1S)).
+  Z :  dE - dE_c 1S -8,050 MHz (-0,0333 ueV), 2S +15,463 MHz (+0,0639 ueV); linia 2 466 061 423,602 MHz = 121,567312 nm = 10,19881057 eV;
+       od Parthey 2011 (srodek) +10,415 MHz = +4,22e-9 = +0,043 ueV (import: -13,098 MHz = -5,31e-9).
+  F=0: 1S -73,195 MHz (-0,3027 ueV), 2S +9,260 MHz; linia 2 466 062 358,084 MHz = 121,567266 nm = 10,19881443 eV; od skladowej F=0
+       +12,760 MHz = +5,17e-9 = +0,053 ueV (import -2,83e-8).
+  F=1: 1S -73,614 MHz (-0,3044 ueV), 2S +9,849 MHz; linia 2 466 061 115,613 MHz = 121,567327 nm = 10,19880929 eV; od skladowej F=1
+       +13,138 MHz = +5,33e-9 = +0,054 ueV (import -2,85e-8).
+  Odczyt: (i) skok fazy przechodzi w dzialanie orbitalne L (dL = dJ), nie w osobny stopien swobody; (ii) w F=0 / F=1 1S kontakt jest o 4e-4
+    mniejszy niz w Z (ok. -65 MHz, ten sam w obu F -- nie zalezy od znaku spinu); (iii) Ps 0,992 - 0,994: blokada Ps odpowiada na skok o
+    ~0,7 % slabiej niz wodor (ten sam kierunek co reszta c z 941 - 943); (iv) Darwin z dynamiki nie psuje linii: wszystkie kanaly 4 - 5e-9.
+DECYZJA (do autora).  d TAK -> L5a (kontakt bez spinu) spelnione.  Kandydaci 947: (1) wybor stanow S (kryterium klasyczne: L = 1/2 lub
+  perycentrum w skali 1 / C) i test (2, 3/2) bez kontaktu -- warunek przed L4; (2) kontakt nadsubtelny ta sama droga (bramki L5: 1S
+  1 420,4 MHz, 2S 177,56 MHz, F=0 / F=1); (3) import 17 wylaczony w silniku dla stanow S (Darwin tylko z dynamiki) -- formalne odpiecie.

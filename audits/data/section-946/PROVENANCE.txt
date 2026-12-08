@@ -1,0 +1,11 @@
+AUDYT 946 -- PROVENANCE (L5a: KONTAKT STANOW S JAKO FAZA ZEGARA psi W PERYCENTRUM)
+Drzewo bazowe: 7da4e0b4 (audyt 945, L3 zamkniete).  Silnik nietkniety.
+Program: local946.cpp = ../section-923/local923.cpp + DARW (domyslnie 0; przy kazdym zdarzeniu perycentrum s.phi -= DARW pi / C^2; DARW 0 ->
+  wyjscie bajtowo jak local923, sprawdzone biegiem K).  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh).
+Biegi: runs/jobs946.py (67: wodor Z / F=0 / F=1 (1, 1/2) k 0,5 / 1 / 2, (2, 1/2) k 2 / 4 / 8, q 10 / 30 / 100, DARW 1 -> 54; Ps p-Ps / o-Ps
+  q 10 DARW 1 -> 12; K Z 1S q 10 k 1 DARW 0); runs/all.sh -> out/runs946.log; wyniki w runs/runs946_{1,2}.tar.xz (1: stany n 1, 2: n 2 + K + log).
+Baza: ../section-923/runs/runs923_{1,2}.tar.xz (DARW 0, krok H).
+Pliki: prereg946.txt (2026-12-08 19:55, UZUPELNIENIE 1 2026-12-09 00:37), ana946.py -> out/ana946.txt (meas / serq z ../section-911/ana911.py),
+  post946.py (POST HOC, poprawiona podmiana linii) -> out/post946.txt (F_cl, F_eng z ../section-912/out/p912_proton_{A,B}.txt).
+Pomiary: Parthey i in., PRL 107, 203001 (2011) (wodor 1S-2S, srodek nadsubtelnej i skladowe F=0 / F=1); Fee i in., PRL 70, 1397 (1993) (o-Ps,
+  linia bez zmian).

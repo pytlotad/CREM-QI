@@ -12676,6 +12676,37 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### L5a: poprawka Darwina z dynamiki (audyt 946)
+
+Poprawka Darwina to przesunięcie stanów S, które w mechanice kwantowej bierze się z tego, że elektron w stanie S ma niezerową
+gęstość w samym jądrze (|ψ(0)|² ∝ 1/n³). Dotąd prototyp tę poprawkę importował z silnika. Pierwszy krok etapu L5a miał sprawdzić,
+czy da się ją dostać z dynamiki.
+
+Pomysł jest prosty. Darwin (razem z drobnym członem kontaktowym dwóch ciał) to dokładnie ω·α²/2, czyli stałe przesunięcie
+działania J o α²/2, takie samo w każdym stanie i dla każdych mas. Zegar ψ trzyma J przez fazę: 2πJ plus faza dodatkowa na obieg
+musi dać 2πn. Wystarczy więc przy każdym przejściu przez perycentrum (najbliższe podejście do jądra — klasyczny odpowiednik
+„kontaktu”) cofnąć fazę ψ o π/C². Blokada sama przesunie J o 1/(2C²), a energia przesunie się o ω razy tyle. Zależność 1/n³
+nie jest wpisana: wychodzi z tego, że perycentrum jest jedno na obieg, a częstość obiegu maleje jak 1/n³.
+
+Wynik (wodór, granica κ → 0 i q → 0, Z / F=0 / F=1):
+
+- **1S:** 175,085 / 175,020 / 175,020 GHz wobec 175,093 GHz (0,9996–1,0000 celu);
+- **2S:** 21,902 / 21,896 / 21,897 GHz wobec 21,887 GHz (1,0004–1,0007 celu);
+- **stosunek 2S/1S** razy 8: 1,0008–1,0009 (cel 1).
+
+Główna reguła (1 %) przeszła z zapasem — zgodność jest do 0,1 %. Ruch prawie się nie zmienia: przesunięcie J trafia w moment
+orbitalny L, a precesja i względna część energii ruszają się o ok. 10⁻⁴. Bramka L3 zostaje spełniona. Pozytonium z tym samym
+skokiem fazy dostaje 0,992–0,994 swojej wartości (p-Ps i o-Ps), czyli ok. 0,7 % mniej niż wodór.
+
+Linia 1S–2S: w preregu wpisałem złą formułę (usuwała z linii także przesunięcie Lamba). Po poprawieniu, z Darwinem z dynamiki
+zamiast importu, linia wodoru różni się od pomiaru Parthey 2011 o +4,2·10⁻⁹ (Z), +5,2 i +5,3·10⁻⁹ (F=0, F=1) — tyle samo co z
+importem, tylko z drugiej strony.
+
+Co to daje: poprawka Darwina stanów S przestaje być importem i staje się fazą w dynamice. Zostają dwa wejścia/otwarte pytania:
+współczynnik π/C² (geometrycznie pole koła o promieniu długości Comptona) jest wpisany, a nie wyprowadzony; i skok działa w każdym
+stanie, także w stanach P, które w kwantach kontaktu nie mają. Zanim przejdziemy do L4 (struktura subtelna), prototyp musi
+umieć odróżnić stan S od reszty.
+
 #### Etap L3 zamknięty (audyt 945; 944 przerwany)
 
 Od audytu 913 etap L3 — relatywistyka dla kwantowanych stanów (n, L) — był „domykany” przez ponad 30 audytów. Ostatnie z nich

@@ -1,0 +1,45 @@
+AUDYT 944 -- WODOR h -> 0 Z CZLONEM KANONICZNYM I BEZ NIEGO: CZY RESZTA c0 = c - e |K| JEST BLEDEM KROKU
+(PROGRAM ../section-923/local923.cpp BEZ ZMIAN; LINIE 923 q 10; SILNIK NIETKNIETY).
+PREREG 2026-12-08 19:06 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 943: wodor h -> 0 (H2 / H4) z CANON = 0,
+zeby oddzielic c0 od bledu kroku).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 943 (q 10, krok H): wodor Z / F=0 / F=1 c 1S +0,1146 / +0,1104 / +0,1113, 2S +0,0727 / +0,0819 / +0,0808; K 1S -3,149 / -3,154 / -3,153,
+    2S -0,491 / -0,485 / -0,487 ueV.  Ps: K H 1S -722,27 / -721,95, 2S -112,81 / -112,77; H2 1S -723,92 / -723,60, 2S -113,04 / -113,01;
+    c / K Ps H 1S -0,0104, 2S -0,0909; H2 1S -0,0111, 2S -0,0876.  Post hoc: c = e |K| + c0, e 0,0103 / 0,0906, c0 +0,080 / +0,034 ueV.
+  - 940: blad kroku rzedu 2; X0 + b h^2 + c h^3 przez H / H2 / H4.  Wodor 1S q 10 przy H2 (k 0,5 / 1 / 2) i H4 (k 1) w archiwum 929;
+    ich czesci c nie byly ogladane.  Ps przy H4 q 10: 1S 930 (P4_ k 0,5 / 2) + 929 (H4_ k 1), 2S 930 (S4_); czesci c Ps przy H4 q 10 osobno
+    nie byly ogladane (940 / 941 liczyly granice M2 z nich).
+KONSTRUKCJA.  Bez nowego programu.  Wodor Z (P_Q_H_Z), F=0 (P_F_H_F0), F=1 (P_F_H_F1), q 10; 1S k 0,5 / 1 / 2, 2S k 2 / 4 / 8.
+  Baza (CANON 1) brakujaca: 1S H4 k 0,5 / 2 (6, prefiks B4_), 2S H2 (9, B2_), 2S H4 (9, B4_).  Z archiwum: H (923), 1S H2 (929 H2_),
+  1S H4 k 1 (929 H4_).
+  CANON 0: 1S i 2S przy H2 (18, N2_) i H4 (18, N4_).  Przy H z archiwum 943 (HN_).
+  K: K_P_Q_H_Z_n1_L1_q10_k10 przy H4 -- bajtowo jak 929 H4_.
+BIEGI.  24 + 36 + 1 = 61.  Kolejnosc: 1S (H2 przed H4), potem 2S; K na koncu.  xargs -P 3; szacunek 12 - 14 h.
+DEFINICJE (q 10; ueV).  Na bieg i krok jak 943: c = E - a - b (granice liniowe k -> 0), K = -(c(CANON 0) - c(baza)) przy tym samym kroku.
+  h -> 0: X0 z X(h) = X0 + b h^2 + c h^3 przez H / H2 / H4 (dokladnie) dla c bazy i K (wodor).  Ps: c0 Ps tak samo (bazy H / H2 / H4 z
+  archiwow 923 / 929 / 930); K Ps -> 0 z H i H2: K0 = K(H2) + (K(H2) - K(H)) / 3.  e_Ps(n) = c_Ps(0) / |K_Ps(0)| (srednia p-Ps i o-Ps).
+REGULY (wodor Z, F=0, F=1 osobno).
+ H944b  K 1 / 1 bajtowo jak 929 H4_.  Przewidywanie: TAK.
+ H944h  0 STOP i trzymanie w 60 / 60.  Przewidywanie: TAK.
+ H944v  K wodoru: przyrosty d1 = K(H2) - K(H), d2 = K(H4) - K(H2) jednego znaku i |d2| / |d1| w [0,1; 0,4] (rzad ~2) w kazdym stanie i n.
+   Przewidywanie: TAK.
+ H944c (GLOWNA C)  po h -> 0: c_wodor(0) / |K_wodor(0)| w [0,7; 1,3] x e_Ps(n) w kazdym stanie, w 1S i 2S (reszta c0 jest bledem kroku;
+   c wodoru to ten sam ulamek czlonu kanonicznego co w Ps).  Przewidywanie: niepewne.
+ Raport bez reguly: c, K na krok i granice; c0 = c(0) - e_Ps |K(0)|; przesuniecie poziomu wodoru c(0) - c(H) i jego roznica 2S - 1S (MHz).
+DECYZJA.  c TAK -> c = e |K| w obu ukladach: 945 pochodzenie e (stosunek mas 2 / 4 / 16 albo 3S); do autora.
+  c NIE -> reszta c0 nie jest bledem kroku: 945 rozklad c0 (XRET czesciowe w wodorze albo srednia T_D po orbicie); do autora.
+  v NIE -> granica h -> 0 wodoru nierzetelna: 945 krok H8 albo inna procedura; do autora.
+LIMITS.  Tylko q 10 (bez granicy q); c wodoru ~0,1 ueV -- przyrosty krokowe moga byc rzedu szumu miary; e_Ps z K Ps przez dwa kroki.
+UJAWNIENIE.  runs/jobs944.py, runs/all.sh, ana944.py pisane po tym preregu; drzewo 3e14b7f0.
+
+UZUPELNIENIE 1 -- 2026-12-08 19:46 (audyt PRZERWANY decyzja autora).
+CZASY.  Kompilacja 19:07:15; gotowe 3 / 61 (N2 wodor 1S q 10 k 0,5: Z 19:39:19, F=0 19:40:10, F=1 19:40:14); 3 biegi N2 1S k 1 przerwane w toku
+  (Z / F=0 / F=1, 1953 / 1657 / 1611 linii danych); zatrzymanie ~19:45 (zadanie w tle zatrzymane, procesy local923 sprawdzone -- brak).
+  0 FAIL, OOM brak.
+POWOD.  Polecenie autora: "przerwijmy 944 i zamknijmy L3" -- po dyskusji: od 913 L3 domykane ponad 30 audytami, bramka L3 (wodor bez spinu)
+  spelniona z zapasem, a sciganie reszty c (czlon kanoniczny Darwina-Breita dwoch cial, 942 - 943) nalezy do L5a / L6, ktore te konstrukcje
+  przebuduja.
+ODSTEPSTWA.  ana944.py napisany po starcie biegow; jego test na archiwach pokazal e_Ps (1S 0,01095, 2S 0,08654; z archiwow 923 / 929 / 930 /
+  942 / 943, Ps); wartosci wodoru ukryte.  Wynikow biegow 944 nie analizowano (ana944 nie uruchomiony na out/runs).
+WERDYKTY.  Brak (b, h, v, c nie rozstrzygniete).
+DECYZJA.  Zamkniecie L3 (audyt 945, bez biegow); potem L5a wg decyzji (d'').

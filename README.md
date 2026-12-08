@@ -12676,6 +12676,26 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Człon kanoniczny w wodorze skaluje się dokładnie jak wzór; część c prawie (audyt 943)
+
+W 942 wyszło, że część c (energia dynamiki blokady przy własnym J) to ok. 1 % reszta znoszenia się członu kanonicznego
+z resztą dynamiki pozytonium. Teraz ten sam przełącznik (bez członu kanonicznego) puściłem w wodorze — Z, F=0 i F=1, 1S i 2S —
+oraz w pozytonium przy dwa razy mniejszym kroku (31 biegów, wszystkie trzymają, kontrola bajtowo zgodna).
+
+- **Krok:** udział członu kanonicznego w Ps zmienia się przy kroku H/2 tylko o 0,2 % (1S −722 → −724 µeV, 2S −112,8 →
+  −113,0 µeV). To wielkość fizyczna, nie artefakt całkowania; drobna zmiana c z krokiem (+0,5 / −0,35 µeV) ma inne źródło.
+- **Wodór:** udział kanoniczny to −3,15 µeV w 1S i −0,49 µeV w 2S, jednakowo w Z, F=0 i F=1. Względem pozytonium to dokładnie
+  8·(m/M) — do 0,2 %. Tak każe wzór: iloczyn prędkości obu ciał jest w wodorze 4·m/M razy mniejszy niż w pozytonium (proton
+  prawie stoi), a skala energii (masa zredukowana) jest dwa razy większa. Stosunek 1S / 2S (~6,4) jest w obu układach ten sam.
+- **Część c:** w wodorze to +0,11 µeV (1S) i +0,08 µeV (2S). Główna reguła — c maleje od Ps do wodoru tak samo jak człon
+  kanoniczny (z dokładnością 3 ×) — przeszła w 2S, ale **nie w 1S**: tam człon kanoniczny maleje ok. 3,4 razy silniej niż c.
+
+Wniosek: c składa się z części proporcjonalnej do członu kanonicznego (ok. 1 % w 1S i 9 % w 2S — to ona niesie ~99 % c
+w pozytonium i odstęp linii o-Ps od pomiaru) oraz z małej reszty ~0,03–0,08 µeV, która w wodorze jest tego samego rzędu co
+błąd kroku. Następny krok (decyzja autora): wodór przy mniejszych krokach, żeby rozdzielić tę resztę od błędu kroku, albo
+skalowanie stosunkiem mas, żeby sprawdzić, czy ułamek ε jest stały. Linie bez zmian (o-Ps +3,48·10⁻⁷ od Fee; wodór Z
+−2,4·10⁻⁹ od Parthey). Dane: `audits/data/section-943/`.
+
 #### Część dynamiczna blokady pozytonium to mała reszta dużego znoszenia (audyt 942)
 
 Audyt 941 pokazał, że odstęp linii o-Ps od pomiaru niesie „część c”, czyli energia dynamiki blokady pozytonium przy własnym

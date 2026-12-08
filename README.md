@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Skąd odstęp linii o-Ps: z dynamiki blokady pozytonium (audyt 941)
+
+Linia prototypu = linia silnika (z jego importami) + różnica między 2S a 1S tego, o ile dynamika prototypu przewyższa cel
+klasyczny silnika. Tę nadwyżkę da się rozłożyć bez nowych biegów na trzy części: czy cel prototypu (energia Sommerfelda
+R_ref) jest tym samym co cel silnika; o ile stan blokady jest przesunięty w J i L; i reszta — energia dynamiki przy własnym
+J i L.
+
+Wynik: odstęp o-Ps od pomiaru Fee, +429,4 MHz, to: reszta silnika +11,7 MHz, cel +10,6 MHz, położenie −42,3 MHz i dynamika
+przy własnym J **+449,4 MHz (+1,86 µeV)**. Dla p-Ps ta ostatnia część jest taka sama (+449,8 MHz). Cele prototypu i silnika
+zgadzają się do 0,05 µeV, więc to nie kwestia definicji. Część dynamiczna wynosi +7,94 µeV w 1S i +9,80 µeV w 2S, jednakowo
+w obu kanałach; różnica p-Ps / o-Ps siedzi tylko w położeniu blokady. W wodorze ta sama część jest 60–130 razy mniejsza.
+
+Dla modelu: odstęp jest własnością dynamiki pozytonium — dwóch jednakowo ciężkich ciał w blokadzie. Rośnie z n (2S > 1S),
+więc nie wygląda na człon kontaktowy. Następny krok (decyzja autora): rozłożyć tę część na siły (zwrot XRET, reakcja
+promieniowania, człon kanoniczny, Darwin) albo zmierzyć, jak maleje przy przejściu od mas równych do wodoru. Linie bez zmian
+(o-Ps +3,48·10⁻⁷ od Fee; wodór Z −2,4·10⁻⁹ od Parthey). Dane: `audits/data/section-941/`.
+
 #### Linia pozytonium bez błędu kroku: odstęp od pomiaru zostaje (audyt 940)
 
 Skoro błąd kroku jest drugiego rzędu (939), można go usunąć z linii 1S–2S. Kolejność granic ma znaczenie: najpierw krok

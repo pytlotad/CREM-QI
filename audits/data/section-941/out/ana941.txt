@@ -1,0 +1,37 @@
+=== dane: Ps 108 biegow (oczekiwane 108), wodor przy H 54 (oczekiwane 54) ===
+  bez trzymania / STOP: 0
+=== H941r: odtworzenie 940 (E M2, linia o-Ps) ===
+  pPs 1S: E +7.9398 (940 +7.9398)
+  pPs 2S: E +9.8564 (940 +9.8564)
+  oPs 1S: E +8.1418 (940 +8.1418)
+  oPs 2S: E +9.8695 (940 +9.8695)
+  linia o-Ps 1,233,607,645.844 MHz (940 1,233,607,645.844); p-Ps 1,233,785,649.993 MHz
+H941r: TAK
+=== H941e: linia silnika z p912 (o-Ps 1 233 607 228,081 MHz do 0,01 MHz) ===
+  pPs: 1,233,785,186.573 MHz = 242.985944 nm = 5.10252554 eV
+  oPs: 1,233,607,228.081 MHz = 243.020997 nm = 5.10178956 eV | Fee 1993 +11.681 MHz = +9.469e-09 = +0.0483 ueV
+H941e: TAK
+=== czesci poziomow [ueV]: E = a (cel R_ref - F_cl) + b (polozenie J, L) + c (dynamika przy wlasnym J, L); R_ref(n, 1/2) i F_cl ===
+  pPs 1S: E +7.9398 = a -0.0507 + b +0.0501 + c +7.9403 | s^2 R_ref -475.5180 F_cl -475.4673
+  pPs 2S: E +9.8564 = a -0.0068 + b +0.0626 + c +9.8006 | s^2 R_ref -75.0061 F_cl -74.9993
+  oPs 1S: E +8.1418 = a -0.0507 + b +0.2602 + c +7.9322 | s^2 R_ref -475.5180 F_cl -475.4673
+  oPs 2S: E +9.8695 = a -0.0068 + b +0.0854 + c +9.7909 | s^2 R_ref -75.0061 F_cl -74.9993
+=== H941d (GLOWNA D): linia od Fee = reszta silnika + da + db + dc [MHz / ueV]; jedna czesc |dx| >= 0,7 |dE| ze znakiem dE ===
+  pPs: dE +463.420 MHz (+1.9166 ueV) = da +10.602 (+0.0438) + db +3.017 (+0.0125) + dc +449.800 (+1.8602) | czesci >= 0,7: ['c']
+  oPs: dE +417.763 MHz (+1.7277 ueV) = da +10.602 (+0.0438) + db -42.270 (-0.1748) + dc +449.430 (+1.8587) | reszta silnika +11.681 MHz; razem od Fee +429.444 MHz | czesci >= 0,7: ['c']
+H941d (GLOWNA D): TAK (c)
+=== o-Ps - p-Ps na czesc [ueV] ===
+  1S: E +0.2019 | a +0.0000 | b +0.2100 | c -0.0081
+  2S: E +0.0131 | a +0.0000 | b +0.0228 | c -0.0096
+=== RAPORT wodor przy H (granice k, q; bez granicy h) [ueV] ===
+  Z  1S: E +0.2544 = a -0.0000 + b +0.1267 + c +0.1277
+  Z  2S: E +0.2132 = a +0.0000 + b +0.1374 + c +0.0758
+  F0 1S: E +0.5226 = a -0.0000 + b +0.3968 + c +0.1259
+  F0 2S: E +0.2472 = a +0.0000 + b +0.1674 + c +0.0798
+  F1 1S: E +0.5252 = a -0.0000 + b +0.3984 + c +0.1268
+  F1 2S: E +0.2474 = a +0.0000 + b +0.1676 + c +0.0798
+=== RAPORT Ps przy H (te same granice, bez granicy h) -- dla porownania z wodorem [ueV] ===
+  pPs 1S: E +8.9348 = a -0.0507 + b +1.4526 + c +7.5328
+  pPs 2S: E +10.5451 = a -0.0068 + b +0.2749 + c +10.2770
+  oPs 1S: E +9.1353 = a -0.0507 + b +1.6602 + c +7.5257
+  oPs 2S: E +10.5578 = a -0.0068 + b +0.2975 + c +10.2671

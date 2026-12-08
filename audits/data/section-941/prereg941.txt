@@ -1,0 +1,52 @@
+AUDYT 941 -- ROZKLAD LINII o-Ps 1S-2S PROTOTYPU (940) NA CZESCI: RESZTA SILNIKA, NIEZGODNOSC CELOW, POLOZENIE BLOKADY, DYNAMIKA PRZY WLASNYM J
+(TYLKO DRUK Z ARCHIWOW; SILNIK NIETKNIETY).
+PREREG 2026-12-08 12:26 (przed analiza).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 940: rozklad linii o-Ps na czesci wobec skladnikow).
+JUZ PRZED PREREGIEM (ujawnione):
+  - Linia (912 / 930 / 940): nu = 3/4 B + [s^2 D00(2S) + I2] - [s^2 D00(1S) + I1], I = F_eng + U - F_cl (p912 tryb A: F_eng, U0 / U1; tryb B:
+    F_cl).  Rownowaznie nu = nu_sil + [E(2S) - E(1S)] (w MHz), E = s^2 R00 - F_cl, nu_sil = 3/4 B + (F_eng2 + U2) - (F_eng1 + U1).
+  - Policzone w glowie przed preregiem z p912: nu_sil o-Ps = 1 233 607 228,081 MHz (+11,68 MHz od Fee 1993, jak wiersz [W] Model.md od 724);
+    E(2S) - E(1S) o-Ps (940) +1,728 ueV = +417,76 MHz; razem +429,44 MHz.
+  - R_ref (ana911) = Sommerfeld ze zredukowana masa + mu / 2 J^2 - 1 / (8 M C^2 a^2); silnik dla Ps bez dokladnej reszty Sommerfelda
+    (810 "poza Ps", 912).  Wartosc s^2 R_ref(n, 1/2) - F_cl nie byla liczona.
+  - 938 / 939: czesc polozenia w 1S q 10 w granicy h -> 0 p-Ps ~+0,08, o-Ps ~+0,29 ueV.
+DANE.  Jak 940 (114 biegow Ps z archiwow 923 / 929 / 930 / 939); wodor (raport) tylko krok H z archiwum 923 (1S, 2S; Z / F=0 / F=1).
+DEFINICJE (na stan n, kanal; ueV).  Granice procedura 940 (M2: h -> 0 przez X0 + b h^2 + c h^3, potem liniowo k -> 0, potem liniowo q).
+  E = s^2 R00 - F_cl;  a = s^2 R_ref(n, 1/2) - F_cl (niezgodnosc celu prototypu z celem silnika; bez biegow);
+  b = s^2 [R_ref(J, L) - R_ref(n, 1/2)] (polozenie stanu blokady; ta sama procedura granic na wartosci z biegow);  c = E - a - b (dynamika
+  przy wlasnym J, L).  Linia: nu - nu_Fee = (nu_sil - nu_Fee) + da + db + dc, dx = x(2S) - x(1S) w MHz.
+REGULY.
+ H941r  odtworzenie 940: E (M2) 1S / 2S p-Ps +7,9398 / +9,8564, o-Ps +8,1418 / +9,8695 ueV do 0,0005 ueV; linia o-Ps 1 233 607 645,844 MHz do
+   0,001 MHz.  Przewidywanie: TAK.
+ H941e  nu_sil o-Ps z p912 = 1 233 607 228,081 MHz do 0,01 MHz (p-Ps raport).  Przewidywanie: TAK.
+ H941d (GLOWNA D)  jedna czesc niesie odstep: dokladnie jedna z da, db, dc ma |dx| >= 0,7 |dE| i znak dE -- ta sama w p-Ps i o-Ps.
+   Przewidywanie: niepewne.
+ Raport bez reguly: a, b, c dla 1S i 2S w obu kanalach; o-Ps - p-Ps na czesc; wodor przy H (Z / F=0 / F=1) ta sama rozbiorka (bez granicy h).
+DECYZJA.  d TAK z a -> odstep to niezgodnosc celow (R_ref prototypu wobec F_cl silnika): 942 cel prototypu = cel silnika (albo reszta
+  Sommerfelda dla Ps w silniku), linia od nowa; do autora.
+  d TAK z c -> dynamika blokady Ps: 942 rozklad c (<Eev> wzgledem R_ref przy J, czlony Darwina / LW / odrzutu); do autora.
+  d TAK z b -> polozenie blokady: 942 J i L blokady (dlaczego J != n); do autora.
+  d NIE -> odstep rozlozony na kilka czesci: 942 wg najwiekszej; do autora.
+LIMITS.  Bez biegow; podzial a / b / c jest ksiegowy (zalezy od wyboru R_ref); wodor tylko przy H.
+UJAWNIENIE.  ana941.py pisany po tym preregu; drzewo 88fa7a25.
+
+UZUPELNIENIE 1 (2026-12-08 12:28; po analizie out/ana941.txt)
+CZASY.  Prereg 12:26; ana941.py 12:27:45, jedno uruchomienie (bez biegow).  Ps 108 biegow, wodor przy H 54; 0 bez trzymania / STOP.
+ODSTEPSTWA.  Brak.  (Wodor wziety tylko przy H, jak w preregu.)
+WERDYKTY.
+  H941r TAK: E (M2) jak 940 do 0,0000 ueV; linia o-Ps 1 233 607 645,844 MHz.
+  H941e TAK: linia silnika o-Ps 1 233 607 228,081 MHz = 243,020997 nm = 5,10178956 eV, +11,681 MHz = +9,47e-9 = +0,048 ueV od Fee 1993;
+    p-Ps 1 233 785 186,573 MHz = 242,985944 nm = 5,10252554 eV.
+  H941d (GLOWNA D) TAK (c, oba kanaly): o-Ps od Fee +429,444 MHz = reszta silnika +11,681 + da +10,602 + db -42,270 + dc +449,430 MHz
+    (dE +1,7277 ueV = +0,0438 - 0,1748 + 1,8587); p-Ps dE +463,420 MHz = +10,602 + 3,017 + 449,800 (+1,9166 = +0,0438 + 0,0125 + 1,8602 ueV).
+RAPORT.  Czesci poziomow (M2) [ueV]: p-Ps 1S a -0,0507 b +0,0501 c +7,9403; 2S a -0,0068 b +0,0626 c +9,8006; o-Ps 1S a -0,0507 b +0,2602
+  c +7,9322; 2S a -0,0068 b +0,0854 c +9,7909.  o-Ps - p-Ps: 1S b +0,210 c -0,008; 2S b +0,023 c -0,010.  Wodor przy H: c 1S +0,128 / +0,126 /
+  +0,127, 2S +0,076 / +0,080 / +0,080 (Z / F=0 / F=1); b 1S +0,127 / +0,397 / +0,398.  Ps przy H: c 1S +7,53, 2S +10,28 (krok przenosi
+  czesc miedzy b i c).
+POST HOC.  (a) Cel prototypu (R_ref) i cel silnika (F_cl) roznia sie tylko o -0,05 (1S) / -0,007 (2S) ueV -- niezgodnosc celow nie jest
+  zrodlem odstepu.  (b) Odstep o-Ps od Fee to prawie w calosci dc = +1,859 ueV: dynamika blokady przy wlasnym J, L, jednakowa w p-Ps i o-Ps
+  (roznica kanalow siedzi w polozeniu b, nie w c).  (c) c jest wlasnoscia Ps: w wodorze 60-130 razy mniejsze.  (d) Skala: c 1S / 2S = 0,75 /
+  0,93 alfa^5 m c^2 (10,58 ueV) i rosnie z n -- nie zachowuje sie jak czlon kontaktowy (~1 / n^3); obserwacja skali, nie odniesienie.
+DECYZJA (wg preregu d TAK z c -> 942 rozklad c; do autora).
+  Kandydaci 942: (1) rozklad c na sily w blokadzie: wylaczanie XRET / LL / czlonu kanonicznego / Darwina w energii przy H (jak 931, ale w
+  blokadzie), Ps 1S i 2S; (2) skalowanie c ze stosunkiem mas (M2 / M1 = 1, 4, 16, 64, 1836) -- czy c to efekt dwuciałowy (odrzut);
+  (3) zaleznosc c od n (3S); (4) wodor procedura h -> 0; (5) praca LW.

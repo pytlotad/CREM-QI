@@ -152,3 +152,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 943 | człon kanoniczny skaluje się jak wzór (8 m/M Ps → wodór); część c ≈ 1 % (1S) / 9 % (2S) tego członu plus mała reszta; linie bez zmian |
 | (pole lokalne) | 945 | L3 zamknięte: energia i precesja wodoru = Sommerfeld do 0,2 % na programie local923; 944 przerwany; dalej L5a |
 | (pole lokalne) | 946 | L5a: Darwin stanów S z dynamiki (faza kontaktowa ψ w perycentrum) do 0,1 %, 1/n³ z liczenia przejść; linia 4–5·10⁻⁹ od Parthey; wybór stanów S otwarty |
+| (pole lokalne) | 947 | L5a: kontakt tylko dla stanów S (\|Lc\| < 1); 2P bez kontaktu bajtowo; L5a bez spinu domknięte |

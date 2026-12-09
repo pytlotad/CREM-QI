@@ -12676,6 +12676,30 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### L5a: tylko stany S dostają kontakt (audyt 947)
+
+Mechanizm z audytu 946 miał wadę: skok fazy działał przy każdym przejściu przez perycentrum, a każda orbita, także w stanie P, przez
+perycentrum przechodzi. W mechanice kwantowej poprawka Darwina dotyczy tylko stanów S (l = 0).
+
+Najpierw sprawdziłem pomysł „kontakt, gdy orbita podchodzi na odległość długości Comptona”. Nie działa: perycentrum stanu S leży
+ok. 0,13 promienia Bohra od jądra, stanu P ok. 1,3, a długość Comptona to 0,007 — obie orbity są daleko. Zamiast tego wziąłem
+kryterium z samej orbity: kontakt tylko wtedy, gdy średni moment pędu orbity w ostatnim obiegu jest mniejszy niż 1. W prototypie
+stany S mają L = ½ (klasycznie l = 0, orbita „radialna” z poprawką Langera), a stany P mają L = 3/2.
+
+Wynik (wodór Z / F=0 / F=1 i pozytonium p-Ps / o-Ps, stan 2P o L = 3/2):
+
+- **z wyborem** stan P nie dostaje ani jednego kontaktu — 0 na 1 193 przejścia — i daje dokładnie (bajt w bajt) ten sam bieg co bez
+  mechanizmu;
+- **stany S** z wyborem dają bajt w bajt to samo co w 946;
+- **bez wyboru** stan P przesuwa się o 21,9 GHz, tak samo jak 2S — czyli wybór jest naprawdę potrzebny;
+- **margines** duży: moment pędu stanów S nie przekracza 0,502, stanów P nie spada poniżej 1,4998, próg leży pośrodku.
+
+Rozdzielenie 2S − 2P od kontaktu to więc 21,90 GHz (90,6 µeV) — wartość poprawki Darwina 2S. Etap L5a bez spinu jest domknięty.
+
+Dwa zastrzeżenia. Moment pędu L, na którym opiera się wybór, nadal trzyma zegar χ przy wartości wpisanej z zewnątrz — etap L1
+(kwantowanie L z dynamiki) nie jest zaliczony. Gdy L1 przejdzie, wybór pójdzie za L bez zmian. Drugie: stan 2P (L = 3/2) nie ma
+na obecnym programie sprawdzonej precesji w granicy słabego pola χ — a etap L4 (struktura subtelna) będzie go potrzebował.
+
 #### L5a: poprawka Darwina z dynamiki (audyt 946)
 
 Poprawka Darwina to przesunięcie stanów S, które w mechanice kwantowej bierze się z tego, że elektron w stanie S ma niezerową

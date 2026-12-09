@@ -1,0 +1,72 @@
+AUDYT 947 -- L5a (2): WYBOR STANOW S DLA FAZY KONTAKTOWEJ psi -- KONTAKT TYLKO GDY DZIALANIE ORBITALNE CYKLU L < 1 (KLASYCZNE l = L - 1/2 = 0)
+(local947 = local946 + DSEL / LTH; wodor Z / F=0 / F=1 stan (2, 3/2) q 10 k 0,5 / 1 / 2: baza, kontakt z wyborem, kontakt bez wyboru; stany S z
+wyborem = 946 bajtowo; Ps (2, 3/2) q 10 k 1; SILNIK NIETKNIETY).
+PREREG 2026-12-09 00:55 (przed programem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 946: wybor stanow S + test
+(2, 3/2) bez kontaktu -- warunek przed L4).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 946: faza kontaktowa (s.phi -= pi / C^2 przy kazdym perycentrum) daje w stanach (n, 1/2) Darwin + kontakt orbita-orbita do 0,1 %; dziala w
+    kazdym stanie.  W QM kontakt ma tylko l = 0.
+  - Rachunek (przed preregiem): perycentrum r_p = n^2 (1 - e) / mu: (1, 1/2) 0,134, (2, 1/2) 0,127, (3, 1/2) 0,126; (2, 3/2) 1,355, (3, 3/2)
+    1,206 a.u.; lambda_C = 1 / C = 0,0073.  Kryterium "perycentrum w skali 1 / C" nie rozdziela stanow (wszystkie r_p >> lambda_C) --
+    odrzucone.  Kryterium r_p w skali a0 (prog ~0,5) jest tu rownowazne kryterium L (r_p ~ L^2 / (mu (1 + e))).  Wybrane kryterium:
+    srednie po cyklu dzialanie orbitalne Lc (kolumna L wyjscia, liczone juz w petli przed zdarzeniem) ponizej LTH = 1 (srodek miedzy 1/2 a
+    3/2), czyli klasyczne l = L - 1/2 (bez poprawki Langera) rowne 0 -- orbita klasy radialnej.
+  - L jest trzymane zegarem chi przy celu importowanym (L1 niezaliczony): wybor stanow S dziedziczy wiec import L; gdy L1 da L z dynamiki,
+    wybor pojdzie za nim bez zmian.
+  - (2, 3/2) nie bylo liczone od 916 (local923 bez tego stanu); 910 (local904): L_k / L_imp 0,9988 - 0,9999, J_tot - n ~ -1e-5 - -3e-5.
+    Linie (2, 3/2) buduje sie z linii 923 (1, 1/2) tego samego kanalu, q, k przez N0 2,00 i E0 0,6614378278 (jak 910: k 0,5 / 1 / 2).
+KONSTRUKCJA.  local947.cpp = local946.cpp + DSEL (domyslnie 0) i LTH (domyslnie 1,0): przy DARW != 0 i DSEL 1 faza kontaktowa tylko przy
+  zdarzeniu, w ktorym |Lc| < LTH (Lc ukonczonego cyklu); DSEL 0 -> jak 946.  Przy DSEL != 0 dodatkowe wiersze "# 947 ..." (naglowek, na koncu
+  liczba kontaktow i zdarzen); poza nimi wyjscie bajtowo jak local946.
+BIEGI (40).  B: (2, 3/2) wodor Z / F=0 / F=1 q 10 k 0,5 / 1 / 2, DARW 0 (9).  S: to samo + DARW 1 DSEL 1 (9).  N: to samo + DARW 1 DSEL 0 (9).
+  T: stany S z DARW 1 DSEL 1 = linie D 946: wodor Z / F=0 / F=1 (1, 1/2) q 10 k 1 i (2, 1/2) q 10 k 4, Ps p-Ps / o-Ps (1, 1/2) q 10 k 1 (8).
+  P: Ps p-Ps / o-Ps (2, 3/2) q 10 k 1, DARW 0 i DARW 1 DSEL 1 (4).  K: wodor Z (1, 1/2) q 10 k 1 DARW 0 DSEL 1 -> bajtowo jak 923 (1).
+  xargs -P 3; szacunek 2,5 - 3,5 h.
+DEFINICJE.  Porownania bajtowe po usunieciu wierszy "# 947" i "# 946".  Lc: kolumna L wierszy cykli.  dE(N) = granica liniowa k -> 0 Ek (Eev,
+  ostatnie 20 %, ana911 meas) N minus B przy q 10; dE_c(n = 2) = mu / (2 C^2 8); GHz / ueV przez s^2 jak 946.
+REGULY (wodor Z, F=0, F=1 osobno; Ps p-Ps / o-Ps osobno).
+ H947b  K 1 / 1 bajtowo jak 923.  Przewidywanie: TAK.
+ H947t  T 8 / 8 bajtowo jak odpowiednie biegi D 946; liczba kontaktow = liczba zdarzen.  Przewidywanie: TAK.
+ H947z (GLOWNA Z)  (2, 3/2) z wyborem: S 9 / 9 i P (DSEL 1) 2 / 2 -- 0 kontaktow i wyjscie bajtowo jak bieg bez kontaktu (B / P DARW 0).
+   Przewidywanie: TAK.
+ H947m  margines: w biegach S i P (2, 3/2) min Lc >= 1,25; w biegach T max |Lc| <= 0,75 (wszystkie cykle).  Przewidywanie: TAK.
+ H947n  kontrola ujemna (bez wyboru): N dE / dE_c(n = 2) w [0,99; 1,01] w Z / F=0 / F=1 -- kontakt bez wyboru przesuwa stan P jak 2S.
+   Przewidywanie: TAK.
+ H947h  0 STOP w 40 / 40.  Przewidywanie: TAK (trzymanie (2, 3/2) tylko raport).
+ Raport bez reguly: trzymanie B (2, 3/2) (J_tot, L, k -> 0); rozdzielenie 2S - 2P (L = 3/2) z kontaktu: dE(2, 1/2) (946) - dE(2, 3/2) w GHz / ueV
+  wobec Darwina 2S; linie bez zmian (946: wodor Z +4,2e-9 od Parthey 2011 po podmianie importu 17; o-Ps +3,48e-7 od Fee 1993).
+DECYZJA.  z TAK i m TAK -> wybor stanow S dziala, L5a (bez spinu) domkniete: 948 do autora -- kontakt nadsubtelny ta sama droga (L5, bramki
+  1S 1 420,4 MHz, 2S 177,56 MHz, F=0 / F=1) albo L4 (struktura subtelna, 2P3/2 - 2P1/2).
+  z TAK, m NIE -> wybor dziala, ale z malym marginesem: zanotowac jako ryzyko dla L1 / L4; dalej jak wyzej.
+  z NIE -> kontakt trafia stany P: 948 przyczyna (Lc na pierwszym zdarzeniu, odplyw L); do autora.
+LIMITS.  Tylko q 10 dla (2, 3/2) (946: dE / dE_c per q stale do 2e-4); (3, 1/2), (3, 3/2) nie liczone; prog LTH = 1 jest wejsciem (srodek
+  przedzialu L); wybor dziala na L trzymanym zegarem chi.  Darwin stanu 2P1/2 (zero w QM, ale degeneracja Diraca 2S1/2 = 2P1/2 wymaga
+  spin-orbity) sprawdzalny dopiero w L4.
+UJAWNIENIE.  local947.cpp, runs/jobs947.py, runs/all.sh, ana947.py pisane po tym preregu; drzewo 77f2cd78.
+
+UZUPELNIENIE 1 (2026-12-09 03:13, po biegach i analizie).
+CZASY.  Kompilacja 00:56:37; 40 / 40 done, 0 FAIL, .err puste, 0 STOP, journalctl -k bez OOM; ALLDONE 03:13:06 (2 h 17 min).  ana947 03:13.
+ODSTEPSTWA.
+  - local947.cpp, runs/jobs947.py, runs/all.sh, ana947.py pisane po preregu (jak zapowiedziano); ana947 sprawdzony przed wynikami na pustym
+    katalogu biegow.  Bez innych odstepstw.
+WERDYKTY.
+  H947b  TAK (K 1 / 1 bajtowo jak 923; 0 kontaktow, 0 zdarzen przy DARW 0).
+  H947t  TAK (8 / 8 bajtowo jak D 946; kontakty = zdarzenia: wodor 1S 9 543 - 9 544, 2S 1 194, Ps 1S 4 769 - 4 770).
+  H947z (GLOWNA Z)  TAK: (2, 3/2) z wyborem 0 kontaktow na 1 193 zdarzenia (wodor) / 596 (Ps), wyjscie bajtowo jak bez kontaktu -- Z, F=0,
+    F=1 9 / 9, p-Ps, o-Ps 2 / 2.
+  H947m  TAK: (2, 3/2) min Lc 1,49982 (Ps) / 1,49991 (wodor); stany S max |Lc| 0,50179 -- margines ~0,5 z obu stron progu 1.
+  H947n  TAK: bez wyboru (2, 3/2) dE / dE_c Z 1,00212 (21,9330 GHz, +90,708 ueV), F=0 0,99944 (21,8744 GHz, +90,465 ueV), F=1 0,99945
+    (21,8747 GHz, +90,466 ueV); dJ / dJ_c 0,99998 - 0,99999; dL0 = dJ.
+  H947h  TAK (0 STOP w 40 / 40).
+RAPORT.  Trzymanie B (2, 3/2) q 10 (k -> 0): J0 - 2 -1,7e-5 (Z) / -1,1e-5 (F=0, F=1), L0 - 3/2 +2,7e-5 / +3,3e-5, trzymanie T.  Precesja przy q 10
+  P0 / dphi_S 0,1726 (Z, F=0, F=1) -- przy jednym q zdominowana przez czlon chi liniowy w q (910, local904: -0,50 przy q 10, granica 0,936);
+  granicy q -> 0 dla (2, 3/2) na local923 nie liczono (bramka L3 945 obejmowala tylko (1, 1/2), (2, 1/2)).
+  Rozdzielenie 2S - 2P (L = 3/2) z kontaktu: Z 21,9021 GHz (+90,580 ueV), F=0 21,8959, F=1 21,8965 GHz (= dE (2, 1/2) 946; P dostaje 0).
+  Linie bez zmian (946 po podmianie importu 17: wodor Z +4,2e-9 od Parthey 2011, F=0 / F=1 +5,2e-9 / +5,3e-9; o-Ps +3,48e-7 od Fee 1993).
+POST HOC.  (i) Wybor stanow S dziala z zapasem: Lc w stanach S i P odbiega od 1/2 i 3/2 o <= 6e-3, prog 1 lezy 0,5 od obu.  (ii) Kontrola ujemna
+  potwierdza, ze bez wyboru kontakt przesuwa stan P dokladnie jak 2S (1/n^3, niezaleznie od L) -- wybor jest konieczny.  (iii) Ryzyko dla L4:
+  precesja (2, 3/2) na local923 nie ma sprawdzonej granicy q -> 0 (910: 0,936 Sommerfelda, N); L4 potrzebuje stanu L = 3/2.
+DECYZJA (do autora).  z TAK i m TAK -> L5a (kontakt bez spinu) domkniete.  Kandydaci 948: (1) test basenu przyciagania L (L1, diagnostyka na
+  local923: starty z L przesunietym o +-0,1 / +-0,3 i L = 1 posrodku; czy L wraca do l + 1/2 i czy libracja jest tlumiona); (2) kontakt
+  nadsubtelny ta sama droga (L5: 1S 1 420,4 MHz, 2S 177,56 MHz, F=0 / F=1); (3) granica q -> 0 dla (2, 3/2) na local923 (energia i precesja
+  wobec Sommerfelda) -- warunek wejscia do L4.

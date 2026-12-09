@@ -1,0 +1,11 @@
+AUDYT 947 -- PROVENANCE (L5a: WYBOR STANOW S DLA FAZY KONTAKTOWEJ psi)
+Drzewo bazowe: 77f2cd78 (audyt 946).  Silnik nietkniety.
+Program: local947.cpp = ../section-946/local946.cpp + DSEL / LTH (DSEL 1: faza kontaktowa tylko gdy |Lc| ukonczonego cyklu < LTH = 1; wiersze
+  "# 947" tylko przy DSEL != 0).  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh).
+Biegi: runs/jobs947.py (40: wodor (2, 3/2) Z / F=0 / F=1 q 10 k 0,5 / 1 / 2 -- B DARW 0, S DARW 1 DSEL 1, N DARW 1 DSEL 0; Ps (2, 3/2) q 10 k 1
+  P0 / P1; T = linie D 946 stanow S + DSEL 1; K = linia 923 + DSEL 1); linie (2, 3/2) z linii 923 (1, 1/2) przez N0 2,00, E0 0,6614378278.
+  runs/all.sh -> out/runs947.log; wyniki w runs/runs947.tar.xz.
+Bazy: ../section-923/runs/runs923_{1,2}.tar.xz (K), ../section-946/runs/runs946_{1,2}.tar.xz (T).
+Pliki: prereg947.txt (2026-12-09 00:55, UZUPELNIENIE 1 03:13), ana947.py -> out/ana947.txt (meas / dphiS z ../section-911/ana911.py, s z
+  ../section-912/out/p912_proton_A.txt).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993) (linie bez zmian, cytowane).

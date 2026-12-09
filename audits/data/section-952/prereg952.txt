@@ -1,0 +1,94 @@
+AUDYT 952 -- BRAMKA L1 DOSLOWNIE (KWANTOWANIE L Z DYNAMIKI) NA OBECNYM PROGRAMIE: STARTY e 0 / 0,1 / 0,5 / 0,9, MINIMALNE L BEZ SPADKU,
+ENERGIA BOHRA NIEZALEZNA OD L W MODE 0
+(program ../section-947/local947.cpp z DARW 0 = local923; wodor Z / F=0 / F=1, Ps p-Ps / o-Ps; SILNIK NIETKNIETY; bez nowej fizyki).
+PREREG 2026-12-09 16:12 (przed skryptami, analiza i biegami).  Polecenie autora: "Tak, przerwij 951 i zrobmy 952" (bramka L1 doslownie).
+BRAMKA L1 (dokument zakresu 2026-11-30): (i) z mimosrodow startowych e w [0; 0,9] blokady w dyskretnych L: rozrzut L_k < 1 % odstepu w >= 90 %
+  biegow; (ii) dyskretne wartosci to l + 1/2 (Langer) albo l + 1, zapisane w preregu jako alternatywy; (iii) stan o najmniejszym L przy n = 1
+  bez spadku na centrum przez >= 4 x czas wychwytu; (iv) energia = Bohr(n) niezaleznie od L przy kappa -> 0 (MODE 0).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 948 / 949 (q 100, local923): wychwyt do l + 1/2 ze startow n 1 L 0,4 / 0,6 (e 0,92 / 0,80) i n 2 L 0,7 / 1,0 / 1,3 / 1,7 (e 0,94 / 0,87 /
+    0,76 / 0,53) we wszystkich kanalach; najdluzszy wychwyt wodor n 2 L 1,0: 1 - 1,2e5 j.a.; tempo ~ q.  950: moment psi daje dryf L
+    (przy q 100 zrownowazony przez chi).  951 przerwany.
+  - Test przed preregiem (16:10, local947, 4 000 j.a., poza audytem): (a) wodor Z n 2 q 100 z E0 = 0 (orbita kolowa): J_r = 0, L = 2,000
+    bez zmian -- na orbicie kolowej nie ma punktow zwrotnych, tempo zegara chi (p.r^)(v.r^) = 0, chi nie dostaje fazy; wiersze cykli przy
+    E0 < 0,1 to obroty katowe.  (b) MODE=0 na linii 923 (1, 1/2) q 100 k 1 dziala: J 0,99993 -> 0,99999, E -0,49980 -> -0,49974 (Bohr
+    -mu / 2 = -0,499728), Lc 0,500 +- 1e-4.
+  - E0 w liniach = mimosrod e (PSTART 1: L startowe = n sqrt(1 - e^2)).  e 0 / 0,1 / 0,5 / 0,9 -> n 1 L 1,000 / 0,995 / 0,866 / 0,436;
+    n 2 L 2,000 / 1,990 / 1,732 / 0,872.
+ALTERNATYWY (ii), zapisane: wartosci dyskretne L_k = l + 1/2 (n 1: 1/2; n 2: 1/2, 3/2) ALBO l + 1 (n 1: 1; n 2: 1, 2).
+BIEGI (86).
+  X (bramka (i) - (iii): q 100, MODE 1, TEND 1,6e5): linie 923 (1, 1/2) k 1 i (2, 1/2) k 4 z E0 = e, e 0 / 0,1 / 0,5 / 0,9, n 1 i n 2 --
+    piec kanalow (40).
+  B (bramka (iv): MODE 0, q 100, TEND 3e4, start przy celu): (1, 1/2) k 0,5 / 1 / 2; (2, 1/2) k 2 / 4 / 8; (2, 3/2) k 2 / 4 / 8 (E0 0,6614378278)
+    -- piec kanalow (45).
+  K: linia 923 P_Q_H_Z_n1_L1_q10_k10 bajtowo jak archiwum 923 (1).
+  Kolejnosc X n 2, X n 1, B, K; xargs -P 3, ulimit -v 2500000; szacunek ~8 - 9 h.
+DEFINICJE.  L_k = srednia Lc ostatnich 20 % cykli; rozrzut = max - min Lc ostatnich 20 %.  Blokada w dyskretnym L: rozrzut < 0,01 (1 % odstepu 1)
+  i |L_k - D| < 0,01 dla D z alternatywy.  t_cap = pierwsze t, od ktorego |Lc - D| < 0,01 do konca biegu.  Energia B: srednia kolumny E
+  ostatnich 20 %, granica k -> 0 liniowo; E_B = -mu / (2 n^2), mu = M1 M2 / (M1 + M2) z naglowka.
+REGULY (kanaly osobno: wodor Z / F=0 / F=1, Ps p-Ps / o-Ps).
+ H952b  K bajtowo jak 923.  Przewidywanie: TAK.
+ H952i (GLOWNA I, bramka (i))  blokada w dyskretnym L (l + 1/2 lub l + 1) w >= 90 % biegow X kazdego kanalu (tu 8 / 8).  Przewidywanie: NIE
+   (e 0, prawdopodobnie e 0,1: orbita kolowa bez fazy chi -- test przed preregiem).
+ H952l (bramka (ii))  wszystkie blokady przy l + 1/2, zadna przy l + 1 (Langer).  Przewidywanie: TAK.
+ H952m (bramka (iii))  n 1, kazdy bieg z blokada: 0 STOP i t_k >= 4 t_cap.  Przewidywanie: TAK dla e 0,5 / 0,9; e 0 / 0,1 bez blokady.
+ H952e (bramka (iv))  MODE 0: |E(k -> 0) / E_B - 1| <= 1e-4 dla (1, 1/2), (2, 1/2), (2, 3/2) i |E(2, 1/2) - E(2, 3/2)| / |E_B(2)| <= 1e-5
+   w kazdym kanale.  Przewidywanie: TAK.
+ H952h  0 STOP w 86 / 86.  Przewidywanie: niepewne (MODE 0 i e 0,9 n 1 blisko jadra).
+ Raport bez reguly: per bieg X L_k, rozrzut, J - n, J_r, t_cap; e 0 / 0,1: czy L sie rusza (nachylenie), J_r; B: E per k, granice, L_k.
+DECYZJA.  i, l, m, e TAK -> L1 ZALICZONE (bramka doslownie); dalej L4 / L5 (do autora); dryf psi i PSIP (951) jako wejscie dla etapu z q -> 0.
+  i NIE tylko przez e 0 / 0,1 (orbita kolowa bez punktow zwrotnych), reszta TAK -> brak fazy radialnej na orbicie kolowej: do autora --
+  (a) bramka (i) z e >= e_min (zapis zmiany bramki), (b) zarodek ruchu radialnego (np. poczatkowe J_r = 1/2 jako warunek startu Maslova),
+  (c) faza chi z innego zrodla przy v_r = 0.
+  e NIE -> energia zalezy od L w MODE 0 (moment psi / chi przy kappa -> 0): PSIP 951 wraca.  m NIE -> ryzyko 872 - 874 (spadek S).
+LIMITS.  Jedno q (100), jedno H (0,005; Ps z bledem kroku 950); e 4 wartosci; TEND 1,6e5 (bieg z wychwytem po 4e4 nie spelni (iii) w X --
+  raport t_cap); B bez granicy q -> 0 (q stale 100; energia w MODE 0 przy kappa -> 0 przez k).
+UJAWNIENIE.  runs/jobs952.py, runs/all.sh, ana952.py pisane po tym preregu; program bez zmian; drzewo a7946a83.
+
+ZMIANA PLANU 1 (2026-12-09 16:20, przed wynikami -- na polecenie autora: "za dlugi przewidywany czas biegow, czy nie mozna szybciej i bardziej smart").
+  - Pierwszy start 16:13 zatrzymany 16:17 (0 / 86 gotowych; 3 biegi czesciowe X n 2 e 0 w Z / F=0 / F=1 -- ogladane tylko licznik wierszy i
+    ostatni wiersz przy kontroli tempa: L 2,000006, J_r 4e-8 przy t ~2,5e4, czyli to, co juz pokazal test przed preregiem); archiwum
+    runs/stopped/runs952_przerwane.tar.xz, nie wchodzi do analizy.
+  - Program: local952.cpp = ../section-947/local947.cpp + CAPF / CAPMIN / CAPTOL -- tylko zakonczenie biegu, dynamika bez zmian (CAPF 0 ->
+    wyjscie bajtowo jak local947, sprawdzone 16:19 na 2 000 j.a.).  Bieg konczy sie po cyklu, w ktorym t >= max(CAPF t_cap, CAPMIN),
+    t_cap = poczatek nieprzerwanego ciagu cykli z |Lc - D| < CAPTOL 0,005 (D = round(2 Lc) / 2 > 0, ten sam D) -- obejmuje obie
+    alternatywy (ii).  Wiersz "# 952 CAPSTOP t_cap D t".  Pasmo 0,005 < 0,01, wiec rozrzut koncowy <= 0,01 zgodnie z definicja blokady,
+    a t_cap analizy (pasmo 0,01) <= t_cap programu: t_k >= 4 t_cap (iii) spelnione przy CAPF 4.
+  - X: CAPF 4 dla n 1 (bramka (iii)), 1,5 dla n 2; CAPMIN 2e4; TEND 1,6e5 jako gorna granica (bez zmian).  Bieg bez blokady trwa do TEND.
+  - B: TEND 1e4 zamiast 3e4 (start przy celu; test przed preregiem: J - n 9e-6 po 4 000 j.a., E w 2e-5 od E_B -- regula 1e-4).
+  - K bez zmian (local952 z CAPF 0 = local947).
+  - xargs -P 4 zamiast 3 (4 rdzenie; bieg ~19 MB RSS; ulimit -v 2500000 na bieg bez zmian).
+  - Reguly, definicje i analiza (ana952.py) bez zmian.  Szacunek ~3 - 4 h (zalezy od biegow bez blokady przy e 0,1).
+
+UZUPELNIENIE 1 (2026-12-09 20:20, po biegach i analizie).
+CZASY.  Kompilacja 16:20:15; 86 / 86 done, 0 FAIL, .err puste, 0 STOP, journalctl -k bez OOM; ALLDONE 20:19:36 (3 h 59 min); ana952 20:19.
+ODSTEPSTWA.
+  - Pierwszy start 16:13 zatrzymany 16:17 i plan zmieniony (ZMIANA PLANU 1, przed wynikami; local952 = zakonczenie po wychwycie, P 4, B TEND 1e4).
+  - runs/jobs952.py, runs/all.sh, ana952.py pisane po preregu (jak zapowiedziano); ana952 bez poprawek po wynikach.
+  - Zastrzezenie definicji (zapowiedziane w tescie przed preregiem): orbita zamrozona e 0 (L = n, J_r = 0) i e 0,1 (L 0,995 / 1,990,
+    J_r 0,005 / 0,010) spelnia definicje "blokady l + 1" (rozrzut < 0,01, |L_k - D| < 0,01), choc nie jest wychwytem: L sie nie rusza
+    (nachylenie <= 4e-9 / j.a.), faza chi nie dziala (brak punktow zwrotnych).  Liczone doslownie wg definicji; w raporcie opisane jako zamrozenie.
+  - Szacunek czasu 3 - 4 h: faktycznie 3 h 59 min.
+WERDYKTY (kanaly: wodor Z / F=0 / F=1, Ps p-Ps / o-Ps; Z = F=0 = F=1 w X do 1e-4).
+  H952b  TAK (K bajtowo jak 923).
+  H952i (GLOWNA I)  NIE we wszystkich kanalach: wodor 5 / 8, Ps 6 / 8 (wymagane 8 / 8).  W tym zamrozenie (e 0 n 1 / n 2, e 0,1 n 1) 3 / 8
+    w kazdym kanale.  Wychwyt rzeczywisty: wodor 2 / 8 (n 1 e 0,9 -> 0,5001 t_cap 7 768; n 2 e 0,5 -> 1,4995 t_cap 1,22e5), Ps 3 / 8
+    (n 1 e 0,9 -> 0,5002 t_cap 4 670; n 2 e 0,5 -> 1,4990 t_cap 6,15e4; n 2 e 0,9 -> 1,4990 t_cap 1,15e5).  Bez blokady: n 1 e 0,5
+    (L 0,866 -> 0,858 wodor / 0,844 Ps, nachylenie -5,5e-8 / -1,5e-7), n 2 e 0,1 (1,990 -> 1,9896 / 1,9894, zamrozone bez blokady),
+    wodor n 2 e 0,9 (0,872 -> 1,137 +/- 0,12, nachylenie +2,0e-6, ku 3/2; Ps tu wychwycony).
+  H952l  NIE doslownie (3 "blokady l + 1" = zamrozenie e 0 / 0,1); kazdy wychwyt rzeczywisty (wodor 2, Ps 3) przy l + 1/2, J_r 0,4999 - 0,5008.
+  H952m  TAK (n 1 e 0,9: t_k / t_cap 4,11 - 4,12 wodor, 4,54 - 4,55 Ps, 0 STOP; zamrozone e 0 / 0,1 formalnie T).
+  H952e  NIE we wszystkich kanalach: |E(k -> 0) / E_B - 1| wodor Z 4,4e-6 / 1,27e-4 / 1,66e-5, F=0 1,03e-4 / 1,82e-4 / 2,25e-5,
+    F=1 1,04e-4 / 1,81e-4 / 2,25e-5; p-Ps 1,0e-5 / 1,65e-4 / 1,16e-5, o-Ps 1,49e-4 / 2,39e-4 / 2,06e-5 ((1, 1/2) / (2, 1/2) / (2, 3/2));
+    |E(2, 1/2) - E(2, 3/2)| / |E_B(2)| 1,11e-4 / 1,59e-4 / 1,58e-4 / 1,54e-4 / 2,18e-4 (regula 1e-5).
+  H952h  TAK (0 STOP w 86 / 86).
+RAPORT.  Bramka L1: (i) NIE, (ii) TAK dla wychwytow rzeczywistych (NIE doslownie), (iii) TAK, (iv) NIE wg reguly.  B: J - n w MODE 0
+  przy celu wodor (1, 1/2) Z -2e-6, F=0 / F=1 +5e-5, (2, 1/2) +1,1 - 2,0e-4, (2, 3/2) +2 - 3e-5; Ps do +3,2e-4; L_k (2, 1/2) 0,498 / 0,496.
+POST HOC (nie regula).  Odchylenie energii w B to blad trzymania J, nie zaleznosc od L: E / E_B(J) - 1 z E_B(J) = -mu / (2 J^2) przy
+  faktycznym J (srednia ostatnich 20 %) jest liniowe w k, a granica k -> 0 wynosi |.| <= 4,6e-6 we wszystkich 15 stanach (wodor (2, 1/2)
+  2,6 - 4,6e-6, reszta <= 7,5e-7; Ps (2, 1/2) 1,6 - 1,7e-6, reszta <= 4,6e-7); (2, 1/2) - (2, 3/2) przy tym samym J <= 4,6e-6.  Energia
+  w MODE 0 = Bohr(J) niezaleznie od L; regula (iv) mierzyla J - n (psi bez chi trzyma J do 1e-4 - 3e-4 w MODE 0), nie L.
+DECYZJA (wg preregu).  i NIE nie tylko przez e 0 / 0,1 (rowniez n 1 e 0,5 bez wychwytu w 1,6e5 i wodor n 2 e 0,9 za wolno), e NIE ->
+  wg preregu "PSIP 951 wraca"; post hoc (iv) to trzymanie J, nie L.  L1 NIE ZALICZONE doslownie.  Do autora: (a) bramka (i) z
+  e >= e_min i limitem czasu ~1/q (zapis zmiany bramki), (b) zarodek ruchu radialnego (J_r = 1/2 na starcie), (c) faza chi przy v_r = 0;
+  (iv) przepisana na E / E_B(J) lub z trzymaniem J przez chi; PSIP 951 jako wejscie.

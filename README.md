@@ -12676,6 +12676,31 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### L1: bramka sprawdzona dosłownie — orbita kołowa nie ma się czego chwycić (audyt 952)
+
+Zamiast dalej przebudowywać siłę ψ (audyt 951 przerwany), sprawdziłem bramkę etapu L1 tak, jak jest zapisana: czy z dowolnego
+mimośrodu startowego e od 0 do 0,9 moment pędu L sam staje w dyskretnej wartości, czy najniższy stan n = 1 nie spada i czy
+energia nie zależy od L. Pięć kanałów osobno: wodór Z / F=0 / F=1, pozytonium p-Ps / o-Ps.
+
+Żeby biegi nie trwały 9 godzin, program kończy bieg sam, gdy L już stoi (po czterech czasach wychwytu dla n = 1); dynamika jest
+bajt w bajt ta sama. 86 biegów zajęło 4 godziny.
+
+Co wyszło:
+
+- **gdzie L się chwyta, to zawsze na l + ½**: n = 1 z e 0,9 → ½ (wodór po 7 800 j.a., pozytonium po 4 700), n = 2 z e 0,5 → 3/2,
+  n = 2 z e 0,9 → 3/2 w pozytonium; nigdzie l + 1;
+- **stan ½ przy n = 1 nie spada** — trzyma ponad cztery czasy wychwytu;
+- **orbita kołowa (e 0) i prawie kołowa (e 0,1) w ogóle się nie rusza**: L zostaje przy n. Zegar χ dostaje fazę z punktów zwrotnych
+  orbity, a orbita kołowa ich nie ma — nie ma co go popchnąć;
+- **niektóre starty są za wolne**: n = 1 z e 0,5 dryfuje ku ½ o ~10⁻⁷ na j.a., wodór n = 2 z e 0,9 jest w połowie drogi do 3/2
+  po 160 000 j.a.;
+- **energia** w trybie bez pól opóźnionych odbiega od Bohra o do 2,4·10⁻⁴ — ale po przeliczeniu na faktyczne J (ψ trzyma J tylko
+  do ~10⁻⁴) zgadza się z Bohrem do 5·10⁻⁶ i nie zależy od L. To odkryłem po fakcie, reguła tego nie przewidziała.
+
+Werdykt dosłowny: bramka L1 **nie jest zaliczona** (punkty (i) i (iv) NIE, (iii) TAK). Mechanizm wyboru L działa i wybiera
+l + ½, ale potrzebuje ruchu radialnego. Do decyzji: dopuścić w bramce tylko e ≥ e_min, dać orbicie startowej zarodek ruchu
+radialnego (J_r = ½), albo znaleźć źródło fazy χ na orbicie kołowej. Linie widmowe bez zmian.
+
 #### L1: skąd dryf L — to siła ψ (audyt 950)
 
 Siły ψ i χ biorą się z pól: siła jest gradientem „energii prowadzenia” κ·Re[ψ e^{−iφ}]. Gradient ma część promieniową (zmienia energię

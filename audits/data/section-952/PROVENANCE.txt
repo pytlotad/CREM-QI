@@ -1,0 +1,11 @@
+AUDYT 952 -- PROVENANCE (BRAMKA L1 DOSLOWNIE: KWANTOWANIE L Z DYNAMIKI, MINIMALNE L, ENERGIA BOHRA W MODE 0)
+Drzewo bazowe: a7946a83 (audyt 951 przerwany).  Silnik nietkniety.
+Program: local952.cpp = ../section-947/local947.cpp + CAPF / CAPMIN / CAPTOL (tylko zakonczenie biegu po wychwycie; CAPF 0 -> wyjscie
+  bajtowo jak local947), DARW 0 (= local923).  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs952.py (86: X 40 = q 100 MODE 1, e 0 / 0,1 / 0,5 / 0,9, n 1 k 1 (CAPF 4) i n 2 k 4 (CAPF 1,5), CAPMIN 2e4, TEND 1,6e5,
+  piec kanalow; B 45 = MODE 0 TEND 1e4 przy celu, (1, 1/2) k 0,5 / 1 / 2, (2, 1/2) i (2, 3/2) k 2 / 4 / 8; K 1 = linia 923 Z 1S q 10 k 1).
+  runs/all.sh -> out/runs952.log; wyniki w runs/runs952.tar.xz.  Pierwszy start (16:13 - 16:17, zatrzymany, poza analiza):
+  runs/stopped/runs952_przerwane.tar.xz.
+Bazy: ../section-923/runs/jobs923.py (linie), ../section-923/runs/runs923_*.tar.xz (K).
+Pliki: prereg952.txt (2026-12-09 16:12, ZMIANA PLANU 1 16:20, UZUPELNIENIE 1 20:20), ana952.py -> out/ana952.txt (load z ../section-911/ana911.py).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993) (linie bez zmian, cytowane).

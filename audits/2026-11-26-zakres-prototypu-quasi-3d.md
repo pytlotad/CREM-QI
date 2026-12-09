@@ -156,3 +156,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 948 | L1 diagnostyka: zegar χ przyciąga L do l + ½ ze startów poza celem (30 / 30 ku celowi, wychwyt 22 / 30, tłumienie > 300 ×); dalekie starty za wolno |
 | (pole lokalne) | 949 | L1 diagnostyka: dalekie starty wychwycone przy 4 × dłuższym biegu; tempo ∝ q; dryf bez χ przy q 10 porównywalny z przyciąganiem |
 | (pole lokalne) | 950 | L1 diagnostyka: dryf L bez χ = moment siły ψ (znika przy KAPPA 0), nie znika przy celu; dalej ψ bez momentu |
+| (pole lokalne) | 952 | bramka L1 dosłownie: wychwyty tylko przy l + ½, n 1 ½ nie spada; orbita kołowa (e ≤ 0,1) stoi, część startów za wolna; energia MODE 0 = Bohr(J); L1 nie zaliczone dosłownie |

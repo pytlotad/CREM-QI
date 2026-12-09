@@ -1,0 +1,10 @@
+AUDYT 953 -- PROVENANCE (BRAMKA L1 Z ZARODKIEM RUCHU RADIALNEGO J_r >= 1/2)
+Drzewo bazowe: 438967fb (audyt 952).  Silnik nietkniety.
+Program: ../section-952/local952.cpp bez zmian (local947 + zakonczenie po wychwycie; DARW 0 = local923).  Kompilacja g++ -O3 -march=native
+  -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs953.py (61: X 60 = linie 923 (1, 1/2) k 1 i (2, 1/2) k 4, q 100 MODE 1, TEND 1,6e5, CAPF 4 / 1,5, CAPMIN 2e4, zarodek
+  L_start = (n - 1/2) sqrt(1 - e^2) przez E0 = sqrt(1 - (L_start / n)^2), e 0 / 0,1 / 0,3 / 0,5 / 0,7 / 0,9, piec kanalow; K 1 = linia 923 Z 1S
+  q 10 k 1).  runs/all.sh -> out/runs953.log; wyniki w runs/runs953.tar.xz.
+Bazy: ../section-923/runs/jobs923.py (linie), ../section-923/runs/runs923_*.tar.xz (K); ../section-952 (wynik (iv)).
+Pliki: prereg953.txt (2026-12-09 20:28, DOPISEK 20:28, UZUPELNIENIE 1 22:46), ana953.py -> out/ana953.txt (load z ../section-911/ana911.py).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993) (linie bez zmian, cytowane).

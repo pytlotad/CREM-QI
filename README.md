@@ -12676,6 +12676,27 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### L1: z zarodkiem ruchu radialnego L chwyta się wszędzie (audyt 953)
+
+W kwantowej mechanice ruch radialny nigdy nie zamiera: działanie radialne J_r = n_r + ½ jest co najmniej ½. Dlatego orbita
+idealnie kołowa (J_r = 0) nie odpowiada żadnemu stanowi — a to właśnie ona zablokowała bramkę w audycie 952. W 953 zmieniłem
+tylko warunek początkowy: dla każdego mimośrodu e startowe L wynosi (n − ½)·√(1 − e²), więc J_r ≥ ½ już na starcie. Program
+i siły bez zmian. 61 biegów, 2 h 17 min, pięć kanałów osobno (wodór Z / F=0 / F=1, pozytonium p-Ps / o-Ps).
+
+Wynik — w każdym kanale tak samo:
+
+- **11 z 12 startów kończy się blokadą L** — wymagane było 90 %, czyli 11;
+- **wszystkie przy l + ½**: n = 1 → ½; n = 2 → 3/2 albo ½. Start przy L = 1,07 (tuż obok „l + 1 = 1”) też poszedł do 3/2;
+- **przy n = 2 pojawiły się oba stany**: 2P (L = 3/2, J_r = ½) i — ze startu bardzo eliptycznego — 2S (L = ½, J_r = 3/2);
+- **stan n = 1, L = ½ nie spada** — trzyma ponad cztery czasy wychwytu;
+- **jedyny brak**: n = 1 z e 0,9 — tak bliskie przejście przy jądrze, że bieg zatrzymał próg bezpieczeństwa w pierwszej chwili
+  (przewidziałem to przed biegami);
+- czasy wychwytu: od kilkuset j.a. (start blisko celu) do 82 000 j.a. (wodór n = 2 z L = 1,07); pozytonium około 2 × szybciej.
+
+Trzy z czterech punktów bramki L1 są więc spełnione. Czwarty — energia niezależna od L — w 952 nie przeszedł według reguły, ale
+po przeliczeniu na faktyczne J energia zgadza się z Bohrem do 5·10⁻⁶. Czy to wystarcza do zamknięcia L1, decyduje autor.
+Linie widmowe bez zmian.
+
 #### L1: bramka sprawdzona dosłownie — orbita kołowa nie ma się czego chwycić (audyt 952)
 
 Zamiast dalej przebudowywać siłę ψ (audyt 951 przerwany), sprawdziłem bramkę etapu L1 tak, jak jest zapisana: czy z dowolnego

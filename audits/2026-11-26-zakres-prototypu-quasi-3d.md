@@ -157,3 +157,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 949 | L1 diagnostyka: dalekie starty wychwycone przy 4 × dłuższym biegu; tempo ∝ q; dryf bez χ przy q 10 porównywalny z przyciąganiem |
 | (pole lokalne) | 950 | L1 diagnostyka: dryf L bez χ = moment siły ψ (znika przy KAPPA 0), nie znika przy celu; dalej ψ bez momentu |
 | (pole lokalne) | 952 | bramka L1 dosłownie: wychwyty tylko przy l + ½, n 1 ½ nie spada; orbita kołowa (e ≤ 0,1) stoi, część startów za wolna; energia MODE 0 = Bohr(J); L1 nie zaliczone dosłownie |
+| (pole lokalne) | 953 | bramka L1 z zarodkiem J_r ≥ ½: blokada 11 / 12 w każdym kanale, wszystkie przy l + ½ (n 2: 2S i 2P), n 1 ½ trwa; (i)–(iii) spełnione, (iv) do autora |

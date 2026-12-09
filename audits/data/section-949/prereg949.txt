@@ -1,0 +1,73 @@
+AUDYT 949 -- L1 (DIAGNOSTYKA): SKALA CZASU WYCHWYTU L PRZEZ ZEGAR CHI -- DLUGIE BIEGI DALEKICH STARTOW I ZALEZNOSC TEMPA OD q
+(program ../section-947/local947.cpp z DARW 0 = local923; wodor Z / F=0 / F=1, Ps p-Ps / o-Ps; SILNIK NIETKNIETY; bez nowej fizyki).
+PREREG 2026-12-09 06:44 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 948: skala czasu wychwytu).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 948 (q 100, TEND 6e4): ruch ku celowi 30 / 30, wychwyt 22 / 30, libracja tlumiona > 300 x, J - n <= 6e-4.  Bez wychwytu: n 2 L_s 1,0
+    (wszystkie kanaly; wodor L_k 1,169, Ps 1,449, Ps Lc 1,5003 na koncu) i n 2 L_s 1,7 w wodorze (L_k 1,628); dryf przyspieszajacy,
+    ekstrapolacja liniowa dojscia wodor 1,0 ~8,5e4, 1,7 ~6,5e4 j.a.  Czasy dojscia |Lc - T| < 0,05 przy q 100: wodor n 1 0,4 ~13 080,
+    n 2 0,7 21 210, 1,3 22 330; Ps n 1 0,4 ~8 410, n 2 0,7 9 250, 1,3 11 360.
+  - Kontrola KAPR 0 (948): dryf liniowy do 0,035 / 6e4 (wodor n 1 0,4 +6,1e-7 / j.a., n 2 0,7 +4,3e-7, n 2 1,3 -2,5e-8; o-Ps n 2 1,3 ~-1e-7),
+    zrodlo nieustalone.  Przy q 10 oczekiwane tempo przyciagania (jesli ~ q) jest tego samego rzedu -- stad kontrola w kazdej serii.
+  - Sprawdzone przed preregiem: linie 923 q 10 / 30 / 100 roznia sie WYLACZNIE KAPR (= q KAPPA(k)); kontrola KAPR 0 jest wiec wspolna dla
+    wszystkich q.  Czas biegu 948: ~10 - 14 min na bieg przy xargs -P 3 (TEND 6e4); local947 nie ma limitu wierszy cykli.
+BIEGI (53).  Linie 923 (1, 1/2) k 1, (2, 1/2) k 4 z E0 = sqrt(1 - (L_s / n)^2), jak 948 (te same nazwy kanalow).
+  T (dlugie, q 100, TEND 2,4e5 = 4 x 948): n 2 L_s 1,0 -- Z / F=0 / F=1 / p-Ps / o-Ps; n 2 L_s 1,7 -- Z / F=0 / F=1 (8).  Puszczane pierwsze.
+  Q (q 10 i 30, TEND 6e4): n 1 L_s 0,4; n 2 L_s 0,7; n 2 L_s 1,3 -- piec kanalow (30).  q 100 tych serii = archiwum 948 (bez nowych biegow).
+  Z (KAPR 0, TEND 6e4): te same 3 starty x piec kanalow (15); 4 z nich identyczne z kontrolami 948.
+  Nazwy T_ / Q_ / Z_<nazwa 923>_sNNN.  xargs -P 3, ulimit -v 2500000 na bieg; szacunek ~5 - 6 h.
+DEFINICJE (z kolumny L wierszy cykli = Lc).  Wychwyt jak 948: |L_k - T| < 0,01 i rozrzut Lc ostatnich 20 % < 0,02 (L_k = srednia ostatnich 20 %
+  cykli, T = najblizsze dopuszczalne l + 1/2).  T_s = cel najblizszy startu.  Odleglosc d(t) = |Lc - T_s|; d1 = d sredniej Lc z cykli
+  t w [5 400; 6 600].  Tempo poczatkowe v = (|L_s - T_s| - d1) / 6 000 (> 0: ku celowi).  Tempo netto v_n = v(q) - v(KAPR 0) (ta sama seria
+  kanal x start).  Wykladnik p: nachylenie prostej log v_n wzgledem log q dla q 10 / 30 / 100 (q 100 z archiwum 948).  Czas t05 = pierwsze t
+  z |Lc - T_s| < 0,05.
+REGULY (kanaly osobno: wodor Z / F=0 / F=1, Ps p-Ps / o-Ps).
+ H949b  4 kontrole Z wspolne z 948 bajtowo jak archiwum 948.  Przewidywanie: TAK.
+ H949t (GLOWNA T)  wszystkie 8 biegow T z wychwytem do 3/2 przy TEND 2,4e5.  Przewidywanie: TAK (dryf przyspieszajacy w 948).
+ H949j  w biegach T |J - n| (srednia ostatnich 20 %) < 1e-3 -- blokada J przetrwa 4 x dluzszy bieg.  Przewidywanie: TAK.
+ H949q  tempo liniowe w sile chi: w kazdej z 15 serii v_n > 0 przy q 10 / 30 / 100 i p w [0,8; 1,2].  Przewidywanie: niepewne (TAK, jesli
+   przyciaganie ~ KAPR; dryf kontroli moze psuc q 10).
+ H949h  0 STOP w 53 / 53.  Przewidywanie: TAK.
+ Raport bez reguly: per bieg L_s, L_k, T, wychwyt, A_p / A_k, J - n, J_r, t05, v, v_n; per seria p; t05 x q / 100 (stalosc iloczynu = czas ~ 1 / q);
+  w biegach T przebieg Lc (co 2e4 j.a.) i czas wychwytu; w kontrolach nachylenie dryfu wobec 948.
+DECYZJA.  t TAK i q TAK -> basen L obejmuje caly przedzial n 2 przy q 100, czas wychwytu ~ 1 / q: 950 pelna bramka L1 (e 0 - 0,9, energia
+  przy kappa -> 0) z wychwytem przy skonczonym q i adiabatycznym zejsciem q -> 0 (kandydat); do autora.
+  t TAK, q NIE -> przyciaganie nieliniowe w q: raport postaci; 950 do autora (zrodlo dryfu kontroli jako warunek).
+  t NIE -> czesc startow nie trafia w czasie 2,4e5 (druga rownowaga / separatrysa): 950 mapa basenu; do autora.
+LIMITS.  Jedno H (0,005), jedno k na n; bez granic kappa; energia nie oceniana; q 100 serii Q z archiwum 948 (ta sama linia i program).
+UJAWNIENIE.  runs/jobs949.py, runs/all.sh, ana949.py pisane po tym preregu; program bez zmian (local947 z DARW 0); drzewo ecc181d3.
+
+UZUPELNIENIE 1 (2026-12-09 11:08, po biegach i analizie).
+CZASY.  Kompilacja 06:44:28; 53 / 53 done, 0 FAIL, .err puste, 0 STOP, journalctl -k bez OOM; ALLDONE 11:07:25 (4 h 23 min).  ana949 11:08.
+ODSTEPSTWA.
+  - runs/jobs949.py, runs/all.sh, ana949.py pisane po preregu (jak zapowiedziano); ana949 sprawdzony przed wynikami na pustym katalogu biegow
+    -- jedna poprawka: raw() czytal 4 kontrole wspolne z archiwum 948 zamiast z out/runs (H949b porownywalby archiwum z samym soba);
+    po poprawce out/runs ma pierwszenstwo, archiwum 948 tylko dla serii X q 100.
+  - Biegi T startu L_s 1,0: cel T_s (najblizszy startu) jest remisem 1/2 / 3/2, min() wybiera 1/2 -- t05 "brak" i v < 0 w tych wierszach to
+    artefakt definicji (L idzie ku 3/2); reguly H949t / j uzywaja T z L_k i nie sa dotkniete.  Bez innych odstepstw.
+WERDYKTY (kanaly: wodor Z / F=0 / F=1, Ps p-Ps / o-Ps).
+  H949b  TAK (4 / 4 kontrole bajtowo jak 948).
+  H949t (GLOWNA T)  TAK: 8 / 8 wychwyt do 3/2 -- Z 2 / 2, F=0 2 / 2, F=1 2 / 2, p-Ps 1 / 1, o-Ps 1 / 1 (L_k 1,49953 - 1,49954 wodor, 1,49901 -
+    1,49902 Ps; A 0,073 / 0,182 / 0,030 -> <= 0,0002).
+  H949j  TAK: |J - n| 1,0e-5 - 2,4e-5 po 2,4e5 j.a.
+  H949q  TAK: wykladnik p 1,016 - 1,054 wodor (Z / F=0 / F=1 jednakowo), 1,037 - 1,138 Ps (p-Ps / o-Ps jednakowo) w 15 / 15 seriach; v_n > 0
+    wszedzie.
+  H949h  TAK (0 STOP w 53 / 53).
+RAPORT.  Przebieg Lc (co 2e4 j.a.) biegow T: wodor L_s 1,0: 1,001 / 1,053 / 1,117 / 1,192 / 1,281 / 1,395 / 1,4995 (wychwyt miedzy 1e5 a 1,2e5);
+  Ps L_s 1,0: 1,002 / 1,112 / 1,275 / 1,500 (miedzy 4e4 a 6e4); wodor L_s 1,7: 1,700 / 1,680 / 1,654 / 1,614 / 1,496 (t05 75 490).
+  Wychwyt przy q 30 (TEND 6e4): n 1 0,4 wszystkie kanaly (t05 wodor 31 550 - 31 620, Ps 30 810 - 30 980); n 2 0,7 i 1,3 tylko Ps (t05 30 470,
+  38 200); wodor n 2 0,7 -> 0,654, 1,3 -> 1,394 (w drodze).  Przy q 10 bez wychwytu: wodor n 1 0,4 -> 0,451 (t05 53 000), Ps 0,414; n 2 1,3
+  -> 1,327 (wodor) / 1,354 (Ps); n 2 0,7: Ps -> 0,646, WODOR -> 0,7096 (OD celu: dryf bez chi +4,5e-7 / j.a. przewaza nad przyciaganiem
+  v_n 3,7e-7 / j.a.).  Ps: t05 q / 100 stale (q 30 / 100: 9 140 - 11 460 / 8 390 - 11 360) -- czas wychwytu ~ 1 / q.  Wodor n 1 0,4:
+  t05 x q / 100 5 300 / 9 470 / 13 080 -- przy malym q dryf kontroli (+6,5e-7, ku celowi) wspomaga.
+  Kontrole KAPR 0 (nachylenie / j.a.): wodor n 1 0,4 +6,5e-7, n 2 0,7 +4,5e-7 (od celu), 1,3 -3,2e-8 (od celu); Ps n 1 0,4 -3,1e-7 (od celu),
+  n 2 0,7 +5,9e-8, 1,3 -1,1e-7 (od celu); F=0 / F=1 = Z do 1e-9, p-Ps = o-Ps.  Linie bez zmian (946 po podmianie importu 17: wodor Z +4,2e-9
+  od Parthey 2011, F=0 / F=1 +5,2e-9 / +5,3e-9; o-Ps +3,48e-7 od Fee 1993).
+POST HOC.  (i) Przyciaganie chi jest liniowe w KAPR (v_n / q stale do 5 - 14 %): tempo ~ q kappa, czas wychwytu ~ 1 / q.  (ii) Basen n 2 obejmuje
+  caly przedzial (0,7 - 1,7, wlacznie ze srodkiem 1,0) przy q 100, bez utraty J.  (iii) Dryf bez chi nie zalezy od q i ma rzad 1e-7 - 6e-7 /
+  j.a.; przy q ~ 10 jest porownywalny z przyciaganiem (wodor n 2 0,7 przy q 10 odchodzi od celu).  Wiec granica q -> 0 przy stalym starcie
+  poza celem nie istnieje, dopoki dryf nie zniknie: dryf jest teraz warunkiem L1, nie szczegolem.  Przy celu (K, archiwum 923 q 10) L trzyma
+  sie 1/2 -- dryf moze zalezec od L (przy 1,3 30 x mniejszy niz przy 0,4 / 0,7).
+DECYZJA (do autora).  Wg preregu: t TAK i q TAK -> basen n 2 pelny przy q 100, czas wychwytu ~ 1 / q; 950 pelna bramka L1 z wychwytem przy
+  skonczonym q i adiabatycznym zejsciem q -> 0 (kandydat).  Po fakcie zalecane najpierw: (1) zrodlo dryfu bez chi -- KAPR 0, H / 2 i H / 4
+  (numeryka?) oraz mapa dryfu w L (0,4 - 1,7, takze przy celu); (2) wychwyt przy q 100 + zejscie q -> 10 -> 0 (czy L zostaje przy celu, gdy
+  przyciaganie znika); (3) pelna bramka L1 (e 0 - 0,9, energia przy kappa -> 0).

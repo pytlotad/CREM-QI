@@ -12676,6 +12676,25 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### L1: jak szybko L wraca i od czego to zależy (audyt 949)
+
+W audycie 948 dwa rodzaje startów nie zdążyły wrócić: start dokładnie pośrodku (L = 1,0) i start 1,7 w wodorze. Teraz puściłem je
+cztery razy dłużej (240 000 j.a.) i wszystkie osiem biegów — wodór Z / F=0 / F=1, pozytonium p-Ps / o-Ps — kończy się na L = 3/2:
+
+- wodór ze środka: 1,00 → 1,05 → 1,12 → 1,19 → 1,28 → 1,40 → 1,50 (co 20 000 j.a.), potem stoi;
+- pozytonium ze środka: dochodzi do 1,50 dwa razy szybciej;
+- wodór z 1,7: po 75 000 j.a. jest przy 3/2;
+- całkowite działanie J zmienia się przy tym najwyżej o 2·10⁻⁵.
+
+Druga część: jak tempo powrotu zależy od siły pola χ. Zmierzyłem je przy trzech siłach (q = 10, 30, 100) dla trzech startów i pięciu
+kanałów i odjąłem powolny dryf, który L ma także bez pola χ. Tempo rośnie z siłą liniowo (wykładnik 1,02–1,14 we wszystkich 15
+seriach). Czas powrotu jest więc odwrotnie proporcjonalny do siły: dziesięć razy słabsze pole — dziesięć razy dłużej.
+
+To prowadzi do nowego problemu. Dryf bez pola χ nie zależy od siły pola (rzędu 10⁻⁷ na jednostkę czasu). Przy q = 10 jest już
+porównywalny z przyciąganiem i w jednym przypadku (wodór, start 0,7) wygrywa: L odchodzi od celu. Dopóki ten dryf istnieje, nie można
+zmniejszać pola do zera przy starcie poza celem — a granica słabego pola jest potrzebna, żeby pole nie psuło energii. Następny krok:
+ustalić, skąd dryf się bierze (czy to numeryka — test z mniejszym krokiem — czy fizyka zegara ψ).
+
 #### L1: czy L samo wraca na swoje miejsce? (audyt 948)
 
 Dotąd zakładałem, że moment pędu L jest wpisany z zewnątrz: zegar χ trzyma go przy wartości docelowej l + ½. Przed tym audytem

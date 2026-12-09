@@ -12676,6 +12676,24 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### L1: skąd dryf L — to siła ψ (audyt 950)
+
+Siły ψ i χ biorą się z pól: siła jest gradientem „energii prowadzenia” κ·Re[ψ e^{−iφ}]. Gradient ma część promieniową (zmienia energię
+i kształt orbity) i część styczną — ta druga to moment siły, który zmienia moment pędu L. Pole ψ jest zapisywane na siatce wzdłuż
+toru i nie jest osiowo symetryczne, więc ma też część styczną. Podejrzewałem, że to ona przesuwa L, gdy pole χ jest wyłączone.
+
+Sprawdziłem trzy możliwości w pięciu kanałach (wodór Z / F=0 / F=1, pozytonium p-Ps / o-Ps):
+
+- **siła ψ wyłączona**: dryf znika (w wodorze do 0,3 % lub mniej, w pozytonium do 2 %) — to jest źródło;
+- **mniejszy krok czasowy** (½ i ¼): w wodorze dryf się nie zmienia (do 0,6 %), więc to fizyka, nie numeryka; w pozytonium krok
+  dokłada błąd tej samej wielkości co dryf — dla pozytonium potrzebny będzie mniejszy krok;
+- **mapa dryfu w L**: dryf nie znika przy wartościach docelowych (½, 3/2); największy jest przy L = ½ dla n = 2. Zmienia znak
+  w okolicy L ≈ 1,1–1,3 (wodór) — siła ψ ma więc własny punkt równowagi, który nie ma nic wspólnego z kwantowaniem.
+
+Wniosek: pole χ trzyma L przy celu tylko dlatego, że stale przeciwstawia się momentowi siły ψ. Gdyby χ osłabić do zera, L by
+odpłynęło. Rozsądny podział ról: ψ trzyma całkowite działanie J (potrzebuje do tego mocy, a nie momentu), χ wybiera L (moment bez
+mocy). Następny krok: siła ψ tylko w kierunku promieniowym — bez momentu — i sprawdzenie, czy nic innego się nie psuje.
+
 #### L1: jak szybko L wraca i od czego to zależy (audyt 949)
 
 W audycie 948 dwa rodzaje startów nie zdążyły wrócić: start dokładnie pośrodku (L = 1,0) i start 1,7 w wodorze. Teraz puściłem je

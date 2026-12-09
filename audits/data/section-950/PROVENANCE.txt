@@ -1,0 +1,9 @@
+AUDYT 950 -- PROVENANCE (L1 DIAGNOSTYKA: ZRODLO DRYFU L BEZ SILY CHI)
+Drzewo bazowe: 53d3e57b (audyt 949).  Silnik nietkniety.
+Program: ../section-947/local947.cpp bez zmian, DARW 0 (= local923).  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh).
+Biegi: runs/jobs950.py (61, wszystkie KAPR 0: H2 / H4 20 = H 0,0025 / 0,00125 TEND 3e4, n 1 L_s 0,4 i n 2 L_s 0,7, piec kanalow; P 10 = KAPPA 0,
+  te same starty; M 30 = n 1 L_s 0,5 / 0,6, n 2 L_s 0,5 / 1,0 / 1,5 / 1,7; K 1 = kontrola 949 Z wodor n 1 0,4); linie 923 q 100 (1, 1/2) k 1,
+  (2, 1/2) k 4, E0 = sqrt(1 - (L_s / n)^2).  runs/all.sh -> out/runs950.log; wyniki w runs/runs950.tar.xz.
+Bazy: ../section-923/runs/jobs923.py (linie), ../section-949/runs/runs949.tar.xz (kontrole KAPR 0 przy H 0,005, K).
+Pliki: prereg950.txt (2026-12-09 11:18, UZUPELNIENIE 1 15:57), ana950.py -> out/ana950.txt (load z ../section-911/ana911.py).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993) (linie bez zmian, cytowane).

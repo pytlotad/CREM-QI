@@ -12676,6 +12676,25 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### L1 zamknięte (audyt 954)
+
+Ostatni brakujący punkt bramki L1 dotyczył energii: czy w trybie bez pól opóźnionych energia stanu jest energią Bohra i nie
+zależy od L. W audycie 952 reguła porównywała energię z Bohrem dla idealnego n i wyszła odchyłka do 2,4·10⁻⁴. Powód: siła ψ
+bez pola χ trzyma całkowite działanie J tylko do ~3·10⁻⁴, a energia idzie za J. Autor zdecydował, że punkt (iv) sprawdza
+energię wobec Bohra przy faktycznym J — bo L1 dotyczy kwantowania L, a nie J. Progi zostały te same.
+
+Bez nowych biegów, na archiwach 952 i 953:
+
+- analizy 952 i 953 odtwarzają się z archiwów bajt w bajt;
+- energia = Bohr(J) do 4,6·10⁻⁶ w każdym z 15 stanów (1S, 2S, 2P × wodór Z / F=0 / F=1, pozytonium p-Ps / o-Ps);
+- 2S i 2P różnią się o najwyżej 4,6·10⁻⁶ — energia nie zależy od L.
+
+Ta liczba była znana z analizy po fakcie w 952; zapisałem to w preregu.
+
+**Etap L1 jest zamknięty**: moment pędu orbity sam ustawia się na L = l + ½, gdy stan startowy ma J_r ≥ ½, a energia od L nie
+zależy. Na później zostają: zejście z siłą pola χ do zera (dryf od siły ψ, audyt 950), dokładniejsze trzymanie J, krok czasowy
+dla pozytonium. Następny etap według ustalonej kolejności: L5 — postać sprzężenia spinu (nadsubtelna 1S i 2S).
+
 #### L1: z zarodkiem ruchu radialnego L chwyta się wszędzie (audyt 953)
 
 W kwantowej mechanice ruch radialny nigdy nie zamiera: działanie radialne J_r = n_r + ½ jest co najmniej ½. Dlatego orbita

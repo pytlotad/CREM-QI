@@ -1,0 +1,47 @@
+AUDYT 951 -- L1: PSI BEZ MOMENTU SILY (PSIP) -- SILA PSI RZUTOWANA NA KIERUNEK r; DRYF L BEZ CHI, WYCHWYT CHI, BRAMKA L3 PONOWNIE
+(program local951 = ../section-947/local947.cpp + PSIP; DARW 0; wodor Z / F=0 / F=1, Ps p-Ps / o-Ps; SILNIK NIETKNIETY).
+PREREG 2026-12-09 16:04 (przed programem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 950: psi bez momentu).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 950: dryf L bez chi = moment sily psi (KAPPA 0 -> dryf <= 2 % / 0,3 %); nie znika przy celu (wodor n 2 L 1/2 +1,31e-6 / j.a., n 1 1/2
+    +3,9e-7, n 2 3/2 -5,2e-8; Ps n 2 1/2 +2,4e-7); w Ps blad kroku rzedu ~2 przy H 0,005; bez psi (KAPPA 0) |s| <= 5,8e-9 we wszystkich
+    kanalach.  948 / 949 (z momentem psi): wychwyt chi q 100 dla startow 0,4 / 0,7 / 1,3 we wszystkich kanalach, 1,0 i 1,7 dluzej.
+  - Kod (przed preregiem): sila psi Fg = KAPPA grad Re[psi e^{-i phi_s}] (local947 linia ~238), dzialanie na ruch wzgledny (+Fg na 2, -Fg na 1);
+    moment (r x Fg)_z = d.nps.  Plan PSIP 1: Fg -> (Fg . n) n, n = r / |r| (zero momentu; moc Fg . v_rel pozostaje przez v_r), przed
+    diagnostykami WDG / nps / FEM.  PSIP 0 -> wyjscie jak local947.  Wiersz naglowka "# 951 PSIP 1" tylko przy PSIP != 0.
+  - Bramka L3 (945, local923): energia |R00 / R_ref - 1| <= 0,01, precesja P00 / dphi_S w [0,99; 1,01] dla (1, 1/2) i (2, 1/2) w Z / F=0 /
+    F=1 (granice k -> 0 liniowo, potem q -> 0 liniowo, ana911 serq / lim); 945: energia 0,9996 - 0,9998 / 0,9983 - 0,9985, precesja
+    1,0007 - 1,0012.  Siatka 923: q 10 / 30 / 100, k (1, 1/2) 0,5 / 1 / 2, (2, 1/2) 2 / 4 / 8.
+  - Czas biegu TEND 6e4 ~10 - 14 min przy P 3.
+BIEGI (100).  Linie 923 (MODE 1, local923 + PSIP=1), E0 jak 948 dla startow poza celem.
+  D (dryf bez chi: KAPR 0, PSIP 1, TEND 3e4): n 1 L_s 0,4 / 0,5; n 2 L_s 0,5 / 0,7 / 1,5 (linie q 100 k 1 / k 4) -- piec kanalow (25).
+  X (wychwyt: q 100, PSIP 1, TEND 6e4): n 1 L_s 0,4; n 2 L_s 0,7 / 1,0 / 1,3 -- piec kanalow (20).
+  G (bramka L3: PSIP 1, start przy celu, pelna siatka 923): wodor Z / F=0 / F=1, (1, 1/2) i (2, 1/2), q 10 / 30 / 100 x 3 k (54).
+  K: linia 923 P_Q_H_Z_n1_L1_q10_k10 z PSIP 0 bajtowo jak archiwum 923 (1).
+  Kolejnosc D, X, G, K; xargs -P 3, ulimit -v 2500000; szacunek ~6 h.
+DEFINICJE.  s = nachylenie Lc(t), t <= 3e4, bez 5 pierwszych cykli (jak 950).  Wychwyt jak 948 (|L_k - T| < 0,01, rozrzut ostatnich 20 % < 0,02).
+  J - n = srednia J_tot ostatnich 20 % cykli - n.  Granice G jak 945 (ana911 meas / serq / lim; R_ref, dphi_S z ana911).
+REGULY (kanaly osobno: wodor Z / F=0 / F=1, Ps p-Ps / o-Ps).
+ H951b  K bajtowo jak 923.  Przewidywanie: TAK.
+ H951d (GLOWNA D)  dryf bez chi znika: |s| < 2e-8 / j.a. w 5 / 5 biegach D kazdego kanalu (w tym przy celu).  Przewidywanie: TAK.
+ H951j  J trzymane bez momentu psi: |J - n| < 1e-3 we wszystkich biegach D i X kazdego kanalu, trzymanie T we wszystkich seriach G.
+   Przewidywanie: niepewne (moc psi tylko przez v_r).
+ H951x  wychwyt chi przy PSIP: starty 0,4 / 0,7 / 1,3 -- 3 / 3 w kazdym kanale (1,0 raport).  Przewidywanie: TAK.
+ H951s  bramka L3 energia: |R00 / R_ref - 1| <= 0,01 dla (1, 1/2), (2, 1/2) w Z / F=0 / F=1.  Przewidywanie: TAK.
+ H951a  bramka L3 precesja: P00 / dphi_S w [0,99; 1,01] dla (1, 1/2), (2, 1/2) w Z / F=0 / F=1.  Przewidywanie: niepewne (moment psi mogl
+   wspoltworzyc precesje).
+ H951h  0 STOP w 100 / 100.  Przewidywanie: TAK.
+ Raport bez reguly: per bieg s, L_k, J - n, czas wychwytu t05 (porownanie z 948 / 949); G: R00 - R_ref (ueV), P00 / dphi_S i ich zmiana wobec
+  945 (local923); polozenie L przy celu L_k - (l + 1/2) w X i G wobec 948 / 923.  Linie nie liczone (bramka L3 poziomu; zmiana R00 w ueV).
+DECYZJA.  d TAK, j TAK, x TAK, s TAK, a TAK -> PSIP przyjete (psi trzyma J, chi wybiera L); 952 zejscie q -> 0 przy starcie poza celem / pelna
+  bramka L1 (e 0 - 0,9, energia przy kappa -> 0); do autora.
+  d TAK, ale j NIE -> psi bez momentu nie trzyma J: inny rzut (np. tylko skladowa wzdluz v_rel - prostopadla do r?); do autora.
+  d TAK, j TAK, s / a NIE -> moment psi wspoltworzyl poziom / precesje: rozklad w 952; do autora.  d NIE -> dryf nie tylko z momentu psi.
+LIMITS.  Ps tylko w D i X (bramka L3 dla Ps byla raportem); jedno H (0,005; Ps z bledem kroku 950); TEND D 3e4.
+UJAWNIENIE.  local951.cpp, runs/jobs951.py, runs/all.sh, ana951.py pisane po tym preregu; drzewo 597ea1fd.
+
+UZUPELNIENIE 1 (2026-12-09 16:10) -- PRZERWANY decyzja autora.
+  Biegi ruszyly 16:05 (kompilacja local951 bez bledow, build 16:05:11); 16:09 zatrzymane po pytaniu autora, czy L1 nie wchodzi za wczesnie w szczegoly
+  ("Tak, przerwij 951 i zrobmy 952").  Gotowe 0 / 100; 3 biegi czesciowe (D, n 1 L_s 0,4: Z, F=0, F=1) w runs/runs951.tar.xz.  Bez analizy
+  i werdyktow.  Powod: PSIP przebudowuje role psi z powodu resztki (dryf L przy q -> 0 ze startu poza celem), ktorej bramka L1 wprost nie
+  wymaga; dalej 952 = bramka L1 doslownie na local923 (e 0 - 0,9, (iii) 4 x czas wychwytu, (iv) MODE 0).  PSIP (local951.cpp, ana951.py)
+  zostaje jako wejscie, gdyby (i) albo (iv) padly przez moment psi.

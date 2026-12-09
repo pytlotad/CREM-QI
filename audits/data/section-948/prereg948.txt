@@ -1,0 +1,81 @@
+AUDYT 948 -- L1 (DIAGNOSTYKA): BASEN PRZYCIAGANIA L NA OBECNYM PROGRAMIE -- STARTY Z L POZA l + 1/2; CZY L WRACA I CZY LIBRACJA JEST TLUMIONA
+(program ../section-947/local947.cpp z DARW 0 = local923; wodor Z / F=0 / F=1, Ps p-Ps / o-Ps; n 1 i 2, q 100; kontrola bez sily chi; SILNIK
+NIETKNIETY; bez nowej fizyki).
+PREREG 2026-12-09 03:17 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 947: test basenu L).
+JUZ PRZED PREREGIEM (ujawnione):
+  - L1 niezaliczony (897 - 903): 897 przyciaganie ku l + 1/2 ~300 x za wolne (KAPR = k); 898 silna chi wykonuje prace i niszczy blokade J;
+    901 (CHIP, chi bez mocy, q 300 / 3000 / 30000): L libruje wokol l + 1/2 bez tlumienia (wodor n 1 +-0,075), 3 trafienia przy q 300.
+  - Od tego czasu zmienione: CHIR (922), RCOR (923), PCOR (920), MODE 1, PSTART 1; L trzymane przy celu w 906 - 947 ze startem przy celu.
+    Startow poza celem na local923 nie robiono.
+  - Kod (przed preregiem): zegar chi nie ma wpisanego celu L -- faza phr rosnie z dzialaniem radialnym, MAS 1 odejmuje pi / 2 w kazdym punkcie
+    zwrotnym; blokada daje J_r = n_r + 1/2, a psi trzyma J = n, wiec L = n - J_r jest dynamiczne.  Importem jest tylko start (E0 z L_imp).
+    PSTART 1: L startowe = N0 sqrt(1 - E0^2) dokladnie.
+  - Archiwum 923 przy q 100 (start przy celu): wodor 1S Lc ~0,5 (947: rozrzut cyklu <= 2e-3 przy q 10); przy q 100 nie ogladane osobno.
+  - Rachunek: perycentrum startow (wodor / Ps): n 1 L 0,4 0,084 / 0,167, L 0,6 0,200 / 0,400; n 2 L 0,7 0,253 / 0,506 -- powyzej RCUT
+    (0,05 / 0,1).  L 0,3 odrzucone (r_p < RCUT).
+  - Dla n = 1 jedyny stan to L = 1/2 (J_r >= 1/2); dla n = 2 L = 1/2 (J_r 3/2) albo 3/2 (J_r 1/2).
+BIEGI (36).  Linie 923 przy q 100: (1, 1/2) k 1 i (2, 1/2) k 4, z E0 = sqrt(1 - (L_s / n)^2):
+  X: n 1 L_s 0,4 / 0,6; n 2 L_s 0,7 / 1,0 / 1,3 / 1,7 -- wodor Z / F=0 / F=1, Ps p-Ps / o-Ps (30).
+  Z (kontrola bez sily chi, KAPR=0; zegar chi liczy dalej): wodor Z n 1 L_s 0,4, n 2 L_s 0,7 / 1,3; Ps o-Ps n 2 L_s 1,3 (4).
+  C (start przy celu, KAPR jak X, do porownania amplitudy): wodor Z n 2 L_s 1,5 (1).  K: linia 923 Z (1, 1/2) q 10 k 1 bajtowo (1).
+  Nazwy X_<nazwa 923>_sNNN (NNN = 100 L_s).  TEND 6e4 jak 923.  xargs -P 3; szacunek 2,5 - 4 h.
+DEFINICJE (per bieg, z kolumny L wierszy cykli = Lc).  Cel T = najblizsze l + 1/2 dopuszczalne dla n (n 1: 1/2; n 2: 1/2 albo 3/2) wobec
+  L_k = srednia Lc ostatnich 20 % cykli.  Wychwyt: |L_k - T| < 0,01 (1 % odstepu) i rozrzut (max - min) Lc ostatnich 20 % < 0,02.
+  Amplituda A_p, A_k: (max - min) / 2 Lc w pierwszych / ostatnich 20 % cykli (po pierwszych 5 cyklach).  Tlumienie: A_k / A_p < 0,5.
+  Ruch ku celowi: |L_k - T| < |L_s - T|.
+REGULY (kanaly osobno: wodor Z / F=0 / F=1, Ps p-Ps / o-Ps).
+ H948b  K 1 / 1 bajtowo jak 923.  Przewidywanie: TAK.
+ H948c (GLOWNA C)  wychwyt w >= 90 % biegow X kazdego kanalu (bramka L1 (i)).  Przewidywanie: NIE (901: libracja bez tlumienia).
+ H948d  tlumienie A_k / A_p < 0,5 w >= 90 % biegow X kazdego kanalu.  Przewidywanie: NIE.
+ H948a  w biegach z wychwytem L_k = cel najblizszy startu (granica basenu posrodku, n 2 L_s 1,0 -- raport, ktory cel).  Przewidywanie: niepewne.
+ H948z  kontrola Z: |L_k - L_s| < 0,01 (bez sily chi L nie wraca).  Przewidywanie: TAK.
+ H948h  0 STOP w 36 / 36.  Przewidywanie: niepewne (n 1 L_s 0,4 blisko jadra; J moze odplynac).
+ Raport bez reguly: per bieg L_s, L_k, T, A_p, A_k, J_tot - n (koniec), J_r (koniec), czas dojscia do |Lc - T| < 0,05 (jesli jest); dryf L
+  w biegach bez wychwytu (nachylenie Lc w czasie, ekstrapolowany czas dojscia do T); porownanie z C i z 923 (start przy celu).
+DECYZJA.  c TAK -> L1 (i) spelnione przy q 100: 949 pelna bramka L1 (e 0 - 0,9, energia przy kappa -> 0, (ii), (iii)); do autora.
+  c NIE, d TAK albo ruch ku celowi w >= 90 % -> przyciaganie jest, za wolne: 949 skala czasu wychwytu (q, TEND, Gamma); do autora.
+  c NIE, d NIE, brak ruchu ku celowi -> chi przy q 100 nie wybiera L: potrzebny mechanizm tlumienia (np. opoznienie pola chi bez pracy nad J);
+  do autora -- powrot do L5 (nadsubtelna) z L importowanym zapisany jako stan.
+LIMITS.  Tylko q 100 (najsilniejsze chi w siatce L3; 901 mial 3 - 300 x silniejsze); TEND 6e4 (~9 500 obiegow n 1, ~1 200 n 2); bez granic
+  kappa, q; energia nie oceniana (diagnostyka wyboru L, nie poziomow).
+UJAWNIENIE.  runs/jobs948.py, runs/all.sh, ana948.py pisane po tym preregu; program bez zmian (local947 z DARW 0); drzewo daf5d6ba.
+
+UZUPELNIENIE 1 (2026-12-09 05:31, po biegach i analizie).
+CZASY.  Kompilacja 03:18:04; 36 / 36 done, 0 FAIL, .err puste, 0 STOP, journalctl -k bez OOM; ALLDONE 05:30:26 (2 h 12 min).  ana948 05:31.
+ODSTEPSTWA.
+  - runs/jobs948.py, runs/all.sh, ana948.py pisane po preregu (jak zapowiedziano); ana948 sprawdzony przed wynikami na pustym katalogu biegow
+    (jedna poprawka: petla kontroli Z po nazwach, nie po wynikach None).
+  - Wiersz K w tabeli per bieg podaje "L_s 0.10" -- artefakt parsera (nazwa 923 bez sufiksu sNNN, odczytane "k10"); K startuje przy celu
+    (L 1/2) i nie wchodzi do zadnej reguly poza H948b.  Bez innych odstepstw.
+WERDYKTY (kanaly: wodor Z / F=0 / F=1, Ps p-Ps / o-Ps).
+  H948b  TAK (K 1 / 1 bajtowo jak 923).
+  H948c (GLOWNA C)  NIE: wychwyt Z 4 / 6, F=0 4 / 6, F=1 4 / 6, p-Ps 5 / 6, o-Ps 5 / 6 (< 90 % w kazdym kanale).  Wychwycone: n 1 L_s 0,4 / 0,6
+    (wszystkie kanaly, L_k - 1/2 <= +2,7e-4), n 2 L_s 0,7 -> 1/2 i 1,3 -> 3/2 (wszystkie kanaly), n 2 L_s 1,7 -> 3/2 (tylko Ps).  Bez wychwytu:
+    n 2 L_s 1,0 (wszystkie; wodor L_k 1,169, Ps 1,449, ku 3/2) i n 2 L_s 1,7 w wodorze (L_k 1,628, ku 3/2).
+  H948d  NIE: tlumienie Z / F=0 / F=1 4 / 6, p-Ps / o-Ps 5 / 6 (te same biegi; w wychwyconych A_k / A_p <= 0,003, np. wodor n 2 0,7: 0,0241 ->
+    0,0000).
+  H948a  TAK: 22 wychwyty, wszystkie do celu najblizszego startu; L_s 1,0 (posrodku) -- zaden wychwyt, wszystkie kanaly dryfuja ku 3/2.
+  H948z  NIE: kontrola KAPR 0 -- wodor n 1 0,4 -> 0,435 (|dL| 0,035), n 2 0,7 -> 0,728 (0,028), n 2 1,3 -> 1,298 (0,0015), o-Ps n 2 1,3 ->
+    1,294 (0,006).  Dryf bez sily chi jest liniowy w czasie (n 1 0,4: +6,1e-7 / j.a., n 2 0,7: +4,3e-7 / j.a.), bez tlumienia (A stale) i
+    nie ku celowi (0,7 odchodzi od 1/2) -- to nie przyciaganie; zrodlo nieustalone.
+  H948h  TAK (0 STOP w 36 / 36).
+RAPORT.  Ruch ku celowi (|L_k - T| < |L_s - T|): 6 / 6 w kazdym kanale.  Czas dojscia do |Lc - T| < 0,05: wodor n 1 L_s 0,4 13 070 - 13 090 j.a.,
+  0,6 26 770 - 26 790; n 2 0,7 21 210, 1,3 22 330; Ps n 1 0,4 8 390 - 8 430, 0,6 11 530 - 11 540; n 2 0,7 9 250, 1,3 11 360, 1,7 37 900,
+  1,0 53 780 (Lc 1,5003 na koncu, srednia ostatnich 20 % 1,449).  Ps dochodzi ~1,5 - 2,3 x szybciej niz wodor.  J_tot - n w wychwyconych
+  <= 6e-4 (Ps) / 8e-5 (wodor), J_r = n_r + 1/2 do 1e-3 -- blokada J nie niszczona (inaczej niz 898).
+  Bez wychwytu: wodor n 2 1,0 dryf +3,6e-6 / j.a. przyspieszajacy (Lc 1,000 / 1,015 / 1,039 / 1,083 / 1,135 / 1,192 przy t 0 / 6e3 / 1,5e4 /
+  3e4 / 4,5e4 / 6e4), amplituda rosnie 0,015 -> 0,023; ekstrapolacja liniowa dojscia ~8,5e4 j.a.  n 2 1,7 dryf -1,8e-6 / j.a., tez
+  przyspieszajacy (1,700 / 1,694 / 1,685 / 1,668 / 1,645 / 1,614), ekstrapolacja ~6,5e4 j.a.  Rownowaga niestabilna lezy blisko L = 1
+  (Lc rusza od 1,000 w gore); powyzej 3/2 przyciaganie slabsze niz ponizej (1,3: 22 330 j.a.; 1,7: > 6e4 w wodorze).
+  C (start przy celu, wodor n 2 1,5): L_k 1,49952, A 0,0005 -> 0,0000 (jak wychwycone X).  Linie bez zmian (946 po podmianie importu 17:
+  wodor Z +4,2e-9 od Parthey 2011, F=0 / F=1 +5,2e-9 / +5,3e-9; o-Ps +3,48e-7 od Fee 1993).
+POST HOC.  (i) Przewidywanie c NIE / d NIE trafne wg litery, ale z innego powodu: libracja JEST tlumiona (A spada > 300 x) i L JEST przyciagane
+  do l + 1/2 we wszystkich kanalach -- zegar chi local923 (CHIR / RCOR / MAS) dziala jak atraktor, inaczej niz CHIP 901.  Reguly zawodza tylko
+  przez czas: starty daleko od celu (1,0; 1,7 w wodorze) nie zdazyly w TEND 6e4 (~1 200 obiegow n 2).  (ii) Atraktor przy sile
+  niezachowawczej nie lamie Liouville'a -- blokada chi nie jest hamiltonowska; trzeba sprawdzic, ze nie wykonuje pracy nad J (tu J - n
+  <= 6e-4).  (iii) Dryf kontroli KAPR 0 (do 0,035 w 6e4 j.a.) jest ~5 - 10 x wolniejszy od przyciagania i nieukierunkowany; nalezy go
+  rozlozyc przed bramka L1 (ii) (H / ROUND / blokada psi).
+DECYZJA (do autora).  Wg preregu: c NIE, d NIE, ruch ku celowi 30 / 30 -> przyciaganie jest, za wolne dla dalekich startow: 949 skala czasu
+  wychwytu.  Kandydaci 949: (1) skala czasu wychwytu: 8 biegow bez wychwytu (n 2 L_s 1,0 piec kanalow, 1,7 wodor) z TEND 4 x (2,4e5) oraz
+  starty 0,4 / 0,7 / 1,3 przy q 10 / 30 (zaleznosc tempa od q; czy wychwyt przetrwa q -> 0 z kappa); (2) zrodlo dryfu kontroli KAPR 0
+  (H / 2 i blokada psi wylaczona); (3) po (1): pelna bramka L1 (e 0 - 0,9, energia przy kappa -> 0).

@@ -1,0 +1,9 @@
+AUDYT 948 -- PROVENANCE (L1 DIAGNOSTYKA: BASEN PRZYCIAGANIA L, STARTY POZA l + 1/2)
+Drzewo bazowe: daf5d6ba (audyt 947).  Silnik nietkniety.
+Program: ../section-947/local947.cpp bez zmian, DARW 0 (= local923).  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh).
+Biegi: runs/jobs948.py (36: X 30 = wodor Z / F=0 / F=1 i Ps p-Ps / o-Ps, n 1 L_s 0,4 / 0,6 (linia 923 q 100 k 1), n 2 L_s 0,7 / 1,0 / 1,3 / 1,7
+  (linia 923 (2, 1/2) q 100 k 4), E0 = sqrt(1 - (L_s / n)^2); Z 4 = KAPR 0; C 1 = wodor Z n 2 L 1,5; K 1 = linia 923 Z (1, 1/2) q 10 k 1).
+  runs/all.sh -> out/runs948.log; wyniki w runs/runs948.tar.xz.
+Bazy: ../section-923/runs/runs923_{1,2}.tar.xz (linie, K).
+Pliki: prereg948.txt (2026-12-09 03:17, UZUPELNIENIE 1 05:31), ana948.py -> out/ana948.txt (load z ../section-911/ana911.py).
+Pomiary: Parthey i in., PRL 107, 203001 (2011); Fee i in., PRL 70, 1397 (1993) (linie bez zmian, cytowane).

@@ -12676,6 +12676,30 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### L1: czy L samo wraca na swoje miejsce? (audyt 948)
+
+Dotąd zakładałem, że moment pędu L jest wpisany z zewnątrz: zegar χ trzyma go przy wartości docelowej l + ½. Przed tym audytem
+przeczytałem kod jeszcze raz i okazało się, że celu L tam nie ma. Zegar χ liczy fazę ruchu promieniowego i w każdym punkcie zwrotnym
+odejmuje ćwierć obrotu (krok Maslova). Jego blokada wymusza więc działanie radialne n_r + ½, a zegar ψ trzyma całkowite działanie n.
+L = n − J_r wychodzi z dynamiki. Z zewnątrz przychodził tylko start: orbita od początku miała właściwy mimośród. Od audytu 903 nikt
+nie sprawdził, co się stanie przy złym starcie.
+
+Zrobiłem to teraz: 30 biegów (wodór Z / F=0 / F=1, pozytonium p-Ps / o-Ps) ze startem poza celem, przy najsilniejszym χ z siatki:
+
+- **n = 1**, start L = 0,4 i 0,6 (cel ½): we wszystkich kanałach L wraca do ½ (koniec 0,4999–0,5003), drgania wokół celu gasną
+  ponad 300 razy;
+- **n = 2**, start 0,7 → ½ i 1,3 → 3/2: wychwyt we wszystkich kanałach; start 1,7 → 3/2: wychwyt w pozytonium, w wodorze L idzie
+  ku 3/2, ale po 60 000 j.a. stoi na 1,63;
+- **start 1,0** (dokładnie pośrodku): we wszystkich kanałach L rusza ku 3/2, coraz szybciej; pozytonium dochodzi do 1,50 na samym
+  końcu biegu, wodór do 1,19.
+
+Kontrola: bez siły χ L stoi albo dryfuje powoli (do 0,035 w całym biegu), liniowo i bez wygaszania, a dla startu 0,7 w złą stronę. Całkowite
+działanie J przy wychwycie zmienia się najwyżej o 6·10⁻⁴ — inaczej niż w audycie 898, gdzie silne χ niszczyło blokadę J.
+
+Reguła wstępna (wychwyt w ≥ 90 % biegów każdego kanału) nie jest spełniona: 4 / 6 w wodorze, 5 / 6 w pozytonium. Przyczyną nie jest
+brak mechanizmu, lecz czas — L przyciąga się do l + ½ zawsze, ale dalekie starty nie zdążyły. To pierwszy wynik, w którym kwantowanie L
+działa jako atraktor dynamiki. Następny krok: dłuższe biegi i słabsze χ, żeby zmierzyć, jak tempo wychwytu zależy od siły pola.
+
 #### L5a: tylko stany S dostają kontakt (audyt 947)
 
 Mechanizm z audytu 946 miał wadę: skok fazy działał przy każdym przejściu przez perycentrum, a każda orbita, także w stanie P, przez

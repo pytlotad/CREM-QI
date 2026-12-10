@@ -1,0 +1,8 @@
+AUDYT 970 -- PROVENANCE (L7: KOPIA Z FAZA ORBITALNA, ZARODKI +/-, MALE ZARODKI)
+Drzewo bazowe: 5609419f (audyt 969).  Silnik nietkniety.
+Program: local970.cpp = ../section-969/local969.cpp + RADORB (kopia z faza orbitalna phi + MS1 Phi1 + MS2 Phi2) + RADPM (zarodki +/-); oba 0 bajtowo
+  jak local969.  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs970.py (faza 1: 4 zrzuty 1s z RADORB 1; faza 2: 5 = 2p wodor F=0 / F=1, p-Ps, o-Ps, 2s wodor F=0, RADORB 1 RADPM 1, 8 katow x
+  0,003 / 0,01 / 0,03, RDW 3 000).  Linie z ../section-968/runs/jobs968.py.  runs/all.sh -> out/runs970.log; wyniki w runs/runs970.tar.xz.
+Pliki: prereg970.txt (2026-12-10 16:24, UZUPELNIENIE 1 16:50), ana970.py -> out/ana970.txt.
+Pomiary: Bickel i Goodman, Phys. Rev. 148, 1 (1966) (tau 2p 1,600(4) ns).

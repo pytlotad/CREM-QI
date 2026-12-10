@@ -1,0 +1,52 @@
+AUDYT 970 -- L7: KOPIA PROMIENIUJACA Z SAMA FAZA ORBITALNA (BEZ FAZY SPINOWEJ ZEGARA), ZARODKI +/- (CZYSTE DUDNIENIE), MALE ZARODKI
+(program local970.cpp = ../section-969/local969.cpp + RADORB + RADPM; wodor F=0 / F=1, Ps p-Ps / o-Ps; SILNIK NIETKNIETY).
+PREREG 2026-12-10 16:24 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 969).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 969 (kopia z pelna faza zegara, zarodki 0,03 / 0,1 / 0,3, 8 katow, odjecie kontroli w mocy): wodor <|d12|^2> 0,535 / 0,438 / 0,399
+    (brak zbieznosci), tau 1,66 ns przy 0,03 (1,04 x 1,600); p-Ps / o-Ps 0,377; F=1 / F=0 1,005; 2s / 2p 1,96.
+  - Wodor: 3 omega_orb(n 2) = omega21 -- "pila" kopii przy tej samej czestosci; odjecie kontroli w mocy pomija czlon mieszany pila x dudnienie,
+    ktory wzgledem dudnienia rosnie jak 1 / sqrt(p1) -- mozliwa przyczyna braku zbieznosci (hipoteza).
+  - Faza zegara w liniach 923 (SOQ 0, SPS 0, bez DARW / HFC / ANN): phi = faza orbitalna - (MS1 Phi1 + MS2 Phi2), Phi_k = calka Omega_k.
+KONSTRUKCJA.  local970 = local969 + (a) RADORB (domyslnie 0): zapis kopii z faza phi + MS1 Phi1 + MS2 Phi2 (sama faza orbitalna; Phi_k calkowane
+  w kazdym kroku z tych samych temp co kolumny Phi), pole prowadzace bez zmian; (b) RADPM (domyslnie 0): przy wielu zarodkach dla kazdego
+  (kat, wielkosc) takze zarodek z przeciwnym znakiem; linia "# 969 RD" ma wtedy 2K trojek (najpierw +, potem -).  Bez RADORB i RADPM
+  bajtowo jak local969.
+BIEGI (9).  Faza 1: 1s z RADOUT i RADORB 1 (4 kanaly; zarodki tez bez fazy spinowej).  Faza 2: 2p wodor F=0 / F=1, p-Ps, o-Ps i 2s wodor F=0,
+  RADORB 1, RADPM 1, katy 0 ... 315 (8), wielkosci 0,003 / 0,01 / 0,03 (3) -> 48 zarodkow; TSEED 3e4, RDDT 0,5, RDW 3 000, TEND 3,3e4 (5).
+  Szacunek ~25 min.
+ANALIZA.  Dla kazdego (kat, wielkosc): b(t) = [d+(t) - d-(t)] / (2 sqrt(p1 (1 - p1))) w oknie [TSEED, TSEED + RDW] (pila, statyczny dipol zarodka
+  i trend znosza sie w roznicy); dopasowanie c0 + a cos wt + b sin wt dla x i y, w z siatki [0,8; 1,2] x (E2 - E1); |d12|^2 = (ax^2 + bx^2 +
+  ay^2 + by^2) / 4 (dla obracajacego sie dipola d = 2 sqrt(p1 p2) Re(d12 e^{iwt})); srednia po 8 katach; A = 4 w^3 |d12|^2 / (3 C^3).
+REGULY (wodor F=0 / F=1, Ps p-Ps / o-Ps osobno).
+ H970b  kontrola programu (testy przed biegami): bez RADORB / RADPM bajtowo jak local969; RADORB 1: linie bez "# 968" / "# 969" bajtowo jak bez.
+   Przewidywanie: TAK.
+ H970z  zbieznosc: <|d12|^2>(0,003) / <|d12|^2>(0,01) w [0,97; 1,03] w kazdym biegu 2p.  Przewidywanie: TAK.
+ H970c (GLOWNA C)  przy 0,003: p-Ps / o-Ps i F=1 / F=0 w [0,9; 1,1].  Przewidywanie: TAK (hipoteza fazy spinowej).
+ Raport bez reguly: tau wodoru wobec 1,600 ns (Bickel i Goodman 1966), Ps wobec 3,19 ns (QM), |d12| wobec 0,745 / 1,49; 2s / 2p; czestosc;
+   porownanie z 969 (faza pelna, odjecie w mocy).
+DECYZJA.  b, z, c TAK -> tempo dudnienia ustalone (A, tau) z kopii z faza orbitalna -- do kroku dynamicznego (bramka i); konstrukcja kopii:
+  faza orbitalna (zapis w Model.md).  c NIE przy z TAK -> roznica kanalow Ps nie z fazy spinowej (wyjasnic).  z NIE -> zbieznosci brak mimo
+  czystego dudnienia (szum / normowanie).
+LIMITS.  Tylko pomiar; zarodek z jednego biegu 1s na kanal; obroty w plaszczyznie; q 10, k 1; okno 3 000 j.a.
+UJAWNIENIE.  local970.cpp, runs/jobs970.py, runs/all.sh, ana970.py pisane po tym preregu; drzewo 5609419f.
+
+UZUPELNIENIE 1 (2026-12-10 16:50, po biegach i analizie).
+CZASY.  Budowa 16:26:33; faza 1 (4) do 16:32:56, faza 2 (5) do 16:45:23 (19 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 16:20).  ana970 16:49.
+ODSTEPSTWA.  (1) local970.cpp, runs/jobs970.py, runs/all.sh, ana970.py pisane po preregu.  (2) Blad edycji przed kompilacja testowa: komentarz
+  "// 970" wstawiony w srodek linii akumulatorow wylaczal Lacc / Tacc / R3acc -- poprawiony przed testami i biegami.  (3) Testy przed biegami
+  (TEND 1500): bez RADORB / RADPM bajtowo jak local969; RADORB 1 bez "# 970" bajtowo jak bez.  (4) Regul nie zmieniano.
+WERDYKTY (wodor F=0 / F=1, Ps p-Ps / o-Ps osobno).
+  H970b  TAK.
+  H970z  TAK: <|d12|^2>(0,003) / (0,01) = 1,0000 w czterech kanalach (0,01 / 0,03: 1,0002 - 1,0004) -- czyste dudnienie jest liniowe w zarodku.
+  H970c (GLOWNA C)  NIE: p-Ps / o-Ps 0,4104 (F=1 / F=0 1,0067) -- roznica kanalow Ps zostaje przy kopii z sama faza orbitalna; hipoteza fazy
+    spinowej (969) odrzucona.
+RAPORT (0,003, srednia po 8 katach).  Wodor |d12| 0,6408 / 0,6429 (QM 0,745); tau F=0 2,1604 ns = 1,350 x 1,600 ns (Bickel i Goodman 1966),
+  F=1 2,1459 ns = 1,341; linia 10,19780 eV = 121,5794 nm (E2 - E1 modelu; czestosc piku = model do 1e-5 we wszystkich zarodkach).  Ps |d12| p-Ps
+  1,248, o-Ps 1,948 (QM 1,49); tau 4,557 / 1,872 ns (QM 3,19).  2s -> 1s / 2p 1,87 (QM wzbronione).  Rozrzut po katach jak 969 (wodor 1,82).
+  Porownanie z 969: wynik 969 przy malym zarodku (0,535, tau 1,66 ns) byl artefaktem odjecia kontroli w mocy (czlon mieszany pila x dudnienie
+  przy omega21 = 3 omega_orb); czyste dudnienie daje 0,4106 niezaleznie od wielkosci (969 przy 0,3: 0,399).
+POST HOC (hipotezy, bez nowych liczb).  Kanaly Ps roznia sie biegami 2p i 1s (spin w zegarze zmienia faze prowadzenia, a wiec ksztalt / precesje
+  orbit i zapisany wzor); test: zarodek krzyzowy (o-Ps 2p z zarodkiem p-Ps i odwrotnie) rozdzieli wklad zarodka 1s od wkladu biegu 2p.
+DECYZJA (wg preregu).  z TAK, c NIE -> tempo dudnienia wodoru ustalone: tau 2,16 / 2,15 ns = 1,35 / 1,34 pomiaru (co do rzedu); roznica kanalow
+  Ps nie z fazy spinowej kopii -- do wyjasnienia (zarodek krzyzowy).  Konstrukcja kopii: faza orbitalna + zarodki +/- (zapis w Model.md).  Dalej
+  -- do autora.

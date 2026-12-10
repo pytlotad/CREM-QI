@@ -174,3 +174,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 967 | przegląd przed L7: rekomendowany zarodek pierścienia niższej orbity (751, 878 za; SED odpada wg 753) |
 | (pole lokalne) | 968 | L7 stopień 1 (tylko pomiar): kopia pola z częstością własną + zarodek 1s → linia przy ω₂₁ modelu, τ 2p wodoru 2,26 ns = 1,41 pomiaru; 2s → 1s niewzbronione |
 | (pole lokalne) | 969 | orientacja zarodka 1s: duża zależność; po uśrednieniu wodór τ 1,66 ns (1,04 pomiaru, bez zbieżności w zarodku); kanały Ps nadal różne (faza spinowa w kopii?) |
+| (pole lokalne) | 970 | czyste dudnienie (zarodki ±): τ 2p wodoru 2,16 ns = 1,35 pomiaru, liniowe w zarodku; kanały Ps nadal różne mimo fazy orbitalnej |

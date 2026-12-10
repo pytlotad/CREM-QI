@@ -12676,6 +12676,21 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Czyste dudnienie: czas życia 2p wodoru 2,16 ns = 1,35 pomiaru (audyt 970)
+
+W wodorze dudnienie przejścia 2p → 1s ma dokładnie tę samą częstość co trzecia harmoniczna obiegu orbity n = 2. Dlatego wcześniejsze odejmowanie tła mogło fałszować wynik. Tym razem każdy zarodek 1s wstrzykiwaliśmy dwa razy, ze znakiem plus i minus. Różnica obu pomiarów zawiera samo dudnienie, a tło znosi się dokładnie.
+
+| | wynik |
+|---|---|
+| zależność od wielkości zarodka | brak (do 0,04 %) |
+| element dipolowy wodoru (średnia po orientacji) | 0,641 (QM 0,745) |
+| czas życia 2p wodoru | **2,16 ns** (pomiar 1,600 ns: **1,35**) |
+| częstość | = różnica poziomów modelu do 10⁻⁵ |
+
+Wynik 1,66 ns z audytu 969 był więc artefaktem metody. Wartość ustalona wynosi 1,35 pomiaru, nadal co do rzędu i bez wpisywania tempa z teorii.
+
+Kopia pola zapisywała tym razem tylko fazę orbity, bez fazy spinu, a mimo to dwa stany spinowe pozytonium nadal różnią się 2,4 razy. Przyczyną nie jest więc faza spinu w kopii. Prawdopodobnie różnią się same orbity w obu kanałach. Przejście 2s → 1s wciąż nie jest zakazane.
+
 #### Orientacja zarodka ma znaczenie; po uśrednieniu wodór daje 1,66 ns (audyt 969)
 
 W jednym biegu przetestowaliśmy 24 zarodki stanu 1s naraz: osiem obrotów i trzy wielkości. Kopia pola jest bierna, więc każdy zarodek można policzyć osobno.

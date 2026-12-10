@@ -12676,6 +12676,20 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Etap L6 (pozytonium) zamknięty (audyt 966)
+
+Autor zamknął etap pozytonium. Audyt 966 nie ma nowych biegów: analizy czterech audytów etapu, uruchomione ponownie na zarchiwizowanych biegach, dają bajtowo te same wyniki.
+
+| wielkość | model / pomiar |
+|---|---|
+| 1S orto − para | −1,6·10⁻³ (Ritter 1984) |
+| linia 1S–2S o-Ps | +7,35·10⁻⁷ (Fee 1993; wynik po fakcie, przyjęty przez autora) |
+| ν₀ (n = 2) | 0,97 (Gurung 2020) |
+| ν₂ (n = 2) | 1,12 (spiny ∥ L) / 1,30 (model wektorowy) (Sheldon 2023) |
+| ν₁ (n = 2) | 1,18 (wartość pomiaru niepotwierdzona) |
+
+Przy okazji poprawiono przypis w dokumencie zakresu: praca Hagena i in. z 1993 r. mierzyła ν₂, nie ν₁. Zamknięte są już etapy L1–L6. Następny jest L7: mechanizm, który sam wywołuje przejście między poziomami i dostarcza jego energię.
+
 #### Pozytonium n = 2: wszystkie trzy przedziały 2³S₁ → 2³P_J co do rzędu (audyt 965)
 
 Stany 2³P₀ i 2³P₁ nie dają się otrzymać, ustawiając spiny tylko „w górę” lub „w dół” względem orbity. Autor wybrał model wektorowy: łączny spin pary jest pochylony do momentu orbitalnego pod kątem, przy którym długość wektora L + S odpowiada kwantowemu J. Daje to 60° dla J = 2, 120° dla J = 1 i 180° dla J = 0. Płaszczyzna orbity może się przy tym obracać (wariant z audytu 961), a oddziaływanie spin–spin liczone jest z pełnego pola dipola w 3D.

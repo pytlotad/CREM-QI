@@ -1,0 +1,33 @@
+AUDYT 966 -- ZAMKNIECIE L6: STOPIEN 1 (962) + LINIA 1S - 2S o-Ps (963, po fakcie, przyjeta) + n 2 (964, 965)
+(BEZ BIEGOW; ARCHIWA 962 / 964 / 965; SILNIK NIETKNIETY).
+PREREG 2026-12-10 15:24 (przed skryptem i analiza).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 965: zamknac L6, przejsc do L7; poprawic przypis nu1).
+JUZ PRZED PREREGIEM (ujawnione; wszystkie liczby znane):
+  - 962: H962g TAK -- 1S p-Ps / o-Ps 203 058,49 MHz, -1,6e-3 od Ritter 1984.
+  - 963: H963L NIE (definicja przez D); po fakcie +7,35e-7 od Fee 1993, przyjete decyzja autora (d7).
+  - 964: H964n TAK -- nu2 9 681,76 MHz = 1,12 Sheldon 2023 (spiny || L).  965: H965n TAK -- nu0 0,967 Gurung 2020, nu2 1,30 Sheldon 2023, nu1 raport.
+  - Dokument zakresu przypisuje nu1 pracy Hagena 1993 (PRL 71, 2887); wyszukiwanie (965) przypisuje Hagena 1993 pomiar nu2 = 8 624,38 MHz;
+    nu1 bez zweryfikowanego zrodla.
+BRAMKA L6 (dokument zakresu): 1S p-Ps / o-Ps co do rzedu, potem 10 %; n 2 nu0, nu1, nu2 co do rzedu; 1S - 2S (Fee 1993); blokada elipsy Ps
+  w MODE 1 (890).
+KONSTRUKCJA.  ana966.py: archiwa runs962 / runs964 / runs965 rozpakowane do scratchpada; ana962, ana963, ana964, ana965 uruchomione (ANA_O) --
+  wynik ma byc bajtowo jak out/ana96x.txt; z odtworzonych wynikow linie werdyktow glownych.
+REGULY (Ps p-Ps / o-Ps; wodor bez zmian).
+ H966r  odtworzenie 4 / 4 bajtowo.  Przewidywanie: TAK.
+ H966g (GLOWNA G, bramka L6)  w odtworzonych: H962g TAK, H964n TAK, H965n TAK (H963L NIE w zapisie, po fakcie przyjete d7).  Przewidywanie: TAK.
+DECYZJA.  r i g TAK -> L6 ZAMKNIETE (962 - 966); poprawka przypisu nu1 w dokumencie zakresu (Hagena 1993 = nu2 8 624,38 MHz; nu1 zrodlo do
+  ustalenia); dalej L7 -- do autora.
+LIMITS.  q 10, krok H; importy: wspolczynnik anihilacji (QED), <S1.S2> (955), kat modelu wektorowego, <1/r^3> x 9/8.
+UJAWNIENIE.  ana966.py pisany po tym preregu; drzewo ddcb560b.
+
+UZUPELNIENIE 1 (2026-12-10 15:26, po analizie).
+CZASY.  ana966.py -> out/ana966.txt (15:26); bez biegow; archiwa rozpakowane do scratchpada x966 (usuniete).
+ODSTEPSTWA.  ana966.py pisany po preregu; bez poprawek po wynikach.  Bez innych odstepstw.
+WERDYKTY (Ps p-Ps / o-Ps; wodor bez zmian).
+  H966r  TAK (4 / 4: ana962 2 073 B, ana963 3 246 B, ana964 2 447 B, ana965 2 229 B identyczne).
+  H966g (GLOWNA G, bramka L6)  TAK: H962g TAK, H964n TAK, H965n TAK; H963L NIE w zapisie (po fakcie przyjete, d7).
+RAPORT.  Bilans L6: 1S p-Ps / o-Ps 203 058,49 MHz = -1,6e-3 Ritter 1984 (rzad i 10 %: T); 1S - 2S o-Ps +7,35e-7 Fee 1993 (po fakcie, d7);
+  n 2: nu0 0,967 Gurung 2020, nu2 1,12 (964, spiny || L) / 1,30 (965, model wektorowy) Sheldon 2023, nu1 1,18 x 13 012,42 (niezweryfikowane);
+  blokada elipsy Ps w MODE 1: trzymanie T poza k 2 w stanach (2, 3/2) (dr ~1,7e-6, 956 / 964 / 965).
+  L6 importuje: wspolczynnik anihilacji (QED, 962), <S1.S2> (955), <1/r^3> x 9/8 (957), kat modelu wektorowego (965).  Zostawia: |S| klasyczne 1
+  (spin-orbita J 2 polowiona w modelu wektorowym), tensor klasyczny, blad trzymania Ps 0,992 w czesci kontaktowej, zrodlo pomiaru nu1.
+DECYZJA (wg preregu).  r i g TAK -> L6 ZAMKNIETE (962 - 966).  Przypis nu1 w dokumencie zakresu poprawiony.  Dalej L7 -- do autora.

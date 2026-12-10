@@ -170,3 +170,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 963 | linia 1S–2S o-Ps z kontaktem i anihilacją z dynamiki: wg preregu NIE (D ślepe na J), po fakcie +7,35·10⁻⁷ od Fee 1993 |
 | (pole lokalne) | 964 | L6 n = 2: pole dipola partnera w BMT (spin–spin z dynamiki) → ν₂ o-Ps 9 681,76 MHz = 1,12 Sheldon 2023 |
 | (pole lokalne) | 965 | model wektorowy w quasi-3D (SOF 2 + SSD 3D): ν₀ / ν₁ / ν₂ o-Ps 17 886 / 15 321 / 11 219 MHz = 0,97 / 1,18 / 1,30 pomiarów, kolejność jak pomiary |
+| (pole lokalne) | 966 | zamknięcie L6 (bez biegów, analizy 962–965 bajtowo z archiwów); L6 ZAMKNIĘTE; dalej L7 |

@@ -1,0 +1,11 @@
+AUDYT 962 -- PROVENANCE (L6 STOPIEN 1: ANIHILACJA WIRTUALNA o-Ps JAKO FAZA KONTAKTOWA)
+Drzewo bazowe: fd194afb (audyt 961).  Silnik nietkniety.
+Program: local962.cpp = ../section-955/local955.cpp + ANN (skok fazy -2 pi dJ_a P_T przy kontakcie S, dJ_a = 2 mu^2 / (m1 m2 C^2), P_T = 1 dla o-Ps;
+  decyzja autora "Faza, wspolczynnik QED"); ANN 0 bajtowo jak local955.  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4,
+  ulimit -v 2500000).
+Biegi: runs/jobs962.py (7 = N 6: o-Ps 1S k 0,5 / 1 / 2 i 2S k 2 / 4 / 8, linie 955 P1 (923 + DARW 1 DSEL 1 HFC 1 SPS 1, q 10) + ANN 1;
+  K 1: p-Ps 1S k 1 + ANN 1).  runs/all.sh -> out/runs962.log; wyniki w runs/runs962.tar.xz.
+Bazy: ../section-955/runs/jobs955.py (linie), ../section-955/runs/runs955_1/_2.tar.xz (P1, P0), ../section-955/ana955.py (maszyneria),
+  ../section-911/ana911.py, ../section-912/out/p912_*.txt (alfa^-1).
+Pliki: prereg962.txt (2026-12-10 13:06, UZUPELNIENIE 1 13:33), ana962.py -> out/ana962.txt.
+Pomiary: Ritter i in., PRA 30, 1331 (1984) (1S p-Ps / o-Ps = 203 389,10(74) MHz).

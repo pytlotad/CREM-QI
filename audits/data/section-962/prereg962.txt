@@ -1,0 +1,48 @@
+AUDYT 962 -- L6 STOPIEN 1: ANIHILACJA WIRTUALNA o-Ps JAKO FAZA KONTAKTOWA; ROZSZCZEPIENIE 1S p-Ps / o-Ps WOBEC RITTER 1984
+(program local962.cpp = ../section-955/local955.cpp + ANN; Ps p-Ps / o-Ps, 1S i 2S; wodor bez zmian; SILNIK NIETKNIETY).
+PREREG 2026-12-10 13:06 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 961: L6 stopien 1).
+DECYZJA AUTORA (AskUserQuestion): "Faza, wspolczynnik QED" -- jak kontakt 955: skok fazy psi -2 pi dJ_a na perycentrum stanu S, tylko w
+  trypleci (o-Ps), dJ_a = 2 mu^2 / (m1 m2 C^2) z jednofotonowej anihilacji wirtualnej (dE = 2 pi |psi(0)|^2 / (m^2 C^2), |psi(0)|^2 =
+  mu^3 / (pi n^3)).  Import wspolczynnika, ujawniony; nie wynik dynamiki.
+JUZ PRZED PREREGIEM (ujawnione):
+  - 955 (HFC 1 SPS 1, q 10, k -> 0): Ps dE p-Ps -87 115,757, o-Ps +29 036,208 MHz (dE / dE_c 0,992 -- blad trzymania Ps), Delta(1S) kontakt
+    116 151,965 MHz = 0,5711 Ritter (4/7 = 0,5714); 2S: dE / dE_c 0,994.
+  - Rachunek: dJ_a Ps = 1 / (2 C^2); dE_a(1S) = mu dJ_a = 1 / (4 C^2) Ha = alfa^2 / 4 Ha = 87 594 MHz (najnizszy rzad, 3/7 calosci bez g).
+    Przewidywanie Delta(1S) = 116 152 + ~0,992 x 87 594 ~ 203 050 MHz, czyli ~ -1,7e-3 od Ritter 1984 (203 389,10(74) MHz).
+  - Ritter (pomiar) zawiera poprawki QED wyzszego rzedu (~ -0,5 % wzgledem alfa^4 7/12); model ich nie ma (poza g w kontakcie).
+KONSTRUKCJA.  local962 = local955 + ANN (domyslnie 0; ANN 0 -> wydruk bajtowo jak local955): przy zdarzeniu kontaktu (ta sama galaz co DARW / HFC,
+  DSEL 1 -> |Lc| < LTH) s.phi -= ANN 2 pi dJ_a P_T, P_T = 1 gdy MS1 MS2 > 0 (o-Ps), 0 inaczej; naglowek "# 962 ANN x PT x dJa x" tylko przy
+  ANN != 0.  Wodor: ANN nie ustawiane (anihilacja tylko czastka-antyczastka).
+BIEGI (7; linie 955 P1 = 923 + DARW 1 DSEL 1 HFC 1 SPS 1, q 10, + ANN 1).
+  N: o-Ps 1S k 0,5 / 1 / 2 i 2S k 2 / 4 / 8 (6).
+  K: p-Ps 1S k 1 z ANN 1 (P_T = 0) = archiwum 955 P1 bajtowo poza linia "# 962" (1).
+  Baza: archiwum 955 (P1 p-Ps / o-Ps, P0).  xargs -P 4; szacunek ~40 min.
+DEFINICJE (jak 955).  Seria (k 0,5 / 1 / 2 przy 1S, 2 / 4 / 8 przy 2S): E0, J0 = granica liniowa k -> 0.  dE_ch = E0(ramie) - E0(955 P0);
+  Delta(nS) = dE_oPs(ANN) - dE_pPs(955 P1).  dJ_a = J0(N o-Ps) - J0(955 P1 o-Ps); dJ_a,c = 2 mu^2 / (m1 m2 C^2).
+REGULY (Ps: p-Ps / o-Ps osobno; wodor -- raport "bez zmian").
+ H962b  K = 955 bajtowo (bez linii "# 962"); ANN 0 = local955 (test przed biegami).  Przewidywanie: TAK.
+ H962h  0 STOP i trzymanie (911) w 6 biegach N.  Przewidywanie: TAK.
+ H962j  dJ_a / dJ_a,c w [0,98; 1,02] dla 1S i 2S.  Przewidywanie: TAK (~0,994).
+ H962g (GLOWNA G, L6 stopien 1)  Delta(1S) > 0 (o-Ps nad p-Ps) i |Delta(1S) / Ritter 1984 - 1| <= 0,10.  Przewidywanie: TAK (~ -1,7e-3).
+ Raport bez reguly: Delta(1S) w MHz / mm / ueV; 8 Delta(2S) / Delta(1S); czesc kontaktowa / anihilacyjna; dE_a / dE_a,c.
+DECYZJA.  b, h, g TAK -> L6 stopien 1 (1S p-Ps / o-Ps co do rzedu i do 10 %) spelniony; dalej L6: przedzialy n 2 (Gurung 2020, Hagena 1993,
+  Sheldon 2023) i 1S - 2S o-Ps (Fee 1993) -- do autora.  g NIE -> wyjasnic (znak / wspolczynnik).
+LIMITS.  q 10, jeden krok H; wspolczynnik anihilacji importem (QED); bez poprawek QED wyzszego rzedu; bez linii 1S - 2S (nastepny krok).
+UJAWNIENIE.  local962.cpp, runs/jobs962.py, runs/all.sh, ana962.py pisane po tym preregu; drzewo fd194afb.
+
+UZUPELNIENIE 1 (2026-12-10 13:33, po biegach i analizie).
+CZASY.  Budowa 13:07:32, 7 / 7 gotowe 13:32:51 (25 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 13:05).  ana962 13:33.
+ODSTEPSTWA.  (1) local962.cpp, runs/jobs962.py, runs/all.sh, ana962.py pisane po preregu.  (2) Test programu przed biegami (o-Ps 1S k 1,
+  TEND 1500): ANN 0 bajtowo jak local955, ANN 1 rozne, dJa 2,663967180e-05 = 1 / (2 x 137^2).  (3) Test ana962 na pustym katalogu
+  pokazal tylko wartosci 955 (znane); poprawiony brak funkcji ser (blad wykonania, przed wynikami).  Regul nie zmieniano.
+WERDYKTY (Ps p-Ps / o-Ps osobno; wodor bez zmian -- ANN nie ustawiane).
+  H962b  TAK (K p-Ps = 955 P1 bajtowo poza linia "# 962"; ANN 0 = local955).
+  H962h  TAK (o-Ps 1S i 2S: 0 STOP, trzymanie T).
+  H962j  TAK: dJ_a / dJ_a,c 1S 0,99381, 2S 0,99515 (dE_a / dE_a,c 0,99215 / 0,99409 -- jak kontakt 955, blad trzymania Ps).
+  H962g (GLOWNA G, L6 stopien 1)  TAK: Delta(1S) = 203 058,492 MHz = 1,4764 mm = 839,782 ueV, o-Ps nad p-Ps; wobec Ritter 1984 203 389,10 MHz:
+    -330,608 MHz = -1,626e-3 = -1,367 ueV (przewidywane ~ -1,7e-3).
+RAPORT.  p-Ps: dE = -87 115,757 MHz (kontakt, 955, bez zmian).  o-Ps: kontakt +29 036,208 + anihilacja +86 906,527 MHz.  Udzial anihilacji
+  0,4280 (3/7 = 0,4286 w najnizszym rzedzie bez g).  Delta(2S) = 25 431,618 MHz = 11,788 mm = 105,177 ueV; 8 Delta(2S) / Delta(1S) 1,00194.
+POST HOC.  Brak.  Reszta -1,6e-3 = blad trzymania Ps (0,992, jak 955) w przeciwna strone niz poprawki QED wyzszego rzedu, ktorych model nie ma.
+DECYZJA (wg preregu).  b, h, g TAK -> L6 stopien 1 (1S p-Ps / o-Ps co do rzedu i do 10 %) spelniony.  Dalej L6: przedzialy n 2 (Gurung 2020,
+  Hagena 1993, Sheldon 2023) i 1S - 2S o-Ps (Fee 1993) -- do autora.

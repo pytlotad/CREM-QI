@@ -1,0 +1,25 @@
+=== H962b: K (p-Ps 1S q 10 k 1, ANN 1, P_T 0) = 955 P1 bajtowo bez linii '# 962'; ANN 0 = local955 (test przed biegami) ===
+  K: IDENT
+H962b: TAK
+=== per seria (q 10, k -> 0): E0, J0 - n, L0 - 1/2; trzymanie ===
+  N  oPs 1S: E0 -2.497017094349e-01 | J0 - n +6.3141e-04 | L0 - 1/2 +5.917e-04 | trzymanie T
+  P1 pPs 1S: E0 -2.497325870915e-01 | J0 - n +5.6956e-04 | L0 - 1/2 +5.298e-04 | trzymanie T
+  P1 oPs 1S: E0 -2.497149246906e-01 | J0 - n +6.0494e-04 | L0 - 1/2 +5.652e-04 | trzymanie T
+  P0 pPs 1S: E0 -2.497193400196e-01 | J0 - n +5.9609e-04 | L0 - 1/2 +5.564e-04 | trzymanie T
+  P0 oPs 1S: E0 -2.497193400196e-01 | J0 - n +5.9609e-04 | L0 - 1/2 +5.564e-04 | trzymanie T
+  N  oPs 2S: E0 -6.245313262666e-02 | J0 - n +7.8823e-04 | L0 - 1/2 +8.070e-04 | trzymanie T
+  P1 pPs 2S: E0 -6.245699983146e-02 | J0 - n +7.2629e-04 | L0 - 1/2 +7.451e-04 | trzymanie T
+  P1 oPs 2S: E0 -6.245478776534e-02 | J0 - n +7.6172e-04 | L0 - 1/2 +7.805e-04 | trzymanie T
+  P0 pPs 2S: E0 -6.245534067949e-02 | J0 - n +7.5287e-04 | L0 - 1/2 +7.716e-04 | trzymanie T
+  P0 oPs 2S: E0 -6.245534067949e-02 | J0 - n +7.5287e-04 | L0 - 1/2 +7.716e-04 | trzymanie T
+=== H962h: 0 STOP i trzymanie w 6 biegach N ===
+H962h: TAK
+=== H962j: dJ_a / dJ_a,c w [0,98; 1,02] (dJ_a = J0(N o-Ps) - J0(955 P1 o-Ps)); dE_a / dE_a,c ===
+  1S: dJ_a / dJ_a,c 0.99381 | dE_a +86906.527 MHz, cel +87594.270 MHz, dE_a / dE_a,c 0.99215 T
+  2S: dJ_a / dJ_a,c 0.99515 | dE_a +10884.568 MHz, cel +10949.284 MHz, dE_a / dE_a,c 0.99409 T
+H962j: TAK
+=== H962g (GLOWNA G, L6 stopien 1): Delta(1S) = dE_oPs(HFC + ANN) - dE_pPs(HFC) > 0 i |Delta / Ritter 1984 - 1| <= 0,10 ===
+  Delta(1S) 203058.492 MHz = 1.4764 mm = 839.7824 ueV | kontakt (955) 116151.965 MHz, anihilacja 86906.527 MHz (udzial 0.4280, QED najnizszy rzad 3/7 bez g) | wobec Ritter 1984 203389.1 MHz: -330.608 MHz = -1.6255e-03 = -1.3673 ueV
+  Delta(2S) 25431.618 MHz = 11.7882 mm = 105.1767 ueV | kontakt (955) 14547.050 MHz, anihilacja 10884.568 MHz (udzial 0.4280, QED najnizszy rzad 3/7 bez g)
+H962g (GLOWNA G): TAK
+RAPORT: 8 Delta(2S) / Delta(1S) 1.00194

@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Pozytonium: rozszczepienie orto–para stanu podstawowego do 1,6·10⁻³ (audyt 962)
+
+W pozytonium elektron i pozyton mogą na chwilę zamienić się w foton i z powrotem. Ta wirtualna anihilacja podnosi tylko stan orto (spiny równoległe) i daje około 3/7 całego rozszczepienia orto–para. Audyt 955 odtworzył pozostałe 4/7, czyli kontakt magnetyczny.
+
+Autor zdecydował, że anihilacja wchodzi tak samo jak kontakt: jako mały skok fazy zegara przy każdym przejściu orbity S przez perycentrum, tylko w stanie orto. Współczynnik tego skoku pochodzi z elektrodynamiki kwantowej (jednofotonowa anihilacja) i jest jawnym importem.
+
+| | model | pomiar (Ritter i in. 1984) |
+|---|---|---|
+| 1S orto − para (MHz) | **203 058,49** | 203 389,10 |
+| (mm) | 1,4764 | 1,4740 |
+| (µeV) | 839,78 | 841,15 |
+| odchyłka | **−1,6·10⁻³** | |
+
+Rozkład: kontakt 116 152 MHz plus anihilacja 86 907 MHz, czyli udział anihilacji 0,428 (teoria najniższego rzędu: 3/7 = 0,4286). Stan 2S daje 25 432 MHz, a stosunek 8·2S/1S wynosi 1,002, zgodnie ze skalowaniem 1/n³. Stan para-pozytonium jest bajtowo taki sam jak bez anihilacji, a wodór nie jest dotknięty.
+
+Pozostała odchyłka wynika z dokładności trzymania orbity pozytonium (0,992). Model nie zawiera wyższych poprawek elektrodynamiki kwantowej. Pierwszy stopień etapu L6 jest spełniony.
+
 #### Etap L2 zamknięty: spin–orbita tylko w fazie, płaszczyzna obraca się sama (audyt 961)
 
 Po audycie 960 autor zdecydował, że energia spin–orbita ma działać wyłącznie przez fazę zegara, tak jak w strukturze subtelnej (etap L4). Płaszczyzna orbity ma się obracać zgodnie z precesją spinu, ale bez dodatkowej siły w płaszczyźnie orbity. Ten wariant to przełącznik SOF 2 w programie local961. Stare przełączniki dają bajtowo ten sam wynik co poprzedni program.

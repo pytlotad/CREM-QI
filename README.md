@@ -12676,6 +12676,21 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Pierwsze przejście 2p → 1s w dynamice z tempem z pola (audyt 971)
+
+Tempo zmierzone z dudnienia kopii pola zostało teraz użyte w ruchu: orbita oddaje energię z mocą wynikającą z tego tempa. Prawdziwy czas życia (1,6 ns) jest jednak o wiele dłuższy niż czas symulacji, więc tempo przyspieszono jawnym czynnikiem 30 000 i 100 000.
+
+Pierwsza próba z oporem działającym wzdłuż prędkości zrzucała orbitę na jądro. Opór zabierał moment pędu szybciej niż energię, a eliptyczna orbita 2p wydłużała się. Autor zdecydował, że siła ma zachowywać działanie radialne J_r = J − L, tak jak w przejściu 2p → 1s, gdzie J i L maleją razem o 1.
+
+| | wynik |
+|---|---|
+| stan końcowy | (n, L) = (1, ½), blokada n = 1 (J = 1,0001) |
+| energia oddana przez orbitę | 10,1980 eV wobec linii 10,1978 eV |
+| czas zejścia | dokładnie proporcjonalny do tempa (do 0,04 %), ale 1,14 × dłuższy od przewidywania |
+| bilans pracy | siła oporu przenosi tylko ok. 60 % energii orbity |
+
+To pierwsze przejście w tym prototypie, którego tempo pochodzi z samego pola, a nie z teorii. Orbita trafia dokładnie w stan 1s i oddaje energię linii. Do wyjaśnienia zostają stały czynnik 1,14 i brakujące 40 % w bilansie pracy.
+
 #### Czyste dudnienie: czas życia 2p wodoru 2,16 ns = 1,35 pomiaru (audyt 970)
 
 W wodorze dudnienie przejścia 2p → 1s ma dokładnie tę samą częstość co trzecia harmoniczna obiegu orbity n = 2. Dlatego wcześniejsze odejmowanie tła mogło fałszować wynik. Tym razem każdy zarodek 1s wstrzykiwaliśmy dwa razy, ze znakiem plus i minus. Różnica obu pomiarów zawiera samo dudnienie, a tło znosi się dokładnie.

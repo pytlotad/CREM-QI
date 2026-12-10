@@ -1,0 +1,63 @@
+AUDYT 971 -- L7 BRAMKA (i) DYNAMICZNIE: ZEJSCIE 2p -> 1s Z TEMPEM A_dyn Z CZYSTEGO DUDNIENIA KOPII (ZAMIAST IMPORTU P_QM), KONTO POLA (882)
+(program local971.cpp = ../section-970/local970.cpp + RR 6; wodor F=0 / F=1, Ps p-Ps / o-Ps; SILNIK NIETKNIETY).
+PREREG 2026-12-10 16:54 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 970: krok dynamiczny, bramka (i)).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 970 (kopia z faza orbitalna, czyste dudnienie, 8 katow, zarodek 0,003 - 0,03): wodor |d12|^2 0,4106 / 0,4133 (F=0 / F=1), A 1,1205e-8 /
+    1,1281e-8 j.a., tau 2,16 / 2,15 ns; Ps |d12|^2 1,557 / 3,794 (p-Ps / o-Ps), A 5,31e-9 / 1,29e-8.
+  - 881: bez konta pola blokada n 2 trzyma przy mocy rzedu kwantowej (pole doplaca 98 - 99 %).  882: z kontem pola (GBAL) blokada nie stawia oporu;
+    zejscie z oporem 4 f P_QM p1 p2 (p z energii czastki) logistyczne do 0,2 %, konczy sie blokada n 1; ziarno ln -> czas jak logistyka.  Do dzis
+    tempo bylo importem (P_QM = hbar omega A_QM).
+  - Prawdziwe tau = 6,6e7 j.a. >> czas biegu (~1e5): potrzebny jawny czynnik przyspieszenia FACC (jak f w 881 - 888).
+KONSTRUKCJA.  local971 = local970 + RR 6 (domyslnie RR jak dotad; RR 6 nowy): po zarodkach (RADORB 1, RADROTS 8 katow, RADS0S jedna wielkosc)
+  w oknie [TSEED, TSEED + ADW] co RDDT liczony |d12|^2 = |Z|^2 / (n1 n2), Z = sum (r - d0) a1 conj(a2) (a1 zarodek, a2 kopia, d0 statyczny dipol
+  kopii), srednia po katach i po oknie -> A_dyn = 4 w^3 <|d12|^2> / (3 C^3), w = E2 - E1 (energie modelu z zarodka); linia "# 971 ADYN".  Od
+  TSEED + ADW opor na ruchu wzglednym F = -P v_rel / |v_rel|^2, P = FACC w A_dyn p1 p2 (Crisp - Jaynes, bez czynnika 4), p2 = (Eq - E1N) / (E2N - E1N)
+  obciete do [0, 1], p1 = max(1 - p2, DELTA), Eq energia newtonowska jak RR 4, E2N = Eq w chwili zarodka, E1N = E2N - w.  GBAL 1, TDRAG = TSEED + ADW
+  (konto pola 882).  Linia "# 971 HALF t" przy pierwszym p2 <= 1/2.  RR != 6: bajtowo jak local970.
+BIEGI (5; linie 970 P (2p, q 10 k 1, L1), RADORB 1, RADIN = zrzuty 1s z archiwum 970, RADROTS 8 katow, RADS0S 0,03, TSEED 3e4, ADW 1 000,
+  DELTA 1e-3, GBAL 1, RR 6, PSUM 1):
+  D: FACC 3e4, TEND 8e4: wodor F=0, F=1, p-Ps, o-Ps (4).   F: wodor F=0, FACC 1e5, TEND 5e4 (1).   xargs -P 4; szacunek ~30 min.
+PRZEWIDYWANIE.  t_half (od TSEED + ADW do p2 = 1/2) = ln((1 - DELTA) / DELTA) / (FACC A_dyn) = 6,906 / (FACC A_dyn): wodor FACC 3e4 ~2,05e4 j.a.,
+  FACC 1e5 ~6,2e3; Ps p-Ps ~4,3e4, o-Ps ~1,8e4.
+REGULY (wodor F=0 / F=1, Ps p-Ps / o-Ps osobno).
+ H971b  RR != 6 bajtowo jak local970 (test przed biegami).  Przewidywanie: TAK.
+ H971a  A_dyn / A(970) w [0,97; 1,03] w kazdym kanale (ta sama kopia i zarodki, jedna wielkosc).  Przewidywanie: TAK.
+ H971d (GLOWNA D, bramka (i) dynamicznie)  w kazdym biegu: zejscie zachodzi ("# 971 HALF"), t_half / przewidywane w [0,9; 1,1] (przy FACC 3e4 i
+   1e5 -- tempo liniowe w FACC A_dyn), a na koncu blokada n 1 (J_tot koncowe w 1 +/- 0,01).  Przewidywanie: TAK (wodor); Ps niepewne (TEND).
+ Raport bez reguly: bilans (dE orbity / praca oporu, konto pola); energia przejscia wobec w; Ps; czas trwania zejscia.
+DECYZJA.  a, d TAK -> L7 bramka (i) w czesci dynamicznej: zejscie z blokady n 2 z tempem z pola (bez importu P_QM), liniowe w A_dyn x FACC;
+  zostaja: FACC (czas biegu), populacje z energii czastki (zastepnik Jaynesa z 882), wykladnik w omega / C (skan C) i Delta l -- do autora.
+  d NIE -> blokada lub konto pola nie przenosi tempa (rozklad).
+LIMITS.  FACC jawny (tempo x 3e4 / 1e5); populacje p1, p2 z energii czastki (882), nie z pola; A_dyn mierzone raz (okno ADW) i stale w zejsciu;
+  jedno C; MODE 1 z kontem pola po raz pierwszy (dotad MODE 0) -- ryzyko.
+UJAWNIENIE.  local971.cpp, runs/jobs971.py, runs/all.sh, ana971.py pisane po tym preregu; drzewo 5ec01945.
+
+DOPISEK (2026-12-10 16:58, po testach przed biegami, przed biegami wlasciwymi; decyzja autora).
+  Testy (wodor F=0, TSEED 1000, ADW 200, FACC 3e6 i 3e5): A_dyn 1,127e-8 (970: 1,12e-8); opor o stalej mocy wzdluz v_rel (prawo 882) zabiera L
+  szybciej niz J (L 1,50 -> 1,01 przy J 2,00 -> 1,75), orbita eliptyczna 2p spada na centrum (STOP r < 0,05) przed n 1 w obu testach.
+  DECYZJA AUTORA (AskUserQuestion): "Zachowujaca J_r = J - L".  Nowa sila RR 6: azymutalna F = (N / r) phi^ na ruchu wzglednym (czastka 2 +F,
+  1 -F), staly moment N = -P / Omega, Omega = (-2 Eq)^(3/2) / sqrt(mu) (Kepler z energii newtonowskiej): <dE/dt> = N <phi'> = -P, dL/dt = N,
+  <dJ_r/dt> = 0 (H' = -N phi, <d phi / d theta_r> = 0).  P, p1, p2, A_dyn bez zmian.  Reguly i progi bez zmian.  Zastepuje sile wzdluz v_rel.
+
+UZUPELNIENIE 1 (2026-12-10 17:27, po biegach i analizie).
+CZASY.  Budowa 17:01:08, 5 / 5 gotowe 17:27:05 (26 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 16:55).  ana971 17:27.
+ODSTEPSTWA.  (1) local971.cpp, runs/jobs971.py, runs/all.sh, ana971.py pisane po preregu.  (2) Testy przed biegami: RR != 6 bajtowo jak local970
+  (TEND 1500); dwa testy dzialania z sila wzdluz v_rel (STOP) -> DOPISEK 16:58 (decyzja autora: moment sily zachowujacy J_r); test z momentem
+  (FACC 3e5, TSEED 1000): zejscie 2p -> 1s do J 1,0000, L 0,5000, t_half 1,14 x przewidywane -- przed biegami wlasciwymi, reguly bez zmian.
+  (3) RR 6 wylaczony z bloku dopasowania dipola RR 1 / 2 (przed testami).  (4) ana971: poprawiony indeks parsowania linii ADYN (blad
+  wykonania, przed wynikami regul).
+WERDYKTY (wodor F=0 / F=1, Ps p-Ps / o-Ps osobno).
+  H971b  TAK.
+  H971a  TAK: A_dyn / A(970) F=0 1,0015, F=1 1,0015, p-Ps 1,0162, o-Ps 1,0029.
+  H971d (GLOWNA D)  NIE: zejscie zachodzi we wszystkich biegach, ale t_half / przewidywane = 1,1397 (F=0), 1,1400 (F=1), 1,1426 (p-Ps),
+    1,1428 (o-Ps), 1,1401 (F=0, FACC 1e5) -- poza [0,9; 1,1], ten sam czynnik w kazdym kanale; p-Ps nie konczy zejscia w TEND (J 1,302,
+    L 0,802 na koncu).  Wodor F=0 / F=1 i o-Ps koncza w blokadzie n 1: J 1,00009 / 1,00008 / 1,00032, L 0,50013 / 0,50013 / 0,50030.
+RAPORT.  Liniowosc w FACC: t_half(3e4) / t_half(1e5) = 3,3320 wobec 3,3333 (4e-4) -- tempo zejscia proporcjonalne do FACC x A_dyn ze stalym
+  czynnikiem 0,877.  Zejscie przy stalym J_r: (2, 3/2) -> (1, 1/2) bez spadku na centrum.  Energia orbity: wodor -0,374768 / -0,374764 Ha =
+  -10,1980 / -10,1978 eV wobec w = 10,1978 eV (2e-5); o-Ps -5,0981 eV wobec 5,0979.  Praca oporu tylko -0,223 (wodor F=0) / -0,225 / -0,034 (o-Ps)
+  Ha, prowadzenia -3,6e-3, konto pola +3,6e-3 -- reszta energii orbity (~40 % w wodorze) uchodzi innym kanalem (do rozlozenia: samoreakcja LL i
+  jej zwrot SAVG przy szybkim zejsciu, roznica energii newtonowskiej i relatywistycznej).
+POST HOC (hipotezy).  Staly czynnik 1,14 we wszystkich kanalach i przy obu FACC wskazuje na systematyke prawa, nie szum: np. srednia phi' na
+  orbicie MODE 1 rozna od Omega Keplera z Eq, albo udzial drugiego kanalu energii w p2 (energia newtonowska).
+DECYZJA (wg preregu).  a TAK, d NIE -> zejscie z blokady n 2 do n 1 dziala z tempem z pola, liniowo w FACC A_dyn (4e-4), ale z czynnikiem 0,877
+  wobec logistyki i z niezamknietym bilansem pracy oporu (60 % w wodorze).  Do rozlozenia przed zamknieciem bramki (i) -- do autora.

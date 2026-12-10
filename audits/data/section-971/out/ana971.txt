@@ -1,0 +1,12 @@
+=== H971b: RR != 6 bajtowo jak local970 (test przed biegami) -- UZUPELNIENIE ===
+=== per bieg: A_dyn (wobec 970), t_half zmierzone / przewidywane, J i L na koncu, bilans ===
+  D F0  FACC 3e+04: A_dyn 1.1222e-08 (970 1.1205e-08, 1.0015) | t_half 23380.2 / przew. 20514.9 = 1.1397 | J koniec 1.00009 L 0.50013 | dE orbity -0.374768 Ha = -10.1980 eV (w 0.374762 Ha = 10.1978 eV) | praca oporu -0.223244, prowadzenia -3.553e-03, konto pola +3.553e-03
+  D F1  FACC 3e+04: A_dyn 1.1298e-08 (970 1.1281e-08, 1.0015) | t_half 23231.1 / przew. 20378.0 = 1.1400 | J koniec 1.00008 L 0.50013 | dE orbity -0.374764 Ha = -10.1978 eV (w 0.374762 Ha = 10.1978 eV) | praca oporu -0.225423, prowadzenia -3.543e-03, konto pola +3.543e-03
+  D pPs FACC 3e+04: A_dyn 5.3985e-09 (970 5.3125e-09, 1.0162) | t_half 48729.8 / przew. 42646.4 = 1.1426 | J koniec 1.30235 L 0.80228 | dE orbity -0.095582 Ha = -2.6009 eV (w 0.187388 Ha = 5.0991 eV) | praca oporu -0.000328, prowadzenia +3.204e-14, konto pola -3.204e-14
+  D oPs FACC 3e+04: A_dyn 1.2972e-08 (970 1.2935e-08, 1.0029) | t_half 20281.4 / przew. 17747.5 = 1.1428 | J koniec 1.00032 L 0.50030 | dE orbity -0.187352 Ha = -5.0981 eV (w 0.187343 Ha = 5.0979 eV) | praca oporu -0.033522, prowadzenia -3.193e-03, konto pola +3.193e-03
+  F F0  FACC 1e+05: A_dyn 1.1222e-08 (970 1.1205e-08, 1.0015) | t_half 7016.9 / przew. 6154.5 = 1.1401 | J koniec 1.00008 L 0.50011 | dE orbity -0.374715 Ha = -10.1965 eV (w 0.374762 Ha = 10.1978 eV) | praca oporu -0.115471, prowadzenia -1.799e-03, konto pola +1.799e-03
+=== H971a: A_dyn / A(970) w [0,97; 1,03] ===
+H971a: F0 T, F1 T, pPs T, oPs T -> TAK
+=== H971d (GLOWNA D): zejscie, t_half / przewidywane w [0,9; 1,1], J koncowe 1 +/- 0,01 ===
+H971d (GLOWNA D): D F0 N, D F1 N, D pPs N, D oPs N, F F0 N -> NIE
+RAPORT liniowosc: t_half(3e4) / t_half(1e5) 3.3320 (oczekiwane 3,333 przy A stalym: 3.3333)

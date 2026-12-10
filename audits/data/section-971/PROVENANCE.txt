@@ -1,0 +1,9 @@
+AUDYT 971 -- PROVENANCE (L7 BRAMKA (i) DYNAMICZNIE: ZEJSCIE 2p -> 1s Z TEMPEM A_dyn Z KOPII)
+Drzewo bazowe: 5ec01945 (audyt 970).  Silnik nietkniety.
+Program: local971.cpp = ../section-970/local970.cpp + RR 6 (A_dyn z czystego dudnienia kopii, 8 orientacji; od TSEED + ADW moment sily N = -P / Omega,
+  P = FACC w A_dyn p1 p2, zachowujacy J_r -- decyzja autora w DOPISKU); RR != 6 bajtowo jak local970.  Kompilacja g++ -O3 -march=native -std=c++17
+  (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs971.py (5 = D: wodor F=0 / F=1, p-Ps, o-Ps FACC 3e4 TEND 8e4; F: wodor F=0 FACC 1e5 TEND 5e4; GBAL 1, TDRAG 31000, PSUM 1, ADW 1000,
+  DELTA 1e-3, RADORB 1, 8 katow, RADS0S 0,03); zrzuty 1s z ../section-970/runs/runs970.tar.xz.  runs/all.sh -> out/runs971.log; runs/runs971.tar.xz.
+Pliki: prereg971.txt (2026-12-10 16:54, DOPISEK 16:58, UZUPELNIENIE 1 17:27), ana971.py -> out/ana971.txt.
+Pomiary: Bickel i Goodman, Phys. Rev. 148, 1 (1966) (tau 2p wodoru; tempo w biegach przyspieszone FACC).

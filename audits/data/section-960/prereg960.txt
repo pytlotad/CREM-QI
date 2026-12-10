@@ -1,0 +1,45 @@
+AUDYT 960 -- L2 (iii): ROZDZIELENIE PRZYCZYNY ROZPADU BLOKADY L1 PRZY n 1 W QUASI-3D (POCHYLENIE SPINU BEZ SILY / SILA BEZ POCHYLENIA)
+(program ../section-952/local952.cpp bez zmian; wodor F=0, Ps o-Ps; SILNIK NIETKNIETY).
+PREREG 2026-12-10 10:47 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 959).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 959 B (D3 1 SOF 1 TILT 60, e 0,5, n 1): wodor F=0 / F=1 wychwyt przy 1/2 (t ~1,9e4), potem L -> -0,02 przy 1,5e5 przy J_tot 1 + 3e-5,
+    plaszczyzna do 62 st.; o-Ps J - n +0,153, L 0,65, kat do 80 st.; p-Ps (K = 0) jak 953; n 2 wszystkie jak 953 w oknie biegu.
+  - 953 (plasko) n 1 e 0,5: F=0 L_k 0,50014 t_cap 8 465; o-Ps L_k 0,50028 t_cap 5 088.
+  - Konstrukcja local952 (904): SOF 0 -> omega_perp = 0 (plaszczyzna stala), brak sily; w plaszczyznie E i B Biota-Savarta daja Omega || n,
+    wiec przy SOF 0 spin precesuje wokol n przy stalym S . n = MS cos(TILT), a zegar dostaje -sum (S . n)(Omega . n).  SOF 1 TILT 0:
+    K = sum k_i S_i || n -> omega_perp = 0 (plaszczyzna stala), zostaje sila spin-orbita w plaszczyznie (w plaskim local952 tylko drukowana).
+    Precesja plaszczyzny wymaga obu (SOF 1 i K nie || n).
+BIEGI (4): linie B 959 (X 953 n 1 e 0,5 + D3 1) dla wodoru F=0 i o-Ps:  T: SOF 0 TILT 60;  S: SOF 1 TILT 0.  TEND, CAPF, CAPMIN jak 953.
+  xargs -P 4; szacunek <= 1 h (bieg bez wychwytu do 1,6e5).
+DEFINICJE jak 953 / 959 (L_k, rozrzut, blokada, t_cap); kat plaszczyzny = acos(nz).
+REGULY (kanaly osobno: wodor F=0, o-Ps).
+ H960t  T: blokada przy 1/2, 0 STOP, t_k >= 4 t_cap, |L_k - L_k(953)| <= 1e-3, |J - n| <= 1e-3, w obu kanalach.  Przewidywanie: TAK
+   (spin pochylony bez sily = plaski zegar z MS cos 60).
+ H960s  S: to samo.  Przewidywanie: TAK (niepewne: sila spin-orbita w ruchu po raz pierwszy w MODE 1 z wychwytem).
+ H960p  T i S: kat plaszczyzny max <= 1e-6 rad (plaszczyzna stala z konstrukcji).  Przewidywanie: TAK.
+ Raport bez reguly: L(t), J_tot, t_cap wobec 953 i 959 B; skala precesji spinu.
+DECYZJA (GLOWNA R = rozdzielenie, wg wynikow t i s).
+  t TAK, s TAK -> przyczyna = precesja plaszczyzny (wymaga sily i pochylenia razem): blokada skalarnego J_tot nie trzyma L, gdy L zmienia
+    kierunek; dalej konstrukcja (blokada wektorowa / L . n) -- do autora.
+  t NIE -> przyczyna w zegarze (faza spinu pochylonego).  s NIE -> przyczyna w sile spin-orbita w plaszczyznie.  Oba NIE -> oba wklady.
+LIMITS.  Jedno q (100), jedno H, jeden kat (60 st.), n 1 e 0,5; bez wodoru F=1 (w 959 jak F=0) i p-Ps (K = 0).
+UJAWNIENIE.  runs/jobs960.py, runs/all.sh, ana960.py pisane po tym preregu; program bez zmian; drzewo 39532fc0.
+
+UZUPELNIENIE 1 (2026-12-10 11:24, po biegach i analizie).
+CZASY.  Budowa 10:48:04, 4 / 4 gotowe 11:23:36 (35 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 10:45).  ana960 11:23.
+ODSTEPSTWA.  (1) runs/jobs960.py, runs/all.sh, ana960.py pisane po preregu.  (2) Test ana960 na pustym katalogu pokazal tylko 953 / 959
+  (znane).  (3) Po wynikach (POST HOC): szeregi L(t), J_tot(t) dla S.  Regul nie zmieniano.
+WERDYKTY (wodor F=0, o-Ps).
+  H960t  TAK: SOF 0 TILT 60 -- F=0 L_k 0,50011 (953 0,50014), t_cap 8 458 (8 465), J - n +3,9e-5; o-Ps 0,50024 (0,50028), t_cap 5 088
+    (5 088), J - n +2,9e-4; oba CAPSTOP (t_k >= 4 t_cap), 0 STOP.
+  H960s  NIE: SOF 1 TILT 0 -- F=0 bez blokady (L_k 0,5057, rozrzut 0,11), o-Ps bez blokady (L_k 0,718, J - n +0,218).
+  H960p  TAK: kat plaszczyzny 0 we wszystkich czterech (plaszczyzna stala z konstrukcji).
+  GLOWNA R  t TAK, s NIE -> przyczyna = sila spin-orbita w plaszczyznie (SOF), nie pochylenie spinu w zegarze i nie sama precesja plaszczyzny.
+RAPORT.  S F=0: J_tot trzymane (1 + 4e-5 do 8e-4 na starcie), L libruje wokol 1/2 z rosnaca amplituda: 0,4985 (1,3e4), 0,483 (3,1e4),
+  0,518 (5,7e4), 0,464 (8,2e4), 0,537 (1,07e5), 0,447 (1,32e5), 0,553 (1,57e5); okres ~5e4.  S o-Ps: J_tot rosnie monotonicznie 1,110
+  (1,5e4) / 1,154 (5,2e4) / 1,202 (1,14e5) / 1,227 (1,59e5), L = J_tot - ~0,5.  k (904): wodor k1 8,1e-8, k2 2,67e-5; Ps k1 = k2 8,0e-5.
+POST HOC.  W local952 plaska sila spin-orbita jest tylko drukowana (FEM, 921), a energia spin-orbita wchodzi przez faze Thomasa-BMT w zegarze
+  (L4, 956 - 957).  SOF dodaje te sama energie drugi raz, jako sile w ruchu -- prawdopodobnie podwojne liczenie wobec konstrukcji L4.
+  Precesja plaszczyzny (omega_perp) jest w local952 sprzezona z sila (oba z SOF); osobno nie testowana.
+DECYZJA (wg preregu).  t TAK, s NIE -> przyczyna w sile spin-orbita w plaszczyznie.  Dalej (do autora): w MODE 1 spin-orbita tylko w fazie
+  (bez sily), precesja plaszczyzny jako sam obrot ukladu (nowy wariant SOF bez sily w plaszczyznie) -- test L2 (ii) i (iii) z nim.

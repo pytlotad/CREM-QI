@@ -12676,6 +12676,19 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Winna jest siła spin–orbita, nie pochylony spin (audyt 960)
+
+Audyt 959 pokazał, że w quasi-3D ze spinem pochylonym o 60° i siłą spin–orbita wychwyt L1 przy n = 1 się rozpada. Tutaj rozdzieliliśmy oba składniki na czterech biegach: wodór F=0 i o-Ps, n = 1.
+
+| wariant | wodór F=0 | o-Ps |
+|---|---|---|
+| sam pochylony spin (bez siły) | wychwyt przy ½ jak płasko | wychwyt przy ½ jak płasko |
+| sama siła spin–orbita (spin ⊥ płaszczyzna) | L kołysze się wokół ½ coraz mocniej | J_tot ucieka (+0,22) |
+
+Płaszczyzna orbity w obu wariantach stoi w miejscu, więc sama precesja płaszczyzny też nie jest przyczyną. Winna jest siła spin–orbita działająca na orbitę.
+
+W modelu energia spin–orbita jest już zapisana w fazie zegara (stąd struktura subtelna w etapie L4). Siła dodana w quasi-3D (audyt 904, sprzed L4) liczy tę samą energię drugi raz. Spójna wersja: spin–orbita tylko w fazie, a płaszczyzna orbity obraca się sama, bez dodatkowej siły. Decyzja należy do autora.
+
 #### Bramka L1 w quasi-3D: n = 2 trzyma, n = 1 ze spinem pochylonym nie (audyt 959)
 
 Punkt (iii) etapu L2 wymaga, żeby wynik L1 (wychwyt orbity przy L = l + ½) nie zmienił się, gdy orbita żyje w 3D: płaszczyzna może się obracać, a spin jest wektorem. Puściliśmy biegi bramki L1 z audytu 953 z przełącznikami quasi-3D z audytu 904. Program się nie zmienił.

@@ -164,3 +164,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 957 | L4 stopień 2: × 9/8 (kwantowe ⟨1/r³⟩) w fazie stanów P → 2P₃/₂ − 2P₁/₂ średnio 10 959,06 MHz, −9,1·10⁻⁴ od pomiaru; liniowość blokady r NIE (+9·10⁻⁴) |
 | (pole lokalne) | 958 | zamknięcie L4 (bez biegów, analizy 956 / 957 bajtowo z archiwów); L4 ZAMKNIĘTE; dalej L2 (iii) „wynik L1 bez zmian” w quasi-3D |
 | (pole lokalne) | 959 | L2 (iii) w MODE 1 z wychwytem: spin ⊥ płaszczyzna — wynik L1 bez zmian (fazy spinu do 1,6·10⁻⁵); spin 60° + SOF — n 2 i p-Ps bez zmian, wodór n 1 L odpływa po wychwycie przez zero (J_tot trzymane), o-Ps n 1 traci J_tot; L2 nie zamknięte |
+| (pole lokalne) | 960 | rozdzielenie: sam pochylony spin trzyma wychwyt L1, sama siła spin–orbita (SOF) go niszczy; SOF z 904 dubluje energię spin–orbita z fazy L4 |

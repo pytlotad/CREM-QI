@@ -1,0 +1,10 @@
+AUDYT 960 -- PROVENANCE (L2 (iii): ROZDZIELENIE TILT / SOF PRZY n 1)
+Drzewo bazowe: 39532fc0 (audyt 959).  Silnik nietkniety.
+Program: ../section-952/local952.cpp bez zmian (przelaczniki 904: D3, SOF, TILT).  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh,
+  xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs960.py (4 = linie X 953 n 1 e 0,5 wodor F=0 i o-Ps + D3 1; T: SOF 0 TILT 60, S: SOF 1 TILT 0).  runs/all.sh -> out/runs960.log;
+  wyniki w runs/runs960.tar.xz.
+Bazy: ../section-953/runs/jobs953.py, ../section-953/runs/runs953.tar.xz, ../section-959/runs/runs959.tar.xz (porownanie),
+  ../section-953/ana953.py (definicje), ../section-911/ana911.py (load).
+Pliki: prereg960.txt (2026-12-10 10:47, UZUPELNIENIE 1 11:24), ana960.py -> out/ana960.txt.
+Pomiary: brak nowych (bramka strukturalna).

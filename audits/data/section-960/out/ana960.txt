@@ -1,0 +1,17 @@
+=== per bieg (n 1 e 0,5): L_start -> L_k, rozrzut, blokada, t_cap, t_k, J - n, kat plaszczyzny max ===
+  F0 953 plasko        : L 0.4331 -> 0.50014 | rozrzut 0.0000 | blokada l+1/2 | t_cap 8465 t_k 34745 | J - n +6.53e-05 | kat max 0.000e+00 rad
+  F0 959 SOF 1 TILT 60 : L 0.4331 -> 0.02034 | rozrzut 0.1947 | blokada N | t_cap brak t_k 159997 | J - n +1.79e-05 | kat max 1.091e+00 rad
+  F0 960 SOF 0 TILT 60 : L 0.4331 -> 0.50011 | rozrzut 0.0000 | blokada l+1/2 | t_cap 8458 t_k 34743 | J - n +3.87e-05 | kat max 0.000e+00 rad
+  F0 960 SOF 1 TILT 0  : L 0.4331 -> 0.50567 | rozrzut 0.1125 | blokada N | t_cap brak t_k 159998 | J - n +4.72e-05 | kat max 0.000e+00 rad
+  oPs 953 plasko        : L 0.4336 -> 0.50028 | rozrzut 0.0000 | blokada l+1/2 | t_cap 5088 t_k 22872 | J - n +3.25e-04 | kat max 0.000e+00 rad
+  oPs 959 SOF 1 TILT 60 : L 0.4336 -> 0.65250 | rozrzut 0.0184 | blokada N | t_cap brak t_k 159993 | J - n +1.53e-01 | kat max 1.394e+00 rad
+  oPs 960 SOF 0 TILT 60 : L 0.4336 -> 0.50024 | rozrzut 0.0000 | blokada l+1/2 | t_cap 5088 t_k 22920 | J - n +2.85e-04 | kat max 0.000e+00 rad
+  oPs 960 SOF 1 TILT 0  : L 0.4336 -> 0.71753 | rozrzut 0.0197 | blokada N | t_cap brak t_k 159985 | J - n +2.18e-01 | kat max 0.000e+00 rad
+=== H960t: T (SOF 0 TILT 60) -- blokada 1/2, 0 STOP, t_k >= 4 t_cap, |dL_k| <= 1e-3, |J - n| <= 1e-3 ===
+H960t: F0 T, oPs T -> TAK
+=== H960s: S (SOF 1 TILT 0) -- to samo ===
+H960s: F0 N, oPs N -> NIE
+=== H960p: T i S -- kat plaszczyzny max <= 1e-6 rad ===
+H960p: T F0 T, T oPs T, S F0 T, S oPs T -> TAK
+=== GLOWNA R (rozdzielenie) ===
+R: t TAK, s NIE -> sila spin-orbita w plaszczyznie

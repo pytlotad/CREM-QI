@@ -1,0 +1,70 @@
+AUDYT 968 -- L7 STOPIEN 1: POLE PROMIENIUJACE JAKO KOPIA Z CZESTOSCIA WLASNA, ZAROD 1s WSTRZYKNIETY JAWNIE; DUDNIENIE 2p - 1s I TAU 2p (TYLKO POMIAR)
+(program local968.cpp = ../section-965/local965.cpp + RAD; wodor F=0 / F=1, Ps p-Ps / o-Ps; SILNIK NIETKNIETY).
+PREREG 2026-12-10 15:36 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 967).
+DECYZJA AUTORA (AskUserQuestion): "Pole promieniujace jako kopia, tylko pomiar" -- pole prowadzace bez zmian (L1 - L6 bajtowo z konstrukcji);
+  druga kopia zapisu z czestoscia wlasna (878) + zarodek 1s jawnie; dipol |psi|^2 kopii -> czestosc, moc, A, tau; bez przejscia w dynamice.
+JUZ PRZED PREREGIEM (ujawnione):
+  - 878 (local878, MODE 0, pierscienie kolowe): dudnienie przy (E2 - E1) / h 0,994 - 0,998; amplituda = przekrycie pierscieni; tempo QM przy
+    szerokosci pierscienia w ~ 1,8 (w = 1,5: 0,52 tempa QM).  Obecne jadro W = 2 (wodor), 4 (Ps).  W L1 stany 1s = (1, 1/2) (e 0,866) i
+    2p = (2, 3/2) (e 0,661) sa elipsami, nie pierscieniami -- przenoszenie 878 niepewne.
+  - Wodor: 3 omega_orb(n 2) = 3 mu / 8 = omega21 dokladnie (harmoniczna "pily" swiezosci 876 przy tej samej czestosci; 878: H878f trafil w nia).
+    Stad okno kontrolne bez zarodka (przed TSEED) w tym samym biegu.
+  - QM: |<1s|z|2p0>| = 0,745 a0, A(2p) = 4 omega^3 |d12|^2 / (3 c^3) = 1,516e-8 j.a. = 6,27e8 / s, tau 1,595 ns; pomiar 1,600(4) ns (Bickel i
+    Goodman, Phys. Rev. 148, 1 (1966)); Ps 2p (QM, nie pomiar) 3,19 ns.
+KONSTRUKCJA.  local968 = local965 + RAD (domyslnie 0; RAD 0 -> wydruk bajtowo jak local965; RAD 1 -> linie bez "# 968" bajtowo jak RAD 0):
+  - kopia FC na tej samej siatce: kazdy zapis (ta sama waga, jadro, GAM, TAUEX co pole prowadzace) dodaje w e^{i (phi_w + E_w t_w)},
+    E_w = energia mechaniczna w chwili zapisu (jak bin 878, jeden bin); odczyt psi_C = FC e^{-GAM t} e^{-i E t} (E biezaca).
+  - RADOUT (sciezka): na koncu biegu zapis kopii (komorki != 0: x, y, Re, Im amplitudy rzeczywistej) i energii E_w ostatniego zapisu.
+  - RADIN (sciezka), TSEED, RADS0: przy pierwszym kroku t >= TSEED kopia z pliku (najblizsza komorka) jako zarodek F1 z energia E1 z pliku,
+    przeskalowana tak, ze sum |F1|^2 = RADS0^2 sum |FC|^2 w chwili TSEED; potem zanika z GAM jak pole (bez nowych zapisow).
+  - RDDT, RDW: od TSEED - RDW do TSEED + RDW co RDDT linia "# 968 RD t dx dy p1 E" -- dipol gestosci |FC e^{-iEt} + F1 e^{-iE1 t}|^2 (znormowany),
+    p1 = sum |F1|^2 / (sum |F1|^2 + sum |FC|^2), E biezaca.
+ANALIZA (ana968.py).  Okno po zarodku [TSEED, TSEED + RDW] i kontrolne [TSEED - RDW, TSEED): y(t) = (d(t) - trend liniowy) / sqrt(p1 p2) (w kontrolnym
+  p1 z pierwszej probki po TSEED); dopasowanie c0 + c1 t + a cos wt + b sin wt dla x i y, w z siatki w [0,8; 1,2] x (E2 - E1)_model, maksimum
+  mocy; |d12|^2 = (ax^2 + bx^2 + ay^2 + by^2) / 4 (po odjeciu kontrolnego przy tej samej w, w mocy); A = 4 w^3 |d12|^2 / (3 C^3); tau = 1 / A
+  (j.a. 2,4188843e-17 s), raport tez z C -> 137,035999 (x (137 / 137,036)^3).  Szerokosc linii: polowkowa szerokosc piku mocy w w.
+BIEGI (10; linie 923 q 10 k 1 (1, 1/2) i l32 (2, 3/2) jak 947 / 956 (bez L5: fazy kontaktowe nie zmieniaja energii mechanicznej -- ujawnione)):
+  S: 1s z RADOUT (TEND 2e4), wodor F=0, F=1, p-Ps, o-Ps (4).
+  P: 2p z RADIN (1s tego kanalu), TSEED 3e4, RADS0 0,3, RDDT 0,5, RDW 2 000, TEND 3,2e4 (4).
+  A: wodor F=0 2p z RADS0 1,0 (1) -- niezaleznosc A od zarodka.
+  L: wodor F=0 2s (2, 1/2) (linia 923 q 10 k 4) z zarodkiem 1s RADS0 0,3 (1) -- Delta l = 0 (raport).
+  Kontrola przed biegami: RAD 0 = local965 bajtowo; RAD 1 bez linii "# 968" = RAD 0 (krotki bieg).  xargs -P 4; szacunek ~40 min.
+REGULY (wodor F=0 / F=1 osobno; Ps p-Ps / o-Ps osobno).
+ H968b  kontrola programu (test przed biegami): TAK.  Przewidywanie: TAK.
+ H968f (bramka iii)  czestosc piku po zarodku w / (E2 - E1)_model w [0,99; 1,01] i moc piku > 10 x kontrolna przy tej samej w; szerokosc
+   polowkowa < 1e-2 w (rozdzielczosc okna 2 000 j.a. ~ 2 pi / 2000 -- bramka 1e-3 nieosiagalna w tym oknie, ujawnione).  Przewidywanie: TAK.
+ H968s  wodor F=0: A(RADS0 1,0) / A(RADS0 0,3) w [0,8; 1,25] (A nie zalezy od zarodka).  Przewidywanie: TAK.
+ H968t (GLOWNA T, bramka ii co do rzedu)  wodor F=0 i F=1: tau / 1,600 ns w [0,316; 3,16].  Przewidywanie: niepewne (878: W = 2 ~ tempo QM
+   dla pierscieni; elipsy L1 nieznane).
+ Raport bez reguly: Ps tau wobec 3,19 ns (QM); |d12| wobec 0,745 (wodor) / 1,49 (Ps, x 2 promien); 2s -> 1s A wobec 2p (Delta l = 0: QM 0);
+   linia w eV / nm / Hz.
+DECYZJA.  f, s, t TAK -> L7 stopien 1: pole z czestoscia wlasna i zarodkiem 1s promieniuje przy omega21 z tempem rzedu QM (pomiar, nie
+  dynamika); dalej: przejscie w dynamice (reakcja od dipola kopii) albo pochodzenie zarodka -- do autora.  t NIE -> rozklad: |d12| modelu
+  wobec QM (ksztalt elips L1, W).  f NIE -> czestosc wlasna kopii nie daje dudnienia przy L1 (wyjasnic).
+LIMITS.  Tylko pomiar (bez reakcji na ruch); zarodek importem (kopia 1s z osobnego biegu); jedno W, q 10, k 1; bramka (i) (wykladnik) i (iv)
+  (bilans) nie w tym audycie; szerokosc linii ograniczona oknem.
+UJAWNIENIE.  local968.cpp, runs/jobs968.py, runs/all.sh, ana968.py pisane po tym preregu; drzewo c964802b.
+
+UZUPELNIENIE 1 (2026-12-10 15:58, po biegach i analizie).
+CZASY.  Budowa 15:39:07; faza 1 (4) do 15:45:56, faza 2 (6) do 15:57:54 (19 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 15:40).  ana968 15:58.
+ODSTEPSTWA.  (1) local968.cpp, runs/jobs968.py, runs/all.sh, ana968.py pisane po preregu.  (2) Testy przed biegami: RAD 0 = local965 bajtowo,
+  RAD 1 bez "# 968" = RAD 0 (TEND 1500); test dzialania (1s TEND 1500, 2p TSEED 2000 RDW 300): pik przed zarodkiem 0,125 (orbita), po 0,3760
+  wobec E2 - E1 0,3757 -- jakosciowo, przed biegami wlasciwymi.  (3) Regul nie zmieniano.
+WERDYKTY (wodor F=0 / F=1, Ps p-Ps / o-Ps osobno).
+  H968b  TAK.
+  H968f (bramka iii)  NIE: F=0 T, F=1 T, p-Ps N, o-Ps N.  Czestosc piku = (E2 - E1)_model do 4e-4 we wszystkich (wodor 1,00000; Ps 1,0004 /
+    1,0002); moc 2 000 - 10 000 x kontrola; szerokosc polowkowa wodor 7,6e-3, Ps 1,52e-2 > 1e-2 -- granica rozdzielczosci okna 2 000 j.a. przy
+    o polowe nizszej czestosci Ps (2 pi / (2000 w) = 1,7e-2), nie szerokosc fizyczna (ujawnione w preregu tylko dla 1e-3).
+  H968s  NIE: A(RADS0 1,0) / A(RADS0 0,3) = 0,6035 (wodor F=0) -- A zalezy od wielkosci zarodka (<p1> 0,169 wobec 0,021).
+  H968t (GLOWNA T)  TAK: wodor F=0 tau 2,2588 ns = 1,412 x 1,600 ns (Bickel i Goodman 1966), F=1 2,2212 ns = 1,388 (c rzeczywiste).
+RAPORT.  Linia wodoru 10,19780 eV = 121,5794 nm = 2,46582e15 Hz (model E2 - E1 bez struktury subtelnej i L5); Ps 5,1011 / 5,0989 eV = 243,05 /
+  243,16 nm.  |d12| wodor 0,627 / 0,632 (QM 0,745), Ps p-Ps 1,131 / o-Ps 1,776 (QM 1,49); Ps tau p-Ps 5,540 ns (1,74 x 3,19 QM), o-Ps 2,250 ns
+  (0,71 x).  2s -> 1s (Delta l = 0): A = 2,60 x A(2p), tau 0,869 ns -- w QM wzbronione (bramka v nie spelniona w tym obrazie).
+POST HOC (bez nowych liczb; hipotezy do sprawdzenia).  (a) Roznica p-Ps / o-Ps (|d12| 1,13 / 1,78) przy E1 niezaleznym od spinu: prawdopodobnie
+  zalezy od wzajemnej orientacji elipsy 1s (zarodek z osobnego biegu, kierunek perycentrum ustalony) i elipsy 2p w chwili TSEED -- |d12| trzeba
+  usrednic po orientacji (w QM 1s izotropowy).  (b) Zaleznosc A od zarodka: wzory p1, sqrt(p1 p2) zakladaja ortogonalnosc wzorow 1s i 2p
+  kopii; przy duzym zarodku czlon mieszany w normie i statyczny dipol zarodka moga zmieniac normowanie.  (c) Regula wyboru wedlug harmonicznej
+  katowej zapisu idzie z J (= n), nie z L: 2s i 2p maja te sama harmoniczna 2, stad brak zakazu Delta l = 0.
+DECYZJA (wg preregu).  t TAK, f NIE (tylko szerokosc Ps, ograniczenie okna), s NIE -> warunek "f, s, t TAK" niespelniony.  Pole z czestoscia
+  wlasna i zarodkiem 1s promieniuje dokladnie przy (E2 - E1)_model z tempem wodoru 1,4 x pomiaru (co do rzedu); do wyjasnienia przed krokiem
+  dynamicznym: zaleznosc od orientacji zarodka (a), od wielkosci zarodka (b), brak zakazu 2s -> 1s (c).  Dalej -- do autora.

@@ -172,3 +172,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 965 | model wektorowy w quasi-3D (SOF 2 + SSD 3D): ν₀ / ν₁ / ν₂ o-Ps 17 886 / 15 321 / 11 219 MHz = 0,97 / 1,18 / 1,30 pomiarów, kolejność jak pomiary |
 | (pole lokalne) | 966 | zamknięcie L6 (bez biegów, analizy 962–965 bajtowo z archiwów); L6 ZAMKNIĘTE; dalej L7 |
 | (pole lokalne) | 967 | przegląd przed L7: rekomendowany zarodek pierścienia niższej orbity (751, 878 za; SED odpada wg 753) |
+| (pole lokalne) | 968 | L7 stopień 1 (tylko pomiar): kopia pola z częstością własną + zarodek 1s → linia przy ω₂₁ modelu, τ 2p wodoru 2,26 ns = 1,41 pomiaru; 2s → 1s niewzbronione |

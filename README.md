@@ -12676,6 +12676,27 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Pierwszy pomiar przejścia 2p → 1s z pola: czas życia 2,26 ns wobec 1,60 ns (audyt 968)
+
+Zgodnie z decyzją autora pole sterujące ruchem zostało nietknięte. Obok niego cząstka zapisuje drugą, „promieniującą” kopię pola, której każdy zapis drga z częstością równą energii cząstki. Do tej kopii wstrzyknięto zarodek stanu 1s, wzięty z osobnego biegu. Dwa wzory pola, 2p od cząstki i 1s z zarodka, dudnią. Mierzymy, przy jakiej częstości dudni dipol gęstości pola i jak silnie.
+
+| | model | pomiar / QM |
+|---|---|---|
+| częstość dudnienia | = różnica energii poziomów modelu (do 4·10⁻⁴); 10,198 eV, 121,58 nm | Lyman α 121,567 nm |
+| czas życia 2p wodoru | **2,26 ns** (F = 0), 2,22 ns (F = 1) | 1,600 ns (Bickel i Goodman 1966) |
+| element dipolowy \|d₁₂\| | 0,63 | 0,745 (QM) |
+| 2s → 1s | 2,6 × silniejsze niż 2p → 1s | wzbronione |
+
+Pierwszy raz w tym prototypie tempo przejścia wychodzi z samego pola, bez wpisania go z teorii, i zgadza się co do rzędu (1,4 pomiaru). Częstość jest dokładnie częstością linii.
+
+Są jednak trzy problemy:
+
+- **Wielkość zarodka:** tempo zależy od jego wielkości.
+- **Orientacja zarodka:** pozytonium daje różne wyniki dla dwóch stanów spinowych. Prawdopodobnie liczy się wzajemne ustawienie orbit eliptycznych 1s i 2p.
+- **Reguła wyboru:** przejście 2s → 1s nie jest zakazane, bo wzór zapisu pola zależy od głównej liczby kwantowej, a nie od momentu orbitalnego.
+
+Te trzy rzeczy trzeba wyjaśnić, zanim przejście stanie się częścią dynamiki.
+
 #### Przegląd przed etapem przejść (audyt 967)
 
 Zanim zbudujemy mechanizm, który sam wywołuje przejście między poziomami (etap L7), przejrzeliśmy, co już wiadomo z wcześniejszych audytów.

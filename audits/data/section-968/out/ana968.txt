@@ -1,0 +1,21 @@
+=== H968b: kontrola programu (test przed biegami: RAD 0 = local965 bajtowo; RAD 1 bez linii '# 968' = RAD 0) -- TAK (UZUPELNIENIE) ===
+=== per bieg: czestosc piku po zarodku wobec (E2 - E1)_model, moc (|d12|^2) po / kontrola, szerokosc, |d12|, A, tau ===
+  P F0 : w 0.374762 / (E2 - E1) 0.374762 = 1.00000 | linia 10.19780 eV = 121.5794 nm = 2.46582e+15 Hz | |d12|^2 po 3.9271e-01 kontrola 3.9824e-05 (x9861.2) | FWHM / w 7.60e-03 | <p1> 2.119e-02 | |d12| 0.6266 (QM 0.745) | A 1.0717e-08 j.a. | tau 2.2571 ns (c rzeczywiste 2.2588; QM 1.595)
+  P F1 : w 0.374762 / (E2 - E1) 0.374762 = 1.00000 | linia 10.19779 eV = 121.5794 nm = 2.46582e+15 Hz | |d12|^2 po 3.9936e-01 kontrola 3.9824e-05 (x10028.2) | FWHM / w 7.60e-03 | <p1> 2.119e-02 | |d12| 0.6319 (QM 0.745) | A 1.0898e-08 j.a. | tau 2.2195 ns (c rzeczywiste 2.2212; QM 1.595)
+  P pPs: w 0.187463 / (E2 - E1) 0.187388 = 1.00040 | linia 5.10111 eV = 243.0532 nm = 1.23344e+15 Hz | |d12|^2 po 1.2797e+00 kontrola 6.2137e-04 (x2059.5) | FWHM / w 1.52e-02 | <p1> 2.112e-02 | |d12| 1.1310 (QM 1.49) | A 4.3693e-09 j.a. | tau 5.5361 ns (c rzeczywiste 5.5404; QM 3.19)
+  P oPs: w 0.187380 / (E2 - E1) 0.187343 = 1.00020 | linia 5.09888 eV = 243.1599 nm = 1.23290e+15 Hz | |d12|^2 po 3.1541e+00 kontrola 6.2560e-04 (x5041.7) | FWHM / w 1.52e-02 | <p1> 2.111e-02 | |d12| 1.7758 (QM 1.49) | A 1.0758e-08 j.a. | tau 2.2484 ns (c rzeczywiste 2.2502; QM 3.19)
+  A F0 : w 0.374912 / (E2 - E1) 0.374762 = 1.00040 | linia 10.20188 eV = 121.5308 nm = 2.46680e+15 Hz | |d12|^2 po 2.3670e-01 kontrola 1.2081e-05 (x19592.4) | FWHM / w 8.20e-03 | <p1> 1.691e-01 | |d12| 0.4865 (QM 0.745) | A 6.4677e-09 j.a. | tau 3.7399 ns (c rzeczywiste 3.7429; QM 1.595)
+  L F0 : w 0.374753 / (E2 - E1) 0.374753 = 1.00000 | linia 10.19755 eV = 121.5823 nm = 2.46576e+15 Hz | |d12|^2 po 1.0210e+00 kontrola 8.7955e-05 (x11608.1) | FWHM / w 7.60e-03 | <p1> 2.143e-02 | |d12| 1.0104 (QM 0.745) | A 2.7861e-08 j.a. | tau 0.8682 ns (c rzeczywiste 0.8689; QM 1.595)
+=== H968f (bramka iii): w / (E2 - E1) w [0,99; 1,01], moc > 10 x kontrola, FWHM / w < 1e-2 ===
+H968f: F0 T, F1 T, pPs N, oPs N -> NIE
+=== H968s: wodor F=0 A(RADS0 1,0) / A(RADS0 0,3) w [0,8; 1,25] ===
+  stosunek 0.6035
+H968s: NIE
+=== H968t (GLOWNA T): wodor tau / 1,600 ns (Bickel i Goodman 1966) w [0,316; 3,16] ===
+  F0: tau 2.2588 ns / 1,600 = 1.4118
+  F1: tau 2.2212 ns / 1,600 = 1.3883
+H968t (GLOWNA T): F0 T, F1 T -> TAK
+=== RAPORT: Ps tau wobec 3,19 ns (QM, nie pomiar); 2s -> 1s (Delta l = 0) wobec 2p ===
+  pPs: tau 5.5404 ns / 3,19 = 1.7368
+  oPs: tau 2.2502 ns / 3,19 = 0.7054
+  2s -> 1s: A 2.7861e-08 j.a. = 2.5997 x A(2p) | tau 0.8689 ns

@@ -1,0 +1,10 @@
+AUDYT 968 -- PROVENANCE (L7 STOPIEN 1: POLE PROMIENIUJACE JAKO KOPIA Z CZESTOSCIA WLASNA, ZAROD 1s)
+Drzewo bazowe: c964802b (audyt 967).  Silnik nietkniety.
+Program: local968.cpp = ../section-965/local965.cpp + RAD (kopia zapisu z e^{i (phi_w + E_w t_w)}, zrzut RADOUT, zarodek RADIN / TSEED / RADS0,
+  dipol "# 968 RD"; tylko pomiar; decyzja autora); RAD 0 bajtowo jak local965.  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh,
+  xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs968.py (faza 1: S 4 -- 1s (923 q 10 k 1) z RADOUT; faza 2: P 4 -- 2p (l32) z zarodkiem 1s kanalu, A 1 -- RADS0 1,0, L 1 -- 2s
+  (923 q 10 k 4)).  runs/all.sh -> out/runs968.log; wyniki (z plikami .rad) w runs/runs968.tar.xz.
+Bazy: ../section-923/runs/jobs923.py (linie).
+Pliki: prereg968.txt (2026-12-10 15:36, UZUPELNIENIE 1 15:58), ana968.py -> out/ana968.txt.
+Pomiary: Bickel i Goodman, Phys. Rev. 148, 1 (1966) (tau 2p wodoru 1,600(4) ns).

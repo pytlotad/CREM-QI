@@ -12676,6 +12676,18 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Kopia z jądrem pola prowadzącego: czas życia 2p 0,94 pomiaru (audyt 978)
+
+Dokończyliśmy krzywą na drobnej siatce kopii o dwie szerokości jądra: 3/4 W i pełne W. Pełne W to wybór bez nowego parametru: kopia jest rozmyta tym samym jądrem co pole prowadzące.
+
+- **Przy jądrze W** czas życia 2p wodoru wynosi 1,503 ns wobec zmierzonych 1,600 ns (0,94). Pozytonium daje 0,94 wartości QM, a stosunek Ps / wodór wynosi 4,02 (QM 4).
+- **Wynik 1,29 z audytu 975 był artefaktem** grubej siatki: na drobnej siatce kwadrat elementu dipolowego jest o 37 % większy.
+- **Krzywa nie jest gładka.** Kolejne szerokości 1/8, 1/4, 1/2, 3/4 i 1 W dają czas życia 2,53 / 0,98 / 0,81 / 1,19 / 0,94 pomiaru. Wodór i pozytonium idą identycznie do trzech cyfr, więc to cecha konstrukcji kopii, a nie układu.
+- **Możliwa przyczyna** spadku przy 3/4 W: zmiana obcięcia jądra (5, 4, 3 odchylenia standardowe) albo siatka. Nie sprawdzaliśmy tego jeszcze.
+- **2s → 1s** pozostaje dozwolone.
+
+Wniosek: najprostsza zasada (kopia = pole prowadzące) daje czas życia zgodny z pomiarem do 6 %. Zanim uznamy bramkę za spełnioną, trzeba sprawdzić, czy ta liczba wytrzymuje drobniejszą siatkę i szersze obcięcie jądra.
+
 #### Na drobnej siatce kopia daje czas życia 2p zgodny z pomiarem — ale tylko przy jednej szerokości jądra (audyt 977)
 
 W audycie 976 kopia leżała na tej samej siatce co pole prowadzące (krok 0,4 a₀). Teraz dostała własną, drobniejszą siatkę, aż do kroku 0,05 a₀. Ruch orbity pozostał bit w bit ten sam.

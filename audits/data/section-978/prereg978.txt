@@ -1,0 +1,44 @@
+AUDYT 978 -- L7: PELNA KRZYWA M(q) NA DROBNEJ SIATCE KOPII -- q = 3/4 I q = 1 ("KOPIA = JADRO POLA PROWADZACEGO"), RADSUB 2
+(program ../section-977/local977.cpp bez zmian; wodor F=0 / F=1, Ps p-Ps / o-Ps, 2s wodor F=0; RADW 1; tylko pomiar; SILNIK NIETKNIETY).
+PREREG 2026-12-10 23:13 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 977).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 977 (siatka zbiezna do 1 %): M(q) = <|d12|^2> wodor F=0 0,2194 / 0,5664 / 0,6850 przy q 1/8 (RADSUB 8) / 1/4 (4) / 1/2 (2); Ps p-Ps 0,8672 /
+    2,2753 / 2,7724, o-Ps 0,8684 / 2,2779 / 2,7774; tau 2p wodoru 2,53 / 0,98 / 0,81 x 1,600 ns; Ps / wodor 3,95 - 4,05.  Siatka DX (975)
+    przy q 1: M wodor 0,4312, Ps 1,956 / 1,949 -- obciazenie siatka nieznane (przy q 1/2: 27 % / 13 %).
+  - RADSUB 2 przy q >= 3/4: jadro / DXC >= 7,5 (wodor 1,5 / 0,2), wiecej niz przy zbieznym q 1/4, RADSUB 2 (2,5); obciecie jadra min(5 RADWC, 3 W)
+    = 3 W (q 1: 3 sigma, jak w 975; q 3/4: 4 sigma).
+BIEGI (18).  Ustawienia (q, RADSUB) = (3/4, 2), (1, 2).  Faza 1 (8): linie 1s 975 (RADW 1), TEND 8000, RADOUTS 4000, 8000, 4 kanaly.  Faza 2 (10):
+  2p (4 kanaly) i 2s (F=0), RADINS = 2 zrzuty, 8 katow, RADS0S 0,01, RADPM 1, RDW 1500, TSEED 1000, TEND 2600 (jak 977).  xargs -P 4; ~40 min.
+ANALIZA (jak ana977).  M(q, 2) = srednia po 2 zrzutach i 8 katach.
+REGULY (kazdy kanal 2p osobno).
+ H978m  monotonicznosc: M(1/2, 2) < M(3/4, 2) < M(1, 2).  Przewidywanie: TAK.
+ H978k (GLOWNA K)  kopia z jadrem pola prowadzacego (q 1): tau 2p wodoru (F=0, F=1) w [0,9; 1,1] x 1,600 ns (pomiar: Bickel i Goodman, Phys. Rev.
+  148, 1 (1966)).  Przewidywanie: NIE (q 1/2 juz 0,81).
+ H978s  skala Ps: M(p-Ps) / M(F=0), M(o-Ps) / M(F=1) w [3,8; 4,2] przy q 3/4 i 1.  Przewidywanie: TAK.
+ Raport bez reguly: M(1, 2) / M(1, 1) (obciazenie siatki w 975); pelna krzywa tau(q) q 1/8 - 1 (977 + 978); q*, przy ktorym tau 2p wodoru = 1,600 ns
+  (interpolacja liniowa w ln M miedzy sasiednimi q), w jednostkach a0 / mu; Ps wobec 3,19 ns (QM, brak pomiaru); 2s / 2p; F=1 / F=0, o-Ps / p-Ps.
+DECYZJA.  k TAK -> jadro kopii = jadro pola prowadzacego daje tau 2p do 10 % (zasada bez nowego parametru); dalej zejscie dynamiczne.  k NIE ->
+  zasada jadra kopii -- do autora (q* jako import albo skala fizyczna).
+LIMITS.  Tylko pomiar; RADSUB 2 bez sprawdzenia RADSUB 4 przy q >= 3/4 (koszt); 2 zrzuty (4000, 8000; 977: wodor 5,2 % miedzy nimi); C 137, q 10, k 1.
+UJAWNIENIE.  runs/jobs978.py, runs/all.sh, ana978.py pisane po tym preregu; program ../section-977/local977.cpp; drzewo 05ac3998.
+
+UZUPELNIENIE 1 (2026-12-10 23:34, po biegach i analizie).
+CZASY.  Budowa 23:13:19; faza 1 (8) do 23:26:57, faza 2 (10) do 23:32:46 (19 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 23:10).  ana978 23:34.
+ODSTEPSTWA.  (1) runs/jobs978.py, runs/all.sh, ana978.py pisane po preregu; w all.sh poprawiona sciezka kompilacji (../section-977/local977.cpp)
+  przed biegami.  (2) q* w ana978 brane z pierwszego przeciecia krzywej (1/8 - 1/4); krzywa przecina tau = odniesienie trzy razy (patrz RAPORT).
+WERDYKTY (kazdy kanal 2p osobno).
+  H978m  NIE: M(1/2) / M(3/4) / M(1) = 0,685 / 0,465 / 0,591 (F=0 = F=1), 2,772 / 1,884 / 2,377 (p-Ps), 2,777 / 1,886 / 2,376 (o-Ps) --
+    spadek przy q 3/4, krzywa niemonotoniczna takze na drobnej siatce.
+  H978k (GLOWNA K)  TAK: q 1 (jadro kopii = jadro pola prowadzacego): tau 2p wodoru 1,503 ns = 0,939 x 1,600 ns (F=0 i F=1; pomiar: Bickel i Goodman
+    1966).
+  H978s  TAK: Ps / wodor 4,051 / 4,056 (q 3/4), 4,023 / 4,021 (q 1).
+RAPORT.  Pelna krzywa (977 + 978) q 1/8, 1/4, 1/2, 3/4, 1: wodor |d12| / 0,745 = 0,629 / 1,010 / 1,111 / 0,916 / 1,032; tau / 1,600 ns = 2,53 / 0,98 /
+  0,81 / 1,19 / 0,94; Ps d = 0,625 / 1,012 / 1,118 / 0,921 / 1,035, tau / 3,19 (QM, brak pomiaru) = 2,57 / 0,98 / 0,80 / 1,18 / 0,94 (p-Ps = o-Ps
+  do 2e-3) -- ksztalt krzywej w wodorze i Ps taki sam do 3 cyfr (skalowanie a0 / mu dokladne).  tau = odniesienie przecinane trzy razy (q ~0,25,
+  ~0,6, ~0,9) -- q* niejednoznaczne.  Siatka DX w 975 zanizala M przy q 1: M(1, 2) / M(1, 1) = 1,370 (wodor), 1,215 / 1,219 (Ps) -- tau 1,29 x z 975
+  bylo artefaktem siatki.  2s / 2p: 2,06 (q 3/4), 2,34 (q 1) -- 2s -> 1s nie wzbronione.  Zrzuty 4000 / 8000: do 3,8 % (wodor q 3/4).
+POST HOC.  Niemonotonicznosc przy q >= 1/2 niesprawdzona co do siatki (RADSUB 4 tylko przy q <= 1/4) i zbiega sie ze zmiana obciecia jadra
+  (min(5 RADWC, 3 W): 5 sigma przy q <= 1/2 (wodor 1/2: 5 sigma = 2,5 = 1,25 W < 3 W), 4 sigma przy 3/4, 3 sigma przy 1) -- obciecie moze
+  dawac ostra krawedz jadra; hipoteza.  Wynik 0,94 przy q 1 wymaga sprawdzenia siatki (RADSUB 4) i obciecia (5 sigma).
+DECYZJA (wg preregu).  k TAK -> jadro kopii = jadro pola prowadzacego daje tau 2p 0,94 x pomiar (bez nowego parametru); przed zamknieciem
+  bramki (ii): odpornosc q 1 na siatke i obciecie (m NIE) -- do autora; potem zejscie dynamiczne.

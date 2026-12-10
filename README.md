@@ -12676,6 +12676,22 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Etap L2 zamknięty: spin–orbita tylko w fazie, płaszczyzna obraca się sama (audyt 961)
+
+Po audycie 960 autor zdecydował, że energia spin–orbita ma działać wyłącznie przez fazę zegara, tak jak w strukturze subtelnej (etap L4). Płaszczyzna orbity ma się obracać zgodnie z precesją spinu, ale bez dodatkowej siły w płaszczyźnie orbity. Ten wariant to przełącznik SOF 2 w programie local961. Stare przełączniki dają bajtowo ten sam wynik co poprzedni program.
+
+| bramka L2 | wynik |
+|---|---|
+| (i) bez spinu płaszczyzna stoi | spełnione w audycie 904 |
+| (ii) precesja spinu i płaszczyzny zgodna z BMT do 1 % | **zgodna do 6,6·10⁻⁴** (wodór i Ps, n = 1 i 2) |
+| (iii) wynik L1 bez zmian | **wychwyt przy l + ½ w 8 z 8 biegów**, L jak w płaskim do 1,6·10⁻⁴ |
+
+W stanie n = 1 wodoru płaszczyzna orbity obróciła się o prawie 15 radianów i pochyliła do 62°, a orbita dalej trzymała L = ½. W audycie 959, z siłą w płaszczyźnie, L w tym samym biegu odpływał aż przez zero.
+
+Jedna reguła dodatkowa nie przeszła: wektor J nie był stały do 10⁻³ w biegach z wychwytem. Wynika to z samego wychwytu, który z założenia zmienia długość L z 0,433 na 0,5. Po wychwycie J waha się tyle, ile L w jednym obiegu.
+
+Zamknięte są już etapy L1–L5. Następny jest L6 (anihilacja pozytonium).
+
 #### Winna jest siła spin–orbita, nie pochylony spin (audyt 960)
 
 Audyt 959 pokazał, że w quasi-3D ze spinem pochylonym o 60° i siłą spin–orbita wychwyt L1 przy n = 1 się rozpada. Tutaj rozdzieliliśmy oba składniki na czterech biegach: wodór F=0 i o-Ps, n = 1.

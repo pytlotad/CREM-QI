@@ -1,0 +1,56 @@
+AUDYT 961 -- L2 Z SPIN-ORBITA TYLKO W FAZIE: PRECESJA PLASZCZYZNY BEZ SILY W PLASZCZYZNIE (SOF 2); BRAMKI L2 (ii) I (iii)
+(program local961.cpp = ../section-952/local952.cpp + SOF 2; wodor F=0 / F=1, Ps p-Ps / o-Ps; SILNIK NIETKNIETY).
+PREREG 2026-12-10 11:38 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 960: spin-orbita tylko w fazie,
+  plaszczyzna obraca sie bez sily).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 960: sam pochylony spin (SOF 0 TILT 60) trzyma wychwyt L1 jak 953; sama sila spin-orbita (SOF 1 TILT 0) go niszczy (F=0 libracja +/-0,05,
+    o-Ps J_tot +0,22).  959: SOF 1 TILT 60 -- n 1 rozpad (wodor F=0 / F=1, o-Ps), n 2 i p-Ps bez zmian w oknie biegu.
+  - 904 (MODE 0, SOF 1, jeden spin): precesja spinu i plaszczyzny = Omega_A = k_s <r^-3>_K |J| do 1,9e-3 (n 1, 2; 30 / 60 / 90 st.).
+  - W local952 SOF 1 wlacza razem: obrot plaszczyzny omega_perp = (K - K_n n) / r^3, czlon predkosci w = (K_n / r^3) n x r i sile
+    F = 3 r L_n K_n / r^5 + (K_n / r^3) n x p w plaszczyznie.  Czlony w plaszczyznie (z K_n) to czesc H_SO = K_n L_n / r^3 zalezna od
+    ruchu w plaszczyznie -- ta energia jest juz w fazie Thomasa-BMT zegara (L4).  Obrot plaszczyzny (K_perp) zmienia tylko kierunek L.
+KONSTRUKCJA.  local961 = local952 + SOF 2: K, K_n, omega_perp i predkosci inercjalne w Biocie-Savarcie (u + omega_perp x x) jak SOF 1; bez czlonu
+  predkosci w i bez sily F w plaszczyznie.  SOF 0 / 1: wydruk bajtowo jak local952.  Naglowek "# 904 ..." bez zmian (SOF 2 w nim widoczne).
+BIEGI (13).
+  K: 959 B wodor F=0 n 2 e 0,5 (SOF 1 TILT 60) na local961 = archiwum 959 bajtowo (1).
+  P (bramka (ii)): linie 904 S (MODE 0, jeden spin MS2 1/2, e 0,6, TEND 3e4) wodor i Ps, n 1 i n 2, TILT 60, SOF 2 (4).
+  L (bramka (iii)): linie 959 B (953 X e 0,5 + D3 1 TILT 60) z SOF 2, F=0 / F=1 / p-Ps / o-Ps, n 1 i n 2 (8).  Odstepstwo od 953 / 959:
+    n 1 CAPMIN 80 000 (zamiast 20 000), zeby okno objelo czas, w ktorym w 959 L odplywalo (0,494 przy 3,8e4, 0,42 przy 7,5e4); n 2 jak 959.
+  xargs -P 4, ulimit -v 2500000; szacunek ~45 min.
+DEFINICJE.  L_k, rozrzut, blokada, t_cap jak 953; precesja jak 904 (J = L_n n + S1 + S2, tempo katowe wokol sredniego J^, Omega_A = k_s <r^-3>_K |J(0)|).
+REGULY (kanaly osobno: wodor F=0 / F=1, Ps p-Ps / o-Ps; P: wodor i Ps).
+ H961b  K = archiwum 959 bajtowo; SOF 0 / 1 = local952 (test przed biegami).  Przewidywanie: TAK.
+ H961ii (bramka L2 (ii))  P: |Omega_S / Omega_A - 1| <= 0,01 i |Omega_n / Omega_A - 1| <= 0,01, 4 / 4.  Przewidywanie: TAK (obrot plaszczyzny
+   i BMT bez zmian; sila w plaszczyznie wplywa na <r^-3> w O(v^2/c^2)).
+ H961i (GLOWNA I, bramka L2 (iii))  L: blokada przy l + 1/2 w 8 / 8; n 1: 0 STOP i t_k >= 4 t_cap.  Przewidywanie: TAK (niepewne: precesja
+   plaszczyzny w MODE 1 z blokada bez sily nie byla badana).
+ H961d  L: |L_k - L_k(953, e 0,5)| <= 1e-3 w 8 / 8.  Przewidywanie: TAK.
+ H961j  P i L: |J(t) - J(0)| / |J(0)| <= 1e-3 (J = L_n n + S1 + S2).  Przewidywanie: niepewne (904: do 1,9e-3 od blokady psi).
+ Raport bez reguly: kat plaszczyzny i tempa precesji w L (MODE 1) wobec Omega_A; t_cap wobec 953; J_tot - n.
+DECYZJA.  b, ii, i TAK -> bramki L2 (i) (904), (ii), (iii) spelnione z SOF 2 -> L2 ZAMKNIETE (904 + 959 - 961), SOF 2 jako konstrukcja quasi-3D
+  (spin-orbita tylko w fazie); dalej L6 -- do autora.  i NIE -> sam obrot plaszczyzny rozbija blokade skalarnego J_tot (dalej: blokada
+  wektorowa / L . n, do autora).  ii NIE -> precesja zalezy od sily w plaszczyznie (raport, do autora).
+LIMITS.  Jedno q (100), jedno H, jeden kat (60 st.), e 0,5 (L) / 0,6 (P); n 1 okno do ~8e4 + ; bez wodoru Z (bez spinu).
+UJAWNIENIE.  local961.cpp, runs/jobs961.py, runs/all.sh, ana961.py pisane po tym preregu; drzewo 7486c1a3.
+
+UZUPELNIENIE 1 (2026-12-10 12:20, po biegach i analizie).
+CZASY.  Budowa 11:43:16, 13 / 13 gotowe 12:20:04 (37 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 11:40).  ana961 12:20.
+ODSTEPSTWA.  (1) local961.cpp, runs/jobs961.py, runs/all.sh, ana961.py pisane po preregu.  (2) Test programu przed biegami (linia 959 B F=0 n 1,
+  TEND 3000): SOF 0 i SOF 1 bajtowo jak local952, SOF 2 rozne.  (3) Test ana961 na pustym katalogu (tylko "brak").  (4) POST HOC: |dJ|/|J|
+  liczone od t_cap.  Regul nie zmieniano.
+WERDYKTY (kanaly osobno).
+  H961b  TAK (K = 959 bajtowo; SOF 0 / 1 = local952).
+  H961ii (bramka L2 (ii))  TAK 4 / 4: |Omega / Omega_A - 1| wodor n 1 S +3,1e-5 n +6,5e-5, n 2 +2,8e-4 / +2,9e-4; Ps n 1 +1,4e-4 / +1,6e-4,
+    n 2 +6,5e-4 / +6,6e-4 (904 z sila: do 1,9e-3).
+  H961i (GLOWNA I, bramka L2 (iii))  TAK: blokada 8 / 8 przy l + 1/2; n 1 trzyma do t_k 8e4 >= 4 t_cap w F=0, F=1, p-Ps, o-Ps, 0 STOP.
+    n 1 wodor F=0 / F=1: L_k 0,49998, t_cap 8 458 (953: 0,50014 / 8 465), plaszczyzna do 62 st., precesja 14,8 / 14,9 rad; o-Ps 0,50023,
+    t_cap 5 088 (953 5 088), plaszczyzna do 82 st., 8,5 rad; p-Ps jak 953 (K = 0).  n 2 jak 953 (t_cap 24 995 / 13 169).
+  H961d  TAK: |L_k - L_k(953)| <= 1,6e-4 we wszystkich osmiu.
+  H961j  NIE: P 4 / 4 (|dJ|/|J| <= 4,4e-4); L do 0,17 -- od startu do wychwytu |L| zmienia sie z 0,433 na 0,5 (o 15 %) i z 1,30 na 1,5 z
+    konstrukcji bramki L1 (regula zle postawiona dla biegow z wychwytem).
+RAPORT.  Tempo plaszczyzny w L (MODE 1): wodor n 1 1,85e-4 / j.a., o-Ps n 1 1,06e-4; n 2 1e-6 - 1e-5.  J - n jak 953 (wodor 3,9e-5, Ps 2,5 -
+  2,9e-4).
+POST HOC.  Od t_cap: |dJ|/|J| 3,7e-3 - 1,8e-2, rowne wahaniu L w cyklu przy blokadzie (L 0,4951 - 0,5037 n 1, 1,4958 - 1,5049 n 2), takze plasko.
+  Precesja nie rusza blokady: przy SOF 2 n 1 przeszedl ~15 rad precesji plaszczyzny bez odplywu L (959 z sila: L -> -0,02).
+DECYZJA (wg preregu).  b, ii, i TAK -> bramki L2 (i) (904), (ii), (iii) spelnione z SOF 2 -> L2 ZAMKNIETE (904 + 959 + 960 + 961); konstrukcja
+  quasi-3D: spin-orbita tylko w fazie zegara, plaszczyzna obraca sie z omega_perp bez sily w plaszczyznie (SOF 2).  Dalej L6 -- do autora.

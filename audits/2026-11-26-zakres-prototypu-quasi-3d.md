@@ -165,3 +165,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 958 | zamknięcie L4 (bez biegów, analizy 956 / 957 bajtowo z archiwów); L4 ZAMKNIĘTE; dalej L2 (iii) „wynik L1 bez zmian” w quasi-3D |
 | (pole lokalne) | 959 | L2 (iii) w MODE 1 z wychwytem: spin ⊥ płaszczyzna — wynik L1 bez zmian (fazy spinu do 1,6·10⁻⁵); spin 60° + SOF — n 2 i p-Ps bez zmian, wodór n 1 L odpływa po wychwycie przez zero (J_tot trzymane), o-Ps n 1 traci J_tot; L2 nie zamknięte |
 | (pole lokalne) | 960 | rozdzielenie: sam pochylony spin trzyma wychwyt L1, sama siła spin–orbita (SOF) go niszczy; SOF z 904 dubluje energię spin–orbita z fazy L4 |
+| (pole lokalne) | 961 | SOF 2 (obrót płaszczyzny bez siły w płaszczyźnie): precesja = BMT do 6,6·10⁻⁴, wychwyt L1 ze spinem pod 60° 8/8 przy 15 rad precesji; L2 ZAMKNIĘTE |

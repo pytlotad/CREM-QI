@@ -1,0 +1,11 @@
+AUDYT 961 -- PROVENANCE (L2 Z SOF 2: SPIN-ORBITA TYLKO W FAZIE, PRECESJA PLASZCZYZNY BEZ SILY)
+Drzewo bazowe: 7486c1a3 (audyt 960).  Silnik nietkniety.
+Program: local961.cpp = ../section-952/local952.cpp + SOF 2 (obrot plaszczyzny omega_perp bez czlonu predkosci i sily w plaszczyznie); SOF 0 / 1
+  bajtowo jak local952.  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs961.py (13 = K 1: 959 B F=0 n 2 SOF 1; L 8: linie 959 B (953 X e 0,5 + D3 1 TILT 60) z SOF 2, F=0 / F=1 / p-Ps / o-Ps, n 1
+  (CAPMIN 80 000) i n 2; P 4: linie 904 S (MODE 0, jeden spin) TILT 60 SOF 2, wodor i Ps, n 1 / n 2).  runs/all.sh -> out/runs961.log;
+  wyniki w runs/runs961.tar.xz.
+Bazy: ../section-959/runs/jobs959.py, ../section-904/runs/jobs904.py (linie); ../section-953/runs/runs953.tar.xz, ../section-959/runs/runs959.tar.xz
+  (porownanie); ../section-953/ana953.py (definicje), ../section-904/ana904.py (precesja, przepisana w ana961), ../section-911/ana911.py (load).
+Pliki: prereg961.txt (2026-12-10 11:38, UZUPELNIENIE 1 12:20), ana961.py -> out/ana961.txt.
+Pomiary: brak nowych (bramka strukturalna; Omega_A = rachunek BMT).

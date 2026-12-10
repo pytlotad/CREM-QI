@@ -1,0 +1,73 @@
+PREREG 2026-12-10 03:52 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 955: L4, znak czlonu spinowego dla
+  l >= 1, spin-orbita w stanach P).
+JUZ PRZED PREREGIEM (ujawnione):
+  - Sprzezenie spin-orbita jest w zegarze psi od 871 / 877 (faza Thomasa-BMT: clock -= sum MS_k Omega_k); 889: na orbicie kolowej faza spinu
+    s = sum MS_k c_k mu / (M_k C^2 n^2), c_k = (g_k/2 - 1/2) M_inna / MT + (g_k/2) M_k / MT (wzor potwierdzony 24 / 24); 890: na elipsie ~ 1 / L^2.
+    Blokada trzyma J_tot, wiec energia przesuwa sie o omega s (dE = mu^2 / (n^3 L^2 C^2) sum MS_k c_k / M_k), znak dodatni dla spinu
+    elektronu rownoleglego do L (jak Dirac: j = l + 1/2 wyzej).
+  - 955 SPS usuwa ten czlon tylko w stanach S (|Lc| < 1); w stanach P (L 3/2) zostaje bez zmian.  local955 przy HFC 0 SPS 0 DARW 0 = local947
+    = local923 bajtowo (955).
+  - 947 ramie B (archiwum runs947.tar.xz): stany (2, 3/2) wodor Z / F=0 (MS1 -1/2, MS2 +1/2) / F=1 (+1/2, +1/2) q 10 k 0,5 / 1 / 2, DARW 0;
+    P0: Ps p-Ps / o-Ps (2, 3/2) q 10 k 1.  Elektron (MS2 +1/2) rownolegly do L -> to stany j = 3/2.  Stanow j = 1/2 (elektron
+    antyrownolegly) dotad nie liczono; energii tych stanow z archiwum nie ogladalem pod katem rozszczepienia.
+  - Rachunek przewidywania (przed preregiem): Delta_cl = E(j 3/2) - E(j 1/2) = mu^2 / (n^3 L^2 C^2) (c_e + / - c_p / M1), n 2, L 3/2:
+    F=0 9 720,37 MHz (proton odwrocony przeciwnie, - ), F=1 9 779,52 MHz (+); wobec Hagley i Pipkin 1994 (10 969,045 MHz) 0,8862 / 0,8916.
+    Kwantowo <L.S / r^3>: (L.S j3/2 - j1/2 = 3/2) / (n^3 l (l + 1/2) (l + 1)) = 1 / 16; klasycznie przy L = l + 1/2: (MS +1/2 - -1/2) L / (n^3 L^3)
+    = 1 / 18 -> czynnik 8 / 9 = (L^2 - 1/4) / L^2.  Ps o-Ps: 7 310,81 MHz (klasycznie), p-Ps 0 (spiny przeciwne, rowne c).
+  - Bramka L4 (dokument zakresu): "najpierw rzad i znak, potem 10^-3": 2P3/2 - 2P1/2 = 10 969,045(15) MHz (Hagley i Pipkin, PRL 72, 1172
+    (1994)); Lamb 2S1/2 - 2P1/2 (Lundeen i Pipkin 1981) tylko raport.
+CEL.  Pierwszy stopien bramki L4: znak i rzad rozszczepienia subtelnego n 2 z dynamiki (blokada + faza Thomasa-BMT), osobno w kanalach F=0 i F=1;
+  sprawdzic, czy blokada przenosi faze spin-orbita na energie wg wzoru (c); drugi stopien (10^-3) -- przewidywany NIE (czynnik 8 / 9).
+KONSTRUKCJA.  Program ../section-955/local955.cpp bez zmian, przelaczniki domyslne (HFC 0, SPS 0, DARW 0) = 947 ramie B.  Linie = linie 947 B
+  (923 (1, 1/2) danego kanalu / q / k z N0 2,00, E0 0,6614378278 -> L 3/2).  Stany j = 1/2: te same linie z odwroconymi spinami
+  (F=0: MS1 +1/2, MS2 -1/2; F=1: MS1 -1/2, MS2 -1/2; o-Ps: -1/2, -1/2; p-Ps: +1/2, -1/2 zamiast -1/2, +1/2).
+  Biegi (21):  K 1: B F=0 q 10 k 1 (j 3/2) -> bajtowo jak 947.
+               J 6: wodor F=0 / F=1 j 1/2 q 10 k 0,5 / 1 / 2 (j 3/2 i Z q 10 z archiwum 947 B).
+               Q 8: wodor F=0 / F=1, j 3/2 i j 1/2, q 30 i q 100, k 1 (raport zaleznosci od q).
+               P 6: Ps o-Ps j "rownolegly" (+1/2, +1/2) k 0,5 / 2 (k 1 z 947 P0), o-Ps odwrocony k 0,5 / 1 / 2, p-Ps odwrocony k 1.
+  Bez q -> 0 w regulach (L4 stopien 1 przy q 10; 955: dE/dE_c per q w 1S do 1e-3).
+DEFINICJE.  Na serie (kanal, j, q 10): E0 = granica liniowa k -> 0 Ek (Eev), J0, L0 tak samo (meas z ana911, n 2, L 3/2).
+  Delta_F = E0(j 3/2) - E0(j 1/2); MHz = s^2 x Ha (s = 137 / alfa^-1, jak 946 / 955).  Delta_cl jak wyzej (z naglowka biegu: M, G, C).
+  Hagley = 10 969,045 MHz.
+REGULY (wodor F=0 i F=1 osobno; Ps tylko raport, p-Ps / o-Ps osobno).
+ H956b  K bajtowo jak 947 B.  Przewidywanie: TAK.
+ H956h  0 STOP i trzymanie (kryterium 911) we wszystkich nowych biegach wodoru (6 J + 8 Q).  Przewidywanie: TAK.
+ H956c  Delta_F / Delta_cl w [0,98; 1,02] dla F=0 i F=1 (blokada przenosi faze spin-orbita na energie).  Przewidywanie: TAK.
+ H956s (GLOWNA S, L4 stopien 1)  Delta_F > 0 (j 3/2 nad j 1/2, jak Dirac) i Delta_F / Hagley w [0,5; 2] dla F=0 i F=1.  Przewidywanie: TAK
+   (0,886 / 0,892).
+ H956p (L4 stopien 2)  |srednia(Delta_F0, Delta_F1) / Hagley - 1| <= 1e-3.  Przewidywanie: NIE (~ -0,111, czynnik 8 / 9).
+ Raport bez reguly: E0, J0 - n, L0 - 3/2 per stan; Delta w MHz / cm / ueV; per k i q (q 30 / 100 przy k 1); Delta_F1 - Delta_F0 wobec
+   2 c_p / M1 (orbitalna nadsubtelna protonu); srodek: E(j 3/2) - E_Z i E(j 1/2) - E_Z wobec kwantowego +Delta / 3 i -2 Delta / 3 (wagi 2j + 1;
+   model klasyczny symetryczny +/- Delta / 2); Ps: o-Ps Delta wobec Delta_cl, p-Ps odwrocony = p-Ps 947 (symetria).  Lamb -- nie (wymaga
+   2S przy q -> 0 i trzymaniu J, 911 - 912).
+DECYZJA.  s, c TAK, p NIE -> L4 stopien 1 (znak i rzad) spelniony; stopien 2 wymaga kwantowej sredniej <1 / r^3> (L^2 -> L^2 - 1/4, jak
+  poprawka Langera) i wag 2j + 1 -- do autora (wejscie czy dynamika).  s NIE -> zly znak / skala: rozklad fazy Thomasa-BMT w P.
+  c NIE -> blokada nie przenosi fazy na energie w P: rozklad (L0, J0).  p TAK -> nieprzewidziane, rozklad przed werdyktem.
+LIMITS.  Jedno q w regulach (10), krok H; spin wzdluz z (D3 0), tylko n 2 l 1; sprzezenie spin-spin w stanach P i orbitalna nadsubtelna
+  protonu poza celem (Hagley = srodek nadsubtelnej; srednia F=0 / F=1 usuwa czesc orbitalna protonu); Ps bez odniesienia pomiarowego.
+UJAWNIENIE.  runs/jobs956.py, runs/all.sh, ana956.py pisane po tym preregu; drzewo dc1145a7.
+
+UZUPELNIENIE 1 (2026-12-10 04:58, po biegach i analizie).
+CZASY.  Budowa 03:52:53, 21 / 21 biegow gotowe 04:58:11 (1 h 05 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 03:50).
+  ana956.py -> out/ana956.txt 04:58.
+ODSTEPSTWA.  (1) runs/jobs956.py, runs/all.sh, ana956.py pisane po preregu (ujawnione).  (2) Test ana956 na pustym katalogu (przed wynikami
+  biegow) pokazal wartosci z archiwum 947 dla stanow j 3/2 i Z (E(j 3/2) - E_Z ~ +4 870 MHz, czyli ~ Delta_cl / 2) -- po preregu, przed
+  biegami; regul nie zmieniano.  Bez poprawek po wynikach.
+WERDYKTY (wodor F=0 / F=1 osobno; Ps p-Ps / o-Ps tylko raport).
+  H956b  TAK (K = 947 B bajtowo).
+  H956h  TAK (0 STOP, trzymanie J 6 + Q 8).
+  H956c  TAK: Delta / Delta_cl F=0 0,99818, F=1 0,99820.
+  H956s (GLOWNA S, L4 stopien 1)  TAK: F=0 9 702,699 MHz (Delta / Hagley 0,88455), F=1 9 761,925 MHz (0,88995); znak + (j 3/2 nad j 1/2).
+  H956p (L4 stopien 2)  NIE (przewidziane): srednia 9 732,312 MHz, -1,1275e-1 od Hagley i Pipkin 1994.
+RAPORT.  Srednia 9 732,312 MHz = 3,0804 cm = 40,2496 ueV (Hagley -1 236,733 MHz = -5,1147 ueV).  x 9/8 (L^2 -> L^2 - 1/4): 10 948,851 MHz,
+  -1,84e-3 od Hagley.  Delta_F1 - Delta_F0 +59,226 MHz wobec cl +59,145 (orbitalna czesc protonu).  Srodek: E(j 3/2) - E_Z +4 874,65 /
+  +4 904,06, E(j 1/2) - E_Z -4 828,05 / -4 857,87 MHz (F=0 / F=1) -- model klasyczny symetryczny +/- Delta / 2 (srednia arytm. - E_Z +23,3 /
+  +23,1 MHz); kwantowo +Delta / 3 = +3 656,35 i -2 Delta / 3 = -7 312,70 MHz; srodek z wagami 2j + 1 przesuniety o +1 640 / +1 650 MHz.
+  Zaleznosc od q (k 1): F=0 9 707,80 / 9 728,08 / 9 722,14, F=1 9 767,16 / 9 787,49 / 9 781,15 MHz (q 10 / 30 / 100; do 0,2 %, niemonotoniczna).
+  Ps: o-Ps Delta 7 292,392 MHz = 30,1589 ueV = 0,99748 Delta_cl; p-Ps odwrocony = p-Ps 947 (0,000000 MHz, symetria); o-Ps k 2 trzymanie N
+  (dr 1,7e-6 przy progu 1e-6, obie orientacje), k 0,5 / 1 T.
+POST HOC.  Delta x 9/8 = 10 948,85 MHz; wartosc Diraca alfa^2 / 32 Ha (mu 1, rachunek, nie pomiar) 10 949,28 MHz -- zgodnosc do 4e-5;
+  reszta -1,8e-3 wobec Hagley = poprawki poza Dirakiem (odrzut, QED stanow P) plus blad trzymania (Delta / Delta_cl 0,998).
+DECYZJA (wg preregu).  s, c TAK, p NIE -> L4 stopien 1 (znak i rzad) spelniony.  Stopien 2 (10^-3) wymaga kwantowej sredniej <1 / r^3>
+  (L^2 -> L^2 - 1/4, jak poprawka Langera; daje -1,8e-3, nadal ponad 10^-3) i wag 2j + 1 dla polozenia srodka -- do autora (wejscie czy
+  dynamika, oraz czy prog 10^-3 dotyczy Diraca czy pomiaru).

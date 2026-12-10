@@ -1,0 +1,35 @@
+=== H956b: K (947 B F=0 q 10 k 1, j 3/2) = archiwum 947 bajtowo ===
+  K: IDENT
+H956b: TAK (1 / 1)
+=== per seria (q 10, k -> 0): E0, J0 - n, L0 - 3/2; trzymanie; per k Ek ===
+  Z   j 3/2: E0 -1.249350280629e-01 | J0 - n -1.6792e-05 | L0 - 3/2 +2.676e-05 | trzymanie T
+  F0  j 3/2: E0 -1.249342868095e-01 | J0 - n -1.0877e-05 | L0 - 3/2 +3.265e-05 | trzymanie T
+  F0  j 1/2: E0 -1.249357622298e-01 | J0 - n -2.2707e-05 | L0 - 3/2 +2.084e-05 | trzymanie T
+  F1  j 3/2: E0 -1.249342823379e-01 | J0 - n -1.0841e-05 | L0 - 3/2 +3.267e-05 | trzymanie T
+  F1  j 1/2: E0 -1.249357667642e-01 | J0 - n -2.2744e-05 | L0 - 3/2 +2.079e-05 | trzymanie T
+  oPs j 3/2: E0 -6.250365494207e-02 | J0 - n -4.9890e-05 | L0 - 3/2 -3.642e-05 | trzymanie N
+  oPs j 1/2: E0 -6.250476384413e-02 | J0 - n -6.7630e-05 | L0 - 3/2 -5.414e-05 | trzymanie N
+=== H956h: 0 STOP i trzymanie w nowych biegach wodoru (J 6, Q 8) ===
+  zle: 0
+H956h: TAK
+=== H956c: Delta_F / Delta_cl w [0,98; 1,02] (F=0, F=1) ===
+  F0: Delta 9702.699 MHz | Delta_cl 9720.372 MHz | Delta / Delta_cl 0.99818 | per k 9706.88 / 9707.80 / 9716.16 MHz
+  F1: Delta 9761.925 MHz | Delta_cl 9779.517 MHz | Delta / Delta_cl 0.99820 | per k 9765.95 / 9767.16 / 9775.21 MHz
+H956c: F0 T, F1 T -> TAK
+=== H956s (GLOWNA S, L4 stopien 1): Delta_F > 0 i Delta_F / Hagley 1994 w [0,5; 2] (F=0, F=1) ===
+  F0: Delta(2P3/2 - 2P1/2) 9702.699 MHz = 3.0898 cm = 40.1271 ueV | wobec Hagley i Pipkin 1994 10969.045 MHz: -1266.346 MHz = -1.1545e-01 = -5.2372 ueV | Delta / Hagley 0.88455
+  F1: Delta(2P3/2 - 2P1/2) 9761.925 MHz = 3.0710 cm = 40.3721 ueV | wobec Hagley i Pipkin 1994 10969.045 MHz: -1207.120 MHz = -1.1005e-01 = -4.9922 ueV | Delta / Hagley 0.88995
+H956s (GLOWNA S): F0 T, F1 T -> TAK
+=== H956p (L4 stopien 2): |srednia(Delta_F0, Delta_F1) / Hagley - 1| <= 1e-3 ===
+  srednia 9732.312 MHz = 3.0804 cm = 40.2496 ueV | wobec Hagley -1236.733 MHz = -1.1275e-01 = -5.1147 ueV | x 9/8 10948.851 MHz (-1.841e-03)
+H956p (L4 stopien 2): NIE
+=== RAPORT: Delta_F1 - Delta_F0 (orbitalna czesc protonu) wobec Delta_cl; srodek wobec Z ===
+  Delta_F1 - Delta_F0 +59.226 MHz wobec cl +59.145 MHz
+  F0: E(j 3/2) - E_Z +4874.650 MHz, E(j 1/2) - E_Z -4828.049 MHz | srodek z wagami 2j + 1 (4 E3 + 2 E1) / 6 - E_Z +1640.417 MHz | kwantowo +Delta/3 +3656.348 / -2 Delta/3 -7312.697 MHz; srednia arytm. - E_Z +23.301 MHz
+  F1: E(j 3/2) - E_Z +4904.057 MHz, E(j 1/2) - E_Z -4857.868 MHz | srodek z wagami 2j + 1 (4 E3 + 2 E1) / 6 - E_Z +1650.082 MHz | kwantowo +Delta/3 +3656.348 / -2 Delta/3 -7312.697 MHz; srednia arytm. - E_Z +23.094 MHz
+=== RAPORT: zaleznosc od q przy k 1 (Delta_q = E(j 3/2) - E(j 1/2), bez granicy k -> 0) ===
+  F0: q 10 9707.797 | q 30 9728.084 | q 100 9722.135 MHz
+  F1: q 10 9767.155 | q 30 9787.485 | q 100 9781.148 MHz
+=== RAPORT Ps (q 10): o-Ps (+1/2, +1/2) - (-1/2, -1/2) wobec Delta_cl; p-Ps odwrocony wobec p-Ps 947 P0 (k 1) ===
+  o-Ps: Delta 7292.392 MHz = 30.1589 ueV | Delta_cl 7310.809 MHz | Delta / Delta_cl 0.99748 | L0 1.49996 / 1.49995 | trzymanie N
+  p-Ps: E(odwrocony) - E(947) +0.000000 MHz | dEcl +0.000000 MHz | trzymanie T

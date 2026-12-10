@@ -1,0 +1,11 @@
+AUDYT 956 -- PROVENANCE (L4 STOPIEN 1: ROZSZCZEPIENIE SUBTELNE 2P3/2 - 2P1/2 Z FAZY THOMASA-BMT W BLOKADZIE)
+Drzewo bazowe: dc1145a7 (audyt 955).  Silnik nietkniety.
+Program: ../section-955/local955.cpp bez zmian, przelaczniki domyslne (HFC 0, SPS 0, DARW 0 = local947 = 947 ramie B).  Kompilacja g++ -O3
+  -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs956.py (21 = K 1: 947 B F=0 q 10 k 1; J 6: wodor F=0 / F=1 j 1/2 (spiny odwrocone) q 10 k 0,5 / 1 / 2; Q 8: F=0 / F=1 j 3/2 i
+  j 1/2 q 30 / 100 k 1; PA 2 / PJ 4: Ps o-Ps (+1/2, +1/2) k 0,5 / 2, o-Ps (-1/2, -1/2) k 0,5 / 1 / 2, p-Ps odwrocony k 1).  Linie (2, 3/2) =
+  linie 923 (1, 1/2) z N0 2,00, E0 0,6614378278 (jak 947).  runs/all.sh -> out/runs956.log; wyniki w runs/runs956.tar.xz.
+Bazy: ../section-923/runs/jobs923.py (linie); ../section-947/runs/runs947.tar.xz (B_: wodor Z / F=0 / F=1 j 3/2 q 10; P0_: Ps k 1); load / meas
+  z ../section-911/ana911.py; alfa^-1 z ../section-912/out/p912_proton_A.txt.
+Pliki: prereg956.txt (2026-12-10 03:52, UZUPELNIENIE 1 04:58), ana956.py -> out/ana956.txt.
+Pomiary: Hagley i Pipkin, PRL 72, 1172 (1994) (2P3/2 - 2P1/2).

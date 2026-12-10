@@ -12676,6 +12676,28 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Struktura subtelna 2P: znak i rząd z dynamiki (audyt 956)
+
+Etap L4 ma bramkę dwustopniową: najpierw znak i rząd rozszczepienia 2P₃/₂ − 2P₁/₂, potem dokładność 10⁻³. Sprzężenie
+spin–orbita jest w zegarze od dawna — to precesja Thomasa–BMT spinu w polu partnera. W stanach S audyt 955 je wyłączył, w
+stanach P zostało. Do tej pory liczono jednak tylko stan z elektronem równoległym do orbity (j = 3/2); audyt 956 dołożył
+stan z elektronem odwróconym (j = ½) — ten sam program, te same linie, odwrócone spiny.
+
+Wyniki (wodór, F = 0 i F = 1 osobno; wszystkie reguły zgodne z przewidywaniem):
+
+- blokada przenosi fazę spin–orbita na energię zgodnie ze wzorem klasycznym do 0,2 %;
+- rozszczepienie: F = 0 **9 702,70 MHz** (3,090 cm, 40,13 µeV), F = 1 **9 761,93 MHz** (40,37 µeV);
+- pomiar (Hagley i Pipkin 1994): 10 969,045 MHz — model daje 0,885 / 0,890 tej wartości, **znak właściwy** (j = 3/2 wyżej);
+- różnica F = 1 − F = 0 (+59 MHz) to orbitalna część momentu protonu, zgodnie z przewidywaniem.
+
+Brakujące 11 % jest przewidziane: orbita klasyczna z L = l + ½ uśrednia 1/r³ jako 1/(n³L³), a mechanika kwantowa jako
+1/(n³ l(l + ½)(l + 1)); stosunek to 8/9. Po tej poprawce rozszczepienie wynosiłoby 10 948,85 MHz (−1,8·10⁻³ od pomiaru,
+zgodnie z wartością Diraca). Drugi szczegół: klasycznie oba stany leżą symetrycznie wokół środka (±Δ/2), kwantowo w
+stosunku 1 : 2 (+Δ/3, −2Δ/3).
+
+**Stopień 1 bramki L4 (znak i rząd) jest spełniony.** Stopień 2 wymaga kwantowej średniej ⟨1/r³⟩ i wag stanów — decyzja
+autora, czy to wejście, czy ma wynikać z dynamiki.
+
 #### Nadsubtelna stanów S z dynamiki (audyt 955)
 
 Do tej pory rozszczepienie nadsubtelne (F = 1 nad F = 0) było w liniach wodoru importowane z rachunku silnika, a samo

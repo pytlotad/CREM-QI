@@ -1,0 +1,53 @@
+AUDYT 976 -- L7: SKAN SZEROKOSCI JADRA KOPII PROMIENIUJACEJ (RADWC = W / 4, W / 2, 3 W / 4) -- CZY |d12| I tau 2p ZALEZA OD JADRA KOPII
+(program local976.cpp = ../section-975/local975.cpp + RADWC; wodor F=0 / F=1, Ps p-Ps / o-Ps, 2s wodor F=0; RADW 1; tylko pomiar; SILNIK NIETKNIETY).
+PREREG 2026-12-10 21:23 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 975).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 975 (RADW 1, jadro kopii = W: wodor 2,0 a0, Ps 4,0; DX 0,4 / 0,8): M = <|d12|^2> wodor 0,4312 (F=0 i F=1), p-Ps 1,9563, o-Ps 1,9486,
+    2s 1,3735; |d12| wodor 0,657 = 0,88 x 0,745 (QM), tau 2p 2,058 ns = 1,29 x 1,600 ns (pomiar); Ps / wodor 4,54 (QM 4); rozrzut po
+    chwilach zrzutu <= 1,9 %.  Hipoteza 975 (po fakcie): odchylki od szerokosci jadra kopii.
+  - W w kodzie ustala tez jadro pola prowadzacego F (KAPPA, dynamika); dlatego skan dotyczy tylko jadra kopii (RADWC), a W zostaje.
+  - Siatka DX 0,4 (wodor) / 0,8 (Ps) -> najmniejsze RADWC = 1,25 DX; lista przesuniec jadra (promien 3 W) obejmuje RADWC <= W.
+KONSTRUKCJA.  local976 = local975 + RADWC (domyslnie brak: zapis jak local975, bajtowo; RADWC w (0; W]: kopia FC zapisywana jadrem Gaussa
+  o szerokosci RADWC, waga w (W / RADWC) exp(-d^2 / (2 RADWC^2) + GAM t_arr), w tych samych komorkach i chwilach co pole F; F bez zmian).
+  RADWC > W -> blad.  Normalizacja nie wplywa na |d12| (czyste dudnienie dzielone przez sqrt(p1 p2)).
+BIEGI (27).  Faza 1 (12): linie 1s z 975 (RADW 1, RADORB 1) z TEND 18 000, RADOUTS 6000, 12 000, 18 000 (3 zrzuty), RADWC = W x (1/4, 1/2, 3/4)
+  (wodor 0,5 / 1,0 / 1,5; Ps 1,0 / 2,0 / 3,0), 4 kanaly.  Faza 2 (15): linie 2p z 975 dla 4 kanalow i 2s (wodor F=0), ten sam RADWC co zarodek,
+  RADINS = 3 zrzuty, 8 katow, RADS0S 0,01, RADPM 1, RDW 1500, TSEED 1000, TEND 2600.  Kontrola RADWC = W: wyniki 975 (bez nowego biegu).
+  xargs -P 4; szacunek ~25 min.
+ANALIZA (jak ana975).  M(q) = srednia po 3 zrzutach i 8 katach przy q = RADWC / W; M(1) z 975.  d(q) = sqrt(M) / 0,745 (wodor), sqrt(M) / 2 / 0,745
+  (Ps); tau(q) jak w 975; ekstrapolacja do q -> 0 dopasowaniem M = a + b q^2 (4 punkty) w raporcie.
+REGULY (kazdy kanal osobno).
+ H976b  RADWC nieustawione bajtowo jak local975 i RADWC = W bajtowo jak nieustawione (test przed biegami).  Przewidywanie: TAK.
+ H976w (GLOWNA W)  jadro kopii istotne: |M(1/4) / M(1) - 1| > 0,05 w kazdym z 4 kanalow 2p.  Przewidywanie: niepewne (hipoteza 975: TAK).
+ H976z  niezaleznosc od chwili zrzutu przy q = 1/4: std / M po 3 zrzutach <= 0,05, 4 kanaly.  Przewidywanie: TAK.
+ H976s  skala Ps przy q = 1/4: M(p-Ps) / M(F=0) i M(o-Ps) / M(F=1) w [3,8; 4,2].  Przewidywanie: niepewne.
+ Raport bez reguly: d(q) i tau(q) wobec 1,600 ns (pomiar: Bickel i Goodman, Phys. Rev. 148, 1 (1966)); Ps wobec 3,19 ns (QM, brak pomiaru);
+  M(2s) / M(2p) w funkcji q (QM 0); F=1 / F=0 i o-Ps / p-Ps w funkcji q.
+DECYZJA.  w TAK -> tau 2p zalezy od parametru konstrukcji kopii; potrzebna zasada wyboru jadra (granica q -> 0 albo zwiazek z W pola) -- do autora.
+  w NIE -> odchylka 0,88 nie od jadra kopii (kandydaci: geometria plaska wobec QM 3D, siatka DX) -- do autora.
+LIMITS.  Tylko pomiar; q >= 1/4 (siatka); jeden bieg 1s na kanal i q; 3 zrzuty (975: rozrzut po zrzutach <= 1,9 %); TSEED 1000; C 137, q 10, k 1;
+  porownanie z QM 0,745 dotyczy elementu 3D, a orbity modelu sa plaskie.
+UJAWNIENIE.  local976.cpp, runs/jobs976.py, runs/all.sh, ana976.py pisane po tym preregu; drzewo 2943f14e.
+
+UZUPELNIENIE 1 (2026-12-10 22:00, po biegach i analizie).
+CZASY.  Budowa 21:28:06; faza 1 (12) do 21:53:17, faza 2 (15) do 21:57:25 (29 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 21:20).  ana976 22:00.
+ODSTEPSTWA.  (1) local976.cpp, runs/jobs976.py, runs/all.sh, ana976.py pisane po preregu.  (2) Testy przed biegami (wodor F=0 1s, TEND 3000, 2 zrzuty):
+  bez RADWC wyjscie i zrzuty bajtowo jak local975; RADWC = W bajtowo jak bez (poza wierszem '# 976 RADWC'); RADWC 0,5: wyjscie (dynamika) bajtowo
+  bez zmian, zmienia sie tylko zrzut kopii; RADWC > W -> blad (kod 6).  (3) Czas 29 min wobec szacunku ~25.
+WERDYKTY (kazdy kanal osobno).
+  H976b  TAK.
+  H976w (GLOWNA W)  TAK: M(1/4) / M(1) - 1 = +0,088 (F=0), +0,088 (F=1), +0,085 (p-Ps), +0,091 (o-Ps) -- jadro kopii istotne.
+  H976z  TAK: std / M po 3 zrzutach 0,022 / 0,022 / 0,010 / 0,010.
+  H976s  NIE: M(p-Ps) / M(F=0) = 4,526, M(o-Ps) / M(F=1) = 4,532 przy q = 1/4 (QM 4).
+RAPORT.  M(q) / M(1) przy q = 1/4, 1/2, 3/4, 1: wodor 1,088 / 1,254 / 0,827 / 1; Ps 1,085 - 1,091 / 1,249 - 1,259 / 0,800 - 0,807 / 1 --
+  zaleznosc NIEMONOTONICZNA i taka sama w obu ukladach przy tym samym q (wzgledem W).  tau 2p wodoru (F=0 = F=1): 1,891 / 1,640 / 2,489 / 2,058 ns
+  = 1,18 / 1,03 / 1,56 / 1,29 x 1,600 ns (pomiar); Ps tau 2P 3,34 / 2,90 / 4,53 / 3,63 ns = 1,05 / 0,91 / 1,42 / 1,14 x 3,19 (QM).  Dopasowanie
+  M = a + b q^2 (preregowane) przy niemonotonicznym M(q) nie ma sensu (wodor 1,13 x pomiar, Ps 1,00 x QM -- nie do uzycia).  F=1 / F=0 1,0000,
+  o-Ps / p-Ps 1,002 - 1,005 przy kazdym q.  Ps / wodor 4,52 - 4,54 przy kazdym q (takze q = 1 w 975).  2s: M(2s) / M(2p) = 1,03 / 1,10 / 2,66 /
+  3,19 -- maleje z jadrem, ale nie do 0.  Szczyt dudnienia = E2 - E1 (2s 1,006).
+POST HOC.  (1) tau 2p w przedziale 1,03 - 1,56 x pomiar zalezy od parametru konstrukcji kopii bez zasady wyboru; brak zbieznosci przy q -> 0
+  w dostepnym zakresie (q 1/4 = 1,25 DX).  Niemonotonicznosc moze byc artefaktem siatki (DX wspolne z polem prowadzacym) albo interferencja
+  fazy e^{i phi} w obrebie jadra (dlugosc fali de Broglie 1s ~ 2 pi a0 / n) -- nierozstrzygniete.  (2) Skala Ps 4,53 nie zalezy od jadra --
+  roznica wodor / Ps lezy w dynamice (ruch obu cial, zegar), nie w kopii.  (3) 2s / 2p silnie zalezy od jadra (3,2 -> 1,0).
+DECYZJA (wg preregu).  w TAK -> tau 2p zalezy od jadra kopii; potrzebna zasada wyboru jadra (granica q -> 0 na drobniejszej siatce albo jadro
+  = W pola prowadzacego, jak w 975) -- do autora.

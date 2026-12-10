@@ -180,3 +180,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 973 | skan C: tempo zejścia ∝ ω³\|d\|²/c³ (wykładnik 1,07 / 1,02); \|d₁₂\| zależy od chwili zapisu zarodka 1s |
 | (pole lokalne) | 974 | błąd fazy kopii promieniującej (podwójne Et przy zegarze S3): zarodek 1s znoszący się; liczby tempa 968–974 do powtórzenia |
 | (pole lokalne) | 975 | kopia z poprawną fazą (RADW 1): \|d₁₂\| niezależne od zrzutu i kanału; τ 2p wodoru 1,29 × pomiar; 2s → 1s niewzbronione |
+| (pole lokalne) | 976 | τ 2p zależy (±25 %, niemonotonicznie) od szerokości jądra kopii; skala Ps / wodór 4,53 niezależna od jądra |

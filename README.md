@@ -12676,6 +12676,19 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Czas życia 2p zależy od szerokości jądra kopii (audyt 976)
+
+Kopia promieniująca rozmywa ślad orbity jądrem Gaussa. Dotąd miało ono tę samą szerokość W co pole prowadzące (2 a₀ w wodorze). Dodaliśmy osobną szerokość jądra samej kopii i zmniejszaliśmy ją do 3/4, 1/2 i 1/4 W. Ruch orbity pozostał przy tym bit w bit ten sam, a zmieniał się tylko pomiar.
+
+- **Element dipolowy zależy od jądra:** |d₁₂|² zmienia się o +9 %, +25 % i −18 % względem W, i to niemonotonicznie.
+- **Ta sama zależność w obu układach:** wodór i pozytonium reagują identycznie przy tym samym stosunku jądra do W.
+- **Wodór:** czas życia 2p wychodzi 1,64–2,49 ns, czyli 1,03–1,56 zmierzonych 1,600 ns, zależnie od jądra.
+- **Pozytonium:** stosunek do wodoru 4,53 zamiast 4 przy każdej szerokości. Ta różnica nie pochodzi więc z kopii, tylko z dynamiki.
+- **Bez zmian:** chwila zapisu zarodka i kanał spinowy dalej nie mają znaczenia.
+- **2s → 1s:** słabnie z węższym jądrem (z 3,2 do 1,0 względem 2p), ale nie znika.
+
+Wniosek: czas życia 2p nie jest jeszcze przewidywaniem modelu, bo zależy od parametru, dla którego model nie ma zasady wyboru. Przy najmniejszym jądrze dochodzimy do granicy siatki, więc nie widać, czy wynik się ustala. Następny krok: kopia na własnej, drobniejszej siatce albo decyzja, że jądro kopii ma być tym samym jądrem co pole prowadzące.
+
 #### Po poprawce kopii element dipolowy jest stały, a czas życia 2p wynosi 1,29 pomiaru (audyt 975)
 
 Poprawiliśmy zapis kopii promieniującej: teraz niesie tylko fazę zegara, tak jak pole prowadzące, bez dodatkowego czynnika E·t. Zarodek 1s przestał się znosić. Jego pole jest teraz kilkadziesiąt tysięcy razy silniejsze niż w starej wersji.

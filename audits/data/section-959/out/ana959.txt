@@ -1,0 +1,34 @@
+=== H959a: A (D3 1 SOF 0 TILT 0, e 0,3) -- kolumny 1 - 13 = 953 (archiwum), ta sama liczba wierszy ===
+  Z n 2: IDENT (wiersze 397 / 397, rozne 0)
+  Z n 1: IDENT (wiersze 3183 / 3183, rozne 0)
+  F0 n 2: ROZNE (wiersze 397 / 397, rozne 397)
+  F0 n 1: ROZNE (wiersze 3182 / 3182, rozne 3182)
+  F1 n 2: ROZNE (wiersze 397 / 397, rozne 397)
+  F1 n 1: ROZNE (wiersze 3182 / 3182, rozne 3182)
+  pPs n 2: ROZNE (wiersze 198 / 198, rozne 198)
+  pPs n 1: ROZNE (wiersze 1590 / 1590, rozne 1590)
+  oPs n 2: ROZNE (wiersze 198 / 198, rozne 198)
+  oPs n 1: ROZNE (wiersze 1590 / 1590, rozne 1590)
+H959a: Z T, F0 N, F1 N, pPs N, oPs N -> NIE (2 / 10)
+=== per bieg B (D3 1 SOF 1 TILT 60, e 0,5) wobec 953 (ta sama linia, plasko) ===
+  B_P_F_H_F0_n1_L1_q100_k10_e050: L 0.4331 -> 0.02034 (953 0.50014) | rozrzut 0.1947 | blokada N | t_cap brak (953 8465) t_k 159997 | J - n +1.79e-05 (953 +6.53e-05) | kat n-z koniec 36.782 max 62.488 st. | Ln rozrzut wzgl. 1.42e-01
+  B_P_F_H_F0_n2_L1_q100_k40_e050: L 1.3005 -> 1.49950 (953 1.49950) | rozrzut 0.0005 | blokada l+1/2 1.5 | t_cap 25096 (953 24995) t_k 39478 | J - n +2.32e-05 (953 +2.46e-05) | kat n-z koniec 1.154 max 1.154 st. | Ln rozrzut wzgl. 1.45e-01
+  B_P_F_H_F1_n1_L1_q100_k10_e050: L 0.4331 -> 0.02949 (953 0.50014) | rozrzut 0.1766 | blokada N | t_cap brak (953 8465) t_k 159997 | J - n +1.80e-05 (953 +6.57e-05) | kat n-z koniec 35.317 max 62.891 st. | Ln rozrzut wzgl. 1.42e-01
+  B_P_F_H_F1_n2_L1_q100_k40_e050: L 1.3005 -> 1.49950 (953 1.49950) | rozrzut 0.0005 | blokada l+1/2 1.5 | t_cap 25096 (953 24995) t_k 39478 | J - n +2.32e-05 (953 +2.47e-05) | kat n-z koniec 1.161 max 1.161 st. | Ln rozrzut wzgl. 1.45e-01
+  B_P_P_P_pPs_n1_L1_q100_k10_e050: L 0.4336 -> 0.50020 (953 0.50020) | rozrzut 0.0000 | blokada l+1/2 0.5 | t_cap 5100 (953 5100) t_k 22918 | J - n +2.45e-04 (953 +2.45e-04) | kat n-z koniec 0.000 max 0.000 st. | Ln rozrzut wzgl. 1.48e-01
+  B_P_P_P_pPs_n2_L1_q100_k40_e050: L 1.3052 -> 1.49910 (953 1.49910) | rozrzut 0.0014 | blokada l+1/2 1.5 | t_cap 13169 (953 13169) t_k 22114 | J - n +1.04e-05 (953 +1.04e-05) | kat n-z koniec 0.000 max 0.000 st. | Ln rozrzut wzgl. 1.44e-01
+  B_P_P_P_oPs_n1_L1_q100_k10_e050: L 0.4336 -> 0.65250 (953 0.50028) | rozrzut 0.0184 | blokada N | t_cap brak (953 5088) t_k 159993 | J - n +1.53e-01 (953 +3.25e-04) | kat n-z koniec 57.904 max 79.849 st. | Ln rozrzut wzgl. 3.81e-01
+  B_P_P_P_oPs_n2_L1_q100_k40_e050: L 1.3052 -> 1.49910 (953 1.49911) | rozrzut 0.0015 | blokada l+1/2 1.5 | t_cap 13170 (953 13169) t_k 22115 | J - n +1.92e-05 (953 +1.93e-05) | kat n-z koniec 0.479 max 0.479 st. | Ln rozrzut wzgl. 1.44e-01
+=== H959i (GLOWNA I): B blokada przy l + 1/2 w 8 / 8 ===
+H959i (GLOWNA I): F0 N, F1 N, pPs T, oPs N -> NIE (5 / 8)
+=== H959m: B n 1 -- 0 STOP i t_k >= 4 t_cap ===
+H959m: F0 N, F1 N, pPs T, oPs N -> NIE
+=== H959d: |L_k(B) - L_k(953, e 0,5)| <= 1e-3 ===
+  F0: n 1 -4.80e-01, n 2 -4.25e-07
+  F1: n 1 -4.71e-01, n 2 -4.48e-07
+  pPs: n 1 +0.00e+00, n 2 +0.00e+00
+  oPs: n 1 +1.52e-01, n 2 -1.00e-05
+H959d: F0 N, F1 N, pPs T, oPs N -> NIE
+=== RAPORT Z (bez spinu; D3 neutralne w ruchu, por. H959a): 953 e 0,5 ===
+  Z n 1: L_k 0.50008 t_cap 8458
+  Z n 2: L_k 1.49949 t_cap 24995

@@ -1,0 +1,59 @@
+AUDYT 959 -- L2 (iii): WYNIK L1 BEZ ZMIAN W QUASI-3D (D3 / SOF / TILT Z 904) NA BRAMCE L1 Z 953
+(program ../section-952/local952.cpp bez zmian; wodor Z / F=0 / F=1, Ps p-Ps / o-Ps; SILNIK NIETKNIETY).
+PREREG 2026-12-10 09:47 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 958: L2 (iii) "wynik L1 bez zmian").
+BRAMKA L2 (dokument zakresu 2026-11-30): (i) bez spinu plaszczyzna stala do 1e-6 rad na obieg; (ii) ze spinem precesja plaszczyzny i spinu
+  zgodna z BMT (1 %); (iii) wynik L1 bez zmian.  (i), (ii), (iii') zaliczone w 904 przy L importowanym (MODE 0); (iii) wraca po zamknieciu L1
+  (d', 954).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 953 (local952, q 100 MODE 1, zarodek J_r >= 1/2): blokada 11 / 12 w kazdym kanale, wszystkie przy l + 1/2, n 1 trzyma >= 4 t_cap;
+    t_cap e 0,3: n 1 945 (Ps 554), n 2 4 275 (Ps 2 815); e 0,5: n 1 8 458 - 8 465 (Ps ~5 100), n 2 24 995 (Ps 13 169); L_k wodor 0,50003 -
+    0,50014 / 1,4995, Ps 0,5002 - 0,5003 / 1,4990.
+  - 904: D3 1 SOF 0 TILT 0 = D3 0 "do 0" w kolumnach 1 - 13 (MODE 0, n 1 e 0,6, TEND 1e4, 6 kanalow); precesja = BMT do 1,9e-3; |J| traci do
+    1,9e-3 (H904j NIE) -- 905: utrata od momentu sily blokady psi, -> 0 przy kappa -> 0.  Kombinacja D3 z MODE 1 (blokada psi + chi) w
+    biegach z wychwytem nie byla dotad sprawdzana.
+  - W local952 sila spin-orbita plaska jest tylko drukowana (FEM); SOF 1 (tylko przy D3) dodaje ja do ruchu.  Bez spinu (Z) D3 nic nie zmienia
+    w ruchu (spin = 0).
+BIEGI (18; linie X z 953 bez zmian + przelaczniki; TEND, CAPF, CAPMIN jak 953).
+  A (plasko w quasi-3D): D3 1 SOF 0 TILT 0, e 0,3, n 1 i n 2, piec kanalow (10).
+  B (quasi-3D z pochyleniem i sila): D3 1 SOF 1 TILT 60, e 0,5, n 1 i n 2, F=0 / F=1 / p-Ps / o-Ps (8).  Z bez spinu: B = A z konstrukcji
+    (nie biegane; raport z A).
+  xargs -P 4, ulimit -v 2500000 na bieg; szacunek ~40 min.
+DEFINICJE (jak 953): L_k = srednia Lc ostatnich 20 % cykli; rozrzut = max - min tamze; blokada: rozrzut < 0,01 i |L_k - D| < 0,01;
+  t_cap = pierwsze t, od ktorego |Lc - D| < 0,01 do konca.
+REGULY (kanaly osobno: wodor Z / F=0 / F=1, Ps p-Ps / o-Ps).
+ H959a  A: kolumny 1 - 13 wszystkich wierszy danych identyczne z biegiem 953 tej samej linii (archiwum runs953.tar.xz), ta sama liczba wierszy;
+   10 / 10.  Przewidywanie: TAK (904).
+ H959i (GLOWNA I, bramka L2 (iii) z (i) - (ii) L1)  B: blokada przy l + 1/2 (n 1: 1/2, n 2: 1/2 lub 3/2; nie l + 1) w 8 / 8, czyli w kazdym
+   kanale ze spinem n 1 i n 2.  Przewidywanie: TAK (niepewne: sila SOF przy MODE 1 nie badana).
+ H959m (bramka (iii) L1)  B n 1: 0 STOP i t_k >= 4 t_cap, 4 / 4.  Przewidywanie: TAK.
+ H959d  B: |L_k(B) - L_k(953, e 0,5)| <= 1e-3 w 8 / 8 ("bez zmian" ilosciowo, 10 % szerokosci okna blokady).  Przewidywanie: niepewne.
+ Raport bez reguly: t_cap B wobec 953; J - n; nachylenie n wzgledem z (kat plaszczyzny na koncu) i precesja; |J| (D3: Ln, EH); STOP.
+DECYZJA.  a, i, m TAK -> bramka L2 (iii) spelniona -> L2 ZAMKNIETE (904 + 959); dalej L6 -- do autora.  d NIE przy i TAK -> L_k przesuniete
+  przez sile SOF, blokada przy tym samym l + 1/2 (raport, do autora).  a NIE -> D3 nie jest neutralne w MODE 1: wyjasnic przed werdyktem.
+  i NIE -> quasi-3D niszczy blokade L1 (sila SOF albo pochylenie): do analizy (SOF 0 TILT 60 jako rozdzielenie).
+LIMITS.  Jedno q (100), jedno H, jeden kat (60 st.), jeden mimosrod na ramie; bez q -> 0; B bez wodoru Z (bez spinu = A).
+UJAWNIENIE.  runs/jobs959.py, runs/all.sh, ana959.py pisane po tym preregu; program bez zmian; drzewo 34531e40.
+
+UZUPELNIENIE 1 (2026-12-10 10:44, po biegach i analizie).
+CZASY.  Budowa 09:47:50, 18 / 18 gotowe 10:43:14 (55 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 09:45).  ana959 10:43.
+ODSTEPSTWA.  (1) runs/jobs959.py, runs/all.sh, ana959.py pisane po preregu; kolejnosc biegow B przed A (dluzsze najpierw).  (2) Test
+  ana959 na pustym katalogu pokazal tylko wartosci 953 (znane).  (3) W preregu "Z: B = A z konstrukcji" -- B i A maja rozne e (0,5 / 0,3);
+  raport Z wziety z 953 e 0,5 (D3 bez spinu neutralne: H959a Z IDENT).  (4) Po wynikach (POST HOC, bez zmiany regul): roznice A po kolumnach,
+  szeregi czasowe B n 1.
+WERDYKTY (kanaly osobno).
+  H959a  NIE (2 / 10): Z n 1 / n 2 IDENT; F=0, F=1, p-Ps, o-Ps rozne w kazdym wierszu, ale malo: Phi1 / Phi2 (faza spinu) wzgl. do 2,5e-6
+    wodor, 1,6e-5 Ps; orbita wodor <= 2e-9 (L, J_tot, E), o-Ps n 1 L 2,4e-7, Rread 7e-5; p-Ps orbita IDENT.  Blokada i wychwyt bez zmian.
+  H959i (GLOWNA I)  NIE (5 / 8): n 2 wszystkie T (F=0, F=1, p-Ps, o-Ps przy 3/2, t_cap 25 096 / 13 170 wobec 953 24 995 / 13 169); n 1:
+    p-Ps T (bajtowo jak 953 w L: K = k(S1 + S2) = 0, brak sily i precesji plaszczyzny), F=0 / F=1 N, o-Ps N.
+  H959m  NIE: p-Ps T; F=0, F=1, o-Ps N.
+  H959d  NIE: n 2 |dL_k| <= 1e-5 we wszystkich (T); n 1 F=0 -0,480, F=1 -0,471, o-Ps +0,152.
+RAPORT.  Wodor n 1 B (F=0 i F=1 prawie identyczne): L 0,433 -> 0,4997 przy t ~1,9e4 (wychwyt przy 1/2, pozniej niz plasko 8,5e3), potem
+  monotoniczny odplyw 0,494 (3,8e4) / 0,386 (8,5e4) / 0,162 (1,2e5) / -0,02 (1,5e5) -- przez zero; J_tot caly czas 1 + 3e-5 (blokada
+  trzyma J_tot, nie L); plaszczyzna precesuje (kat n-z do 62 st., koniec 35 - 37 st.).  o-Ps n 1: J_tot nie trzymane (J - n +0,153), L 0,65,
+  kat do 80 st.  n 2: kat plaszczyzny do 1,2 st. (wodor) / 0,5 st. (o-Ps) w czasie biegu (do 4e4).  Z (953 e 0,5): L_k 0,50008 / 1,49949.
+POST HOC.  Rozpad przy n 1 zaczyna sie dopiero po wychwycie, rosnie z czasem i z precesja plaszczyzny (n 2 krotszy bieg i ~8x wolniejsza
+  precesja: nie dotkniety w oknie biegu).  W 3D blokada psi trzyma skalar J_tot, a mechaniczne L nie jest juz jego jedyna czescia --
+  rozdzielenie (TILT bez SOF; SOF bez TILT) nie zrobione.
+DECYZJA (wg preregu).  i NIE -> quasi-3D (SOF 1 TILT 60) niszczy blokade L1 przy n 1 w kanalach z niezerowym K (wodor F=0 / F=1, o-Ps);
+  p-Ps (K = 0) i wszystkie n 2 w oknie biegu bez zmian.  L2 (iii) NIE spelnione; L2 nie zamkniete.  Dalej: rozdzielenie SOF 0 TILT 60 /
+  SOF 1 TILT 0 przy n 1 (wodor F=0, o-Ps) -- do autora.  a NIE (male roznice fazy spinu w D3 przy MODE 1) -- raport, blokada bez zmian.

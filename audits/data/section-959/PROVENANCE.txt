@@ -1,0 +1,10 @@
+AUDYT 959 -- PROVENANCE (L2 (iii): WYNIK L1 BEZ ZMIAN W QUASI-3D)
+Drzewo bazowe: 34531e40 (audyt 958).  Silnik nietkniety.
+Program: ../section-952/local952.cpp bez zmian (przelaczniki 904: D3, SOF, TILT).  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh,
+  xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs959.py (18 = A 10: linie X 953 e 0,3 n 1 / n 2, piec kanalow, + D3 1 SOF 0 TILT 0; B 8: linie X 953 e 0,5 n 1 / n 2,
+  F=0 / F=1 / p-Ps / o-Ps, + D3 1 SOF 1 TILT 60).  runs/all.sh -> out/runs959.log; wyniki w runs/runs959.tar.xz.
+Bazy: ../section-953/runs/jobs953.py (linie), ../section-953/runs/runs953.tar.xz (porownanie), ../section-953/ana953.py (definicje),
+  ../section-911/ana911.py (load).
+Pliki: prereg959.txt (2026-12-10 09:47, UZUPELNIENIE 1 10:44), ana959.py -> out/ana959.txt.
+Pomiary: brak nowych (bramka strukturalna).

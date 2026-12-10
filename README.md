@@ -12676,6 +12676,22 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Bramka L1 w quasi-3D: n = 2 trzyma, n = 1 ze spinem pochylonym nie (audyt 959)
+
+Punkt (iii) etapu L2 wymaga, żeby wynik L1 (wychwyt orbity przy L = l + ½) nie zmienił się, gdy orbita żyje w 3D: płaszczyzna może się obracać, a spin jest wektorem. Puściliśmy biegi bramki L1 z audytu 953 z przełącznikami quasi-3D z audytu 904. Program się nie zmienił.
+
+| | wodór F=0 | wodór F=1 | p-Ps | o-Ps |
+|---|---|---|---|---|
+| spin ⊥ płaszczyzna (A), n = 1 i 2 | wychwyt jak 953 | wychwyt jak 953 | wychwyt jak 953 | wychwyt jak 953 |
+| spin pod 60° + siła spin–orbita (B), n = 2 | 3/2 jak 953 | 3/2 jak 953 | 3/2 jak 953 | 3/2 jak 953 |
+| to samo (B), n = 1 | **½, potem odpływ przez 0** | **½, potem odpływ przez 0** | ½ jak 953 | **J_tot nie trzymane** |
+
+Przy spinie prostopadłym do płaszczyzny wynik jest praktycznie ten sam co płaski. Różnice są tylko w fazie spinu (do 1,6·10⁻⁵) i nie zmieniają wychwytu. Reguła bajtowa formalnie nie przeszła.
+
+Przy spinie pochylonym o 60° płaszczyzna orbity precesuje. W stanie n = 1 wodór najpierw wychwytuje przy L = ½, ale potem L powoli spada i przechodzi przez zero, choć blokada dalej trzyma J_tot do 3·10⁻⁵. Pozytonium o-Ps traci J_tot. Para-pozytonium się nie zmienia, bo dwa przeciwne spiny o równych masach nie dają siły ani precesji. Stany n = 2 precesują wolniej i w oknie biegu nie zdążyły się rozpaść.
+
+Wniosek: w 3D blokada trzyma tylko sumę J_tot, a L może z niej „wyciec” do części spinowej i obrotu płaszczyzny. Etap L2 nie jest zamknięty. Następnym krokiem jest rozdzielenie przyczyny: samo pochylenie spinu albo sama siła spin–orbita.
+
 #### Etap L4 zamknięty (audyt 958)
 
 Autor zamknął etap L4 (struktura subtelna). Warunek zamknięcia ma dwa stopnie: znak i rząd rozszczepienia 2P₃/₂ − 2P₁/₂ (audyt 956) oraz średnia stanów F = 0 i F = 1 w granicach 2·10⁻³ pomiaru (audyt 957: 10 959,06 MHz wobec 10 969,045 MHz, czyli −9,1·10⁻⁴). Audyt 958 nie ma nowych biegów. Ponowne uruchomienie obu analiz na zarchiwizowanych biegach daje bajtowo te same wyniki.

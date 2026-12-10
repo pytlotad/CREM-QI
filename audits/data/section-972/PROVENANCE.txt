@@ -1,0 +1,8 @@
+AUDYT 972 -- PROVENANCE (L7: ROZKLAD CZYNNIKA 1,14 I PRACY OPORU W ZEJSCIU 2p -> 1s)
+Drzewo bazowe: d632027d (audyt 971).  Silnik nietkniety.
+Program: local972.cpp = ../section-971/local971.cpp + P2REL + OMACT; oba 0 bajtowo jak local971.  Kompilacja g++ -O3 -march=native -std=c++17
+  (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs972.py (10 = ramiona B / L / S / E / O x wodor F=0 i o-Ps; linie 971 D w ustawieniu krotkim TSEED 1000 ADW 200 TDRAG 1200 FACC 3e5);
+  zrzuty 1s z ../section-970/runs/runs970.tar.xz.  runs/all.sh -> out/runs972.log; wyniki w runs/runs972.tar.xz.
+Pliki: prereg972.txt (2026-12-10 18:29, UZUPELNIENIE 1 18:40), ana972.py -> out/ana972.txt.
+Pomiary: brak nowych.

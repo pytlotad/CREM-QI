@@ -176,3 +176,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 969 | orientacja zarodka 1s: duża zależność; po uśrednieniu wodór τ 1,66 ns (1,04 pomiaru, bez zbieżności w zarodku); kanały Ps nadal różne (faza spinowa w kopii?) |
 | (pole lokalne) | 970 | czyste dudnienie (zarodki ±): τ 2p wodoru 2,16 ns = 1,35 pomiaru, liniowe w zarodku; kanały Ps nadal różne mimo fazy orbitalnej |
 | (pole lokalne) | 971 | przejście 2p → 1s w dynamice z tempem z kopii (moment siły zachowujący J_r): ląduje w (1, ½), energia = linia, czas 1,14 × logistyki |
+| (pole lokalne) | 972 | bilans zejścia 2p → 1s zamknięty do 0,25 % (licznik w 971 błędny); czynnik 1,14 → 1,09–1,12 z Ω z okresu |

@@ -1,0 +1,42 @@
+AUDYT 972 -- L7: ROZKLAD CZYNNIKA 1,14 I BRAKUJACEJ PRACY OPORU W ZEJSCIU 2p -> 1s (971)
+(program local972.cpp = ../section-971/local971.cpp + P2REL + OMACT; wodor F=0, Ps o-Ps; SILNIK NIETKNIETY).
+PREREG 2026-12-10 18:29 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 971).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 971: t_half / logistyka 1,140 - 1,143 we wszystkich kanalach i przy FACC 3e4 / 1e5; liniowe w FACC A_dyn do 4e-4; praca momentu sily
+    -0,223 Ha wobec dE orbity -0,375 Ha (wodor F=0, ~60 %), prowadzenie -3,6e-3, konto pola +3,6e-3; o-Ps praca -0,034 wobec -0,187 Ha.
+  - Test 971 (TSEED 1000, ADW 200, FACC 3e5): t_half 1,14 x przewidywane, zejscie do (1, 1/2).
+  - Linie L1 maja LL 1 SRET 1 SAVG 1 (samoreakcja Landaua-Lifszyca i jej zwrot usredniony po obiegu, 899 - 900) i XRET 1; p2 w RR 6 z energii
+    newtonowskiej, Omega momentu z Keplera (Eq).
+KONSTRUKCJA.  local972 = local971 + P2REL (domyslnie 0; 1: p2 z energii relatywistycznej energy(s) na poczatku kroku, E1 / E2 = energie modelu
+  z zarodka) + OMACT (domyslnie 0; 1: Omega = 2 pi / T ostatniego pelnego obiegu zamiast Keplera); oba 0 -> bajtowo jak local971.
+BIEGI (10 = 5 ramion x wodor F=0 i o-Ps; linie 971 D z TSEED 1000, ADW 200, TDRAG 1200, FACC 3e5, RDW 100, TEND 9000 (wodor) / 14000 (o-Ps)):
+  B: jak 971;  L: LL 0 SRET 0 SAVG 0;  S: LL 1 SRET 1 SAVG 0;  E: P2REL 1;  O: OMACT 1.  xargs -P 4; szacunek ~20 min.
+POMIAR.  t_half / przewidywane (logistyka z A_dyn biegu); W_opor / dE_orbity (PSUM: WrrTD, E koncowe - E2 z zarodka); J, L koncowe.
+REGULY (wodor F=0, o-Ps osobno).
+ H972b  przelaczniki 0 -> bajtowo jak local971 (test przed biegami).  Przewidywanie: TAK.
+ H972r  B: t_half / przewidywane w [1,12; 1,16] (powtorzenie 971 w krotkim ustawieniu).  Przewidywanie: TAK.
+ H972e (GLOWNA E, rozklad)  ramie, w ktorym t_half / przewidywane w [0,95; 1,05] i W_opor / dE_orbity w [0,95; 1,05] w obu ukladach -- nazwane
+   jako przyczyna; jesli zadne -- NIE.  Przewidywanie: niepewne (kandydaci L lub E).
+ Raport bez reguly: wszystkie ramiona: t_half / przewidywane, W / dE, J i L koncowe, STOP.
+DECYZJA.  e TAK -> przyczyna nazwana; poprawka do kroku dynamicznego (do autora).  e NIE -> czynnik i bilans z innego zrodla (rozklad dalej).
+LIMITS.  Krotkie ustawienie (TSEED 1000) zamiast 3e4; jeden FACC; dwa kanaly (F=1 jak F=0 w 971, p-Ps wolne).
+UJAWNIENIE.  local972.cpp, runs/jobs972.py, runs/all.sh, ana972.py pisane po tym preregu; drzewo d632027d.
+
+UZUPELNIENIE 1 (2026-12-10 18:40, po biegach i analizie).
+CZASY.  Budowa 18:30:54, 10 / 10 gotowe 18:39:16 (8 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 18:25).  ana972 18:39.
+ODSTEPSTWA.  (1) local972.cpp, runs/jobs972.py, runs/all.sh, ana972.py pisane po preregu.  (2) Test przed biegami: ramie B (TEND 1500) bajtowo jak
+  local971.  (3) Regul nie zmieniano.
+WERDYKTY (wodor F=0, o-Ps osobno).
+  H972b  TAK.
+  H972r  TAK: B t_half / przewidywane 1,1373 (F=0), 1,1292 (o-Ps).
+  H972e (GLOWNA E)  NIE: zadne ramie nie daje jednoczesnie t_half / przew. i W / dE w [0,95; 1,05] w obu ukladach.
+RAPORT.  (1) Bilans: tylko ramie L (LL 0) daje W_opor / dE = 0,9975 (F=0) / 0,9990 (o-Ps); w B, S, E, O 0,148 / 0,078 -- przy tej samej
+  dynamice (t_half B = L do 0,1 j.a., te same J, L koncowe).  W kodzie (local971 / 972) blok LL po bloku oporu nadpisuje d.wrr moca LL, wiec PSUM
+  WrrTD mierzy przy LL 1 prace LL, nie oporu -- "brakujace ~40 %" z 971 to artefakt licznika, nie fizyka; bilans zamkniety do 0,25 % (F=0).
+  (2) Czynnik: LL, SAVG i P2REL nie zmieniaja t_half (1,1373 / 1,1373 / 1,1404 F=0); OMACT (Omega z okresu) zmniejsza do 1,1155 (F=0) /
+  1,0922 (o-Ps) -- wyjasnia ok. 1/6 - 1/3 nadwyzki.
+POST HOC (hipoteza).  Reszta czynnika (~1,1): w fazie wykladniczej (p1 ~ 1e-3) opor zabiera ~1e-3 Ha, a praca prowadzenia (blokada n 2,
+  sprezysta) to -9e-4 Ha -- tego samego rzedu: blokada pochlania czesc poczatkowej straty i opoznia start (efektywne DELTA mniejsze o ~2,6).
+  Test: DELTA wieksze (czesc pochlaniana wzglednie mniejsza) albo pomiar t od p2 = 0,9 zamiast od TDRAG.
+DECYZJA (wg preregu).  e NIE -> czynnik z innego zrodla.  Wynik pewny: bilans energii zejscia zamkniety (artefakt licznika usuniety w opisie
+  971); czynnik 1,14 czesciowo z Omega Keplera (OMACT), reszta prawdopodobnie z poczatkowej sprezystosci blokady.  Dalej -- do autora.

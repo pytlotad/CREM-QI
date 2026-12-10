@@ -12676,6 +12676,22 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Bilans przejścia zamknięty; czynnik 1,14 częściowo wyjaśniony (audyt 972)
+
+W pięciu wariantach przejścia 2p → 1s wyłączaliśmy kolejno poszczególne elementy:
+
+- samoreakcję promienistą,
+- jej zwrot,
+- sposób liczenia populacji,
+- częstość użytą w sile oporu.
+
+Wyniki:
+
+- **Bilans energii jest zamknięty.** Praca siły oporu równa się energii oddanej przez orbitę do 0,25 %. Pozorny brak 40 % z audytu 971 był błędem licznika w programie: przy włączonej samoreakcji licznik zapisywał jej moc zamiast mocy oporu. Same trajektorie są identyczne.
+- **Czynnik 1,14 częściowo wyjaśniony.** Gdy częstość w sile oporu wziąć z faktycznego okresu obiegu zamiast ze wzoru Keplera, czynnik spada do 1,09–1,12. Reszta to prawdopodobnie sprężystość blokady n = 2 na samym początku zejścia, gdy oddawana energia jest jeszcze bardzo mała.
+
+Odchyłka rzędu 10 % mieści się w dokładności bramki „co do rzędu”.
+
 #### Pierwsze przejście 2p → 1s w dynamice z tempem z pola (audyt 971)
 
 Tempo zmierzone z dudnienia kopii pola zostało teraz użyte w ruchu: orbita oddaje energię z mocą wynikającą z tego tempa. Prawdziwy czas życia (1,6 ns) jest jednak o wiele dłuższy niż czas symulacji, więc tempo przyspieszono jawnym czynnikiem 30 000 i 100 000.

@@ -1,0 +1,42 @@
+AUDYT 979 -- L7: ODPORNOSC WYNIKU q = 1 (JADRO KOPII = JADRO POLA PROWADZACEGO) NA SIATKE KOPII (RADSUB 4) I OBCIECIE JADRA (5 sigma, RADCUT)
+(program local979.cpp = ../section-977/local977.cpp + RADCUT; wodor F=0 / F=1, Ps p-Ps / o-Ps, 2s wodor F=0; RADW 1; tylko pomiar; SILNIK NIETKNIETY).
+PREREG 2026-12-10 23:38 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 978).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 978 (q 1, RADSUB 2, obciecie 3 W = 3 sigma): M wodor 0,590897 (F=0), 0,590898 (F=1); Ps 2,377204 (p-Ps), 2,376055 (o-Ps); 2s 1,380389;
+    tau 2p wodoru 1,503 ns = 0,939 x 1,600 ns; Ps 0,94 x 3,19 (QM).  Krzywa M(q) niemonotoniczna (tau / pomiar 2,53 / 0,98 / 0,81 / 1,19 / 0,94
+    przy q 1/8 .. 1); obciecie 5 / 4 / 3 sigma przy q <= 1/2 / 3/4 / 1; siatka przy q >= 1/2 niesprawdzona.
+KONSTRUKCJA.  local979 = local977 + RADCUT (domyslnie brak: obciecie min(5 RADWC, 3 W) jak local977, bajtowo; RADCUT k > 0: obciecie jadra kopii
+  na drobnej siatce na k RADWC (lub k W)); tylko przy RADSUB > 1.
+BIEGI (18).  Ramiona przy q 1: A = (RADSUB 4, obciecie domyslne 3 sigma), B = (RADSUB 2, RADCUT 5).  Faza 1 (8): linie 1s 978 (RADW 1, TEND 8000,
+  RADOUTS 4000, 8000), 4 kanaly x 2 ramiona.  Faza 2 (10): 2p (4 kanaly) i 2s (F=0) x 2 ramiona, jak 978.  xargs -P 4; ~75 min (4 rdzenie).
+ANALIZA (jak ana978).  M = srednia po 2 zrzutach i 8 katach; odniesienie M(978) = q 1, RADSUB 2, 3 sigma.
+REGULY (kazdy kanal 2p osobno).
+ H979b  RADCUT nieustawione bajtowo jak local977 (test przed biegami).  Przewidywanie: TAK.
+ H979g  siatka: |M(A) / M(978) - 1| <= 0,05.  Przewidywanie: niepewne.
+ H979c  obciecie: |M(B) / M(978) - 1| <= 0,05.  Przewidywanie: niepewne.
+ H979t (GLOWNA T)  tau 2p wodoru (F=0, F=1) w [0,9; 1,1] x 1,600 ns (pomiar: Bickel i Goodman, Phys. Rev. 148, 1 (1966)) w obu ramionach A i B.
+  Przewidywanie: niepewne.
+ Raport bez reguly: Ps tau 2P wobec 3,19 ns (QM, brak pomiaru); Ps / wodor; F=1 / F=0, o-Ps / p-Ps; 2s / 2p.
+DECYZJA.  g, c, t TAK -> wynik q 1 odporny: bramka L7 (ii) zamknieta (tau 2p wodoru do 10 % przy kopii = pole prowadzace); dalej zejscie dynamiczne.
+  g NIE -> potrzebna drobniejsza siatka (q 1 RADSUB 8) -- do autora.  c NIE -> obciecie jadra jest czescia definicji: przyjac nieobciete (5 sigma)
+  jako definicje i rozstrzygac t na ramieniu B -- do autora.
+LIMITS.  Tylko pomiar; 2 zrzuty (4000, 8000); jedna wartosc q; C 137, q 10, k 1.
+UJAWNIENIE.  local979.cpp, runs/jobs979.py, runs/all.sh, ana979.py pisane po tym preregu; drzewo 1484486c.
+
+UZUPELNIENIE 1 (2026-12-11 00:47, po biegach i analizie).
+CZASY.  Budowa 2026-12-10 23:42:52; faza 1 (8) do 00:15:28, faza 2 (10) do 00:29:36 (47 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 23:35).
+  ana979 00:47.
+ODSTEPSTWA.  (1) local979.cpp, runs/jobs979.py, runs/all.sh, ana979.py pisane po preregu.  (2) Testy przed biegami (wodor F=0 1s, TEND 1000, q 1,
+  RADSUB 2): bez RADCUT bajtowo jak local977 (wyjscie i zrzut); RADCUT 3 bajtowo jak domyslne; RADCUT 5 -- dynamika bajtowo, zrzut 7766 wobec 3622
+  komorek.
+WERDYKTY (kazdy kanal 2p osobno).
+  H979b  TAK.
+  H979g  TAK: M(A) / M(978) = 1,0006 (F=0), 1,0006 (F=1), 1,0003 (p-Ps), 1,0003 (o-Ps) -- siatka RADSUB 2 -> 4 bez znaczenia przy q 1.
+  H979c  TAK: M(B) / M(978) = 1,0008 / 1,0008 / 1,0005 / 1,0005 -- obciecie 3 -> 5 sigma bez znaczenia.
+  H979t (GLOWNA T)  TAK: tau 2p wodoru 1,5020 ns (A) / 1,5017 ns (B) = 0,939 x 1,600 ns (pomiar: Bickel i Goodman 1966), F=0 = F=1.
+RAPORT.  |d12| wodor 0,769 = 1,032 x 0,745 (QM).  Ps tau 2P 2,987 / 2,990 ns (p-Ps / o-Ps) = 0,936 / 0,937 x 3,19 (QM, brak pomiaru); Ps / wodor 4,022 /
+  4,020; F=1 / F=0 1,0000, o-Ps / p-Ps 0,9995.  2s / 2p 2,33 (A), 2,31 (B) -- 2s -> 1s nie wzbronione.  Szczyt dudnienia = E2 - E1 (2s 1,006).
+POST HOC.  Wynik q 1 odporny do 1e-3, wiec spadek krzywej przy q 3/4 (978) nie pochodzi z siatki ani obciecia przy q 1; jego przyczyna (przy q 3/4)
+  zostaje otwarta i nie dotyczy wybranej zasady.
+DECYZJA (wg preregu).  g, c, t TAK -> wynik q 1 odporny: bramka L7 (ii) zamknieta -- tau 2p wodoru 1,502 ns = 0,94 x 1,600 ns przy kopii rozmytej
+  jadrem pola prowadzacego (RADW 1, RADWC = W, drobna siatka); dalej zejscie dynamiczne z ta kopia.

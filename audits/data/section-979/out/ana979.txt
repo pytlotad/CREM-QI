@@ -1,0 +1,24 @@
+=== H979b: RADCUT nieustawione bajtowo jak local977 (test przed biegami) -- UZUPELNIENIE ===
+=== pomiar: <|d12|^2>_k po zrzutach (t = 4000, 8000), q 1 ===
+  F0  A (RADSUB 4, 3 sigma): 0.58587 0.59663 | M 0.591251 | M / M(978) 1.0006 | M_k1 / M_k0 1.0184 | w / (E2 - E1) 1.00000
+  F0  B (RADSUB 2, 5 sigma): 0.58601 0.59673 | M 0.591367 | M / M(978) 1.0008 | M_k1 / M_k0 1.0183 | w / (E2 - E1) 1.00000
+  F1  A (RADSUB 4, 3 sigma): 0.58587 0.59663 | M 0.591252 | M / M(978) 1.0006 | M_k1 / M_k0 1.0184 | w / (E2 - E1) 1.00000
+  F1  B (RADSUB 2, 5 sigma): 0.58601 0.59673 | M 0.591368 | M / M(978) 1.0008 | M_k1 / M_k0 1.0183 | w / (E2 - E1) 1.00000
+  pPs A (RADSUB 4, 3 sigma): 2.35168 2.40436 | M 2.378019 | M / M(978) 1.0003 | M_k1 / M_k0 1.0224 | w / (E2 - E1) 0.99991
+  pPs B (RADSUB 2, 5 sigma): 2.35200 2.40495 | M 2.378475 | M / M(978) 1.0005 | M_k1 / M_k0 1.0225 | w / (E2 - E1) 0.99991
+  oPs A (RADSUB 4, 3 sigma): 2.34976 2.40398 | M 2.376871 | M / M(978) 1.0003 | M_k1 / M_k0 1.0231 | w / (E2 - E1) 0.99991
+  oPs B (RADSUB 2, 5 sigma): 2.35006 2.40454 | M 2.377296 | M / M(978) 1.0005 | M_k1 / M_k0 1.0232 | w / (E2 - E1) 0.99991
+  2s  A (RADSUB 4, 3 sigma): 1.38215 1.37532 | M 1.378736 | M / M(978) 0.9988 | M_k1 / M_k0 0.9951 | w / (E2 - E1) 1.00600
+  2s  B (RADSUB 2, 5 sigma): 1.36965 1.36292 | M 1.366285 | M / M(978) 0.9898 | M_k1 / M_k0 0.9951 | w / (E2 - E1) 1.00600
+=== H979g: siatka: |M(A) / M(978) - 1| <= 0,05 ===
+  F0 1.0006, F1 1.0006, pPs 1.0003, oPs 1.0003
+H979g: F0 T, F1 T, pPs T, oPs T -> TAK
+=== H979c: obciecie: |M(B) / M(978) - 1| <= 0,05 ===
+  F0 1.0008, F1 1.0008, pPs 1.0005, oPs 1.0005
+H979c: F0 T, F1 T, pPs T, oPs T -> TAK
+=== H979t (GLOWNA T): tau 2p wodoru w [0,9; 1,1] x 1,600 ns w ramionach A i B ===
+  F0 A 1.5020 ns = 0.9387 x, F0 B 1.5017 ns = 0.9386 x, F1 A 1.5020 ns = 0.9387 x, F1 B 1.5017 ns = 0.9386 x
+H979t (GLOWNA T): F0 A T, F0 B T, F1 A T, F1 B T -> TAK
+=== RAPORT ===
+  A: Ps tau 2P p-Ps 2.9866 ns = 0.9362 x 3,19 (QM), o-Ps 2.9897 ns = 0.9372 x | |d12| wodor 0.7689 = 1.0323 x QM | pPs / F0 4.0220, oPs / F1 4.0201 | F1 / F0 1.0000, oPs / pPs 0.9995 | 2s / 2p 2.3319 (978: 2.3361), M(2s) / M(978) 0.9988
+  B: Ps tau 2P p-Ps 2.9860 ns = 0.9360 x 3,19 (QM), o-Ps 2.9891 ns = 0.9370 x | |d12| wodor 0.7690 = 1.0324 x QM | pPs / F0 4.0220, oPs / F1 4.0200 | F1 / F0 1.0000, oPs / pPs 0.9995 | 2s / 2p 2.3104 (978: 2.3361), M(2s) / M(978) 0.9898

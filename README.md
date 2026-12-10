@@ -12676,6 +12676,17 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Czas życia 2p wodoru 0,94 pomiaru — wynik odporny, bramka (ii) zamknięta (audyt 979)
+
+Sprawdziliśmy, czy wynik z audytu 978 (kopia rozmyta jądrem pola prowadzącego, czas życia 2p 1,503 ns) wytrzymuje dwie zmiany techniczne:
+
+- **siatka kopii dwa razy drobniejsza** (krok 0,1 a₀): kwadrat elementu dipolowego zmienia się o 0,06 %;
+- **jądro obcięte dopiero na 5 odchyleniach standardowych** zamiast 3: zmiana 0,08 %.
+
+Czas życia 2p wodoru wynosi w obu przypadkach 1,502 ns wobec zmierzonych 1,600 ns (Bickel i Goodman 1966), czyli 0,94. F=0 i F=1 dają to samo. Pozytonium daje 2,99 ns wobec 3,19 ns z QM, przy czym p-Ps i o-Ps są zgodne, a stosunek do wodoru wynosi 4,02.
+
+Wniosek: druga bramka toru promieniowania jest zamknięta. Model z poprawną kopią pola, rozmytą tym samym jądrem co pole prowadzące, daje czas życia 2p zgodny z pomiarem do 6 % bez żadnego dopasowanego parametru. Otwarta pozostaje reguła wyboru: przejście 2s → 1s jest w modelu dozwolone, a w przyrodzie nie. Następny krok: zejście dynamiczne 2p → 1s z tą kopią.
+
 #### Kopia z jądrem pola prowadzącego: czas życia 2p 0,94 pomiaru (audyt 978)
 
 Dokończyliśmy krzywą na drobnej siatce kopii o dwie szerokości jądra: 3/4 W i pełne W. Pełne W to wybór bez nowego parametru: kopia jest rozmyta tym samym jądrem co pole prowadzące.

@@ -1,0 +1,56 @@
+AUDYT 967 -- PRZEGLAD PRZED L7 (wg prereg967.txt; zrodla: Model.md, dokument zakresu 2026-11-30, pamiec).
+
+Q1  CZESTOSC omega21 I REGULA WYBORU (bramki iii, v) -- odpowiedz: TAK (zarodek pierscienia), NIE (SED nie dotyczy).
+  - 751 (prototyp modowy, reakcja Abrahama-Lorentza na dipol <psi|r|psi>): dipol oscyluje z roznica energii modow, omega21 do 5e-10;
+    linia wodoru 10,19872 eV (121,5684 nm), Ps 5,10213 eV (243,0045 nm).  Czestosc Bohra wynika, nie jest importem.
+  - 782: tempo Fermiego 1,0000 i Delta m = +/-1 (mody).
+  - 878 (pole lokalne, rodzina local871 - 888): pole z czestoscia wlasna -> czlon krzyzowy pierscieni n i n - 1 obraca sie z (E_n - E_n-1) / h;
+    dudnienie przy (E2 - E1) / h 0,994 - 0,998 (wodor F 0 / F 1, p-Ps, o-Ps); Delta n = 2 bez dipola; bez czestosci wlasnej brak dudnienia.
+  - 877: bez czestosci wlasnej pole promieniuje przy czestosci obiegu (swiergot omega_orb), nie przy E2 - E1 -- to dokladnie to, co bramka (iii)
+    wyklucza.
+  Przeniesienie na local965: CZESCIOWO -- mechanizm (czestosc wlasna pola, czlon krzyzowy pierscieni) zbadany w rodzinie local878, ktora jest
+    przodkiem local923 - 965, ale H878e: czestosc wlasna na zapis lamie rownowaznosc z zegarem S3 (J przesuniete o ~1e-5, kubelki energii
+    rosna) -- ryzyko dla wynikow L1 - L6.
+
+Q2  TEMPO tau 2p (bramki i, ii) -- odpowiedz: CZESCIOWO.
+  - 751: tau wodoru 1,59620 ns (= regula Fermiego do 1e-7; pomiar 1,600(4) ns, -0,95 sigma), Ps 3,19067 ns -- w obrazie modow (funkcje falowe
+    QM jako mody pola), nie w polu lokalnym.
+  - 878: amplituda dudnienia = przekrycie pierscieni (wodor 2 -> 1: 0,95 - 0,995 rachunku); natezenie zalezy wykladniczo od szerokosci
+    pierscienia: w = 0,25 -> ~1e-32 tempa QM, w = 1,5 -> 0,52, tempo QM przy w ~ 1,8.  Obecne jadro L1 - L6: W = 2 (wodor), 4 (Ps), czyli
+    w obszarze, w ktorym tempo dudnienia jest rzedu QM -- wskazowka, nie pomiar w local965.
+  - 881 - 888: przejscie 2 -> 1 dziala z bilansem, ale moc oporu 4 f P_QM p1 p2 ma tempo QM wstawione recznie (P_QM = hbar omega21 A);
+    883: wagi odczytane z samego pola zawodza -- jedna czastka nie zapisuje dwoch pierscieni naraz (a1 na poziomie podlogi).
+  Przeniesienie: CZESCIOWO (skala w ~ W zgodna; tempo w polu lokalnym nigdy nie zmierzone bez importu P_QM).
+
+Q3  WYZWALACZ I STATYSTYKA (zasada III) -- odpowiedz: NIE dla SED, CZESCIOWO dla zarodka.
+  - 881 (A): czysty n = 2 -> pole ma tylko pierscien n = 2 -> brak dudnienia, emisja nie startuje sama; potrzebny zarodek n = 1 z zewnatrz.
+  - 751: czysty mod 2p nie promieniuje; zarodek daje samo zrodlo na torusie Langera 2p (1s 20 %, s0 = 0,25); zanik logistyczny, zalezny od
+    zarodka (0,22 od najlepszego wykladnika), nie wykladniczy.
+  - 753 (SED: klasyczne pole punktu zerowego hbar omega / 2, 1000 biegow): nachylenie -0,47 Gamma zamiast -Gamma, 1s wzbudzany (0,558 po tau),
+    chwile emisji nie wykladnicze (KS p = 2e-27), rownowaga <P2p> ~ 0,66 -- szum dziala jak promieniowanie cieplne, nie jak proznia QED
+    (Cole i Zou 2003).  754 - 755 (Bohm z kwantowanym polem): ekwiwariancja tak, chwile emisji nie wykladnicze od t = 0.
+  - 787 (silnik): emisja deterministyczna z fazy orbity (prog -ln(M / 2 pi)) daje zanik wykladniczy z tempem regul, bez pamieci; losowosc
+    przesunieta do przygotowania (rozklad fazy startu); tempo nadal z regul (import).
+  Przeniesienie: SED -- wynik negatywny (753) przeciw kandydatowi jako zrodlu wyzwalacza; zarodek -- mechanizm startu brak (881, 883), ale 787
+    pokazuje, ze losowosc w przygotowaniu wystarcza do statystyki wykladniczej.
+
+Q4  ENERGIA I CIEMNOSC (bramka iv) -- odpowiedz: TAK (z recznym oporem).
+  - 876 - 877: stan zablokowany prawie ciemny, R = (Gamma T / pi)^2 (wodor n 1 3,8e-6); przy reakcji od |psi|^2 pole nie doplaca; blokady
+    trwaja przy C = 137 (i 10).
+  - 882 - 888: zejscie 2 -> 1 konczy sie blokada n 1 w J = 1 do 2,6e-6, foton = |dE| do 7e-7, dlug pola <= 2,3e-7 (konto pola, splata,
+    opor od energii blokady E1L).  Recznie: skok TJ / NJ (wyzwalacz) i prawo oporu 4 f P_QM p1 p2 (tempo).
+  - 699 / 813 (pamiec): czlon 1/c^3 pola partnera = polowa tlumienia dipolu pary -- rozpraszanie LW; w L0 - L6 zwrocone (XRET / SRET / SAVG),
+    wiec dzisiejsze stany nie promieniuja z tego kanalu.
+  Przeniesienie: TAK dla bilansu (iv) w rodzinie local882 - 888; local923 - 965 nie maja konta pola przejsc (GRET / EDEB / E1L) -- do
+    przeniesienia.
+
+Q5  KTORY KANDYDAT -- wg kryterium z preregu:
+  - zarodek pierscienia: Q1 TAK (751, 878), Q2 CZESCIOWO (751; 878: w ~ 1,8 ~ W), Q3 CZESCIOWO (787: statystyka z przygotowania; brak
+    mechanizmu zarodka 881 / 883) -> 3 z Q1 - Q3 TAK / CZESCIOWO; wprost przeczacy wynik: brak (883 dotyczy wag z pola, nie dudnienia).
+  - SED: Q1 nie dotyczy (szum nie daje linii), Q2 brak danych, Q3 NIE (753: termiczny, nie wykladniczy, wzbudza 1s) -> 0 z 3; 753 przeczy wprost.
+  REKOMENDACJA (wg kryterium): zarodek pierscienia nizszej orbity (dudnienie przy omega21).
+  Proponowany pierwszy krok L7 (do autora): w local965 (MODE 1, stany L1, W = 2 / 4) dac polu czestosc wlasna jak w 878 i podac zarodek
+    pierscienia n 1 jako warunek poczatkowy (import jawny, jak zarodek J_r w 953); mierzyc: tempo oprozniania n 2 wobec tau = 1,600 ns
+    (co do rzedu), widmo przy omega21 (iii), wykladnik omega21^3 |d21|^2 w skanie C / Gamma (i), bilans (iv) z kontem pola z 882 - 888,
+    Delta l = +/-1 (v) na stanach 2P -> 1S wobec 2S -> 1S.  Ryzyko z H878e (czestosc wlasna a zegar S3) sprawdzic najpierw: czy L1 - L6 bajtowo
+    / do progu bez zmian przy wylaczonym zarodku.  Pochodzenie zarodka (wyzwalacz) -- osobny krok: przygotowanie (787) albo pole.

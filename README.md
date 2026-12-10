@@ -12676,6 +12676,19 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Przegląd przed etapem przejść (audyt 967)
+
+Zanim zbudujemy mechanizm, który sam wywołuje przejście między poziomami (etap L7), przejrzeliśmy, co już wiadomo z wcześniejszych audytów.
+
+| pytanie | odpowiedź | skąd |
+|---|---|---|
+| czy pole świeci dokładnie przy różnicy poziomów i tylko dla Δn = ±1? | tak | 751, 878 |
+| czy daje czas życia 2p ≈ 1,6 ns bez wstawiania tempa? | częściowo: w obrazie modów tak (1,596 ns), w polu lokalnym tempo zależy od szerokości pierścienia i osiąga wartość kwantową przy szerokości bliskiej obecnej | 751, 878 |
+| co wyzwala emisję? | klasyczny szum próżni nie działa (zachowuje się jak promieniowanie cieplne); zarodek niższej orbity działa, ale nie wiadomo, skąd się bierze | 753, 881, 787 |
+| czy energia się bilansuje? | tak, ale z ręcznie wstawionym prawem oporu | 876–888 |
+
+Zgodnie z kryterium zapisanym przed przeglądem rekomendowany jest zarodek pierścienia niższej orbity: dwa pierścienie pola dudnią przy częstości linii. Szum próżni (SED) odpada. Pierwszy krok, do decyzji autora: dać polu częstość własną i podać zarodek stanu 1s jako jawny warunek początkowy. Przedtem trzeba sprawdzić, że dotychczasowe wyniki etapów L1–L6 się nie zmieniają.
+
 #### Etap L6 (pozytonium) zamknięty (audyt 966)
 
 Autor zamknął etap pozytonium. Audyt 966 nie ma nowych biegów: analizy czterech audytów etapu, uruchomione ponownie na zarchiwizowanych biegach, dają bajtowo te same wyniki.

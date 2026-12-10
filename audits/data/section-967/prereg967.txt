@@ -1,0 +1,28 @@
+AUDYT 967 -- PRZEGLAD PRZED L7: CO Z DOTYCHCZASOWYCH AUDYTOW (699, 751 - 755, 770 - 787, 870 - 888) PRZENOSI SIE NA WYZWALACZ I ZRODLO ENERGII
+PRZEJSCIA (BEZ BIEGOW, BEZ ZMIANY KODU; SILNIK NIETKNIETY).
+PREREG 2026-12-10 15:29 (przed przegladem).  Polecenie autora: "Zrobmy 3" (kandydat 3 z 966: przeglad tego, co juz bylo, przed wyborem mechanizmu L7).
+BRAMKA L7 (dokument zakresu): (i) tempo ucieczki z blokady n 2 ~ omega21^3 |d21|^2 (wykladnik 1 +/- 0,1 w omega, Gamma, C); (ii) wodor 2p -> 1s
+  tau = 1,600(4) ns (Bickel i Goodman 1966) co do rzedu, potem 10 %; (iii) widmo waskie przy omega21 (szerokosc < 1e-3 omega21), nie swiergot
+  omega_orb; (iv) bilans L0 bez zmian (foton = |dE| do 1e-6); (v) Delta l = +/-1.  Kandydaci: szum pola ~omega^3 (SED) albo zarodek pierscienia
+  nizszej orbity (dudnienie przy omega21).
+PYTANIA (odpowiedz dla kazdego: audyty, liczby z Model.md, czy wynik przenosi sie na obecny prototyp pola lokalnego local965 -- TAK / CZESCIOWO / NIE):
+ Q1  czestosc: czy pole samo daje promieniowanie przy omega21 (bramka iii) i regule wyboru (bramka v)?
+ Q2  tempo: czy dynamika pola dala tau 2p rzedu 1,6 ns bez importu tempa (bramki i, ii)?
+ Q3  wyzwalacz: co startuje emisje z czystego stanu wzbudzonego i czy statystyka jest wykladnicza (zasada III)?
+ Q4  energia: ciemnosc stanow zablokowanych i bilans fotonu (bramka iv); co dzis jest reczne (skok TJ / NJ, prawo oporu)?
+ Q5  ktory kandydat L7 ma wsparcie w danych: SED czy zarodek pierscienia?
+KRYTERIUM REKOMENDACJI (zapisane z gory): kandydat, dla ktorego >= 2 z Q1 - Q3 maja odpowiedz TAK lub CZESCIOWO z danych dynamicznych, a zaden
+  wynik nie przeczy mu wprost, jest rekomendowany na pierwszy krok L7; jesli oba lub zaden -- do autora bez rekomendacji.
+LIMITS.  Tylko istniejace zapisy (Model.md, dokument zakresu, pamiec); bez ponownej analizy archiwow.
+UJAWNIENIE.  Przeglad pisany po tym preregu; drzewo 678f4b43.
+
+UZUPELNIENIE 1 (2026-12-10 15:30, po przegladzie).
+CZASY.  Przeglad -> out/przeglad967.txt (15:30); bez biegow.
+ODSTEPSTWA.  Brak (przeglad wg pytan; liczby z Model.md bez ponownej analizy archiwow).
+WYNIKI.  Q1 TAK (751: omega21 do 5e-10; 878: dudnienie (E2 - E1) / h 0,994 - 0,998, Delta n = 2 bez dipola); Q2 CZESCIOWO (751: tau 1,59620 ns
+  w obrazie modow; 878: tempo QM przy szerokosci pierscienia ~1,8 ~ obecne W = 2; w polu lokalnym tempo zawsze importem P_QM); Q3 NIE dla
+  SED (753: szum hbar omega / 2 termiczny, nie wykladniczy, wzbudza 1s), CZESCIOWO dla zarodka (881: bez zarodka brak emisji; 787: statystyka
+  wykladnicza z przygotowania); Q4 TAK z recznym oporem (876 - 888: ciemnosc, foton = |dE| do 7e-7).
+DECYZJA (wg kryterium preregu).  Rekomendowany kandydat L7: zarodek pierscienia nizszej orbity (3 / 3 TAK lub CZESCIOWO; SED 0 / 3 i 753 przeczy).
+  Pierwszy krok (do autora): czestosc wlasna pola (878) w local965 + zarodek n 1 jako jawny warunek poczatkowy; najpierw kontrola, ze L1 - L6
+  bez zmian przy zarodku 0 (ryzyko H878e); potem tau 2p co do rzedu, widmo przy omega21, wykladnik (i), bilans (iv), Delta l.

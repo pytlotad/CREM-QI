@@ -12676,6 +12676,17 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Orientacja zarodka ma znaczenie; po uśrednieniu wodór daje 1,66 ns (audyt 969)
+
+W jednym biegu przetestowaliśmy 24 zarodki stanu 1s naraz: osiem obrotów i trzy wielkości. Kopia pola jest bierna, więc każdy zarodek można policzyć osobno.
+
+- **Orientacja:** natężenie dudnienia zmienia się z kątem nawet kilkukrotnie. Kwantowy stan 1s jest kulisty, a w modelu orbita 1s jest elipsą, więc trzeba uśredniać po orientacji.
+- **Po uśrednieniu (wodór):** element dipolowy 0,731 wobec kwantowego 0,745, czas życia 2p **1,66 ns** wobec zmierzonych 1,600 ns, czyli 1,04 pomiaru.
+- **Ale bez zbieżności:** wynik zmienia się, gdy zarodek maleje (0,40 → 0,44 → 0,53), więc to jeszcze nie jest ustalona wartość.
+- **Pozytonium:** dwa stany spinowe nadal różnią się prawie trzykrotnie, a orientacja tego nie tłumaczy. Prawdopodobnie kopia pola zapisuje razem z fazą orbity także fazę spinu, a przejście dipolowe nie powinno od spinu zależeć.
+
+Następne kroki: kopia z samą fazą orbitalną i mniejsze zarodki z dłuższym oknem.
+
 #### Pierwszy pomiar przejścia 2p → 1s z pola: czas życia 2,26 ns wobec 1,60 ns (audyt 968)
 
 Zgodnie z decyzją autora pole sterujące ruchem zostało nietknięte. Obok niego cząstka zapisuje drugą, „promieniującą” kopię pola, której każdy zapis drga z częstością równą energii cząstki. Do tej kopii wstrzyknięto zarodek stanu 1s, wzięty z osobnego biegu. Dwa wzory pola, 2p od cząstki i 1s z zarodka, dudnią. Mierzymy, przy jakiej częstości dudni dipol gęstości pola i jak silnie.

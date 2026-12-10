@@ -1,0 +1,48 @@
+AUDYT 969 -- L7: ORIENTACJA I WIELKOSC ZARODKA 1s W POMIARZE DUDNIENIA (KOPIA Z CZESTOSCIA WLASNA, TYLKO POMIAR)
+(program local969.cpp = ../section-968/local968.cpp + wiele zarodkow naraz; wodor F=0 / F=1, Ps p-Ps / o-Ps; SILNIK NIETKNIETY).
+PREREG 2026-12-10 16:03 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 968: ustabilizowac zarodek).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 968 (RADS0 0,3, jedna orientacja): tau 2p wodoru 2,259 / 2,221 ns (F=0 / F=1), |d12| 0,627 / 0,632; Ps p-Ps |d12| 1,131 (tau 5,54 ns),
+    o-Ps 1,776 (2,25 ns); A(RADS0 1,0) / A(0,3) = 0,60; 2s -> 1s A = 2,6 x A(2p).  Hipotezy po fakcie: orientacja zarodka, normowanie.
+  - Zrzuty kopii 1s (S_F0 / F1 / pPs / oPs .rad) w runs968.tar.xz -- uzyte ponownie (bez nowych biegow 1s).
+KONSTRUKCJA.  local969 = local968 + RADROTS (lista katow w st., domyslnie brak) i RADS0S (lista wielkosci): gdy podane, przy TSEED wczytuje zrzut,
+  dla kazdego kata obraca wspolrzedne komorek o kat (najblizsza komorka) i dla kazdej wielkosci tworzy osobny zarodek (norma jak 968); w kazdej
+  probce RD liczy dipol |FC e^{-iEt} + F1_k e^{-iE1 t}|^2 osobno dla kazdego zarodka k: linia "# 969 RD t E" + (dx dy p1) x K.  Pole prowadzace
+  i kopia FC bez zmian.  Bez RADROTS / RADS0S: bajtowo jak local968.
+BIEGI (5; linie 968 P / L, TEND 3,2e4, TSEED 3e4, RDDT 0,5, RDW 2 000): 2p wodor F=0, F=1, p-Ps, o-Ps i 2s wodor F=0; katy 0, 45, ..., 315
+  (8), wielkosci 0,03 / 0,1 / 0,3 (3) -> 24 zarodki na bieg.  Szacunek ~10 min.
+ANALIZA (jak ana968, dla kazdego zarodka): w, |d12|^2 = (moc po - kontrola) przy w, A = 4 w^3 |d12|^2 / (3 C^3).  Srednia po katach: <|d12|^2>
+  (srednia arytm. po 8 katach).
+REGULY (wodor F=0 / F=1, Ps p-Ps / o-Ps osobno).
+ H969b  kontrola: zarodek (0 st., 0,3) w P F=0 daje te same liczby co 968 P F=0 (w, |d12|^2 do 1e-6 wzgl.).  Przewidywanie: TAK.
+ H969z  granica malego zarodka: <|d12|^2>(0,03) / <|d12|^2>(0,1) w [0,95; 1,05] w kazdym biegu 2p.  Przewidywanie: TAK.
+ H969o  orientacja: (max - min) / srednia |d12|^2 po katach (0,03) -- raport; regula: sredniowanie usuwa roznice kanalow (H969c).
+ H969c (GLOWNA C)  przy 0,03, srednia po katach: |d12|^2 p-Ps / o-Ps i F=1 / F=0 w [0,9; 1,1] (E1 nie zalezy od spinu).  Przewidywanie: TAK
+   (jesli roznica 968 to orientacja).
+ Raport bez reguly: tau wodoru (srednia po katach, 0,03) wobec 1,600 ns (Bickel i Goodman 1966); Ps wobec 3,19 ns (QM); 2s -> 1s / 2p po
+   usrednieniu; |d12| wobec QM 0,745 / 1,49.
+DECYZJA.  b, z, c TAK -> tempo dudnienia ustalone (male zarodki, srednia po orientacji) -- wartosc do kroku dynamicznego (bramka i); c NIE ->
+  roznica kanalow nie z orientacji (wyjasnic: historia biegow 2p, ksztalt elipsy).  z NIE -> brak granicy malego zarodka (normowanie).
+LIMITS.  Tylko pomiar; zarodek z jednego biegu 1s na kanal; obroty w plaszczyznie (bez quasi-3D); q 10, k 1.
+UJAWNIENIE.  local969.cpp, runs/jobs969.py, runs/all.sh, ana969.py pisane po tym preregu; drzewo fc5d8a9e.
+
+UZUPELNIENIE 1 (2026-12-10 16:21, po biegach i analizie).
+CZASY.  Budowa 16:05:13, 5 / 5 gotowe 16:17:24 (12 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 16:00).  ana969 16:21.
+ODSTEPSTWA.  (1) local969.cpp, runs/jobs969.py, runs/all.sh, ana969.py pisane po preregu.  (2) Testy przed biegami (TEND 2300, TSEED 2000):
+  bez list bajtowo jak local968; z listami linie bez "# 969" bajtowo jak bez list; 24 zarodki.  (3) Regul nie zmieniano.
+WERDYKTY (wodor F=0 / F=1, Ps p-Ps / o-Ps osobno).
+  H969b  TAK (zarodek (0 st., 0,3) = analiza 968: w 0,37476219, |d12|^2 0,3926705 w obu).
+  H969z  NIE: <|d12|^2>(0,03) / (0,1) = F=0 1,2201, F=1 1,2189, p-Ps 1,0545, o-Ps 1,0332 (T tylko o-Ps) -- brak zbieznosci przy malym
+    zarodku w wodorze: srednia po katach 0,399 / 0,438 / 0,535 dla 0,3 / 0,1 / 0,03 (F=0), rosnie, gdy zarodek maleje.
+  H969o  raport: (max - min) / srednia po 8 katach 0,9 - 1,8 -- silna zaleznosc od orientacji (wodor F=0, 0,03: 0,150 - 0,848).
+  H969c (GLOWNA C)  NIE: p-Ps / o-Ps 0,3774 (F=1 / F=0 1,0054) -- roznica kanalow Ps nie pochodzi z orientacji zarodka.
+RAPORT (0,03, srednia po katach).  Wodor |d12| 0,731 / 0,733 (QM 0,745); tau F=0 1,6595 ns = 1,037 x 1,600 ns (Bickel i Goodman 1966), F=1
+  1,6506 ns = 1,032 -- ale bez zbieznosci w wielkosci zarodka (H969z NIE).  Ps |d12| p-Ps 1,193, o-Ps 1,942 (QM 1,49); tau 4,94 / 1,87 ns
+  (QM 3,19).  2s -> 1s / 2p = 1,96 (wzbronione w QM).  Czestosc piku = (E2 - E1)_model do 5e-3 przy 0,03 (Ps), 2e-4 (wodor).
+POST HOC (hipotezy, bez nowych liczb).  (a) Kanaly Ps: faza zapisu kopii zawiera faze spinowa zegara (-MS Omega); w p-Ps czlony spinowe obu
+  czastek sie znosza, w o-Ps dodaja (w wodorze F=0 / F=1 rozni tylko spin protonu -- stad F=1 / F=0 1,005).  E1 nie powinno zalezec od spinu:
+  kopia promieniujaca powinna niesc tylko faze orbitalna.  (b) Wielkosc zarodka: w malym zarodku (p1 ~ 2e-4) dudnienie jest male wzgledem tla
+  kopii i szum dopasowania rosnie (rozrzut czestosci 2e-4 - 5e-3); potrzebne mniejsze zarodki albo dluzsze okno, zeby rozroznic zbieznosc od szumu.
+DECYZJA (wg preregu).  b TAK, z NIE, c NIE -> tempo nieustalone.  Roznica kanalow Ps nie z orientacji (hipoteza: faza spinowa w kopii); brak
+  granicy malego zarodka w wodorze.  Dalej (do autora): kopia bez fazy spinowej (faza orbitalna) i skan zarodka w dol (0,01 / 0,003) z dluzszym
+  oknem.

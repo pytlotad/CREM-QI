@@ -1,0 +1,13 @@
+AUDYT 955 -- PROVENANCE (L5b: KONTAKT NADSUBTELNY STANOW S, FAZA KONTAKTOWA Z <S1.S2> KWANTOWYM)
+Drzewo bazowe: 17511730 (audyt 954).  Silnik nietkniety.
+Program: local955.cpp = ../section-947/local947.cpp + HFC (skok fazy psi -2 pi dJ <S1.S2> na perycentrum stanu S, dJ = (2/3) G1 G2 mu^2 /
+  (M1 M2 C^2), <S1.S2> = +1/4 F=1 / -3/4 F=0) + SPS (bez precesji Thomasa-BMT MS Omega w zegarze psi w stanach S); przy HFC 0 SPS 0 bajtowo
+  jak local947.  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs955.py (73 = A 36: wodor F=0 / F=1, (1, 1/2) k 0,5 / 1 / 2 i (2, 1/2) k 2 / 4 / 8, q 10 / 30 / 100, HFC 1 SPS 1 DARW 1 DSEL 1;
+  Z_ 12: to samo q 10 / 30 / 100 przy HFC 0; P1 / P0 24: Ps p-Ps / o-Ps q 10 HFC 1 / 0; K 1 = linia 923 Z 1S q 10 k 1).  runs/all.sh ->
+  out/runs955.log; wyniki w runs/runs955_1.tar.xz, runs/runs955_2.tar.xz (podzial > 50 MB).
+Bazy: ../section-923/runs/jobs923.py (linie), ../section-923/runs/runs923_*.tar.xz (K, linia Z 923); ../section-946/runs/runs946_*.tar.xz (baza Z z DARW 1);
+  ../section-912/out/p912_*.txt (importy U, F_eng); load / meas z ../section-911/ana911.py.
+Pliki: prereg955.txt (2026-12-09 22:58, DOPISEK 23:04, UZUPELNIENIE 1 2026-12-10 03:40), ana955.py -> out/ana955.txt.
+Pomiary: Hellwig i in., IEEE Trans. Instrum. Meas. 19, 200 (1970) (1S HFS); Kolachevsky i in., PRL 102, 213002 (2009) (2S HFS); Parthey i in.,
+  PRL 107, 203001 (2011) (1S-2S); Ritter i in., PRA 30, 1331 (1984) (Ps 1S HFS); Fee i in., PRL 70, 1397 (1993).

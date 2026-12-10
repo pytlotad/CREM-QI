@@ -12676,6 +12676,31 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Nadsubtelna stanów S z dynamiki (audyt 955)
+
+Do tej pory rozszczepienie nadsubtelne (F = 1 nad F = 0) było w liniach wodoru importowane z rachunku silnika, a samo
+sprzężenie spinu w zegarze (MS·Φ) miało zły znak i 3/8 właściwej wielkości. Audyt 955 zmienia postać sprzężenia w stanach S
+według wyboru autora: przy każdym przejściu przez perycentrum stanu S faza zegara ψ dostaje skok proporcjonalny do kontaktu
+Fermiego, ΔJ = (2/3)·g_p·g_e·μ²/(m_p·m_e·C²), pomnożonego przez kwantowe ⟨S1·S2⟩ (+¼ dla F = 1, −¾ dla F = 0). W stanach S
+zegar nie liczy też precesji Thomasa–BMT — bez tego kanał F różnił się od kanału Z czymś poza kontaktem.
+
+Wyniki (wodór, 73 biegi; wszystkie reguły preregu TAK):
+
+- bez kontaktu kanały F = 0 i F = 1 są dynamicznie identyczne z kanałem Z (12 / 12), a stan 923 odtwarza się bajt w bajt;
+- blokada przenosi skok fazy na działanie J z dokładnością 0,3 %, a energia idzie za J;
+- rozszczepienie 1S: **1 420,637 MHz** (211,03 mm, 5,8753 µeV) wobec 1 420,406 MHz (Hellwig 1970) — +1,6·10⁻⁴;
+- rozszczepienie 2S: **177,238 MHz** (1 691,5 mm, 0,7330 µeV) wobec 177,557 MHz (Kolachevsky 2009) — −1,8·10⁻³;
+- stosunek 2S / 1S = 1/8 do 0,2 %, znak właściwy (F = 1 wyżej);
+- linia 1S–2S z nadsubtelną z dynamiki: F = 0 −12,06 MHz, F = 1 −12,61 MHz od składowych Parthey 2011 (ok. −5·10⁻⁹),
+  różnica F = 1 − F = 0 −1 243,40 MHz wobec −1 242,85 MHz.
+
+Pozytonium (tylko raport): ten sam mechanizm daje rozszczepienie 1S równe 0,571 pomiaru (Ritter 1984) — dokładnie część
+kontaktowa najniższego rzędu (4/7); reszta to anihilacja wirtualna, którą zajmie się etap L6.
+
+Współczynnik kontaktu i czynnik spinowy są wejściem, tak jak współczynnik Darwina w 946; model sprawdza, czy blokada przenosi
+fazę na energię we właściwej skali 1/n³ i ze znakiem. **Bramka nadsubtelna etapu L5 jest spełniona.** Zostaje znak członu
+spinowego dla orbit z l ≥ 1 (spin–orbita w stanach P) — to wejście dla etapu L4.
+
 #### L1 zamknięte (audyt 954)
 
 Ostatni brakujący punkt bramki L1 dotyczył energii: czy w trybie bez pól opóźnionych energia stanu jest energią Bohra i nie

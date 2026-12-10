@@ -1,0 +1,89 @@
+AUDYT 955 -- L5b: KONTAKT NADSUBTELNY STANOW S JAKO FAZA ZEGARA psi W PERYCENTRUM (FERMI Z DYNAMIKI ZAMIAST IMPORTU U_F0 / U_F1),
+PRECESJA SPINU MS Omega WYLACZONA W STANACH S
+(local955 = ../section-947/local947.cpp + HFC / SPS; WODOR F=0 / F=1 (1, 1/2) i (2, 1/2) PELNA SIATKA q 10 / 30 / 100 x k; Ps RAPORT q 10;
+SILNIK NIETKNIETY).
+PREREG 2026-12-09 22:58 (przed programem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 954: L5, postac sprzezenia spinu);
+mechanizm wybrany przez autora (pytanie 22:5x): "Faza kontaktowa, S1.S2 kwantowe".
+JUZ PRZED PREREGIEM (ujawnione):
+  - L1 zamkniete (954), L3 zamkniete (945), L5a: Darwin stanow S jako skok fazy psi -pi / C^2 w perycentrum (946: dE / dE_c 1S 0,9996 - 1,0000,
+    2S 1,0004 - 1,0007, 8 2S / 1S 1,0008 - 1,0009), kontakt tylko przy |Lc| < 1 (947, DSEL 1).
+  - Spin dzis: zegar psi d phi -= MS1 Omega1 + MS2 Omega2 (Thomas-BMT; 889: n^-5, F=1 - F=0 -516 MHz w starym programie).  Linie F=0 / F=1
+    (912 / 946): poziom = Bohr + s^2 R00 + F_eng - F_cl + U_F (U import silnika: wodor 1S U1 +355,121, U0 -1 065,364 MHz; 2S +44,390 / -133,171;
+    U1 - U0 1S 1 420,485 MHz).  Kanaly: czastka 1 = proton (M1 1836,15267343, G1 5,5856946893), 2 = elektron (M2 1, G2 2,00231930436); Ps M1 = M2 = 1,
+    G1 = G2 = 2,00231930436.  F=0: MS1 -1/2, MS2 +1/2; F=1: +1/2, +1/2; Z: 0, 0 (linie 923 rownie poza MS).
+  - Rachunek (przed preregiem): kontakt Fermiego dwoch czastek A_n = (8 pi / 3) (g1 g2 / (4 m1 m2 C^2)) |psi(0)|^2, |psi(0)|^2 = mu^3 / (pi n^3)
+    -> A_n = (2/3) g1 g2 mu^3 / (m1 m2 C^2 n^3) (wodor z g_e = 2: (4/3) g_p (m_e / m_p) alfa^2 mu^3 / n^3; Ps: alfa^2 / 3 / n^3 -- czesc
+    magnetyczna, bez anihilacji wirtualnej (L6)).  dE = A_n <S1.S2>, <S1.S2> = +1/4 (F=1), -3/4 (F=0); F=1 - F=0 = A_n.  Przy omega_n = mu / n^3
+    (dE = omega dJ): dJ = (2/3) g1 g2 mu^2 / (m1 m2 C^2) <S1.S2> -- niezalezne od n, jak Darwin (946).  Skok fazy na perycentrum -2 pi dJ.
+    Wodor (alfa rzeczywiste, s^2): 1S F=1 - F=0 ~1 420,49 MHz (jak U1 - U0 silnika), 2S ~177,56 MHz.
+  - Pomiary: wodor 1S 1 420,405 751 768(1) MHz (Hellwig i in., IEEE Trans. Instrum. Meas. IM-19, 200 (1970)); 2S 177,556 834 3(67) MHz
+    (Kolachevsky i in., PRL 102, 213002 (2009)); linia 1S-2S (Parthey i in., PRL 107, 203001 (2011)) srodek 2 466 061 413,187 MHz, F=1 = srodek
+    - 310,712, F=0 = srodek + 932,137 MHz.  Ps 1S o-Ps - p-Ps 203 389,10(74) MHz (Ritter i in., PRA 30, 1331 (1984)) -- czesc kontaktowa
+    rzedu najnizszego 4/7 calosci (reszta anihilacja, L6), tylko raport.
+KONSTRUKCJA.  local955.cpp = local947.cpp + (domyslnie 0; oba 0 -> wyjscie bajtowo jak local947):
+  - HFC: przy zdarzeniu cyklu z kontaktem (ta sama galaz co DARW: DSEL 1 -> |Lc| < LTH) s.phi -= HFC * 2 pi * (2/3) G1 G2 mu^2 / (M1 M2 C^2) * SS,
+    SS = +1/4 gdy MS1 MS2 > 0 (F=1 / o-Ps), -3/4 gdy MS1 MS2 < 0 (F=0 / p-Ps), 0 gdy bez spinu.  Naglowek "# 955 HFC x SS y" przy HFC != 0.
+  - SPS: w stanie S (flaga inS = |Lc| < LTH z ostatniego zakonczonego cyklu, na starcie |L_start| < LTH) zegar psi bez czlonu MS Omega
+    (precesja Thomasa-BMT nie wchodzi w faze; l = 0 bez spin-orbity).  Naglowek "# 955 SPS 1".
+BIEGI (73; wszystkie z DARW 1 DSEL 1 -- stan modelu po L5a; krok H; linie 923).
+  A  wodor F=0 / F=1, (1, 1/2) k 0,5 / 1 / 2, (2, 1/2) k 2 / 4 / 8, q 10 / 30 / 100, HFC 1 SPS 1 (36).
+  Z  wodor F=0 / F=1 jak A, tylko q 10, HFC 0 SPS 1 (12): baza i kontrola, ze kanal F bez kontaktu = kanal Z (archiwum 946, DARW 1).
+  P  Ps p-Ps / o-Ps, (1, 1/2) i (2, 1/2) jak A, q 10: HFC 1 SPS 1 (12) i HFC 0 SPS 1 (12).
+  K  linia 923 P_Q_H_Z_n1_L1_q10_k10 bez nowych przelacznikow i bez DARW (1): bajtowo jak archiwum 923.
+  Baza wodoru dla dE przy q 30 / 100: archiwum 946 kanal Z (DARW 1) -- uzasadnienie: reguly z (kanal F bez kontaktu = Z w kolumnach dynamiki).
+  Kolejnosc A 1S, A 2S, Z, P, K; xargs -P 4, ulimit -v 2500000; szacunek ~3 h.
+DEFINICJE (jak 946).  Na serie (q, stan, kanal): E0 = granica liniowa k -> 0 Ek (Eev), J0 to samo dla J_tot; E00, J00 = granica liniowa q -> 0.
+  dE_F = E00(A, kanal F) - E00(baza Z 946); dJ_F analogicznie; Delta(nS) = dE_F1 - dE_F0 (rozszczepienie nadsubtelne).  Cel modelu
+  A_n = (2/3) G1 G2 mu^3 / (M1 M2 C^2 n^3), dJ_c = (2/3) G1 G2 mu^2 / (M1 M2 C^2) SS.  MHz: s^2 x Ha (s = 137 / alfa^-1, jak 946).  Ps: przy q 10,
+  dE = E0(HFC 1) - E0(HFC 0) tego samego kanalu.
+REGULY (wodor F=0 i F=1 osobno; Ps tylko raport, p-Ps / o-Ps osobno).
+ H955b  K bajtowo jak 923.  Przewidywanie: TAK.
+ H955z  Z: kolumny t, J_tot, L, E (Eev) biegow F=0 / F=1 HFC 0 SPS 1 identyczne z 946 Z (DARW 1) dla 12 / 12; Ps: p-Ps = o-Ps (HFC 0 SPS 1) 6 / 6.
+   Przewidywanie: TAK.
+ H955h  0 STOP i trzymanie (kryterium 911) w 36 / 36 biegach A.  Przewidywanie: TAK.
+ H955j  dJ_F / dJ_c w [0,95; 1,05] dla F=0 i F=1, 1S i 2S.  Przewidywanie: TAK.
+ H955f (GLOWNA F)  Delta(1S) w 10 % od Hellwig 1970 i Delta(2S) w 10 % od Kolachevsky 2009, znak dodatni (F=1 nad F=0, jak Fermi / Dirac),
+   8 Delta(2S) / Delta(1S) w [0,99; 1,01].  Przewidywanie: TAK.
+ Raport bez reguly: per q dE_F, dJ_F; Delta wobec pomiaru w MHz / nm / ueV (i wzgl.); dE_F0 / dE_F1 = -3 (stosunek skladowych); linia 1S-2S
+   F=0 / F=1 z nadsubtelna z dynamiki zamiast U (nu(946 z dynamika Darwina) - (U(2S) - U(1S)) + s^2 (dE_F(2S) - dE_F(1S)) + wplyw SPS) w MHz /
+   nm / eV wobec Parthey 2011 (skladowe) i F=1 - F=0 wobec -1 242,85 MHz; Ps q 10 Delta(1S), Delta(2S) wobec alfa^2 / (3 n^3) i wobec Ritter 1984.
+DECYZJA.  f, j TAK -> nadsubtelna S z dynamiki: L5 (bramka nadsubtelna) spelniona; zostaje znak czlonu spinowego jak u Diraca dla l >= 1
+  (spin-orbita, precesja MS Omega w stanach P) -- wejscie L4; do autora.
+  f NIE, j TAK -> blokada przesuwa J, energia nie idzie za nim (jak 946 rozklad).  j NIE -> odpowiedz blokady na faze spinowa (k, q).
+  z NIE -> SPS nie czysci kanalu F (spin wchodzi gdzies poza zegarem): rozklad przed werdyktem f.
+LIMITS.  Krok H; wspolczynnik (2/3) g1 g2 i <S1.S2> z kwantowej algebry spinu sa wejsciem (jak pi / C^2 w 946) -- test dotyczy skalowania 1 / n^3,
+  odpowiedzi blokady i znaku; poprawki rzedu alfa (Breit, odrzut, QED) poza zakresem (bramka 10 %); stany l >= 1 nie badane; Ps bez anihilacji.
+UJAWNIENIE.  local955.cpp, runs/jobs955.py, runs/all.sh, ana955.py pisane po tym preregu; drzewo 17511730.
+
+DOPISEK (2026-12-09 23:04, po napisaniu programu i ana955.py, przed biegami).
+  - Test programu (scratchpad, 2 000 j.a., linia 923 1S q 10 k 1): HFC 0 SPS 0 -> bajtowo jak local947; F=0 z SPS 1 DARW 1 DSEL 1 wobec Z z DARW 1
+    DSEL 1: rozne tylko kolumny wydruku spinu (Phi1, Phi2, Wo, No, Io, hso), reszta identyczna -- zgodne z regula z.
+  - Raport linii (bez reguly) poprawiony przed wynikami: linia 946 "z Darwinem z dynamiki" usuwa razem z importem Darwina takze Lamba (import
+    F_eng - F_cl = kontakt k = 1 + Lamb; 946: +7 161,710 MHz od Parthey).  Linia glowna raportu: nu_Z(923, importy Darwina i Lamba) + s^2 (dE_F(2S)
+    - dE_F(1S)) -- czyli tylko import U zastapiony dynamika (dE_F mierzone wobec 946 Z, Darwin w obu); linia 946 jako kontrola.  Obie kontrole
+    na archiwach odtwarzaja 946 (-13,098 / +7 161,710 MHz).
+
+UZUPELNIENIE 1 (2026-12-10 03:40, po biegach i analizie).
+CZASY.  Budowa 23:04:20, 73 / 73 biegi gotowe 03:39:12 (4 h 35 min; zapowiedz w rozmowie ~3 h -- za krotka); 0 FAIL, puste .err, brak OOM
+  (journalctl -k od 23:00).  ana955.py -> out/ana955.txt 03:40.
+ODSTEPSTWA.  (1) local955.cpp, runs/jobs955.py, runs/all.sh, ana955.py pisane po preregu (ujawnione); poprawka formuly linii w ana955 przed
+  biegami (DOPISEK 23:04).  (2) Start przez "&" w powloce (nie zadanie w tle); proces przezyl, czekanie przez osobny watek kill -0 na PID.
+  (3) W programie HFC dziala tylko przy DARW != 0 (kontakt w tej samej galezi co Darwin 946); wszystkie biegi A / P1 maja DARW 1 DSEL 1, wiec
+  bez wplywu.  Bez poprawek po wynikach.
+WERDYKTY (wodor F=0 / F=1 osobno; Z jako baza; Ps p-Ps / o-Ps tylko raport).
+  H955b  TAK (K = 923 bajtowo).
+  H955z  TAK (wodor Z_ F=0 / F=1 = 946 Z 12 / 12; Ps P0 p-Ps = o-Ps 6 / 6).
+  H955h  TAK (0 STOP, trzymanie 36 / 36).
+  H955j  TAK: dJ/dJ_c F=0 1S 0,99981, 2S 1,00332; F=1 1S 1,00014, 2S 1,00117.
+  H955f (GLOWNA F)  TAK: Delta(1S) 1 420,637 MHz (Hellwig 1970 1 420,406: +1,63e-4), Delta(2S) 177,238 MHz (Kolachevsky 2009 177,557:
+    -1,80e-3), znak +, 8 Delta(2S) / Delta(1S) 0,99807.
+RAPORT.  dE_F0 / dE_F1 = -3,0000 (1S), -2,9446 (2S; granica q -> 0 2S szumi: per q dE/dE_c F=1 0,98 / 1,01 / 0,92).  Delta(1S) = 211,027 mm
+  = 5,87528 ueV (+0,00096 ueV od Hellwig); Delta(2S) = 1 691,47 mm = 0,73300 ueV (-0,00132 ueV).  Linia 1S-2S z nadsubtelna z dynamiki
+  zamiast U: F=0 2 466 062 333,263 MHz (Parthey 2011 -12,061 MHz = -4,89e-9), F=1 2 466 061 089,863 MHz (-12,612 MHz = -5,11e-9); Z 923
+  -13,098 (kontrola); F=1 - F=0 -1 243,400 MHz wobec -1 242,85 (-0,550 MHz).  Ps q 10: Delta(1S) 116 151,97 MHz = 0,99221 A_1; wobec
+  Ritter 1984 0,5711 (czesc kontaktowa najnizszego rzedu 4/7 = 0,5714; reszta = anihilacja wirtualna, L6); Delta(2S) 14 547,05 MHz
+  = 0,99413 A_2.  Ps dJ/dJ_c 0,994 - 0,995 przy q 10 (bez granicy q -> 0).
+POST HOC.  Odchylka Delta(1S) od Hellwig (+1,6e-4) jest wieksza niz odchylka celu modelu (+5,6e-5, brak poprawek rzedu alfa); dynamika od
+  celu +1,07e-4 -- rzad bledu granicy q -> 0 (dJ/dJ_c 1S F=0 0,9998).  Wszystko w bramce 10 %.
+DECYZJA (wg preregu).  f, j TAK -> nadsubtelna S z dynamiki: bramka nadsubtelna L5 spelniona (L5b, 955).  Zostaje znak czlonu spinowego jak
+  u Diraca dla l >= 1 (spin-orbita, precesja MS Omega w stanach P) -- wejscie L4; do autora.

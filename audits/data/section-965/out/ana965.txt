@@ -1,0 +1,27 @@
+=== H965b: D3 0 = local964 (test przed biegami); K (TILT 0, k 1) wobec 964 P k 1: |dEk| <= 1 MHz ===
+  K - 964 P: +0.0147 MHz
+H965b: TAK
+=== serie (k -> 0) ===
+  S 962 N     : E0 -6.245313262666e-02 R0 -2.372631048752e-06 | J0 - 2 +7.8823e-04 | L0 0.50081 | trzymanie T T T
+  S 946 D     : E0 -6.245038844533e-02 R0 -2.372379122127e-06 | J0 - 2 +8.3219e-04 | L0 0.50085 | trzymanie T T T
+  S 923       : E0 -6.245204291189e-02 R0 -2.372531998279e-06 | J0 - 2 +8.0569e-04 | L0 0.50082 | trzymanie T T T
+  S 955 P0    : E0 -6.245534067949e-02 R0 -2.372843446070e-06 | J0 - 2 +7.5287e-04 | L0 0.50077 | trzymanie T T T
+  Z 964       : E0 -6.250420939503e-02 R0 -5.367453003238e-07 | J0 - 2 -5.8760e-05 | L0 1.49995 | trzymanie T T N
+  V TILT 60   : E0 -6.250388882362e-02 R0 -5.367368816622e-07 | J0 - 2 -5.3631e-05 | L0 1.49996 | trzymanie T T N
+  V TILT 120  : E0 -6.250451259128e-02 R0 -5.367585146146e-07 | J0 - 2 -6.3610e-05 | L0 1.49995 | trzymanie T T N
+  V TILT 180  : E0 -6.250490250777e-02 R0 -5.367722756763e-07 | J0 - 2 -6.9848e-05 | L0 1.49994 | trzymanie T T N
+=== H965h: V, W, K 0 STOP, L0 1,5 +/- 0,01 ===
+H965h: TAK
+=== nu_J = baza (S - P bez faz + Darwin 2S + kontakt / anihilacja 2S) +13327.604 MHz - spin 2^3P_J ===
+  nu2 (TILT 60): spin +2108.151 MHz | nu2 +11219.453 MHz = 26.721 mm = +46.3999 ueV | wobec Sheldon 2023 8627.94 MHz: +2591.513 MHz = +3.0036e-01 = +10.7176 ueV | stosunek 1.3004
+  nu1 (TILT 120): spin -1993.887 MHz | nu1 +15321.491 MHz = 19.567 mm = +63.3646 ueV | wobec Hagena 1993 (NIEZWERYFIKOWANE) 13012.42 MHz: +2309.071 MHz = +1.7745e-01 = +9.5496 ueV | stosunek 1.1775
+  nu0 (TILT 180): spin -4558.067 MHz | nu0 +17885.671 MHz = 16.762 mm = +73.9692 ueV | wobec Gurung 2020 18501.02 MHz: -615.349 MHz = -3.3260e-02 = -2.5449 ueV | stosunek 0.9667
+=== H965o: nu0 > nu1 > nu2 > 0 ===
+H965o: TAK
+=== H965t: tensor (k 1) = s^2 [Ek(V k 1) - Ek(W)] wobec U(theta) = U0 (1 - 3/2 sin^2 theta), U0 = -455,995 MHz (964) ===
+  TILT 60: tensor +57.187 MHz, U(theta) +56.999 MHz T
+  TILT 120: tensor +57.063 MHz, U(theta) +56.999 MHz T
+  TILT 180: tensor -457.459 MHz, U(theta) -455.995 MHz T
+H965t: TAK
+=== H965n (GLOWNA N): nu0 / 18 501,02 i nu2 / 8 627,94 w [0,316; 3,16] ===
+H965n (GLOWNA N): TAK

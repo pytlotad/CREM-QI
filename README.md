@@ -12676,6 +12676,20 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Pozytonium n = 2: wszystkie trzy przedziały 2³S₁ → 2³P_J co do rzędu (audyt 965)
+
+Stany 2³P₀ i 2³P₁ nie dają się otrzymać, ustawiając spiny tylko „w górę” lub „w dół” względem orbity. Autor wybrał model wektorowy: łączny spin pary jest pochylony do momentu orbitalnego pod kątem, przy którym długość wektora L + S odpowiada kwantowemu J. Daje to 60° dla J = 2, 120° dla J = 1 i 180° dla J = 0. Płaszczyzna orbity może się przy tym obracać (wariant z audytu 961), a oddziaływanie spin–spin liczone jest z pełnego pola dipola w 3D.
+
+| przedział | model | pomiar | stosunek |
+|---|---|---|---|
+| ν₀ (2³S₁ → 2³P₀) | 17 885,7 MHz (16,76 mm, 73,97 µeV) | 18 501,02 MHz (Gurung i in. 2020) | **0,97** |
+| ν₁ (2³S₁ → 2³P₁) | 15 321,5 MHz (19,57 mm, 63,36 µeV) | 13 012,42 MHz (niezweryfikowane) | 1,18 |
+| ν₂ (2³S₁ → 2³P₂) | 11 219,5 MHz (26,72 mm, 46,40 µeV) | 8 627,94 MHz (Sheldon i in. 2023) | **1,30** |
+
+Wszystkie trzy przedziały wychodzą co do rzędu i w tej samej kolejności co w pomiarach. Wyniki zgadzają się z rachunkiem zapisanym przed biegami do około 0,5 MHz.
+
+Słabość jest znana z góry. W modelu spin pary ma długość klasyczną 1, a nie kwantową √2. Dlatego kąt z modelu wektorowego daje dla J = 2 tylko połowę sprzężenia spin–orbita i ν₂ wypada gorzej niż w audycie 964 (1,30 zamiast 1,12). Proporcje między trzema stanami (1 : −1 : −2) są jednak poprawne. Pierwszy stopień i stopień n = 2 etapu L6 są spełnione; proponowane jest zamknięcie L6.
+
 #### Pozytonium n = 2: przedział 2³S₁ → 2³P₂ co do rzędu z dynamiki (audyt 964)
 
 W stanach P pozytonium oba spiny oddziałują ze sobą jak dwa magnesy. Autor zdecydował, żeby to sprzężenie wynikało z dynamiki: każdy spin precesuje także w polu magnetycznym dipola partnera, a energia wzajemna trafia do fazy zegara jeden raz. Na początek wybrano stan J = 2, w którym oba spiny są równoległe do orbitalnego L. Ten stan model daje wprost.

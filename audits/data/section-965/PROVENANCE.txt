@@ -1,0 +1,12 @@
+AUDYT 965 -- PROVENANCE (L6 n 2: nu0, nu1, nu2 o-Ps W MODELU WEKTOROWYM W QUASI-3D)
+Drzewo bazowe: 41f01cab (audyt 964).  Silnik nietkniety.
+Program: local965.cpp = ../section-964/local964.cpp + SOF 2 (jak local961) + w galezi D3: SPS / SOQ i SSD z polem dipola partnera w 3D
+  (decyzja autora "model wektorowy w quasi-3D"); D3 0 bajtowo jak local964.  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4,
+  ulimit -v 2500000).
+Biegi: runs/jobs965.py (13 = V 9: linie P 964 + D3 1 SOF 2 TILT 60 / 120 / 180, k 0,5 / 1 / 2; W 3: linie Q 964 (SSD 0) TILT 60 / 120 / 180, k 1;
+  K 1: TILT 0, k 1).  runs/all.sh -> out/runs965.log; wyniki w runs/runs965.tar.xz.
+Bazy: ../section-964/runs/jobs964.py (linie), ../section-964/runs/runs964.tar.xz (Z, P), ../section-962/runs/runs962.tar.xz, ../section-946,
+  ../section-923, ../section-955 (archiwa stanu 2^3S1); ../section-964/ana964.py (maszyneria), ../section-955/ana955.py, ../section-911/ana911.py.
+Pliki: prereg965.txt (2026-12-10 14:34, UZUPELNIENIE 1 15:21), ana965.py -> out/ana965.txt.
+Pomiary: Gurung i in., PRL 125, 073002 (2020) (nu0 = 18 501,02(61) MHz; potwierdzone tabela PRA 103, 042805 (2021)); Sheldon i in., PRL 131, 043001
+  (2023) (nu2 = 8 627,94(95) MHz, zrodla wtorne); nu1 13 012,42 MHz (Hagena i in. 1993 wg dokumentu zakresu) niezweryfikowane -- tylko raport.

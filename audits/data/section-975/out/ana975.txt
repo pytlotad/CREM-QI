@@ -1,0 +1,27 @@
+=== H975b: RADW 0 bajtowo jak local974 (test przed biegami) -- UZUPELNIENIE ===
+=== pomiar: <|d12|^2>_k po zrzutach (t = 6000, 10000, 14000, 18000, 22000, 26000, 30000) ===
+  F0  (RADW 1): 0.43564 0.43288 0.42736 0.42866 0.43427 0.43376 0.42566
+      M 0.431177 | s = std / M 0.0083 | M_1 0.431961 M_2 0.430588 (M_1 / M_2 1.0032) | rozrzut po katach 0.4980 | w szczytu / (E2 - E1) 1.00000
+  F1  (RADW 1): 0.43565 0.43287 0.42735 0.42870 0.43431 0.43373 0.42560
+      M 0.431173 | s = std / M 0.0084 | M_1 0.431957 M_2 0.430586 (M_1 / M_2 1.0032) | rozrzut po katach 0.4981 | w szczytu / (E2 - E1) 1.00000
+  pPs (RADW 1): 1.96970 1.96154 1.90459 1.90073 1.96992 2.01038 1.97743
+      M 1.956329 | s = std / M 0.0189 | M_1 1.945276 M_2 1.964619 (M_1 / M_2 0.9902) | rozrzut po katach 0.4400 | w szczytu / (E2 - E1) 0.99991
+  oPs (RADW 1): 1.97230 1.94682 1.89072 1.94316 1.99872 1.95052 1.93770
+      M 1.948563 | s = std / M 0.0157 | M_1 1.936614 M_2 1.957525 (M_1 / M_2 0.9893) | rozrzut po katach 0.4413 | w szczytu / (E2 - E1) 0.99987
+  2s  (RADW 1): 1.37413 1.37452 1.37178 1.37168 1.37467 1.37451 1.37306
+      M 1.373478 | s = std / M 0.0009 | M_1 1.373476 M_2 1.373479 (M_1 / M_2 1.0000) | rozrzut po katach 0.1737 | w szczytu / (E2 - E1) 1.00600
+=== H975z (GLOWNA Z): s <= 0,05 i M_1 / M_2 w [0,95; 1,05], 2p ===
+H975z (GLOWNA Z): F0 T, F1 T, pPs T, oPs T -> TAK
+=== H975c: M(F=1) / M(F=0), M(o-Ps) / M(p-Ps) w [0,95; 1,05] ===
+  F1/F0 1.0000, oPs/pPs 0.9960
+H975c: F1/F0 T, oPs/pPs T -> TAK
+=== H975s: M(Ps) / M(wodor) w [3,8; 4,2] (QM 4) ===
+  pPs/F0 4.5372, oPs/F1 4.5192
+H975s: pPs/F0 N, oPs/F1 N -> NIE
+=== RAPORT: |d12|, A, tau (srednia po zrzutach i katach) ===
+  F0 : |d12| 0.6566 (/ 1 = 0.6566 wobec QM 0.7449: 0.8815) | w 3.747255e-01 | A 1.1764e-08 j.a. | tau 2.0577 ns / 1.6 = 1.2861 (pomiar: Bickel i Goodman 1966, 1,600 ns)
+  F1 : |d12| 0.6566 (/ 1 = 0.6566 wobec QM 0.7449: 0.8815) | w 3.747251e-01 | A 1.1764e-08 j.a. | tau 2.0577 ns / 1.6 = 1.2861 (pomiar: Bickel i Goodman 1966, 1,600 ns)
+  pPs: |d12| 1.3987 (/ 2 = 0.6993 wobec QM 0.7449: 0.9388) | w 1.873781e-01 | A 6.6738e-09 j.a. | tau 3.6273 ns / 3.19 = 1.1371 (QM 3,19 ns, brak pomiaru)
+  oPs: |d12| 1.3959 (/ 2 = 0.6980 wobec QM 0.7449: 0.9370) | w 1.873317e-01 | A 6.6424e-09 j.a. | tau 3.6445 ns / 3.19 = 1.1425 (QM 3,19 ns, brak pomiaru)
+  2s : |d12| 1.1720 | w 3.754570e-01 | A 3.7695e-08 j.a. | tau 0.6422 ns (QM: E1 wzbronione)
+  2s / 2p (F=0): M(2s) / M(2p) = 3.1854 (QM 0)

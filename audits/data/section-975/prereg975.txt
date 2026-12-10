@@ -1,0 +1,52 @@
+AUDYT 975 -- L7: POPRAWIONA FAZA ZAPISU KOPII PROMIENIUJACEJ (RADW 1: zapis e^{i phi_w} przy zegarze S3) I PONOWNY POMIAR |d12| (czyste dudnienie,
+7 chwil zrzutu zarodka 1s x 8 katow x +/-)
+(program local975.cpp = ../section-974/local974.cpp + RADW; wodor F=0 / F=1, Ps p-Ps / o-Ps, 2s wodor F=0; tylko pomiar; SILNIK NIETKNIETY).
+PREREG 2026-12-10 21:02 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 974).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 974 POST HOC (rachunek): kopia zapisywana e^{i (phi_w + E_w t_w)}; przy CLOCK 3 (S3, phi = calka sum p.v dt) faza zapisu w tym samym miejscu
+    rosnie na obieg o 2 pi n + E T = pi n -> dla n 1 kolejne obiegi sie znosza.  Pole prowadzace F (ta sama funkcja deposit) zapisuje e^{i phi}
+    bez E t.  Liczby 974: |d12|^2 zalezne od chwili zrzutu (wodor F=0 0,36 - 1,18; o-Ps 4,29 -> 3,02), wiek kopii 2p bez znaczenia (0,999).
+  - Odniesienia: tau 2p wodoru 1,600 ns (pomiar: Bickel i Goodman, Phys. Rev. 148, 1 (1966)); |<1s|z|2p0>| = 0,745 a0 (QM, rachunek dokladny);
+    Ps 2P: brak pomiaru tau, QM 3,19 ns (= 2 x wodor przy mu 1/2); |d12|^2 Ps / wodor = 4 (QM, skala a0 / mu w ukladzie wzglednym).
+KONSTRUKCJA.  local975 = local974 + RADW (0 domyslnie: zapis jak local974, bajtowo; 1: zapis kopii e^{i pc_w}, pc = phi lub z RADORB faza
+  orbitalna; odczyt bez zmian e^{-i E t}).  Wzor: e^{i W(x)} e^{-i E t} z W = calka p.dx (funkcja charakterystyczna Hamiltona).
+BIEGI (9).  Faza 1 (4): linie 1s z 970 (RADORB 1, C 137) + RADW 1, TEND 30 000, RADOUTS 6000, 10 000, ..., 30 000 (7 zrzutow); wodor F=0,
+  F=1, p-Ps, o-Ps.  Faza 2 (5): linie 2p (P) z 970 + RADW 1 dla 4 kanalow i 2s (L, wodor F=0), RADINS = 7 zrzutow kanalu, RADROTS 8 katow,
+  RADS0S 0,01, RADPM 1, RDDT 0,5, RDW 1500, TSEED 1000, TEND 2600 (wiek kopii bez znaczenia wg 974).  xargs -P 4; szacunek ~15 min.
+ANALIZA (jak ana974: czyste dudnienie z roznicy +/-, widmo 0,8 - 1,2 w0).  Dla zrzutu k: <|d12|^2>_k = srednia po 8 katach; M = srednia po
+  7 zrzutach; rozrzut s = std / M; polowy M_1 (zrzuty 0 - 2), M_2 (3 - 6); rozrzut po katach (std / srednia, srednio po zrzutach) w raporcie.
+REGULY (kazdy kanal osobno).
+ H975b  RADW 0 bajtowo jak local974 (test przed biegami).  Przewidywanie: TAK.
+ H975z (GLOWNA Z)  niezaleznosc od chwili zrzutu, 2p, kazdy z 4 kanalow: s <= 0,05 i M_1 / M_2 w [0,95; 1,05].  Przewidywanie: TAK.
+ H975c  kanaly spinowe: M(F=1) / M(F=0) i M(o-Ps) / M(p-Ps) w [0,95; 1,05].  Przewidywanie: TAK.
+ H975s  skala Ps: M(Ps) / M(wodor) w [3,8; 4,2] (p-Ps / F=0 i o-Ps / F=1).  Przewidywanie: TAK.
+ Raport bez reguly: |d12| wobec 0,745 (QM); tau 2p wodoru (F=0, F=1) z A = 4 w^3 M / (3 C^3) wobec 1,600 ns (pomiar); tau 2P Ps wobec 3,19 ns
+  (QM, brak pomiaru); 2s: M(2s) / M(2p) (QM: przejscie E1 2s -> 1s wzbronione, 0); czestosc szczytu wobec E2 - E1.
+DECYZJA.  z, c TAK -> |d12| ustalone z poprawna kopia; dalej zejscie dynamiczne (971) z poprawnym A_dyn (bramka (i) / (ii)).  z NIE -> zarodek 1s
+  nadal zalezny od chwili zapisu: inna przyczyna (dryf J, precesja) -- do autora.  c NIE -> roznica kanalow niezalezna od bledu fazy kopii.
+  s NIE -> skala Ps w kopii nie jak a0 / mu.
+LIMITS.  Tylko pomiar; jeden bieg 1s na kanal; q 10, k 1, C 137; jedna wielkosc zarodka 0,01 (liniowosc do 4e-4 wg 970); TSEED 1000.
+UJAWNIENIE.  local975.cpp, runs/jobs975.py, runs/all.sh, ana975.py pisane po tym preregu; drzewo dc533627.
+
+UZUPELNIENIE 1 (2026-12-10 21:19, po biegach i analizie).
+CZASY.  Budowa 21:05:35; faza 1 (4) do 21:14:57, faza 2 (5) do 21:16:37 (11 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 21:00).  ana975 21:19.
+ODSTEPSTWA.  (1) local975.cpp, runs/jobs975.py, runs/all.sh, ana975.py pisane po preregu.  (2) Test przed biegami (wodor F=0 1s, TEND 3000, 3 zrzuty):
+  RADW 0 -- wyjscie i zrzuty bajtowo jak local974; RADW 1 -- norma kopii 1s 1,4e5 - 3,0e5 wobec 2,6 - 5,7 przy zapisie e^{i (phi + E t)} (zapis
+  sie sumuje).  (3) Raport dodatkowo: rozrzut po katach i polozenie szczytu (w ana975, nie w preregu jako regula).
+WERDYKTY (kazdy kanal osobno).
+  H975b  TAK.
+  H975z (GLOWNA Z)  TAK: s = 0,0083 (F=0), 0,0084 (F=1), 0,0189 (p-Ps), 0,0157 (o-Ps); M_1 / M_2 1,0032 / 1,0032 / 0,9902 / 0,9893 -- |d12|^2
+    nie zalezy od chwili zrzutu (974: s 0,44 wodor).
+  H975c  TAK: M(F=1) / M(F=0) = 1,0000; M(o-Ps) / M(p-Ps) = 0,9960 (969 / 970: 0,38 / 0,41 -- tamta roznica kanalow byla bledem fazy kopii).
+  H975s  NIE: M(p-Ps) / M(F=0) = 4,537, M(o-Ps) / M(F=1) = 4,519 (QM 4) -- |d12| Ps / 2 = 0,699 / 0,698, wodor 0,657.
+RAPORT.  |<d12>|^2: wodor 0,4312 (F=0) / 0,4312 (F=1), |d12| 0,657 = 0,88 x 0,745 (QM); tau 2p 2,058 ns = 1,29 x 1,600 ns (pomiar, oba kanaly)
+  -- bramka (ii) co do rzedu tak, 10 % nie.  Ps: |d12| 1,399 (p-Ps) / 1,396 (o-Ps), / 2 = 0,94 x QM; tau 2P 3,627 / 3,645 ns = 1,14 x 3,19 (QM,
+  brak pomiaru).  Szczyt dudnienia w = E2 - E1 do 1e-5 (wodor) / 1,3e-4 (Ps).  Rozrzut po 8 katach obrotu zarodka 0,50 (wodor) / 0,44 (Ps)
+  -- zarodek 1s nie jest kolowo symetryczny (srednia po katach jest czescia definicji).  2s (wodor F=0): M(2s) / M(2p) = 3,19, tau 0,642 ns,
+  szczyt 1,006 x (E2 - E1) -- przejscie 2s -> 1s nie wzbronione (QM 0), bramka (v) nie.
+POST HOC.  (1) Liczby 968 - 974 zastapione: wodor tau 2p 2,16 (970) -> 2,06 ns; kanaly Ps zgodne.  (2) Odchylenie wodoru (0,88 x QM) i skali Ps
+  (4,54 zamiast 4) -- hipotezy: szerokosc jadra kopii W (2 a0 w wodorze, 4 w Ps, wieksza niz orbita 1s; 878: tempo QM przy szerokosci ~W)
+  oraz rozny ruch obu cial w Ps; do sprawdzenia skanem W.  (3) 2s: orbita n 2 z malym L jest mimosrodowa i promieniuje dipolowo klasycznie --
+  regula Delta l wymaga innej konstrukcji kopii 2s (sredniej po l), nie wynika z poprawki fazy.
+DECYZJA (wg preregu).  z, c TAK -> |d12| ustalone z poprawna kopia (tau 2p wodoru 1,29 x pomiar).  s NIE -> skala Ps w kopii nie jak a0 / mu.
+  Dalej (do autora): skan W (zaleznosc |d12| od jadra kopii), potem zejscie dynamiczne (971) z RADW 1; Delta l osobno.

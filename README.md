@@ -12676,6 +12676,20 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Po poprawce kopii element dipolowy jest stały, a czas życia 2p wynosi 1,29 pomiaru (audyt 975)
+
+Poprawiliśmy zapis kopii promieniującej: teraz niesie tylko fazę zegara, tak jak pole prowadzące, bez dodatkowego czynnika E·t. Zarodek 1s przestał się znosić. Jego pole jest teraz kilkadziesiąt tysięcy razy silniejsze niż w starej wersji.
+
+Powtórzyliśmy pomiar z siedmioma chwilami zapisu zarodka, ośmioma obrotami i zarodkami ±, osobno dla wodoru F=0 i F=1, p-Ps i o-Ps oraz dla 2s:
+
+- **chwila zapisu nie ma już znaczenia:** rozrzut 0,8 % w wodorze, poniżej 2 % w pozytonium (w audycie 974: 44 %);
+- **kanały spinowe są zgodne:** F=1 / F=0 = 1,000, o-Ps / p-Ps = 0,996; dawna różnica kanałów Ps była skutkiem błędu;
+- **wodór:** |d₁₂| = 0,657 (QM 0,745), czas życia 2p 2,06 ns wobec zmierzonego 1,600 ns (Bickel i Goodman 1966), czyli 1,29 raza; zgodność co do rzędu, ale jeszcze nie do 10 %;
+- **pozytonium:** |d₁₂| po przeskalowaniu 0,94 wartości QM, czas życia 2P 3,63 ns wobec 3,19 ns z QM (pomiaru brak); stosunek Ps / wodór 4,54 zamiast 4;
+- **2s → 1s:** dudnienie trzy razy silniejsze niż 2p → 1s, choć w QM to przejście jest wzbronione. Reguła Δl nie wynika z samej poprawki fazy.
+
+Wniosek: element dipolowy jest wreszcie wielkością dobrze określoną. Odchyłki od QM mogą pochodzić od szerokości jądra, którym kopia rozmywa ślad orbity (2 a₀, więcej niż sama orbita 1s). Następny krok: sprawdzić, jak |d₁₂| zależy od tej szerokości.
+
 #### Znaleziony błąd w kopii promieniującej (audyt 974)
 
 Zapisaliśmy zarodek 1s w trzynastu różnych chwilach jednego biegu. Element dipolowy zmieniał się z chwilą zapisu nawet trzykrotnie, choć orbita 1s pozostawała dokładnie taka sama. Rachunek pokazał przyczynę, czyli błąd w konstrukcji kopii pola z audytu 968.

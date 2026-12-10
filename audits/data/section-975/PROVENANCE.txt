@@ -1,0 +1,9 @@
+AUDYT 975 -- PROVENANCE (L7: POPRAWIONA FAZA ZAPISU KOPII (RADW 1) I PONOWNY POMIAR |d12|)
+Drzewo bazowe: dc533627 (audyt 974).  Silnik nietkniety.
+Program: local975.cpp = ../section-974/local974.cpp + RADW (1: zapis kopii e^{i pc_w} bez E_w t_w, jak pole prowadzace F); RADW 0 bajtowo jak local974.
+  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs975.py (faza 1: 1s wodor F=0 / F=1, p-Ps / o-Ps, TEND 30 000, 7 zrzutow 6000 - 30 000; faza 2: 2p w 4 kanalach i 2s wodor F=0
+  z 7 zrzutami x 8 katow x +/-, RADS0S 0,01, TSEED 1000, TEND 2600; wszedzie RADW 1).  Linie z ../section-970/runs/jobs970.py.
+  runs/all.sh -> out/runs975.log; wyniki (z plikami zrzutow) w runs/runs975.tar.xz.
+Pliki: prereg975.txt (2026-12-10 21:02, UZUPELNIENIE 1 po biegach), ana975.py -> out/ana975.txt.
+Pomiary: Bickel i Goodman, Phys. Rev. 148, 1 (1966) (tau 2p wodoru 1,600 ns).

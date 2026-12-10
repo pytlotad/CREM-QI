@@ -1,0 +1,45 @@
+AUDYT 963 -- L6: LINIA 1S - 2S o-Ps (FEE 1993) Z CZESCIA SPINOWA STANOW S Z DYNAMIKI (KONTAKT 955 + ANIHILACJA 962) ZAMIAST IMPORTU U
+(BEZ BIEGOW; ARCHIWA 923 / 946 / 955 / 962; Ps o-Ps / p-Ps; SILNIK NIETKNIETY).
+PREREG 2026-12-10 13:43 (przed skryptem i analiza).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 962).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 930: linia o-Ps przy kroku H = 0,75 B + [x(2S) - x(1S)], x(n) = s^2 R00(923 o-Ps, n) Ha + F_A - F_B + U1 (skladniki silnika 912, U1 =
+    import czesci spinowej z QED: U1_n1 116 540,986, U1_n2 14 567,623 MHz) = 1 233 607 572,040 MHz, +355,640 MHz = +2,883e-7 od Fee 1993
+    (1 233 607 216,4 MHz).  R00 = granica k -> 0 i q -> 0 (q 10 / 30 / 100).
+  - 955 / 962 (q 10, k -> 0): o-Ps kontakt dE 1S +29 036,208, 2S +3 636,089 MHz; anihilacja 1S +86 906,527, 2S +10 884,568 MHz (0,992 / 0,994
+    celu, blad trzymania Ps).  Suma 1S ~115 943, 2S ~14 521 MHz; roznica 2S - 1S ~ -101 422 MHz wobec importu U1 -101 973,4 MHz.
+    Przewidywanie: linia ~ +355,6 + 551 ~ +900 MHz od Fee, ~ +7e-7 (bez efektu SPS, nieznanego przed analiza).
+  - 923 o-Ps ma w stanach S fazy spin-orbita w zegarze (MS Omega), ktore SPS (955) usuwa; 946 D o-Ps (DARW 1, bez SPS) ma je jak 923.
+KONSTRUKCJA (bez biegow).  Linia z dynamiki: nu_dyn(ch) = 0,75 B + [x0(2S) - x0(1S)] + [h(2S) - h(1S)], x0(n) = s^2 R00(923 ch, n) Ha + F_A - F_B
+  (jak 930 bez U), h(n) = s^2 [R0(nowy, ch, n) - R0(946 D ch, n)] Ha przy q 10 (k -> 0): o-Ps nowy = 962 N (DARW 1 SPS 1 HFC 1 ANN 1), p-Ps nowy =
+  955 P1 (DARW 1 SPS 1 HFC 1).  Roznica wobec 946 D (DARW 1) wyjmuje Darwina z dynamiki i zostawia: kontakt + anihilacja + usuniecie
+  fazy spin-orbita w stanach S (SPS); ta sama faza jest w bazie 923, wiec sie znosi.  Czesc spinowa tylko przy q 10 (brak q 30 / 100 dla
+  HFC / ANN) -- ujawnione.  Darwin, odrzut, Lamb itd. zostaja w F_A - F_B jak w 930.
+REGULY (osobno o-Ps i p-Ps; pomiar tylko o-Ps).
+ H963r  odtworzenie: ta sama maszyneria z importem U1 daje linie 930 przy H (1 233 607 572,040 MHz) do 1e-3 MHz.  Przewidywanie: TAK.
+ H963L (GLOWNA L)  o-Ps: |nu_dyn / Fee 1993 - 1| <= 1e-6.  Uzasadnienie progu: czesc spinowa ~1e5 MHz z bledem trzymania ~0,8 % ->
+   ~8e2 MHz ~ 7e-7.  Przewidywanie: TAK.
+ Raport bez reguly: h(1S), h(2S) wobec U1 / U0; efekt SPS (955 P0 - 946 D); p-Ps nu_dyn (bez pomiaru); wszystko w MHz / nm / eV, odchylki w ueV.
+DECYZJA.  r i L TAK -> linia 1S - 2S o-Ps z czescia spinowa z dynamiki w 1e-6 pomiaru; L6: zostaja przedzialy n 2 (stany P, sprzezenie
+  spin-spin -- konstrukcja do autora).  L NIE -> reszta z q 10 (granica q -> 0 dla czesci spinowej) albo z SPS (wyjasnic).
+LIMITS.  Krok H (923); czesc spinowa q 10; import F_A - F_B (Darwin, odrzut, QED) bez zmian; Fee mierzy o-Ps 1S - 2S (tryplet).
+UJAWNIENIE.  ana963.py pisany po tym preregu; drzewo 3a9c652c.
+
+UZUPELNIENIE 1 (2026-12-10 13:46, po analizie).
+CZASY.  ana963.py -> out/ana963.txt (13:44, POST HOC dopisane 13:45); bez biegow.
+ODSTEPSTWA.  (1) ana963.py pisany po preregu.  (2) Po wyniku glownym dopisane dwie sekcje POST HOC (h przez E0); reguly i ich liczby bez zmian.
+WERDYKTY (o-Ps / p-Ps osobno; pomiar tylko o-Ps).
+  H963r  TAK: z importem U o-Ps 1 233 607 572,040 MHz (roznica -1e-4 MHz od 930); p-Ps 1 233 785 575,950 MHz.
+  H963L (GLOWNA L)  NIE: o-Ps nu_dyn 1 233 709 570,804 MHz = 243,000837 nm = 5,10221282 eV, +102 354,4 MHz = +8,30e-5 = +423,30 ueV od Fee 1993.
+    Przyczyna (blad konstrukcji w preregu, nie w modelu): h liczone przez R0, a D = E + mu / (2 J^2) to poziom wzgledem Bohra przy faktycznym J;
+    kontakt i anihilacja przesuwaja J (955 / 962: dJ / dJ_c 0,994), wiec R0 ich nie widzi -- h(1S) o-Ps -27,06 MHz, p-Ps -16,26 MHz zamiast ~1e5.
+RAPORT.  Import U: o-Ps 1S +116 540,986, 2S +14 567,623; p-Ps -86 840,148 / -10 855,018 MHz.
+POST HOC 1 (h przez E0 wobec 946 D, jak w preregu, ale E zamiast D): o-Ps +228 829,7 MHz = +1,86e-4 od Fee -- h zawiera przesuniecie J od
+  usuniecia fazy spin-orbita w stanach S (SPS): o-Ps 1S -260 489,8, 2S -32 567,0 MHz (p-Ps 0: MS1 + MS2 = 0), ktorego baza x0 (R00, slepa na J)
+  nie niesie; niespojne.
+POST HOC 2 (spojne: baza i czesc spinowa przy tym samym SPS, h_K = s^2 [E0(962 N / 955 P1) - E0(955 P0)] = sam kontakt + anihilacja):
+  o-Ps 1 233 608 123,325 MHz = 243,020820 nm = 5,10179327 eV, +906,925 MHz = +7,35e-7 = +3,751 ueV od Fee 1993 (przewidywanie preregu ~ +900 MHz,
+  ~ +7e-7); czesc spinowa 2S - 1S -101 422,078 MHz wobec importu -101 973,363 (0,9946).  p-Ps 1 233 785 795,617 MHz (bez pomiaru);
+  2S - 1S +76 204,797 wobec +75 985,129.  Reszta = blad trzymania czesci spinowej (0,992 / 0,994) i import F_A - F_B przy kroku H.
+DECYZJA (wg preregu).  L NIE -> wyjasnione: definicja h w preregu (R0) slepa na czesc spinowa, ktora w modelu dziala przez J.  Spojna wersja
+  (POST HOC 2) daje +7,35e-7, w progu 1e-6 i zgodnie z przewidywaniem, ale jest po fakcie.  Przyjecie POST HOC 2 albo audyt z ta definicja
+  w preregu (wynik juz znany) -- do autora.  L6: zostaja przedzialy n 2 (stany P Ps, sprzezenie spin-spin).

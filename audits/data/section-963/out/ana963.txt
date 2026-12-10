@@ -1,0 +1,30 @@
+=== H963r: maszyneria z importem U daje linie 930 przy H (o-Ps 1 233 607 572,040 MHz) ===
+  pPs 930 (import U): 1,233,785,575.950 MHz = 242.985867 nm = 5.10252715 eV
+  oPs 930 (import U): 1,233,607,572.040 MHz = 243.020929 nm = 5.10179099 eV; wobec Fee 1993 +355.640 MHz = +2.883e-07 = +1.4708 ueV
+H963r: TAK (roznica -0.0001 MHz)
+=== czesc spinowa stanow S z dynamiki (q 10, k -> 0): h(n) = s^2 [R0(nowy) - R0(946 D)]; SPS = s^2 [R0(955 P0) - R0(946 D)] ===
+  pPs 1S: h -16.263 MHz (z tego SPS +0.000, kontakt + anihilacja -16.263) | import U -86840.148 | h - U +86823.885 MHz = +359.0747 ueV | trzymanie T
+  pPs 2S: h -1.007 MHz (z tego SPS +0.000, kontakt + anihilacja -1.007) | import U -10855.018 | h - U +10854.011 MHz = +44.8886 ueV | trzymanie T
+  oPs 1S: h -27.058 MHz (z tego SPS -48.625, kontakt + anihilacja +21.567) | import U +116540.986 | h - U -116568.044 MHz = -482.0867 ueV | trzymanie T
+  oPs 2S: h -1.657 MHz (z tego SPS -3.053, kontakt + anihilacja +1.397) | import U +14567.623 | h - U -14569.280 MHz = -60.2537 ueV | trzymanie T
+=== H963L (GLOWNA L): linia 1S - 2S z czescia spinowa z dynamiki; o-Ps |nu_dyn / Fee 1993 - 1| <= 1e-6 ===
+  pPs dynamika: 1,233,709,606.076 MHz = 243.000830 nm = 5.10221297 eV
+    pPs: czesc spinowa 2S - 1S +15.255 MHz wobec importu +75985.129 MHz
+  oPs dynamika: 1,233,709,570.804 MHz = 243.000837 nm = 5.10221282 eV; wobec Fee 1993 +102,354.404 MHz = +8.297e-05 = +423.3038 ueV
+    oPs: czesc spinowa 2S - 1S +25.401 MHz wobec importu -101973.363 MHz
+H963L (GLOWNA L): NIE
+RAPORT: o-Ps - p-Ps (linia) -35.272 MHz (= Delta(2S) - Delta(1S) z dynamiki)
+=== POST HOC (po wynikach, nie regula): h przez E0 (jak dE w 955 / 962): h_E(n) = s^2 [E0(nowy) - E0(946 D)] ===
+  pPs 1S: h_E -87115.757 MHz (SPS +0.000, kontakt + anihilacja -87115.757) | import U -86840.148 | h_E - U -275.610 MHz = -1.1398 ueV
+  pPs 2S: h_E -10910.961 MHz (SPS +0.000, kontakt + anihilacja -10910.961) | import U -10855.018 | h_E - U -55.942 MHz = -0.2314 ueV
+  oPs 1S: h_E -144547.071 MHz (SPS -260489.806, kontakt + anihilacja +115942.735) | import U +116540.986 | h_E - U -261088.057 MHz = -1079.7734 ueV
+  oPs 2S: h_E -18046.361 MHz (SPS -32567.018, kontakt + anihilacja +14520.658) | import U +14567.623 | h_E - U -32613.984 MHz = -134.8806 ueV
+  pPs dynamika (h_E): 1,233,785,795.617 MHz = 242.985824 nm = 5.10252806 eV
+    pPs: czesc spinowa 2S - 1S +76204.797 MHz wobec importu +75985.129 MHz
+  oPs dynamika (h_E): 1,233,836,046.113 MHz = 242.975928 nm = 5.10273588 eV; wobec Fee 1993 +228,829.713 MHz = +1.855e-04 = +946.3637 ueV
+    oPs: czesc spinowa 2S - 1S +126500.710 MHz wobec importu -101973.363 MHz
+=== POST HOC 2: baza x0 (R00, D = E + mu / 2 J^2) nie widzi przesuniec J, wiec nie niesie ani SPS, ani kontaktu; spojnie: h_K = s^2 [E0(nowy) - E0(955 P0)] ===
+  pPs dynamika (h_K: kontakt + anihilacja): 1,233,785,795.617 MHz = 242.985824 nm = 5.10252806 eV
+    pPs: h_K 1S -87115.757, 2S -10910.961; 2S - 1S +76204.797 MHz wobec importu +75985.129 MHz
+  oPs dynamika (h_K: kontakt + anihilacja): 1,233,608,123.325 MHz = 243.020820 nm = 5.10179327 eV; wobec Fee 1993 +906.925 MHz = +7.352e-07 = +3.7507 ueV
+    oPs: h_K 1S +115942.735, 2S +14520.658; 2S - 1S -101422.078 MHz wobec importu -101973.363 MHz

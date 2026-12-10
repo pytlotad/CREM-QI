@@ -167,3 +167,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 960 | rozdzielenie: sam pochylony spin trzyma wychwyt L1, sama siła spin–orbita (SOF) go niszczy; SOF z 904 dubluje energię spin–orbita z fazy L4 |
 | (pole lokalne) | 961 | SOF 2 (obrót płaszczyzny bez siły w płaszczyźnie): precesja = BMT do 6,6·10⁻⁴, wychwyt L1 ze spinem pod 60° 8/8 przy 15 rad precesji; L2 ZAMKNIĘTE |
 | (pole lokalne) | 962 | L6 stopień 1: anihilacja wirtualna o-Ps jako faza (współczynnik QED) → 1S p-Ps / o-Ps 203 058,49 MHz, −1,6·10⁻³ od Ritter 1984 |
+| (pole lokalne) | 963 | linia 1S–2S o-Ps z kontaktem i anihilacją z dynamiki: wg preregu NIE (D ślepe na J), po fakcie +7,35·10⁻⁷ od Fee 1993 |

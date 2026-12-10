@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Linia 1S–2S ortopozytonium z częścią spinową z dynamiki: +7·10⁻⁷, ale po fakcie (audyt 963)
+
+Linia 1S–2S ortopozytonium jest zmierzona bardzo dokładnie (Fee i in. 1993: 1 233 607 216,4 MHz = 243,0209 nm = 5,1018 eV). Dotąd część spinowa poziomów, czyli kontakt i anihilacja, była w niej importem z teorii. Teraz wstawiliśmy ją z dynamiki audytów 955 i 962. Nie było nowych biegów.
+
+Główna reguła formalnie nie przeszła (+8,3·10⁻⁵). Błąd był w samej definicji z preregu. Przesunięcie liczyliśmy przez wielkość D, która mierzy poziom względem Bohra przy aktualnej wartości J. W modelu kontakt i anihilacja działają właśnie przez przesunięcie J, więc D ich nie widzi.
+
+Po poprawieniu definicji (energia zamiast D, ta sama baza) wychodzi:
+
+| | model (po fakcie) | pomiar (Fee 1993) |
+|---|---|---|
+| 1S–2S o-Ps (MHz) | 1 233 608 123,3 | 1 233 607 216,4 |
+| (nm) | 243,020820 | 243,020999 |
+| (eV) | 5,10179327 | 5,10178952 |
+| odchyłka | **+7,35·10⁻⁷** (+3,75 µeV) | |
+
+To dokładnie tyle, ile przewidział prereg. Ponieważ jednak definicję poprawiono po zobaczeniu wyniku, to wynik po fakcie, a decyzja o jego przyjęciu należy do autora. Lekcja na przyszłość: wszystko, co w modelu działa przez J, trzeba w liniach liczyć przez energię, nie przez D.
+
 #### Pozytonium: rozszczepienie orto–para stanu podstawowego do 1,6·10⁻³ (audyt 962)
 
 W pozytonium elektron i pozyton mogą na chwilę zamienić się w foton i z powrotem. Ta wirtualna anihilacja podnosi tylko stan orto (spiny równoległe) i daje około 3/7 całego rozszczepienia orto–para. Audyt 955 odtworzył pozostałe 4/7, czyli kontakt magnetyczny.

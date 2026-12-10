@@ -12676,6 +12676,24 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Znaleziony błąd w kopii promieniującej (audyt 974)
+
+Zapisaliśmy zarodek 1s w trzynastu różnych chwilach jednego biegu. Element dipolowy zmieniał się z chwilą zapisu nawet trzykrotnie, choć orbita 1s pozostawała dokładnie taka sama. Rachunek pokazał przyczynę, czyli błąd w konstrukcji kopii pola z audytu 968.
+
+Zegar fazy w tym modelu liczy już działanie orbity (∮p·dx). Do fazy zapisu kopii dodawaliśmy jeszcze czynnik E·t, przeniesiony z audytu 878, gdzie zegar był inny. Przy tym zegarze to podwójne liczenie energii:
+
+- **n = 2:** po każdym obiegu faza zapisu w danym miejscu przesuwa się o pełne 2π, więc zapisy się sumują;
+- **n = 1:** przesuwa się o π, więc kolejne obiegi znoszą się nawzajem.
+
+Zarodek 1s był więc tylko resztką niedokładnego znoszenia, zależną od drobnych dryfów.
+
+Skutek: liczby elementu dipolowego, tempa i czasu życia z audytów 968–974 trzeba powtórzyć z poprawioną kopią (zapis samą fazą zegara, odczyt z czynnikiem e^{−iEt}). Wyniki jakościowe pozostają ważne:
+
+- częstość linii,
+- proporcjonalność tempa,
+- samo zejście 2p → 1s,
+- bilans energii.
+
 #### Tempo przejścia skaluje się jak ω³|d|²/c³, ale zależy od przygotowania zarodka (audyt 973)
 
 Powtórzyliśmy przejście 2p → 1s przy trzech wartościach prędkości światła w modelu (100, 137, 200). Tempo zejścia zmienia się dokładnie tak, jak w teorii promieniowania dipolowego: proporcjonalnie do ω³|d|²/c³, z wykładnikiem 1,07 dla wodoru i 1,02 dla pozytonium. To dynamiczna część bramki (i).

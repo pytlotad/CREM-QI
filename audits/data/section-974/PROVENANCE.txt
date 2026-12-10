@@ -1,0 +1,8 @@
+AUDYT 974 -- PROVENANCE (L7: |d12| PO CHWILACH ZAPISU ZARODKA I WIEKU KOPII)
+Drzewo bazowe: 5f90f66d (audyt 973).  Silnik nietkniety.
+Program: local974.cpp = ../section-972/local972.cpp + RADOUTS (zrzuty kopii w chwilach) + RADINS (wiele plikow zarodkow); bez list bajtowo jak local972.
+  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs974.py (faza 1: 1s wodor F=0 i o-Ps, TEND 30 000, 13 zrzutow 6000 - 30 000; faza 2: 2p z 13 zrzutami x 8 katow x +/-, RADS0S 0,01,
+  TSEED 1000 i 30 000).  Linie z ../section-970/runs/jobs970.py.  runs/all.sh -> out/runs974.log; wyniki (z plikami zrzutow) w runs/runs974.tar.xz.
+Pliki: prereg974.txt (2026-12-10 18:57, UZUPELNIENIE 1 19:16), ana974.py -> out/ana974.txt.
+Pomiary: Bickel i Goodman, Phys. Rev. 148, 1 (1966).

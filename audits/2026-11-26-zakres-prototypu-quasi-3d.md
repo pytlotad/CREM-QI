@@ -178,3 +178,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 971 | przejście 2p → 1s w dynamice z tempem z kopii (moment siły zachowujący J_r): ląduje w (1, ½), energia = linia, czas 1,14 × logistyki |
 | (pole lokalne) | 972 | bilans zejścia 2p → 1s zamknięty do 0,25 % (licznik w 971 błędny); czynnik 1,14 → 1,09–1,12 z Ω z okresu |
 | (pole lokalne) | 973 | skan C: tempo zejścia ∝ ω³\|d\|²/c³ (wykładnik 1,07 / 1,02); \|d₁₂\| zależy od chwili zapisu zarodka 1s |
+| (pole lokalne) | 974 | błąd fazy kopii promieniującej (podwójne Et przy zegarze S3): zarodek 1s znoszący się; liczby tempa 968–974 do powtórzenia |

@@ -1,0 +1,17 @@
+=== per C i uklad: w, |d12|^2, A_dyn, t_half, czynnik t_half / logistyka, J / L koncowe ===
+  F0  C 100: w 0.374672 Ha = 10.1953 eV = 121.609 nm | |d12|^2 1.17531 | A_dyn 8.2422e-08 | t_half 267.6 | czynnik 0.9581 | J 1.00013 L 0.50019
+  F0  C 137: w 0.374780 Ha = 10.1983 eV = 121.574 nm | |d12|^2 0.63491 | A_dyn 1.7331e-08 | t_half 1465.3 | czynnik 1.1031 | J 1.00006 L 0.50009
+  F0  C 200: w 0.374780 Ha = 10.1983 eV = 121.574 nm | |d12|^2 0.84884 | A_dyn 7.4474e-09 | t_half 3480.9 | czynnik 1.1260 | J 1.00005 L 0.50007
+  oPs C 100: w 0.187285 Ha = 5.0963 eV = 243.284 nm | |d12|^2 1.96575 | A_dyn 1.7218e-08 | t_half 1440.9 | czynnik 1.0776 | J 1.00050 L 0.50050
+  oPs C 137: w 0.187358 Ha = 5.0983 eV = 243.189 nm | |d12|^2 4.25617 | A_dyn 1.4515e-08 | t_half 1724.9 | czynnik 1.0875 | J 1.00032 L 0.50030
+  oPs C 200: w 0.187409 Ha = 5.0997 eV = 243.123 nm | |d12|^2 1.87052 | A_dyn 2.0520e-09 | t_half 12753.2 | czynnik 1.1367 | J 1.29339 L 0.79324
+=== H973l: 0 STOP, zejscie, J koncowe 1 +/- 0,01 ===
+H973l: F0 C100 T, F0 C137 T, F0 C200 T, oPs C100 T, oPs C137 T, oPs C200 N -> NIE
+=== H973x (GLOWNA X): nachylenie ln r wzgledem ln (w^3 |d12|^2 / C^3) w [0,9; 1,1] ===
+  F0: nachylenie 1.0701
+    |d12|^2 C 100 / 137 1.8511, C 200 / 137 1.3369
+  oPs: nachylenie 1.0241
+    |d12|^2 C 100 / 137 0.4619, C 200 / 137 0.4395
+H973x (GLOWNA X): F0 T, oPs T -> TAK
+=== H973d: |d12|^2 przy C 100 / 200 wobec 137 w [0,95; 1,05] ===
+H973d: F0 N, oPs N -> NIE

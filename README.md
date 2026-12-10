@@ -12676,6 +12676,12 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Tempo przejścia skaluje się jak ω³|d|²/c³, ale zależy od przygotowania zarodka (audyt 973)
+
+Powtórzyliśmy przejście 2p → 1s przy trzech wartościach prędkości światła w modelu (100, 137, 200). Tempo zejścia zmienia się dokładnie tak, jak w teorii promieniowania dipolowego: proporcjonalnie do ω³|d|²/c³, z wykładnikiem 1,07 dla wodoru i 1,02 dla pozytonium. To dynamiczna część bramki (i).
+
+Wyszła jednak niewygodna rzecz. Element dipolowy |d₁₂| zależy od tego, w której chwili zapisano zarodek 1s. Przy tym samym c = 137 krótszy bieg zarodka dał 0,635, a wcześniejszy, dłuższy dawał 0,411. Orbita 1s jest w modelu elipsą, która powoli obraca się w pamięci pola, więc wzór zarodka zależy od chwili zapisu. Czas życia 2,16 ns z audytu 970 nie jest więc jeszcze wartością niezależną od przygotowania. Następny krok: uśrednić po wielu chwilach zapisu zarodka.
+
 #### Bilans przejścia zamknięty; czynnik 1,14 częściowo wyjaśniony (audyt 972)
 
 W pięciu wariantach przejścia 2p → 1s wyłączaliśmy kolejno poszczególne elementy:

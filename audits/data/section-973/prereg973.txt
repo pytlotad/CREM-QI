@@ -1,0 +1,41 @@
+AUDYT 973 -- L7 BRAMKA (i): WYKLADNIK TEMPA ZEJSCIA 2p -> 1s W omega^3 |d12|^2 / C^3 PRZY SKANIE C (100 / 137 / 200)
+(program ../section-972/local972.cpp bez zmian; wodor F=0, Ps o-Ps; SILNIK NIETKNIETY).
+PREREG 2026-12-10 18:43 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 972).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 971 / 972 (C 137): zejscie (2, 3/2) -> (1, 1/2) z blokada n 1; tempo liniowe w FACC A_dyn (4e-4); t_half / logistyka 1,14 (Kepler) /
+    1,116 (F=0), 1,092 (o-Ps) z OMACT; bilans zamkniety do 0,25 % (przy LL 0; licznik przy LL 1 bledny).
+  - Zastrzezenie: A_dyn = 4 w^3 |d12|^2 / (3 C^3) -- zaleznosc od C przez wzor Larmora jest w konstrukcji.  Nietrywialne: (1) w i |d12| przy
+    innym C (energie i orbity modelu L1 zaleza od C przez relatywistyke i Thomasa-BMT), (2) czy zejscie nadaza za A_dyn mimo innej blokady,
+    (3) czy czynnik ~1,1 jest staly.  Przy C 100 / 200 linie L1 (q 10 k 1) nie byly sprawdzane -- ryzyko braku blokady.
+KONSTRUKCJA.  Bez zmian programu.  Faza 1: zrzut kopii 1s (linie 968 S, RADORB 1, TEND 8000) dla C 100, 137, 200.  Faza 2: linie 972 ramienia B
+  w ustawieniu krotkim (TSEED 1000, ADW 200, TDRAG 1200, FACC 3e5, RDW 100) z OMACT 1, C jak zrzut, RADIN = zrzut tego C, TEND 14000.
+BIEGI (12 = 3 C x 2 kanaly x 2 fazy).  xargs -P 4; szacunek ~30 min.
+POMIAR.  Na bieg: w, |d12|^2, A_dyn, t_half; tempo r = ln(999) / t_half (= FACC A_dyn / czynnik).
+REGULY (wodor F=0, o-Ps osobno).
+ H973l  przy kazdym C: 0 STOP, zejscie ("# 971 HALF") i blokada n 1 na koncu (J 1 +/- 0,01).  Przewidywanie: TAK (niepewne przy C 100).
+ H973x (GLOWNA X, bramka (i))  nachylenie ln r wzgledem ln (w^3 |d12|^2 / C^3) z trzech C w [0,9; 1,1].  Przewidywanie: TAK.
+ H973d  |d12|^2 przy C 100 / 200 wzgledem C 137 w [0,95; 1,05] (element dipolowy prawie niezalezny od C).  Przewidywanie: TAK.
+ Raport bez reguly: czynnik t_half / logistyka przy kazdym C; w przy kazdym C (eV, nm).
+DECYZJA.  l, x TAK -> bramka (i) w czesci dynamicznej: tempo ucieczki z blokady n 2 skaluje sie jak omega^3 |d|^2 / c^3 z wykladnikiem 1 (w C);
+  Gamma i omega przez n nie skanowane -- do autora.  x NIE -> czynnik zalezy od C (blokada) -- rozklad.
+LIMITS.  FACC jawny; populacje z energii czastki; skan tylko C (trzy punkty); jeden zarodek 0,03 x 8 katow; krotkie ustawienie.
+UJAWNIENIE.  runs/jobs973.py, runs/all.sh, ana973.py pisane po tym preregu; program bez zmian (../section-972/local972.cpp); drzewo 9bcba4c2.
+
+UZUPELNIENIE 1 (2026-12-10 18:55, po biegach i analizie).
+CZASY.  Budowa 18:44:17; faza 1 (6) do 18:48:24, faza 2 (6) do 18:55:00 (11 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 18:40).  ana973 18:55.
+ODSTEPSTWA.  (1) runs/jobs973.py, runs/all.sh, ana973.py pisane po preregu.  (2) all.sh uruchomiony w tle bez powiadomienia (operator), oczekiwanie
+  na linie ALLDONE osobnym procesem -- bez wplywu na biegi.  (3) Regul nie zmieniano.
+WERDYKTY (wodor F=0, o-Ps osobno).
+  H973l  NIE: wszystkie biegi bez STOP z zejsciem; blokada n 1 na koncu w 5 / 6 (J 1,00005 - 1,00050); o-Ps C 200 nie konczy w TEND 14000
+    (t_half 12 753, J 1,293 na koncu) -- za krotki bieg, nie brak zejscia.
+  H973x (GLOWNA X, bramka (i))  TAK: nachylenie ln r wzgledem ln (w^3 |d12|^2 / C^3) = 1,0701 (F=0), 1,0241 (o-Ps).
+  H973d  NIE: |d12|^2 przy C 100 / 200 wobec 137: F=0 1,851 / 1,337, o-Ps 0,462 / 0,440 -- element dipolowy zalezy od biegu zarodka.
+RAPORT.  w: wodor 10,1953 / 10,1983 / 10,1983 eV (121,609 / 121,574 / 121,574 nm), o-Ps 5,0963 / 5,0983 / 5,0997 eV przy C 100 / 137 / 200.
+  Czynnik t_half / logistyka (OMACT 1): F=0 0,958 / 1,103 / 1,126, o-Ps 1,078 / 1,088 / 1,137 -- rosnie z C.  WAZNE: przy C 137 |d12|^2 wodoru
+  0,635 (zrzut 1s z TEND 8000) wobec 0,411 w 970 (zrzut z TEND 2e4); o-Ps 4,26 wobec 3,79 -- tempo z kopii zalezy od zrzutu zarodka (czas biegu 1s,
+  stan orbity 1s w chwili zrzutu), a nie tylko od C; srednia po 8 katach tego nie usuwa.
+POST HOC (hipoteza).  Zrzut kopii 1s to wzor zapisany przez elipse (1, 1/2) z precesja apsyd w czasie pamieci pola (1 / GAM); jego ksztalt zalezy
+  od chwili zrzutu (orientacja i rozmycie elipsy), a |d12| od tego ksztaltu -- potrzebna srednia po chwilach zrzutu (albo po wielu biegach 1s).
+DECYZJA (wg preregu).  l NIE (tylko za krotki bieg o-Ps C 200), x TAK -> tempo ucieczki z blokady n 2 skaluje sie jak w^3 |d12|^2 / C^3 z
+  wykladnikiem 1,07 / 1,02 (bramka (i) w czesci dynamicznej, w C).  Ale H973d NIE: |d12| zalezy od zrzutu zarodka (0,44 - 1,85 x) -- wartosc tau
+  z 970 (2,16 ns) nie jest jeszcze niezalezna od przygotowania zarodka.  Dalej -- do autora.

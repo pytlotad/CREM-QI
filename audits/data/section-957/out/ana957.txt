@@ -1,0 +1,37 @@
+=== H957b: K (947 B F=0 q 10 k 1, bez SOQ) = 947 bajtowo; S (955 A F=0 1S q 10 k 1 + SOQ 1, bez linii '# 957') = 955 ===
+  K: IDENT | S: IDENT
+H957b: TAK (2 / 2)
+=== per seria (q 10, k -> 0): E0, J0 - n, L0 - 3/2; trzymanie ===
+  956 Z   j 3/2: E0 -1.249350280629e-01 | J0 - n -1.6792e-05 | L0 - 3/2 +2.676e-05 | trzymanie T
+  956 F0  j 3/2: E0 -1.249342868095e-01 | J0 - n -1.0877e-05 | L0 - 3/2 +3.265e-05 | trzymanie T
+  956 F0  j 1/2: E0 -1.249357622298e-01 | J0 - n -2.2707e-05 | L0 - 3/2 +2.084e-05 | trzymanie T
+  957 F0  j 3/2: E0 -1.249341940808e-01 | J0 - n -1.0137e-05 | L0 - 3/2 +3.339e-05 | trzymanie T
+  957 F0  j 1/2: E0 -1.249358554395e-01 | J0 - n -2.3447e-05 | L0 - 3/2 +2.009e-05 | trzymanie T
+  956 F1  j 3/2: E0 -1.249342823379e-01 | J0 - n -1.0841e-05 | L0 - 3/2 +3.267e-05 | trzymanie T
+  956 F1  j 1/2: E0 -1.249357667642e-01 | J0 - n -2.2744e-05 | L0 - 3/2 +2.079e-05 | trzymanie T
+  957 F1  j 3/2: E0 -1.249341890014e-01 | J0 - n -1.0097e-05 | L0 - 3/2 +3.343e-05 | trzymanie T
+  957 F1  j 1/2: E0 -1.249358605756e-01 | J0 - n -2.3488e-05 | L0 - 3/2 +2.005e-05 | trzymanie T
+  957 oPs j 3/2: E0 -6.250358565716e-02 | J0 - n -4.8781e-05 | L0 - 3/2 -3.534e-05 | trzymanie N
+  957 oPs j 1/2: E0 -6.250483316942e-02 | J0 - n -6.8739e-05 | L0 - 3/2 -5.526e-05 | trzymanie N
+=== H957h: 0 STOP i trzymanie w 12 biegach H ===
+  zle: 0
+H957h: TAK
+=== H957r: r_F = Delta(957) / Delta(956) w [1,1240; 1,1260] ===
+  F0: Delta 956 9702.699 MHz, 957 10925.473 MHz, r 1.126024
+  F1: Delta 956 9761.925 MHz, 957 10992.652 MHz, r 1.126074
+H957r: F0 N, F1 N -> NIE
+=== H957c: Delta_F / (9/8 Delta_cl) w [0,98; 1,02] ===
+  F0: Delta 10925.473 MHz | 9/8 Delta_cl 10935.419 MHz | stosunek 0.99909 | per k 10927.72 / 10928.40 / 10932.89 MHz
+  F1: Delta 10992.652 MHz | 9/8 Delta_cl 11001.957 MHz | stosunek 0.99915 | per k 10994.80 / 10995.22 / 10999.52 MHz
+H957c: F0 T, F1 T -> TAK
+=== H957p (GLOWNA P, L4 stopien 2): Delta_F > 0 i |srednia / Hagley 1994 - 1| <= 2e-3 ===
+  F0: Delta(2P3/2 - 2P1/2) 10925.473 MHz = 2.7440 cm = 45.1841 ueV | wobec Hagley i Pipkin 1994 10969.045: -43.572 MHz = -3.9723e-03 = -0.1802 ueV
+  F1: Delta(2P3/2 - 2P1/2) 10992.652 MHz = 2.7272 cm = 45.4620 ueV | wobec Hagley i Pipkin 1994 10969.045: +23.607 MHz = +2.1521e-03 = +0.0976 ueV
+  srednia 10959.062 MHz = 2.7356 cm = 45.3230 ueV | wobec Hagley -9.983 MHz = -9.1009e-04 = -0.0413 ueV
+H957p (GLOWNA P): TAK
+=== RAPORT: F1 - F0; srodek wobec Z (947 B) ===
+  Delta_F1 - Delta_F0 +67.179 MHz wobec 9/8 cl +66.538 MHz
+  F0: E(j 3/2) - E_Z +5484.456, E(j 1/2) - E_Z -5441.017 MHz | kwantowo +Delta/3 +3641.824 / -2 Delta/3 -7283.649 | srodek wag 2j + 1 - E_Z +1842.631 MHz
+  F1: E(j 3/2) - E_Z +5517.859, E(j 1/2) - E_Z -5474.793 MHz | kwantowo +Delta/3 +3664.217 / -2 Delta/3 -7328.434 | srodek wag 2j + 1 - E_Z +1853.642 MHz
+=== RAPORT Ps (q 10, SOQ 1): o-Ps (+1/2, +1/2) - (-1/2, -1/2) wobec 9/8 Delta_cl ===
+  o-Ps: Delta 8203.924 MHz = 33.9287 ueV | 9/8 Delta_cl 8224.660 MHz | stosunek 0.99748 | trzymanie N

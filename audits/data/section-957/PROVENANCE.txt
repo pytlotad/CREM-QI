@@ -1,0 +1,12 @@
+AUDYT 957 -- PROVENANCE (L4 STOPIEN 2: 2P3/2 - 2P1/2 Z KWANTOWA SREDNIA <1/r^3> JAKO WEJSCIEM W FAZIE THOMASA-BMT STANOW P)
+Drzewo bazowe: 859673a6 (audyt 956).  Silnik nietkniety.
+Program: local957.cpp = ../section-955/local955.cpp + SOQ (w stanach nie-S czlon Thomasa-BMT w zegarze psi x (l + 1/2)^2 / (l (l + 1)),
+  l = max(1, round(|Lc| - 1/2)), 9/8 dla l 1; decyzja autora "wejscie w fazie"); SOQ 0 = local955 bajtowo.  Kompilacja g++ -O3
+  -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs957.py (20 = K 1: 947 B F=0 q 10 k 1 bez SOQ; S 1: 955 F=0 1S q 10 k 1 + SOQ 1; H 12: wodor F=0 / F=1 j 3/2 i j 1/2
+  (spiny odwrocone) q 10 k 0,5 / 1 / 2 + SOQ 1; P 6: Ps o-Ps (+1/2, +1/2) i (-1/2, -1/2) k 0,5 / 1 / 2 + SOQ 1).  Linie (2, 3/2) = linie
+  923 (1, 1/2) z N0 2,00, E0 0,6614378278 (jak 947 / 956).  runs/all.sh -> out/runs957.log; wyniki w runs/runs957.tar.xz.
+Bazy: ../section-947/runs/runs947.tar.xz (B_), ../section-956/runs/runs956.tar.xz (J_), ../section-955/runs/runs955_1/_2.tar.xz (S);
+  load / meas z ../section-911/ana911.py; alfa^-1 z ../section-912/out/p912_proton_A.txt.
+Pliki: prereg957.txt (2026-12-10 08:33, UZUPELNIENIE 1 09:41), ana957.py -> out/ana957.txt.
+Pomiary: Hagley i Pipkin, PRL 72, 1172 (1994) (2P3/2 - 2P1/2 = 10 969,045(15) MHz).

@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Struktura subtelna 2P do 10⁻³ pomiaru (audyt 957)
+
+Audyt 956 pokazał, że faza Thomasa–BMT w zegarze daje rozszczepienie 2P₃/₂ − 2P₁/₂ ze znakiem Diraca, ale tylko 0,885–0,890 zmierzonego odstępu. Brak to klasyczna średnia ⟨1/r³⟩ na orbicie L = 3/2 (czynnik 8/9). Autor zdecydował, że poprawka wchodzi do fazy: w stanach P człon spin–orbita w zegarze jest mnożony przez (l + ½)²/(l(l + 1)) = 9/8. Próg ustalił na 2·10⁻³ wobec pomiaru.
+
+| | F = 0 | F = 1 | średnia | pomiar (Hagley i Pipkin 1994) |
+|---|---|---|---|---|
+| Δ (MHz) | 10 925,47 | 10 992,65 | **10 959,06** | 10 969,045 |
+| Δ (cm) | 2,7440 | 2,7272 | 2,7356 | 2,7331 |
+| Δ (µeV) | 45,184 | 45,462 | 45,323 | 45,364 |
+| odchyłka | −4,0·10⁻³ | +2,2·10⁻³ | **−9,1·10⁻⁴** | |
+
+Główna reguła jest spełniona: średnia mieści się w 2·10⁻³ pomiaru, a znak w obu kanałach jest dodatni. Pomiar dotyczy środka nadsubtelnej, dlatego porównujemy średnią. Stan S z nowym przełącznikiem jest bajtowo taki sam jak w 955.
+
+Przewidywanie było −1,84·10⁻³. Wyszło lepiej, bo blokada przenosi większą fazę nieco pełniej: 0,999 zamiast 0,998 klasycznego. Przez to reguła liniowości (stosunek 957/956 = 9/8 ± 10⁻³) dosłownie nie przeszła: wyszło 1,12602 i 1,12607. To nieliniowość rzędu 9·10⁻⁴, porównywalna z rozrzutem ekstrapolacji k → 0.
+
+Czynnik 9/8 jest wejściem, a nie wynikiem dynamiki. Środek multipletu wciąż leży symetrycznie (±Δ/2), bez wag 2j + 1. Pozytonium (o-Ps) daje 0,997 × 9/8 wartości klasycznej. Zamknięcie L4 należy do autora.
+
 #### Struktura subtelna 2P: znak i rząd z dynamiki (audyt 956)
 
 Etap L4 ma bramkę dwustopniową: najpierw znak i rząd rozszczepienia 2P₃/₂ − 2P₁/₂, potem dokładność 10⁻³. Sprzężenie

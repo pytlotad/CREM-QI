@@ -161,3 +161,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 954 | zamknięcie L1: energia MODE 0 = Bohr(J) do 4,6·10⁻⁶, niezależna od L; (i)–(iv′) TAK w każdym kanale; L1 zamknięte |
 | (pole lokalne) | 955 | L5b: kontakt nadsubtelny S jako skok fazy ψ z ⟨S1·S2⟩; Δ1S +1,6·10⁻⁴, Δ2S −1,8·10⁻³ od pomiaru, 2S/1S = 1/8 do 0,2 %; bramka nadsubtelna L5 spełniona |
 | (pole lokalne) | 956 | L4 stopień 1: 2P₃/₂ − 2P₁/₂ z fazy Thomasa–BMT = 0,885 / 0,890 pomiaru (F = 0 / F = 1), znak Diraca; brak 8/9 = klasyczne ⟨1/r³⟩ |
+| (pole lokalne) | 957 | L4 stopień 2: × 9/8 (kwantowe ⟨1/r³⟩) w fazie stanów P → 2P₃/₂ − 2P₁/₂ średnio 10 959,06 MHz, −9,1·10⁻⁴ od pomiaru; liniowość blokady r NIE (+9·10⁻⁴) |

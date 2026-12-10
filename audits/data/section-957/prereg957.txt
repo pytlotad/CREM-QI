@@ -1,0 +1,60 @@
+PREREG 2026-12-10 08:33 (przed programem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 956: L4 stopien 2).
+DECYZJE AUTORA (pytanie 08:33):  (1) poprawka kwantowej sredniej <1 / r^3> jako wejscie w fazie (jak pi / C^2 w 946, <S1.S2> w 955);
+  (2) prog stopnia 2 wobec pomiaru, poluzowany z 1e-3 do 2e-3 (QED i odrzut stanow P poza zakresem modelu).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 956: Delta(2P3/2 - 2P1/2) F=0 9 702,699 MHz, F=1 9 761,925 MHz, srednia 9 732,312 MHz (-1,1275e-1 od Hagley i Pipkin 1994,
+    10 969,045 MHz); Delta / Delta_cl 0,9982; x 9/8 = 10 948,851 MHz (-1,84e-3) -- ta liczba jest znana i jest podstawa przewidywania.
+  - Brak = klasyczne <L.S / r^3> = 1 / (n^3 L^2) przy L = l + 1/2 wobec kwantowego (l + 1/2) / (n^3 l (l + 1/2) (l + 1)) -> czynnik
+    (l + 1/2)^2 / (l (l + 1)) = 9 / 8 dla l 1.
+  - Wagi 2j + 1 (polozenie stanow wokol srodka, 956: +/- Delta / 2 zamiast +Delta / 3, -2 Delta / 3) -- autor nie wybral; poza tym audytem,
+    tylko raport.
+KONSTRUKCJA.  local957.cpp = ../section-955/local955.cpp + przelacznik SOQ (domyslnie 0 -> bajtowo local955): przy SOQ 1 w stanie nie-S
+  (!inS, |Lc| >= 1 z ostatniego pelnego cyklu; na starcie |N0 sqrt(1 - E0^2)|) czlon Thomasa-BMT w zegarze psi mnozony przez
+  f = (l + 1/2)^2 / (l (l + 1)), l = round(|Lc| - 1/2) (na starcie z L startu); w stanie S bez zmian.  Naglowek "# 957 SOQ ..." tylko przy SOQ.
+  Linie jak 956 (947 B / jobs956: (2, 3/2) q 10, k 0,5 / 1 / 2), przelaczniki 956 domyslne + SOQ=1.
+  Biegi (20):  K 1: 947 B F=0 q 10 k 1 bez SOQ -> bajtowo jak 947.
+               S 1: 955 A F=0 1S q 10 k 1 (HFC 1 SPS 1) + SOQ=1 -> wszystkie linie poza "# 957" jak archiwum 955 (stan S nietkniety).
+               H 12: wodor F=0 / F=1, j 3/2 i j 1/2 (spiny jak 956), q 10, k 0,5 / 1 / 2, SOQ=1.
+               P 6: Ps o-Ps (+1/2, +1/2) i (-1/2, -1/2), q 10, k 0,5 / 1 / 2, SOQ=1.
+DEFINICJE (jak 956).  E0 = granica liniowa k -> 0 (meas ana911, n 2, L 3/2); Delta_F = E0(j 3/2) - E0(j 1/2); MHz = s^2 x Ha.
+  Delta_q = f x Delta_cl (Delta_cl jak 956); r_F = Delta_F(957) / Delta_F(956).
+REGULY (wodor F=0 i F=1 osobno; Ps tylko raport).
+ H957b  K bajtowo jak 947 B i S (bez linii "# 957") jak archiwum 955.  Przewidywanie: TAK.
+ H957h  0 STOP i trzymanie (911) w 12 biegach H.  Przewidywanie: TAK.
+ H957r  r_F w [1,1240; 1,1260] (9 / 8 +/- 1e-3) dla F=0 i F=1 -- blokada przenosi poprawiona faze liniowo.  Przewidywanie: TAK.
+ H957c  Delta_F / Delta_q w [0,98; 1,02].  Przewidywanie: TAK (~0,998).
+ H957p (GLOWNA P, L4 stopien 2)  Delta_F > 0 w F=0 i F=1 i |srednia(Delta_F0, Delta_F1) / Hagley - 1| <= 2e-3.  Przewidywanie: TAK
+   (~ -1,84e-3; margines ~1,6e-4).
+ Raport bez reguly: Delta w MHz / cm / ueV wobec Hagley; per k; F1 - F0; srodek wobec Z (archiwum 947 B) i kwantowe +Delta / 3, -2 Delta / 3;
+   Ps o-Ps Delta wobec f Delta_cl.
+DECYZJA.  b, h, r, p TAK -> L4 ZAMKNIETE (stopien 1 956 + stopien 2 957, poprawka <1/r^3> i prog 2e-3 jako decyzje autora; wagi 2j + 1
+  i Lamb do raportu / pozniej); dalej wg dokumentu zakresu (L2 (iii) / L6) -- do autora.
+  p NIE przy r TAK -> reszta nie z poprawki (blad trzymania 0,998 lub q): granica q -> 0 przed werdyktem.  r NIE -> blokada nieliniowa w fazie.
+LIMITS.  q 10, krok H, n 2 l 1; poprawka jest wejsciem, nie wynikiem; wagi 2j + 1 nie wprowadzone; Ps bez odniesienia pomiarowego.
+UJAWNIENIE.  local957.cpp, runs/jobs957.py, runs/all.sh, ana957.py pisane po tym preregu; drzewo 859673a6.
+UZUPELNIENIE 1 (2026-12-10 09:41, po biegach i analizie).
+CZASY.  Budowa 08:35:44, 20 / 20 biegow gotowe 09:40:06 (1 h 04 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 08:30).
+  ana957.py -> out/ana957.txt 09:40.
+ODSTEPSTWA.  (1) local957.cpp, runs/jobs957.py, runs/all.sh, ana957.py pisane po preregu (ujawnione).  (2) Test programu przed biegami
+  (2000 j.): SOQ 0 bajtowo jak local955, SOQ 1 w stanie S bez linii "# 957" jak local955, f0 = 1,125 w stanie P.  (3) Test ana957 na
+  pustym katalogu pokazal tylko wartosci 956 z archiwow (juz znane).  Regul nie zmieniano; bez poprawek po wynikach.
+WERDYKTY (wodor F=0 / F=1 osobno; Ps p-Ps / o-Ps tylko raport).
+  H957b  TAK (K = 947 B bajtowo; S bez linii "# 957" = 955 bajtowo).
+  H957h  TAK (0 STOP, trzymanie T w 12 biegach H).
+  H957r  NIE: r_F F=0 1,126024, F=1 1,126074 -- powyzej gornej granicy 1,1260 o 2,4e-5 / 7,4e-5 (r / (9/8) - 1 = +9,1e-4 / +9,5e-4).
+  H957c  TAK: Delta / (9/8 Delta_cl) F=0 0,99909, F=1 0,99915.
+  H957p (GLOWNA P, L4 stopien 2)  TAK: F=0 10 925,473 MHz, F=1 10 992,652 MHz (oba > 0); srednia 10 959,062 MHz = 2,7356 cm = 45,3230 ueV,
+    wobec Hagley i Pipkin 1994 10 969,045 MHz: -9,983 MHz = -9,10e-4 = -0,0413 ueV (prog 2e-3).
+RAPORT.  Per kanal wobec Hagley: F=0 -43,572 MHz = -3,97e-3 = -0,180 ueV, F=1 +23,607 MHz = +2,15e-3 = +0,098 ueV (pomiar = srodek
+  nadsubtelnej, porownanie przez srednia).  Per k (0,5 / 1 / 2): F=0 10 927,72 / 10 928,40 / 10 932,89, F=1 10 994,80 / 10 995,22 /
+  10 999,52 MHz.  Delta_F1 - Delta_F0 +67,179 MHz wobec 9/8 cl +66,538.  Srodek: E(j 3/2) - E_Z +5 484,46 / +5 517,86, E(j 1/2) - E_Z
+  -5 441,02 / -5 474,79 MHz (F=0 / F=1), nadal +/- Delta / 2; kwantowo +Delta / 3 / -2 Delta / 3; srodek wag 2j + 1 - E_Z +1 842,6 / +1 853,6 MHz.
+  Ps: o-Ps Delta 8 203,924 MHz = 33,929 ueV = 0,99748 x 9/8 Delta_cl (jak 956, liniowo); trzymanie N (dr ~1,7e-6 przy k 2, jak 956); p-Ps raport z 956.
+POST HOC.  Przewidywane -1,84e-3 zakladalo liniowe przeniesienie (Delta / Delta_cl 0,998 bez zmian); faktycznie stosunek wzrosl do 0,999
+  (niedobor wobec klasycznego 17,7 -> 9,9 MHz w F=0), stad srednia -9,1e-4 zamiast -1,84e-3 i r ponad pasmem.  Nieliniowosc wodoru +9e-4
+  jest tego rzedu co rozrzut ekstrapolacji k -> 0 (per k 10 927,7 - 10 932,9 MHz, granica 10 925,5); w Ps stosunek bez zmian (0,99748).
+  Wartosc Diraca (rachunek) alfa^2 / 32 Ha = 10 949,28 MHz; srednia 957 +9,8 MHz nad nia.
+DECYZJA (wg preregu).  b, h, c, p TAK, r NIE -> warunek zamkniecia L4 z preregu (b, h, r, p) doslownie niespelniony; glowna bramka L4
+  stopnia 2 (srednia wobec Hagley <= 2e-3, decyzja autora) spelniona z marginesem 1,1e-3.  r NIE: blokada przenosi faze nieliniowo na
+  poziomie ~9e-4 (blad trzymania zalezy od wielkosci fazy), ponizej progu bramki.  Zamkniecie L4 mimo r NIE albo sprawdzenie nieliniowosci
+  (np. granica q -> 0 / mniejszy k) -- do autora.

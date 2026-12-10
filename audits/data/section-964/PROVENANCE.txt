@@ -1,0 +1,13 @@
+AUDYT 964 -- PROVENANCE (L6 n 2: nu2 = 2^3S1 - 2^3P2 o-Ps, SPIN-SPIN Z POLA DIPOLA PARTNERA W THOMASIE-BMT)
+Drzewo bazowe: bcf1be8c (decyzja po audycie 963).  Silnik nietkniety.
+Program: local964.cpp = ../section-962/local962.cpp + SOQ (jak local957) + SSD (pole dipola partnera w precesji Thomasa-BMT, w zegarze polowa
+  sumy, w stanach nie-S; decyzja autora); SOQ 0 SSD 0 bajtowo jak local962.  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh,
+  runs/allZ.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs964.py (7 = P 3: o-Ps (+1/2, +1/2) (2, 3/2) k 0,5 / 1 / 2 + DARW 1 DSEL 1 HFC 1 ANN 1 SPS 1 SOQ 1 SSD 1; Q 3: to samo SSD 0;
+  K 1: 962 N o-Ps 2S k 2 + SOQ 1 SSD 1) -> out/runs964.log; runs/jobsZ964.py (3 = Z: linie P z MS1 = MS2 = 0, DOPISEK) -> out/runsZ964.log;
+  wyniki w runs/runs964.tar.xz.
+Bazy: ../section-923/runs/jobs923.py (linie), ../section-962/runs/jobs962.py; archiwa ../section-962/runs/runs962.tar.xz (2^3S1),
+  ../section-946/runs/runs946_1/_2.tar.xz (D), ../section-923/runs/runs923_1/_2.tar.xz, ../section-955/runs/runs955_1/_2.tar.xz (P0);
+  ../section-955/ana955.py (maszyneria), ../section-911/ana911.py, ../section-912/out/p912_*.txt.
+Pliki: prereg964.txt (2026-12-10 13:50, DOPISEK 13:54, UZUPELNIENIE 1 14:27), ana964.py -> out/ana964.txt.
+Pomiary: Sheldon i in., PRL 131, 043001 (2023) (nu2 = 8 627,94(95) MHz; wartosc ze zrodel wtornych: rozprawa Sheldona (UCL), slajdy PSAS 2024 (CERN)).

@@ -1,0 +1,28 @@
+=== H964b: K (962 N o-Ps 2S k 2 + SOQ 1 SSD 1) = 962 bajtowo bez linii '# 964'; SOQ 0 SSD 0 = local962 (test przed biegami) ===
+  K: IDENT
+H964b: TAK
+=== serie (k -> 0): E0, J0 - 2, L0; trzymanie per k ===
+  P  2^3P2 (SOQ 1 SSD 1): E0 -6.250365499706e-02 | J0 - 2 -4.9890e-05 | L0 1.49996 | trzymanie T T N
+  Q  2^3P2 bez tensora (SOQ 1): E0 -6.250358565716e-02 | J0 - 2 -4.8781e-05 | L0 1.49996 | trzymanie T T N
+  S  2^3S1 (962 N): E0 -6.245313262666e-02 | J0 - 2 +7.8823e-04 | L0 0.50081 | trzymanie T T T
+=== H964h: P i Q 0 STOP ===
+H964h: TAK
+=== H964t: tensor = s^2 [E0(P) - E0(Q)] wobec U_cl = mu1 mu2 <r^-3>_cl x 9/8 ===
+  tensor -455.995 MHz = -1.8858 ueV | U_cl -457.279 MHz | tensor / U_cl 0.99719 | kwantowo 3P2 (x 2/5): -182.912 MHz
+H964t: TAK
+=== RAPORT (stara definicja, zastapiona DOPISKIEM): nu2_E = s^2 [E0(2^3S1) - E0(2^3P2)] > 0 i nu2 / 8 627,94 MHz (Sheldon 2023) w [0,316; 3,16] ===
+  nu2 +332246.598 MHz = 0.902 mm = +1374.0615 ueV | wobec Sheldon 2023 8627.94 MHz: +323618.658 MHz = +3.7508e+01 = +1338.3792 ueV | nu2 / pomiar 38.5082
+  bez tensora (Q): +331790.603 MHz (38.4554 pomiaru)
+  (stara definicja: poza progiem)
+=== DOPISEK: nu2 = s^2 {[R0(S) + dDarw + dSpinS] - [R0(P) + dSpinP]} (R0 z D = E + mu / 2 J^2; przesuniecia przez J z E0 wzgledem bazy tego samego stanu) ===
+  S 962 N         : E0 -6.245313262666e-02 R0 -2.372631048752e-06 | J0 - 2 +7.8823e-04 | trzymanie T T T
+  S 946 D         : E0 -6.245038844533e-02 R0 -2.372379122127e-06 | J0 - 2 +8.3219e-04 | trzymanie T T T
+  S 923           : E0 -6.245204291189e-02 R0 -2.372531998279e-06 | J0 - 2 +8.0569e-04 | trzymanie T T T
+  S 955 P0        : E0 -6.245534067949e-02 R0 -2.372843446070e-06 | J0 - 2 +7.5287e-04 | trzymanie T T T
+  P Z (bez spinow): E0 -6.250420939503e-02 R0 -5.367453003238e-07 | J0 - 2 -5.8760e-05 | trzymanie T T N
+  P (SOQ SSD)     : E0 -6.250365499706e-02 R0 -5.367286387767e-07 | J0 - 2 -4.9890e-05 | trzymanie T T N
+  Q (SOQ)         : E0 -6.250358565716e-02 R0 -5.367258044328e-07 | J0 - 2 -4.8781e-05 | trzymanie T T N
+  skladniki: S - P bez faz (R0) -12073.202 | Darwin 2S +10880.148 | kontakt + anihilacja 2S +14520.658 | spin 2^3P2 (SO x 9/8 + tensor) +3645.847 (bez tensora +4101.842) MHz
+  nu2 +9681.757 MHz = 30.965 mm = +40.0405 ueV | wobec Sheldon 2023 8627.94 MHz: +1053.817 MHz = +1.2214e-01 = +4.3582 ueV | nu2 / pomiar 1.1221
+  bez tensora: +9225.762 MHz (1.0693 pomiaru)
+H964n (GLOWNA N, definicja z DOPISKU): TAK

@@ -12676,6 +12676,24 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Pozytonium n = 2: przedział 2³S₁ → 2³P₂ co do rzędu z dynamiki (audyt 964)
+
+W stanach P pozytonium oba spiny oddziałują ze sobą jak dwa magnesy. Autor zdecydował, żeby to sprzężenie wynikało z dynamiki: każdy spin precesuje także w polu magnetycznym dipola partnera, a energia wzajemna trafia do fazy zegara jeden raz. Na początek wybrano stan J = 2, w którym oba spiny są równoległe do orbitalnego L. Ten stan model daje wprost.
+
+| składnik ν₂ | MHz |
+|---|---|
+| różnica S − P bez spinów | −12 073 |
+| Darwin stanu 2S | +10 880 |
+| kontakt + anihilacja 2S | +14 521 |
+| spin–orbita 2³P₂ (× 9/8) | −4 102 |
+| spin–spin 2³P₂ (dipol partnera) | +456 |
+| **ν₂ model** | **9 681,8** (30,97 mm, 40,04 µeV) |
+| ν₂ pomiar (Sheldon i in. 2023) | 8 627,94 |
+
+Wychodzi 1,12 pomiaru, czyli zgodność co do rzędu, zgodnie z bramką. Część spin–spin zgadza się z rachunkiem klasycznym do 0,3 %. Klasyczna orbita leży jednak w płaszczyźnie prostopadłej do spinów, a kwantowa nie, więc ten składnik jest około 2,5 raza za duży. Z czynnikiem kwantowym ν₂ wyszłoby około 9 409 MHz (1,09).
+
+Pierwotna definicja ν₂ w preregu porównywała energię stanów S i P wprost. Przed wynikami zastąpiono ją, bo dwa stany trzymają J z różnym błędem, co dawało fałszywe 38 razy więcej. Stany J = 0 i 1 nie dają się otrzymać z samych rzutów spinów; to następna decyzja autora.
+
 #### Linia 1S–2S ortopozytonium z częścią spinową z dynamiki: +7·10⁻⁷, ale po fakcie (audyt 963)
 
 Linia 1S–2S ortopozytonium jest zmierzona bardzo dokładnie (Fee i in. 1993: 1 233 607 216,4 MHz = 243,0209 nm = 5,1018 eV). Dotąd część spinowa poziomów, czyli kontakt i anihilacja, była w niej importem z teorii. Teraz wstawiliśmy ją z dynamiki audytów 955 i 962. Nie było nowych biegów.

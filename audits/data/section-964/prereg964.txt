@@ -1,0 +1,71 @@
+AUDYT 964 -- L6 n 2: PRZEDZIAL nu2 = 2^3S1 - 2^3P2 o-Ps Z POLEM DIPOLA PARTNERA W PRECESJI THOMASA-BMT (SPIN-SPIN Z DYNAMIKI)
+(program local964.cpp = ../section-962/local962.cpp + SOQ (z 957) + DIP; Ps o-Ps; p-Ps i wodor raport / bez zmian; SILNIK NIETKNIETY).
+PREREG 2026-12-10 13:50 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (po 963: przyjac wynik po fakcie, dalej n 2).
+DECYZJA AUTORA (AskUserQuestion): "Pole dipola partnera w BMT" -- do pola B w precesji Thomasa-BMT dochodzi pole dipola magnetycznego spinu
+  partnera; najpierw tylko nu2 (J = 2: spiny rownolegle do L), co do rzedu; J = 0 i 1 pozniej.
+POMIAR.  nu2 = 2^3S1 -> 2^3P2 = 8 627,94(95) MHz (Sheldon i in., PRL 131, 043001 (2023)).  Wartosc wzieta ze zrodel wtornych (rozprawa
+  Sheldona, UCL; slajdy PSAS 2024, CERN), zgodnych ze soba; PDF artykulu niedostepny (blad serwera) -- ujawnione.
+JUZ PRZED PREREGIEM (ujawnione):
+  - 962 (local962, q 10): o-Ps 2S (DARW 1 DSEL 1 HFC 1 ANN 1 SPS 1) E0 -6,245313262666e-02 (k 2 / 4 / 8); kontakt +3 636, anihilacja +10 885 MHz.
+  - 956 / 957: o-Ps (2, 3/2) (+1/2, +1/2) wobec (-1/2, -1/2): 7 292,4 MHz (bez SOQ), 8 203,9 MHz (SOQ 9/8); trzymanie o-Ps N (dr 1,7e-6 przy k 2).
+  - Rachunek przed kodem.  Moment magnetyczny czastki k: mu_k = g_k q_k MS_k / (2 m_k C) wzdluz n; pole dipola w plaszczyznie orbity (mu || n,
+    r w plaszczyznie): B = -mu / r^3 (wzdluz n).  Energia dipol-dipol w plaszczyznie U = mu1 mu2 / r^3.  Zegar: -sum MS_k Omega_k^dip = -2 U
+    (kazdy spin precesuje w polu drugiego, energia wzajemna liczona raz) -> do zegara wchodzi polowa: -(1/2) sum MS_k Omega_k^dip = -U.
+    o-Ps (+1/2, +1/2): q1 +1, q2 -1 -> mu1 mu2 = -g^2 / (16 C^2); <r^-3> klasycznie mu^3 / (n^3 L^3) = 1 / 216 (n 2, L 3/2), x 9/8 (SOQ) ->
+    U ~ -0,2512 x 5,208e-3 / C^2 Ha ~ -458 MHz.  Kwantowo dla 3P2 czynnik katowy <S12> -2/5 zamiast klasycznego -1 (orbita w plaszczyznie
+    prostopadlej do spinow): model ~2,5 x za duzy w czesci tensorowej -- przewidziane; tensor to maly skladnik nu2 (~5 %).
+KONSTRUKCJA.  local964 = local962 + SOQ (jak local957: w stanach nie-S czlon Thomasa-BMT x (l + 1/2)^2 / (l (l + 1))) + DIP (domyslnie 0):
+  w galezi plaskiej ze spinem, w stanach nie-S (inS = |Lc| < LTH jak SOQ), Omega_k^dip = -(q_k / (m_k C)) (g_k / 2 - 1 + 1 / gamma_k) B_k^dip,
+  B_1^dip = -mu_2 / r^3, B_2^dip = -mu_1 / r^3; zegar -= DIP (1/2) (MS1 Omega_1^dip + MS2 Omega_2^dip) x fSO (gdy SOQ, ta sama kwantowa
+  <1/r^3> co spin-orbita -- ujawnione rozszerzenie decyzji 957 na czlon dipolowy).  Kolumny Phi bez zmian.  Wydruk "# 964 SOQ x DIP x" gdy
+  ktorys != 0.  SOQ 0 i DIP 0 -> bajtowo jak local962.  W stanach S DIP nie dziala (tensor znika w S; kontakt jest w HFC).
+BIEGI (7; q 10; linie 956 PA: 923 o-Ps (1, 1/2) z N0 2,00 E0 0,6614378278, + DARW 1 DSEL 1 HFC 1 ANN 1 SPS 1).
+  P: o-Ps (+1/2, +1/2) (2, 3/2) k 0,5 / 1 / 2, SOQ 1 DIP 1 (3) -- stan 2^3P2.
+  Q: to samo, SOQ 1 DIP 0 (3) -- rozklad: tensor = P - Q.
+  K: o-Ps 2S k 2 (linia 962 N) z SOQ 1 DIP 1 = archiwum 962 bajtowo poza liniami "# 964" (1) -- stan S nietkniety.
+  2^3S1 z archiwum 962 (N o-Ps 2S).  xargs -P 4; szacunek ~30 min.
+DEFINICJE.  E0 = granica liniowa k -> 0 Ek (Eev) (jak 955 / 962; E0, nie D -- 963).  nu2 = s^2 [E0(2^3S1) - E0(P)] Ha; tensor = s^2 [E0(P) - E0(Q)].
+REGULY (o-Ps; p-Ps i wodor -- bez nowych biegow, raport "bez zmian").
+ H964b  K = 962 bajtowo (bez linii "# 964"); SOQ 0 DIP 0 = local962 (test przed biegami).  Przewidywanie: TAK.
+ H964h  P i Q: 0 STOP.  Przewidywanie: TAK (trzymanie (911) -- raport; 956: o-Ps k 2 N).
+ H964t  tensor / U_cl w [0,9; 1,1], U_cl = mu1 mu2 <r^-3>_cl x 9/8 (~ -458 MHz).  Przewidywanie: TAK.
+ H964n (GLOWNA N, L6 n 2 co do rzedu)  nu2 > 0 (2^3S1 nad 2^3P2) i nu2 / 8 627,94 w [10^-0,5; 10^0,5] = [0,316; 3,16].  Przewidywanie: TAK
+   (wartosc niepewna -- czesc niezalezna od spinu S - P z dynamiki nie byla liczona dla Ps).
+ Raport bez reguly: nu2 w MHz / mm / ueV wobec Sheldon 2023; skladniki (S: E0 2S; P: E0 bez / z tensorem); tensor wobec QM (x 2/5).
+DECYZJA.  b, h, n TAK -> L6 n 2: nu2 co do rzedu z dynamiki (spin-spin z pola dipola); dalej J = 0, 1 (nu0 Gurung 2020, nu1 Hagena 1993) --
+  sposob sprzezenia do autora.  n NIE -> rozklad skladnikow (S - P bez spinu, spin-orbita, tensor) przed dalszymi krokami.
+LIMITS.  q 10, krok H; tylko J = 2; tensor klasyczny w plaszczyznie (czynnik katowy -1 zamiast -2/5); <1/r^3> x 9/8 importem (957).
+UJAWNIENIE.  local964.cpp, runs/jobs964.py, runs/all.sh, ana964.py pisane po tym preregu; drzewo bcf1be8c.
+
+DOPISEK (2026-12-10 13:54, po starcie biegow P / Q / K, przed jakimkolwiek wynikiem; analiza nieuruchomiona na nowych biegach).
+  Definicja nu2 = s^2 [E0(2^3S1) - E0(2^3P2)] jest bledna: E0 = E przy faktycznym J, a bledy trzymania J roznia sie miedzy stanami S i P
+  (962 N 2S: J0 - 2 +7,9e-4; 956 o-Ps (2, 3/2): -5e-5), co daje ~ mu / n^3 x 8e-4 ~ 3e5 MHz, wiecej niz nu2.  Lekcja 963 odwrotnie: rozne stany
+  porownywac na poziomie D (R0, J = n), a przesuniecia dzialajace przez J (fazy) dodawac przez E0 wzgledem bazy tego samego stanu.
+  NOWA DEFINICJA (zastepuje stara; stara liczona tylko jako raport):
+    nu2 = s^2 { [R0(S) + dDarw + dSpinS] - [R0(P) + dSpinP] } Ha, gdzie
+      R0(S) = R0 962 N o-Ps 2S (D slepe na fazy -> stan S bez faz);  dDarw = E0(946 D o-Ps 2S) - E0(923 o-Ps 2S) (Darwin z dynamiki, ta sama
+      konfiguracja spinow i SPS 0);  dSpinS = E0(962 N 2S) - E0(955 P0 o-Ps 2S) (kontakt + anihilacja, jak 963 POST HOC 2);
+      R0(P) = R0 biegu Z (o-Ps (2, 3/2) bez spinow);  dSpinP = E0(P) - E0(Z) (spin-orbita x 9/8 + tensor).
+  DODATKOWE BIEGI (3): Z = linie P z MS1 = MS2 = 0 (k 0,5 / 1 / 2).  Regula H964n bez zmian w progach, z nowa definicja.  Raport: skladniki.
+
+UZUPELNIENIE 1 (2026-12-10 14:27, po biegach i analizie).
+CZASY.  Budowa 13:52:52, 7 / 7 gotowe 14:16:13; Z (DOPISEK) 14:16:27 - 14:26:41; razem 34 min; 0 FAIL, puste .err, brak OOM (journalctl -k od 13:50).
+  ana964 14:27.
+ODSTEPSTWA.  (1) local964.cpp, runs/jobs964.py, runs/all.sh, ana964.py pisane po preregu.  (2) Przelacznik nazwany SSD zamiast DIP (DIP zajety
+  przez stary przelacznik local9xx; blad kompilacji, przed biegami).  (3) Test programu przed biegami: SOQ 0 SSD 0 bajtowo jak local962; SSD 1
+  rozne; mu1 = -mu2 = 3,653867344e-03 = g / (4 C).  (4) DOPISEK 13:54 (po starcie biegow, przed wynikami): nowa definicja nu2 i 3 biegi Z
+  (runs/jobsZ964.py, runs/allZ.sh -> out/runsZ964.log); stara definicja liczona jako raport.  (5) Test ana964 na pustym katalogu przed
+  wynikami (tylko archiwa).  Regul i progow nie zmieniano.
+WERDYKTY (o-Ps; p-Ps i wodor bez nowych biegow -- bez zmian).
+  H964b  TAK (K = 962 bajtowo poza "# 964"; SOQ 0 SSD 0 = local962).
+  H964h  TAK (0 STOP; trzymanie (911) k 2 N w P / Q / Z jak w 956, k 0,5 / 1 T).
+  H964t  TAK: tensor -455,995 MHz = -1,886 ueV, U_cl -457,279 MHz, stosunek 0,99719.
+  H964n (GLOWNA N, definicja z DOPISKU)  TAK: nu2 = 9 681,757 MHz = 30,965 mm = 40,041 ueV; wobec Sheldon 2023 (8 627,94 MHz) +1 053,817 MHz =
+    +0,122 = +4,358 ueV; nu2 / pomiar 1,122.
+RAPORT.  Skladniki (MHz): S - P bez faz (R0) -12 073,202; Darwin 2S z dynamiki +10 880,148; kontakt + anihilacja 2S +14 520,658; spin 2^3P2
+  (spin-orbita x 9/8 + tensor) +3 645,847 (bez tensora +4 101,842).  Bez tensora nu2 9 225,762 (1,069).  Tensor kwantowy 3P2 (x 2/5)
+  -182,912 MHz zamiast -455,995 -> nu2 ~ 9 408,7 MHz (1,090) -- rachunek, nie bieg.  Stara definicja (E0 roznych stanow): 332 246,6 MHz
+  (38,5 x pomiaru) -- roznica bledow trzymania J (S +7,9e-4, P -5e-5), jak przewidzial DOPISEK.
+POST HOC.  Brak nowych liczb poza rachunkiem x 2/5 w RAPORCIE.
+DECYZJA (wg preregu).  b, h, n TAK -> L6 n 2: nu2 co do rzedu (1,12 pomiaru) z dynamiki, z czescia spin-spin z pola dipola partnera.
+  Dalej J = 0, 1 (nu0 Gurung 2020, nu1 Hagena 1993): sposob sprzezenia L i S (stany niezrownane z rzutow MS) -- do autora.

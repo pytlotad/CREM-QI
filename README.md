@@ -12676,6 +12676,19 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Etap L4 zamknięty (audyt 958)
+
+Autor zamknął etap L4 (struktura subtelna). Warunek zamknięcia ma dwa stopnie: znak i rząd rozszczepienia 2P₃/₂ − 2P₁/₂ (audyt 956) oraz średnia stanów F = 0 i F = 1 w granicach 2·10⁻³ pomiaru (audyt 957: 10 959,06 MHz wobec 10 969,045 MHz, czyli −9,1·10⁻⁴). Audyt 958 nie ma nowych biegów. Ponowne uruchomienie obu analiz na zarchiwizowanych biegach daje bajtowo te same wyniki.
+
+Co etap bierze z zewnątrz, a co zostawia na później:
+
+- **Import:** czynnik 9/8, czyli kwantowa średnia ⟨1/r³⟩ wpisana w fazę spin–orbita stanów P.
+- **Na później:** wagi 2j + 1, bo środek multipletu leży symetrycznie, a nie na +Δ/3 i −2Δ/3.
+- **Na później:** mała nieliniowość przenoszenia fazy przez blokadę (9·10⁻⁴).
+- **Na później:** zejście q → 0 i raport przesunięcia Lamba.
+
+Zamknięte są już etapy L1, L3, L4 i L5. Następny jest punkt (iii) etapu L2: wynik L1 ma się nie zmienić w quasi-3D.
+
 #### Struktura subtelna 2P do 10⁻³ pomiaru (audyt 957)
 
 Audyt 956 pokazał, że faza Thomasa–BMT w zegarze daje rozszczepienie 2P₃/₂ − 2P₁/₂ ze znakiem Diraca, ale tylko 0,885–0,890 zmierzonego odstępu. Brak to klasyczna średnia ⟨1/r³⟩ na orbicie L = 3/2 (czynnik 8/9). Autor zdecydował, że poprawka wchodzi do fazy: w stanach P człon spin–orbita w zegarze jest mnożony przez (l + ½)²/(l(l + 1)) = 9/8. Próg ustalił na 2·10⁻³ wobec pomiaru.

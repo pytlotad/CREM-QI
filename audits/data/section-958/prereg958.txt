@@ -1,0 +1,35 @@
+AUDYT 958 -- ZAMKNIECIE L4: STOPIEN 1 (956, ZNAK I RZAD) + STOPIEN 2 (957, 2e-3 WOBEC POMIARU) MIMO H957r NIE
+(BEZ BIEGOW; ARCHIWA 956 / 957; SILNIK NIETKNIETY).
+PREREG 2026-12-10 09:43 (przed skryptem i analiza).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 957: zamknac L4 bez biegow, nieliniowosc r
+  zapisac jako reszte; dalej L2 (iii)).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 956: H956s TAK (F=0 9 702,699 / F=1 9 761,925 MHz, znak + jak Dirac), H956c TAK (0,998), H956p NIE (przewidziane, 8/9).
+  - 957: H957p TAK (srednia 10 959,062 MHz, -9,10e-4 od Hagley i Pipkin 1994; F=0 10 925,473 / F=1 10 992,652 MHz), H957c TAK (0,9991),
+    H957r NIE (1,12602 / 1,12607 przy [1,1240; 1,1260]).  Prereg 957 wiazal zamkniecie L4 z r; autor zamyka mimo r NIE (decyzja "Zrobmy 1").
+  Wszystkie liczby ponizej sa znane; audyt sprawdza tylko odtwarzalnosc i zapisuje bilans bramki.
+ZMIANA WARUNKU ZAMKNIECIA (decyzja autora): L4 = 956 s (znak, rzad) + 957 p (srednia F=0 / F=1 wobec pomiaru <= 2e-3, Delta > 0 w obu);
+  liniowosc blokady (957 r) -- reszta zapisana, nie warunek.
+KONSTRUKCJA.  ana958.py: runs956.tar.xz i runs957.tar.xz rozpakowane do scratchpada; ana956.py i ana957.py uruchomione na nich (ANA_O);
+  wynik porownany bajtowo z out/ana956.txt i out/ana957.txt; z odtworzonych wynikow odczytane linie werdyktow H956s, H957p, H957r.
+REGULY (wodor F=0 / F=1 osobno; Ps p-Ps / o-Ps tylko raport -- brak pomiaru 2P Ps w bramce).
+ H958r  odtworzenie: ana956 i ana957 na archiwach = out/ana956.txt i out/ana957.txt bajtowo.  Przewidywanie: TAK.
+ H958g (GLOWNA G, bramka L4)  w odtworzonych wynikach H956s TAK i H957p TAK (F=0 i F=1 Delta > 0, srednia <= 2e-3).  Przewidywanie: TAK.
+ Raport bez reguly: H957r (reszta); bilans L4 per kanal; co L4 importuje / zostawia.
+DECYZJA.  r i g TAK -> L4 ZAMKNIETE (956 + 957 + 958).  Dalej: L2 (iii) "wynik L1 bez zmian" (wraca po L1, d'), potem L6 -- do autora.
+  r NIE -> wyjasnic przed werdyktem.  g NIE -> nie zamykac.
+LIMITS.  q 10, jeden krok H, n 2 l 1; czynnik 9/8 jest wejsciem; srodek bez wag 2j + 1; bez raportu Lamba.
+UJAWNIENIE.  ana958.py pisany po tym preregu; drzewo ca0dc1b4.
+
+UZUPELNIENIE 1 (2026-12-10 09:44, po analizie).
+CZASY.  ana958.py -> out/ana958.txt (09:44); bez biegow; archiwa rozpakowane do scratchpada x958 (usuniete).
+ODSTEPSTWA.  ana958.py pisany po preregu; bez poprawek po wynikach.  Bez innych odstepstw.
+WERDYKTY (wodor F=0 / F=1; Ps tylko raport).
+  H958r  TAK (ana956 3 081 B i ana957 2 999 B identyczne na archiwach).
+  H958g (GLOWNA G, bramka L4)  TAK: H956s F=0 T, F=1 T; H957p TAK.
+RAPORT.  Bilans L4 per kanal: stopien 1 (znak +, rzad 0,885 / 0,890) F=0 T, F=1 T; stopien 2 (srednia 10 959,062 MHz = 2,7356 cm =
+  45,3230 ueV, -9,10e-4 = -0,041 ueV od Hagley i Pipkin 1994) T; H957r NIE (reszta: nieliniowosc blokady +9e-4, rzedu rozrzutu k -> 0).
+  Ps (raport): o-Ps 0,997 Delta_cl (956) i 0,997 x 9/8 Delta_cl (957), trzymanie N przy k 2.
+  L4 importuje / zostawia: czynnik 9/8 = kwantowe <1/r^3> (wejscie, decyzja autora); srodek +/- Delta / 2 zamiast +Delta / 3 / -2 Delta / 3
+  (bez wag 2j + 1); per kanal F=0 / F=1 -4,0e-3 / +2,2e-3 (orbitalna czesc protonu, F1 - F0 +67,2 MHz); q 10 i jeden krok H (q do 0,2 %
+  w 956); raport Lamba 2S1/2 - 2P1/2 niezrobiony.
+DECYZJA (wg preregu).  r i g TAK -> L4 ZAMKNIETE (956 + 957 + 958).  Dalej L2 (iii) "wynik L1 bez zmian", potem L6 -- do autora.

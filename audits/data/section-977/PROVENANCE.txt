@@ -1,0 +1,11 @@
+AUDYT 977 -- PROVENANCE (L7: KOPIA PROMIENIUJACA NA WLASNEJ, DROBNIEJSZEJ SIATCE (RADSUB))
+Drzewo bazowe: b8d6ce93 (audyt 976).  Silnik nietkniety.
+Program: local977.cpp = ../section-976/local976.cpp + RADSUB (kopia na wlasnej siatce DXC = DX / RADSUB, jadro RADWC obciete na min(5 RADWC, 3 W));
+  RADSUB 1 bajtowo jak local976; RADSUB 2: dynamika bajtowo bez zmian, kopia w punktach wspolnych zgodna z local976 do 2e-6 (test).
+  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs977.py (linie 975 z (q, RADSUB) = (1/4, 2), (1/4, 4), (1/2, 2), (1/8, 4), (1/8, 8); faza 1: 1s wodor F=0 / F=1, p-Ps / o-Ps,
+  TEND 8000, zrzuty 4000, 8000; faza 2: 2p w 4 kanalach i 2s wodor F=0 z 2 zrzutami x 8 katow x +/-, RADS0S 0,01, TSEED 1000, TEND 2600; RADW 1).
+  Odniesienia q = 1/4, 1/2 przy RADSUB 1: ../section-976; q = 1: ../section-975.
+  runs/all.sh -> out/runs977.log; wyniki (z plikami zrzutow) w runs/runs977.tar.xz.
+Pliki: prereg977.txt (2026-12-10 22:05, UZUPELNIENIE 1 po biegach), ana977.py -> out/ana977.txt.
+Pomiary: Bickel i Goodman, Phys. Rev. 148, 1 (1966) (tau 2p wodoru 1,600 ns).

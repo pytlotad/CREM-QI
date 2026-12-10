@@ -1,0 +1,54 @@
+AUDYT 977 -- L7: KOPIA PROMIENIUJACA NA WLASNEJ, DROBNIEJSZEJ SIATCE (RADSUB) -- ZBIEZNOSC |d12| PRZY MALYM JADRZE KOPII (q -> 0) I TEST SIATKI
+(program local977.cpp = ../section-976/local976.cpp + RADSUB; wodor F=0 / F=1, Ps p-Ps / o-Ps, 2s wodor F=0; RADW 1; tylko pomiar; SILNIK NIETKNIETY).
+PREREG 2026-12-10 22:05 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 976).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 976 (siatka kopii = siatka pola, DX 0,4 wodor / 0,8 Ps): M(q) / M(1) = 1,09 / 1,25 / 0,82 / 1 przy q = RADWC / W = 1/4, 1/2, 3/4, 1,
+    niemonotonicznie, tak samo w wodorze i Ps; M(1/4) wodor 0,4691 (F=0), Ps 2,123 / 2,126; M(1/2) wodor 0,5409, Ps 2,444 / 2,452; tau 2p wodoru
+    1,03 - 1,56 x 1,600 ns; Ps / wodor 4,53 przy kazdym q; 2s / 2p 1,03 (q 1/4) - 3,19 (q 1).  Przy q 1/4 jadro = 1,25 DX.
+  - Koszt zapisu kopii ~ (3 jadro / DXC)^2 komorek na krok; stad siatka ustawien ponizej (bez q 3/4 i 1 na drobnej siatce).
+KONSTRUKCJA.  local977 = local976 + RADSUB (calkowite, domyslnie 1: jak local976, bajtowo).  RADSUB > 1: kopia FC (zapis, zrzuty, zarodki,
+  dipole RD) na wlasnej siatce o tym samym BOX i kroku DXC = DX / RADSUB (NGC = (NG - 1) RADSUB + 1); zapis kopii jadrem RADWC (lub W) wokol
+  najblizszej komorki drobnej siatki, w chwili zapisu wpisu (t_w + TAUEX), waga jak w 976; wymaga WDELAY 0.  Pole prowadzace F bez zmian.
+BIEGI (45).  Ustawienia (q, RADSUB): (1/4, 2), (1/4, 4), (1/2, 2), (1/8, 4), (1/8, 8); DXC wodor 0,2 / 0,1 / 0,2 / 0,1 / 0,05 (Ps x 2).
+  Faza 1 (20): linie 1s z 976 / 975 (RADW 1), TEND 8000, RADOUTS 4000, 8000 (2 zrzuty), 4 kanaly x 5 ustawien.  Faza 2 (25): linie 2p (4 kanaly)
+  i 2s (F=0) z tym samym q i RADSUB, RADINS = 2 zrzuty, 8 katow, RADS0S 0,01, RADPM 1, RDW 1500, TSEED 1000, TEND 2600.  xargs -P 4; ~35 min.
+ANALIZA (jak ana976).  M(q, s) = srednia po 2 zrzutach i 8 katach; M(q, 1) z 976 (q 1/4, 1/2); M(1, 1) z 975.
+REGULY (kazdy kanal 2p osobno: F=0, F=1, p-Ps, o-Ps).
+ H977b  RADSUB 1 bajtowo jak local976; RADSUB 2: wyjscie dynamiki bajtowo bez zmian (test przed biegami).  Przewidywanie: TAK.
+ H977g  zbieznosc siatki: |M(1/4, 4) / M(1/4, 2) - 1| <= 0,05 i |M(1/8, 8) / M(1/8, 4) - 1| <= 0,05.  Przewidywanie: niepewne.
+ H977n (GLOWNA N)  granica q -> 0 na najdrobniejszych siatkach: |M(1/8, 8) / M(1/4, 4) - 1| <= 0,05.  Przewidywanie: niepewne.
+ H977z  niezaleznosc od chwili zrzutu (2 zrzuty) przy (1/8, 8): |M_k1 / M_k0 - 1| <= 0,05.  Przewidywanie: TAK.
+ Raport bez reguly: M(1/4, 1) / M(1/4, 4) (czy niemonotonicznosc 976 to siatka); M(1/2, 2) / M(1/2, 1); tau 2p wodoru przy (1/8, 8) wobec 1,600 ns
+  (pomiar: Bickel i Goodman, Phys. Rev. 148, 1 (1966)); Ps tau 2P wobec 3,19 ns (QM, brak pomiaru); Ps / wodor; F=1 / F=0, o-Ps / p-Ps; 2s / 2p.
+DECYZJA.  g, n TAK -> granica q -> 0 istnieje: tau 2p z granicy jako wynik modelu bez parametru jadra; dalej zejscie dynamiczne z ta kopia.
+  g NIE -> wynik zalezy od siatki kopii: potrzebna jeszcze drobniejsza siatka albo inna konstrukcja (kopia ciagla / bez siatki) -- do autora.
+  g TAK, n NIE -> brak granicy q -> 0 (kopia o zerowym jadrze nie ma sensu); zasada wyboru jadra -- do autora.
+LIMITS.  Tylko pomiar; 2 zrzuty (975 - 976: rozrzut po zrzutach <= 2,2 %); TEND 1s 8000 (976: 18 000); q >= 1/8; jeden bieg na kanal i ustawienie;
+  C 137, q 10, k 1; QM 0,745 to element 3D, orbity modelu plaskie.
+UJAWNIENIE.  local977.cpp, runs/jobs977.py, runs/all.sh, ana977.py pisane po tym preregu; drzewo b8d6ce93.
+
+UZUPELNIENIE 1 (2026-12-10 23:07, po biegach i analizie).
+CZASY.  Budowa 22:09:25; faza 1 (20) do 22:32:29, faza 2 (25) do 23:03:25 (54 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 22:10).  ana977 23:07.
+ODSTEPSTWA.  (1) local977.cpp, runs/jobs977.py, runs/all.sh, ana977.py pisane po preregu.  (2) Obciecie jadra kopii na drobnej siatce: min(5 RADWC,
+  3 W) zamiast pierwotnie napisanego 3 RADWC -- zmienione przed biegami, aby jadro bylo jak w 976 (tam obciecie 3 W); test przed biegami
+  (wodor F=0 1s, TEND 2000, RADWC 0,5): RADSUB 1 bajtowo jak local976 (wyjscie i zrzuty); RADSUB 2 -- wyjscie dynamiki bajtowo bez zmian,
+  kopia w punktach wspolnych obu siatek zgodna z local976 do 2,0e-6 (wzglednie).  (3) Czas 54 min wobec szacunku ~35 (drobne siatki w fazie 2).
+WERDYKTY (kazdy kanal 2p osobno).
+  H977b  TAK.
+  H977g  TAK: M(1/4, 4) / M(1/4, 2) = 0,9906 (F=0), 0,9906 (F=1), 0,9997 (p-Ps), 0,9997 (o-Ps); M(1/8, 8) / M(1/8, 4) = 1,0041 / 1,0041 / 1,0033 /
+    1,0033 -- siatka zbiezna (RADSUB 2 - 4 przy q 1/4, 4 - 8 przy q 1/8).
+  H977n (GLOWNA N)  NIE: M(1/8, 8) / M(1/4, 4) = 0,387 / 0,387 / 0,381 / 0,381 -- brak granicy q -> 0; M maleje z jadrem.
+  H977z  NIE: M_k1 / M_k0 przy (1/8, 8) = 1,052 (F=0), 1,052 (F=1), 1,039 (p-Ps), 1,039 (o-Ps) -- wodor tuz ponad progiem 0,05 (zrzuty 4000 / 8000;
+    975 - 976 od 6000: <= 2,2 %).
+RAPORT.  Na zbieznej siatce M(q) rosnie monotonicznie: wodor F=0 (= F=1) 0,219 / 0,566 / 0,685 przy q 1/8 / 1/4 / 1/2; Ps 0,865 - 0,868 /
+  2,275 - 2,278 / 2,772 - 2,777.  Siatka wspolna z polem (976) zanizala: M(1/4, 1) / M(1/4, 4) = 0,83 (wodor), 0,93 (Ps); M(1/2, 2) / M(1/2, 1) =
+  1,27 / 1,13 -- niemonotonicznosc 976 byla artefaktem siatki.  Ps / wodor na drobnej siatce 3,95 - 4,05 (QM 4); w 975 - 976 4,53 -- tez artefakt
+  siatki.  q 1/4 (RADSUB 4): wodor |d12| 0,7526 = 1,010 x 0,745 (QM), tau 2p 1,568 ns = 0,980 x 1,600 ns (pomiar: Bickel i Goodman 1966), F=0 = F=1;
+  Ps |d12| / 2 = 1,013 x QM, tau 2P 3,12 ns = 0,978 x 3,19 (QM, brak pomiaru), p-Ps = o-Ps do 1e-3.  q 1/2: tau 0,81 x; q 1/8: tau 2,53 x.
+  2s / 2p (F=0): 0,87 (q 1/4), 0,88 (q 1/2), 1,50 (q 1/8) -- 2s -> 1s nie wzbronione.  Szczyt dudnienia = E2 - E1 (2s 1,006).
+POST HOC.  (1) Zgodnosc z pomiarem przy q 1/4 (0,98) jest zgodnoscia przy jednym wybranym jadrze (sigma = 0,5 a0 wodor, 1,0 Ps, czyli a0 / (2 mu)),
+  nie przewidywaniem -- bez zasady wyboru jadra.  (2) Spadek M przy q -> 0 (kopia jako cienkie slady orbity o fazie e^{i phi}) wskazuje, ze kopia
+  potrzebuje skali wygladzenia; naturalni kandydaci: jadro pola prowadzacego (q 1, na drobnej siatce niezmierzone) albo skala de Broglie (hbar / p ~
+  a0 / mu przy n 1) -- hipotezy.  (3) Liczby 975 / 976 przy q 1 na siatce DX moga byc tez obciazone siatka (q 1/2: 27 %).
+DECYZJA (wg preregu).  g TAK, n NIE -> granicy q -> 0 brak; zasada wyboru jadra kopii -- do autora.  Przed decyzja: q 3/4 i 1 na drobnej siatce
+  (pelna krzywa M(q), wartosc 'kopia = pole prowadzace').

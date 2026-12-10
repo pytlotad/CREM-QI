@@ -12676,6 +12676,22 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Na drobnej siatce kopia daje czas życia 2p zgodny z pomiarem — ale tylko przy jednej szerokości jądra (audyt 977)
+
+W audycie 976 kopia leżała na tej samej siatce co pole prowadzące (krok 0,4 a₀). Teraz dostała własną, drobniejszą siatkę, aż do kroku 0,05 a₀. Ruch orbity pozostał bit w bit ten sam.
+
+- **Siatka była przyczyną dziwnych wyników.** Na drobnej siatce wyniki się ustalają (zmiana poniżej 1 % przy dalszym zagęszczeniu), a zależność od jądra staje się monotoniczna.
+- **Skala pozytonium się poprawiła:** stosunek pozytonium do wodoru wynosi teraz 3,95–4,05, zgodnie z QM (4). Wartość 4,53 z audytów 975–976 była artefaktem grubej siatki, a nie dynamiki, jak sądziliśmy.
+- **Przy jądrze 0,5 a₀ w wodorze** (1 a₀ w pozytonium):
+  - element dipolowy wynosi 1,01 wartości QM;
+  - czas życia 2p wodoru wynosi 1,568 ns wobec zmierzonych 1,600 ns, czyli zgodność do 2 %;
+  - pozytonium 3,12 ns wobec 3,19 ns z QM;
+  - F=0 i F=1, p-Ps i o-Ps dają to samo.
+- **Ale granicy bez jądra nie ma.** Przy jądrze o połowę węższym element dipolowy spada do 39 %, a czas życia rośnie 2,5 raza. Kopia potrzebuje skali wygładzenia, a model jej jeszcze nie wyznacza.
+- **2s → 1s** pozostaje dozwolone (0,87 siły 2p → 1s).
+
+Wniosek: zgodność z pomiarem jest prawdziwa, ale osiągnięta przy jednej wybranej szerokości jądra. Następny krok: zmierzyć na drobnej siatce szerokości 3/4 W i W (kopia z jądrem pola prowadzącego), a potem ustalić zasadę wyboru jądra.
+
 #### Czas życia 2p zależy od szerokości jądra kopii (audyt 976)
 
 Kopia promieniująca rozmywa ślad orbity jądrem Gaussa. Dotąd miało ono tę samą szerokość W co pole prowadzące (2 a₀ w wodorze). Dodaliśmy osobną szerokość jądra samej kopii i zmniejszaliśmy ją do 3/4, 1/2 i 1/4 W. Ruch orbity pozostał przy tym bit w bit ten sam, a zmieniał się tylko pomiar.

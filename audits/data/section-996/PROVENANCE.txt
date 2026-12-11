@@ -1,0 +1,7 @@
+AUDYT 996 -- PROVENANCE (PRZELACZNIK POMIAROWY CREM_RETARDED_SPIN_EXACT, DOMYSLNIE WYLACZONY; TRYB O p814; JEDEN WEZEL u5e)
+Kod: drzewo dc0657c0 + modules/electrodynamics.hpp (gRetardedSpinExact, retardedSpinExactDelta, bramka w retardedExternalForces) + panel C1m;
+  p814 (zrodlo section-814) zbudowany w runs/all.sh (11:14:29).
+Prereg prereg996.txt (2026-12-11 11:13; UZUPELNIENIE 1 po biegach).
+Biegi (out/runs996.log): OX = domyslny O + CREM_RETARDED_SPIN_EXACT=1; o-Ps PHEN=2, p-Ps PHEN=1, wodor F=0 PHEN=1, F=1 PHEN=2 na u5e;
+  kontrola K_O (= 836 OS o-Ps u5e); krok 2048, ziarno 5; 11:14 - 12:31, xargs -P 5.
+Analiza: ana996.py -> out/ana996.txt (przed wynikami); odniesienia 835 ZS, 836 OS, 994 ZX z archiwow.  Surowe: runs/runs996.tar.xz (= out/runs).

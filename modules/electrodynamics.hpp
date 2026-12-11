@@ -5758,6 +5758,25 @@ inline MutualForces retardedSpinDiracDelta(const State& s,const Vec3& firstTotal
         delta.first.norm(),firstTotal.norm(),delta.first.norm()/std::max(1.0e-300,firstTotal.norm())); }
     return delta;
 }
+// Audit 996 (p814 measurement only, mode O): CREM_RETARDED_SPIN_EXACT=1 adds to the retarded sum the instantaneous difference
+// Delta = F_ZX(x) - F_ZT(x) of allExternalForces in the Tulczyjew form (834) with vs without the exact hidden momentum and proper
+// dipole of 994 (no 841 / 843) -- the correction is order 1/c^4, its retardation alpha^8 (as 846 / 867).  Same gates as 867.
+// Prints PAIR ORETEXACT996 on with |Delta|/|F| at the first call.  Unset: bit for bit.
+inline bool gRetardedSpinExact=std::getenv("CREM_RETARDED_SPIN_EXACT")!=nullptr;
+inline MutualForces retardedSpinExactDelta(const State& s,const Vec3& firstTotal) {
+    const bool c0=gMeasurementConservativeForce, d0=gSpinOrbitDirac, k0=gSpinOrbitCanonical, t0=gThomasTulczyjewInstant, x0=gThomasTulczyjewExact;
+    gMeasurementConservativeForce=true; gSpinOrbitDirac=false; gSpinOrbitCanonical=false; gThomasTulczyjewInstant=true;
+    gThomasTulczyjewExact=true;
+    const MutualForces zx=allExternalForces(s);
+    gThomasTulczyjewExact=false;
+    const MutualForces zt=allExternalForces(s);
+    gMeasurementConservativeForce=c0; gSpinOrbitDirac=d0; gSpinOrbitCanonical=k0; gThomasTulczyjewInstant=t0; gThomasTulczyjewExact=x0;
+    const MutualForces delta{zx.first-zt.first,zx.second-zt.second};
+    static bool printed=false;
+    if(!printed){ printed=true; std::fprintf(stderr,"PAIR ORETEXACT996 on |Delta1| %.6e |F1| %.6e ratio %.6e\n",
+        delta.first.norm(),firstTotal.norm(),delta.first.norm()/std::max(1.0e-300,firstTotal.norm())); }
+    return delta;
+}
 inline MutualForces retardedExternalForces(const State& s,
                                     const StateHistory& history) {
     const ElectromagneticField secondField = lienardWiechertField(
@@ -5959,6 +5978,10 @@ inline MutualForces retardedExternalForces(const State& s,
     if(gRetardedSpinDirac&&gPairTorqueMeasurementActive&&gDipoleForceEnabled&&!gMeasurementConservativeForce) {   // audit 867
         const MutualForces dd=retardedSpinDiracDelta(s,chargeCharge.first+tensorGradient.first+thomas.first+hiddenRate.first);
         zdc={zdc.first+dd.first,zdc.second+dd.second};
+    }
+    if(gRetardedSpinExact&&gPairTorqueMeasurementActive&&gDipoleForceEnabled&&!gMeasurementConservativeForce) {   // audit 996
+        const MutualForces dx=retardedSpinExactDelta(s,chargeCharge.first+tensorGradient.first+thomas.first+hiddenRate.first);
+        zdc={zdc.first+dx.first,zdc.second+dx.second};
     }
     return {chargeCharge.first+tensorGradient.first+externalField.first
                 +thomas.first+hiddenRate.first+zdc.first,

@@ -1,0 +1,39 @@
+AUDYT 996 -- SCISLY PED UKRYTY TULCZYJEWA W TRYBIE O (SUMA OPOZNIONA) p814: PRZELACZNIK POMIAROWY CREM_RETARDED_SPIN_EXACT, DOMYSLNIE
+WYLACZONY; JEDEN WEZEL (u5e) NA KANAL.
+PREREG 2026-12-11 11:13 (przed kodem i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 995: ta sama poprawka w trybie O, najpierw
+  jeden wezel na kanal).
+JUZ PRZED PREREGIEM.  Kod 867 (retardedSpinDiracDelta, bramki w retardedExternalForces), 994 / 995 (gThomasTulczyjewExact,
+  tulczyjewExactCorrection).  994, wezel u5e (bez wagi, Omega/2pi): Delta_Z = ZX - ZS o-Ps -11 395,1 Hz, p-Ps +886,6 Hz, wodor F = 0
+  -110 229,2 Hz, F = 1 +110 227,4 Hz.  867: konstrukcja addytywna w O dala Delta_O / Delta_Z 1,0000 / 0,9998 / 1,0022.  865: szum trybu O
+  przy u5e 2 - 13 Hz.  Koszt biegu O na u5e ~55 min (995 N_O).
+KONSTRUKCJA (jak 867).  Tryb O liczy spin kowariantnie z historii; poprawka scislego pedu ukrytego jest rzedu 1/c^4, jej opoznienie alpha^8,
+  wiec CREM_RETARDED_SPIN_EXACT=1 dodaje do sumy opoznionej (tylko pomiar p814, gPairTorqueMeasurementActive, poza suma zachowawcza, z
+  sila dipolowa) chwilowa roznice Delta = F_ZX(x) - F_ZT(x) allExternalForces w postaci Tulczyjewa (834) ze scislym pedem ukrytym i dipolem
+  wlasnym (994) wobec bez nich (bez 841 / 843).  Wiersz "PAIR ORETEXACT996 on" z |Delta| / |F|.  Bez zmiennej bajt w bajt.
+BIEGI (p814 z drzewa, krok 2048, ziarno 5, ustawienie jak 867 / 994).  OX = domyslny tryb O + CREM_RETARDED_SPIN_EXACT=1; o-Ps PHEN=2,
+  p-Ps PHEN=1, wodor F = 0 PHEN=1, F = 1 PHEN=2, wezel u5e (4); kontrola K_O = domyslny O o-Ps u5e = 836 OS bajt w bajt.
+REGULY (Delta_O = Omega(OX) - Omega(OS 836) na u5e, Hz bez wagi).
+ H996b  K_O = 836 OS bajt w bajt; ORETEXACT996 w 4 / 4 OX, brak w K_O.  Przewidywanie: TAK.
+ H996o (GLOWNA)  Delta_O = Delta_Z (994, u5e) do 2 % w wodorze F = 0, F = 1 i o-Ps; p-Ps do 50 Hz.  Przewidywanie: TAK.
+ H996r  udzial opoznienia na wezle R(u5e) = Omega(O) - Omega(Z): |R(OX - ZX) - R(OS - ZS)| <= 50 Hz w kazdym kanale (= R przywrocone
+        do czystego udzialu opoznienia).  Przewidywanie: TAK.
+RAPORT.  Delta_O, Delta_Z, R stare / nowe na u5e w Hz i jako tempo w MHz-wadze wezla; kanaly osobno.
+DECYZJA.  H996o i H996r TAK: przelacznik zostaje pomiarowy; o uczynieniu go domyslnym w trybie O (spojnosc z 995) -- osobna decyzja autora
+  (reguly 848); pelna siatka 5 wezlow -- tylko jesli autor zechce liczbe R_new w MHz.  NIE: raport, do autora.
+LIMITS.  Jeden wezel (u5e, maly mimosrod, najmniejszy szum O); konstrukcja addytywna (chwilowa Delta w sumie opoznionej); jedno ziarno.
+UJAWNIENIE.  Kod, runs/all.sh, ana996.py po tym preregu; drzewo dc0657c0.
+
+UZUPELNIENIE 1 (2026-12-11 12:31, po biegach; wynik out/ana996.txt).
+CZASY.  Kod, all.sh, ana996.py 11:13 - 11:14 (po preregu); biegi 11:14:29 - 12:31:32 (5, xargs -P 5, 0 FAIL, 0 OOM); out/runs996.log.
+ODSTEPSTWA.  Brak.
+WERDYKTY (u5e, Omega/2pi bez wagi).
+ H996b TAK: K_O = 836 OS bajt w bajt; ORETEXACT996 w 4 / 4 OX (|Delta|/|F| 1,0e-10 wodor, 2,8e-11 o-Ps, 8,8e-12 p-Ps), 0 w K_O.
+ H996o TAK (GLOWNA): Delta_O / Delta_Z wodor F = 0 1,0000 (-110 230,7 / -110 229,2 Hz), F = 1 1,0000 (+110 227,4 / +110 227,4), o-Ps 1,0009
+       (-11 405,8 / -11 395,1); p-Ps +897,3 / +886,6 Hz (roznica 10,7 Hz < 50).
+ H996r TAK: zmiana R o-Ps -10,7, p-Ps +10,7, wodor F = 0 -1,4, F = 1 0,0 Hz (szum O 2 - 13 Hz, 865).
+RAPORT.  Wklad wezla u5e do nu: Delta_O wodor -/+0,02383 MHz, o-Ps -0,00247, p-Ps +0,00019 MHz; R_new = R_old do 1e-5 MHz w kazdym kanale.
+  Z liniowosci (Delta_O = Delta_Z wezel po wezle, jak 867 na 5 wezlach) R na pelnej siatce = R z 995 przed zmiana (o-Ps -0,5925, p-Ps
+  -0,1352, wodor -1,1746 / +1,1753 MHz) -- wniosek, nie pomiar (LIMITS: jeden wezel).
+POST HOC.  Brak.
+DECYZJA (wg preregu).  Przelacznik CREM_RETARDED_SPIN_EXACT zostaje pomiarowy; domyslnosc w trybie O (spojnosc z 995, R znow czystym
+  udzialem opoznienia) -- decyzja autora wg regul 848.  Produkcja nietknieta.

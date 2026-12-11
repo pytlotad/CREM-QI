@@ -1026,6 +1026,11 @@ inline int zeroPointModes = 64;
 //      CREM_THOMAS_TULCZYJEW_EXACT_LEGACY=1 restores 863-994 bit for bit; an
 //      explicit CREM_THOMAS_TULCZYJEW_INSTANT (research forms 834-867) keeps
 //      the old form.  Production is not affected.
+//      CREM_RETARDED_SPIN_EXACT=1 (audit 996): same place and gates as
+//      CREM_RETARDED_SPIN_DIRAC (867); adds F_ZX - F_ZT of allExternalForces
+//      (Tulczyjew Thomas with vs without the exact hidden momentum and proper
+//      dipole of 994), so the retarded sum gets the 994 correction.  Prints
+//      PAIR ORETEXACT996 on.  Unset: bit for bit.
 // C1n. CREM_SPIN_FORM_LEGACY=1 -- restores the pre-848 measurement defaults
 //      (spin form Z in the instantaneous sum, Tulczyjew in the retarded one)
 //      bit for bit (audits 847, 848).  Production is not affected.

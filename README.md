@@ -12676,6 +12676,19 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Pełny pęd ukryty także w części opóźnionej pomiaru (audyt 996)
+
+Część opóźniona pomiaru (pola z historii ruchu) nie miała poprawki z audytów 993–995. Dodaliśmy ją jako przełącznik
+`CREM_RETARDED_SPIN_EXACT=1` (domyślnie wyłączony) i sprawdziliśmy na jednym punkcie siatki orbit w czterech kanałach.
+
+- Zmiana tempa obrotu orbity w części opóźnionej jest taka sama jak w natychmiastowej: w wodorze (F = 0 i F = 1) co do 0,01 %,
+  w ortopozytonium co do 0,1 %, w parapozytonium różnica 11 Hz.
+- Różnica między obiema częściami — czyli sam efekt opóźnienia — wraca więc do dawnej wartości; zmienia się najwyżej o 11 Hz, na
+  poziomie szumu tej metody.
+
+Bieg kontrolny bez przełącznika jest identyczny co do bajtu z archiwum. Czy przełącznik ma być domyślny także w tej części
+pomiaru, zdecyduje autor.
+
 #### Pełny pęd ukryty domyślnie w pomiarze (audyt 995)
 
 Przełącznik z audytu 994 jest teraz domyślny w zachowawczej części pomiaru tempa obrotu orbity. Stary stan przywraca

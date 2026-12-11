@@ -1,0 +1,34 @@
+AUDYT 1004 -- SLEPE POTWIERDZENIE 1003: TEMPO SWOBODNO-SWOBODNE Z FAL EBK KONTINUUM COULOMBA NA NOWEJ SIATCE, Z POPRAWNYM PRZYPISANIEM
+ODNIESIENIA (PROTOTYP OFFLINE, SILNIK BEZ ZMIAN).
+PREREG 2026-12-11 15:58 (przed kodem i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1003).
+JUZ PRZED PREREGIEM.  1003 post hoc (siatka eps_i w {1e-2, 1, 1e2} x E/K w {0,1; 0,5; 0,9}): fale dokladne 1,001 - 1,003, fale EBK
+  0,994 - 1,030 w 8 / 9, koniec widma Borna (1e2, 0,9) 1,083.  Ponizszej siatki nie liczono.
+KOD (p1004.py).  Funkcje p1003.py bez zmian w falach i sumie; zmiany: (1) odniesienie g_vH(eps = (K - E)/Ry, w = E/Ry) (emisja; van Hoof
+  i in., MNRAS 444, 420 (2014): eps_i to energia nizsza); (2) r_max = max(200/Delta k, 5 (L + 2)/k_f), by fala koncowa najwyzszego l
+  byla w obszarze oscylacji przy dopasowaniu amplitudy (przy E/K = 0,99 k_f jest male).  Raport: takze g lokalnej omega(r) silnika (1000).
+SIATKA (nowa).  eps_i w {1e-1, 10, 1e3}, E/K w {0,3; 0,7; 0,99} -- 9 punktow, E_kin 1,36 eV ... 13,6 keV.
+REGULY.
+ H1004q  Fale dokladne (Numerov) = g_exact do 5e-3 w 9 / 9.  Przewidywanie: TAK.
+ H1004w (GLOWNA)  Fale EBK: |g_EBK / g_exact - 1| <= 0,10 w 9 / 9.  Przewidywanie: TAK (ryzyko: koniec widma przy eps_i = 1e3,
+        E/K = 0,99 -- w 1003 koniec widma Borna 1,083).
+ DECYZJA  H1004q TAK i H1004w TAK -> wynik 1003 potwierdzony: fala EBK (faza S/hbar, Maslow, Langer) daje tempo hamowania od granicy
+        klasycznej po keV; decyzja o przeniesieniu do silnika (przelacznik, koszt jak 1002) -- do autora.  H1004w NIE -> raport, gdzie
+        fala EBK zawodzi.  H1004q NIE -> bez interpretacji.
+RAPORT.  g_exact, g_Numerov, g_EBK, g_1000, stosunki; energie fotonu w eV, MHz, nm.  Wodor i Ps te same g w jednostkach Rydberga masy
+  zredukowanej; F = 0 / F = 1, p-Ps / o-Ps nie wchodza (dipol bez spinu).
+LIMITS.  Jak 1003: nierelatywistycznie (przy 13,6 keV v/c = 0,23 -- poza zakresem fizycznym obu stron porownania, porownanie
+  matematyczne), dipol, jadro nieskonczenie ciezkie, bez ekranowania; nie bieg silnika.
+UJAWNIENIE.  Drzewo a7b54c05; silnik bez zmian.
+UZUPELNIENIE 1 (2026-12-11 16:04, po biegu; wynik out/p1004.txt).
+CZASY.  p1004.py 15:58 (po preregu); bieg 15:59 - 16:03.
+ODSTEPSTWA.  Brak.
+WERDYKTY.
+ H1004q TAK: Numerov / g_exact 1,0004 - 1,0033 (9 / 9) -- poprawne przypisanie odniesienia potwierdzone na nowej siatce.
+ H1004w NIE (GLOWNA): 8 / 9.  EBK / g_exact: eps_i = 0,1 (1,36 eV) 0,9997 / 1,0027 / 1,0052; eps_i = 10 (136 eV) 1,0079 / 1,0229 / 1,0266;
+       eps_i = 1e3 (13,6 keV) 1,0213 / 1,0509 / 1,1572 (koniec widma -- ryzyko wskazane w preregu).
+ DECYZJA wg preregu: raport, gdzie fala EBK zawodzi -- przy koncu widma najwyzszych energii (eta_i = 0,03, eta_f = 0,32); do E_kin
+       = 136 eV w kazdym punkcie do 3 %.
+RAPORT.  Lokalna omega(r) silnika (1000) na tej siatce: 0,87 - 0,89 (1,36 eV), 1,20 - 1,41 (136 eV), 2,6 - 10,6 x (13,6 keV).
+  13,6 keV (v/c = 0,23) poza fizycznym zakresem nierelatywistycznego porownania -- porownanie matematyczne.  Wodor i Ps te same g; F = 0 /
+  F = 1, p-Ps / o-Ps nie wchodza.
+POST HOC.  Brak.

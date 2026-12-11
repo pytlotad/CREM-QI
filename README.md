@@ -12676,6 +12676,20 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Ślepe potwierdzenie fali EBK dla promieniowania hamowania (audyt 1004)
+
+Wynik audytu 1003 powstał po fakcie, więc powtórzyliśmy rachunek na nowych, wcześniej niepoliczonych punktach, z regułami zapisanymi
+z góry: elektrony o energii 1,36 eV, 136 eV i 13,6 keV, fotony o 30 %, 70 % i 99 % tej energii.
+
+- Fale dokładne zgadzają się z wzorcem do 0,3 % we wszystkich 9 punktach — poprawione porównanie działa.
+- Fale EBK zgadzają się do 3 % we wszystkich punktach do 136 eV. Przy 13,6 keV: 2 % i 5 %, a na samym końcu widma 16 % — tu reguła
+  „do 10 % w 9 z 9” nie przeszła (8 z 9). Ten punkt prereg wskazał z góry jako ryzykowny; przy takiej prędkości (0,23 prędkości
+  światła) porównanie nierelatywistyczne i tak traci sens fizyczny.
+- Obecna reguła silnika (częstość lokalna) daje na tych punktach od 0,87 do 10,6 wartości wzorcowej.
+
+Wniosek: ta sama fala, z której silnik liczy tempa przejść w atomie, daje też promieniowanie hamowania — z jednym wyjątkiem na końcu
+widma bardzo szybkich elektronów. Wodór i pozytonium dają te same liczby. Czy przenieść tę regułę do silnika, zdecyduje autor.
+
 #### Fala zamiast klasycznego widma: tempo hamowania z fal EBK (audyt 1003) i sprostowanie audytów 1000–1001
 
 Dla atomu silnik liczy tempo przejść z fali EBK — fali o fazie S/ħ, z tym samym przesunięciem fazy w punkcie zwrotnym, którego model

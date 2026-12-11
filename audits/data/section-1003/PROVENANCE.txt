@@ -1,0 +1,7 @@
+AUDYT 1003 -- PROVENANCE (TEMPO SWOBODNO-SWOBODNE Z FAL EBK KONTINUUM COULOMBA; PROTOTYP OFFLINE)
+Kod: p1003.py (numpy, scipy.special.airy; g_exact z ../section-1000/p1000.py), post1003.py i post1003b.py (post hoc); silnik bez zmian,
+  drzewo b0e233e3.
+Prereg prereg1003.txt (2026-12-11 15:43; UZUPELNIENIE 1 po biegu).
+Biegi: python3 p1003.py > out/p1003.txt (15:45 - 15:51); python3 post1003.py 20 1 100,0.9 1,0.9 > out/post1003a.txt;
+  python3 post1003b.py > out/post1003b.txt (czyta out/p1003.txt i ../section-1001/out/p1001.txt).  ulimit -v 4000000.
+Odniesienie: van Hoof i in., MNRAS 444, 420 (2014), rownania 8 - 10 i tabela 2 (absorpcja: eps_i nizsza energia) -- wyjatek autora.

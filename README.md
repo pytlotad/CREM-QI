@@ -12676,6 +12676,25 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Fala zamiast klasycznego widma: tempo hamowania z fal EBK (audyt 1003) i sprostowanie audytów 1000–1001
+
+Dla atomu silnik liczy tempo przejść z fali EBK — fali o fazie S/ħ, z tym samym przesunięciem fazy w punkcie zwrotnym, którego model
+używa wszędzie (audyt 734). Sprawdziliśmy, czy ta sama fala, zastosowana do elektronu, który przelatuje obok protonu, da poprawne
+promieniowanie hamowania — także dla szybkich elektronów, gdzie klasyczne widmo z audytu 1001 zawodziło.
+
+Według preregu test nie przeszedł: kontrola z falami dokładnymi nie zgadzała się z wzorcem. Przyczyną był nasz błąd w porównaniu,
+obecny od audytu 1000: wzór wzorcowy opisuje pochłanianie fotonu i jako energię elektronu bierze energię niższą, a my podstawialiśmy
+energię elektronu przed emisją. Po poprawieniu (już po fakcie):
+
+- fale dokładne zgadzają się ze wzorcem do 0,3 %, czyli rachunek był dobry;
+- fale EBK zgadzają się do 3 % w 8 z 9 punktów, także dla elektronów o energii keV; tylko przy samym końcu widma keV — 8 %;
+- wnioski z audytów 1000–1001 się zmieniają: klasyczne widmo jest dobre tylko dla wolnych elektronów (do 4 %), przy 13,6 eV daje
+  2–18 % za dużo, a przy keV nawet 3,8 raza za dużo.
+
+Wynik oznacza, że jedna zasada — fala z fazą S/ħ — daje tempo promieniowania zarówno w atomie, jak i przy przelocie. Ponieważ
+wniosek powstał po fakcie, trzeba go potwierdzić nowym, zapisanym z góry testem na nowych punktach. Wodór i pozytonium dają te same
+liczby; spin nie gra roli.
+
 #### Reguła z audytu 1001 zostaje poza silnikiem (audyt 1002, decyzja autora)
 
 Przeniesienie reguły z audytu 1001 do silnika okazało się dużą przebudową: widmo trzeba by liczyć dla każdego przelotu osobno (z
@@ -12691,9 +12710,10 @@ częstość fotonu pochodzi z rozkładu całego ruchu przelotu na częstości (t
 bilans: foton nie może mieć więcej energii, niż miał elektron.
 
 - Dla wolnych elektronów reguła zgadza się z dokładnym rachunkiem kwantowym do 3 % (poprzednio brakowało około 18 %), a dla
-  elektronów o energii 13,6 eV — do 2 %.
+  elektronów o energii 13,6 eV — do 2 %. (Sprostowanie z audytu 1003: porównanie podstawiało do wzoru wzorcowego złą energię
+  elektronu. Poprawnie: wolne elektrony do 4 %, 13,6 eV — 2–18 % za dużo.)
 - Krawędź widma przy energii elektronu zostaje ostra, jak w prawie Duane'a–Hunta.
-- Dla elektronów o energii rzędu keV reguła klasyczna nie wystarcza (wynik 1,3–1,9 raza za duży) — tak przewidzieliśmy przed
+- Dla elektronów o energii rzędu keV reguła klasyczna nie wystarcza (wynik 1,3–1,9 raza za duży; po sprostowaniu z audytu 1003 — 1,3–3,8 raza) — tak przewidzieliśmy przed
   rachunkiem.
 - Wariant, który w polu magnetycznym (audyt 998) był właściwy — częstość ze „środka kroku” — tu psuje koniec widma. Widmo trzeba brać
   z ruchu przed emisją.
@@ -12710,7 +12730,7 @@ fotonu hamowania zachodzi wychwyt na orbitę. Sprawdziliśmy to w małym, osobny
 - **Krawędź widma (porównanie z pomiarem).** Najwyższy foton hamowania ma dokładnie energię ruchu elektronu, a widmo urywa się tam
   ostro — tak jak w prawie Duane'a–Hunta (1915). Wynika to z reguły wychwytu.
 - **Kształt widma (porównanie z dokładnym rachunkiem kwantowym, za zgodą autora, bo pomiaru dla elektronu i protonu nie znaleźliśmy).**
-  Reguła silnika daje za mało fotonów przy wolnych elektronach (około 0,82 wartości dokładnej) i 1,6–2,2 razy za dużo przy szybkich
+  Reguła silnika daje za mało fotonów przy wolnych elektronach (około 0,82 wartości dokładnej) i 1,6–2,2 razy za dużo przy szybkich (po sprostowaniu z audytu 1003: 1,7–3,4 razy)
   (energia rzędu keV). Klasycznie widmo przelotu wynika z rozkładu ruchu na częstości (transformata Fouriera), a nie z lokalnej
   częstości krążenia — stąd rozbieżność.
 

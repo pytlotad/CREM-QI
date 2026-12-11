@@ -1,0 +1,59 @@
+AUDYT 993 -- BRAKUJACY NIEPARZYSTY CZLON POSTACI TULCZYJEWA (866d b / 867d): SCISLY PED UKRYTY WARUNKU TULCZYJEWA W RZEDZIE 1/c^4
+(SONDA STATYCZNA JAK 839 / 840; SILNIK NIETKNIETY; BEZ CALKOWANIA TRAJEKTORII SILNIKA).
+PREREG 2026-12-11 07:44 (przed kodem sondy i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 992: rachunek 1/c^4 postaci Tulczyjewa).
+JUZ PRZED PREREGIEM.  840 (out/ana840.txt, posthoc840.txt): nu_X - nu_D [MHz] wodor (czastka probna) F = 0 / F = 1: ZT0 +0,3513 / -0,3745
+  (nieparzysta (F1 - F0)/2 -0,3629, parzysta -0,0116) wobec Diraca FW z 1/(gamma+1); wobec odniesienia z 1/2: Z0 nieparzysta -0,0001, ZT0
+  -0,0895; udzial czynnika 1/(gamma+1) -0,2734.  839: skladnik "+ gamma" (kinematyka relatywistyczna) w ZT - Z daje F = 0 +0,0893, F = 1
+  -0,0894 MHz (nieparzysta -0,0894, parzysta 0) -- ta sama wielkosc co reszta ZT0B.  Postac T silnika (834, kopia w p839 / p840): sila
+  -dp_T/dt na nosiciela spinu, p_T = F_C x S/(m c^2) (F_C -- sila Coulomba partnera, S -- spin z dipola), bez czynnikow gamma.
+WYPROWADZENIE (przed kodem).  Rownania Mathissona-Papapetrou z warunkiem Tulczyjewa S^{mu nu} p_nu = 0, pierwszy rzad w spinie:
+  p^mu = m u^mu + (1/(m c^2)) S^{mu nu} dp_nu/dtau.  Czesc przestrzenna w ukladzie laboratoryjnym (dp/dtau = gamma F, dp_0/dtau =
+  -gamma F.v/c, S^{ij} = eps^{ijk} Sigma_k, z warunku S^{i0} = (v x Sigma)^i / c):
+    p = gamma m v + p_hid,   p_hid = (gamma/(m c^2)) [ F x Sigma + (Sigma x v)(F.v)/c^2 ],
+  a wektor spinu laboratoryjnego Sigma wyrazony przez spin spoczynkowy s (spin wlasny, dipol wlasny / g):
+    Sigma = gamma s - (gamma^2/(gamma+1)) (v.s) v / c^2.
+  Rownanie ruchu: d(gamma m v)/dt = F - dp_hid/dt.  Do rzedu 1/c^4: p_hid = (1/(m c^2)) [ (1 + v^2/c^2) F x s - (v.s)(F x v)/(2c^2)
+  + (s x v)(F.v)/c^2 ].  Postac silnika ZT0 = wyraz wiodacy F x s.  W spojnej teorii tempo apsyd nie zalezy od wyboru srodka (SSC), wiec
+  postac ZTX (scisly p_hid, spin wlasny) powinna zgadzac sie z klasyczna granica Diraca FW z czynnikiem 1/(gamma+1) w czesci liniowej w spinie
+  (nieparzystej); czynnik Thomasa gamma/(gamma+1) ma wynikac z kinematyki, bez osobnego czynnika B.
+SONDA p993.cpp = p840 + postac ZTX: sila -dp_hid/dt na elektron (nosiciel spinu), pochodna zupelna po czasie wzdluz ruchu (x' = v,
+  v' = a_C (przyspieszenie newtonowskie Coulomba -- wystarcza w rzedzie 1/c^4 dla wyrazow poprawki; dla wyrazu wiodacego pochodna jak w
+  silniku), s' = spinRate jak w silniku); wylaczniki skladnikow: K1 czynnik gamma z dtau, K2 Sigma (gamma s i boost), K3 wyraz S^{i0};
+  ZTX = K1 + K2 + K3; ZTX0 = wszystkie wylaczone (= ZT0).  Odwzorowanie xi jak 840 (S x v / (2 m c^2)); kontrola: xi scisle
+  gamma (s x v)/((gamma+1) m c^2).  Wezly i spiny: section-839/out/params839.txt (H0 = F = 0, H1 = F = 1, u5a - u5e), N 4096, h T/65536.
+REGULY.
+ H993k  kontrola: ZTX0 = ZT0 z 840 (nu - nu_D) do 0,0005 MHz w F = 0 i F = 1.  Przewidywanie: TAK.
+ H993m (GLOWNA)  ZTX: |nieparzysta (F1 - F0)/2 nu - nu_D (Dirac FW, 1/(gamma+1))| <= 0,015 MHz (sigma_2P, Hagley i Pipkin 1994).
+        Przewidywanie: TAK.
+ H993p  czesc parzysta ZTX bez zmiany wobec ZT0 (-0,0116) do 0,002 MHz (poprawki liniowe w spinie).  Przewidywanie: TAK.
+ H993x  zmiana odwzorowania xi na scisle zmienia nu_ZTX o <= 0,002 MHz (niezaleznosc od mapy w pierwszym rzedzie).  Przewidywanie: TAK.
+ H993n  N x 2 i h / 2 zmieniaja wynik o <= 0,001 MHz.  Przewidywanie: TAK.
+RAPORT.  Tabela skladnikow K1, K2, K3 (osobno i razem) w F = 0 i F = 1, MHz i ueV; parzysta i nieparzysta; wobec odniesienia 1/2.
+  o-Ps / p-Ps: nie dotyczy (brak jednocialowej granicy Diraca, 866b); raport tylko ZTX - ZT0 dla o-Ps nie jest celem.
+DECYZJA.  H993m TAK: brakujacy czlon to scisly ped ukryty Tulczyjewa (czynniki gamma i S^{i0}), postac T niespojna tylko przez obciecie
+  p_T do wyrazu wiodacego -- wpis do Model.md; ewentualny przelacznik pomiarowy w p814 -- osobny audyt po decyzji autora.  H993m NIE:
+  raport skladnikow, do autora.
+LIMITS.  Czastka probna (jadro x 1e6, bez dipola protonu); pierwszy rzad w spinie; sila spinowa MPD (gradient pola) jak w silniku;
+  wyrazy poprawki rozniczkowane z przyspieszeniem newtonowskim; przeniesienie tempo apsyd -> przedzial 2P nieznane (866 LIMITS).
+UJAWNIENIE.  Sonda statyczna (sekundy na wezel), nie bieg silnika; drzewo ce57fc93.
+
+UZUPELNIENIE 1 (2026-12-11 07:47, po biegach; wynik out/ana993.txt).
+CZASY.  p993.cpp i ana993.py 07:45 (po preregu, przed biegami); biegi 07:45 - 07:46 (60 wywolan sondy, 0 FAIL, 0 OOM); out/runs993.log.
+ODSTEPSTWA.  Do RAPORTU dodany wariant HALF (odniesienie 1/2 jak posthoc 840) w tym samym skrypcie przed biegami -- nie wplywa na reguly.
+WERDYKTY.
+ H993k TAK: ZTX0 = ZT0 = 840 (+0,3513 / -0,3745 MHz).
+ H993m TAK (GLOWNA): ZTX nieparzysta -0,0001 MHz = 0,0 sigma_2P (ZT0: -0,3629).  ZTX - D: F = 0 -0,0115 MHz = -0,000048 ueV,
+       F = 1 -0,0117 MHz = -0,000048 ueV -- obie ponizej sigma_2P = 0,015 MHz (Hagley i Pipkin 1994).
+ H993p TAK: parzysta -0,0116 (bez zmiany).
+ H993x TAK: mapa scisla zmienia nu o -0,00003 / +0,00004 MHz.
+ H993n TAK.
+RAPORT.  Skladniki nieparzyste (przyrost wobec ZT0): K1 gamma z dtau +0,2734, K2 Sigma(s) +0,2734, K3 S^{i0} -0,1840, razem +0,3628 MHz
+  (addytywne).  Wobec odniesienia 1/2: ZTX nieparzysta +0,2734 = dokladnie udzial czynnika 1/(gamma+1) (840: -0,2734 z przeciwnym znakiem
+  odniesienia).  Postac ZTX odtwarza wiec klasyczna granice Diraca bez osobnego czynnika BMT (841) i bez pedu kanonicznego (843); czynnik
+  Thomasa gamma/(gamma+1) wynika z kinematyki pedu ukrytego.  o-Ps / p-Ps: nie dotyczy (866b).
+POST HOC.  (1) Czesc parzysta -0,0116 MHz (S^2, 0,77 sigma_2P) zostaje -- ZTX zgodne z Diracem w F = 0 i F = 1 do sigma_2P bez poprawki parzystej
+  (ZDC wymagalo trzech: dipol wlasny, czynnik BMT, ped kanoniczny).  (2) K1 = K2 co do 1e-4 MHz -- przy tych wezlach v.s ~ 0 (spin prawie
+  wzdluz L), wiec Sigma ~ gamma s.
+DECYZJA (wg preregu).  Brakujacy nieparzysty czlon postaci Tulczyjewa (866: -0,0895 MHz) to obciecie pedu ukrytego do wyrazu wiodacego;
+  scisly ped ukryty MPD z warunkiem Tulczyjewa (czynnik gamma z dtau, spin laboratoryjny Sigma(s), wyraz S^{i0}) usuwa go w calosci.
+  Wpis do Model.md.  Przelacznik pomiarowy w p814 (postac O / ZT z p_hid scislym) -- osobny audyt po decyzji autora.  Produkcja bez zmian.

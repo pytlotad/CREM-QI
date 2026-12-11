@@ -1,0 +1,33 @@
+kontrola sumy sondy = allExternalForces (L i T, <= 1e-12): TAK
+nu_X - nu_D (Dirac FW, 1/(gamma+1)) [MHz], wodor czastka probna; F = 0 (PHEN=1), F = 1 (PHEN=2):
+  Z     F = 0 +0.4508 MHz = +0.001864 ueV   F = 1 -0.6022 MHz = -0.002491 ueV   parzysta -0.0757  nieparzysta -0.5265
+  ZT    F = 0 +0.8094 MHz = +0.003348 ueV   F = 1 -0.8326 MHz = -0.003443 ueV   parzysta -0.0116  nieparzysta -0.8210
+  Z0    F = 0 +0.1978 MHz = +0.000818 ueV   F = 1 -0.3492 MHz = -0.001444 ueV   parzysta -0.0757  nieparzysta -0.2735
+  ZT0   F = 0 +0.3513 MHz = +0.001453 ueV   F = 1 -0.3745 MHz = -0.001549 ueV   parzysta -0.0116  nieparzysta -0.3629
+  ZTX0  F = 0 +0.3513 MHz = +0.001453 ueV   F = 1 -0.3745 MHz = -0.001549 ueV   parzysta -0.0116  nieparzysta -0.3629
+  ZTX1  F = 0 +0.0779 MHz = +0.000322 ueV   F = 1 -0.1010 MHz = -0.000418 ueV   parzysta -0.0116  nieparzysta -0.0894
+  ZTX2  F = 0 +0.0779 MHz = +0.000322 ueV   F = 1 -0.1010 MHz = -0.000418 ueV   parzysta -0.0116  nieparzysta -0.0894
+  ZTX4  F = 0 +0.5353 MHz = +0.002214 ueV   F = 1 -0.5585 MHz = -0.002310 ueV   parzysta -0.0116  nieparzysta -0.5469
+  ZTX   F = 0 -0.0115 MHz = -0.000048 ueV   F = 1 -0.0117 MHz = -0.000048 ueV   parzysta -0.0116  nieparzysta -0.0001
+odniesienie z 1/2 zamiast 1/(gamma+1) (P840_HALF):
+  Z     F = 0 +0.1774  F = 1 -0.3287  parzysta -0.0757  nieparzysta -0.2531
+  ZT    F = 0 +0.5361  F = 1 -0.5591  parzysta -0.0115  nieparzysta -0.5476
+  Z0    F = 0 -0.0756  F = 1 -0.0757  parzysta -0.0757  nieparzysta -0.0001
+  ZT0   F = 0 +0.0779  F = 1 -0.1010  parzysta -0.0115  nieparzysta -0.0895
+  ZTX0  F = 0 +0.0779  F = 1 -0.1010  parzysta -0.0115  nieparzysta -0.0895
+  ZTX1  F = 0 -0.1955  F = 1 +0.1725  parzysta -0.0115  nieparzysta +0.1840
+  ZTX2  F = 0 -0.1955  F = 1 +0.1725  parzysta -0.0115  nieparzysta +0.1840
+  ZTX4  F = 0 +0.2619  F = 1 -0.2851  parzysta -0.0116  nieparzysta -0.2735
+  ZTX   F = 0 -0.2849  F = 1 +0.2618  parzysta -0.0115  nieparzysta +0.2734
+H993k (ZTX0 = ZT0 840 do 0,0005 MHz): TAK  (ZTX0 +0.3513 / -0.3745, 840 +0,3513 / -0,3745)
+H993m (GLOWNA: |nieparzysta ZTX| <= 0,015 MHz): TAK  (nieparzysta -0.0001 MHz = -0.0 sigma_2P)
+H993p (parzysta ZTX - ZT0 <= 0,002 MHz): TAK  (-0.0116 wobec -0.0116)
+H993x (mapa scisla, <= 0,002 MHz): TAK  (H0 -0.00003, H1 +0.00004 MHz)
+H993n (N x 2, h / 2 <= 0,001 MHz): TAK
+skladniki (przyrost wobec ZTX0) [MHz]: F = 0 / F = 1 / nieparzysta
+  K1 gamma z dtau    -0.2734 / +0.2734 / +0.2734
+  K2 Sigma(s)        -0.2734 / +0.2734 / +0.2734
+  K3 S^{i0}          +0.1840 / -0.1841 / -0.1840
+  razem              -0.3628 / +0.3628 / +0.3628
+  suma skladnikow nieparzysta +0.3628 (razem +0.3628)
+o-Ps / p-Ps: nie dotyczy (brak jednocialowej granicy Diraca, 866b).

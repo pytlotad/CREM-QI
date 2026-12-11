@@ -12676,6 +12676,20 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Brakujący człon precesji Thomasa znaleziony (audyt 993)
+
+Spin elektronu poruszającego się po orbicie można przypisać do różnych „środków” cząstki; fizyka nie powinna od tego wyboru zależeć.
+Silnik ma dwie takie postacie. Jedna (L_T) po trzech poprawkach zgadzała się z klasyczną granicą równania Diraca, druga (Tulczyjewa)
+zostawiała odchyłkę −0,09 MHz w tempie obrotu orbity wodoru, czyli około 6 niepewności pomiaru struktury subtelnej 2P.
+
+Rachunek pokazał przyczynę: w postaci Tulczyjewa silnik zachowuje tylko pierwszy wyraz tzw. pędu ukrytego spinu. Pełne wyrażenie
+z równań Mathissona–Papapetrou ma jeszcze trzy człony rzędu v²/c². Z nimi odchyłka znika (−0,0001 MHz), a odchylenie od Diraca w obu
+stanach spinowych wodoru (F = 0 i F = 1) spada poniżej niepewności pomiaru — bez żadnej dodatkowej poprawki. Czynnik Thomasa γ/(γ+1),
+który w drugiej postaci trzeba było dopisać, tu wychodzi sam.
+
+Liczby produkcyjne się nie zmieniają (struktura 2P liczona jest z energii Sommerfelda). Czy przenieść pełną postać do ścieżki
+pomiarowej, zdecyduje autor.
+
 #### Powrót do silnika: co w nim jeszcze jest otwarte (audyt 992)
 
 Po zamknięciu drogi pola lokalnego przejrzeliśmy, co zostało do zrobienia w samym silniku. Od audytu 867 jego kod się nie zmieniał.

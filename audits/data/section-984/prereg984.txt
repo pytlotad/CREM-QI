@@ -1,0 +1,47 @@
+AUDYT 984 -- L7: CZESC RADIALNA KOPII -- FALA STOJACA cos(S - pi/4) Z DZIALANIA RADIALNEGO OD PERYCENTRUM (RADRAD), Z FAZA l theta I SREDNIA PO PRECESJI
+(program local984.cpp = ../section-982/local982.cpp + RADRAD; wodor F=0 / F=1, Ps p-Ps / o-Ps, 2p i 2s; tylko pomiar; SILNIK NIETKNIETY).
+PREREG 2026-12-11 02:10 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 983) i decyzja autora (pytanie):
+  "cos(S - pi/4), WKB".
+JUZ PRZED PREREGIEM (ujawnione):
+  - tau 2p wodoru w szesciu konstrukcjach kopii (ta sama dynamika): 0,94 (979, faza dzialania), 0,87 / 2,27 (982), 0,60 (981, faza katowa), 0,35
+    (983, faza katowa + RADSYM 2; |d12| 1,69 x QM; 2s / 2p 1e-8).  Kopia nie ma czesci radialnej.
+  - Zegar radialny modelu phr (RCLK 1) zawiera poprawke RCOR (923), wiec nie jest czystym dzialaniem radialnym -- uzyty bedzie osobny licznik.
+KONSTRUKCJA.  local984 = local982 + RADRAD (domyslnie 0: jak local982, bajtowo).  RADRAD 1: licznik S_acc += dt max(0, (p_rel . n)(v_rel . n)) w chwili
+  zapisu (p_rel = (M1 p2 - M2 p1) / MT, n = r / |r|); perycentrum (r' z - na +): S0 = S_acc; apocentrum (r' z + na -): S_h = S_acc - S0; S(r) =
+  S_acc - S0 na odcinku wychodzacym, 2 S_h - (S_acc - S0) na wracajacym; amplituda zapisu kopii x cos(S - pi/4) (przed pierwszym perycentrum 1).
+  Przy J_r = n_r + 1/2: n_r wezlow (1s, 2p: 0; 2s: 1).  Razem z RADANG 1 i RADSYM 2 (983): kopia ~ f(r) e^{i l theta}.
+BIEGI (12).  Faza 1 (4): linie 1s 981 (RADANG 1, RADW 1, RADWC = W, RADSUB 2, TEND 8000, RADOUTS 4000, 8000) + RADRAD 1, 4 kanaly.  Faza 2 (8): linie
+  faza 2 983 (2p i 2s, RADANG 1, RADSYM 2) + RADRAD 1, zarodki z fazy 1.  xargs -P 4; ~15 min.
+ANALIZA (jak ana983).
+REGULY (kazdy kanal osobno).
+ H984b  RADRAD 0 bajtowo jak local982 (test przed biegami).  Przewidywanie: TAK.
+ H984v  M(2s) / M(2p) <= 0,05.  Przewidywanie: TAK (z symetrii).
+ H984t (GLOWNA T)  tau 2p wodoru (F=0, F=1) w [0,9; 1,1] x 1,600 ns (pomiar: Bickel i Goodman, Phys. Rev. 148, 1 (1966)).  Przewidywanie: niepewne.
+ H984s  M(Ps) / M(wodor), 2p, w [3,8; 4,2].  Przewidywanie: TAK.
+ H984c  M(F=1) / M(F=0), M(o-Ps) / M(p-Ps), 2p, w [0,95; 1,05].  Przewidywanie: TAK.
+ Raport bez reguly: |d12| wobec 0,745 (QM); M(2p) / M(983); Ps tau 2P wobec 3,19 ns (QM, brak pomiaru); kontrola liczby wezlow radialnych zrzutow
+  (profil radialny sredniej katowej 1s i 2s po biegu).
+DECYZJA.  t TAK -> konstrukcja f(r) e^{i l theta} z WKB daje tau 2p do 10 % i regule Delta l (symetria jawna) jedna regula dla wszystkich stanow:
+  bramki (ii) i (v) przy tej konstrukcji; L7 do zamkniecia.  t NIE -> tau nadal zalezy od konstrukcji; zamkniecie L7 z (ii) / (v) warunkowymi --
+  do autora.
+LIMITS.  Tylko pomiar; amplituda zapisu poza faktorem cos -- waga zapisu jak dotad (dlugosc luku x jadro), nie 1 / sqrt(p_r) WKB; S liczone Eulerem
+  w chwilach zapisu; symetria jawna (982); C 137, q 10, k 1.
+UJAWNIENIE.  local984.cpp, runs/jobs984.py, runs/all.sh, ana984.py pisane po tym preregu; drzewo f561815d.
+
+UZUPELNIENIE 1 (2026-12-11 02:30, po biegach i analizie).
+CZASY.  Budowa 02:16:03; faza 1 (4) do 02:22:57, faza 2 (8) do 02:29:34 (14 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 02:08).  ana984 02:30.
+ODSTEPSTWA.  (1) local984.cpp, runs/jobs984.py, runs/all.sh, ana984.py pisane po preregu.  (2) Konflikt nazwy zmiennej (peri) poprawiony przed testami
+  (peri984).  (3) Testy przed biegami (wodor F=0): RADRAD 0 bajtowo jak local982 (wyjscie i zrzut); RADRAD 1 -- dynamika bajtowo; S_h 1s / 2p / 2s =
+  1,568 / 1,570 / 4,670 (pi J_r: pi/2, pi/2, 3 pi/2); zmiany znaku profilu radialnego (harmonika l) 0 / 0 / 1 = n_r.  W biegach S_h 1,567 - 1,571
+  (1s, 2p), 4,705 - 4,708 (2s); l_u 2p 1, 2s 0 z rzutem (wszystkie biegi).
+WERDYKTY (kazdy kanal osobno).
+  H984b  TAK.
+  H984v  TAK: M(2s) / M(2p) = 2,3e-9 (wodor), 6,4e-10 (Ps) -- z symetrii.
+  H984t (GLOWNA T)  NIE: tau 2p wodoru 0,552 ns = 0,345 x 1,600 ns (F=0 = F=1); |d12| 1,269 = 1,70 x 0,745 (QM).
+  H984s  TAK: Ps / wodor 4,015 / 4,015.
+  H984c  TAK: F=1 / F=0 1,0000; o-Ps / p-Ps 0,9999.
+RAPORT.  M(2p) / M(983) = 1,012 - 1,013 (wszystkie kanaly) -- fala radialna prawie nie zmienia elementu 2p -> 1s.  Ps tau 2P 1,099 ns = 0,344 x 3,19 (QM).
+POST HOC (rachunek).  Dla stanow bez wezlow (1s, 2p: J_r = 1/2) S przebiega 0 .. pi/2, wiec cos(S - pi/4) zmienia sie tylko od 0,71 do 1 -- prawie
+  staly czynnik; element 2p -> 1s nie zalezy od fali radialnej.  Nadwyzka |d12| 1,70 x QM pochodzi z profilu amplitudy kopii (waga zapisu = dlugosc
+  luku x jadro W = 2 a0, WKB 1 / sqrt(p_r) nieobecne), nie z fazy.  tau 2p w siedmiu konstrukcjach kopii przy tej samej dynamice: 0,34 - 2,27 x pomiar.
+DECYZJA (wg preregu).  t NIE -> tau nadal zalezy od konstrukcji kopii; zamkniecie L7 z (ii) / (v) warunkowymi -- do autora.

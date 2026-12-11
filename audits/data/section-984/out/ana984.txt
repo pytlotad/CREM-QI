@@ -1,0 +1,27 @@
+=== H984b: RADRAD 0 bajtowo jak local982 (test przed biegami) -- UZUPELNIENIE ===
+=== pomiar: <|d12|^2>_k po zrzutach (t = 4000, 8000) ===
+  F0  2p: 1.609497 1.609821 | M 1.609659 | M_k1 / M_k0 1.0002 | rozrzut po katach 0.008 | w / (E2 - E1) 1.00000
+  F0  2s: 0.000000 0.000000 | M 0.000000 | M_k1 / M_k0 0.9987 | rozrzut po katach 0.867 | w / (E2 - E1) 1.00300
+  F1  2p: 1.609498 1.609821 | M 1.609659 | M_k1 / M_k0 1.0002 | rozrzut po katach 0.008 | w / (E2 - E1) 1.00000
+  F1  2s: 0.000000 0.000000 | M 0.000000 | M_k1 / M_k0 0.9987 | rozrzut po katach 0.867 | w / (E2 - E1) 1.00300
+  pPs 2p: 6.463091 6.462894 | M 6.462993 | M_k1 / M_k0 1.0000 | rozrzut po katach 0.004 | w / (E2 - E1) 1.00000
+  pPs 2s: 0.000000 0.000000 | M 0.000000 | M_k1 / M_k0 1.0235 | rozrzut po katach 1.171 | w / (E2 - E1) 0.99950
+  oPs 2p: 6.463086 6.462099 | M 6.462593 | M_k1 / M_k0 0.9998 | rozrzut po katach 0.004 | w / (E2 - E1) 1.00000
+  oPs 2s: 0.000000 0.000000 | M 0.000000 | M_k1 / M_k0 1.0231 | rozrzut po katach 1.171 | w / (E2 - E1) 0.99950
+=== H984v: M(2s) / M(2p) <= 0,05 ===
+  F0 0.0000, F1 0.0000, pPs 0.0000, oPs 0.0000
+H984v: F0 T, F1 T, pPs T, oPs T -> TAK
+=== H984t (GLOWNA T): tau 2p wodoru w [0,9; 1,1] x 1,600 ns ===
+  F0 0.5517 ns = 0.3448 x, F1 0.5517 ns = 0.3448 x
+H984t (GLOWNA T): F0 N, F1 N -> NIE
+=== H984s: Ps / wodor (2p) w [3,8; 4,2] ===
+  pPs/F0 4.0151, oPs/F1 4.0149
+H984s: pPs/F0 T, oPs/F1 T -> TAK
+=== H984c: F1 / F0, oPs / pPs (2p) w [0,95; 1,05] ===
+  F1/F0 1.0000, oPs/pPs 0.9999
+H984c: F1/F0 T, oPs/pPs T -> TAK
+=== RAPORT ===
+  F0 : M(2s) / M(2p) 2.291e-09 | 2p |d12| 1.2687 (/ 1 / 0,745 = 1.7032) | tau 2p 0.5517 ns = 0.3448 x 1.6 | M(2p) / M(983) 1.0126 | 2s |d12| 0.0001
+  F1 : M(2s) / M(2p) 2.291e-09 | 2p |d12| 1.2687 (/ 1 / 0,745 = 1.7032) | tau 2p 0.5517 ns = 0.3448 x 1.6 | M(2p) / M(983) 1.0126 | 2s |d12| 0.0001
+  pPs: M(2s) / M(2p) 6.355e-10 | 2p |d12| 2.5422 (/ 2 / 0,745 = 1.7064) | tau 2p 1.0986 ns = 0.3444 x 3.19 | M(2p) / M(983) 1.0121 | 2s |d12| 0.0001
+  oPs: M(2s) / M(2p) 6.354e-10 | 2p |d12| 2.5422 (/ 2 / 0,745 = 1.7064) | tau 2p 1.0993 ns = 0.3446 x 3.19 | M(2p) / M(983) 1.0122 | 2s |d12| 0.0001

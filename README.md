@@ -12676,6 +12676,16 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Fala radialna w kopii: węzły poprawne, czas życia bez zmian (audyt 984)
+
+Dodaliśmy do kopii brakującą część radialną. Amplituda zapisu jest teraz mnożona przez falę stojącą cos(S − π/4), gdzie S to działanie radialne mierzone od najbliższego punktu orbity (przybliżenie WKB). Sprawdzenie: stany mają dokładnie tyle węzłów radialnych co w QM (1s i 2p żadnego, 2s jeden).
+
+- **Przejście 2p → 1s prawie się nie zmienia** (o 1,2 %). Czas życia 2p wodoru wynosi 0,552 ns, czyli 0,345 zmierzonych 1,600 ns. Pozytonium tak samo.
+- **Powód jest prosty:** 1s i 2p nie mają węzłów, więc fala radialna to dla nich prawie stały czynnik.
+- **Element dipolowy jest 1,7 raza za duży**, a przyczyna leży w samym kształcie amplitudy kopii: w tym, ile „śladu” zostawia każdy kawałek orbity, i w szerokości rozmycia (2 a₀), a nie w fazie.
+
+Wniosek: w siedmiu rozsądnych konstrukcjach kopii przy tej samej dynamice czas życia 2p wychodzi od 0,34 do 2,27 pomiaru. Tor promieniowania działa jakościowo (częstość, skalowanie, zejście, bilans, z jawną symetrią także reguła Δl), ale ilościowy czas życia zależy od tego, jak zbudujemy kopię stanu. To pytanie należy już do budowy samych stanów.
+
 #### Czas życia 2p zależy od konstrukcji kopii — zgodność z audytu 979 nie jest jeszcze przewidywaniem (audyt 983)
 
 Sprawdziliśmy konstrukcję, która traktuje wszystkie stany jednakowo: faza kopii niesie część kątową l·θ, a kształt każdego stanu jest uśredniony po obrotach orbity, jak przy długiej pamięci pola.

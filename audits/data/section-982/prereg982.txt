@@ -1,0 +1,62 @@
+AUDYT 982 -- L7 BRAMKA (v): SYMETRIA STANU s PRZEZ SREDNIA PO FAZACH PRECESJI (RADSYM) -- KOPIA Z FAZA DZIALANIA (979), REGULA Delta l I tau 2p
+(program local982.cpp = ../section-981/local981.cpp + RADSYM; wodor F=0 / F=1, Ps p-Ps / o-Ps, 2p i 2s; tylko pomiar; SILNIK NIETKNIETY).
+PREREG 2026-12-11 01:30 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 981: symetria stanu s przez srednia po
+  fazach precesji -- kopia s i zarodek 1s jako spojna suma po obrotach orbity, przy fazie dzialania).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 979 (RADW 1, faza dzialania, RADWC = W, RADSUB 2; zarodki 978): M(2p) wodor 0,5909, Ps 2,377; tau 2p 1,502 ns = 0,94 x 1,600 ns; 978: 2s / 2p 2,34.
+  - 981 (faza katowa): 2s / 2p 2,41; harmoniki: 1s m 0 88 %, 2s m 0 40 % (m +/-1 po 19 %) -- stan s to elipsa bez precesji w czasie pamieci pola
+    (precesja ~5e5 j.a., 1 / GAM 1e3).
+  - Rachunek: elipsa precesujaca o alpha, zapisywana spojnie, daje kopie ~ sum_alpha e^{i l alpha} R_alpha F_0 = rzut na harmonike m = l; dla
+    stanu s (l 0) waga 1 -- symetryczna srednia po obrotach.  Dipol miedzy dwiema kopiami m 0 znika z symetrii (2s -> 1s wzbronione z konstrukcji
+    sredniej); nietrywialne sa: tau 2p z symetrycznym zarodkiem 1s i wielkosc reszty numerycznej 2s (siatka, rotacja najblizszym wezlem).
+KONSTRUKCJA.  local982 = local981 + RADSYM (domyslnie 0: jak local981, bajtowo).  P_l F(x) = (1 / NA) sum_a e^{i l alpha_a} F(R_{-alpha_a} x),
+  NA = 72 (co 5 stopni), F(R x) najblizszym wezlem siatki kopii.  RADSYM 1: kazdy zarodek -> P_0 (stan s); kopia gorna w odczycie dipola (RD) -> P_0,
+  gdy l_u = nint(|L| - 1/2) = 0 (2s), bez zmian gdy l_u != 0 (2p).  RADSYM 2: jak 1, a kopia gorna z l_u != 0 -> P_{l_u}, l_u ze znakiem L.
+  Zapis kopii bez zmian (RADW 1, faza dzialania); zmienia sie tylko odczyt dipola i zarodek.
+BIEGI (12, tylko faza 2; zarodki = zrzuty 1s z archiwum 978, q100s2_S_<kanal>.0, .1).  Linie 2p 978 (q 1, RADSUB 2, TSEED 1000, TEND 2600, 2 zrzuty x
+  8 katow x +/-, RADS0S 0,01) i 2s (linie L: F=0 z 970 / 978; F=1, Ps z linii P: E0 0,9682458366, KAPPA x 4, jak w 981): RADSYM 1 dla 2p i 2s w
+  4 kanalach (8); RADSYM 2 dla 2p w 4 kanalach (4).  xargs -P 4; ~15 min.
+ANALIZA (jak ana981: czyste dudnienie).  M = srednia po 2 zrzutach i 8 katach (katy po symetryzacji zarodka rownowazne).
+REGULY (kazdy kanal osobno; RADSYM 1).
+ H982b  RADSYM 0 bajtowo jak local981 (test przed biegami).  Przewidywanie: TAK.
+ H982v (GLOWNA V, bramka (v))  M(2s) / M(2p) <= 0,05.  Przewidywanie: TAK (z konstrukcji; mierzona reszta numeryczna).
+ H982t  tau 2p wodoru (F=0, F=1) w [0,9; 1,1] x 1,600 ns (pomiar: Bickel i Goodman, Phys. Rev. 148, 1 (1966)).  Przewidywanie: niepewne.
+ H982s  M(Ps) / M(wodor), 2p, w [3,8; 4,2].  Przewidywanie: TAK.
+ H982c  M(F=1) / M(F=0), M(o-Ps) / M(p-Ps), 2p, w [0,95; 1,05].  Przewidywanie: TAK.
+ Raport bez reguly: RADSYM 2 (2p rzutowane na l 1): tau 2p i M / M(RADSYM 1); M(2p) / M(979); |d12| wobec 0,745 (QM); Ps wobec 3,19 ns (QM).
+DECYZJA.  v, t TAK -> regula Delta l (z symetria stanu s jako srednia po precesji) i tau 2p do 10 % razem: bramka (v) zamknieta przy tej konstrukcji
+  (symetria wprowadzona srednia, nie z dynamiki -- jawnie).  v TAK, t NIE -> symetryczny zarodek zmienia tau -- do autora.  v NIE -> reszta
+  numeryczna (siatka / rotacja) -- poprawic rotacje.
+LIMITS.  Tylko pomiar; symetria jako srednia (precesja w modelu ~500 x wolniejsza niz pamiec pola -- nie z dynamiki); rotacja najblizszym wezlem;
+  2s F=1 / Ps z linii zbudowanych; C 137, q 10, k 1.
+UJAWNIENIE.  local982.cpp, runs/jobs982.py, runs/all.sh, ana982.py pisane po tym preregu; drzewo dd19a72c.
+
+DOPISEK (2026-12-11 01:35, przed kodem, skryptami i biegami).  Po zapisaniu preregu (01:30) autor zmienil zdanie ("zrobmy najpierw 2": pamiec pola
+  dluzsza niz okres precesji wprost z dynamiki); prereg wycofany (przeniesiony poza repozytorium), wykonano probe wykonalnosci bez kopii
+  (local981, RAD 0, linie 970 L (2s) TEND 4000 i S (1s) TEND 2000, wodor F=0): C 137 -- J 1,998 (2s) / 0,9994 (1s), precesja 6,1e-4 / 6,6e-4
+  rad na obieg (okres precesji 2s ~5e5 j.a.); C 20 -- J 1,495 / 0,927 (blokady L1 tracone), precesja 3,2e-2; C 10 -- J 0,900 / 0,732, precesja
+  0,13.  Wniosek: mniejsze C psuje blokady, zanim precesja dorowna pamieci pola; przy C 137 potrzebna pamiec ~1e6 j.a. (biegi ~40 h).  Autor
+  (pytanie): "Wrocic do kandydata 1" -- prereg przywrocony bez zmian tresci; reguly i konstrukcja jak wyzej.
+
+UZUPELNIENIE 1 (2026-12-11 01:55, po biegach i analizie).
+CZASY.  Budowa 01:43:23; 12 biegow do 01:52:29 (9 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 01:40).  ana982 01:55.
+ODSTEPSTWA.  (1) local982.cpp, runs/jobs982.py, runs/all.sh, ana982.py pisane po preregu i DOPISKU.  (2) Blok RADSYM przeniesiony za definicje
+  siatki kopii (blad kompilacji) -- przed biegami.  (3) Testy przed biegami (wodor F=0, 2p TEND 1100): RADSYM 0 bajtowo jak local981 (3201 wierszy
+  RD); RADSYM 1 -- dynamika bajtowo; l_u: 2p 1 (RADSYM 1 bez rzutu, RADSYM 2 z rzutem), 2s 0 (z rzutem).  (4) Dokladne M(2s) policzone po ana982
+  (wypisuje 6 miejsc): ponizej.
+WERDYKTY (kazdy kanal osobno; RADSYM 1).
+  H982b  TAK.
+  H982v (GLOWNA V)  TAK: M(2s) / M(2p) = 2,7e-8 (F=0, F=1), 1,2e-8 (p-Ps, o-Ps) -- 2s -> 1s zerowe do reszty numerycznej (z konstrukcji sredniej).
+  H982t  NIE: tau 2p wodoru 1,392 ns = 0,870 x 1,600 ns (F=0 = F=1); |d12| 0,799 = 1,07 x 0,745 (QM).
+  H982s  TAK: Ps / wodor 4,028 / 4,023.
+  H982c  TAK: F=1 / F=0 1,0000; o-Ps / p-Ps 0,9986.
+RAPORT.  Symetryczny zarodek 1s: M(2p) / M(978) = 1,079 - 1,081 (wszystkie kanaly); rozrzut po katach 0,6 - 0,8 % (katy rownowazne po symetryzacji).
+  Ps tau 2P 2,764 / 2,769 ns = 0,866 / 0,868 x 3,19 (QM).  RADSYM 2 (2p rzutowane na l 1): M / M(RADSYM 1) = 0,383 - 0,384, tau 2p wodoru 3,626 ns =
+  2,27 x 1,600 ns; Ps 2,27 x QM.  Zrzuty 4000 / 8000: do 1,1 % (wodor), 3,4 % (Ps).
+POST HOC.  (1) Regula Delta l wychodzi z konstrukcji: srednia po obrotach daje stanom s m 0, a dipol m 0 -> m 0 znika z symetrii; liczba 2,7e-8 to
+  tylko reszta rotacji na siatce.  (2) Sredniowanie po precesji z tego samego rachunku obejmuje tez 2p (precesuje tak samo); konsekwentnie (RADSYM 2)
+  daje tau 2,27 x pomiar, bo kopia z faza dzialania ma w 2p harmonike m ~ n = 2, a m = l = 1 niesie tylko 38 % elementu.  Spojna konstrukcja
+  (harmonika fazy m = l, 981, plus srednia po precesji dla wszystkich stanow) nie byla mierzona.  (3) tau 2p zalezy od traktowania zarodka
+  (0,94 bez symetrii, 0,87 z symetrycznym 1s) -- na granicy bramki (ii).
+DECYZJA (wg preregu).  v TAK, t NIE -> symetryczny zarodek zmienia tau (0,87 x) -- do autora; regula Delta l przy tej konstrukcji z symetrii sredniej,
+  nie z dynamiki (jawnie); spojnosc z 2p (RADSYM 2: 2,27 x) wymaga jednej konstrukcji dla wszystkich stanow.

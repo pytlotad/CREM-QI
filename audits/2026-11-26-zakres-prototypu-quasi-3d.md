@@ -186,3 +186,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 979 | wynik q = 1 odporny na siatkę i obcięcie (≤ 8·10⁻⁴): τ 2p wodoru 0,94 × pomiar — bramka L7 (ii) zamknięta |
 | (pole lokalne) | 980 | zejście dynamiczne 2p → 1s z poprawioną kopią: τ 2p wodoru 1,045 × pomiar; czynnik dynamiki zejścia 1,1 |
 | (pole lokalne) | 981 | faza kątowa kopii nie daje Δl: stan s (elipsa bez precesji w czasie pamięci) nie jest symetryczny kątowo; τ 2p zależy od fazy kopii |
+| (pole lokalne) | 982 | symetria stanu s jako średnia po precesji: 2s → 1s znika (z konstrukcji), τ 2p 0,87 × pomiar; uśrednienie 2p przy fazie działania: 2,27 × |

@@ -1,0 +1,11 @@
+AUDYT 982 -- PROVENANCE (L7 BRAMKA (v): SYMETRIA STANU s PRZEZ SREDNIA PO FAZACH PRECESJI (RADSYM))
+Drzewo bazowe: dd19a72c (audyt 981).  Silnik nietkniety.
+Program: local982.cpp = ../section-981/local981.cpp + RADSYM (rzut P_l kopii na harmonike katowa, 72 obroty, najblizszy wezel; zarodek -> P_0; kopia gorna
+  w odczycie dipola -> P_0 dla l_u 0, przy RADSYM 2 takze P_{l_u}); RADSYM 0 bajtowo jak local981; RADSYM 1: dynamika bajtowo (testy przed biegami).
+  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Zarodki: zrzuty 1s z ../section-978/runs/runs978.tar.xz (q100s2_S_<kanal>.0, .1), kopiowane do out/runs przez runs/all.sh.
+Biegi: runs/jobs982.py (linie faza 2 978 q100s2: RADW 1, RADWC = W, RADSUB 2, TSEED 1000, TEND 2600; Y: RADSYM 1 dla 2p i 2s w 4 kanalach; Z: RADSYM 2
+  dla 2p; linie 2s F=1 / Ps z linii 2p: E0 0,9682458366, KAPPA x 4).  runs/all.sh -> out/runs982.log; wyniki w runs/runs982.tar.xz.
+Proba wykonalnosci kandydata 2 (C 137 / 20 / 10, bez kopii): opis w DOPISKU preregu; pliki proby nie zachowane.
+Pliki: prereg982.txt (2026-12-11 01:30, DOPISEK przed kodem, UZUPELNIENIE 1 po biegach), ana982.py -> out/ana982.txt.
+Pomiary: Bickel i Goodman, Phys. Rev. 148, 1 (1966) (tau 2p wodoru 1,600 ns).

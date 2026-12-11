@@ -12676,6 +12676,21 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Reguła Δl z symetrii stanu s — ale jeszcze nie z jednej spójnej konstrukcji (audyt 982)
+
+Stan s w modelu to jedna elipsa. Gdyby jej oś obracała się (precesja) wiele razy w czasie pamięci pola, kopia rozmyłaby się w symetryczny pierścień, jak kwantowy stan l = 0. Najpierw sprawdziliśmy, czy da się to uzyskać wprost z dynamiki:
+
+- **Przy mniejszej prędkości światła w modelu** (C = 20 i 10) precesja przyspiesza, ale orbity tracą swoje poziomy, zanim precesja zdąży zadziałać.
+- **Przy C = 137** jeden obrót osi 2s trwa około 500 razy dłużej niż pamięć pola, więc pojedynczy bieg trwałby dziesiątki godzin.
+
+Dlatego wprowadziliśmy symetrię jawnie, jako średnią kopii po obrotach. To ten stan, który dałaby długa pamięć.
+
+- **Przejście 2s → 1s znika** (stosunek do 2p rzędu 10⁻⁸). Reguła Δl wychodzi, ale z symetrii wprowadzonej z zewnątrz, nie z ruchu.
+- **Czas życia 2p wodoru wynosi 1,392 ns**, czyli 0,87 zmierzonych 1,600 ns, tuż poza granicą 10 %.
+- **Spójności brak.** Ten sam rachunek precesji dotyczy też 2p. Gdy uśrednimy 2p tak samo, czas życia skacze do 2,27 pomiaru, bo kopia z fazą działania ma w 2p niewłaściwą harmonikę kątową.
+
+Wniosek: regułę wyboru da się uzyskać symetrią stanu s, ale nie mamy jeszcze jednej konstrukcji kopii, która dawałaby naraz regułę Δl i właściwy czas życia 2p. Kandydatem jest połączenie fazy kątowej z audytu 981 ze średnią po precesji dla wszystkich stanów.
+
 #### Reguła Δl nie wynika z samej fazy kopii (audyt 981)
 
 W przyrodzie przejście 2s → 1s z jednym fotonem jest wzbronione, bo oba stany mają l = 0. W modelu dotąd było dozwolone. Rachunek pokazał powód: kopia pola nawijała fazę pełnego działania orbity, więc jej kątowa „harmonika” odpowiadała n (1s: 1, 2s i 2p: 2), a nie l.

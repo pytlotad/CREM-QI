@@ -12676,6 +12676,20 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Ślepe potwierdzenie wychwytu z fali (audyt 1007)
+
+Powtórzyliśmy rachunek z audytu 1006 na nowych punktach (orbity do n = 6, energie 0,41 eV, 4,1 eV i 41 eV), z poprawionym wzorem
+kontrolnym i regułami zapisanymi z góry.
+
+- Kontrola zgadza się do 0,3 %, a łączny wychwyt z fali — do 1–4 % wartości dokładnej.
+- W 55 z 63 kanałów (orbita i jej kształt) fala trafia do 8 %. Nie trafia w 8 kanałach o najwyższym momencie pędu przy wyższych
+  energiach — tam wychwyt jest tysiące do setek milionów razy rzadszy niż łącznie i razem daje najwyżej 0,2 % sumy. Główna reguła
+  („do 10 % w każdym kanale”) przez to nie przeszła.
+- Obecna reguła silnika daje łączny wychwyt o 11–25 % za mały, a w drobnych kanałach myli się nawet o kilka rzędów.
+
+Pierwszy bieg zatrzymał się na błędzie w opisie wydruku (zabrakło liter g, h dla wyższych kształtów orbit); liczby się nie zmieniły.
+Wodór i pozytonium dają te same proporcje; spin nie gra roli.
+
 #### Wychwyt elektronu na orbitę z tej samej fali (audyt 1006)
 
 Eksperyment 5 liczy, z jaką szansą przelatująca para zostanie złapana na orbitę i na którą. Robi to dziś regułą klasyczną (audyt 579).

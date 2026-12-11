@@ -1,0 +1,34 @@
+AUDYT 1007 -- SLEPE POTWIERDZENIE 1006: WYCHWYT RADIACYJNY Z FAL EBK NA NOWEJ SIATCE (n <= 6, K/B = 0,03 / 0,3 / 3), Z POPRAWNYM WZOREM
+KONTROLNYM 1s; PROTOTYP OFFLINE, SILNIK BEZ ZMIAN.
+PREREG 2026-12-11 16:19 (przed kodem i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1006).
+JUZ PRZED PREREGIEM.  1006 (n <= 4, K/B = 0,01 / 0,1 / 1): EBK 0,941 - 1,017 w 30 / 30, suma 0,966 - 0,992; fala dokladna / poprawny wzor
+  1s 1,0002 - 1,0033 (systematyczne ~0,3 % normowania Numerova); regula 579 suma 0,81 - 0,87.  Ponizszej siatki nie liczono.
+KOD (p1007.py).  p1006.py z zmianami: kanaly n <= 6 (21), fala kontinuum l <= 6, siatka zwiazana r w (0, 3*36 + 60], K/B jak nizej;
+  wzor kontrolny sigma_PI(1s) = (2^9 pi^2 alpha / 3) (I/omega)^4 exp(-4 arctan(e)/e) / (1 - exp(-2 pi / e)), e = sqrt(omega/I - 1)
+  (j.a., a0^2; w progu 0,2251 a0^2 = 6,30e-18 cm^2).  Regula silnika 579 w raporcie.
+REGULY.
+ H1007q  Fala dokladna = wzor kontrolny 1s do 5e-3 w 3 / 3 K.  Przewidywanie: TAK.
+ H1007w (GLOWNA)  Fale EBK: |sigma_EBK(nl) / sigma_exact(nl) - 1| <= 0,10 w 63 / 63 (21 kanalow x 3 K).  Przewidywanie: TAK (ryzyko:
+        wysokie l przy K/B = 3; w 1006 przy K = B 4d 0,941).
+ H1007t  Suma n <= 6: |EBK / exact - 1| <= 0,05 w 3 / 3.  Przewidywanie: TAK.
+ DECYZJA  wszystkie TAK -> wynik 1006 potwierdzony; Lambda eksperymentu 5 z fali EBK (zmiana produkcji, przelacznik wg 848) -- do autora.
+        H1007w NIE -> raport kanalow, w ktorych fala EBK zawodzi.  H1007q NIE -> bez interpretacji.
+RAPORT.  sigma_exact, EBK / exact, 579 / exact na kanal i suma; omega w eV, MHz, nm.  Wodor i Ps te same stosunki; F = 0 / F = 1, p-Ps / o-Ps
+  jednakowo (spin nie wchodzi do E1).
+LIMITS.  Nierelatywistycznie, dipol, n <= 6 (wychwyt do n > 6 pominiety -- ten sam zakres dla wszystkich regul).
+UJAWNIENIE.  Drzewo 2fb7a79a; silnik bez zmian.
+UZUPELNIENIE 1 (2026-12-11 16:21, po biegach; wynik out/p1007.txt (bieg 2), out/p1007_bieg1.txt (bieg 1)).
+CZASY.  p1007.py 16:19 (po preregu); bieg 1 przerwany na wydruku; bieg 2 29 s.
+ODSTEPSTWA.  Bieg 1 przerwany przy n = 5 bledem etykiety wydruku ('spdf'[l] bez g, h) przed wyliczeniem werdyktow; poprawka tylko w
+  etykiecie ('spdfgh'); liczby biegu 1 do 5f bajt w bajt jak w biegu 2.
+WERDYKTY.
+ H1007q TAK: fala dokladna / wzor 1s 1,003335 / 1,002519 / 1,003283.
+ H1007w NIE (GLOWNA): 55 / 63.  Odpadaja: K/B = 0,3 -- 6h 0,670; K/B = 3 -- 4f 0,572, 5p 0,831, 5f 0,735, 5g 3,25, 6f 1,62, 6g 1,36,
+       6h 896.  Pozostale 55 kanalow 0,918 - 0,996.
+ H1007t TAK: suma n <= 6 EBK / exact 0,9867 / 0,9739 / 0,9630.
+ DECYZJA wg preregu: raport kanalow, w ktorych fala EBK zawodzi -- wysokie l (l blisko n - 1, l' = l +- 1) przy K >= 0,3 B; ich udzial
+       w sumie wychwytu: 2,5e-6 (K/B = 0,3), 2,0e-3 (K/B = 3; glownie 5p 1,6e-9 z 7,8e-7 a0^2).
+RAPORT.  Regula silnika 579: suma 0,886 / 0,864 / 0,748; kanaly 0,69 - 12428 (wysokie l przy duzym K).  Wodor i Ps te same stosunki;
+  F = 0 / F = 1, p-Ps / o-Ps jednakowo.
+POST HOC.  Kanaly, w ktorych EBK zawodzi, maja przekroje 1e-3 - 1e-8 sumy -- element macierzowy jest tam mala reszta znoszenia sie fal,
+  czula na faze; dokladnosc samego odniesienia dla tak malych elementow nie byla tu sprawdzana.

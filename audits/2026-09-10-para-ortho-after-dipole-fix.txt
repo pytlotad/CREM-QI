@@ -14924,3 +14924,8 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1006b. RAPORT.  Regula silnika 579: suma 0,872 / 0,870 / 0,808, kanaly 0,755 - 20,4; wodor i Ps te same stosunki; spin nie wchodzi.
 1006c. POST HOC.  Poprawny wzor: fala dokladna 1,0002 / 1,0026 / 1,0033 -- odniesienie poprawne do 0,34 %.
 1006d. DECYZJA.  Fala EBK jako Lambda eksperymentu 5 (zmiana produkcji) -- do autora; silnik bez zmian.
+1007. Slepe potwierdzenie 1006: wychwyt z fal EBK, n <= 6, K/B = 0,03 / 0,3 / 3, poprawny wzor 1s; prototyp offline p1007.py (data audits/data/section-1007/).
+1007a. WERDYKTY.  H1007q TAK (1,0025 - 1,0033), H1007w (GLOWNA) NIE (55 / 63; odpadaja wysokie l przy K >= 0,3 B: 6h, 4f, 5p, 5f, 5g, 6f, 6g), H1007t TAK (suma 0,987 / 0,974 / 0,963).
+1007b. RAPORT.  Kanaly odpadajace: 1e-3 - 1e-8 sumy, razem <= 0,2 %; regula 579 suma 0,886 / 0,864 / 0,748; wodor i Ps te same stosunki; bieg 1 przerwany bledem etykiety (ujawniony).
+1007c. POST HOC.  Dokladnosc odniesienia dla najmniejszych elementow nie sprawdzana.
+1007d. DECYZJA.  Fala EBK potwierdzona dla sumy i kanalow niosacych wychwyt; Lambda eksperymentu 5 z fali EBK (zmiana produkcji) -- do autora; silnik bez zmian.

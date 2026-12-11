@@ -12676,6 +12676,13 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Szum jednej z metod pomiaru zamknięty jako nieistotny (audyt 1012)
+
+Jedna z dwóch części pomiaru struktury poziomów pozytonium (ta z opóźnionymi polami) ma drobny szum numeryczny przy bardzo
+wydłużonych orbitach. Na liście otwartych spraw czekał on na wyjaśnienie. Sprawdziliśmy, czy w ogóle ma znaczenie: wynosi około
+0,0002 MHz, czyli kilka tysięcy razy mniej niż niepewność najdokładniejszego pomiaru tej linii (0,61 MHz) — osobno dla
+parapozytonium i ortopozytonium. Wątek zamknęliśmy bez szukania źródła szumu.
+
 #### Ostatnia reszta łańcucha Thomasa poniżej niepewności pomiaru (audyt 1011)
 
 Na liście otwartych spraw była „część parzysta” poprawki Thomasa w pomiarze struktury subtelnej wodoru, +0,063 MHz. Ta liczba

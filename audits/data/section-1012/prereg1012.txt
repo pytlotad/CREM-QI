@@ -1,0 +1,24 @@
+AUDYT 1012 -- SZUM TRYBU O W POZYTONIUM PRZY DUZYM MIMOSRODZIE (865): SPRAWDZENIE BRAMKI I FORMALNE ZAMKNIECIE (BEZ BIEGOW, KOD BEZ
+ZMIAN).
+PREREG 2026-12-11 17:20 (przed zestawieniem).  Polecenie autora: "Zrobmy 3" (kandydat 3 z 1011).
+JUZ PRZED PREREGIEM (liczby z archiwum 865, znane).  Prog szumu pomiaru p814 w trybie O (5 wezlow, waga Gaussa): o-Ps F = 154 Hz =
+  0,00015 MHz, p-Ps F = 194 Hz = 0,00019 MHz; na pojedynczym wezle u5a ~600 - 1500 Hz, u5e 2 - 13 Hz; zrodlo: skok pomiaru (dyskretny
+  wybor apsyd lub historii opoznionej), nie liniowa fizyka; wodor O = Z do ~1 Hz.  996 (po scislym pedzie ukrytym): zmiana R o-Ps
+  -10,7, p-Ps +10,7 Hz na u5e -- w szumie.  Niepewnosci pomiarowe: nu0 0,61 MHz (Gurung i in., PRL 125, 073002 (2020)), nu2 0,95 MHz
+  (Sheldon i in. 2023), 2P wodoru 0,015 MHz (Hagley, Pipkin 1994).
+REGULA.
+ H1012g  Prog szumu F < 1e-2 najmniejszej niepewnosci pomiarowej linii Ps n = 2 (nu0 0,61 MHz), osobno dla o-Ps i p-Ps, oraz
+        najwiekszy szum wezla (u5a, 1500 Hz) < 1e-2 tej niepewnosci.  Przewidywanie: TAK.
+ DECYZJA  TAK -> watek zamkniety wg zasady "bramka spelniona -> zamknac" (zrodlo szumu nie scigane); pozycja usunieta z listy otwartych
+        Model.md.  NIE -> raport.
+LIMITS.  Bez biegow; prog z 865 (jedno ziarno, krok 2048, jeden rodzaj zaburzenia), sprzed 997 -- 996 pokazal zmiane R w granicach
+  szumu na u5e.  Wodor F = 0 / F = 1: szum O ~1 Hz (864), nie dotyczy.
+UJAWNIENIE.  Drzewo ebc89030.
+UZUPELNIENIE 1 (2026-12-11 17:20, po zestawieniu; wynik out/out1012.txt).
+CZASY.  Prereg 17:20, zestawienie zaraz po nim, bez biegow.
+ODSTEPSTWA.  Brak.
+WERDYKTY.
+ H1012g TAK: o-Ps F/nu0 = 2,5e-4, p-Ps 3,2e-4, najwiekszy wezel 2,5e-3 (wszystkie < 1e-2).
+ DECYZJA: watek zamkniety; pozycja usunieta z listy otwartych.
+RAPORT.  o-Ps 0,00015 MHz = 6,4e-7 ueV, p-Ps 0,00019 MHz = 8,0e-7 ueV.
+POST HOC.  Brak.

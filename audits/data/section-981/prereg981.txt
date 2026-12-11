@@ -1,0 +1,53 @@
+AUDYT 981 -- L7 BRAMKA (v): KOPIA PROMIENIUJACA Z FAZA KATOWA l theta (l = L - 1/2, Langer; RADANG) -- REGULA Delta l I CZAS ZYCIA 2p
+(program local981.cpp = ../section-979/local979.cpp + RADANG; wodor F=0 / F=1, Ps p-Ps / o-Ps, 2p i 2s w kazdym kanale; tylko pomiar; SILNIK NIETKNIETY).
+PREREG 2026-12-11 01:08 (przed kodem, skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 980) i decyzja autora (pytanie):
+  "Faza katowa z l = L - 1/2".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 978 / 979 (kopia RADW 1: faza e^{i phi_w}, phi = dzialanie S3, 2 pi n na obieg; RADWC = W, RADSUB 2): M = |d12|^2 wodor 0,5909, Ps 2,377;
+    tau 2p wodoru 1,502 ns = 0,94 x 1,600 ns; 2s / 2p (wodor F=0) 2,34.  Rachunek (przed preregiem): faza pelnego dzialania daje kopii harmonike
+    katowa m ~ n (1s 1, 2s i 2p 2), wiec 2s -> 1s (2 -> 1) i 2p -> 1s (2 -> 1) sa rownie dozwolone.
+  - QM: czesc katowa e^{i m theta}, m <= l; czesc radialna rzeczywista (fala stojaca); dipol laczy m -> m +/- 1; 2s -> 1s (E1) wzbronione.
+KONSTRUKCJA.  local981 = local979 + RADANG (domyslnie 0: jak local979, bajtowo).  RADANG 1: faza zapisu kopii pc_w = l_w theta_w, theta_w = atan2
+  polozenia wzglednego w chwili zapisu, l_w = sgn(L) nint(|L| - 1/2), L = moment pedu ukladu w chwili zapisu (1s, 2s: l 0; 2p: l 1); zapis bez
+  czlonu E t i bez fazy radialnej (amplituda rzeczywista); odczyt bez zmian e^{-i E t}.  Jadro i siatka jak 979 (RADWC = W, RADSUB 2).
+BIEGI (12).  Faza 1 (4): linie 1s 978 (q 1, RADSUB 2, TEND 8000, RADOUTS 4000, 8000) + RADANG 1, 4 kanaly.  Faza 2 (8): 2p (linie P 978) i 2s
+  (linie L: wodor F=0 z 970; F=1, p-Ps, o-Ps zbudowane z linii P kanalu: E0 0,9682458366 i KAPPA x 4, jak roznia sie L i P w F=0), RADANG 1,
+  RADINS = 2 zrzuty kanalu, 8 katow x +/-, RADS0S 0,01, TSEED 1000, TEND 2600.  xargs -P 4; ~20 min.
+ANALIZA (jak ana978: czyste dudnienie).  M = srednia po 2 zrzutach i 8 katach.
+REGULY (kazdy kanal osobno).
+ H981b  RADANG 0 bajtowo jak local979 (test przed biegami).  Przewidywanie: TAK.
+ H981v (GLOWNA V, bramka (v))  M(2s) / M(2p) <= 0,05 w kazdym kanale.  Przewidywanie: TAK.
+ H981t  tau 2p wodoru (F=0, F=1) w [0,9; 1,1] x 1,600 ns (pomiar: Bickel i Goodman, Phys. Rev. 148, 1 (1966)).  Przewidywanie: niepewne.
+ H981s  M(Ps) / M(wodor) dla 2p w [3,8; 4,2] (p-Ps / F=0, o-Ps / F=1).  Przewidywanie: TAK.
+ H981c  M(F=1) / M(F=0) i M(o-Ps) / M(p-Ps) dla 2p w [0,95; 1,05].  Przewidywanie: TAK.
+ Raport bez reguly: |d12| 2p wobec 0,745 (QM); Ps tau 2P wobec 3,19 ns (QM, brak pomiaru); szczyt dudnienia wobec E2 - E1; zrzuty 4000 / 8000;
+  porownanie z 978 / 979 (faza pelnego dzialania).
+DECYZJA.  v, t TAK -> regula Delta l i czas zycia 2p z jednej kopii (faza katowa l theta): bramka (v) zamknieta, L7 do przegladu.  v TAK, t NIE ->
+  regula jest, ale czas zycia z ta kopia inny -- do autora (radialna czesc kopii).  v NIE -> kopia o fazie katowej nie daje Delta l (s nie
+  symetryczne katowo) -- do autora.
+LIMITS.  Tylko pomiar; 2s w F=1 / Ps z linii zbudowanych (nie z 970); 2 zrzuty; jedna wielkosc zarodka 0,01; C 137, q 10, k 1.
+UJAWNIENIE.  local981.cpp, runs/jobs981.py, runs/all.sh, ana981.py pisane po tym preregu; drzewo 33ee1c27.
+
+UZUPELNIENIE 1 (2026-12-11 01:26, po biegach i analizie).
+CZASY.  Budowa 01:12:42; faza 1 (4) do 01:19:51, faza 2 (8) do 01:24:28 (12 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 01:05).  ana981 01:26.
+ODSTEPSTWA.  (1) local981.cpp, runs/jobs981.py, runs/all.sh, ana981.py pisane po preregu.  (2) Testy przed biegami (wodor F=0): RADANG 0 bajtowo jak
+  local979 (wyjscie i zrzut 1s); RADANG 1 -- dynamika bajtowo.  Kontrola harmonik katowych zrzutow wokol srodka (po preregu, przed biegami; krotkie
+  biegi t 900 - 1000): 1s m 0 88 %, m +/-1 5,7 % kazda; 2p m 1 64 %; 2s m 0 40 %, m +/-1 19 % kazda -- ryzyko dla H981v ujawnione przed biegami,
+  reguly bez zmian.  (3) Linie 2s dla F=1, p-Ps, o-Ps zbudowane z linii 2p kanalu (E0, KAPPA x 4), jak w preregu.
+WERDYKTY (kazdy kanal osobno).
+  H981b  TAK.
+  H981v (GLOWNA V)  NIE: M(2s) / M(2p) = 2,410 (F=0), 2,410 (F=1), 2,467 (p-Ps), 2,468 (o-Ps) -- 2s -> 1s nadal dozwolone (978: 2,34).
+  H981t  NIE: tau 2p wodoru 0,962 ns = 0,601 x 1,600 ns (F=0 = F=1); |d12| 0,961 = 1,29 x 0,745 (QM).
+  H981s  TAK: Ps / wodor 4,018 / 4,017.
+  H981c  TAK: F=1 / F=0 1,0000; o-Ps / p-Ps 0,9995.
+RAPORT.  M(2p) / M(978) = 1,56 (wszystkie kanaly) -- faza katowa zwieksza element dipolowy 2p -> 1s o 25 % w |d12|.  Ps tau 2P 1,914 / 1,916 ns = 0,600 /
+  0,601 x 3,19 (QM).  2s: M 2,225 (wodor), 9,15 (Ps); szczyt 1,003 x (E2 - E1) (wodor), 0,9995 (Ps).  Zrzuty 4000 / 8000 zgodne do 3e-4; rozrzut po
+  katach 0,20 (2p), 0,15 (2s).
+POST HOC.  (1) Faza katowa ustawia harmonike fazy, ale nie symetrie amplitudy: stan s modelu to jedna elipsa (L 1/2, mimosrod 0,87 / 0,97) z ogniskiem
+  w srodku, ktorej amplituda ma silne skladowe m +/-1 -- a dipol 2s -> 1s pochodzi z nich.  Symetria katowa stanu s wymagalaby, by kopia zbierala
+  orbite w wielu fazach precesji apsyd: precesja Sommerfelda 2s ~ pi alpha^2 / L^2 ~ 7e-4 rad na obieg (okres ~5e5 j.a.), a pamiec pola 1 / GAM =
+  1000 j.a. -- kopia widzi elipse nieruchoma (rachunek).  (2) tau 2p zalezy od konstrukcji fazy kopii (0,94 x przy fazie dzialania, 0,60 x przy fazie
+  katowej) -- zgodnosc 0,94 z 979 nie jest jeszcze niezalezna od tej konstrukcji.
+DECYZJA (wg preregu).  v NIE -> kopia o fazie katowej nie daje Delta l, bo stan s nie jest symetryczny katowo (elipsa bez precesji w czasie pamieci);
+  t NIE -> czas zycia zalezy od fazy kopii.  Dalej -- do autora: symetria stanu s (pamiec pola dluzsza niz okres precesji albo srednia po fazach
+  precesji) albo zamkniecie L7 z (v) otwartym.

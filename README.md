@@ -12676,6 +12676,18 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Reguła Δl nie wynika z samej fazy kopii (audyt 981)
+
+W przyrodzie przejście 2s → 1s z jednym fotonem jest wzbronione, bo oba stany mają l = 0. W modelu dotąd było dozwolone. Rachunek pokazał powód: kopia pola nawijała fazę pełnego działania orbity, więc jej kątowa „harmonika” odpowiadała n (1s: 1, 2s i 2p: 2), a nie l.
+
+Zgodnie z decyzją autora zmieniliśmy zapis kopii: faza niesie tylko część kątową l·θ, z l = L − ½ (1s i 2s: l = 0, 2p: l = 1).
+
+- **Reguła nadal nie wychodzi.** 2s → 1s jest 2,4 razy silniejsze niż 2p → 1s, i tak samo w wodorze i pozytonium.
+- **Przyczyna leży w kształcie stanu s, nie w fazie.** Stan s modelu to jedna wydłużona elipsa z jądrem w ognisku, a jej kształt nie jest symetryczny wokół jądra. Kwantowy stan l = 0 jest symetryczny. Elipsa stałaby się symetryczna dopiero po wielu obrotach osi (precesji), ale jeden obrót trwa w modelu około 500 razy dłużej niż pamięć pola.
+- **Czas życia 2p zależy od fazy kopii:** z fazą kątową wychodzi 0,60 pomiaru, a z fazą działania 0,94 (audyt 979).
+
+Wniosek: reguła wyboru wymaga symetrii kształtu stanu s, której pojedyncza orbita w czasie pamięci pola nie ma. Zgodność czasu życia z audytu 979 zależy od tego, jak kopia niesie fazę, więc nie jest jeszcze w pełni wynikiem modelu.
+
 #### Zejście 2p → 1s z poprawioną kopią: czas życia 1,045 pomiaru (audyt 980)
 
 Puściliśmy samo przejście: orbita 2p traci energię na rzecz pola z tempem liczonym w biegu z kopii promieniującej (tą samą, która w audycie 979 dała 0,94 pomiaru) i schodzi na orbitę 1s.

@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Promieniowanie hamowania w regule silnika: krawędź dobra, kształt nie (audyt 1000)
+
+Gdy elektron przelatuje obok protonu i nie zostaje złapany, może wysłać foton „hamowania”. Silnik daje takiemu fotonowi energię ħω(r),
+gdzie ω(r) to częstość, z jaką krążyłby po okręgu w tej odległości. Jeśli ta energia przekracza energię ruchu elektronu, zamiast
+fotonu hamowania zachodzi wychwyt na orbitę. Sprawdziliśmy to w małym, osobnym programie (silnik bez zmian).
+
+- **Krawędź widma (porównanie z pomiarem).** Najwyższy foton hamowania ma dokładnie energię ruchu elektronu, a widmo urywa się tam
+  ostro — tak jak w prawie Duane'a–Hunta (1915). Wynika to z reguły wychwytu.
+- **Kształt widma (porównanie z dokładnym rachunkiem kwantowym, za zgodą autora, bo pomiaru dla elektronu i protonu nie znaleźliśmy).**
+  Reguła silnika daje za mało fotonów przy wolnych elektronach (około 0,82 wartości dokładnej) i 1,6–2,2 razy za dużo przy szybkich
+  (energia rzędu keV). Klasycznie widmo przelotu wynika z rozkładu ruchu na częstości (transformata Fouriera), a nie z lokalnej
+  częstości krążenia — stąd rozbieżność.
+
+Jedno zastrzeżenie: sprawdzenie programu z tabelą wzorcową formalnie nie przeszło 4 z 4, bo jedną wartość wzorcową przypisaliśmy złej
+parze parametrów przy pobieraniu tabeli. Po odczytaniu tabeli z oryginału program zgadza się w 10 z 10 punktów, ale wniosek o kształcie
+jest przez to oznaczony jako „po fakcie”. Wodór i pozytonium dają te same liczby; stan spinu nie gra tu roli.
+
 #### Silnik już liczy foton z bilansu działania (audyt 999, sprostowanie)
 
 Po audycie 998 chcieliśmy sprawdzić, czy silnik w trybie fotonowym (`--radiation-reaction stochastic`) daje fotonowi energię z

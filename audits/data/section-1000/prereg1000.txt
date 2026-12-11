@@ -1,0 +1,57 @@
+AUDYT 1000 -- FOTON SWOBODNO-SWOBODNY PARY NIEZWIAZANEJ (PROMIENIOWANIE HAMOWANIA) W REGULE SILNIKA: KRAWEDZ DUANE'A-HUNTA I KSZTALT
+WIDMA WOBEC DOKLADNEGO WYNIKU SOMMERFELDA (PROTOTYP OFFLINE, SILNIK BEZ ZMIAN).
+PREREG 2026-12-11 14:30 (przed kodem i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 999) i decyzja autora: werdykt z pomiaru tylko
+  dla krawedzi Duane'a-Hunta; ksztalt widma wobec dokladnego nierelatywistycznego wyniku kwantowego (czynnik Gaunta Sommerfelda /
+  Karzasa-Lattera) jako jawny wyjatek autora (jak tempa E1 wodoru) -- pomiaru ksztaltu dla ukladu dwucialowego nie znaleziono (sa tylko
+  tarcze wieloelektronowe: gazy szlachetne 4 - 10 keV, Heroy / Quarles 1972; Al, Cu, Ag, Au 50 - 140 keV, PRA 24, 48 (1981)).
+REGULA SILNIKA (odczyt 999, crem_trajectory.hpp): hazard P_E1/(hbar omega), omega(r) = sqrt(k/(mu r^3)) (lokalna czestosc kolowa,
+  wiersz ok. 1749 / 2085); para niezwiazana: hbar omega(r) <= E_kin -> foton swobodno-swobodny hbar omega(r); hbar omega(r) > E_kin ->
+  wychwyt (foton z bilansu E_kin + B/n^2, 549).
+JUZ PRZED PREREGIEM.  Rachunek w postaci zamknietej (bez kodu): dla Coulomba (Z = 1, jednostki atomowe, jadro nieskonczenie ciezkie)
+  przekroj fotonowy regula silnika, usredniony po parametrze zderzenia, dsigma/dE = (2/3) alpha^3 r^-5/2 * 4 pi r^2 sqrt(2K + 2/r)/v^2 *
+  |dr/dE|, r = E^-2/3; w stosunku do Kramersa (16 pi/(3 sqrt3)) alpha^3/(v^2 E): g_model = sqrt(2/3) sqrt(1 + (eps_i/2)(w/2)^(-2/3))
+  (eps_i = K/Ry, w = E/Ry).  W rogu klasycznym (eps_i -> 0) g_model -> sqrt(2/3) = 0,8165, a dokladny g -> 1 -- stad przewidywanie NIE
+  w H1000g.  Wzor dokladny (van Hoof i in., MNRAS 444, 420 (2014), arXiv:1407.5048, rownanie 8 - 10 za Karzasem i Latterem 1961) i
+  wartosci kontrolne ich tabeli 2 pobrane przed preregiem.
+KOD (p1000.py, mpmath 50 cyfr, numpy).  (a) g_exact z rownan 8 - 10 (I_0, I_1, 2F1 mpmath); (b) g_model w postaci zamknietej;
+  (c) dynamika: hiperbole Coulomba (RK4 z czasem regularyzowanym dt = h r^(3/2) ds, 2000 parametrow zderzenia jednorodnie w b^2) przy
+  eps_i = 1, widmo z wagi hazardu w 20 przedzialach E od 0,05 K do K, wobec postaci zamknietej scalkowanej po przedzialach.
+REGULY.
+ H1000t  Implementacja g_exact odtwarza wartosci kontrolne tabeli 2 van Hoofa (1,0011; 1,1040; 10,550; 0,97004 -- orientacja wierszy /
+        kolumn taka, w ktorej granica Borna lezy przy eps_i >> w, a klasyczna przy eps_i << 1) do 1e-3 wzglednie, 4 / 4.  Przewidywanie: TAK.
+ H1000n  Dynamika = postac zamknieta: w kazdym z 20 przedzialow |N_dyn/N_closed - 1| <= 1e-2; zaden foton swobodno-swobodny > K.
+        Przewidywanie: TAK.
+ H1000e (GLOWNA, pomiar)  Krawedz Duane'a-Hunta (Duane, Hunt, Phys. Rev. 6, 166 (1915)): najwiekszy foton swobodno-swobodny = E_kin
+        (|E_max/K - 1| <= 1e-3 w dynamice), widmo swobodno-swobodne ma przy E -> K wartosc skonczona i niezerowa i konczy sie ostro.
+        Przewidywanie: TAK (z konstrukcji reguly wychwytu -- ujawnione).
+ H1000g (wyjatek QM)  W rogu klasycznym (eps_i <= 1e-2, w <= 1e-2) |g_model/g_exact - 1| <= 0,10.  Przewidywanie: NIE (0,82).
+ DECYZJA  H1000e TAK i H1000g NIE -> krawedz wynika z bilansu, ale lokalna omega(r) nie odtwarza ksztaltu widma (klasycznie widmo to
+        transformata Fouriera ruchu, nie omega(r)); kandydat: foton swobodno-swobodny z widma Fouriera przelotu (regula do prototypu).
+        H1000g TAK -> regula lokalna wystarcza.  H1000t NIE -> bez interpretacji ksztaltu.
+RAPORT.  Siatka eps_i w {1e-4, 1e-2, 1, 1e2}, E/K w {0,01; 0,1; 0,5; 0,9; 0,99}: g_exact, g_model, stosunek; czestosci E w MHz, nm, eV.
+  Kanaly: wodor (e-p) i pozytonium (e+ e-) maja w jednostkach Rydberga masy zredukowanej te same g (dipol wzglednej wspolrzednej, Z = 1);
+  F = 0 / F = 1 i p-Ps / o-Ps nie wchodza (dipol bez spinu) -- raport wspolny, zaznaczony.
+LIMITS.  Nierelatywistycznie, dipol, jadro nieskonczenie ciezkie (wodor; Ps przez skalowanie), bez ekranowania; tylko regula energii fotonu
+  silnika, nie bieg silnika; odniesienie ksztaltu to teoria (wyjatek autora), pomiar tylko krawedzi.
+UJAWNIENIE.  Drzewo 3073f4b3; silnik bez zmian.
+UZUPELNIENIE 1 (2026-12-11 14:32, po biegu; wyniki out/p1000.txt, out/post1000.txt).
+CZASY.  p1000.py 14:30 - 14:31 (po preregu); bieg 14:31:51 - 14:31:54; post1000.py po odczycie tabeli z PDF.
+ODSTEPSTWA.  Czwarta wartosc kontrolna H1000t byla w preregu przypisana parze (eps_i, w) = (10, 1); w tabeli 2 van Hoofa (kolumny
+  log eps_i, wiersze log w, odczyt z PDF po biegu) 0,97004 nalezy do (1, 10) -- pare przekrecil pobrany raport (zamiana osi).  Werdykt
+  wg preregu bez zmian; sprawdzenie post hoc ponizej.
+WERDYKTY.
+ H1000t NIE (formalnie): 3 / 4 (1,001116; 1,103960; 10,549739 zgodne; (10, 1) daje 2,091153 wobec 0,97004 -- para z bledu odczytu).
+ H1000n TAK: 20 / 20 przedzialow, max |N_dyn/N_closed - 1| = 8,2e-3; E_max(ff)/K = 0,999945.
+ H1000e TAK (GLOWNA, pomiar): E_max(ff)/K - 1 = -5,5e-5; dsigma/dE przy E -> K skonczone (21,16 j.a. bez alpha^3) i niezerowe; powyzej K
+       tylko wychwyt (z konstrukcji reguly 549 -- ujawnione w preregu).
+ H1000g NIE: w rogu klasycznym g_model/g_exact = 0,7995 - 0,9003 (przewidywanie 0,8165 w granicy).
+ DECYZJA wg preregu: H1000t NIE -> bez interpretacji ksztaltu.
+POST HOC.  (p1) g_exact wobec 10 wartosci tabeli 2 odczytanych z PDF (w tym (1, 10) = 0,97004): 10 / 10 do 1e-3; takze 6 punktow siatki
+  raportu zgodnych z tabela do 4 cyfr (np. (1e-4, 1e-6) 1,30621 / 1,3062; (1, 1e-2) 2,98113 / 2,9811).  Implementacja jest poprawna, a
+  NIE w H1000t pochodzi z bledu odczytu, nie z kodu.  (p2) Przy poprawnej implementacji ksztalt: regula lokalnej omega(r) daje w rogu
+  klasycznym 0,80 - 0,84 dokladnego g (granica sqrt(2/3) = 0,8165), przy eps_i = 1 0,83 - 1,17, w obszarze Borna (eps_i = 100) 1,6 - 2,2
+  -- widmo ma zly ksztalt; klasyczne widmo przelotu to transformata Fouriera ruchu (Kramers, g -> 1), a nie rozklad omega(r).
+  (p3) Przy eps_i = 1 waga hazardu z omega(r) > K (wychwyt) 63,9 wobec 43,6 swobodno-swobodnej w E >= 0,05 K.  Interpretacja (p2) - (p3)
+  jest post hoc i do decyzji autora.
+RAPORT.  Wodor (e-p) i pozytonium (e+ e-) maja w jednostkach Rydberga masy zredukowanej te same g; F = 0 / F = 1 i p-Ps / o-Ps nie wchodza
+  (dipol bez spinu) -- raport wspolny.  Czestosci siatki w out/p1000.txt (eV, MHz, nm).

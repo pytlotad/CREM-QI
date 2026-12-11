@@ -12676,6 +12676,15 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Silnik nie potrzebuje tej reguły w produkcji (audyt 1005, decyzja autora)
+
+Zanim zaczęliśmy przenosić regułę z audytów 1003–1004 do silnika, sprawdziliśmy, czy część silnika, którą miałaby zastąpić, w ogóle
+pracuje. Nie pracuje: w zestawie produkcyjnym eksperymentu 5 (50 zdarzeń) nie padł ani jeden foton hamowania. Eksperyment liczy
+wychwyt sprytniejszą metodą — najpierw przelatuje bez fotonów i sumuje szansę wychwytu, potem powtarza przelot z wymuszonym
+fotonem wychwytu. Foton hamowania zdarza się raz na około milion przelotów. Przeniesienie niczego by więc nie zmieniło i autor
+zdecydował je zamknąć. W produkcji pracuje natomiast szansa wychwytu, liczona dziś z lokalnej częstości — to ona jest kandydatem
+do sprawdzenia tą samą falą.
+
 #### Ślepe potwierdzenie fali EBK dla promieniowania hamowania (audyt 1004)
 
 Wynik audytu 1003 powstał po fakcie, więc powtórzyliśmy rachunek na nowych, wcześniej niepoliczonych punktach, z regułami zapisanymi

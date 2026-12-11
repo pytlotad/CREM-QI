@@ -1,0 +1,14 @@
+AUDYT 1005 -- PRZENIESIENIE FALI EBK KONTINUUM DO SILNIKA: POMIAR ROLI GALEZI SWOBODNO-SWOBODNEJ W PRODUKCJI I DECYZJA AUTORA
+(ZAMKNIETE; KOD BEZ ZMIAN).
+DATA 2026-12-11 16:12.  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1004: przelacznik fali EBK kontinuum dla pary niezwiazanej).
+POMIAR PRZED KODEM (bez preregu -- pytanie faktyczne, nie test hipotezy).  Kopia drzewa ba85146f w scratchpadzie, build crem_interactions,
+  zestaw produkcyjny 5Ps (--phenomenon 5 --runs 50 --seed 551) z CREM_DEBUG_LADDER=1: 0 wierszy LADDER i 0 wierszy CAPTURE, czyli zaden
+  foton stochastyczny nie wystrzelil (out/run1005.txt).  Odczyt kodu (crem_interactions.cpp 3476 - 3540): eksperyment 5 w trybie
+  stochastic liczy wychwyt estymatorem wymuszonym (550) -- przebieg bezfotonowy (passLevel = nieskonczonosc) calkuje hazard wychwytu
+  Lambda, potem ten sam tor z wymuszonym fotonem wychwytu; prawdopodobienstwo 1 - exp(-Lambda).  Galaz swobodno-swobodna nie jest w
+  produkcji uzywana; liczba fotonow swobodno-swobodnych na przelot ~ alpha^3 ~ 1e-6.
+DECYZJA AUTORA.  "Zapisac i zamknac": przelacznik nie zmienilby zadnej obserwabli; regula fali EBK kontinuum udowodniona offline
+  (1003 post hoc, 1004 slepo: do 3 % do 136 eV), silnik bez zmian.
+POZOSTAJE (kandydat, nie decyzja).  Hazard wychwytu Lambda -- ktory produkcja naprawde uzywa -- liczony z hbar omega(r) > E_kin; jego
+  odpowiednik z fali EBK (element kontinuum -> stan zwiazany) mozna sprawdzic offline wobec dokladnego przekroju rekombinacji.
+KANALY.  Wodor F = 0 / F = 1, p-Ps / o-Ps -- regula swobodno-swobodna nie zalezy od spinu; zestaw 5Ps raportuje p-Ps : o-Ps 12,5 : 28,4.

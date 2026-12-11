@@ -1,0 +1,49 @@
+AUDYT 1001 -- FOTON SWOBODNO-SWOBODNY Z WIDMA FOURIERA PRZELOTU (REGULA "hbar + BILANS" Z CZESTOSCIA Z WIDMA RUCHU ZAMIAST omega(r));
+PROTOTYP OFFLINE, SILNIK BEZ ZMIAN.
+PREREG 2026-12-11 14:38 (przed kodem i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1000).  Odniesienia jak w 1000 (decyzja autora):
+  krawedz z pomiaru (Duane, Hunt 1915), ksztalt wobec dokladnego nierelatywistycznego czynnika Gaunta (van Hoof i in., MNRAS 444, 420
+  (2014), rownania 8 - 10; implementacja z 1000, potwierdzona post hoc 10 / 10 z tabeli 2 odczytanej z PDF) -- wyjatek autora.
+JUZ PRZED PREREGIEM.  Rachunek (bez kodu, bez liczb): dla hiperboli Coulomba (Z = 1, j.a., jadro nieskonczenie ciezkie, energia K = v^2/2,
+  mimosrod e, nu = omega / v^3) transformata predkosci daje funkcje Macdonalda urojonego rzedu; przekroj fotonowy usredniony po parametrze
+  zderzenia, w stosunku do Kramersa (16 pi/(3 sqrt3)) alpha^3/(v^2 E):
+    G(nu) = (sqrt3/pi) nu^2 e^(pi nu) int_1^inf e [ K'_{i nu}(nu e)^2 + (1 - 1/e^2) K_{i nu}(nu e)^2 ] de
+  (klasyczny czynnik Gaunta, postac jak w Landau-Lifszyc, Teoria pola, par. 70).  Wyniki 1000 (regula lokalnej omega(r)) znane.
+REGULY FOTONU (wszystkie z krawedzia z bilansu: foton E = hbar omega <= K, powyzej -- wychwyt / brak fotonu swobodno-swobodnego).
+  F0: widmo Fouriera hiperboli o energii poczatkowej K:  g_F0 = G(omega / v_i^3).
+  FM: widmo Fouriera hiperboli o energii srodka kroku K_m = K - E/2 (analog wyniku 998: czestosc fotonu = srednia po kroku):
+      g_FM = (v_i^2 / v_m^2) G(omega / v_m^3), v_m = sqrt(2 K_m).
+KOD (p1001.py, mpmath 30 - 60 cyfr).  G(nu) przez mp.besselk z rzedem urojonym i mp.quad; g_exact z p1000.py (import funkcji).
+REGULY.
+ H1001n  Postac Macdonalda = bezposrednia kwadratura transformaty przyspieszenia po parametrze hiperboli xi (trapez, |xi| <= 14), dla
+        nu w {0,1; 1} i e w {1,5; 5}: |a_omega|^2 zgodne do 1e-4 wzglednie, 4 / 4.  Przewidywanie: TAK.
+ H1001k  Granica klasyczna: G(nu) = g_exact(eps_i = 1e-8, w = 2 nu eps_i^(3/2)) dla nu w {0,01; 0,1; 1; 10; 100} do 2e-3, 5 / 5.
+        Przewidywanie: TAK.
+ H1001c (GLOWNA, wyjatek QM)  Rog klasyczny (10 punktow siatki 1000: eps_i w {1e-4, 1e-2}, E/K w {0,01; 0,1; 0,5; 0,9; 0,99}):
+        |g_F0 / g_exact - 1| <= 0,10 w 10 / 10.  Przewidywanie: TAK.
+ H1001b  Obszar Borna (eps_i = 100, 5 punktow): |g / g_exact - 1| <= 0,10 w 5 / 5 osobno dla F0 i FM.  Przewidywanie: NIE i NIE
+        (klasyczny logarytm nie jest logarytmem Borna).
+ H1001e  Krawedz: widmo F0 i FM przy E -> K skonczone i niezerowe (z bilansu).  Przewidywanie: TAK.
+ DECYZJA  H1001c TAK -> regula fotonu z widma Fouriera przelotu poprawia ksztalt w rogu klasycznym wobec 1000 (0,80 - 0,90); jej
+        przeniesienie do silnika (para niezwiazana bez wychwytu) -- do autora.  H1001b NIE -> obszar Borna (eps_i >> 1, keV) poza
+        klasyczna regula, jak oczekiwano.  H1001n lub H1001k NIE -> bez interpretacji.
+RAPORT.  Siatka 1000 (eps_i w {1e-4, 1e-2, 1, 1e2}): g_exact, g_1000 (lokalna omega(r)), g_F0, g_FM i stosunki; energie w eV, MHz, nm.
+  Wodor i Ps te same g w jednostkach Rydberga masy zredukowanej; F = 0 / F = 1, p-Ps / o-Ps nie wchodza (dipol bez spinu).
+LIMITS.  Nierelatywistycznie, dipol, bez ekranowania, jadro nieskonczenie ciezkie; tylko regula energii / czestosci fotonu, nie bieg
+  silnika; FM to jedna, zadana z gory postac uwzglednienia odrzutu -- nie dopasowywana.
+UJAWNIENIE.  Drzewo 6661bb79; silnik bez zmian.
+UZUPELNIENIE 1 (2026-12-11 15:03, po biegu; wynik out/p1001.txt).
+CZASY.  p1001.py 14:38 (po preregu); bieg 14:39 - 15:03 (jeden proces; siatka 24 min przez mp.besselk rzedu urojonego).
+ODSTEPSTWA.  Brak.
+WERDYKTY.
+ H1001n TAK: 4 / 4, |a_omega|^2 postac Macdonalda = kwadratura do 6,5e-10.
+ H1001k TAK: 5 / 5, G(nu) = g_exact(1e-8, .) do 5,0e-4 (nu = 0,01 ... 100: 2,680923 ... 1,010687).
+ H1001c TAK (GLOWNA): 10 / 10, g_F0 / g_exact = 0,9707 - 0,9990 (1000: 0,7995 - 0,9003).
+ H1001b NIE (przewidywane): F0 1,289 - 1,853, FM 1,295 - 3,005 (eps_i = 100, E = 13,6 eV - 1,35 keV).
+ H1001e TAK: przy E/K = 0,99 g_F0 i g_FM skonczone i > 0 dla 4 / 4 eps_i.
+RAPORT.  Przy eps_i = 1 (E_kin 13,6 eV) F0 / dokladne 0,9925 - 1,0166 (1000: 0,83 - 1,17).  FM (energia srodka kroku) psuje ksztalt przy
+  koncu widma: 1,30 - 1,95 (eps_i = 1e-4), 1,27 - 1,86 (1e-2), 1,25 - 1,75 (1) przy E/K >= 0,5.  Wodor i Ps te same g; spin nie wchodzi.
+POST HOC.  W cyklotronie (998) czestosc ze srodka kroku byla wlasciwa, tu widmo z hiperboli poczatkowej -- energia fotonu z bilansu, ale
+  widmo (hazard) z ruchu przed emisja; FM liczy oba z tej samej, przesunietej energii i przeszacowuje koniec widma.
+DECYZJA (wg preregu).  Regula fotonu z widma Fouriera przelotu (F0, krawedz z bilansu) odtwarza ksztalt dokladnego wyniku od rogu
+  klasycznego do E_kin ~ 1 Ry (do 3 %); obszar Borna (keV) poza klasyczna regula.  Przeniesienie do silnika (para niezwiazana bez
+  wychwytu) -- do autora.  Silnik bez zmian.

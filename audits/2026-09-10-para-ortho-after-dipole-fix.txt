@@ -14894,3 +14894,8 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1000b. RAPORT.  g_model = sqrt(2/3) sqrt(1 + (eps_i/2)(w/2)^(-2/3)); wodor i Ps te same g; F i p-Ps / o-Ps nie wchodza.
 1000c. POST HOC.  Implementacja g poprawna (10 / 10); ksztalt z lokalnej omega(r): 0,82 klasycznie, 1,6 - 2,2 x w obszarze Borna -- klasyczne widmo przelotu to transformata Fouriera ruchu.
 1000d. DECYZJA.  Wg preregu bez interpretacji ksztaltu (H1000t NIE); post hoc kandydat: foton swobodno-swobodny z widma Fouriera przelotu; silnik bez zmian.
+1001. Foton swobodno-swobodny z widma Fouriera przelotu (klasyczny czynnik Gaunta z funkcji Macdonalda; F0 hiperbola poczatkowa, FM srodek kroku; krawedz z bilansu); prototyp offline p1001.py (data audits/data/section-1001/).
+1001a. WERDYKTY.  H1001n TAK (postac zamknieta = kwadratura do 6,5e-10), H1001k TAK (G = g_exact w granicy klasycznej do 5e-4), H1001c (GLOWNA) TAK (rog klasyczny F0 0,971 - 0,999; 1000: 0,80 - 0,90), H1001b NIE przewidywane (Born F0 1,29 - 1,85, FM 1,30 - 3,00), H1001e TAK.
+1001b. RAPORT.  eps_i = 1 (13,6 eV): F0 0,993 - 1,017; FM przy E >= K/2 1,25 - 1,95; wodor i Ps te same g, spin nie wchodzi.
+1001c. POST HOC.  Srodek kroku wlasciwy w cyklotronie (998), tu nie: widmo z ruchu przed emisja, energia z bilansu.
+1001d. DECYZJA.  Regula Fouriera + bilans odtwarza ksztalt do ~1 Ry (3 %); keV poza regula klasyczna; przeniesienie do silnika do autora; silnik bez zmian.

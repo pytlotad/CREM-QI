@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Promieniowanie hamowania z widma całego przelotu: kształt się zgadza (audyt 1001)
+
+W audycie 1000 foton hamowania dostawał częstość z miejsca, w którym elektron akurat był, i kształt widma wychodził zły. Teraz
+częstość fotonu pochodzi z rozkładu całego ruchu przelotu na częstości (transformata Fouriera), a energię fotonu dalej ogranicza
+bilans: foton nie może mieć więcej energii, niż miał elektron.
+
+- Dla wolnych elektronów reguła zgadza się z dokładnym rachunkiem kwantowym do 3 % (poprzednio brakowało około 18 %), a dla
+  elektronów o energii 13,6 eV — do 2 %.
+- Krawędź widma przy energii elektronu zostaje ostra, jak w prawie Duane'a–Hunta.
+- Dla elektronów o energii rzędu keV reguła klasyczna nie wystarcza (wynik 1,3–1,9 raza za duży) — tak przewidzieliśmy przed
+  rachunkiem.
+- Wariant, który w polu magnetycznym (audyt 998) był właściwy — częstość ze „środka kroku” — tu psuje koniec widma. Widmo trzeba brać
+  z ruchu przed emisją.
+
+Dwie niezależne metody liczenia widma zgodziły się do miliardowych części. Wodór i pozytonium dają te same liczby, a spin nie gra roli.
+Czy przenieść tę regułę do silnika, zdecyduje autor.
+
 #### Promieniowanie hamowania w regule silnika: krawędź dobra, kształt nie (audyt 1000)
 
 Gdy elektron przelatuje obok protonu i nie zostaje złapany, może wysłać foton „hamowania”. Silnik daje takiemu fotonowi energię ħω(r),

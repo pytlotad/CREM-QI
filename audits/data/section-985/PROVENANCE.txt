@@ -1,0 +1,9 @@
+AUDYT 985 -- PROVENANCE (L7: CZYNNIK 1,1 DYNAMIKI ZEJSCIA -- REFERENCJA Z FAZA PROGU DELTA I SKAN DELTA)
+Drzewo bazowe: 50a74770 (audyt 984).  Silnik nietkniety.
+Program: ../section-979/local979.cpp bez zmian (RR 6, OMACT 1, kopia RADW 1 / RADWC = W / RADSUB 2).
+  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Czesc A: ponowna analiza ../section-980/runs/runs980.tar.xz (DELTA 1e-3), czytana przez ana985.py bez rozpakowywania.
+Czesc B: runs/jobs985.py (linie ../section-980/runs/jobs980.py z DELTA 1e-2 i 1e-1; zarodki z ../section-978/runs/runs978.tar.xz); runs/all.sh ->
+  out/runs985.log; wyniki w runs/runs985.tar.xz.
+Pliki: prereg985.txt (2026-12-11 02:36, UZUPELNIENIE 1 po biegach), ana985.py -> out/ana985.txt.
+Pomiary: Bickel i Goodman, Phys. Rev. 148, 1 (1966) (tau 2p wodoru 1,600 ns).

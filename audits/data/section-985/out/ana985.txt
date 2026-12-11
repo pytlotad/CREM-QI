@@ -1,0 +1,24 @@
+=== per kanal i DELTA: p2_0, t_half, t_p (stara), t_x (z progiem), czynniki, nachylenie srodkowe ===
+  F0  DELTA 0.001: p2_0 0.999913 | t_half 1590.3 | t_p 1438.0 (t_half / t_p 1.1059) | t_x 1628.2 (t_half / t_x 0.9767) | s_m / r 1.0243 (74 pkt) | J 1.00005
+  F0  DELTA 0.01: p2_0 0.999131 | t_half 1119.3 | t_p 1438.0 (t_half / t_p 0.7784) | t_x 1147.8 (t_half / t_x 0.9751) | s_m / r 1.0239 (73 pkt) | J 1.00007
+  F0  DELTA 0.1: p2_0 0.991289 | t_half 628.5 | t_p 1438.0 (t_half / t_p 0.4370) | t_x 658.6 (t_half / t_x 0.9542) | s_m / r 1.0247 (73 pkt) | J 1.00009
+  F1  DELTA 0.001: p2_0 0.999913 | t_half 1590.3 | t_p 1437.9 (t_half / t_p 1.1059) | t_x 1628.2 (t_half / t_x 0.9767) | s_m / r 1.0243 (74 pkt) | J 1.00005
+  F1  DELTA 0.01: p2_0 0.999131 | t_half 1119.3 | t_p 1437.9 (t_half / t_p 0.7784) | t_x 1147.8 (t_half / t_x 0.9751) | s_m / r 1.0239 (73 pkt) | J 1.00007
+  F1  DELTA 0.1: p2_0 0.991289 | t_half 628.5 | t_p 1437.9 (t_half / t_p 0.4370) | t_x 658.6 (t_half / t_x 0.9542) | s_m / r 1.0247 (73 pkt) | J 1.00009
+  pPs DELTA 0.001: p2_0 0.999935 | t_half 3177.0 | t_p 2862.0 (t_half / t_p 1.1101) | t_x 3249.5 (t_half / t_x 0.9777) | s_m / r 1.0260 (73 pkt) | J 1.00024
+  pPs DELTA 0.01: p2_0 0.999350 | t_half 2225.2 | t_p 2862.0 (t_half / t_p 0.7775) | t_x 2293.6 (t_half / t_x 0.9702) | s_m / r 1.0251 (73 pkt) | J 1.00024
+  pPs DELTA 0.1: p2_0 0.993492 | t_half 1253.3 | t_p 2862.0 (t_half / t_p 0.4379) | t_x 1320.0 (t_half / t_x 0.9495) | s_m / r 1.0258 (73 pkt) | J 1.00025
+  oPs DELTA 0.001: p2_0 0.999935 | t_half 3177.2 | t_p 2862.1 (t_half / t_p 1.1101) | t_x 3249.6 (t_half / t_x 0.9777) | s_m / r 1.0260 (73 pkt) | J 1.00032
+  oPs DELTA 0.01: p2_0 0.999350 | t_half 2225.1 | t_p 2862.1 (t_half / t_p 0.7774) | t_x 2293.7 (t_half / t_x 0.9701) | s_m / r 1.0251 (73 pkt) | J 1.00032
+  oPs DELTA 0.1: p2_0 0.993492 | t_half 1253.4 | t_p 2862.1 (t_half / t_p 0.4379) | t_x 1320.1 (t_half / t_x 0.9495) | s_m / r 1.0258 (73 pkt) | J 1.00033
+=== H985x (GLOWNA X): t_half / t_x w [0,97; 1,03] przy DELTA 1e-3, 1e-2, 1e-1 ===
+H985x (GLOWNA X): F0 0.001 T, F0 0.01 T, F0 0.1 N, F1 0.001 T, F1 0.01 T, F1 0.1 N, pPs 0.001 T, pPs 0.01 T, pPs 0.1 N, oPs 0.001 T, oPs 0.01 T, oPs 0.1 N -> NIE
+=== H985m: s_m / r w [0,95; 1,05] (980) ===
+H985m: F0 T, F1 T, pPs T, oPs T -> TAK
+=== H985l: biegi B bez STOP, zejscie, J 1 +/- 0,01 ===
+H985l: F0 0.01 T, F0 0.1 T, F1 0.01 T, F1 0.1 T, pPs 0.01 T, pPs 0.1 T, oPs 0.01 T, oPs 0.1 T -> TAK
+=== RAPORT: tau 'dynamiczne' z 980 przeliczone z t_x (tau(978) x t_half / t_x) ===
+  F0 : tau 1.4679 ns = 0.9174 x 1.6 (980 z t_p: 1.0388 x -- por. 1,045)
+  F1 : tau 1.4679 ns = 0.9174 x 1.6 (980 z t_p: 1.0388 x -- por. 1,045)
+  pPs: tau 2.9201 ns = 0.9154 x 3.19 (980 z t_p: 1.0393 x -- por. 1,045)
+  oPs: tau 2.9233 ns = 0.9164 x 3.19 (980 z t_p: 1.0405 x -- por. 1,045)

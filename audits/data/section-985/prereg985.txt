@@ -1,0 +1,48 @@
+AUDYT 985 -- L7: CZYNNIK 1,1 DYNAMIKI ZEJSCIA 2p -> 1s -- REFERENCJA LOGISTYCZNA Z FAZA PROGU DELTA I SKAN DELTA
+(program ../section-979/local979.cpp bez zmian; czesc A: ponowna analiza archiwum 980; czesc B: biegi z DELTA 1e-2 i 1e-1; wodor F=0 / F=1, Ps p-Ps / o-Ps;
+SILNIK NIETKNIETY).
+PREREG 2026-12-11 02:36 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 3" (kandydat 3 z 984: czynnik 1,1 dynamiki zejscia).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 971 - 973, 980: t_half / t_p = 1,14 (971), 1,137 / 1,116 (972, B / OMACT), 1,103 / 1,088 (973), 1,106 / 1,110 (980, OMACT 1), z t_p = ln 999 /
+    (FACC A_dyn).  972 POST HOC: hipoteza sprezystosci blokady na starcie.  Przegladnieto szereg E(t) biegu 980 wodor F=0 (wiersze na cykl).
+  - Rachunek (przed preregiem): prawo mocy RR 6 to dp2/dt = -r p1 p2, p1 = max(1 - p2, DELTA), r = FACC A_dyn.  Dopoki 1 - p2 < DELTA, p1 = DELTA i
+    zejscie z p2 0 = 1 do 1 - DELTA trwa -ln(1 - DELTA) / (r DELTA) ~ 1 / r; dalej logistyka ln((1 - DELTA) / DELTA) / r.  Pelny czas do p2 = 1/2:
+    t_x = [-ln(1 - DELTA) / DELTA + ln((1 - DELTA) / DELTA)] / r = 7,907 / r przy DELTA 1e-3 wobec t_p = 6,907 / r -- stosunek 1,145, prawie jak 1,137
+    z 972 (Omega Keplera).  Hipoteza: czynnik ~1,1 to brak fazy progu w referencji, nie fizyka.
+POMIAR.  p2(t) = (E - E1) / (E2 - E1) z kolumny E wierszy cyklu, E1 / E2 z '# 968 SEED'; p2_0 = p2 przy TDRAG (pierwszy wiersz t >= TDRAG); t_x(DELTA,
+  p2_0) = calka numeryczna dp2/dt = -r max(1 - p2, DELTA) p2 od p2_0 do 1/2 (r = FACC A_dyn z '# 971 ADYN'); t_half = t(HALF) - TDRAG.
+  Nachylenie srodkowe: s_m = -d ln(p2 / (1 - p2)) / dt (dopasowanie liniowe, p2 od 0,9 do 0,1); logistyka: s_m = r.
+BIEGI (8, czesc B).  Linie 980 (runs/jobs980.py, zarodki z archiwum 978) z DELTA 1e-2 i 1e-1, 4 kanaly.  xargs -P 4; ~20 min.
+REGULY (kazdy kanal osobno).
+ H985x (GLOWNA X)  t_half / t_x(DELTA, p2_0) w [0,97; 1,03] przy DELTA 1e-3 (archiwum 980), 1e-2 i 1e-1.  Przewidywanie: TAK.
+ H985m  s_m / r w [0,95; 1,05] (980, DELTA 1e-3).  Przewidywanie: TAK.
+ H985l  biegi B: 0 STOP, zejscie (HALF), blokada n 1 na koncu (J 1 +/- 0,01).  Przewidywanie: TAK.
+ Raport bez reguly: t_half / t_p (stara referencja) przy kazdym DELTA; p2_0; tau 2p 'dynamiczne' z 980 przeliczone z t_x zamiast t_p (wobec 1,600 ns,
+  pomiar: Bickel i Goodman, Phys. Rev. 148, 1 (1966); Ps wobec 3,19 ns, QM).
+DECYZJA.  x, m TAK -> czynnik 1,1 to artefakt referencji (faza progu DELTA), zejscie nadaza za A_dyn; tau 'dynamiczne' = tau statyczne; watek zamkniety.
+  x NIE -> zostaje czynnik po uwzglednieniu progu -- hipoteza sprezystosci (972) do testu.
+LIMITS.  Wiersze co cykl radialny (rozdzielczosc t ~ okres); E z energii czastki (jak P2REL 0 uzywa energii newtonowskiej -- roznica ujawniana w RAPORCIE);
+  FACC 3e5; C 137, q 10, k 1.
+UJAWNIENIE.  runs/jobs985.py, runs/all.sh, ana985.py pisane po tym preregu; program ../section-979/local979.cpp; drzewo 50a74770.
+
+UZUPELNIENIE 1 (2026-12-11 02:54, po biegach i analizie).
+CZASY.  Budowa 02:36:29; 8 biegow do 02:54:16 (18 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 02:35).  ana985 02:54.
+ODSTEPSTWA.  (1) runs/jobs985.py, runs/all.sh, ana985.py pisane po preregu.  (2) Czesc A (archiwum 980) przeliczona wstepnie ana985 w trakcie biegow B
+  (po preregu; regul nie zmieniano).  (3) W RAPORCIE tau z t_p liczone z A_dyn (1,039 x), w 980 z A(978) (1,045 x) -- roznica = |d12|^2_dyn / M(978)
+  0,994.
+WERDYKTY (kazdy kanal osobno).
+  H985x (GLOWNA X)  NIE: t_half / t_x = 0,977 / 0,975 / 0,954 (wodor F=0 = F=1, DELTA 1e-3 / 1e-2 / 1e-1), 0,978 / 0,970 / 0,950 (p-Ps = o-Ps) --
+    w [0,97; 1,03] przy 1e-3 i 1e-2, poza przy 1e-1.
+  H985m  TAK: s_m / r = 1,024 (wodor), 1,026 (Ps) -- srodkowa faza zejscia w tempie A_dyn do 2,6 %.
+  H985l  TAK: 0 STOP, zejscie i blokada n 1 (J 1,00007 - 1,00033) przy DELTA 1e-2 i 1e-1.
+RAPORT.  Stara referencja t_half / t_p = 1,106 / 0,778 / 0,437 (wodor), 1,110 / 0,778 / 0,438 (Ps) przy DELTA 1e-3 / 1e-2 / 1e-1 -- czynnik zmienia
+  sie jak faza progu, nie jest staly.  p2_0 0,99991 / 0,99913 / 0,99129 (wodor).  s_m / r niezalezne od DELTA (1,024 - 1,026 we wszystkich biegach).
+  tau 2p 'dynamiczne' z 980 przeliczone z t_x: wodor 1,468 ns = 0,917 x 1,600 ns (pomiar: Bickel i Goodman 1966), F=0 = F=1; Ps 0,915 / 0,916 x 3,19 (QM).
+POST HOC.  (1) Czynnik ~1,1 z 971 - 980 byl brakiem fazy progu DELTA w referencji (t_p = ln 999 / r), nie fizyka -- "sprezystosc blokady" (972) i
+  "czynnik dynamiki zejscia" (980) nieaktualne.  (2) Zostaje zejscie szybsze od A_dyn o 2,4 - 2,6 % w srodkowej fazie (wszystkie kanaly i DELTA);
+  t_half / t_x ponizej 0,97 przy DELTA 1e-1 bierze sie glownie z p2_0 mierzonego w pierwszym wierszu cyklu po TDRAG (przy duzym DELTA p2 spada juz
+  w pierwszym cyklu) -- rozdzielczosc pomiaru, nie dynamika.  (3) tau 2p z zejscia dynamicznego (0,917 x) zgadza sie ze statycznym (979: 0,939 x) do
+  2,4 %.
+DECYZJA (wg preregu).  x NIE -> po uwzglednieniu progu zostaje czynnik 0,95 - 0,98 (zejscie szybsze, nie wolniejsze -- przeciwny znak niz hipoteza
+  sprezystosci z 972); m TAK.  Czynnik ~1,1 z 971 - 980 to artefakt referencji; resztka -2,5 % (s_m / r 1,025) do ewentualnego rozkladu -- wg
+  zasady bramki nie scigana; tau 'dynamiczne' = statyczne do 2,4 %.

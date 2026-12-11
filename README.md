@@ -12676,6 +12676,16 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### „Czynnik 1,1” zejścia był błędem w punkcie odniesienia (audyt 985)
+
+Od audytu 971 zejście 2p → 1s wydawało się o około 10 % wolniejsze niż wynikałoby z tempa promieniowania. Szukaliśmy przyczyny w dynamice („sprężystość blokady”). Rachunek pokazał co innego: wzór odniesienia pomijał początkowy etap zejścia. Na samym początku populacja dolnego stanu jest w modelu ograniczona od dołu progiem DELTA, a przejście przez ten etap trwa dodatkowo mniej więcej jeden czas charakterystyczny. Stąd prawie dokładnie czynnik 1,14.
+
+- **Z poprawnym odniesieniem** zejście zgadza się z przewidywaniem do 2–3 % przy dwóch wartościach progu. Przy trzeciej, dużej wartości zgadza się do 5 %, ale tam pomiar początku jest zbyt zgrubny.
+- **Środkowa część zejścia biegnie w tempie z kopii** z dokładnością 2,5 % we wszystkich kanałach i przy każdym progu.
+- **Czas życia 2p wodoru z pełnej dynamiki** wynosi 1,468 ns wobec zmierzonych 1,600 ns (0,92) i zgadza się z wartością statyczną z audytu 979 (0,94) do 2,4 %.
+
+Wniosek: w zejściu nie ma dodatkowej „sprężystości”. Dynamika wiernie realizuje tempo promieniowania zadane przez kopię.
+
 #### Fala radialna w kopii: węzły poprawne, czas życia bez zmian (audyt 984)
 
 Dodaliśmy do kopii brakującą część radialną. Amplituda zapisu jest teraz mnożona przez falę stojącą cos(S − π/4), gdzie S to działanie radialne mierzone od najbliższego punktu orbity (przybliżenie WKB). Sprawdzenie: stany mają dokładnie tyle węzłów radialnych co w QM (1s i 2p żadnego, 2s jeden).

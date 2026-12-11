@@ -2,7 +2,7 @@
 
 Stan na 2026-11-26, po audytach 744–788 (prototyp prowadzenia 2D) i 835–866 (postać spinu w pomiarze p814).
 Szkic zakresu przyjęty przez autora; pierwszy etap (E1) to audyt 868.
-**Zastąpiony** planem `audits/2026-11-30-zakres-prototypu-pola-lokalnego.md` (przyjętym przez autora 2026-11-30; pierwszy etap L1 to audyt 897). Dziennik niżej zostaje jako historia.
+**Zastąpiony** planem `audits/2026-11-30-zakres-prototypu-pola-lokalnego.md` (przyjętym przez autora 2026-11-30; pierwszy etap L1 to audyt 897). Dziennik niżej zostaje jako historia. Wątek stanów po L7: szkic `audits/2026-12-11-zakres-stanow-jako-modow-pola.md` (do przyjęcia przez autora).
 
 Cel: obserwable wszystkich poziomów n — wybór torusa, rozszczepienia, docelowo zanik i kaskada — mają wynikać z dynamiki pola
 i źródła, a nie z wpisanej energii Sommerfelda. n = 1: stabilność stanu 1S (E1), rozszczepienie nadsubtelne wodoru F = 0 / F = 1

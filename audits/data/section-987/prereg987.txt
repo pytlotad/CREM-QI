@@ -1,0 +1,31 @@
+AUDYT 987 -- PRZEGLAD PRZED L8 (DECYZJA O PRODUKCJI): CO Z PROTOTYPU POLA LOKALNEGO (L1 - L7) PRZENIESC DO SILNIKA, Z WYLACZNIKIEM
+(BEZ BIEGOW, BEZ ZMIANY KODU; SILNIK NIETKNIETY).
+PREREG 2026-12-11 03:06 (przed przegladem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 986: przeglad przed decyzja L8).
+BRAMKA L8 (dokument zakresu): co przeniesc do silnika, z wylacznikiem; reguly 848 (bajt w bajt przy wylaczniku, walidacja 72/72).
+ZRODLA.  Dokument zakresu (punkty d - d9, tabela audytow), Model.md (bilans zasady I, sekcja 5 importy, sekcja 9 "Wobec pomiarow"), README.md; bez
+  ponownej analizy archiwow.
+PYTANIA (dla kazdego etapu L1 - L7):
+ Q1  co prototyp wyprowadza (wynik modelu), co importuje, co jest wyborem konstrukcji; liczba wobec pomiaru (z cytowanym pomiarem).
+ Q2  co dzis robi silnik dla tej samej obserwabli (import / regula / wyprowadzenie) i z jaka zgodnoscia z pomiarem.
+ Q3  czy mechanizm prototypu ma odpowiednik w architekturze silnika (sciezka mechaniczna, zegar fazy, blokady) -- TAK / CZESCIOWO / NIE.
+ Q4  czy wynik prototypu zalezy od otwartego wyboru konstrukcji ("do autora") albo warunku zamkniecia etapu.
+KRYTERIUM REKOMENDACJI (zapisane z gory).  Element etapu jest kandydatem do przeniesienia, jesli naraz: (a) zastepuje import silnika
+  wyprowadzeniem (Q1 / Q2), (b) jego zgodnosc z pomiarem w prototypie miesci sie w bramce etapu i nie jest gorsza od silnika o wiecej niz
+  rzad wielkosci, (c) nie zalezy od otwartego wyboru konstrukcji (Q4 NIE), (d) ma odpowiednik w architekturze silnika (Q3 TAK lub CZESCIOWO), tak
+  ze moze wejsc za wylacznikiem domyslnie wylaczonym (bajt w bajt).  Kandydaci uporzadkowani wg liczby importow, ktore usuwaja; jesli zaden --
+  rekomendacja "bez przeniesienia: prototyp zostaje dowodem wyprowadzenia offline" -- decyzja do autora w obu przypadkach.
+LIMITS.  Tylko istniejace zapisy; ocena architektury silnika z opisow (Model.md), bez czytania calego kodu silnika.
+UJAWNIENIE.  Przeglad pisany po tym preregu; drzewo 9a87eb91.
+
+UZUPELNIENIE 1 (2026-12-11 03:07, po przegladzie).
+CZASY.  Przeglad -> out/przeglad987.txt (03:07); bez biegow.
+ODSTEPSTWA.  Brak (przeglad wg pytan; liczby z dokumentu zakresu i Model.md bez ponownej analizy archiwow).
+WYNIKI (Q1 - Q4 i kryterium; szczegoly w out/przeglad987.txt).
+  L1 NIE (b: E = Bohr(J) 4,6e-6 wobec 1,3e-9 silnika); L2 NIE (a: nic nie zastepuje); L3 NIE (b: 1S - 2S 8e-8 wobec 1,3e-9); L5a KANDYDAT (a TAK:
+  zastepuje import #21 przy l = 0; b TAK: 4 - 5e-9 wobec 1,3e-9; c TAK; d CZESCIOWO: silnik liczy energie poziomu regulami, potrzebna droga
+  "przesuniecie J -> energia poziomu S" za wylacznikiem); L5b NIE (a: ten sam wspolczynnik Fermiego); L4 NIE (a, b: 9/8 importem, -9,1e-4 wobec
+  2e-6); L6 NIE (a, b: importy QED, x 27 i wiecej); L7 NIE (c: konstrukcja kopii otwarta; b: 6 - 8 % wobec 0,27 %; d: pola lokalnego brak w silniku).
+  Ogolnie: prototyp wyprowadza z dynamiki czesc importow silnika, ale z mniejsza dokladnoscia; jego wartoscia jest dowod wyprowadzenia.
+DECYZJA (wg kryterium preregu).  Jeden kandydat: L5a (Darwin stanow S jako skok fazy przy perycentrum, w miejsce importu #21 przy l = 0), za
+  wylacznikiem domyslnie wylaczonym (reguly 848: bajt w bajt, walidacja 72/72).  Alternatywa: bez przeniesienia (prototyp offline jako dowod).
+  Wybor -- do autora.

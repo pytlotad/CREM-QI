@@ -1,0 +1,40 @@
+AUDYT 987 -- PRZEGLAD PRZED L8.  Zrodla: dokument zakresu (d - d9, tabela audytow), Model.md (bilans zasady I, sekcja 5, sekcja 9), README.md.
+Pomiary: wodor 1S HFS 1 420,405 751 768 MHz (Hellwig 1970), 2S HFS 177,556 834 3 MHz (Kolachevsky 2009), 2P3/2 - 2P1/2 10 969,045 MHz (Hagley
+i Pipkin 1994), 1S - 2S (Parthey 2011), tau 2p 1,600 ns (Bickel i Goodman 1966); Ps 1S HFS 203 389,10 MHz (Ritter 1984), 1S - 2S (Fee 1993),
+n 2: nu0 (Gurung 2020), nu2 (Sheldon 2023).
+
+ETAP | Q1 prototyp: wyprowadza / importuje / wybor; liczba | Q2 silnik dzis | Q3 odp. w silniku | Q4 otwarty wybor | kryterium a b c d
+L1  kwantowanie L | blokady J_r i L przez pole lokalne (dwa zegary), dyskretne L = l + 1/2 (953); import: warunek startu J_r >= 1/2
+    (Maslov, d4); E = Bohr(J) do 4,6e-6 (954) | EBK z Maslowem i wybor torusa jako import (zasada I, zatrzask fali); energia poziomu regulami
+    (1S - 2S reszta -3,16 MHz = 1,3e-9) | CZESCIOWO (zatrzask fazy J istnieje; blokady polem lokalnym -- nie) | NIE | a CZESC. (wybor torusa,
+    bez warunku startu), b NIE (4,6e-6 wobec 1,3e-9), c TAK, d CZESC. -> NIE
+L2  quasi-3D | plaszczyzna orbity z precesja BMT (SOF 2, 961), spin-orbita tylko w fazie | spiny i orbita w 3D z BMT (sekcja 7.3) | TAK
+    (juz jest) | NIE | a NIE (nic nie zastepuje) -> NIE
+L3  relatywistyka (n, L) | energia i precesja apsyd = Sommerfeld do 0,2 % (945); linia 1S - 2S Z -8,1e-8 (916) | dokladna energia Sommerfelda
+    w poziomie (810, import #21 / #18): 2P 1,000002 pomiaru, 1S - 2S 1,3e-9 | CZESCIOWO | NIE | a TAK (energia Sommerfelda z ruchu),
+    b NIE (8e-8 wobec 1,3e-9, x 60) -> NIE
+L5a Darwin stanow S | skok fazy -pi / C^2 przy perycentrum (946), wybor S |Lc| < 1 (947, zamkniety); Darwin 1S 175,085 GHz (0,9996 - 1,0000 x
+    rachunek), 8 x 2S / 1S 1,0008; linia 1S - 2S po fakcie 4 - 5e-9 od Parthey | import #21 przy l = 0 (od 517, kontakt S z wzoru) | CZESCIOWO
+    (skok fazy w zegarze J sciezki mechanicznej -- zegar jest, energia poziomu liczona regulami, nie z J) | NIE (wybor S zamkniety w 947; dziedziczy
+    import L) | a TAK (#21 przy l = 0), b TAK (4 - 5e-9 wobec 1,3e-9, x 3,5), c TAK, d CZESC. -> KANDYDAT
+L5b kontakt nadsubtelny S | skok fazy -2 pi dJ <S1.S2>, dJ = (2/3) g1 g2 mu^2 / (m1 m2 C^2) (955); import: wspolczynnik Fermiego i <S1.S2>
+    (decyzja autora); 1S 1 420,637 MHz (+1,6e-4), 2S -1,8e-3 | kontakt Fermiego (zasada IV) + poprawki QED | CZESCIOWO | NIE | a NIE (ten sam
+    wspolczynnik w innej postaci) -> NIE
+L4  struktura subtelna | faza Thomasa-BMT + <1/r^3> x 9/8 (import, 957); 10 959,06 MHz = -9,1e-4 od pomiaru | 10 969,070 MHz = 1,000002 (810)
+    | CZESCIOWO | NIE | a NIE (9/8 importem), b NIE (x 450) -> NIE
+L6  pozytonium | anihilacja jako faza (QED wspolczynnik, 962), SSD (964), model wektorowy (965); 1S p-Ps / o-Ps -1,6e-3 od Ritter; nu0 0,967,
+    nu2 1,12 / 1,30 | 1S HFS -6e-5 (575, #11), nu0 -4,90 MHz, nu2 -2,68 MHz (720) | CZESCIOWO | NIE | a NIE (importy QED, <S1.S2>, 9/8,
+    kat), b NIE (x 27 i wiecej) -> NIE
+L7  przejscie promieniste | kopia promieniujaca + moment sily (971, decyzja autora); tau 2p 0,94 / 0,92 x przy jednej konstrukcji kopii (inne
+    0,35 - 2,27 x); Delta l tylko z jawnej symetrii (d9) | tempo E1 z elementu fali EBK (zasada II): tau 2p 1,59572 ns (-0,27 %); 2s metastabilne
+    z reguly Delta l | NIE (pole lokalne z kopia nie istnieje w silniku) | TAK (konstrukcja kopii, symetria stanu s) | c NIE, b NIE (6 - 8 % wobec
+    0,27 %) -> NIE
+
+WYNIK KRYTERIUM.  Jeden kandydat spelnia (a) - (d): L5a -- Darwin stanow S jako skok fazy -pi / C^2 przy perycentrum (zastepuje import #21 przy
+  l = 0 wyprowadzeniem z dynamiki; prototyp 1S - 2S 4 - 5e-9 od Parthey wobec 1,3e-9 silnika).  (d) tylko CZESCIOWO: silnik liczy energie
+  poziomu regulami, nie z zablokowanego J, wiec przeniesienie wymaga drogi "przesuniecie J -> energia poziomu S" w silniku (jak E0 w prototypie,
+  963 / 964) za wylacznikiem; wiersze [W] 1S - 2S wodoru i Lamb zaleza od #21 -- przy wylaczniku domyslnie wylaczonym walidacja 72/72 bez zmian.
+  Pozostale etapy: wyprowadzenia sa slabsze od importow silnika o 1 - 3 rzedy (L1, L3, L4, L6) albo zaleza od otwartej konstrukcji (L7), albo nie
+  zastepuja importu (L2, L5b).
+OGOLNIE.  Prototyp pola lokalnego wyprowadza z dynamiki to, co silnik importuje (wybor torusa, Sommerfeld, Darwin, przejscie promieniste), ale
+  z mniejsza dokladnoscia; silnik jest zgodny z pomiarami dzieki regulom I - IV.  Wartosc prototypu to dowod wyprowadzenia, nie poprawa liczb.

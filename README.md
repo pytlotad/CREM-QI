@@ -12676,6 +12676,16 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Przegląd przed decyzją o produkcji: co z prototypu warto przenieść do silnika (audyt 987)
+
+Etapy L1–L7 testowały w osobnym programie, czy z samej dynamiki pola lokalnego wynikają rzeczy, które silnik dziś bierze z reguł kwantowych. Przed decyzją, co przenieść do silnika, zestawiliśmy etap po etapie: co prototyp wyprowadza, co silnik robi dziś i jak oba wypadają wobec pomiarów.
+
+- **Silnik jest dokładniejszy prawie wszędzie**, bo korzysta z reguł. Struktura subtelna wodoru zgadza się z pomiarem do 2·10⁻⁶, a w prototypie do 9·10⁻⁴. Nadsubtelna pozytonium: 6·10⁻⁵ wobec 1,6·10⁻³.
+- **Jedno miejsce spełnia wszystkie warunki** zapisane z góry: poprawka Darwina dla stanów S (L5a). Prototyp wylicza ją z ruchu, jako przesunięcie fazy przy każdym przejściu przez perycentrum, a silnik bierze ją ze wzoru. Linia 1S–2S wodoru wychodzi w prototypie z dokładnością 4–5·10⁻⁹, a w silniku 1,3·10⁻⁹.
+- **Przejście promieniste (L7) się nie kwalifikuje:** zależy od nierozstrzygniętej konstrukcji kopii pola, a silnik nie ma pola lokalnego.
+
+Wniosek: prototyp nie poprawia liczb, ale pokazuje, że część „importów” da się wyprowadzić z dynamiki. Decyzja należy do autora: przenieść Darwina stanów S do silnika za wyłącznikiem albo zostawić prototyp jako osobny dowód.
+
 #### Tor promieniowania L7 zamknięty — co działa, a co zostaje warunkowe (audyt 986)
 
 Etap L7 sprawdzał, czy model sam wytwarza przejście promieniste 2p → 1s: bez ręcznego skoku, z energią oddawaną polu. Po dwudziestu audytach (967–985) zamykamy go. Kluczowe analizy odtworzyliśmy z archiwów bit w bit.

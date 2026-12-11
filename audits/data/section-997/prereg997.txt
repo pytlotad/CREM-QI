@@ -1,0 +1,38 @@
+AUDYT 997 -- SCISLY PED UKRYTY TULCZYJEWA DOMYSLNY TAKZE W SUMIE OPOZNIONEJ (TRYB O) POMIARU p814 (ZMIANA DOMYSLNA POMIARU;
+CREM_RETARDED_SPIN_EXACT_LEGACY=1 PRZYWRACA STAN 995 - 996).
+PREREG 2026-12-11 12:35 (przed kodem i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 996: przelacznik domyslny w trybie O wg regul 848).
+JUZ PRZED PREREGIEM.  Kod 996 (gRetardedSpinExact, retardedSpinExactDelta, bramki: gPairTorqueMeasurementActive, sila dipolowa, poza suma
+  zachowawcza), 995 (gThomasTulczyjewExact domyslny, wzor kontroli check995.sh), 863 (spinFormODefault: falsz przy zmiennych LEGACY i
+  jawnych ZDC).  996: OX (domyslny O + przelacznik) na u5e w 4 kanalach; 836 OS = domyslny O (995 N_O).
+KOD.  gRetardedSpinExact = jawne CREM_RETARDED_SPIN_EXACT  LUB  (spinFormODefault() i bez CREM_RETARDED_SPIN_EXACT_LEGACY, bez jawnego
+  CREM_THOMAS_TULCZYJEW_INSTANT i bez CREM_RETARDED_SPIN_DIRAC (867 -- inaczej podwojna poprawka dipola wlasnego)).  Archiwa trybu O z
+  jawnym CREM_THOMAS_TULCZYJEW_START (836) odtwarzaja sie od teraz z CREM_RETARDED_SPIN_EXACT_LEGACY=1 (ujawnione; w 995 zmienna START nie
+  wylaczala domyslnej postaci, tu tez nie).  Panel C1m.
+KONTROLE (p814, krok 2048, ziarno 5, wezel u5e, nowy kod, cale .err bajt w bajt):
+  N_O (domyslny tryb O): o-Ps, p-Ps, wodor F = 0, F = 1 = 996 OX (4);  G_O (domyslny O + CREM_RETARDED_SPIN_EXACT_LEGACY=1) o-Ps = 836 OS;
+  N_Z (domyslny + CREM_PAIR_TORQUE_CONSERVATIVE) wodor F = 0 = 994 ZX.  Razem 6.  Produkcja: zestawy 2 i 5Ps = 861 new.
+REGULY.
+ H997k (GLOWNA)  6 / 6 bajt w bajt.  Przewidywanie: TAK.
+ H997r  ORETEXACT996 w 4 / 4 N_O, brak w G_O i N_Z; TULEXACT994 w N_Z.  Przewidywanie: TAK.
+ H997p  produkcja 2 i 5Ps = 861 new bajt w bajt.  Przewidywanie: TAK.
+ DECYZJA  wszystkie TAK -> zmiana domyslna (commit); ktorakolwiek NIE -> kod cofniety do 7d25b0de.
+RAPORT.  Domyslny pomiar p814: obie sumy ze scislym pedem ukrytym; R = nu(O) - nu(Z) znow czysty udzial opoznienia (996: na u5e R_new =
+  R_old do 1e-5 MHz; na pelnej siatce z liniowosci o-Ps -0,5925, p-Ps -0,1352, wodor -1,1746 / +1,1753 MHz -- wniosek z jednego wezla).
+LIMITS.  Tylko pomiar p814; kontrole na jednym wezle.
+UJAWNIENIE.  Kod, runs/all.sh, check997.sh po tym preregu; drzewo 7d25b0de.
+UZUPELNIENIE 1 (2026-12-11 14:13, po biegach; wynik out/check997.txt).
+CZASY.  Kod, all.sh, check997.sh 12:35 (po preregu); build 12:38:19, produkcja 2 / 5Ps 12:43:53 / 12:46:32, 6 kontroli p814 do
+  14:12:36 (xargs -P 6, 0 FAIL); journalctl -k od 12:35: 0 wierszy OOM.
+ODSTEPSTWA.  check997.sh wymagal dodatkowo braku wiersza TULEXACT994 w N_O -- tego regula H997r nie zawiera.  W N_O wiersz wystepuje
+  raz: drukuje go wewnetrzne wywolanie allExternalForces z exact = 1 w retardedSpinExactDelta (996); w archiwum 996 OX jest tak samo
+  (wiersz 13 .err o-Ps), a N_O = 996 OX bajt w bajt.  Werdykt wg tekstu reguly; skrypt wypisal 2 / 6 przez swoj dodatkowy warunek.
+WERDYKTY.
+ H997k TAK (GLOWNA): 6 / 6 bajt w bajt (N_O x 4 = 996 OX u5e, G_O = 836 OS, N_Z wodor F = 0 = 994 ZX).
+ H997r TAK: ORETEXACT996 w 4 / 4 N_O, 0 w G_O i N_Z; TULEXACT994 w N_Z (1).
+ H997p TAK: produkcja zestawy 2 i 5Ps = 861 new bajt w bajt (out, err, kod).
+ DECYZJA: zmiana domyslna (commit).
+RAPORT.  Domyslny pomiar p814 ma teraz scisly ped ukryty Tulczyjewa w obu sumach (Z od 995, O od 997).  Przesuniecie domyslnego trybu O
+  (z 996, wezel u5e, Omega/2pi): wodor F = 0 -110 230,7, F = 1 +110 227,4, o-Ps -11 405,8, p-Ps +897,3 Hz; na pelnej siatce z liniowosci
+  Delta_O = Delta_Z: wodor -0,818 / +0,819, o-Ps -0,093, p-Ps +0,010 MHz.  R = nu(O) - nu(Z) wraca do wartosci sprzed 995 (o-Ps -0,5925,
+  p-Ps -0,1352, wodor F = 0 -1,1746, F = 1 +1,1753 MHz) i znow jest czystym udzialem opoznienia -- wniosek z jednego wezla (LIMITS).
+POST HOC.  Brak.

@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Pełny pęd ukryty domyślnie w obu częściach pomiaru (audyt 997)
+
+Poprawka z audytu 996 jest teraz domyślna także w części opóźnionej pomiaru tempa obrotu orbity. Stary stan przywraca
+`CREM_RETARDED_SPIN_EXACT_LEGACY=1`. Sprawdziliśmy to według zwykłych reguł zmiany domyślnej na jednym punkcie siatki orbit:
+
+- nowy domyślny bieg w czterech kanałach (ortopozytonium, parapozytonium, wodór F = 0 i F = 1) jest identyczny co do bajtu z biegiem
+  z włączonym przełącznikiem z audytu 996;
+- bieg ze zmienną legacy jest identyczny z dawnym archiwum (836), a część natychmiastowa — z archiwum 994;
+- dwa zestawy produkcyjne są identyczne z archiwum 861, więc produkcja się nie zmieniła.
+
+Skrypt kontrolny wymagał dodatkowo, żeby w części opóźnionej nie było wiersza diagnostycznego części natychmiastowej. Ten wiersz jednak
+jest — drukuje go poprawka z audytu 996, która korzysta z obliczenia natychmiastowego — i tak samo było w archiwum 996. Reguła
+z preregu tego warunku nie zawierała; odstępstwo zapisaliśmy.
+
+Co to daje: obie części pomiaru liczą teraz ten sam, pełny pęd ukryty spinu, więc ich różnica znów mierzy samo opóźnienie pól (tak jak
+przed audytem 995). Wątek „brakującego członu Tulczyjewa”, otwarty od audytu 866, jest zamknięty w całym pomiarze.
+
 #### Pełny pęd ukryty także w części opóźnionej pomiaru (audyt 996)
 
 Część opóźniona pomiaru (pola z historii ruchu) nie miała poprawki z audytów 993–995. Dodaliśmy ją jako przełącznik

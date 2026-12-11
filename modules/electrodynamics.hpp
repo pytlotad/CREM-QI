@@ -5762,7 +5762,12 @@ inline MutualForces retardedSpinDiracDelta(const State& s,const Vec3& firstTotal
 // Delta = F_ZX(x) - F_ZT(x) of allExternalForces in the Tulczyjew form (834) with vs without the exact hidden momentum and proper
 // dipole of 994 (no 841 / 843) -- the correction is order 1/c^4, its retardation alpha^8 (as 846 / 867).  Same gates as 867.
 // Prints PAIR ORETEXACT996 on with |Delta|/|F| at the first call.  Unset: bit for bit.
-inline bool gRetardedSpinExact=std::getenv("CREM_RETARDED_SPIN_EXACT")!=nullptr;
+// Audit 997: default of the retarded sum of the p814 apse measurement in the O spin form (863) -- unless
+// CREM_RETARDED_SPIN_EXACT_LEGACY=1 (restores 995-996 bit for bit), an explicit CREM_THOMAS_TULCZYJEW_INSTANT or
+// CREM_RETARDED_SPIN_DIRAC (867, would double the proper-dipole correction) is set.
+inline bool gRetardedSpinExact=std::getenv("CREM_RETARDED_SPIN_EXACT")!=nullptr
+    ||(spinFormODefault()&&std::getenv("CREM_RETARDED_SPIN_EXACT_LEGACY")==nullptr
+       &&std::getenv("CREM_THOMAS_TULCZYJEW_INSTANT")==nullptr&&std::getenv("CREM_RETARDED_SPIN_DIRAC")==nullptr);
 inline MutualForces retardedSpinExactDelta(const State& s,const Vec3& firstTotal) {
     const bool c0=gMeasurementConservativeForce, d0=gSpinOrbitDirac, k0=gSpinOrbitCanonical, t0=gThomasTulczyjewInstant, x0=gThomasTulczyjewExact;
     gMeasurementConservativeForce=true; gSpinOrbitDirac=false; gSpinOrbitCanonical=false; gThomasTulczyjewInstant=true;

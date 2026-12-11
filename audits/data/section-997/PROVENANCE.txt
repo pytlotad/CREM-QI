@@ -1,0 +1,9 @@
+AUDYT 997 -- PROVENANCE (ZMIANA DOMYSLNA POMIARU p814: SCISLY PED UKRYTY TULCZYJEWA TAKZE W SUMIE OPOZNIONEJ (TRYB O);
+CREM_RETARDED_SPIN_EXACT_LEGACY=1 PRZYWRACA 995 - 996)
+Kod: drzewo 7d25b0de + modules/electrodynamics.hpp (gRetardedSpinExact domyslny) + configuration_panel.hpp (C1m).  Zbudowane w runs/all.sh
+  (12:38:19): p814 (zrodlo section-814) i crem_interactions (make, kopia drzewa bez .git / audits).
+Prereg prereg997.txt (2026-12-11 12:35; UZUPELNIENIE 1 po biegach).
+Biegi (out/runs997.log): produkcja 2 (--phenomenon 2 --runs 16 --seed 466) i 5Ps (--phenomenon 5 --runs 50 --seed 551); 6 kontroli p814
+  (krok 2048, ziarno 5, wezel u5e), 12:38 - 14:12, xargs -P 6, ulimit -v 2500000 na zadanie.
+Kontrole: check997.sh -> out/check997.txt (bajt w bajt z archiwami 996, 836, 994 i produkcja z 861 reg/new; archiwa rozpakowane do
+  out/base, usuniete).  Surowe: runs/runs997.tar.xz (= out/runs).  Wyjscia produkcji porownane w scratchpadzie, nie zachowane.

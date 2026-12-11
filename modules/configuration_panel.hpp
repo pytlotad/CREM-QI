@@ -1031,6 +1031,11 @@ inline int zeroPointModes = 64;
 //      (Tulczyjew Thomas with vs without the exact hidden momentum and proper
 //      dipole of 994), so the retarded sum gets the 994 correction.  Prints
 //      PAIR ORETEXACT996 on.  Unset: bit for bit.
+//      AUDIT 997: ON BY DEFAULT in the retarded sum of the p814 apse
+//      measurement (O spin form).  CREM_RETARDED_SPIN_EXACT_LEGACY=1 restores
+//      995-996 bit for bit (also needed for the 836-type archives with an
+//      explicit CREM_THOMAS_TULCZYJEW_START); an explicit
+//      CREM_THOMAS_TULCZYJEW_INSTANT or CREM_RETARDED_SPIN_DIRAC keeps it off.
 // C1n. CREM_SPIN_FORM_LEGACY=1 -- restores the pre-848 measurement defaults
 //      (spin form Z in the instantaneous sum, Tulczyjew in the retarded one)
 //      bit for bit (audits 847, 848).  Production is not affected.

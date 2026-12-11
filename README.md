@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Powrót do silnika: co w nim jeszcze jest otwarte (audyt 992)
+
+Po zamknięciu drogi pola lokalnego przejrzeliśmy, co zostało do zrobienia w samym silniku. Od audytu 867 jego kod się nie zmieniał.
+
+Najpierw sprostowanie: dwa wątki, które w poprzednim podsumowaniu nazwaliśmy otwartymi — dryf okna wypłaty i postać sprzężenia
+spin–orbita w produkcji — zostały zamknięte już w audytach 851–854.
+
+Wobec pomiarów silnik stoi tak:
+- czasy życia para- i ortopozytonium zgadzają się w granicy niepewności (+0,7σ i +0,35σ);
+- struktura subtelna 2P wodoru, nadsubtelna 2P₁/₂ i czas życia 2p — w 1–2σ;
+- większe odchyłki mają tylko wielkości, w których brakuje poprawek elektrodynamiki kwantowej wyższych rzędów: nadsubtelna 1s
+  pozytonium, linia 1S–2S pozytonium, przedziały n = 2 pozytonium, przesunięcie Lamba i 1S–2S wodoru.
+
+Klasycznych wątków otwartych zostało kilka, ale żaden nie zmienia liczb produkcji. Największą odchyłkę (pośrednio, przez porównanie
+z Diracem) ma brakujący człon jednej z postaci precesji Thomasa w ścieżce pomiarowej — to rekomendowany następny krok, najpierw jako
+rachunek na papierze. Dodanie brakujących poprawek kwantowych z literatury to osobna decyzja autora.
+
 #### Bilans drogi pola lokalnego: co wyszło z dynamiki, a co trzeba było wpisać (audyt 991)
 
 Od audytu 871 do 990 budowaliśmy obok silnika osobny program, w którym atom ma „pole lokalne”: orbita zostawia ślad, a ślad

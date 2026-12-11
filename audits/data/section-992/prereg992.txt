@@ -1,0 +1,39 @@
+AUDYT 992 -- PRZEGLAD OTWARTYCH WATKOW SILNIKA PRODUKCYJNEGO PO POWROCIE Z DROGI POLA LOKALNEGO (BEZ BIEGOW, BEZ ZMIANY KODU).
+PREREG 2026-12-11 07:38 (przed zestawieniem i rekomendacja).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 991: powrot do produkcji silnika -- przeglad
+  otwartych watkow, wskazac najblizszy bramki; w kandydacie wymienione dryf okna wyplaty 849 - 850 i ZDC w produkcji 848).
+JUZ PRZED PREREGIEM (ujawnienie).  Przed tym preregiem przeczytalem log 840 - 870, sekcje 9 i 10 Model.md oraz wpis 734.  Wiem juz, ze:
+  (1) dryf okna zamknieto w 851 - 852 (stabilny przyrost fotonu domyslny), ZDC w produkcji zmapowano w 853 - 854 -- kandydat 991 nazwal je
+  otwartymi bledem (stan z 848d / 850d, nie z 852 / 854); (2) od 867 kod silnika nie byl zmieniany (868 - 991 offline albo bez zmiany kodu);
+  (3) ostatnie niewykonane DALEJ silnika to 866d (b) / 867d: brakujacy nieparzysty czlon postaci Tulczyjewa (-0,0895 MHz) w sciezce pomiarowej
+  p814; (4) lista "Otwarte (stan audytu 618)" w sekcji 10 Model.md ma punkt (a) (dryf temp E1 stanow s, n >= 7) zamkniety pozniej przez 734;
+  (5) reszty sekcji 9 wobec pomiarow znam z tabeli (Ps nu0, nu2, 1S - 2S; wodor 1S - 2S, Lamb, tau 2p, 3p).
+PYTANIA.
+ Q1  lista watkow silnika z ostatnim zapisem DALEJ / "otwarte" (log 600 - 867, sekcja 10 Model.md): status ZAMKNIETY / OTWARTY, audyt zamkniecia.
+ Q2  dla obserwabli produkcji z pomiarem (tabela sekcji 9): reszta w sigma pomiaru, osobno wodor F = 0 / F = 1 i p-Ps / o-Ps tam, gdzie tabela
+   je rozroznia; przyczyna zapisana w tabeli (QED z literatury / dynamika / regula).
+ Q3  dla kazdego OTWARTEGO watku: czy lezy w zakresie modelu (klasyczna dynamika albo nazwana regula I - IV) czy wymaga nowego importu QED; czy
+   nastepny krok jest zdefiniowany; koszt (bez biegow / biegi).
+KRYTERIUM REKOMENDACJI (z gory).  Watek "najblizszy bramki" = OTWARTY, w zakresie modelu, z zdefiniowanym nastepnym krokiem; wsrod takich
+  pierwszenstwo ma ten, ktory dotyka obserwabli produkcji z reszta > 1 sigma pomiaru; jesli takiego brak -- ten z najwieksza reszta w dowolnej
+  sciezce wobec pomiaru (posrednio).  Watki wymagajace nowego importu QED -- do autora, bez rekomendacji.  Jesli zaden watek w zakresie -- do autora.
+DECYZJA.  Rekomendacja wg kryterium; wykonanie -- nastepny audyt po decyzji autora.  Sprostowanie kandydata 991 (watki 848 - 850 zamkniete) i
+  odswiezenie listy "Otwarte" w sekcji 10 Model.md -- w tym samym commicie (dokumentacja, bez zmiany modelu).
+LIMITS.  Tylko istniejace zapisy; liczby z tabel i logu bez ponownego liczenia (poza sigma = reszta / niepewnosc pomiaru).
+UJAWNIENIE.  Przeglad pisany po tym preregiem czesciowo znany (patrz wyzej); drzewo 54aecbb4.
+
+UZUPELNIENIE 1 (2026-12-11 07:39, po przegladzie).
+CZASY.  Przeglad -> out/przeglad992.md (07:39); bez biegow.
+ODSTEPSTWA.  Brak.  Niepewnosc HFS Ishida 2014 wzieta z repozytorium (0,0016 GHz, jak zapisana w repozytorium).
+WYNIKI.  Q1: zamkniete -- dryf okna (851 - 852), ZDC w produkcji (853 - 854), -7,7 % o-Ps (862), start O (863 - 865), zapadanie n > 1
+  (855 - 861), punkt (a) sekcji 10 (734).  Otwarte w zakresie -- nieparzysty czlon Tulczyjewa (866d b / 867d), czesc parzysta Thomasa w O
+  (+0,063 MHz), szum O w Ps, p-Ps / o-Ps przy zapadaniu n = 1 (0,997 / 1,047).  Otwarte poza zakresem -- blok m alpha^6 Ps n = 2, QED wodoru
+  alpha (Z alpha)^6, HFS Ps poza jedna petla.
+  Q2: produkcja wobec pomiaru: tau p-Ps +0,7 sigma, o-Ps +0,35; HFS 1s Ps -8 (Ishida) / -11 (Ritter); 1S - 2S o-Ps +3,7; nu0 -8,0; nu2 -2,8;
+  wodor 2P -1,7 (+0,99 z niepewnoscia QED), Lamb +144 / -66, 1S - 2S >> 1 (1,3e-9), HFS 2P1/2 -0,37, tau 2p -1,1.  Wszystkie > 1 sigma = QED
+  wyzszych rzedow.  Wodor F = 0 = F = 1 w tych wierszach; p-Ps / o-Ps osobno dla czasow zycia.
+  Q3: zaden watek w zakresie nie dotyka obserwabli produkcji z reszta > 1 sigma.
+DECYZJA (wg kryterium preregu).  Rekomendacja: nieparzysty czlon postaci Tulczyjewa (najwieksza reszta posrednio: sciezka pomiarowa
+  p814, 2P wodoru F = 0 +5,3 sigma, F = 1 -6,9 sigma w tempie apsyd, 867); krok: rachunek analityczny 1/c^4 bez biegow.  Importy QED (blok
+  m alpha^6 Ps, HFS Ps, alpha (Z alpha)^6 wodoru) -- do autora bez rekomendacji.  Sprostowanie kandydata 991 i odswiezona lista "Otwarte"
+  w sekcji 10 Model.md -- w tym commicie.
+POST HOC.  Brak.

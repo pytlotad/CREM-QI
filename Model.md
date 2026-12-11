@@ -10,7 +10,7 @@ jest w nim klasyczne, co jest importem kwantowym i jak wypada wobec pomiarów.
 Szczegóły pomiarów, historia zmian i wycofane twierdzenia są w `README.md` i w
 pliku audytu `audits/2026-09-10-para-ortho-after-dipole-fix.txt` (z danymi w
 `audits/data/section-NNN/`); tutaj są tylko odsyłacze do nich. Stan opisu:
-audyt 991 (2026-12-11). Każda zmiana modelu trafia tutaj w tym samym
+audyt 992 (2026-12-11). Każda zmiana modelu trafia tutaj w tym samym
 commicie co audyt.
 
 ## 1. Czym jest model
@@ -587,7 +587,7 @@ p-Ps i o-Ps: ten sam więz, ta sama częstotliwość obiegu i te same chwile fot
 
 Błędy usunięte po drodze (14): odczyt energii elips (892–894), opóźnienie odczytu energii stanów L = ½ (914–915), −0,13 p z rachunku kroku (928), „rząd 1” błędu kroku Ps (939), puste ramię Darwina w preregu (942), spin–orbita liczona drugi raz siłą obok fazy BMT (960), linia przez D ślepa na J (963), przypis ν₁ (966), τ 1,66 ns z orientacji zarodka (970), licznik pracy przy LL 1 (972), faza zapisu kopii e^{i(φ+Et)} (974), artefakty siatki kopii (977–978), czynnik 1,1 zejścia bez fazy progu (985), L5a jako kandydat do silnika (988). **Co to znaczy dla modelu:** prototyp pokazuje, że część treści zasady I (blokady, relatywistyka i spin w fazie, częstość przejścia) może być dynamiką pola, ale całkowitość, skok Maslowa, współczynniki kontaktowe i kształt stanu zostają wpisane — dokładnie w tych miejscach, w których silnik ma importy. Silnik liczy te same wielkości dokładniej z reguł I–IV, więc nic nie przenosimy (d¹⁰); prototyp zostaje dowodem offline. Zestawienie: `audits/data/section-991/out/zestawienie991.md`.
 
-**Bilans zasady I po audytach 743–991 (stan 2026-12-11).**
+**Bilans zasady I po audytach 743–992 (stan 2026-12-11).**
 
 | element | status | audyty |
 |---|---|---|
@@ -1123,6 +1123,8 @@ nieustalone po 200 obiegach. Warunek Langera nie jest wyprowadzony. Audyt
 423 (600 obiegów): \(L\) i \(L_z\) się nie ustalają; stan bliski EBK
 (\(L\approx2{,}53\hbar\), \(L_z\approx0\)) jest metastabilny (250–300 obiegów w dwóch
 przebiegach z różnych orientacji), potem przechodzi do \(L\approx2{,}65\),
+**Audyt 992 — przegląd otwartych wątków silnika produkcyjnego (bez biegów).** Polecenie autora: „Zróbmy 1” (kandydat 1 z 991: powrót do produkcji). Sprostowanie kandydata 991: dryf okna wypłaty i ZDC w produkcji, nazwane tam otwartymi, zamknięto w 851–852 i 853–854. Od 867 kod silnika się nie zmienił. Obserwable produkcji wobec pomiaru: τ p-Ps +0,7σ, o-Ps +0,35σ; 2P wodoru −1,7σ (+0,99σ z niepewnością QED), HFS 2P₁/₂ −0,37σ, τ 2p −1,1σ; każda reszta powyżej 1σ (HFS 1s Ps −8σ / −11σ, 1S–2S o-Ps +3,7σ, ν₀ −8,0σ, ν₂ −2,8σ, Lamb i 1S–2S wodoru) to QED wyższych rzędów, których model nie ma. W zakresie modelu otwarte zostały: nieparzysty człon postaci Tulczyjewa (866–867), część parzysta Thomasa w postaci O, szum postaci O w Ps i różnica p-Ps / o-Ps czasu zapadania n = 1 (bez pomiaru). Wg kryterium preregu żaden z nich nie dotyka obserwabli produkcji z resztą > 1σ; największą resztę pośrednio ma człon Tulczyjewa (ścieżka pomiarowa p814: F = 0 +5,3σ, F = 1 −6,9σ przedziału 2P w tempie apsyd) — rekomendacja: rachunek analityczny 1/c⁴ bez biegów. Importy QED (blok mα⁶ Ps, HFS Ps, α(Zα)⁶ wodoru) — do autora. Lista „Otwarte” w sekcji 10 odświeżona. **Co to znaczy dla modelu:** produkcja jest w granicy tego, co da się osiągnąć bez nowych importów QED; dalsza poprawa liczb wobec pomiarów wymaga decyzji o imporcie, a wątki klasyczne dotyczą spójności ścieżki pomiarowej, nie wyników produkcji.
+
 **Audyt 991 — bilans drogi pola lokalnego (871–990; bez biegów).** Polecenie autora: „Zróbmy 1” (kandydat 1 z 990). Prereg ustalił z góry kryterium klasyfikacji (wyprowadzone / warunkowe / import; współczynnik policzony ze znanego wyniku = import, lekcja 988) i zestawienie z dzienników bez ponownej analizy archiwów. Wynik — tabela „Bilans prototypu pola lokalnego” w sekcji 5: wyprowadzone są przyciąganie blokad J, energia = Bohr(J) niezależnie od L (4,6·10⁻⁶), relatywistyka (Sommerfeld do 0,2 %), precesja BMT (6,6·10⁻⁴), ciemność stanu zablokowanego, znak i rząd 2P₃/₂ − 2P₁/₂ (0,885 / 0,890 pomiaru), częstość przejścia (10⁻⁵) i bilans (2·10⁻⁵); warunkowe — blokada L (skok Maslowa w zegarze χ, zarodek J_r ≥ ½) i τ 2p (0,94 / 0,92 × 1,600 ns przy jednej z siedmiu konstrukcji kopii); import — cel 2πn, 9/8, Darwin (= import 17), ⟨S₁·S₂⟩ i Fermi, anihilacja QED, kąt modelu wektorowego, Δl, kształt stanu. Wodór F = 0 i F = 1 oraz p-Ps i o-Ps różnią się tylko w częściach spinowych. 14 błędów usuniętych po drodze. **Co to znaczy dla modelu:** prototyp nie zmienia listy importów silnika; pokazuje, że importy siedzą dokładnie tam, gdzie dynamika pola lokalnego nie sięga (całkowitość i Maslow, kontakt, kształt stanu). Droga pola lokalnego jest zamknięta jako dowód offline.
 
 **Audyt 990 — M0 planu „stany jako mody pola”: źródło modów (local984 bez zmian, tylko pomiar).** Polecenie autora: „Zróbmy 1” — przyjąć szkic `audits/2026-12-11-zakres-stanow-jako-modow-pola.md` i zrobić M0. Część (i), z zapisów: równanie pola z 743 (i ψ_t = −∇²ψ/2 + Vψ, „obwiednia fali c²/v” ruchu względnego) zostało w 743 przyjęte jako postać pola, a nie wyprowadzone z innej dynamiki modelu; 748 wyprowadza z niego fazę Maslowa i długość Langera, ale samo równanie jest równaniem Schrödingera (H990r NIE). Pole lokalne L0–L7 ma inną dynamikę (zapis jądrem i zanik, bez laplasjanu i propagacji). Część (ii), pomiar: przekrycie U stacjonarnej kopii pola lokalnego stanu (n, l) z modem ψ_{n,l,m=l} w płaszczyźnie orbity (promień a₀/μ). Kopia z fazą kątową lθ i falą radialną (981, 984) daje U = 0,692 / 0,174 / 0,612 dla 1s / 2s / 2p w wodorze F=0 = F=1 i 0,693 / 0,176 / 0,616 w p-Ps = o-Ps — próg 0,9 nieosiągnięty (**H990m NIE**); zrzuty 4000 / 8000 zgodne (H990z TAK). Po jawnej symetrii (rzut P_l, jak 982) U = 0,75 / 0,81 / 0,95: kopia 2p staje się modem, stany s nie, bo jądro W = 2 a₀ rozmywa ślad orbity szerzej niż e^{−r/a}. Kopia z fazą działania (979) daje 0,48 / 0,11 / 0,09, a jej 2p jest najbliżej modu 3d (0,26) — harmonika m ≈ n. W kopii 2s z fazą lθ udział modu 2p wynosi 0,16 — to źródło dipola 2s → 1s z 981. **Co to znaczy dla modelu:** stan kwantowy (mod) nie wynika z dynamiki pola lokalnego — ani jego symetria kątowa, ani profil radialny; równanie, którego mody dają Maslowa i Langera, jest postacią przyjętą, równoważną Schrödingerowi. Zgodnie z decyzją (a) planu M plan zamyka się po M0, a zasada II (elementy macierzowe z fal) pozostaje importem.
@@ -2608,7 +2610,17 @@ parę daje rozrzut temp.
 - **Poniżej \(n=1\):** w trybie fotonowym z regułą działania nie ma
   poziomów; w trybie ciągłym orbita przechodzi klasyczną katastrofę
   promienistą (\(\approx199\) ps), której prawdziwe pozytonium nie przechodzi.
-- **Otwarte (stan audytu 618):**
+- **Otwarte w silniku (stan audytu 992; od 867 kod silnika bez zmian).** Pełne zestawienie: `audits/data/section-992/out/przeglad992.md`.
+  - **W zakresie modelu:** nieparzysty człon postaci Tulczyjewa (−0,0895 MHz) w ścieżce pomiarowej p814 — postać O odbiega od Diraca w
+    tempie apsyd 2P wodoru o +5,3σ (F = 0) / −6,9σ (F = 1), produkcja (energia Sommerfelda, +0,99σ) bez zmian (866, 867); część parzysta
+    Thomasa w postaci O (wodór +0,063 MHz, 838, 865); szum postaci O w Ps przy dużym mimośrodzie (865, ~3000 × poniżej niepewności ν₀);
+    czas zapadania n = 1 wobec wzoru Petersa p-Ps 0,997 / o-Ps 1,047 (kontrola integratora, bez pomiaru, 861).
+  - **Poza zakresem (import QED):** blok mα⁶ poziomów n = 2 Ps i α⁶ w 1S–2S (ν₀ −4,90 MHz = −8,0σ Gurung 2020, ν₂ −2,68 MHz = −2,8σ
+    Sheldon 2023, 1S–2S o-Ps +11,68 MHz = +3,7σ Fee 1993; 820); HFS 1s Ps poza jedną pętlą (−13 MHz: −8σ Ishida 2014, −11σ Ritter 1984);
+    α(Zα)⁶ wodoru (Lamb +0,46 / −0,79 MHz, 1S–2S −3,16 MHz).
+  - **Zamknięte od listy 618:** punkt (a) (tempo E1 z fali EBK, 734); dryf okna wypłaty (851–852); ZDC w produkcji (853–854); −7,7 % o-Ps
+    (862); start postaci O (863–865); pomiar zapadania przy n > 1 (855–861).
+- **Otwarte (stan audytu 618; historia, aktualna lista wyżej):**
   (a) tempo E1 reguły B dryfuje z \(\Delta n\): kanały \(\Delta l=-1\) w punkcie
   środkowym spadają z \(\Delta n\) (3p→1s 0,45 QM, 584), więc \(\Delta l=-1\) liczy się
   na orbicie początkowej, a \(\Delta l=+1\) w punkcie środkowym — dwa miejsca to
@@ -2812,6 +2824,7 @@ parę daje rozrzut temp.
   środkowym (`CREM_HIDDEN_J_ENDPOINT=1` przywraca). Dryf ÷29–46; o-Ps ze startu 2p 142,046 ns = start 1s (średnio — w rozbiciu na \(J'\) różnice \(\pm4\cdot10^{-5}\), 636); linie 2p → 1s po kaskadzie
   ostre (rozrzut \(3\cdot10^{-9}\) eV, z obrotem = bez do 0,7 MHz). Zostaje fizyczne odchylenie \(|L|\) od \((l+\tfrac12)\hbar\) o
   \(|\Delta\mathbf J_{\rm hid}|\sim2\cdot10^{-6}\hbar\) (człon modelu, 456/562).
+- **Audyt 992 (przegląd otwartych wątków silnika, bez biegów):** wątki 848–850 zamknięte w 851–854 (sprostowanie 991); reszty produkcji > 1σ tylko z brakujących QED; w zakresie otwarte: nieparzysty człon Tulczyjewa (rekomendacja), część parzysta Thomasa w O, szum O w Ps, p-Ps / o-Ps zapadania n = 1; lista „Otwarte” w sekcji 10 odświeżona.
 - **Audyt 991 (bilans drogi pola lokalnego 871–990, bez biegów):** tabela wyprowadzone / warunkowe / import w sekcji 5; wyprowadzone blokady J (przyciąganie), E = Bohr(J), relatywistyka, BMT, ciemność, częstość i bilans przejścia; warunkowe blokada L i τ 2p; import cel 2πn, 9/8, kontakt, Δl, kształt stanu; 14 błędów usuniętych; silnik bez zmian.
 - **Audyt 990 (M0: źródło modów, local984 bez zmian, tylko pomiar):** r NIE (równanie pola 743 przyjęte, nie wyprowadzone), **m** NIE (U kopii z modem 0,69 / 0,17 / 0,61 dla 1s / 2s / 2p; po jawnej symetrii 0,75 / 0,81 / 0,95), z TAK; **plan M zamknięty po M0**; zasada II zostaje importem.
 - **Audyt 989 (przegląd przed etapem budowy stanów, bez biegów):** dokument quasi-3D zastąpiony, etap stanów bez planu; wg kryterium rekomendowana konstrukcja C — stan jako mod pola (Δm = ±1 z całek kątowych, tempo Fermiego 0,998; 781–784); A i B odpadają; szkic nowego zakresu do przyjęcia przez autora. Szkic: `audits/2026-12-11-zakres-stanow-jako-modow-pola.md` (M0–M5).

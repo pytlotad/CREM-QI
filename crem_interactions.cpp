@@ -96,6 +96,7 @@
 #include "modules/censoring_analysis.hpp"
 #include "modules/physical_constants.hpp"
 #include "modules/particle_species.hpp"
+#include "modules/capture_ebk_table.hpp"
 #include "modules/two_body_kinematics.hpp"
 #include "modules/qed_reference.hpp"
 #include "modules/root_export.hpp"
@@ -2583,6 +2584,16 @@ inline bool captureModeRule() {
     static const bool on=std::getenv("CREM_CAPTURE_TRAJECTORY_HAZARD")==nullptr;
     return on;
 }
+// Audit 1008: passages that CREM_CAPTURE_EBK=1 hands back to the mode rule (eps outside the table, l_in > 16); printed at exit,
+// only with the switch, as CAPTURE_EBK1008.
+struct CaptureEbkFallback1008 {
+    std::atomic<long> count{0};
+    ~CaptureEbkFallback1008() {
+        if(std::getenv("CREM_CAPTURE_EBK"))
+            std::fprintf(stderr,"CAPTURE_EBK1008 on, passages handed to rule 579: %ld\n",count.load());
+    }
+};
+inline CaptureEbkFallback1008 captureEbkFallback1008;
 inline std::vector<CaptureChannel> captureModeRuleChannels(double kineticEnergy,
         double angularMomentum,int maximumLevel=16) {
     std::vector<CaptureChannel> out;
@@ -2592,6 +2603,30 @@ inline std::vector<CaptureChannel> captureModeRuleChannels(double kineticEnergy,
     const double K=kineticEnergy/energyUnit;
     if(!(K>0.0)||!(angularMomentum>=0.0)) return out;
     const int lin=static_cast<int>(std::floor(angularMomentum/hbar));
+    // CAPTURE FROM EBK WAVES (audit 1008; measurement switch CREM_CAPTURE_EBK=1, default off).  The channels (n, l' = l_in +- 1)
+    // take their per-passage probabilities from modules/capture_ebk_table.hpp: dipole elements between the EBK continuum wave
+    // (uniform Airy + Langer, audit 1003) and the bound EBK wave (audits 733-734) -- offline (1006-1007) the summed capture is
+    // 0.96-0.99 of the exact cross section against 0.75-0.89 for the mode rule below.  Linear in log P between the log-eps nodes,
+    // eps = K/B from 1e-3 to 10; outside that range or for l_in > 16 the mode rule below, counted (CAPTURE_EBK1008 at exit).
+    static const bool captureEbk=std::getenv("CREM_CAPTURE_EBK")!=nullptr;
+    if(captureEbk) {
+        const double x=(std::log10(2.0*K)-capture_ebk::kLogEpsMin)/capture_ebk::kLogEpsStep;
+        if(x>=0.0&&x<=capture_ebk::kEps-1&&lin<capture_ebk::kL) {
+            const int i=std::min(static_cast<int>(std::floor(x)),capture_ebk::kEps-2);
+            const double f=x-i;
+            for(int s=0;s<2;++s) {
+                const int lp=s==0?lin-1:lin+1;
+                if(lp<0) continue;
+                for(int n=lp+1;n<=std::min(maximumLevel,capture_ebk::kN);++n) {
+                    const double A=capture_ebk::kP[i][lin][n-1][s], B=capture_ebk::kP[i+1][lin][n-1][s];
+                    const double P=(A>0.0&&B>0.0)?std::exp((1.0-f)*std::log(A)+f*std::log(B)):(1.0-f)*A+f*B;
+                    if(P>0.0) out.push_back({n,lp,P});
+                }
+            }
+            return out;
+        }
+        captureEbkFallback1008.count.fetch_add(1);
+    }
     const double a=fineStructureConstant;
     const int nodes=200001; const double span=20.0;
     for(int lp: {lin-1,lin+1}) {

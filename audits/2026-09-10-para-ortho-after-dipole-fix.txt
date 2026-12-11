@@ -14929,3 +14929,8 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1007b. RAPORT.  Kanaly odpadajace: 1e-3 - 1e-8 sumy, razem <= 0,2 %; regula 579 suma 0,886 / 0,864 / 0,748; wodor i Ps te same stosunki; bieg 1 przerwany bledem etykiety (ujawniony).
 1007c. POST HOC.  Dokladnosc odniesienia dla najmniejszych elementow nie sprawdzana.
 1007d. DECYZJA.  Fala EBK potwierdzona dla sumy i kanalow niosacych wychwyt; Lambda eksperymentu 5 z fali EBK (zmiana produkcji) -- do autora; silnik bez zmian.
+1008. Hazard wychwytu eksperymentu 5 z fali EBK: przelacznik pomiarowy CREM_CAPTURE_EBK=1 (domyslnie wylaczony); tablica modules/capture_ebk_table.hpp z tab1008.py (data audits/data/section-1008/).
+1008a. WERDYKTY.  H1008i NIE (interpolacja: kanal 2,28 % przy eps 1,15; suma <= 0,3 %), H1008p TAK (produkcja 2 i 5Ps = 861), H1008r (GLOWNA) TAK (5Ps: sigma_capture 6518,95 -> 7160,3 b, x 1,0984; 0 przelotow do 579).
+1008b. RAPORT.  p-Ps : o-Ps 12,51 : 28,36 -> 13,68 : 30,94 (oba x 1,09); stosunek do Kramersa przy <E_CM> 1,127 -> 1,237 (srednia energia, nie przekroj dokladny).
+1008c. POST HOC.  Brak.
+1008d. DECYZJA.  Przelacznik zostaje pomiarowy; domyslnosc (zmiana eksperymentu 5) -- do autora.

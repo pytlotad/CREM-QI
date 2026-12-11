@@ -12676,6 +12676,20 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Wychwyt z fali EBK w silniku — przełącznik (audyt 1008)
+
+Reguła z audytów 1006–1007 jest teraz w silniku, na razie jako przełącznik `CREM_CAPTURE_EBK=1` (domyślnie wyłączony). Szanse
+wychwytu na każdą orbitę do n = 16 policzyliśmy raz, poza silnikiem, i zapisaliśmy w tablicy (`modules/capture_ebk_table.hpp`);
+silnik odczytuje z niej szansę wychwytu w eksperymencie 5 zamiast z reguły klasycznej.
+
+- Bez przełącznika wyniki produkcji są identyczne co do bajtu z archiwum — nic się nie zmieniło.
+- Z przełącznikiem, na tych samych 50 zdarzeniach eksperymentu 5 (pozytonium), przekrój wychwytu rośnie o 9,8 % (z 6519 do 7160 barnów);
+  rachunek offline przewidywał około 13 %. Proporcja parapozytonium do ortopozytonium się nie zmienia — oba rosną tak samo.
+- Jedna zapisana z góry kontrola nie przeszła: odczyt tablicy między węzłami myli pojedynczy kanał o 2,3 % (dopuszczaliśmy 2 %), sumę
+  o najwyżej 0,3 %.
+
+Czy włączyć przełącznik na stałe — to zmienia wynik eksperymentu 5 — zdecyduje autor.
+
 #### Ślepe potwierdzenie wychwytu z fali (audyt 1007)
 
 Powtórzyliśmy rachunek z audytu 1006 na nowych punktach (orbity do n = 6, energie 0,41 eV, 4,1 eV i 41 eV), z poprawionym wzorem

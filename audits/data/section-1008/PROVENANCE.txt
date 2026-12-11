@@ -1,0 +1,8 @@
+AUDYT 1008 -- PROVENANCE (PRZELACZNIK CREM_CAPTURE_EBK: HAZARD WYCHWYTU EKSPERYMENTU 5 Z FALI EBK)
+Kod: tab1008.py -> modules/capture_ebk_table.hpp (funkcje u_ebk2 z ../section-733/ana733.py, kontinuum EBK jak ../section-1003/p1003.py
+  na siatce r); crem_interactions.cpp (include, CaptureEbkFallback1008, galaz CREM_CAPTURE_EBK w captureModeRuleChannels);
+  modules/configuration_panel.hpp (B6).  Drzewo 25d6570e + te zmiany.
+Prereg prereg1008.txt (2026-12-11 16:22; UZUPELNIENIE 1 po biegach).
+Biegi: runs/all.sh (build crem_interactions w scratchpadzie; produkcja 2 --runs 16 --seed 466; 5Ps --phenomenon 5 --runs 50 --seed 551
+  bez i z CREM_CAPTURE_EBK=1), out/runs1008.log; check1008.sh -> out/check1008.txt (861 reg/new z archiwum, rozpakowane, usuniete).
+  Surowe: runs/runs1008.tar.xz (out, err, kod trzech biegow).

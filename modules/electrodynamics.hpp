@@ -4754,7 +4754,12 @@ inline MutualForces spinOrbitCanonicalCorrection(const State& s) {
 // velocity, s the proper spin); total time derivative by central difference along d' = v_rel, v' = carrier Coulomb acceleration,
 // s' = Thomas-BMT dipole rate.  Audit 993: static probe, hydrogen apse rate = Dirac FW to 0.0001 MHz in the part odd in the spin.
 // Prints PAIR TULEXACT994 on.  Unset: bit for bit.
-inline bool gThomasTulczyjewExact=std::getenv("CREM_THOMAS_TULCZYJEW_EXACT")!=nullptr;
+// Audit 995: default of the conservative sum of the p814 apse measurement in the O spin form (863) -- unless
+// CREM_THOMAS_TULCZYJEW_EXACT_LEGACY=1 (restores 863-994 bit for bit) or an explicit Tulczyjew research form
+// (CREM_THOMAS_TULCZYJEW_INSTANT, audits 834-867) is set, so the archives reproduce without the legacy variable.
+inline bool gThomasTulczyjewExact=std::getenv("CREM_THOMAS_TULCZYJEW_EXACT")!=nullptr
+    ||(spinFormODefault()&&std::getenv("CREM_PAIR_TORQUE_CONSERVATIVE")!=nullptr
+       &&std::getenv("CREM_THOMAS_TULCZYJEW_EXACT_LEGACY")==nullptr&&std::getenv("CREM_THOMAS_TULCZYJEW_INSTANT")==nullptr);
 inline MutualForces tulczyjewExactCorrection(const State& s) {
     MutualForces out{};
     State localState{s}; localState.firstAcceleration={}; localState.secondAcceleration={};

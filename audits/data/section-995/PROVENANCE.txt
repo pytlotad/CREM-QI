@@ -1,0 +1,9 @@
+AUDYT 995 -- PROVENANCE (ZMIANA DOMYSLNA POMIARU p814: SCISLY PED UKRYTY TULCZYJEWA W SUMIE ZACHOWAWCZEJ;
+CREM_THOMAS_TULCZYJEW_EXACT_LEGACY=1 PRZYWRACA 863 - 994; JAWNE CREM_THOMAS_TULCZYJEW_INSTANT ZACHOWUJE STARA POSTAC)
+Kod: drzewo 69d640b8 + modules/electrodynamics.hpp (gThomasTulczyjewExact domyslny) + configuration_panel.hpp (C1m).  Zbudowane w runs/all.sh
+  (10:02:05): p814 (zrodlo section-814) i crem_interactions (make, kopia drzewa bez .git / audits).
+Prereg prereg995.txt (2026-12-11 09:59; UZUPELNIENIE 1 po biegach).
+Biegi (out/runs995.log): produkcja 2 (--phenomenon 2 --runs 16 --seed 466) i 5Ps (--phenomenon 5 --runs 50 --seed 551); 7 kontroli p814
+  (krok 2048, ziarno 5, wezel u5e), 10:02 - 11:05, xargs -P 4, ulimit -v 2500000 na zadanie.
+Kontrole: check995.sh -> out/check995.txt (bajt w bajt z archiwami 994, 835, 836 i produkcja z 861 reg/new; archiwa rozpakowane do
+  out/base, usuniete).  Surowe: runs/runs995.tar.xz (= out/runs).  Wyjscia produkcji porownane w scratchpadzie, nie zachowane.

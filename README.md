@@ -12676,6 +12676,16 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Pełny pęd ukryty domyślnie w pomiarze (audyt 995)
+
+Przełącznik z audytu 994 jest teraz domyślny w zachowawczej części pomiaru tempa obrotu orbity. Stary stan przywraca
+`CREM_THOMAS_TULCZYJEW_EXACT_LEGACY=1`. Sprawdziliśmy to według zwykłych reguł zmiany domyślnej: siedem biegów kontrolnych dało wyniki
+identyczne co do bajtu z archiwami (nowy domyślny = 994, stary przez zmienną legacy = 835, część opóźniona bez zmian = 836), a dwa
+zestawy produkcyjne są identyczne z archiwum 861 — produkcja się nie zmieniła.
+
+Jedna uwaga: część opóźniona pomiaru jeszcze tej poprawki nie ma, więc różnica „opóźniona minus natychmiastowa” mierzy teraz także
+różnicę postaci, a nie tylko opóźnienie. Do czasu tej samej poprawki w części opóźnionej nie interpretujemy jej.
+
 #### Pełny pęd ukryty w pomiarze: tempo obrotu orbity wodoru zgodne z Diracem (audyt 994)
 
 Pełne wyrażenie pędu ukrytego z audytu 993 wstawiliśmy do ścieżki pomiarowej silnika jako przełącznik

@@ -1,0 +1,43 @@
+AUDYT 995 -- SCISLY PED UKRYTY TULCZYJEWA (994) DOMYSLNY W SUMIE ZACHOWAWCZEJ POMIARU p814 (ZMIANA DOMYSLNA POMIARU;
+CREM_THOMAS_TULCZYJEW_EXACT_LEGACY=1 PRZYWRACA STAN 863 - 994).
+PREREG 2026-12-11 09:59 (przed kodem i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 994: przelacznik domyslny w p814 wg regul 848).
+JUZ PRZED PREREGIEM.  Kod 994 (gThomasTulczyjewExact, tulczyjewExactCorrection, allExternalForces), 863 (spinFormODefault,
+  gThomasTulczyjewInstant = prawda przy CREM_PAIR_TORQUE_CONSERVATIVE w postaci O, start Tulczyjewa lambda = 1 domyslnie), wzor kontroli
+  863 (all.sh, check863.sh).  Wyniki 994 (ZX - ZS): wodor F = 0 -0,8180, F = 1 +0,8188, o-Ps -0,0928, p-Ps +0,0099 MHz.  Produkcja nie
+  zmieniala sie od 861 (zmiany 863, 867, 994 tylko pomiarowe; 863 potwierdzilo 861 bajt w bajt).
+KOD.  gThomasTulczyjewExact = jawne CREM_THOMAS_TULCZYJEW_EXACT  LUB  (spinFormODefault() i CREM_PAIR_TORQUE_CONSERVATIVE i bez
+  CREM_THOMAS_TULCZYJEW_EXACT_LEGACY i bez jawnego CREM_THOMAS_TULCZYJEW_INSTANT).  Jawne formy badawcze 834 - 867 (jawne
+  CREM_THOMAS_TULCZYJEW_INSTANT) zostaja przy starej postaci bez zmiennej legacy -- archiwa odtwarzaja sie bez niej (jak 848).  Tryb O
+  (suma opozniona) bez zmian.  Panel C1m / C1n.
+KONTROLE (p814, krok 2048, ziarno 5, wezel u5e, nowy kod, cale .err bajt w bajt):
+  N_Z (domyslny + CREM_PAIR_TORQUE_CONSERVATIVE): o-Ps, p-Ps, wodor F = 0, F = 1 = 994 ZX u5e (4 biegi);
+  G_Z (jak N_Z + CREM_THOMAS_TULCZYJEW_EXACT_LEGACY=1) wodor F = 0 = 835 ZS u5e;
+  E_ZT (jawne CONSERVATIVE + THOMAS_TULCZYJEW_INSTANT + START=1, bez EXACT, jak 835 ZS) wodor F = 0 = 835 ZS u5e;
+  N_O (domyslny tryb O) o-Ps = 836 OS u5e.  Razem 7 biegow.  Produkcja: make crem_interactions; zestawy 2 i 5Ps = archiwum 861 new.
+REGULY.
+ H995k (GLOWNA)  7 / 7 kontroli bajt w bajt.  Przewidywanie: TAK.
+ H995r  wiersz PAIR TULEXACT994 on w 4 / 4 N_Z, w zadnym z G_Z, E_ZT, N_O.  Przewidywanie: TAK.
+ H995p  produkcja zestawy 2 i 5Ps = 861 new bajt w bajt (out, err, kod).  Przewidywanie: TAK.
+ DECYZJA  wszystkie TAK -> zmiana domyslna (commit); ktorakolwiek NIE -> kod cofniety do 69d640b8.
+RAPORT.  Przesuniecie domyslnego pomiaru p814 w sumie zachowawczej (ZS -> ZX) z archiwum 994, kanaly osobno, MHz i ueV, wobec sigma_2P
+  0,015 MHz (Hagley i Pipkin 1994) i niepewnosci nu0 0,61 MHz (Gurung 2020).  UWAGA: R = nu(O) - nu(Z) przestaje byc czystym udzialem
+  opoznienia (suma O bez scislego pedu ukrytego): R_old o-Ps -0,5925, p-Ps -0,1352, wodor -1,1746 / +1,1753 MHz -> R_new = R_old - Delta_X;
+  do czasu tej samej poprawki w trybie O (kandydat 2 z 994) R nie jest interpretowane.
+LIMITS.  Tylko pomiar p814; kontrole na jednym wezle; tryb O bez zmian.
+UJAWNIENIE.  Kod, runs/all.sh, check995.sh po tym preregu; drzewo 69d640b8.
+
+UZUPELNIENIE 1 (2026-12-11 11:06, po biegach; wynik out/check995.txt).
+CZASY.  Kod, all.sh, check995.sh 10:00 - 10:02 (po preregu); build 10:02:05, produkcja 2 / 5Ps 10:07:22 / 10:09:34, 7 kontroli p814
+  10:25 - 11:05:41; journalctl -k od 09:59: 0 wierszy OOM.
+ODSTEPSTWA.  Brak.
+WERDYKTY.
+ H995k TAK (GLOWNA): 7 / 7 bajt w bajt (N_Z x 4 = 994 ZX u5e, G_Z = E_ZT = 835 ZS, N_O = 836 OS).
+ H995r TAK: TULEXACT994 w 4 / 4 N_Z, 0 w G_Z, E_ZT, N_O.
+ H995p TAK: produkcja zestawy 2 i 5Ps = 861 new bajt w bajt (out, err, kod).
+ DECYZJA: zmiana domyslna (commit).
+RAPORT (z archiwum 994, przesuniecie domyslnej sumy zachowawczej p814 ZS -> ZX).  o-Ps -0,0928 MHz = -0,00038 ueV (0,15 niepewnosci nu0
+  0,61 MHz, Gurung 2020); p-Ps +0,0099 MHz = +0,00004 ueV; wodor F = 0 -0,8180 MHz = -0,00338 ueV, F = 1 +0,8188 MHz = +0,00339 ueV (~55
+  sigma_2P; odchylka od Diraca -0,57 / -0,92 sigma_2P zamiast +54,0 / -55,5).  R = nu(O) - nu(Z): o-Ps -0,5925 -> -0,4997, p-Ps -0,1352 ->
+  -0,1451, wodor F = 0 -1,1746 -> -0,3566, F = 1 +1,1753 -> +0,3565 MHz -- R nie jest juz czystym udzialem opoznienia (suma O bez scislego
+  pedu ukrytego), nieinterpretowane do czasu tej samej poprawki w trybie O.
+POST HOC.  Brak.

@@ -1021,6 +1021,11 @@ inline int zeroPointModes = 64;
 //      the spin carrier -d(p_hid - p_T)/dt with the exact Mathisson-Papapetrou
 //      hidden momentum of the Tulczyjew condition (audit 993).  Prints PAIR
 //      TULEXACT994 on.  Unset: bit for bit.
+//      AUDIT 995: ON BY DEFAULT in the conservative sum of the p814 apse
+//      measurement (O spin form with CREM_PAIR_TORQUE_CONSERVATIVE).
+//      CREM_THOMAS_TULCZYJEW_EXACT_LEGACY=1 restores 863-994 bit for bit; an
+//      explicit CREM_THOMAS_TULCZYJEW_INSTANT (research forms 834-867) keeps
+//      the old form.  Production is not affected.
 // C1n. CREM_SPIN_FORM_LEGACY=1 -- restores the pre-848 measurement defaults
 //      (spin form Z in the instantaneous sum, Tulczyjew in the retarded one)
 //      bit for bit (audits 847, 848).  Production is not affected.

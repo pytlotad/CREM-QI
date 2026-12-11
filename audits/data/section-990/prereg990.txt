@@ -1,0 +1,45 @@
+AUDYT 990 -- M0 (PLAN "STANY JAKO MODY POLA"): ZRODLO MODOW -- (i) CZY ROWNANIE POLA 743 / 748 JEST WYPROWADZONE; (ii) CZY STACJONARNA KOPIA POLA
+LOKALNEGO STANU 1s / 2s / 2p JEST MODEM (PRZEKRYCIE Z psi_{n,l,m=l} W PLASZCZYZNIE ORBITY)
+(program ../section-984/local984.cpp bez zmian; wodor F=0 / F=1, Ps p-Ps / o-Ps; tylko pomiar; SILNIK NIETKNIETY).
+PREREG 2026-12-11 03:47 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 po szkicu: przyjac szkic i zrobic M0).
+JUZ PRZED PREREGIEM (ujawnione):
+  - Plan audits/2026-12-11-zakres-stanow-jako-modow-pola.md przyjety (decyzja autora); bramka M0: (i) rownanie pola i widmo wyprowadzone, nie
+    wpisane -- zapis w preregu, decyzja autora; (ii) udzial modu o tych samych (n_r, l) >= 0,9 w 1s, 2s, 2p, wszystkie kanaly.
+  - Przeczytane: prereg743 i wpisy 743 / 748 dziennika.  Rownanie pola 743: i psi_t = -lap psi / 2 + V psi (pole psi ruchu wzglednego, mu = 1,
+    "NR obwiednia fali c^2 / v"), wprowadzone jako postac pola, nie wyprowadzone z innej dynamiki modelu; 748 wyprowadza Z NIEGO J_r = n_r + 1/2 i
+    Langera.  Pole lokalne L0 - L7 (local8xx / 9xx): zapis jadrem i zanik, bez laplasjanu i propagacji -- inna dynamika.
+  - 981 (krotkie biegi, harmoniki zrzutow RADANG wokol srodka): 1s m 0 88 %, 2p m 1 64 %, 2s m 0 40 %; 984: wezly radialne RADRAD 0 / 0 / 1.
+  - Zrzuty 1s w archiwach: 978 q100s2_S_<kanal>.0 / .1 (konstrukcja A: RADW 1, RADWC = W, RADSUB 2); 984 R_S_<kanal>.0 / .1 (konstrukcja B':
+    A + RADANG 1 + RADRAD 1).
+KONSTRUKCJA.  Bez zmian programu.  Mody odniesienia: psi_{n,l,m=l}(r, z = 0) = R_nl(r) e^{i l phi} (wodorowe 3D, promien a0 / mu z masa zredukowana
+  kanalu): 1s R_10, 2s R_20, 2p R_21 (m = +1 przy L > 0).  Udzial U = |<mode|kopia>|^2 / (<mode|mode> <kopia|kopia>), iloczyn w plaszczyznie (komorki
+  siatki kopii, DXC^2), norma modu na tej samej siatce w pudle kopii.  Raport: U z modami (n', l') innymi; U po rzucie kopii na harmonike l (P_l jak 982).
+BIEGI (16).  Kopie 2s i 2p (linie 2p i 2s jak 978 / 981 / 984, bez zarodka: TSEED 1e9), TEND 8000, RADOUTS 4000, 8000, dwie konstrukcje (A: RADW 1,
+  RADWC = W, RADSUB 2; B': A + RADANG 1 + RADRAD 1) x 2 stany x 4 kanaly.  Kopie 1s z archiwow 978 (A) i 984 (B').  xargs -P 4; ~30 min.
+REGULY (kazdy kanal osobno).
+ H990r  (i) rownanie pola 743 wyprowadzone z dynamiki modelu (nie wpisane).  Ocena z zapisow.  Przewidywanie: NIE (postac pola przyjeta w 743).
+ H990m (GLOWNA M, M0 (ii))  konstrukcja B': U >= 0,9 dla 1s, 2s i 2p (oba zrzuty, srednia).  Przewidywanie: niepewne (2s prawdopodobnie NIE).
+ H990z  U z obu zrzutow zgodne do 0,02 (stacjonarnosc kopii).  Przewidywanie: TAK.
+ Raport bez reguly: konstrukcja A; U po rzucie P_l; macierz U kopia (n, l) x mod (n', l').
+DECYZJA (wg planu, decyzja (a)).  r NIE i m NIE -> mody trzeba wpisac, a kopie pola lokalnego nimi nie sa: plan M zamkniety po M0 (wynik).  r NIE, m TAK
+  -> kopie pola lokalnego (bez rownania Schrodingera) sa modami: mody definiowane jako stacjonarne kopie, dalej M1 -- do autora.  r TAK -> dalej M1.
+LIMITS.  Tylko pomiar; mody 3D w plaszczyznie (m = l), bez spinu w modach; jedna szerokosc jadra (W) i siatka DX / 2; C 137, q 10, k 1.
+UJAWNIENIE.  runs/jobs990.py, runs/all.sh, ana990.py pisane po tym preregu; drzewo 31d672eb (+ naglowek planu: przyjety).
+
+UZUPELNIENIE 1 (2026-12-11 04:09, po biegach i analizie).
+CZASY.  Budowa 03:48:24; 16 biegow do 04:09:00 (21 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 03:45).  ana990 04:09.
+ODSTEPSTWA.  (1) runs/jobs990.py, runs/all.sh, ana990.py pisane po preregu.  (2) ana990 uruchomiony probnie na kopiach 1s z archiwow w trakcie biegow
+  (po preregu; poprawiony wzorzec nazw kopii 2s / 2p przed wynikami 2s / 2p; regul nie zmieniano).  (3) Kanal F=1 / o-Ps tych samych liczb co F=0 /
+  p-Ps do 1e-3 (kopia nie widzi spinu).
+WERDYKTY (kazdy kanal osobno).
+  H990r  NIE (z zapisow): rownanie pola 743 (i psi_t = -lap psi / 2 + V psi) przyjete w 743 jako postac pola ruchu wzglednego ("NR obwiednia fali
+    c^2 / v"), nie wyprowadzone z dynamiki modelu; 748 wyprowadza z niego Maslowa i Langera; pole lokalne L0 - L7 nie ma laplasjanu ani propagacji.
+  H990m (GLOWNA M)  NIE: konstrukcja B U = 0,692 / 0,174 / 0,612 (wodor F=0 = F=1, 1s / 2s / 2p), 0,693 / 0,176 / 0,616 (p-Ps = o-Ps).
+  H990z  TAK: zrzuty 4000 / 8000 zgodne do 0,008.
+RAPORT.  Po rzucie P_l (symetria jawna jak 982): B 0,748 / 0,807 / 0,953 (wodor), 0,749 / 0,808 / 0,953 (Ps) -- 2p staje sie modem, 2s i 1s nie
+  (profil radialny: jadro W = 2 a0 rozmywa slad orbity szerzej niz e^{-r / a}).  Konstrukcja A: 0,48 / 0,11 / 0,09, po P_l 0,69 / 0,49 / 0,38;
+  w A kopia 2p ma najwiekszy udzial modu 3d (0,26) -- harmonika m ~ n (978).  Macierz B: kopia 2s ma 2p 0,158 (zrodlo dipola 2s -> 1s w 981).
+POST HOC.  Kopia pola lokalnego staje sie modem dopiero po jawnej symetrii (2p 0,95), a profil radialny stanow s zostaje odlegly od modu (1s 0,75) --
+  ani symetria, ani profil nie wychodza z dynamiki pola lokalnego.
+DECYZJA (wg planu, decyzja (a)).  r NIE i m NIE -> mody trzeba wpisac (rownanie pola 743 jest postacia przyjeta, rownowazna Schrodingerowi), a kopie
+  pola lokalnego nimi nie sa: plan M zamkniety po M0; wynik: stan kwantowy (mod) nie wynika z dynamiki pola lokalnego -- zasada II zostaje importem.

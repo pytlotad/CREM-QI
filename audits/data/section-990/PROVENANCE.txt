@@ -1,0 +1,9 @@
+AUDYT 990 -- PROVENANCE (M0: ZRODLO MODOW -- PRZEKRYCIE KOPII POLA LOKALNEGO Z MODAMI)
+Drzewo bazowe: 31d672eb (szkic planu M) + naglowek planu "przyjety".  Silnik nietkniety.
+Program: ../section-984/local984.cpp bez zmian (konstrukcja A: RADW 1, RADWC = W, RADSUB 2; B: + RADANG 1 + RADRAD 1).
+  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Biegi: runs/jobs990.py (kopie 2s i 2p bez zarodka, TEND 8000, zrzuty 4000, 8000; 2 konstrukcje x 2 stany x 4 kanaly; linie z ../section-981/runs/jobs981.py).
+  Kopie 1s z ../section-978/runs/runs978.tar.xz (A) i ../section-984/runs/runs984.tar.xz (B), czytane przez ana990.py.  runs/all.sh -> out/runs990.log;
+  wyniki (z plikami zrzutow) w runs/runs990.tar.xz.
+Zrodla oceny (i): ../section-743/prereg743.txt, dziennik 743 / 748.
+Pliki: prereg990.txt (2026-12-11 03:47, UZUPELNIENIE 1 po biegach), ana990.py -> out/ana990.txt.

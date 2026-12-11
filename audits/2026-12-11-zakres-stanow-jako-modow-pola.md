@@ -1,6 +1,6 @@
 # Zakres prototypu dynamicznego — stany jako mody pola na polu lokalnym (szkic)
 
-**Szkic z 2026-12-11, do przyjęcia przez autora** (po audycie 989). Nie jest jeszcze planem roboczym. Etapy oznaczone są literą M.
+**Przyjęty przez autora 2026-12-11** (szkic z 2026-12-11 po audycie 989; decyzja „Zróbmy 1”: przyjąć i zrobić M0). Etapy oznaczone są literą M. Pierwszy etap M0: audyt 990. **Zamknięty po M0 (990), zgodnie z decyzją (a).**
 
 Kontynuuje `audits/2026-11-30-zakres-prototypu-pola-lokalnego.md`, którego etapy L0–L8 są zamknięte (d⁹, d¹⁰). Wątek stanów,
 który L7 przekazał dalej, nie ma tam etapu. Dokument quasi-3D (`audits/2026-11-26-zakres-prototypu-quasi-3d.md`) też go nie przejmuje,
@@ -91,3 +91,4 @@ Każdy etap to osobny audyt (lub seria) z preregiem i bramką. Następny etap ru
 | etap | audyt | wynik |
 |---|---|---|
 | (przegląd) | 989 | rekomendacja: stan jako mod pola (781–784) + pole lokalne; szkic zakresu do przyjęcia przez autora |
+| M0 | 990 | **niezaliczony — plan zamknięty (decyzja (a))**: (i) NIE — równanie pola 743 przyjęte (postać równoważna Schrödingerowi), nie wyprowadzone; (ii) NIE — U kopii pola lokalnego z modem ψ_{n,l,m=l}: 0,69 / 0,17 / 0,61 (1s / 2s / 2p, faza lθ + fala radialna, wszystkie kanały), po jawnej symetrii 0,75 / 0,81 / 0,95; faza działania 0,48 / 0,11 / 0,09; stan nie wynika z dynamiki pola lokalnego, zasada II zostaje importem |

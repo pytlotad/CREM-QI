@@ -12676,6 +12676,15 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Stany kwantowe nie wynikają z pola lokalnego — plan „stany jako mody” zamknięty po pierwszym kroku (audyt 990)
+
+Autor przyjął plan, w którym stan atomu miał być modem pola. Pierwszy krok sprawdzał, czy to w ogóle ma sens:
+
+- **Skąd się biorą mody?** Równanie pola, z którego wcześniej wyprowadziliśmy fazę Maslowa i długość Langera (audyty 743, 748), zostało przyjęte jako postać pola i jest w istocie równaniem Schrödingera. Mody są więc dane z góry, a nie wyprowadzone.
+- **Czy pole lokalne samo daje mody?** Porównaliśmy ślad, jaki orbita zostawia w polu lokalnym, z kwantowymi funkcjami falowymi 1s, 2s i 2p. Przekrycie wynosi 0,69 / 0,17 / 0,61 (1 to pełna zgodność), we wszystkich kanałach tak samo. Po wymuszonej symetryzacji rośnie do 0,75 / 0,81 / 0,95: stan 2p staje się prawie dokładnie modem, ale stany s nie, bo ślad orbity jest rozmyty inaczej niż kwantowy profil e^{−r}.
+
+Wniosek: ani symetria stanu, ani jego profil nie wynikają z dynamiki pola lokalnego. Zgodnie z warunkiem zapisanym w planie zamykamy go po tym kroku. Elementy macierzowe przejść, czyli kształt stanów, pozostają w modelu importem (zasada II).
+
 #### Jak zbudować stany: przegląd przed nowym etapem (audyt 989)
 
 Tor promieniowania zostawił otwarte pytanie: jak wygląda stan w modelu, skoro od jego kształtu zależą reguła wyboru Δl i czas życia 2p. Stary plan quasi-3D, któremu chcieliśmy to przekazać, okazał się historyczny. Zastąpił go plan pola lokalnego, a jego pierwszy etap nie przeszedł. Etap budowy stanów nie ma więc dziś planu.

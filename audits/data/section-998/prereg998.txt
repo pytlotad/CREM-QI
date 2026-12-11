@@ -1,0 +1,54 @@
+AUDYT 998 -- PROG hbar NA FOTON POZA STANEM ZWIAZANYM: PROTOTYP CYKLOTRONOWY OFFLINE (POJEDYNCZY ELEKTRON W JEDNORODNYM B;
+SKAD CZESTOSC FOTONU PRZY ZDJECIU hbar Z DZIALANIA; SILNIK BEZ ZMIAN).
+PREREG 2026-12-11 14:18 (przed kodem i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 997, po pytaniu autora o hbar jako prog
+  generacji fotonu takze dla fotonow hamowania i cyklotronowych).
+JUZ PRZED PREREGIEM.  Rachunek w rozmowie (bez kodu): dla ruchu z dE/dJ = omega(J) zdjecie Delta J = hbar daje foton
+  E(J) - E(J - hbar) = srednia omega po kroku (wariant A); wariant z chwilowa omega (jak tryb --radiation-reaction stochastic silnika,
+  README ok. 2782) odbiega od niego w cyklotronie relatywistycznym o ok. delta/2.  Ten sam rachunek przewiduje wyniki ponizej -- testy
+  sa wiec glownie sprawdzeniem dynamiki i arytmetyki, nie odkryciem.  Odniesienie pomiarowe: poziomy Browna-Gabrielsego
+  E(n, m_s) = (g/2) h nu_c m_s + (n + 1/2) h nu_c - (1/2) h delta (n + 1/2 + m_s)^2, delta = h nu_c^2/(m c^2), z ktorymi rozdzielone
+  pojedyncze przejscia cyklotronowe |n, m_s> -> |n+1, m_s> o czestosci nu_c - delta (n + 1 + m_s) sa opisane w pomiarze momentu
+  magnetycznego elektronu (Hanneke, Fogwell Hoogerheide, Gabrielse, PRA 83, 052122 (2011): "single quantum transitions are resolved");
+  osobna zmierzona liczba przesuniecia nie zostala znaleziona -- odniesieniem jest postac linii stosowana do rozdzielonych przejsc
+  (LIMITS).  Czas zycia n = 1: 13 s przy tlumieniu emisji spontanicznej x 140 we wnece (Peil, Gabrielse, PRL 83, 1287 (1999)).
+MODEL (p998.py).  Klasyczna gyracja relatywistyczna: E(J)^2 = m^2c^4 + 2 e B c^2 J, J = p_perp^2/(2 e B) = dzialanie kanoniczne
+  (1/2pi) oint (p + eA).dq.  Spin: J_tot = J_orb + S_z (g = 2; E^2 = m^2c^4 + 2eBc^2 J_tot), J_orb = (n + 1/2) hbar (EBK, skok Maslowa
+  1/2 -- import jak l + 1/2 w silniku).  Foton zdejmuje hbar z J_orb, S_z bez zmian.  Warianty energii fotonu z poziomu gornego:
+  A = E(J_tot) - E(J_tot - hbar);  IU = hbar omega(J_tot);  IL = hbar omega(J_tot - hbar);  omega = eBc^2/E.
+  Parametry: nu_c = 149,0 GHz (rzad pulapki Hanneke 2011; wynik w jednostkach delta nie zalezy od tej liczby).  Arytmetyka Decimal 50 cyfr.
+REGULY.
+ H998d  Dynamika (Boris relatywistyczny, jednostki m = c = e = B = 1, 2e5 krokow na obieg): x = 2J = p_perp^2 w {0,01; 0,5; 2}:
+        dzialanie kanoniczne z calki po orbicie = p^2/2 i omega z kata obrotu = dE/dJ, obie do 1e-6 wzglednie.  Przewidywanie: TAK.
+ H998a (GLOWNA)  Wariant A wobec linii Browna-Gabrielsego, n_gorne = 1..4, m_s = -1/2 i +1/2 osobno (8 linii): |A/h - BG| <= 0,01 delta.
+        Przewidywanie: TAK.
+ H998i  Warianty chwilowe: (IU/h - BG)/delta w [-0,51; -0,49] i (IL/h - BG)/delta w [+0,49; +0,51] w 8 / 8 liniach.  Przewidywanie: TAK.
+ DECYZJA  H998a TAK -> regula "prog hbar na dzialaniu + bilans energii" wyznacza czestosc fotonu cyklotronowego zgodnie z rozdzielonymi
+        liniami; H998i TAK -> regula chwilowa (tryb stochastic silnika) jest w cyklotronie przesunieta o delta/2 -- kandydat na
+        kontrole trybu stochastic w parze.  H998a NIE -> raport, bez dalszych krokow w tej sciezce.
+RAPORT (bez werdyktu).  (r1) delta i delta/2 w Hz, nm, eV, ueV; (r2) tempo Larmora na orbicie EBK wobec n gamma_c: (n + 1/2) / n,
+  z podloga 1/2 hbar -> 1 (zatrzask stanu podstawowego jak w atomie); (r3) Monte Carlo 1e5 przejsc n = 1 -> 0 z hazardem
+  lambda = P_Larmor/(hbar omega): prog staly (ostrze) -> wspolczynnik zmiennosci czasu przebywania 0, prog Exp(1) -> 1; (r4) 1/gamma_c
+  w prozni przy 149,0 GHz wobec 13 s / 140 (Peil, Gabrielse 1999) -- tylko spojnosc, bo czynnik 140 jest rachunkiem wneki;
+  (r5) dryf J po kaskadzie 4 -> 0 w wariancie IU (bez zatrzasku).
+LIMITS.  Offline, pojedynczy elektron, bez wneki, p_z = 0; odniesienie to postac linii z pracy pomiarowej, nie liczba zmierzona osobno;
+  anomalia g - 2 pominieta (nie zmienia linii cyklotronowej przy stalym m_s); kanaly F i p-Ps / o-Ps nie dotycza -- odpowiednikiem
+  sa dwa stany spinu m_s = -1/2 i +1/2, raportowane osobno.
+UJAWNIENIE.  Kod p998.py po tym preregu; drzewo 3845c6ed; silnik bez zmian.
+UZUPELNIENIE 1 (2026-12-11 14:21, po biegu; wynik out/p998.txt).
+CZASY.  p998.py 14:18 - 14:19 (po preregu); bieg 14:19:43 - 14:20:43 (jeden proces, Python).
+ODSTEPSTWA.  Brak.
+WERDYKTY.
+ H998d TAK: dzialanie kanoniczne i omega = dE/dJ do 9,4e-11 przy x = 0,01; 0,5; 2 (blad Borisa (dt/gamma)^2/12).
+ H998a TAK (GLOWNA): 8 / 8 linii, |A/h - BG| <= 3,7e-8 delta (reszta = wyrazy delta^2/nu_c, poza postacia BG pierwszego rzedu); m_s = -1/2
+       i +1/2 osobno: A/h - nu_c = -89,84 / -269,52 / -449,20 / -628,88 Hz (m_s = -1/2, n_gorne 1..4), -269,52 / ... / -808,56 Hz (+1/2).
+ H998i TAK: IU - BG = -0,500000 delta, IL - BG = +0,500000 delta w 8 / 8 liniach (delta/2 = 89,84 Hz).
+RAPORT.  (r1) nu_c 149,0 GHz = 2,0120e6 nm = 6,1621e-4 eV (616,214 ueV); delta = 179,679 Hz = 1,6685e15 nm = 7,4309e-13 eV
+  (7,43e-7 ueV), delta/nu_c 1,2059e-9.  (r2) tempo Larmora na orbicie EBK (n + 1/2) gamma_c; z podloga 1/2 hbar = n gamma_c (stan n = 0
+  ciemny tylko z zatrzaskiem, jak 1s w atomie).  (r3) prog staly: CV czasu przebywania 0,0000 (deterministyczny); Exp(1): CV 0,9965.
+  (r4) 1/gamma_c w prozni 0,0910 s wobec 13 s / 140 = 0,0929 s (Peil, Gabrielse 1999; spojnosc, nie werdykt -- 140 to rachunek wneki,
+  a nu_c tej pulapki inne niz nominalne 149,0 GHz).  (r5) kaskada IU 4 -> 0 schodzi z siatki o +6,0e-10 hbar na foton (+2,4e-9 hbar
+  po czterech).
+POST HOC.  Linie m_s = +1/2 sa liniami m_s = -1/2 przesunietymi o jeden poziom (J_tot = n + 1/2 + m_s) -- tak jak w postaci BG.
+DECYZJA (wg preregu).  Regula "zdjecie hbar z dzialania + bilans energii" wyznacza czestosc fotonu cyklotronowego zgodnie z liniami
+  rozdzielonymi w pulapce (czestosc = srednia omega po kroku hbar); regula chwilowa (tryb stochastic silnika) jest przesunieta o delta/2
+  -> kontrola trybu stochastic w parze (p-Ps / o-Ps) jako nastepny kandydat.  Silnik bez zmian.

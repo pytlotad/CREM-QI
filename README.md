@@ -12676,6 +12676,25 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Próg ħ na foton także poza atomem: elektron w polu magnetycznym (audyt 998)
+
+Pytanie autora: czy ħ, jako próg, przy którym powstaje jeden foton, da się sprawdzić nie tylko w atomie, ale i dla fotonów, które
+elektron wysyła, krążąc w polu magnetycznym (promieniowanie cyklotronowe)? Zbudowaliśmy mały, osobny program (silnik bez zmian).
+
+Klasyczny elektron w polu B krąży z częstością, która lekko maleje, gdy rośnie jego energia (efekt względności). Reguła brzmi: foton
+powstaje, gdy orbita odda dokładnie ħ swojego działania, a jego energia to cała różnica energii orbity przed i po. Wynik:
+
+- częstość tak powstałego fotonu to średnia częstość krążenia z całego kroku ħ, a nie częstość z chwili emisji;
+- zgadza się ona z liniami, które rozdziela się w pułapce Penninga przy pomiarze momentu magnetycznego elektronu (Hanneke i in.
+  2011), osobno dla obu ustawień spinu — z dokładnością do ułamka miliardowej przesunięcia relatywistycznego (179,68 Hz przy
+  149 GHz);
+- gdyby brać częstość z chwili emisji — tak liczy foton tryb `--radiation-reaction stochastic` silnika — każda linia byłaby
+  przesunięta o pół tego przesunięcia, 89,84 Hz.
+
+Dwie rzeczy są takie same jak w atomie: stan najniższy nie świeci tylko dzięki „zatrzaskowi” (bez niego klasyczna orbita z zerowym
+działaniem ½ħ promieniowałaby), a próg musi być losowy — próg ostry daje skoki zawsze po tym samym czasie, losowy daje rozkład
+wykładniczy. Odniesieniem jest postać linii używana przy rozdzielonych przejściach, nie osobno zmierzona liczba.
+
 #### Pełny pęd ukryty domyślnie w obu częściach pomiaru (audyt 997)
 
 Poprawka z audytu 996 jest teraz domyślna także w części opóźnionej pomiaru tempa obrotu orbity. Stary stan przywraca

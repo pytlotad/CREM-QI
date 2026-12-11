@@ -1,0 +1,33 @@
+AUDYT 989 -- PRZEGLAD PRZED ETAPEM BUDOWY STANOW.  Zrodla: dokument quasi-3D (E1 - E7, dziennik), dokument pola lokalnego (L0 - L8, d - d10), Model.md.
+
+Q1  STATUS DOKUMENTU QUASI-3D.  Zastapiony 2026-11-30 planem pola lokalnego (naglowek dokumentu).  Wykonane: E1 (868, niezaliczony: wybor torusa EBK
+    10/40 wobec 24/40 w 2D; l = 0 nie jest atraktorem, 869); E2 - E7 niewykonane w tej postaci.  Plan pola lokalnego przejal cele: quasi-3D = L2 (904,
+    959 - 961), relatywistyka = L3 (945), struktura subtelna = L4 (958), spin = L5 / L6, zanik = L7 (986), produkcja = L8 (988).  Aktywnym planem nie
+    jest; dziennik prowadzony do 988 jako kopia tabeli pola lokalnego.  -> etap budowy stanow nie ma dzis planu.
+
+Q2  CO PRZEKAZAL L7 (d9, 981 - 984).  Wymagane wlasnosci konstrukcji stanu: (1) harmonika katowa = l (nie n) -- inaczej 2s -> 1s dozwolone (978:
+    2s / 2p 2,34); (2) symetria katowa amplitudy stanu s -- pojedyncza elipsa jej nie ma, a precesja apsyd (~5e5 j.a.) jest ~500 x wolniejsza niz
+    pamiec pola (981, 982); (3) profil amplitudy, od ktorego zalezy |d12| -- tau 2p 0,34 - 2,27 x pomiaru zaleznie od konstrukcji (979 - 984);
+    (4) jedna regula dla wszystkich stanow (982: symetryzacja tylko s daje 0,87, wszystkich 2,27).
+
+Q3 / Q4  KONSTRUKCJE STANU Z HISTORII.
+  A  kopia pola lokalnego, faza dzialania, jadro W (975 - 980, 985).  Delta l: NIE (2s / 2p 2,3).  Tempo: CZESCIOWO (tau 2p 0,94 / 0,92 x 1,600 ns,
+     ale tylko przy tej konstrukcji).  Importuje: nic w tempie (A_dyn z kopii); wybor konstrukcji kopii.  Brak: struktura katowa, symetria s.
+  B  kopia z faza l theta i symetria jawna (981 - 984).  Delta l: CZESCIOWO (tylko z jawnej symetrii).  Tempo: NIE (0,35 / 0,345 x).  Importuje:
+     symetrie stanu s (srednia po precesji).  Brak: profil amplitudy (|d12| 1,7 x QM).
+  C  mody pola prototypu prowadzenia 2D (guide770 - 784; widmo pola ruchu wzglednego z Maslowem i Langerem wyprowadzonymi, 743, 748).  Delta l:
+     TAK -- regula Delta m = +/-1 z calek katowych modow (782), kaskada (0,2) -> (0,1) -> (0,0) z |Delta m| = 1 (783, 784).  Tempo: CZESCIOWO --
+     zejscie dokladnie Fermiego (782: 1,0000 w kodzie; 784: 0,998 Gamma_(0,1)) w skali modu, nie wobec pomiaru; wada polklasyczna: start
+     logistyczny z opoznieniem ~16 czasow zycia (784).  Przeczy: kaskada tylko dla najnizszych stanow, (2,0) nie zanika (784); bez ziarna stany
+     wzbudzone nie promieniuja (782); z szerokosciami kaskada odwrocona (783); wybor torusa znika przy stalej normie (784: wybor przez tlumienie i
+     zanik promienisty -- sprzecznosc).  Importuje: baze modow (2D, sztuczne beta / r^2, 780), skok -pi/2 (licznik kaustyk).  Brak: 3D, fizyczna
+     poprawka relatywistyczna, spin.
+
+WYNIK KRYTERIUM.  Tylko C ma TAK lub CZESCIOWO dla obu (Delta l TAK, tempo CZESCIOWO) z danych dynamicznych; wyniki przeczace (782 - 784) dotycza
+  kaskady wyzszych stanow i wyboru torusa, nie reguly ani tempa 2p-podobnego (0,1) -> (0,0).  A odpada na Delta l, B na tempie.
+REKOMENDACJA (wg kryterium).  Podstawa szkicu nowego zakresu "etap budowy stanow": stan jako mod pola (z widma pola ruchu wzglednego, Maslow i Langer
+  z 743 / 748), promieniowanie przez dipol pola miedzy modami (781 - 784), ruch i blokady z pola lokalnego (L0 - L7).  Pierwsze pytania szkicu:
+  (i) mody 3D z (l + 1/2)^2 (E1 868 w innej postaci) i ich zgodnosc z blokadami pola lokalnego; (ii) tau 2p z dipola modow wobec 1,600 ns;
+  (iii) 2s -> 1s z calek katowych; (iv) sprzecznosc wybor torusa / zanik (784).  Ryzyko: baza modow to ten sam obiekt, ktory silnik importuje jako
+  fale EBK (zasada II) -- wartosc etapu zalezy od tego, czy mody wynikaja z dynamiki pola modelu (743), czy sa wpisane.  Szkic -- do przyjecia przez
+  autora.

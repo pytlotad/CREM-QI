@@ -193,3 +193,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 986 | L7 zamknięte z warunkami: τ 2p 0,92–0,94 × pomiar przy kopii z fazą działania; Δl tylko z jawnej symetrii stanu s; profil i symetria stanu do etapu budowy stanów |
 | (pole lokalne) | 987 | przegląd przed L8: jedyny kandydat do silnika — Darwin stanów S z fazy (L5a); pozostałe słabsze od silnika albo z otwartą konstrukcją |
 | (pole lokalne) | 988 | przeniesienie L5a nie zmienia liczb (tożsamość z importem 17) — L8 bez przeniesienia; prototyp dowodem offline |
+| (stany) | 989 | przegląd: ten dokument jest zastąpiony, etap stanów bez planu; rekomendacja: stan jako mod pola (781–784) + pole lokalne — szkic do przyjęcia przez autora |

@@ -12676,6 +12676,20 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Jak zbudować stany: przegląd przed nowym etapem (audyt 989)
+
+Tor promieniowania zostawił otwarte pytanie: jak wygląda stan w modelu, skoro od jego kształtu zależą reguła wyboru Δl i czas życia 2p. Stary plan quasi-3D, któremu chcieliśmy to przekazać, okazał się historyczny. Zastąpił go plan pola lokalnego, a jego pierwszy etap nie przeszedł. Etap budowy stanów nie ma więc dziś planu.
+
+Przejrzeliśmy trzy konstrukcje stanu, które już były w repozytorium:
+
+- **kopia pola z fazą działania** (audyty 975–980): dobry czas życia 2p, ale bez reguły Δl;
+- **kopia z fazą kątową i jawną symetrią** (981–984): reguła Δl jest, ale czas życia 2p wychodzi trzy razy za krótki;
+- **stan jako mod pola** (prototyp prowadzenia, 781–784): reguła wyboru wychodzi sama z całek kątowych, a tempo zejścia ze stanu (0,1) do (0,0) zgadza się z regułą Fermiego do 0,2 %.
+
+Tylko trzecia konstrukcja daje obie rzeczy z jednego obiektu. Ma jednak znane wady: kaskada działa tylko dla najniższych stanów, a mody były dotąd liczone w 2D. Jest też ryzyko zasadnicze: mody pola to ten sam obiekt, który silnik bierze jako gotowe funkcje falowe.
+
+Wniosek: następny etap mógłby łączyć stan jako mod pola z ruchem i blokadami z pola lokalnego. Taki plan wymaga zgody autora.
+
 #### Przeniesienie Darwina do silnika nic by nie zmieniło — prototyp zostaje dowodem (audyt 988)
 
 Zanim zbudowaliśmy wyłącznik w silniku, sprawdziliśmy, co przeniesienie Darwina stanów S z prototypu właściwie zmieni. Wynik:

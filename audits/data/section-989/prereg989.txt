@@ -1,0 +1,27 @@
+AUDYT 989 -- PRZEGLAD PRZED ETAPEM BUDOWY STANOW: CO PRZEKAZAL L7 (REGULA Delta l, tau 2p NIEZALEZNE OD KONSTRUKCJI KOPII, SYMETRIA STANU s) I KTORA
+ISTNIEJACA KONSTRUKCJA DAJE OBA Z JEDNEGO OBIEKTU (BEZ BIEGOW, BEZ ZMIANY KODU; SILNIK NIETKNIETY).
+PREREG 2026-12-11 03:42 (przed przegladem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 988: konstrukcja 3D stanow, dokument quasi-3D; najpierw przeglad).
+ZRODLA.  audits/2026-11-26-zakres-prototypu-quasi-3d.md (E1 - E7, dziennik 868 - 988), audits/2026-11-30-zakres-prototypu-pola-lokalnego.md (L0 - L8,
+  d - d10), Model.md (bilans zasady I: 743 - 791; tabele L7), bez ponownej analizy archiwow.
+PYTANIA.
+ Q1  status dokumentu quasi-3D: ktore etapy E1 - E7 wykonane, co przejal plan pola lokalnego, czy jest aktywnym planem.
+ Q2  co dokladnie przekazal L7 (d9, 981 - 984) jako pytanie o stan: wymagane wlasnosci konstrukcji stanu.
+ Q3  dla kazdej konstrukcji stanu z historii (A: kopia pola lokalnego L7 z faza dzialania; B: kopia z faza l theta + symetria (981 - 984); C: mody pola
+   prototypu prowadzenia 2D (guide770 - 784): czy z JEDNEGO obiektu wychodzi regula Delta l (Delta m) i tempo przejscia (wobec Fermiego / pomiaru),
+   bez dobierania wspolczynnika -- TAK / CZESCIOWO / NIE z audytami.
+ Q4  co kazda konstrukcja importuje i co jej brakuje (kaskada, l = 0, 3D).
+KRYTERIUM REKOMENDACJI (z gory).  Konstrukcja, dla ktorej Q3 daje TAK lub CZESCIOWO dla obu (Delta l i tempo) z danych dynamicznych, a zaden wynik nie
+  przeczy jej wprost, jest rekomendowana jako podstawa szkicu nowego zakresu (etap budowy stanow); jesli zadna albo wiecej niz jedna -- do autora bez
+  rekomendacji.  Szkic zakresu wymaga przyjecia przez autora (jak 2026-11-26 i 2026-11-30).
+LIMITS.  Tylko istniejace zapisy; bez nowych biegow.
+UJAWNIENIE.  Przeglad pisany po tym preregu; drzewo 97bc41c8.
+
+UZUPELNIENIE 1 (2026-12-11 03:42, po przegladzie).
+CZASY.  Przeglad -> out/przeglad989.txt (03:42); bez biegow.
+ODSTEPSTWA.  Brak (przeglad wg pytan; liczby z dokumentow i Model.md bez ponownej analizy archiwow).
+WYNIKI.  Q1: dokument quasi-3D zastapiony (2026-11-30), E1 niezaliczony (868), E2 - E7 niewykonane; cele przejal plan pola lokalnego -- etap budowy
+  stanow nie ma planu.  Q2: wymagane harmonika katowa = l, symetria stanu s, profil amplitudy, jedna regula dla wszystkich stanow.  Q3: A -- Delta l NIE,
+  tempo CZESCIOWO; B -- Delta l CZESCIOWO (symetria jawna), tempo NIE; C (mody pola 2D, 781 - 784) -- Delta l TAK (calki katowe), tempo CZESCIOWO
+  (Fermi 0,998 w skali modu, start z opoznieniem).
+DECYZJA (wg kryterium preregu).  Rekomendowana podstawa szkicu nowego zakresu: konstrukcja C (stan jako mod pola, promieniowanie przez dipol pola
+  miedzy modami, ruch i blokady z pola lokalnego); ryzyko: baza modow = obiekt importowany w silniku jako fale EBK.  Szkic -- do przyjecia przez autora.

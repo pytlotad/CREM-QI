@@ -190,3 +190,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 983 | faza lθ + symetria wszystkich stanów: Δl tak, τ 2p 0,35 × pomiar; τ zależy od konstrukcji kopii (0,35–2,27 ×) |
 | (pole lokalne) | 984 | fala radialna kopii cos(S − π/4): węzły poprawne, τ 2p bez zmian (0,345 × pomiar); nadwyżka z profilu amplitudy kopii |
 | (pole lokalne) | 985 | czynnik 1,1 zejścia to artefakt referencji (faza progu DELTA); zejście nadąża za A_dyn do 2,5 % |
+| (pole lokalne) | 986 | L7 zamknięte z warunkami: τ 2p 0,92–0,94 × pomiar przy kopii z fazą działania; Δl tylko z jawnej symetrii stanu s; profil i symetria stanu do etapu budowy stanów |

@@ -12676,6 +12676,26 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Tor promieniowania L7 zamknięty — co działa, a co zostaje warunkowe (audyt 986)
+
+Etap L7 sprawdzał, czy model sam wytwarza przejście promieniste 2p → 1s: bez ręcznego skoku, z energią oddawaną polu. Po dwudziestu audytach (967–985) zamykamy go. Kluczowe analizy odtworzyliśmy z archiwów bit w bit.
+
+**Działa:**
+- Linia ma właściwą częstość: 10,194 eV (121,63 nm) w wodorze i 5,098 eV (243,2 nm) w pozytonium, zgodnie z różnicą poziomów modelu do 10⁻⁵.
+- Tempo przejścia skaluje się z prędkością światła jak w teorii promieniowania dipolowego.
+- Orbita schodzi z n = 2 i zatrzymuje się na n = 1, a energia się bilansuje.
+- Czas życia 2p wodoru wynosi 1,50 ns statycznie i 1,47 ns z pełnej dynamiki, wobec zmierzonych 1,600 ns. To 6–8 %.
+- F=0 i F=1, p-Ps i o-Ps dają to samo, a pozytonium skaluje się dokładnie.
+
+**Warunkowe:**
+- Czas życia zgadza się przy najprostszej konstrukcji kopii pola. Inne rozsądne konstrukcje dają od 0,35 do 2,27 pomiaru.
+- Reguła wyboru Δl (zakaz 2s → 1s) wychodzi tylko wtedy, gdy stan s symetryzujemy jawnie. Z samej dynamiki jej nie ma, bo oś orbity obraca się w modelu za wolno.
+- Szerokość linii i bilans na poziomie 10⁻⁶ nie zostały sprawdzone.
+
+Po drodze znaleźliśmy i usunęliśmy trzy błędy: w fazie kopii pola, w siatce kopii i we wzorze odniesienia dla czasu zejścia.
+
+Wniosek: mechanizm promieniowania w modelu działa. Pytanie o dokładny kształt stanów, od którego zależą czas życia i reguła wyboru, przechodzi do etapu budowy stanów.
+
 #### „Czynnik 1,1” zejścia był błędem w punkcie odniesienia (audyt 985)
 
 Od audytu 971 zejście 2p → 1s wydawało się o około 10 % wolniejsze niż wynikałoby z tempa promieniowania. Szukaliśmy przyczyny w dynamice („sprężystość blokady”). Rachunek pokazał co innego: wzór odniesienia pomijał początkowy etap zejścia. Na samym początku populacja dolnego stanu jest w modelu ograniczona od dołu progiem DELTA, a przejście przez ten etap trwa dodatkowo mniej więcej jeden czas charakterystyczny. Stąd prawie dokładnie czynnik 1,14.

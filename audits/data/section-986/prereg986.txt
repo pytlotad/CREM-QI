@@ -1,0 +1,51 @@
+AUDYT 986 -- ZAMKNIECIE L7 (TOR PROMIENIOWANIA, 967 - 985): BILANS BRAMEK (i) - (v), TABELA KONSTRUKCJI KOPII, ODTWORZENIE KLUCZOWYCH ANALIZ
+(BEZ BIEGOW; ARCHIWA 973 / 975 / 979 / 980 / 983 / 985; SILNIK NIETKNIETY).
+PREREG 2026-12-11 02:58 (przed skryptem i analiza).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 985: zamknac L7, przeglad 968 - 985 z tabela konstrukcji
+  kopii, punkt decyzyjny w dokumencie zakresu, watek profilu amplitudy stanu przekazany etapowi budowy stanow).
+JUZ PRZED PREREGIEM (ujawnione; wszystkie liczby znane):
+  BRAMKA L7 (dokument zakresu): (i) tempo ucieczki z blokady n 2 ~ omega21^3 |d21|^2 (wykladnik 1 +/- 0,1 w omega, Gamma, C); (ii) wodor 2p -> 1s:
+  tau = 1,600(4) ns (Bickel i Goodman, Phys. Rev. 148, 1 (1966)) co do rzedu, potem 10 %; (iii) widmo oddawanej mocy waskie przy omega21 (szerokosc
+  < 1e-3 omega21), nie swiergot omega_orb; (iv) bilans L0 bez zmian (foton = |Delta E| do 1e-6); (v) regula Delta l = +/-1.
+  - (i): 973 -- wykladnik w C 1,070 (wodor F=0), 1,024 (o-Ps); w omega i Gamma nie skanowano.
+  - (ii): 979 -- tau 2p 1,502 ns = 0,94 x (kopia z faza dzialania RADW 1, jadro W, drobna siatka; odporne na siatke i obciecie do 1e-3); 985 --
+    z zejscia dynamicznego 0,917 x (= statyczne do 2,4 %); konstrukcje kopii przy tej samej dynamice: 0,94 (979), 0,87 / 2,27 (982), 0,60 (981),
+    0,35 (983), 0,345 (984).
+  - (iii): czestosc szczytu = E2 - E1 do 1e-5 (wodor) / 1,3e-4 (Ps) (975 - 984); szerokosc -- 968 H968f NIE (Ps 1,5e-2, ograniczona oknem); kryterium
+    1e-3 nie sprawdzone.
+  - (iv): 971 -- energia orbity = linia do 2e-5; 972 -- praca oporu / dE = 0,9975 / 0,9990 (bilans do 0,25 %); 1e-6 nie sprawdzone.
+  - (v): 975 / 978 / 979 -- 2s / 2p 2,3 (dozwolone); 981 -- faza katowa l theta nie wystarcza (2,4); 982 - 984 -- przy jawnej symetrii stanu s (srednia
+    po precesji) 2s -> 1s ~1e-8 -- regula z symetrii, nie z dynamiki (precesja ~500 x wolniejsza niz pamiec pola; przy C 20 / 10 blokady L1 tracone).
+  - Bledy wykryte w torze: faza kopii (974: podwojne E t przy zegarze S3), siatka kopii (977: Ps / wodor 4,53 i niemonotonicznosc 976), referencja
+    t_p (985: czynnik 1,1).
+KONSTRUKCJA.  ana986.py: archiwa runs973 / 975 / 979 / 980 / 983 / 985 rozpakowane do scratchpada; ana973, ana975, ana979, ana980, ana983, ana985
+  uruchomione (ANA_O) -- wynik ma byc bajtowo jak out/anaNNN.txt; z odtworzonych wynikow linie werdyktow.
+REGULY (kazdy kanal osobno w odtworzonych analizach).
+ H986r  odtworzenie 6 / 6 bajtowo.  Przewidywanie: TAK.
+ H986g (GLOWNA G, bilans bramek L7)  w odtworzonych: H973x TAK (i, w C), H979t TAK (ii, 10 % przy kopii z faza dzialania), H985m TAK (zejscie
+  nadaza za A_dyn), H983v TAK (v przy jawnej symetrii), H975c TAK (kanaly spinowe zgodne).  Przewidywanie: TAK.
+DECYZJA.  r i g TAK -> L7 ZAMKNIETE (967 - 986) z warunkami: (i) tylko w C; (ii) do 10 % przy jednej konstrukcji kopii (faza dzialania, jadro W),
+  inne 0,35 - 2,27 x; (iii) czestosc tak, szerokosc niesprawdzona; (iv) do 2e-5 / 0,25 %, nie 1e-6; (v) tylko z jawnej symetrii stanu s.  Watek
+  "profil amplitudy i symetria stanu" przekazany etapowi budowy stanow (L8 / 3D).  Punkt (d9) w dokumencie zakresu.
+LIMITS.  Bez biegow; zamkniecie z warunkami wg zasady bramki (decyzja autora "Zrobmy 1").
+UJAWNIENIE.  ana986.py pisany po tym preregu; drzewo 2564641a.
+
+UZUPELNIENIE 1 (2026-12-11 03:03, po analizie).
+CZASY.  ana986.py -> out/ana986.txt (03:03); bez biegow; archiwa rozpakowane do scratchpada x986 (usuniete).
+ODSTEPSTWA.  (1) ana986.py pisany po preregu.  (2) Literowka w preregu ("faza lambda" -> "faza katowa") poprawiona przed skryptem, mtime przywrocony
+  do czasu naglowka.  Bez innych odstepstw.
+WERDYKTY.
+  H986r  TAK (6 / 6: ana973 1 460 B, ana975 2 464 B, ana979 2 397 B, ana980 1 739 B, ana983 2 094 B, ana985 2 825 B identyczne).
+  H986g (GLOWNA G, bilans bramek L7)  TAK: H973x TAK, H979t TAK, H985m TAK, H983v TAK, H975c TAK (oraz H975z, H980l, H980a TAK).
+RAPORT (bilans L7, wodor F=0 / F=1 i Ps p-Ps / o-Ps zgodne w kazdym punkcie).
+  (i)   tempo ~ omega^3 |d|^2 / C^3: wykladnik w C 1,07 / 1,02 (973) -- TAK w C; omega i Gamma nie skanowane.
+  (ii)  tau 2p wodoru: 1,502 ns = 0,94 x 1,600 ns statycznie (979), 1,468 ns = 0,917 x z zejscia dynamicznego (985) -- do 10 % przy kopii z faza
+        dzialania i jadrem W (bez dopasowanego parametru); inne konstrukcje kopii 0,35 - 2,27 x -- warunkowe.  Ps 0,94 / 0,92 x 3,19 ns (QM).
+  (iii) czestosc linii = E2 - E1 do 1e-5 (wodor 10,1937 eV = 121,628 nm), 1,3e-4 (Ps 5,098 eV = 243,21 nm); szerokosc < 1e-3 omega21 niesprawdzona.
+  (iv)  energia orbity po zejsciu = linia do 2e-5 (971), praca oporu / dE do 0,25 % (972); 1e-6 niesprawdzone.
+  (v)   regula Delta l tylko z jawnej symetrii stanu s (srednia po precesji, 982 - 984); z dynamiki nie (precesja ~500 x wolniejsza niz pamiec
+        pola; przy C 20 / 10 blokady L1 tracone); faza katowa sama nie wystarcza (981).
+  Bledy wykryte i usuniete w torze: podwojne E t w fazie kopii (974), siatka kopii wspolna z polem (977), referencja logistyczna bez fazy progu (985).
+  Importy / wybory L7: moc Crisp-Jaynesa jako moment sily zachowujacy J_r (971, decyzja autora), FACC jawne, konstrukcja kopii (faza dzialania,
+  jadro W, siatka DX / 2).  Przekazane dalej: profil amplitudy i symetria stanu s (etap budowy stanow, L8 / 3D).
+DECYZJA (wg preregu).  r i g TAK -> L7 ZAMKNIETE (967 - 986) z warunkami (i) tylko w C, (ii) przy jednej konstrukcji kopii, (iii) bez szerokosci,
+  (iv) do 2e-5, (v) z jawnej symetrii.  Punkt (d9) w dokumencie zakresu.

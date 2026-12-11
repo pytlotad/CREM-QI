@@ -14934,3 +14934,8 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1008b. RAPORT.  p-Ps : o-Ps 12,51 : 28,36 -> 13,68 : 30,94 (oba x 1,09); stosunek do Kramersa przy <E_CM> 1,127 -> 1,237 (srednia energia, nie przekroj dokladny).
 1008c. POST HOC.  Brak.
 1008d. DECYZJA.  Przelacznik zostaje pomiarowy; domyslnosc (zmiana eksperymentu 5) -- do autora.
+1009. Proba zmiany domyslnej: wychwyt eksperymentu 5 z fali EBK domyslnie (CREM_CAPTURE_EBK_LEGACY=1 przywraca 579); nie przeszla (data audits/data/section-1009/).
+1009a. WERDYKTY.  H1009a NIE (produkcja 2 != 861: wiersz stderr CAPTURE_EBK1008 z destruktora w kazdym biegu), H1009b (GLOWNA) TAK (5Ps = 1008 5Ps_ebk), H1009c TAK (legacy = 861).
+1009b. RAPORT.  out i kod wyjscia produkcji 2 bajt w bajt; roznica tylko w jednym wierszu stderr.
+1009c. POST HOC.  Brak.
+1009d. DECYZJA.  Kod cofniety do f6380753 wg preregu; przelacznik 1008 pozostaje pomiarowy; poprawka wydruku -- osobny audyt.

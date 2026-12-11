@@ -12676,6 +12676,13 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Próba włączenia wychwytu z fali na stałe — cofnięta (audyt 1009)
+
+Próbowaliśmy uczynić regułę z audytu 1008 domyślną. Eksperyment 5 dał dokładnie te same liczby co z przełącznikiem, a stara reguła
+pod zmienną `CREM_CAPTURE_EBK_LEGACY=1` — dokładnie te same co w archiwum. Ale wynik eksperymentu 2 (zapadanie, które wychwytu w ogóle
+nie dotyczy) różnił się od archiwum jednym wierszem diagnostycznym, który nowy kod drukował na końcu każdego biegu. Zgodnie z regułami
+zapisanymi z góry zmianę cofnęliśmy; poprawka pójdzie osobno.
+
 #### Wychwyt z fali EBK w silniku — przełącznik (audyt 1008)
 
 Reguła z audytów 1006–1007 jest teraz w silniku, na razie jako przełącznik `CREM_CAPTURE_EBK=1` (domyślnie wyłączony). Szanse

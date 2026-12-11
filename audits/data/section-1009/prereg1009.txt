@@ -1,0 +1,31 @@
+AUDYT 1009 -- ZMIANA DOMYSLNA PRODUKCJI: WYCHWYT EKSPERYMENTU 5 Z FALI EBK (CREM_CAPTURE_EBK DOMYSLNIE WLACZONY);
+CREM_CAPTURE_EBK_LEGACY=1 PRZYWRACA REGULE MODOW 579.
+PREREG 2026-12-11 16:49 (przed kodem i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1008: domyslnosc; autor nie wskazal danych
+  pomiarowych wychwytu -- odniesieniem pozostaje przekroj dokladny offline z 1006 - 1007, wyjatek autora).
+JUZ PRZED PREREGIEM.  1008: z przelacznikiem 5Ps sigma_capture 7160,3 +/- 1342,55 b (x 1,098 wobec 579), 0 przelotow poza tablica; bez
+  przelacznika produkcja = 861.  Testy walidacyjne nie sprawdzaja liczb eksperymentu 5 (jedynie smoke --runs 1 w
+  tools/run_sanitized_production_smoke.sh).
+KOD.  captureEbk = brak CREM_CAPTURE_EBK_LEGACY (jawne CREM_CAPTURE_EBK=1 bez zmian dziala tak samo); wiersz CAPTURE_EBK1008 na koncu
+  biegu drukowany, gdy galaz EBK aktywna (zamiast: gdy ustawiona zmienna).  Panel B6 i komentarz w kodzie: domyslne od 1009.
+REGULY (bajt w bajt: out, err, kod).
+ H1009a  Produkcja zestaw 2 (eksperyment 2, bez wychwytu) = 861 new.  Przewidywanie: TAK.
+ H1009b (GLOWNA)  Domyslny 5Ps = 1008 5Ps_ebk (bieg z CREM_CAPTURE_EBK=1).  Przewidywanie: TAK.
+ H1009c  5Ps z CREM_CAPTURE_EBK_LEGACY=1 = 861 new 5Ps.  Przewidywanie: TAK.
+ DECYZJA  wszystkie TAK -> zmiana domyslna (commit); nowy wzorzec produkcji 5Ps od 1009 (archiwum 1009), 861 pozostaje wzorcem dla
+        zestawu 2 i dla 5Ps z legacy.  Ktorakolwiek NIE -> kod cofniety do f6380753.
+RAPORT.  sigma_capture domyslne 7160,3 b (x 1,098), p-Ps : o-Ps 13,68 : 30,94; offline (1006 - 1007) suma wychwytu fala EBK 0,96 - 0,99
+  dokladnego wobec 0,75 - 0,89 reguly 579.  Wodor: regula wychwytu jak Ps (te same stosunki; eksperyment 5 produkcyjny to Ps).
+LIMITS.  Zestaw 5Ps to 50 zdarzen (blad +/- 19 %); zmiana dotyczy tylko estymatora wymuszonego eksperymentu 5.
+UJAWNIENIE.  Drzewo f6380753.
+UZUPELNIENIE 1 (2026-12-11 17:02, po biegach; wynik out/check1009.txt, out/runs1009.log).
+CZASY.  Kod 16:49 - 16:50 (po preregu); build 16:51:29, produkcja 2 / 5Ps / 5Ps_legacy 16:57:09 / 16:59:19 / 17:01:40; 0 OOM.
+ODSTEPSTWA.  Brak.
+WERDYKTY.
+ H1009a NIE: produkcja 2 rozni sie od 861 new jednym wierszem stderr "CAPTURE_EBK1008 on, passages handed to rule 579: 0" -- destruktor
+       licznika drukowal go w kazdym biegu przy aktywnej (domyslnej) galezi EBK, takze w eksperymencie 2, ktory wychwytu nie liczy;
+       out i kod wyjscia bajt w bajt.
+ H1009b TAK (GLOWNA): 5Ps domyslny = 1008 5Ps_ebk bajt w bajt (sigma_capture 7160,3 +/- 1342,55 b).
+ H1009c TAK: 5Ps z CREM_CAPTURE_EBK_LEGACY=1 = 861 new 5Ps bajt w bajt.
+ DECYZJA (wg preregu): H1009a NIE -> kod cofniety do f6380753 (crem_interactions.cpp, configuration_panel.hpp); zmiana domyslna nie
+       weszla.  Poprawka (wiersz tylko, gdy galaz EBK zostala uzyta) -- osobny audyt z nowym preregiem.
+POST HOC.  Brak.

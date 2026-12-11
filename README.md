@@ -12676,6 +12676,14 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Ostatnia reszta łańcucha Thomasa poniżej niepewności pomiaru (audyt 1011)
+
+Na liście otwartych spraw była „część parzysta” poprawki Thomasa w pomiarze struktury subtelnej wodoru, +0,063 MHz. Ta liczba
+pochodziła z porównania dwóch starych postaci tej poprawki; od audytów 995 i 997 pomiar używa postaci ścisłej, więc ta różnica już
+go nie dotyczy. Sprawdziliśmy, co zostało: odchylka od granicy klasycznej teorii Diraca wynosi −0,011 MHz, czyli trzy czwarte
+niepewności pomiaru przedziału 2P (0,015 MHz), w obu częściach pomiaru. Wątek zamknęliśmy. Ta resztka wynika z kwantowego porządku
+operatorów spinu i nie da się jej wyprowadzić klasycznie.
+
 #### Wychwyt z fali EBK jest domyślny (audyt 1010)
 
 Po poprawieniu wydruku z audytu 1009 zmiana przeszła wszystkie zapisane z góry kontrole: eksperyment 2 daje wynik identyczny z

@@ -1,0 +1,28 @@
+AUDYT 1011 -- CZESC PARZYSTA POSTACI THOMASA W POMIARZE p814 PO 993 - 997: SPRAWDZENIE BRAMKI (BEZ BIEGOW, KOD BEZ ZMIAN).
+PREREG 2026-12-11 17:18 (przed zestawieniem).  Polecenie autora: "Zrobmy 3" (kandydat z listy 1010: "czesc parzysta Thomasa w trybie O,
+  wodor +0,063 MHz").
+JUZ PRZED PREREGIEM (wszystkie liczby z archiwow, znane).  +0,063 MHz = czesc parzysta roznicy postaci D = ZT - Z (838b / 838c: ped
+  Tulczyjewa obciety do wyrazu wiodacego wobec L_T), w trybie Z i O jednakowo (OS - ZS parzyste +0,0003 MHz).  Od 995 / 997 domyslny
+  pomiar p814 ma scisly ped ukryty MPD w obu sumach.  Odchylka od klasycznej granicy Diraca (wodor jako czastka probna, p840):
+  statycznie ZTX F = 0 -0,0115, F = 1 -0,0117 MHz (993); dynamicznie tryb Z (ZX, 5 wezlow) F = 0 -0,0086, F = 1 -0,0138 MHz (994);
+  tryb O: Delta_O / Delta_Z = 1,0000 / 1,0000 (996), parzysta czesc R = nu(O) - nu(Z) +0,0004 MHz (995 / 996).
+  sigma_2P = 0,015 MHz (Hagley, Pipkin, PRL 72, 1172 (1994)).
+REGULA.
+ H1011g  |czesc parzysta odchylki od Diraca| domyslnego pomiaru p814 < sigma_2P w trybie Z (dynamicznie i statycznie) i w trybie O
+        (Z + parzysta R).  Przewidywanie: TAK.
+ DECYZJA  TAK -> watek czesci parzystej zamkniety wg zasady "bramka spelniona -> zamknac"; pozycja "+0,063 MHz" z listy otwartych
+        (Model.md sekcja 10) usunieta jako nieaktualna (dotyczyla obcietej postaci Tulczyjewa).  NIE -> raport.
+LIMITS.  Bez biegow; tryb O z liniowosci 996 (jeden wezel) i R z 995 (pelna siatka przed zmiana).  Dla Ps (p-Ps / o-Ps) czesc parzysta
+  w tym sensie nie jest zdefiniowana (oba spiny rownowazne; 994: o-Ps -0,0928, p-Ps +0,0099 MHz od starej postaci, bez odniesienia
+  Diraca dla pary).
+UJAWNIENIE.  Drzewo 0c91516a.
+UZUPELNIENIE 1 (2026-12-11 17:18, po zestawieniu; wynik out/out1011.txt).
+CZASY.  Prereg 17:18, zestawienie zaraz po nim, bez biegow.
+ODSTEPSTWA.  Brak.
+WERDYKTY.
+ H1011g TAK: czesc parzysta odchylki od Diraca: Z dynamicznie -0,0112 MHz (-0,75 sigma_2P), Z statycznie -0,0116 MHz (-0,77), O -0,0109
+       MHz (-0,72); 1 MHz = 4,1357e-3 ueV (-0,0112 MHz = -4,6e-5 ueV, lambda = 2,7e10 m).
+ DECYZJA: watek zamkniety; pozycja "+0,063 MHz" z listy otwartych usunieta jako nieaktualna.
+RAPORT.  Pozostala czesc parzysta -0,011 MHz to czlon S^2 (842: klasyczne A^2/2m wobec kwantowego porzadku operatorow spinu 1/2 i
+  czlonu hbar^2 Diraca) -- ponizej niepewnosci 2P; jej pochodzenie kwantowe (porzadek operatorow) nie jest do wyprowadzenia klasycznie.
+POST HOC.  Brak.

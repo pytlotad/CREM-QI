@@ -1,0 +1,18 @@
+=== per kanal: w, |d12|^2_dyn, A_dyn, t_half, czynnik t_half / t_p, J / L koncowe ===
+  F0 : w 0.374612 Ha = 10.1937 eV = 121.628 nm | |d12|^2_dyn 0.58733 (/ M(978) 0.9940) | A_dyn 1.6011e-08 | t_half 1590.3 | t_p 1438.0 | czynnik 1.1059 | J 1.00005 L 0.50007
+  F1 : w 0.374612 Ha = 10.1937 eV = 121.628 nm | |d12|^2_dyn 0.58734 (/ M(978) 0.9940) | A_dyn 1.6011e-08 | t_half 1590.3 | t_p 1437.9 | czynnik 1.1059 | J 1.00005 L 0.50007
+  pPs: w 0.187344 Ha = 5.0979 eV = 243.207 nm | |d12|^2_dyn 2.35933 (/ M(978) 0.9925) | A_dyn 8.0442e-09 | t_half 3177.0 | t_p 2862.0 | czynnik 1.1101 | J 1.00024 L 0.50021
+  oPs: w 0.187309 Ha = 5.0969 eV = 243.253 nm | |d12|^2_dyn 2.36056 (/ M(978) 0.9935) | A_dyn 8.0439e-09 | t_half 3177.2 | t_p 2862.1 | czynnik 1.1101 | J 1.00032 L 0.50029
+=== H980l: 0 STOP, zejscie, J koncowe 1 +/- 0,01 ===
+H980l: F0 T, F1 T, pPs T, oPs T -> TAK
+=== H980a: |d12|^2_dyn / M(978) w [0,9; 1,1] ===
+H980a: F0 T, F1 T, pPs T, oPs T -> TAK
+=== H980d (GLOWNA D): t_half / t_p w [0,9; 1,1] ===
+H980d (GLOWNA D): F0 N, F1 N, pPs N, oPs N -> NIE
+=== RAPORT ===
+  F0 : r / (FACC A(978)) 0.8988 | tau(978) 1.5029 ns | tau 'dynamiczne' = tau(978) x FACC A(978) / r = 1.6721 ns = 1.0451 x 1.6 | czynnik 973 (stara kopia) 1.103
+  F1 : r / (FACC A(978)) 0.8988 | tau(978) 1.5029 ns | tau 'dynamiczne' = tau(978) x FACC A(978) / r = 1.6721 ns = 1.0451 x 1.6
+  pPs: r / (FACC A(978)) 0.8941 | tau(978) 2.9867 ns | tau 'dynamiczne' = tau(978) x FACC A(978) / r = 3.3406 ns = 1.0472 x 3.19
+  oPs: r / (FACC A(978)) 0.8950 | tau(978) 2.9899 ns | tau 'dynamiczne' = tau(978) x FACC A(978) / r = 3.3408 ns = 1.0473 x 3.19 | czynnik 973 (stara kopia) 1.088
+  F1 / F0: t_half 1.0000, A_dyn 1.0000
+  oPs / pPs: t_half 1.0001, A_dyn 1.0000

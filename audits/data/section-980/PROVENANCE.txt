@@ -1,0 +1,9 @@
+AUDYT 980 -- PROVENANCE (L7: ZEJSCIE DYNAMICZNE 2p -> 1s Z POPRAWIONA KOPIA)
+Drzewo bazowe: 3e376890 (audyt 979).  Silnik nietkniety.
+Program: ../section-979/local979.cpp bez zmian (RR 6, OMACT 1, RADW 1, RADWC = W, RADSUB 2).
+  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Zarodki: zrzuty 1s z ../section-978/runs/runs978.tar.xz (q100s2_S_<kanal>.0, .1; chwile 4000, 8000), kopiowane do out/runs przez runs/all.sh.
+Biegi: runs/jobs980.py (linie ../section-971 D, ustawienie krotkie 972 / 973: TSEED 1000, ADW 200, TDRAG 1200, FACC 3e5, RDW 100, TEND 9000 wodor /
+  14 000 Ps; wodor F=0 / F=1, p-Ps / o-Ps).  runs/all.sh -> out/runs980.log; wyniki w runs/runs980.tar.xz.
+Pliki: prereg980.txt (2026-12-11 00:50, UZUPELNIENIE 1 po biegach), ana980.py -> out/ana980.txt.
+Pomiary: Bickel i Goodman, Phys. Rev. 148, 1 (1966) (tau 2p wodoru 1,600 ns).

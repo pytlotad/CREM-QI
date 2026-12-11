@@ -1,0 +1,41 @@
+AUDYT 980 -- L7: ZEJSCIE DYNAMICZNE 2p -> 1s Z POPRAWIONA KOPIA (RADW 1, JADRO KOPII = W, DROBNA SIATKA RADSUB 2) -- TEMPO WOBEC A Z 978 / 979
+(program ../section-979/local979.cpp bez zmian; wodor F=0 / F=1, Ps p-Ps / o-Ps; RR 6 (moment sily zachowujacy J_r, decyzja autora 971); SILNIK NIETKNIETY).
+PREREG 2026-12-11 00:50 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 979).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 979: bramka (ii) zamknieta -- kopia RADW 1, RADWC = W, RADSUB 2: M = |d12|^2 (czyste dudnienie, zarodek 0,01 x 8 katow x +/-, zrzuty 1s 4000 /
+    8000 z 978) wodor 0,5909 (F=0 = F=1), Ps 2,3772 / 2,3761; tau 2p wodoru 1,502 ns = 0,94 x 1,600 ns.
+  - 971 - 973 (stara kopia e^{i(phi + E t)}, siatka DX): zejscie (2, 3/2) -> (1, 1/2) z blokada n 1; tempo liniowe w FACC A_dyn; t_half / logistyka
+    1,10 - 1,14 (OMACT 1: 1,103 wodor F=0, 1,088 o-Ps przy C 137 w 973); A_dyn (bezposrednie |Z|^2 / (n1 n2), zarodek 0,03) = czyste dudnienie
+    970 do 1,6 % (971).
+KONSTRUKCJA.  Bez zmian programu.  Zarodki: zrzuty 1s z archiwum 978 (q100s2_S_<kanal>.0, .1; RADW 1, RADWC = W, RADSUB 2, chwile 4000 i 8000).
+BIEGI (4).  Linie 971 D dla 4 kanalow w ustawieniu krotkim 972 / 973 (TSEED 1000, ADW 200, TDRAG 1200, FACC 3e5, RDW 100, TEND 9000 wodor /
+  14 000 Ps) + OMACT 1, RADW 1, RADWC = W, RADSUB 2, RADIN = zrzut .0, RADINS = zrzuty .0, .1 (16 zarodkow 0,03 x 8 katow).  xargs -P 4; ~30 min.
+POMIAR (jak ana973).  A_dyn, |d12|^2_dyn, w z '# 971 ADYN'; t_half = t(HALF) - TDRAG; logistyka t_p = ln 999 / (FACC A_dyn); czynnik t_half / t_p;
+  J, L na koncu (ostatnie 10 %).
+REGULY (kazdy kanal osobno).
+ H980l  0 STOP, zejscie ('# 971 HALF') i blokada n 1 na koncu (J 1 +/- 0,01).  Przewidywanie: TAK.
+ H980a  A_dyn zgodne ze statycznym pomiarem: |d12|^2_dyn / M(978) w [0,9; 1,1].  Przewidywanie: TAK.
+ H980d (GLOWNA D)  zejscie nadaza za A_dyn: czynnik t_half / t_p w [0,9; 1,1].  Przewidywanie: niepewne (971 - 973: 1,09 - 1,14).
+ Raport bez reguly: tempo zejscia r = ln 999 / t_half wobec FACC A(978) (tau "dynamiczne" = tau(978) x r(978) / r); w w eV i nm; F=1 / F=0,
+  o-Ps / p-Ps; porownanie czynnika z 973.
+DECYZJA.  l, a, d TAK -> zejscie dynamiczne nadaza za tempem z poprawionej kopii (bramka (i) / (ii) dynamicznie); dalej regula Delta l (v).
+  d NIE (czynnik ~1,1 zostaje) -> czynnik pochodzi z dynamiki zejscia (blokada, OMACT), nie z kopii -- rozklad albo akceptacja jako dynamiczna
+  poprawka -- do autora.  a NIE -> A_dyn (zarodek 0,03, bez +/-) nie rowne czystemu dudnieniu przy nowej kopii -- poprawic A_dyn.
+LIMITS.  FACC 3e5 jawny (przyspieszenie); populacje z energii czastki; krotkie ustawienie; jedna wielkosc zarodka 0,03; C 137, q 10, k 1.
+UJAWNIENIE.  runs/jobs980.py, runs/all.sh, ana980.py pisane po tym preregu; program ../section-979/local979.cpp; drzewo 3e376890.
+
+UZUPELNIENIE 1 (2026-12-11 01:00, po biegach i analizie).
+CZASY.  Budowa 00:51:00; 4 biegi do 00:59:49 (9 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 00:45).  ana980 01:00.
+ODSTEPSTWA.  (1) runs/jobs980.py, runs/all.sh, ana980.py pisane po preregu.  (2) Szacunek ~30 min, faktycznie 9 min.  (3) Regul nie zmieniano.
+WERDYKTY (kazdy kanal osobno).
+  H980l  TAK: 0 STOP, zejscie we wszystkich; J koncowe 1,00005 (F=0, F=1), 1,00024 (p-Ps), 1,00032 (o-Ps); L 0,5001 - 0,5003.
+  H980a  TAK: |d12|^2_dyn / M(978) = 0,9940 / 0,9940 / 0,9925 / 0,9935 -- A_dyn z bezposredniego |Z|^2 = czyste dudnienie do 0,8 %.
+  H980d (GLOWNA D)  NIE: t_half / t_p = 1,1059 (F=0), 1,1059 (F=1), 1,1101 (p-Ps), 1,1101 (o-Ps) -- tuz ponad progiem 1,1; czynnik jak w 973 przy
+    starej kopii (1,103 / 1,088), wiec nie pochodzi z kopii.
+RAPORT.  w wodor 10,1937 eV = 121,628 nm; Ps 5,0979 / 5,0969 eV = 243,21 / 243,25 nm (p-Ps / o-Ps).  A_dyn wodor 1,6011e-8 j.a. (F=0 = F=1),
+  Ps 8,044e-9 (p-Ps = o-Ps).  Tempo zejscia r / (FACC A(978)) = 0,899 (wodor), 0,894 / 0,895 (Ps).  tau 'dynamiczne' (tau(978) x FACC A(978) / r):
+  wodor 1,672 ns = 1,045 x 1,600 ns (pomiar: Bickel i Goodman 1966), F=0 = F=1; Ps 3,341 ns = 1,047 x 3,19 (QM, brak pomiaru), p-Ps = o-Ps do 1e-4.
+POST HOC.  Czynnik ~1,1 (972: hipoteza sprezystosci blokady na starcie; Omega z okresu) jest wlasnoscia dynamiki zejscia, niezalezna od kopii
+  (stara kopia 1,09 - 1,14, poprawiona 1,106 - 1,110) i od ukladu (wodor = Ps).  Z nim czas zycia 2p z zejscia dynamicznego 1,045 x pomiar.
+DECYZJA (wg preregu).  d NIE (czynnik ~1,1 zostaje) -> czynnik pochodzi z dynamiki zejscia, nie z kopii; rozklad albo akceptacja jako dynamiczna
+  poprawka -- do autora.  Wynik calosciowy: zejscie dynamiczne z poprawiona kopia daje tau 2p wodoru 1,672 ns = 1,045 x pomiar.

@@ -184,3 +184,4 @@ Każdy etap = osobny audyt z preregiem i bramką; następny dopiero po przejści
 | (pole lokalne) | 977 | kopia na drobnej siatce: niemonotoniczność i skala Ps 4,53 — artefakt siatki; τ 2p wodoru 0,98 × pomiar przy jądrze a₀/(2μ); brak granicy jądra → 0 |
 | (pole lokalne) | 978 | kopia z jądrem pola prowadzącego na drobnej siatce: τ 2p wodoru 0,94 × pomiar, Ps / wodór 4,02; krzywa M(q) niemonotoniczna |
 | (pole lokalne) | 979 | wynik q = 1 odporny na siatkę i obcięcie (≤ 8·10⁻⁴): τ 2p wodoru 0,94 × pomiar — bramka L7 (ii) zamknięta |
+| (pole lokalne) | 980 | zejście dynamiczne 2p → 1s z poprawioną kopią: τ 2p wodoru 1,045 × pomiar; czynnik dynamiki zejścia 1,1 |

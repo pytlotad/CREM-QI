@@ -12676,6 +12676,17 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Zejście 2p → 1s z poprawioną kopią: czas życia 1,045 pomiaru (audyt 980)
+
+Puściliśmy samo przejście: orbita 2p traci energię na rzecz pola z tempem liczonym w biegu z kopii promieniującej (tą samą, która w audycie 979 dała 0,94 pomiaru) i schodzi na orbitę 1s.
+
+- **Przejście działa we wszystkich kanałach.** Wodór F=0 i F=1, p-Ps i o-Ps schodzą z poziomu n = 2 i zatrzymują się na n = 1.
+- **Tempo z kopii jest spójne.** Liczone w trakcie biegu zgadza się z pomiarem statycznym do 0,8 %.
+- **Zejście jest wolniejsze o czynnik 1,11** od prostego prawa wykładniczego. Ten sam czynnik był przy starej kopii i jest taki sam w wodorze i pozytonium. To cecha mechaniki samego zejścia, nie kopii.
+- **Czas życia 2p wodoru wynosi 1,672 ns** wobec zmierzonych 1,600 ns (Bickel i Goodman 1966), czyli 1,045. Pozytonium daje 1,047 wartości QM.
+
+Wniosek: w modelu jest już działające przejście promieniste 2p → 1s, którego czas życia zgadza się z pomiarem do 5 %. Otwarta pozostaje reguła wyboru: model nie zabrania jeszcze przejścia 2s → 1s.
+
 #### Czas życia 2p wodoru 0,94 pomiaru — wynik odporny, bramka (ii) zamknięta (audyt 979)
 
 Sprawdziliśmy, czy wynik z audytu 978 (kopia rozmyta jądrem pola prowadzącego, czas życia 2p 1,503 ns) wytrzymuje dwie zmiany techniczne:

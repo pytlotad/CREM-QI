@@ -1,0 +1,35 @@
+AUDYT 991 -- PODSUMOWANIE DROGI POLA LOKALNEGO (871 - 990: L0 - L8 I M0): CO WYPROWADZONE Z DYNAMIKI, CO IMPORTEM, JAKIE BLEDY USUNIETO
+(BEZ BIEGOW, BEZ ZMIANY KODU; SILNIK NIETKNIETY).
+PREREG 2026-12-11 07:32 (przed zestawieniem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 990: sekcja podsumowania w Artykul.md i Model.md).
+JUZ PRZED PREREGIEM.  Wszystkie etapy znane z dziennikow: L0 - L8 zamkniete (d, d''', d'''', d5 - d10), plan M zamkniety po M0 (990, decyzja (a)).
+  Wiem z 988 i z pamieci roboczej, ze L5a (946) i L5b (955) maja wspolczynniki policzone ze znanego wyniku; z 990, ze ksztalt stanu nie wynika z dynamiki.
+ZRODLA.  audits/2026-11-30-zakres-prototypu-pola-lokalnego.md (punkt 1, decyzje, dziennik 871 - 989), audits/2026-12-11-zakres-stanow-jako-modow-pola.md
+  (dziennik 989 - 990), prereg i UZUPELNIENIA wymienionych audytow (pole JUZ PRZED PREREGIEM i DECYZJA), bez ponownej analizy archiwow.
+PYTANIA.
+ Q1  dla kazdej wielkosci, ktora prototyp liczy (poziom, blokada J, blokada L, relatywistyka, precesja BMT, struktura subtelna, Darwin S, nadsubtelna,
+   anihilacja Ps, przedzialy n = 2 Ps, ciemnosc, przejscie, tempo, regula Delta l, ksztalt stanu): status WYPROWADZONE / WARUNKOWE / IMPORT, liczba
+   wobec pomiaru z cytowaniem (osobno wodor F = 0 / F = 1 i p-Ps / o-Ps, gdzie sie rozni), audyty.
+ Q2  lista bledow usunietych po drodze (diagnostyka, rachunek, prereg, artefakty siatki), kazdy z audytem wykrycia.
+ Q3  co prototyp mowi o silniku (zasady I - IV): ktory import ma postac dynamiczna, ktory nie.
+KRYTERIUM KLASYFIKACJI (z gory).
+  WYPROWADZONE -- liczba wychodzi z rownan ruchu i pola prototypu, a zaden wspolczynnik nie zostal policzony ze znanego wyniku (sprawdzenie w JUZ PRZED
+    PREREGIEM i DECYZJI audytu zrodlowego).
+  WARUNKOWE -- wyprowadzone, ale wynik zalezy od wyboru konstrukcji nienarzuconego przez dynamike (warunki d9) albo od warunku poczatkowego.
+  IMPORT -- wspolczynnik, kat, srednia kwantowa albo postac wpisane decyzja autora, takze gdy maja postac fazy lub skoku (lekcja 988).
+DECYZJA.  Brak decyzji modelowej: zestawienie trafia do Model.md (sekcja 5, po bilansie zasady I), Artykul.md (nowy punkt 5.3) i README.md.
+LIMITS.  Tylko istniejace zapisy; liczby z dziennikow bez ponownego liczenia (poza przeliczeniem jednostek linii: MHz -> nm, eV, ueV).
+UJAWNIENIE.  Zestawienie pisane po tym preregu; drzewo a48370c5.
+
+UZUPELNIENIE 1 (2026-12-11 07:33, po zestawieniu).
+CZASY.  Zestawienie -> out/zestawienie991.md (07:33); bez biegow.
+ODSTEPSTWA.  Brak (liczby z dziennikow; jedynie przeliczenie jednostek linii).
+WYNIKI.  Q1: WYPROWADZONE -- przyciaganie blokad J, energia = Bohr(J) niezaleznie od L (4,6e-6), relatywistyka (Sommerfeld do 0,2 %, wodor),
+  precesja BMT (6,6e-4), ciemnosc R = (Gamma T / pi)^2, znak i rzad 2P3/2 - 2P1/2 (0,885 / 0,890), czestosc przejscia E2 - E1 (1e-5) i bilans (2e-5),
+  skalowanie tempa w C (1,07 / 1,02).  WARUNKOWE -- blokada L = l + 1/2 (skok Maslowa w zegarze chi, zarodek J_r >= 1/2), tau 2p 0,94 / 0,92 x
+  1,600 ns (konstrukcja kopii, 0,34 - 2,27 x).  IMPORT -- cel 2 pi n, 9/8, Darwin S (= import 17), <S1.S2> i wspolczynnik Fermiego, anihilacja QED,
+  kat modelu wektorowego, regula Delta l (jawna symetria), ksztalt stanu (990).  Kanaly: wodor F = 0 = F = 1 i p-Ps = o-Ps wszedzie poza
+  czesciami spinowymi (nadsubtelna, 2P, Ps 1S i n = 2).  Q2: 14 bledow usunietych (892 - 988).  Q3: zasada I -- ta sama tresc w postaci dynamicznej;
+  II -- import bez zmian; III -- nie badana; IV -- postac fazowa, wspolczynniki wpisane.
+RAPORT.  Tabela w out/zestawienie991.md; sekcje w Model.md (bilans prototypu pola lokalnego, sekcja 5), Artykul.md (punkt 5.3), README.md.
+POST HOC.  Brak.
+DECYZJA.  Brak decyzji modelowej; droga pola lokalnego (871 - 990) zamknieta w dokumentach jako dowod offline.

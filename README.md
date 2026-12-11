@@ -12676,6 +12676,33 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Bilans drogi pola lokalnego: co wyszło z dynamiki, a co trzeba było wpisać (audyt 991)
+
+Od audytu 871 do 990 budowaliśmy obok silnika osobny program, w którym atom ma „pole lokalne”: orbita zostawia ślad, a ślad
+z powrotem prowadzi orbitę. Pytanie brzmiało, ile z tego, co silnik dostaje jako reguły kwantowe, da się uzyskać z samej dynamiki.
+Teraz zebraliśmy odpowiedź w jednej tabeli (Model.md, sekcja 5), bez nowych obliczeń.
+
+**Wyszło z dynamiki:**
+- orbity same wpadają na dozwolone poziomy i na nich zostają (blokady przyciągają z obu stron);
+- energia poziomu to energia Bohra niezależnie od kształtu orbity (do 4,6·10⁻⁶);
+- poprawki relatywistyczne Sommerfelda (do 0,2 %) i precesja spinu (do 6,6·10⁻⁴);
+- stan zablokowany prawie nie promieniuje;
+- przejście 2 → 1 daje foton o właściwej częstości (do 10⁻⁵) i zachowuje energię (do 2·10⁻⁵);
+- znak i rząd wielkości struktury subtelnej 2P (0,89 pomiaru).
+
+**Wyszło, ale zależy od naszego wyboru:**
+- drugie kwantowanie (moment pędu l + ½) wymaga wpisanej połówki Maslowa i odpowiedniego startu;
+- czas życia 2p wodoru 0,94 pomiaru 1,600 ns — przy jednym z siedmiu sposobów budowania śladu; inne dają od 0,34 do 2,27.
+
+**Trzeba było wpisać:** całkowitą liczbę na poziomie, czynnik 9/8 w strukturze subtelnej, współczynniki kontaktowe (Darwin,
+nadsubtelna, anihilacja pozytonium), regułę wyboru Δl i sam kształt stanu (audyt 990). Wodór F = 0 i F = 1 oraz para- i ortopozytonium
+różnią się tylko tam, gdzie wchodzi spin.
+
+Po drodze znaleźliśmy i usunęliśmy 14 błędów — głównie w odczycie energii, w rachunku kroku czasowego i w siatce śladu.
+
+Wniosek: tam, gdzie silnik ma importy kwantowe, pole lokalne też ich potrzebuje. Silnik liczy wszystko dokładniej, więc niczego
+do niego nie przenosimy; prototyp zostaje dowodem, że część reguły kwantowania może być dynamiką.
+
 #### Stany kwantowe nie wynikają z pola lokalnego — plan „stany jako mody” zamknięty po pierwszym kroku (audyt 990)
 
 Autor przyjął plan, w którym stan atomu miał być modem pola. Pierwszy krok sprawdzał, czy to w ogóle ma sens:

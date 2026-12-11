@@ -92,3 +92,4 @@ Każdy etap to osobny audyt (lub seria) z preregiem i bramką. Następny etap ru
 |---|---|---|
 | (przegląd) | 989 | rekomendacja: stan jako mod pola (781–784) + pole lokalne; szkic zakresu do przyjęcia przez autora |
 | M0 | 990 | **niezaliczony — plan zamknięty (decyzja (a))**: (i) NIE — równanie pola 743 przyjęte (postać równoważna Schrödingerowi), nie wyprowadzone; (ii) NIE — U kopii pola lokalnego z modem ψ_{n,l,m=l}: 0,69 / 0,17 / 0,61 (1s / 2s / 2p, faza lθ + fala radialna, wszystkie kanały), po jawnej symetrii 0,75 / 0,81 / 0,95; faza działania 0,48 / 0,11 / 0,09; stan nie wynika z dynamiki pola lokalnego, zasada II zostaje importem |
+| (bilans) | 991 | zestawienie całej drogi pola lokalnego (871–990) z M0: kształt stanu w kolumnie importów |

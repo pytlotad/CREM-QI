@@ -2584,12 +2584,16 @@ inline bool captureModeRule() {
     static const bool on=std::getenv("CREM_CAPTURE_TRAJECTORY_HAZARD")==nullptr;
     return on;
 }
-// Audit 1008: passages that CREM_CAPTURE_EBK=1 hands back to the mode rule (eps outside the table, l_in > 16); printed at exit,
-// only with the switch, as CAPTURE_EBK1008.
+// Audit 1008: passages that the EBK branch hands back to the mode rule (eps outside the table, l_in > 16); printed at exit as
+// CAPTURE_EBK1008 whenever the EBK branch was used (audit 1010: only then, so runs without capture keep their output).
+inline bool captureEbkActive() {   // audit 1010: default; CREM_CAPTURE_EBK_LEGACY=1 restores the mode rule of 579
+    static const bool on=std::getenv("CREM_CAPTURE_EBK")!=nullptr||std::getenv("CREM_CAPTURE_EBK_LEGACY")==nullptr;
+    return on;
+}
 struct CaptureEbkFallback1008 {
-    std::atomic<long> count{0};
+    std::atomic<long> count{0}, calls{0};
     ~CaptureEbkFallback1008() {
-        if(std::getenv("CREM_CAPTURE_EBK"))
+        if(calls.load()>0)
             std::fprintf(stderr,"CAPTURE_EBK1008 on, passages handed to rule 579: %ld\n",count.load());
     }
 };
@@ -2603,13 +2607,13 @@ inline std::vector<CaptureChannel> captureModeRuleChannels(double kineticEnergy,
     const double K=kineticEnergy/energyUnit;
     if(!(K>0.0)||!(angularMomentum>=0.0)) return out;
     const int lin=static_cast<int>(std::floor(angularMomentum/hbar));
-    // CAPTURE FROM EBK WAVES (audit 1008; measurement switch CREM_CAPTURE_EBK=1, default off).  The channels (n, l' = l_in +- 1)
+    // CAPTURE FROM EBK WAVES (audit 1008; DEFAULT since audit 1010, CREM_CAPTURE_EBK_LEGACY=1 restores the mode rule below).  The channels (n, l' = l_in +- 1)
     // take their per-passage probabilities from modules/capture_ebk_table.hpp: dipole elements between the EBK continuum wave
     // (uniform Airy + Langer, audit 1003) and the bound EBK wave (audits 733-734) -- offline (1006-1007) the summed capture is
     // 0.96-0.99 of the exact cross section against 0.75-0.89 for the mode rule below.  Linear in log P between the log-eps nodes,
     // eps = K/B from 1e-3 to 10; outside that range or for l_in > 16 the mode rule below, counted (CAPTURE_EBK1008 at exit).
-    static const bool captureEbk=std::getenv("CREM_CAPTURE_EBK")!=nullptr;
-    if(captureEbk) {
+    if(captureEbkActive()) {
+        captureEbkFallback1008.calls.fetch_add(1);
         const double x=(std::log10(2.0*K)-capture_ebk::kLogEpsMin)/capture_ebk::kLogEpsStep;
         if(x>=0.0&&x<=capture_ebk::kEps-1&&lin<capture_ebk::kL) {
             const int i=std::min(static_cast<int>(std::floor(x)),capture_ebk::kEps-2);

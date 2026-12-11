@@ -1,0 +1,27 @@
+AUDYT 1010 -- ZMIANA DOMYSLNA PRODUKCJI (POWTORZENIE 1009 Z POPRAWKA WYDRUKU): WYCHWYT EKSPERYMENTU 5 Z FALI EBK DOMYSLNIE;
+CREM_CAPTURE_EBK_LEGACY=1 PRZYWRACA REGULE MODOW 579.
+PREREG 2026-12-11 17:02 (przed kodem i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1008); 1009 nie przeszedl (H1009a: wiersz
+  stderr CAPTURE_EBK1008 z destruktora w eksperymencie 2), kod cofniety.
+JUZ PRZED PREREGIEM.  1009: domyslny 5Ps = 1008 5Ps_ebk, legacy = 861; jedyna roznica produkcji 2 -- wiersz CAPTURE_EBK1008.
+KOD.  Jak 1009 (captureEbkActive: brak CREM_CAPTURE_EBK_LEGACY lub jawne CREM_CAPTURE_EBK) + poprawka: licznik wywolan galezi EBK;
+  wiersz CAPTURE_EBK1008 drukowany tylko, gdy galaz zostala uzyta (wywolania > 0) -- tresc wiersza bez zmian.  Panel B6.
+REGULY (bajt w bajt: out, err, kod).
+ H1010a  Produkcja 2 = 861 new.  Przewidywanie: TAK.
+ H1010b (GLOWNA)  Domyslny 5Ps = 1008 5Ps_ebk.  Przewidywanie: TAK.
+ H1010c  5Ps z CREM_CAPTURE_EBK_LEGACY=1 = 861 new 5Ps.  Przewidywanie: TAK.
+ DECYZJA  wszystkie TAK -> zmiana domyslna (commit); nowy wzorzec 5Ps = archiwum 1010.  Ktorakolwiek NIE -> kod cofniety do aeb04b56.
+RAPORT.  Jak 1009: sigma_capture 7160,3 b (x 1,098), p-Ps : o-Ps 13,68 : 30,94; offline suma wychwytu fala EBK 0,96 - 0,99 dokladnego.
+LIMITS.  Jak 1009.
+UJAWNIENIE.  Drzewo aeb04b56.
+UZUPELNIENIE 1 (2026-12-11 17:15, po biegach; wynik out/check1010.txt, out/runs1010.log).
+CZASY.  Kod 17:02 - 17:03 (po preregu); build 17:04:24, produkcja 2 / 5Ps / 5Ps_legacy 17:10:02 / 17:12:12 / 17:14:32; 0 OOM.
+ODSTEPSTWA.  Brak.
+WERDYKTY.
+ H1010a TAK: produkcja 2 = 861 new bajt w bajt (wiersz CAPTURE_EBK1008 juz nie wystepuje bez wychwytu).
+ H1010b TAK (GLOWNA): domyslny 5Ps = 1008 5Ps_ebk bajt w bajt (sigma_capture 7160,3 +/- 1342,55 b; CAPTURE_EBK1008: 0 przelotow do 579).
+ H1010c TAK: 5Ps z CREM_CAPTURE_EBK_LEGACY=1 = 861 new 5Ps bajt w bajt (6518,95 +/- 1192,88 b).
+ DECYZJA: zmiana domyslna (commit); wzorzec produkcji 5Ps od 1010 = runs/runs1010.tar.xz reg/5Ps; 861 pozostaje wzorcem zestawu 2 i 5Ps
+       z legacy.
+RAPORT.  sigma_capture x 1,098, p-Ps : o-Ps 12,51 : 28,36 -> 13,68 : 30,94 (oba x 1,09; spin nie wchodzi do E1); offline suma wychwytu
+  fala EBK 0,96 - 0,99 dokladnego wobec 0,75 - 0,89 reguly 579.
+POST HOC.  Brak.

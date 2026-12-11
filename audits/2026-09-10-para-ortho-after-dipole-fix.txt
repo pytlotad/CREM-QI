@@ -14939,3 +14939,8 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1009b. RAPORT.  out i kod wyjscia produkcji 2 bajt w bajt; roznica tylko w jednym wierszu stderr.
 1009c. POST HOC.  Brak.
 1009d. DECYZJA.  Kod cofniety do f6380753 wg preregu; przelacznik 1008 pozostaje pomiarowy; poprawka wydruku -- osobny audyt.
+1010. Zmiana domyslna produkcji: wychwyt eksperymentu 5 z fali EBK (1009 + wiersz CAPTURE_EBK1008 tylko po uzyciu galezi); CREM_CAPTURE_EBK_LEGACY=1 przywraca 579 (data audits/data/section-1010/).
+1010a. WERDYKTY.  H1010a TAK (produkcja 2 = 861), H1010b (GLOWNA) TAK (5Ps = 1008 5Ps_ebk), H1010c TAK (legacy = 861).
+1010b. RAPORT.  5Ps sigma_capture 7160,3 b (x 1,098), p-Ps : o-Ps 13,68 : 30,94 (oba x 1,09); offline suma 0,96 - 0,99 dokladnego.
+1010c. POST HOC.  Brak.
+1010d. DECYZJA.  Zmiana domyslna (commit); wzorzec 5Ps = archiwum 1010; 861 dla zestawu 2 i legacy.

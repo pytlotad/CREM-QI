@@ -1,0 +1,43 @@
+AUDYT 1006 -- WYCHWYT RADIACYJNY (REKOMBINACJA) Z ELEMENTU MACIERZOWEGO FAL EBK: KONTINUUM (AIRY + LANGER, 1003) -> STAN ZWIAZANY
+(FALA EBK 733 - 734); PROTOTYP OFFLINE, SILNIK BEZ ZMIAN.
+PREREG 2026-12-11 16:15 (przed kodem i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1005: hazard wychwytu Lambda -- jedyna
+  obserwabla produkcji w watku -- z fali EBK).  Odniesienie: dokladny nierelatywistyczny przekroj kwantowy (wyjatek autora jak w 1000,
+  pomiaru rekombinacji e-p / e+e- w tym zakresie nie wskazano).
+JUZ PRZED PREREGIEM.  Odczyt kodu: produkcja (eksperyment 5) liczy Lambda regula modow 579 (crem_interactions.cpp 2560 - 2630: fala
+  czastkowa l_in = floor(L/hbar), kanal (n, l' = l_in +- 1) z mocy kolowego modu klasycznej hiperboli przy l_> i czestosci K + B/n^2);
+  audyt 578 offline: przekroj 0,894 dokladnego (wodor, K/B = 0,05), udzialy (n, l) 10 - 20 % od QM.  Funkcje: u_qm i u_ebk2 z
+  ../section-733/ana733.py (fala EBK silnika, 733 - 734), fale kontinuum z ../section-1003/p1003.py (1004: dokladne 1,000 - 1,003,
+  EBK do 3 % do 136 eV).
+WZORY (j.a., mu = 1, Z = 1).  sigma_PI(nl) = (4 pi^2 alpha omega / 3) (1/(2l+1)) sum_{l'=l+-1} max(l, l') |int u_K,l' u_nl r dr|^2 (kontinuum
+  normowane na energie, postac dlugosciowa), omega = K + 1/(2 n^2); wychwyt sigma_rec(nl) = 2 (2l+1) alpha^2 omega^2 / k^2 sigma_PI(nl)
+  (rownowaga szczegolowa; spin sie znosi).  Regula 579 przepisana: sigma_579(n, l') = (pi/k^2) sum_{l_in} (2 l_in + 1) P(n, l' | l_in).
+SIATKA.  K/B w {0,01; 0,1; 1} (B = 1/2 j.a.; eksperyment 5: K_CM / B_Ps ~ 0,2); kanaly n <= 4, wszystkie l (10 kanalow).
+REGULY.
+ H1006q  Fala dokladna (u_qm x Numerov): sigma_PI(1s) = wzor analityczny (2^9 pi^2 alpha / 3) (I/omega)^4 exp(4 - 4 arctan(e)/e) /
+        (1 - exp(-2 pi / e)), e = sqrt(omega/I - 1), do 2e-3 przy 3 / 3 K.  Przewidywanie: TAK.
+ H1006w (GLOWNA)  Fale EBK: |sigma_EBK(nl) / sigma_exact(nl) - 1| <= 0,10 w 30 / 30 (10 kanalow x 3 K).  Przewidywanie: TAK.
+ H1006t  Suma wychwytu n <= 4: |sigma_rec,EBK / sigma_rec,exact - 1| <= 0,05 przy 3 / 3 K.  Przewidywanie: TAK.
+ DECYZJA  H1006w i H1006t TAK -> fala EBK daje wychwyt (n, l) zgodny z kwantowym, lepiej niz regula modow 579 (raport); przeniesienie do
+        Lambda w silniku (zmiana eksperymentu 5, zestaw 5Ps) -- do autora.  NIE -> raport kanalow, w ktorych fala EBK zawodzi.
+        H1006q NIE -> bez interpretacji.
+RAPORT.  sigma_exact, sigma_EBK, sigma_579 na kanal i suma; omega w eV, MHz, nm.  Wodor (jadro nieskonczenie ciezkie, skala
+  Rydberga masy zredukowanej) i Ps maja te same stosunki w jednostkach masy zredukowanej; spin elektronu nie wchodzi do E1 -- F = 0 /
+  F = 1 i p-Ps / o-Ps jednakowo w stosunkach (udzial p-Ps : o-Ps w produkcji wynika z wag spinowych, nie z tego rachunku).
+LIMITS.  Nierelatywistycznie, dipol, n <= 4 (wychwyt do n > 4 pominiety w sumie -- ten sam obciety zakres dla wszystkich trzech regul).
+UJAWNIENIE.  Drzewo 7e204c08; silnik bez zmian.
+UZUPELNIENIE 1 (2026-12-11 16:18, po biegach; wyniki out/p1006.txt (bieg 2), out/p1006_bieg1.txt (bieg 1)).
+CZASY.  p1006.py 16:15 - 16:16 (po preregu); bieg 1 16:16:35 - 16:16:54; bieg 2 po poprawce, 21 s.
+ODSTEPSTWA.  (1) Blad kodu w biegu 1: siatka fali zwiazanej zawierala r = 0 (2/r nieskonczone, calka fazy u_ebk2 -> nan we wszystkich
+  falach EBK; w 733 siatka od 1e-7).  Poprawka: punkty r > 0; fale dokladne i regula 579 bajt w bajt jak w biegu 1.  (2) Wzor analityczny
+  1s w preregu ma blad: exp(4 - 4 arctan(e)/e) zamiast exp(-4 arctan(e)/e) (czynnik e^4); werdykt H1006q liczony wg wzoru z preregu.
+WERDYKTY (bieg 2).
+ H1006q NIE: fala dokladna / wzor z preregu 0,0183 (= e^-4) w 3 / 3.
+ H1006w TAK (GLOWNA): 30 / 30, sigma_EBK / sigma_exact 0,9410 - 1,0168.
+ H1006t TAK: suma n <= 4 EBK / exact 0,9920 / 0,9815 / 0,9655 (K/B = 0,01 / 0,1 / 1).
+ DECYZJA wg preregu: H1006q NIE -> bez interpretacji.
+POST HOC.  (p1) Z poprawnym wzorem fala dokladna / analityczny 1,0002 / 1,0026 / 1,0033 (ten sam systematyczny ~0,3 % normowania Numerova
+  co w 1003 - 1004) -- odniesienie poprawne do 0,34 %, ponizej progu 10 % reguly H1006w o rzad wielkosci.  (p2) Regula silnika 579: suma
+  0,872 / 0,870 / 0,808 dokladnego, kanaly 0,755 - 20,4 (4f przy K = B; 3d 3,21, 4d 2,45); fala EBK 0,94 - 1,02 w kazdym kanale.
+  Interpretacja post hoc i do decyzji autora.
+RAPORT.  K/B = 0,1 (1,36 eV) blisko eksperymentu 5 (Ps K_CM / B ~ 0,2): sigma_rec(n <= 4) exact 2844 b (wodor, a0), EBK 0,982, 579 0,870.
+  Wodor i Ps te same stosunki w jednostkach masy zredukowanej; F = 0 / F = 1, p-Ps / o-Ps jednakowo (spin nie wchodzi do E1).

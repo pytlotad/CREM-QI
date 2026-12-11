@@ -12676,6 +12676,21 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Wychwyt elektronu na orbitę z tej samej fali (audyt 1006)
+
+Eksperyment 5 liczy, z jaką szansą przelatująca para zostanie złapana na orbitę i na którą. Robi to dziś regułą klasyczną (audyt 579).
+Sprawdziliśmy, co daje tu ta sama fala, której silnik używa dla przejść w atomie i która w audytach 1003–1004 dała promieniowanie
+hamowania. Porównanie z dokładnym rachunkiem kwantowym, dla wychwytu na orbity n = 1…4 (wszystkie kształty), przy trzech energiach
+(0,14 eV, 1,4 eV i 14 eV):
+
+- fala daje każdy kanał z dokładnością do 6 %, a sumę do 1–3,5 %;
+- obecna reguła silnika daje sumę o 13–19 % za małą, a poszczególne kanały od 0,76 do 20 razy wartości dokładnej.
+
+Dwa zastrzeżenia, oba nasze: wzór kontrolny w zapisanym z góry planie miał błąd (brakujący czynnik), więc formalnie wyniku nie
+interpretujemy; a pierwszy bieg miał błąd siatki, poprawiony i opisany. Po poprawieniu wzoru kontrola zgadza się do 0,3 %. Wodór
+i pozytonium dają te same proporcje, a spin nie gra roli. Czy zastąpić regułę wychwytu w silniku — to zmiana wyniku eksperymentu 5 —
+zdecyduje autor.
+
 #### Silnik nie potrzebuje tej reguły w produkcji (audyt 1005, decyzja autora)
 
 Zanim zaczęliśmy przenosić regułę z audytów 1003–1004 do silnika, sprawdziliśmy, czy część silnika, którą miałaby zastąpić, w ogóle

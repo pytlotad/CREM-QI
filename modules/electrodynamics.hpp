@@ -4746,13 +4746,59 @@ inline MutualForces spinOrbitCanonicalCorrection(const State& s) {
     const Vec3 grad=((d*(2.0*U.squaredNorm())-U*(2.0*dU))*(1.0/r6)-d*(6.0*f/r8))*(1.0/(2.0*mu));
     return {grad,grad*-1.0};
 }
+// Audit 994 (p814 measurement only, with gMeasurementConservativeForce and CREM_THOMAS_TULCZYJEW_INSTANT): CREM_THOMAS_TULCZYJEW_EXACT=1
+// -- (1) proper dipole instead of the boosted lab dipole in the dipole-dipole, charge-dipole and Thomas forces (part (1) of 841,
+// without its BMT factor and without 843); (2) on the spin carrier the force -d(p_hid - p_T)/dt with the exact Mathisson-Papapetrou
+// hidden momentum of the Tulczyjew condition, p_hid = (gamma/(m c^2)) [F x Sigma + (Sigma x v)(F.v)/c^2], Sigma = gamma s -
+// gamma^2/(gamma+1)(v.s)v/c^2, p_T = F x s/(m c^2) (F the partner's Coulomb force with the Thomas radial profile, v the carrier lab
+// velocity, s the proper spin); total time derivative by central difference along d' = v_rel, v' = carrier Coulomb acceleration,
+// s' = Thomas-BMT dipole rate.  Audit 993: static probe, hydrogen apse rate = Dirac FW to 0.0001 MHz in the part odd in the spin.
+// Prints PAIR TULEXACT994 on.  Unset: bit for bit.
+inline bool gThomasTulczyjewExact=std::getenv("CREM_THOMAS_TULCZYJEW_EXACT")!=nullptr;
+inline MutualForces tulczyjewExactCorrection(const State& s) {
+    MutualForces out{};
+    State localState{s}; localState.firstAcceleration={}; localState.secondAcceleration={};
+    const DipoleDerivatives derivatives=thomasBmtDipoleDerivatives(s,StateHistory{localState});
+    const double floor=separationFloor();
+    const auto radialOf=[&](double distance){
+        if(floor>0.0){ const double rho2=distance*distance+floor*floor; return 1.0/std::pow(rho2,1.5); }
+        return magneticRadialProfile(distance).vectorPotentialFactor; };
+    const auto one=[&](bool first) {
+        const double gyro=first?firstGyromagneticRatioOf():secondGyromagneticRatioOf();
+        if(!(std::abs(gyro)>0.0)) return;
+        const Vec3 dip=first?s.firstDipole:s.secondDipole;   // proper (substituted by the caller)
+        if(!(dip.squaredNorm()>0.0)) return;
+        const Vec3 sp=dip/gyro, sr=(first?derivatives.first:derivatives.second)/gyro;
+        const double qp=first?firstCharge:secondCharge, qo=first?secondCharge:firstCharge, mp=first?firstMass:secondMass;
+        const Vec3 d=first?s.firstPosition-s.secondPosition:s.secondPosition-s.firstPosition;
+        const Vec3 v=first?s.firstVelocity:s.secondVelocity, vo=first?s.secondVelocity:s.firstVelocity, vr=v-vo;
+        const double r=d.norm(); if(!(r>0.0)||!(vr.norm()>0.0)) return;
+        const double cc=c*c, kq=coulomb*qo*qp;
+        const Vec3 aN=d*(kq*radialOf(r)/mp);
+        const auto pH=[&](const Vec3& dd,const Vec3& vv,const Vec3& ss,bool exact){
+            const Vec3 F=dd*(kq*radialOf(dd.norm()));
+            if(!exact) return cross(F,ss)*(1.0/(mp*cc));
+            const double gam=1.0/std::sqrt(std::max(1.0e-300,1.0-vv.squaredNorm()/cc));
+            const Vec3 Sig=ss*gam-vv*(gam*gam/(gam+1.0)*dot(vv,ss)/cc);
+            return (cross(F,Sig)+cross(Sig,vv)*(dot(F,vv)/cc))*(gam/(mp*cc)); };
+        const double tau=1.0e-5*r/vr.norm();
+        const auto q=[&](double t){ const Vec3 dd=d+vr*t, vv=v+aN*t, ss=sp+sr*t; return pH(dd,vv,ss,true)-pH(dd,vv,ss,false); };
+        const Vec3 on=(q(tau)-q(-tau))*(-1.0/(2.0*tau));
+        if(first) out.first=out.first+on; else out.second=out.second+on;
+    };
+    one(true); one(false);
+    return out;
+}
 inline MutualForces allExternalForces(const State& s) {
-    if((gSpinOrbitDirac||gSpinOrbitCanonical)&&gMeasurementConservativeForce&&gDipoleForceEnabled&&!gSpinOrbitDiracInside) {   // audits 841, 843
+    const bool tulExact=gThomasTulczyjewExact&&gThomasTulczyjewInstant;   // audit 994
+    if((gSpinOrbitDirac||gSpinOrbitCanonical||tulExact)&&gMeasurementConservativeForce&&gDipoleForceEnabled&&!gSpinOrbitDiracInside) {   // audits 841, 843
         static bool printed=false, printedC=false;
         if(gSpinOrbitDirac&&!printed){ printed=true; std::fprintf(stderr,"PAIR SODIRAC841 on\n"); }
         if(gSpinOrbitCanonical&&!printedC){ printedC=true; std::fprintf(stderr,"PAIR SOCANON843 on\n"); }
+        static bool printedX=false;
+        if(tulExact&&!printedX){ printedX=true; std::fprintf(stderr,"PAIR TULEXACT994 on\n"); }
         State proper{s};
-        if(gSpinOrbitDirac) {
+        if(gSpinOrbitDirac||tulExact) {
             if(s.firstProperDipole.squaredNorm()>0.0) proper.firstDipole=s.firstProperDipole;
             if(s.secondProperDipole.squaredNorm()>0.0) proper.secondDipole=s.secondProperDipole;
         }
@@ -4762,6 +4808,7 @@ inline MutualForces allExternalForces(const State& s) {
         MutualForces out=base;
         if(gSpinOrbitDirac) { const MutualForces corr=spinOrbitDiracCorrection(s); out={base.first+corr.first,base.second+corr.second}; }
         if(gSpinOrbitCanonical) { const MutualForces cc=spinOrbitCanonicalCorrection(s); out={out.first+cc.first,out.second+cc.second}; }
+        if(tulExact) { const MutualForces tx=tulczyjewExactCorrection(proper); out={out.first+tx.first,out.second+tx.second}; }
         return out;
     }
     const MutualForces positionForces = mutualForces(s);

@@ -1015,6 +1015,12 @@ inline int zeroPointModes = 64;
 //      1/(gamma+1) of 841, without 843), so the retarded sum gets the 841
 //      corrections of its own (Tulczyjew) form.  Prints PAIR ORETDIRAC867 on.
 //      Unset: bit for bit.  Does not switch the 863 O default off.
+//      CREM_THOMAS_TULCZYJEW_EXACT=1 (audit 994): allExternalForces in the 814
+//      measurement only, with C1h: proper dipole in the dipole-dipole,
+//      charge-dipole and Thomas forces (C1k part (1), no BMT factor) and on
+//      the spin carrier -d(p_hid - p_T)/dt with the exact Mathisson-Papapetrou
+//      hidden momentum of the Tulczyjew condition (audit 993).  Prints PAIR
+//      TULEXACT994 on.  Unset: bit for bit.
 // C1n. CREM_SPIN_FORM_LEGACY=1 -- restores the pre-848 measurement defaults
 //      (spin form Z in the instantaneous sum, Tulczyjew in the retarded one)
 //      bit for bit (audits 847, 848).  Production is not affected.

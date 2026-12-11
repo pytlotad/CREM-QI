@@ -1,0 +1,8 @@
+AUDYT 994 -- PROVENANCE (PRZELACZNIK POMIAROWY CREM_THOMAS_TULCZYJEW_EXACT, DOMYSLNIE WYLACZONY; TYLKO POMIAR p814, SUMA ZACHOWAWCZA)
+Kod: drzewo 69ea1b15 + modules/electrodynamics.hpp (gThomasTulczyjewExact, tulczyjewExactCorrection, allExternalForces) + panel C1m akapit;
+  p814 (zrodlo section-814) zbudowany w runs/all.sh (07:58:01).
+Prereg prereg994.txt (2026-12-11 07:56; UZUPELNIENIE 1 po biegach).
+Biegi (out/runs994.log): ZX = CONSERVATIVE + THOMAS_TULCZYJEW_INSTANT + START=1 + THOMAS_TULCZYJEW_EXACT; o-Ps PHEN=2, p-Ps PHEN=1,
+  wodor F=0 PHEN=1, F=1 PHEN=2 x 5 wezlow; kontrola K_Z (= 835 ZS wodor F=0 u5e); krok 2048, ziarno 5; 07:58 - 09:36, xargs -P 4.
+Analiza: ana994.py -> out/ana994.txt (przed wynikami); odniesienie ZS z ../section-835/runs/runs835.tar.xz; statyka z ../section-993.
+Surowe: runs/runs994.tar.xz (= out/runs; tar -xJf runs/runs994.tar.xz -C out).

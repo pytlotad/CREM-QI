@@ -1,0 +1,44 @@
+AUDYT 994 -- SCISLY PED UKRYTY TULCZYJEWA (993) JAKO PRZELACZNIK POMIAROWY p814 W SUMIE ZACHOWAWCZEJ (TRYB Z); DYNAMIKA WOBEC STATYKI.
+PREREG 2026-12-11 07:56 (przed kodem przelacznika, skryptami i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 993: przelacznik
+  pomiarowy w sciezce p814, kontrola bajtowa, tempo apsyd wobec Diraca dynamicznie).
+JUZ PRZED PREREGIEM.  993 (sonda statyczna, wodor czastka probna): nu - nu_D [MHz] ZT +0,8094 / -0,8326, ZTX -0,0115 / -0,0117 (F = 0 / F = 1)
+  -> statycznie Delta_stat = ZTX - ZT = -0,8209 / +0,8209 MHz.  867: dynamika = statyka dla przelacznika 841 w trybie Z do 0,998 (ZD - ZS
+  -0,7299 / +0,7298 wobec -0,7315 / +0,7316).  Domyslny pomiar p814 (863) w sumie zachowawczej = ZS 835 (ZT + start na srodku Tulczyjewa).
+  Koszt: tryb Z ~1 h na 16 - 21 biegow (841, 843); tryb O ~8 h (867) -- tylko tryb Z.
+PRZELACZNIK (modules/electrodynamics.hpp; pomiar tylko, gMeasurementConservativeForce, z CREM_THOMAS_TULCZYJEW_INSTANT; domyslnie wylaczony;
+  bez niego bajt w bajt).  CREM_THOMAS_TULCZYJEW_EXACT=1: (1) dipol wlasny zamiast laboratoryjnego w silach dipol-dipol, ladunek-dipol
+  i Thomasa (jak czesc (1) 841, BEZ czynnika BMT 841 i bez 843); (2) na nosiciela spinu sila -d(p_hid - p_T)/dt, p_hid = (gamma/(m c^2))
+  [F x Sigma + (Sigma x v)(F.v)/c^2], Sigma = gamma s - gamma^2/(gamma+1)(v.s)v/c^2, p_T = F x s/(m c^2); F -- sila Coulomba partnera
+  (profil jak w Thomasie), v -- predkosc laboratoryjna nosiciela, s -- spin wlasny; pochodna zupelna roznica centralna wzdluz
+  (d' = v_wzgl, v' = przyspieszenie Coulomba nosiciela, s' = tempo dipola BMT); wiersz "PAIR TULEXACT994 on".
+BIEGI (p814 z drzewa, krok 2048, ziarno 5, ustawienie B jak 867).  ZX = CREM_PAIR_TORQUE_CONSERVATIVE + THOMAS_TULCZYJEW_INSTANT +
+  THOMAS_TULCZYJEW_START=1 + THOMAS_TULCZYJEW_EXACT; o-Ps PHEN=2, p-Ps PHEN=1, wodor F = 0 PHEN=1, F = 1 PHEN=2 x 5 wezlow u5a - u5e (20);
+  kontrola K_Z (= 835 ZS wodor F = 0 u5e, bez przelacznika).  Odniesienie ZS z archiwum ../section-835/runs/runs835.tar.xz.
+REGULY (sigma_2P = 0,015 MHz, Hagley i Pipkin 1994).
+ H994b  K_Z = 835 ZS bajt w bajt (.err); TULEXACT994 we wszystkich ZX, brak w K.  Przewidywanie: TAK.
+ H994c (GLOWNA)  wodor: Delta_X = nu(ZX) - nu(ZS) = Delta_stat (-0,8209 / +0,8209 MHz) do 3 % w F = 0 i F = 1.  Przewidywanie: TAK.
+ H994d  odchylka od Diraca (ZT - D) + Delta_X: |.| <= 0,015 MHz w F = 0 i F = 1.  Przewidywanie: TAK (-0,012 / -0,012).
+ H994p  Ps (raport, bez odniesienia Diraca): Delta_X o-Ps i p-Ps podane osobno; p-Ps |Delta_X| < |Delta_X o-Ps| (spiny antyrownolegle,
+        czesc liniowa w spinie sie znosi).  Przewidywanie: TAK.
+RAPORT.  Delta_X w MHz i ueV na kanal; wezly; odchylka od Diraca w sigma_2P (wodor).
+DECYZJA.  H994c i H994d TAK: przelacznik zostaje pomiarowy (domyslnie wylaczony); o uczynieniu go domyslnym w p814 (zamiast 863 ZS)
+  -- osobna decyzja autora (reguly 848).  NIE: raport, do autora.  Produkcja nietknieta.
+LIMITS.  Jedno ziarno; krok 2048; tryb O bez przelacznika (koszt); wodor dwucialowy (proton z dipolem) wobec statyki czastki probnej
+  -- 867 pokazalo zgodnosc 0,998; start pierwszego rzedu (864: drugi rzad ponizej szumu).
+UJAWNIENIE.  Kod przelacznika, all.sh i ana994.py po tym preregu; drzewo 69ea1b15.
+
+UZUPELNIENIE 1 (2026-12-11 09:36, po biegach; wynik out/ana994.txt).
+CZASY.  Przelacznik, all.sh, ana994.py 07:56 - 07:58 (po preregu); biegi 07:58:01 - 09:36:07 (21, 0 FAIL, 0 OOM); out/runs994.log.
+ODSTEPSTWA.  Brak.  Koszt 1 h 38 min zamiast ~1 h z preregu.
+WERDYKTY.
+ H994b TAK: K_Z = 835 ZS bajt w bajt; TULEXACT994 w 20/20 ZX, w K 0.
+ H994c TAK (GLOWNA): wodor Delta_X F = 0 -0,8180 MHz (0,9964 statyki), F = 1 +0,8188 MHz (0,9974).
+ H994d TAK: odchylka od Diraca F = 0 -0,0086 MHz = -0,00004 ueV = -0,57 sigma_2P (bylo +54,0), F = 1 -0,0138 MHz = -0,00006 ueV = -0,92 sigma_2P
+       (bylo -55,5).
+ H994p TAK: o-Ps Delta_X -0,0928 MHz = -0,00038 ueV, p-Ps +0,0099 MHz = +0,00004 ueV (Ps bez odniesienia Diraca; o-Ps 0,15 niepewnosci
+       nu0 0,61 MHz Gurung 2020).
+RAPORT.  Wezly w out/ana994.txt (u5a najwiekszy, monotonicznie).  Przelacznik pomiarowy, domyslnie wylaczony.
+POST HOC.  Brak.
+DECYZJA (wg preregu).  Przelacznik CREM_THOMAS_TULCZYJEW_EXACT zostaje pomiarowy; w trybie Z sciezka pomiarowa p814 z nim jest
+  diracowska w obu kanalach wodoru do sigma_2P bez czynnika BMT 841 i pedu kanonicznego 843.  Domyslnosc w p814 (zamiast 863 ZS) i tryb O
+  -- decyzja autora.  Produkcja nietknieta.

@@ -12676,6 +12676,19 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Pełny pęd ukryty w pomiarze: tempo obrotu orbity wodoru zgodne z Diracem (audyt 994)
+
+Pełne wyrażenie pędu ukrytego z audytu 993 wstawiliśmy do ścieżki pomiarowej silnika jako przełącznik
+`CREM_THOMAS_TULCZYJEW_EXACT=1` (domyślnie wyłączony; bez niego wyniki są identyczne co do bajtu). Potem zmierzyliśmy tempo obrotu
+orbity wodoru n = 2 w pełnej dynamice, w 21 biegach.
+
+- Zmiana tempa zgadza się z rachunkiem statycznym co do 0,3–0,4 % w obu stanach spinowych wodoru (F = 0 i F = 1).
+- Odchyłka od klasycznej granicy Diraca spadła z około 55 niepewności pomiaru struktury 2P do −0,6 i −0,9 niepewności.
+- W pozytonium zmiana jest mała: ortopozytonium −0,09 MHz, parapozytonium +0,01 MHz (tu brak odniesienia Diraca).
+
+Wcześniej do tej samej zgodności potrzebne były trzy osobne poprawki; teraz wystarcza jedna, wyprowadzona z kowariantnych równań
+ruchu spinu. Liczby produkcyjne się nie zmieniają. Czy przełącznik ma stać się domyślny w pomiarze, zdecyduje autor.
+
 #### Brakujący człon precesji Thomasa znaleziony (audyt 993)
 
 Spin elektronu poruszającego się po orbicie można przypisać do różnych „środków” cząstki; fizyka nie powinna od tego wyboru zależeć.

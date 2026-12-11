@@ -12676,6 +12676,18 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Silnik już liczy foton z bilansu działania (audyt 999, sprostowanie)
+
+Po audycie 998 chcieliśmy sprawdzić, czy silnik w trybie fotonowym (`--radiation-reaction stochastic`) daje fotonowi energię z
+chwilowej częstości obiegu — tak twierdziliśmy w audytach 997 i 998. Zamiast biegów przeczytaliśmy kod i okazało się, że to
+twierdzenie było błędne. Wzięliśmy je z wcześniejszego opisu w tym pliku, który przedstawia stan silnika sprzed audytu 352.
+
+Od audytu 352 foton pary związanej (wodór i pozytonium, wszystkie kanały spinowe) zabiera ħ działania, a jego energia to różnica
+energii poziomów przed i po, z poprawką na odrzut. To dokładnie ta reguła, którą audyt 998 sprawdził na elektronie w polu
+magnetycznym. Częstość chwilowa zostaje tylko tam, gdzie poniżej nie ma już poziomu: przy zapadaniu poniżej stanu podstawowego i
+przy fotonie pary niezwiązanej, która nie zostaje wychwycona (odpowiednik promieniowania hamowania). Przy wychwycie częstość
+chwilowa tylko wskazuje poziom końcowy, a energię fotonu daje bilans.
+
 #### Próg ħ na foton także poza atomem: elektron w polu magnetycznym (audyt 998)
 
 Pytanie autora: czy ħ, jako próg, przy którym powstaje jeden foton, da się sprawdzić nie tylko w atomie, ale i dla fotonów, które
@@ -12688,8 +12700,8 @@ powstaje, gdy orbita odda dokładnie ħ swojego działania, a jego energia to ca
 - zgadza się ona z liniami, które rozdziela się w pułapce Penninga przy pomiarze momentu magnetycznego elektronu (Hanneke i in.
   2011), osobno dla obu ustawień spinu — z dokładnością do ułamka miliardowej przesunięcia relatywistycznego (179,68 Hz przy
   149 GHz);
-- gdyby brać częstość z chwili emisji — tak liczy foton tryb `--radiation-reaction stochastic` silnika — każda linia byłaby
-  przesunięta o pół tego przesunięcia, 89,84 Hz.
+- gdyby brać częstość z chwili emisji, każda linia byłaby przesunięta o pół tego przesunięcia, 89,84 Hz. (Wersja tego akapitu
+  sprzed audytu 999 twierdziła, że tak liczy foton tryb `stochastic` silnika — to nieprawda, zob. audyt 999.)
 
 Dwie rzeczy są takie same jak w atomie: stan najniższy nie świeci tylko dzięki „zatrzaskowi” (bez niego klasyczna orbita z zerowym
 działaniem ½ħ promieniowałaby), a próg musi być losowy — próg ostry daje skoki zawsze po tym samym czasie, losowy daje rozkład

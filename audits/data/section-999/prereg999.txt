@@ -1,0 +1,38 @@
+AUDYT 999 -- JAK SILNIK LICZY ENERGIE FOTONU PARY (ODCZYT KODU, BEZ BIEGOW); SPROSTOWANIE 997 / 998 W SPRAWIE TRYBU STOCHASTIC.
+PREREG 2026-12-11 14:24 (przed zestawieniem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 998: kontrola trybu stochastic w parze --
+  "foton = hbar omega_orb chwilowe zamiast E(J) - E(J - hbar)").
+JUZ PRZED PREREGIEM.  Przed preregiem przeczytano kod: modules/crem_collapse.hpp (quantumFor, ok. 7556 - 7765) i
+  modules/crem_trajectory.hpp (actionPhotonRule 626, actionStepQuanta 710, modeBeatEnergy 790, actionRuleLowerLevel 811,
+  actionRulePhotonEnergy 841, wywolanie ok. 2600 - 2660).  Odczyt wskazuje, ze przeslanka kandydata jest falszywa: regula dzialania
+  (audyt 352, domyslna; CREM_NO_ACTION_PHOTON przywraca k hbar omega) daje foton jako roznice poziomow.  Przeslanka 997 / 998 pochodzila
+  z opisu README (ok. wiersza 2782), ktory opisuje tryb stochastic sprzed 352.  Biegi kontrolne nie wnosza nic ponad kod -- zamiast
+  nich zestawienie galezi z odsylaczami do wierszy (pamiec: pytaj silnik, nie probki).
+REGULY (wynik w out/odczyt999.md; kazda galaz z wierszem kodu).
+ H999a (GLOWNA)  Domyslnie (bez CREM_NO_ACTION_PHOTON) foton pary zwiazanej przy n >= 2 ma energie roznicy poziomow
+        E(n) - E(n') = B (1/n'^2 - 1/n^2) (modeBeatEnergy), na sciezce mechanicznej z odrzutem gap^2/(2W) i od 826 z celem w calym
+        szczeblu -- to wariant A z 998 (srednia omega po kroku dzialania), nie hbar omega_orb.  Przewidywanie: TAK.
+ H999b  hbar omega_orb chwilowe zostaje tylko w galeziach: n < 2 bez szczebla ponizej (sciezka sekularna; mechaniczna odmawia fotonu),
+        para niezwiazana bez wychwytu, jawne CREM_NO_ACTION_PHOTON; CREM_PHOTON_FROM_SPIN (hbar omega spinu) to osobny przelacznik.
+        Wychwyt (para niezwiazana -> poziom) liczy foton z bilansu E_kin + B/n^2 z odrzutem.  Przewidywanie: TAK.
+ H999c  Zdania 997 / 998 "tak liczy foton tryb --radiation-reaction stochastic silnika" (raport 997, Model.md, README.md, Artykul.md,
+        log 998) sa bledne dla stanow zwiazanych n >= 2 i zostaja sprostowane w tym commicie.  Przewidywanie: TAK.
+ DECYZJA  H999a TAK -> kandydat 1 z 998 zamkniety bez biegow; wynik 998 (A = linie BG) jest potwierdzeniem reguly, ktora silnik juz ma
+        od 352, a nie wskazaniem bledu silnika.  H999a NIE -> kontrola wydrukiem wg pierwotnego kandydata.
+LIMITS.  Odczyt kodu, bez biegow; poprawki subtelne / nadsubtelne / Lamba dodawane do szczebla przez wywolujacych (komentarz
+  modeBeatEnergy) nie byly tu sprawdzane liczbowo; kanaly p-Ps / o-Ps i wodor F = 0 / F = 1 uzywaja tej samej funkcji.
+UJAWNIENIE.  Drzewo 667662ad; kod czytany przed preregiem (wyzej).
+UZUPELNIENIE 1 (2026-12-11 14:25, po zestawieniu; wynik out/odczyt999.md).
+CZASY.  Prereg 14:24; zestawienie 14:24 - 14:25; bez biegow.
+ODSTEPSTWA.  Brak.
+WERDYKTY.
+ H999a TAK (GLOWNA): sciezka sekularna crem_collapse.hpp:7729 - 7760 (modeBeatEnergy), mechaniczna crem_trajectory.hpp:841 - 850 z odrzutem
+       i celem w calym szczeblu (826), wywolanie 2693 - 2698.
+ H999b TAK: hbar omega_orb chwilowe tylko przy n < 2 (7762, gBohrLevelPhotonEnergy domyslnie falsz), dla pary niezwiazanej (7615 - 7616;
+       mechanicznie bez wychwytu), przy jawnym CREM_NO_ACTION_PHOTON; CREM_PHOTON_FROM_SPIN osobno (7703 - 7724); wychwyt z bilansu
+       E_kin + B/n^2 z odrzutem, hbar omega(r) tylko wybiera poziom (2595 - 2633); mechanicznie brak szczebla -> foton odmowiony (2694).
+ H999c TAK: zdania 997 / 998 o trybie stochastic sprostowane w Model.md, README.md, Artykul.md (zdanie 998 nie zawieralo tej tezy --
+       bez zmiany) i w logu.
+RAPORT.  Wynik 998 potwierdza regule obecna w silniku od 352 (sekularna) / 398 (mechaniczna); jedyna galaz z omega chwilowa w domenie
+  z pomiarem to foton swobodno-swobodny pary niezwiazanej (odpowiednik promieniowania hamowania).
+POST HOC.  Brak.
+DECYZJA (wg preregu).  Kandydat 1 z 998 zamkniety bez biegow.  Silnik bez zmian.

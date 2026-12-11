@@ -12676,6 +12676,16 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Przeniesienie Darwina do silnika nic by nie zmieniło — prototyp zostaje dowodem (audyt 988)
+
+Zanim zbudowaliśmy wyłącznik w silniku, sprawdziliśmy, co przeniesienie Darwina stanów S z prototypu właściwie zmieni. Wynik:
+
+- **Liczby się nie zmieniają.** Energia z przesunięcia fazy zegara jest algebraicznie tym samym wzorem, którego silnik używa (zgodność do 2·10⁻¹⁶ dla wodoru, antywodoru, muonium i pozytonium).
+- **Import nie znika.** Wielkość skoku fazy w audycie 946 wyliczyliśmy z gotowego wyniku Darwina. Prototyp pokazał, że dynamika poprawnie przenosi taki skok na energię, ale samej wielkości skoku nie wyprowadził.
+- **Sprostowanie audytu 987:** Darwin stanów S nie spełnia kryterium przeniesienia, z tej samej przyczyny co kontakt nadsubtelny. Kandydatów do przeniesienia nie ma.
+
+Wniosek: etap decyzji o produkcji kończy się bez zmian w silniku. Prototyp pola lokalnego zostaje osobnym dowodem, że część importów ma postać dynamiczną. Do opisu importu Darwina dopisaliśmy tę równoważną postać.
+
 #### Przegląd przed decyzją o produkcji: co z prototypu warto przenieść do silnika (audyt 987)
 
 Etapy L1–L7 testowały w osobnym programie, czy z samej dynamiki pola lokalnego wynikają rzeczy, które silnik dziś bierze z reguł kwantowych. Przed decyzją, co przenieść do silnika, zestawiliśmy etap po etapie: co prototyp wyprowadza, co silnik robi dziś i jak oba wypadają wobec pomiarów.

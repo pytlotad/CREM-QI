@@ -1,0 +1,38 @@
+AUDYT 988 -- L8: PROJEKT PRZENIESIENIA L5a (DARWIN STANOW S Z SKOKU FAZY) DO SILNIKA -- CZY PRZENIESIENIE WNOSI COS (TOZSAMOSC Z IMPORTEM 17 / 21)
+(BEZ BIEGOW, BEZ ZMIANY KODU SILNIKA; skrypt liczbowy; SILNIK NIETKNIETY).
+PREREG 2026-12-11 03:10 (przed skryptem i analiza).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 987: przeniesc L5a do silnika za wylacznikiem).
+JUZ PRZED PREREGIEM (ujawnione):
+  - Kod silnika (modules/crem_collapse.hpp, energia F poziomu): domyslnie pasmo S (0 < L < hbar) F = E_rel(a, hbar) (import 21, Sommerfeld k = 1,
+    od 517); CREM_NO_SOMMERFELD_S=1 -> import 17: F = kinetic + orbitOrbit + contact + sommerfeldExactRemainder, contact = pi k hbar^2 n_QR
+    (1/2m1^2 + 1/2m2^2 + 1/m1m2) / c^2; komentarz kodu: E_rel(1/2) + C(1/2) = E_rel(1) (na drabinie te same liczby).
+  - Prereg 946 (L5a): wielkosc skoku delta = -pi / C^2 obliczona z wyniku Darwina (rachunek: Darwin = omega alfa^2 / 2 -> dJ = alfa^2 / 2 -> delta),
+    nie wyprowadzona; dynamika 946 / 947 pokazala, ze skok przesuwa zablokowane J i energia idzie za nim (1S, 2S, 1 / n^3).
+  - Rachunek: energia z przesuniecia dzialania dE = (dE_B / dJ) dJ = mu k^2 / J^3 x k^2 / (2 c^2) (jednostki silnika, hbar = 1) = mu k^4 / (2 n^3 c^2);
+    kontakt importu 17 = pi k |psi(0)|^2 F_m / c^2 = k^4 mu^3 F_m / (n^3 c^2) z F_m = (1/m1 + 1/m2)^2 / 2 = 1 / (2 mu^2) -- rowne dla kazdej pary.
+  - Audyt 987 zakwalifikowal L5a jako kandydata (kryterium a: "zastepuje import"), a L5b odrzucil, bo "ten sam wspolczynnik w innej postaci"; ta sama
+    przyczyna dotyczy L5a (wielkosc skoku z wyniku Darwina) -- blad oceny 987.
+KONSTRUKCJA.  ana988.py: (1) obie postacie kontaktu (import 17 w postaci kodu silnika z gestoscia |psi(0)|^2 = (mu k)^3 / (pi n^3) i postac z
+  przesuniecia dzialania) dla par: wodor (m_p / m_e CODATA 2022), muonium, pozytonium, antywodor; n = 1 .. 4; (2) wynik oceny kryterium 987 (a) dla
+  L5a po uwzglednieniu prereg 946.
+REGULY.
+ H988i (GLOWNA I)  obie postacie rowne do 1e-12 (wzglednie) dla wszystkich par i n.  Przewidywanie: TAK.
+ H988a  L5a spelnia kryterium 987 (a) "zastepuje import wyprowadzeniem".  Przewidywanie: NIE (wielkosc skoku z wyniku Darwina).
+DECYZJA.  i TAK, a NIE -> przeniesienie L5a nie zmienia zadnej liczby i nie usuwa importu: L8 bez przeniesienia; sprostowanie 987; status
+  importu 17 / 21 w Model.md uzupelniony o "postac rownowazna: stale przesuniecie dzialania alfa^2 / 2 (946 - 947)".  Wybor dalszej drogi -- do autora.
+  i NIE -> postacie rozne: przeniesienie zmienia liczby -- projekt wylacznika do autora.
+LIMITS.  Bez zmiany kodu i bez biegow silnika; tylko rzad wiodacy (Darwin alfa^4); sommerfeldExactRemainder nie porownywany (ten sam w obu drogach).
+UJAWNIENIE.  ana988.py pisany po tym preregu; drzewo 88ddf531.
+
+UZUPELNIENIE 1 (2026-12-11 03:11, po analizie).
+CZASY.  ana988.py -> out/ana988.txt (03:11); bez biegow, bez zmiany kodu silnika.
+ODSTEPSTWA.  ana988.py pisany po preregu.  Bez innych odstepstw.
+WERDYKTY.
+  H988i (GLOWNA I)  TAK: kontakt importu 17 (postac kodu silnika) = przesuniecie dzialania dJ = k^2 / (2 c^2) do 2,2e-16 dla wodoru, antywodoru,
+    muonium i pozytonium, n = 1 .. 4 (wodor 1S 175,093182 GHz, 2S 21,886648 GHz; Ps 1S 87,594270 GHz).
+  H988a  NIE: wielkosc skoku -pi / C^2 w 946 obliczona z wyniku Darwina -- L5a nie usuwa importu, tylko zapisuje go jako stale przesuniecie
+    dzialania alfa^2 / 2.
+RAPORT.  Przeniesienie L5a do silnika nie zmienia zadnej liczby: postac z dzialania = import 17 dla kazdej pary, a domyslny import 21 daje na drabinie
+  te same liczby (E_rel(1/2) + C(1/2) = E_rel(1), komentarz kodu).  Sprostowanie 987: L5a nie spelnia kryterium (a) z tej samej przyczyny co L5b;
+  wg kryterium 987 kandydatow do przeniesienia brak.
+DECYZJA (wg preregu).  i TAK, a NIE -> L8 bez przeniesienia; sprostowanie 987; status importu 17 / 21 w Model.md uzupelniony o postac rownowazna
+  (stale przesuniecie dzialania alfa^2 / 2, 946 - 947).  Dalsza droga -- do autora.

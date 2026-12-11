@@ -14954,3 +14954,11 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1012b. RAPORT.  o-Ps 0,00015 MHz = 6,4e-7 ueV, p-Ps 0,00019 MHz = 8,0e-7 ueV; wodor O = Z do ~1 Hz.
 1012c. POST HOC.  Brak.
 1012d. DECYZJA.  Watek zamkniety (bramka); pozycja usunieta z listy otwartych; kod bez zmian.
+1013. Import QED wodoru alpha (Z alpha)^6 + B50 i wyzsze (CODATA 2010), zmiana domyslna energii poziomu; CREM_NO_H_LAMB6=1 przywraca
+      (data audits/data/section-1013/).
+1013a. WERDYKTY.  H1013a TAK (poziomy = import do 7e-7 MHz), H1013b TAK (legacy = cc5426fa bajt w bajt w 6 biegach; Ps i 5H bez
+       zmian), H1013c TAK (Lamb +0,0214 MHz, 2P3/2 - 2S1/2 +0,0186 MHz, 1S - 2S -0,0039 MHz od pomiaru), H1013d TAK (walidacja PASS).
+1013b. RAPORT.  Linie 2p -> 1s F = 0 i F = 1 +3,5919 MHz = +0,014855 ueV ([W] 10,198804688 / 10,198855804 eV); 1S -3,5734, 2S -0,4248,
+       2P +0,0185 MHz; reszta Lamba w 1/3 ze sredniej po j.  Pierwszy bieg regresji przerwany restartem, powtorzony.
+1013c. POST HOC.  Brak.
+1013d. DECYZJA.  Zmiana domyslna (commit); pozycja alpha (Z alpha)^6 wodoru usunieta z listy otwartych.

@@ -1175,6 +1175,85 @@ inline double positroniumLambShift(double semiMajorAxis,
 // polarization.  n, l as in positroniumLambShift; Bethe logarithms the same
 // table.  j-independent, so it is added at Langer's L_l and kept out of the
 // Sommerfeld interpolation (sommerfeldLevelFineStructureEnergy).
+// HYDROGEN QED BEYOND IMPORT 25 (audit 1013, part of import 25; default, CREM_NO_H_LAMB6=1 restores 721 - 1012).  CODATA 2010
+// theory of H levels (Mohr, Taylor, Newell, RMP 84, 1527 (2012), eqs. 36-80, tables V-X), Z = 1, x = m_r/m_e, Lr as below, units
+// m_e c^2:  SE (a/pi) a^6/n^3 x^3 [A62 Lr^2 + A61 Lr + G_SE];  VP (a/pi) a^6/n^3 x^3 [V61 Lr + G_VP + Wichmann-Kroll];
+// two loops (a/pi)^2 a^4/n^3 x^3 [B50 a + a^2 (B63 Lr^3 + B62 Lr^2 + B61 Lr + B60)];  three loops (a/pi)^3 a^4/n^3 x^3 C40 (S);
+// recoil (m_e/m_p) a^6/n^3 [D60 + D72 a Lr^2];  nuclear size beyond leading order (C_eta, C_theta; P1/2), E_NSE, E_NVP, nuclear
+// self-energy, muonic + hadronic VP, proton polarizability.  Tables at n = 1, 2, 3, 4, 6, 8 (S), 2, 4 (P), D at 4, 6, 8, 12:
+// linear in n between them, end values beyond.  l >= 1: (2j + 1)-weighted j average (the import knows no j; the left-out j split of
+// 2P is +0.0104 MHz).  Offline check: audits/data/section-1013/ana1013.py.
+inline double hydrogenQedAlpha6(int n,int l,double lnk0,double x,double r,double Lr) {
+    static const bool off=std::getenv("CREM_NO_H_LAMB6")!=nullptr;
+    if(off) return 0.0;
+    const double a=fineStructureConstant, x3=x*x*x, n3=static_cast<double>(n)*n*n, d=l==0?1.0:0.0;
+    const double ln2=std::log(2.0), z3=1.2020569031595942, z5=1.0369277551433699, gam=0.5772156649015329;
+    const double a4c=0.5174790616738994;
+    double harm=0.0; for(int k=1;k<=n;++k) harm+=1.0/k;
+    const double psi=-gam+harm-1.0/n;
+    struct Row { int n; double v; };
+    const auto interp=[n](std::initializer_list<Row> rows) {
+        const Row* b=rows.begin(); const Row* e=rows.end();
+        if(n<=b->n) return b->v;
+        if(n>=(e-1)->n) return (e-1)->v;
+        for(const Row* p=b;p+1<e;++p)
+            if(n>=p->n&&n<=(p+1)->n) return p->v+((p+1)->v-p->v)*(n-p->n)/double((p+1)->n-p->n);
+        return (e-1)->v;
+    };
+    // per-j values; for l >= 1 averaged below with weights (2j + 1)
+    const auto one=[&](int j2) {
+        double gse=0.0, gvp=0.0, b61=0.0, b60=0.0;
+        if(l==0) {
+            gse=interp({{1,-30.290240},{2,-31.185150},{3,-31.047700},{4,-30.9120},{6,-30.711},{8,-30.606}});
+            gvp=interp({{1,-0.618724},{2,-0.808872},{3,-0.814530},{4,-0.806579},{6,-0.791450},{8,-0.781197}});
+            b61=interp({{1,48.95859024},{2,41.06216431},{3,38.904222},{4,37.909514},{6,36.963391},{8,36.504940}});
+            b60=interp({{1,-81.3},{2,-66.2},{3,-63.0},{4,-61.3},{6,-59.3},{8,-58.3}});
+        } else if(l==1) {
+            gse=j2==1?interp({{2,-0.97350},{4,-1.1640}}):interp({{2,-0.48650},{4,-0.6090}});
+            gvp=j2==1?interp({{2,-0.064006},{4,-0.080007}}):interp({{2,-0.014132},{4,-0.017666}});
+            b61=interp({{2,0.004400847},{4,-0.000525776}});
+            b60=j2==1?interp({{2,-1.6},{4,-2.1}}):interp({{2,-1.7},{4,-2.2}});
+        } else if(l==2) {
+            gse=j2==3?interp({{8,0.007940},{12,0.009130}}):interp({{4,0.03163},{6,0.03417},{8,0.03484},{12,0.03512}});
+        }
+        double A61, A62;
+        if(l==0) { A61=4.0*harm+28.0/3.0*ln2-4.0*std::log(double(n))-601.0/180.0-77.0/(45.0*n*n); A62=-1.0; }
+        else {
+            A61=(96.0*n*n-32.0*l*(l+1.0))/(3.0*n*n*(2*l-1.0)*(2.0*l)*(2*l+1.0)*(2*l+2.0)*(2*l+3.0));
+            if(l==1) A61+=(1.0-1.0/(double(n)*n))*(2.0/15.0+(j2==1?1.0/3.0:0.0));
+            A62=0.0;
+        }
+        const double se=(a/pi)*std::pow(a,6)/n3*x3*(A62*Lr*Lr+A61*Lr+gse);
+        const double gvpr=((19.0/45.0-pi*pi/27.0)+(1.0/16.0-31.0*pi*pi/2880.0)*pi*a)*d;
+        const double vp=(a/pi)*std::pow(a,6)/n3*x3*(-2.0/15.0*d*Lr+gvp+gvpr);
+        const double B62=l==0?16.0/9.0*(71.0/60.0-ln2+gam+psi-std::log(double(n))-1.0/n+1.0/(4.0*n*n))
+            :l==1?4.0/27.0*(double(n)*n-1.0)/(double(n)*n):0.0;
+        const double two=(a/pi)*(a/pi)*std::pow(a,4)/n3*x3*(-21.55447*d*a
+            +a*a*(-8.0/27.0*d*Lr*Lr*Lr+B62*Lr*Lr+b61*Lr+b60));
+        const double C40=(-568.0*a4c/9.0+85.0*z5/24.0-121.0*pi*pi*z3/72.0-84071.0*z3/2304.0-71.0*std::pow(ln2,4)/27.0
+            -239.0*pi*pi*ln2*ln2/135.0+4787.0*pi*pi*ln2/108.0+1591.0*std::pow(pi,4)/3240.0-252251.0*pi*pi/9720.0
+            +679441.0/93312.0)*d;
+        const double three=std::pow(a/pi,3)*std::pow(a,4)/n3*x3*C40;
+        const double D60=l==0?4.0*ln2-3.5:(3.0-l*(l+1.0)/(double(n)*n))*2.0/((4.0*l*l-1.0)*(2.0*l+3.0));
+        const double D72=l==0?-11.0/(60.0*pi):0.0;
+        const double rec=r*std::pow(a,6)/n3*(D60+D72*a*Lr*Lr);
+        const double Rp=0.84087e-15, lamC=hbar/(electronMass*c);
+        const double ens=(2.0/3.0)*x3*a*a/n3*std::pow(a*Rp/lamC,2);
+        double ns=0.0;
+        if(l==0) {
+            const double rho=x*(Rp/lamC)*a;
+            ns=ens*(-1.7*rho-(std::log(rho/n)+psi+gam-(5.0*n+9.0)*(n-1.0)/(4.0*n*n)-0.47)*a*a)
+               +(4.0*ln2-23.0/4.0)*a*a*ens+0.75*a*a*ens;
+        } else if(l==1&&j2==1) ns=ens*a*a*(double(n)*n-1.0)/(4.0*n*n);
+        const double sen=4.0*a*std::pow(a,4)/(3.0*pi*n3)*x3*r*r*(std::log(1.0/(r*x*a*a))*d-lnk0);
+        const double mmu=206.7682830;
+        const double muvp=(a/pi)*std::pow(a,4)/n3*(-4.0/15.0)*d/(mmu*mmu)*x3*1.671;
+        const double pol=-0.070e3/n3*d*(2.0*pi*hbar)/(electronMass*c*c);
+        return se+vp+two+three+rec+ns+sen+muvp+pol;
+    };
+    if(l==0) return one(1);
+    return (2.0*l*one(2*l-1)+(2.0*l+2.0)*one(2*l+1))/(4.0*l+2.0);
+}
 inline double hydrogenLambShift(double semiMajorAxis,
                                 double orbitalAngularMomentum) {
     static const bool off=std::getenv("CREM_NO_H_LAMB")!=nullptr;
@@ -1216,7 +1295,8 @@ inline double hydrogenLambShift(double semiMajorAxis,
         +35.0*pi*pi/36.0-448.0/27.0+(2.0/3.0)*pi*a*La*La)*d;
     const double protonRadius=0.84087e-15, lambdaC=hbar/(electronMass*c);
     const double size=(2.0/3.0)*x3*a*a/n3*std::pow(a*protonRadius/lambdaC,2)*d;
-    return mc2*(se+vp+twoLoop+salpeter+radiativeRecoil+size);
+    return mc2*(se+vp+twoLoop+salpeter+radiativeRecoil+size
+        +hydrogenQedAlpha6(n,l,lnk0,x,r,Lr));   // audit 1013
 }
 inline double levelFineStructureEnergy(double semiMajorAxis,
                                        double orbitalAngularMomentum) {

@@ -1,0 +1,52 @@
+AUDYT 1013 -- IMPORT QED WODORU PONAD #25: alpha (Z alpha)^6 I WYZSZE (ROZSZERZENIE IMPORTU #25, ZMIANA DOMYSLNA ENERGII POZIOMU WODORU;
+CREM_NO_H_LAMB6=1 PRZYWRACA STAN SPRZED).
+PREREG 2026-12-11 17:29, zapisany PRZED zmiana kodu i PRZED przebiegami (stan silnika: sonda p1013 = p721 -> out/p1013_before.txt; przewidywania:
+  ana1013.py -> out/pred1013.txt, przed kodem).  Polecenie autora: "Zrobmy 1" (import QED) i wybor bloku: "Wodor alpha (Z alpha)^6 + B50".
+ZRODLO.  Teoria poziomow H CODATA 2010 (Mohr, Taylor, Newell, RMP 84, 1527 (2012), arXiv:1203.5425, rown. 36 - 80, tabele V - X; tresc
+  pobrana z ar5iv przez agenta pobierajacego -- ulamki splaszczone w ekstrakcji odtworzone z kontekstu, ujawnione).  Nowe czlony (Z = 1,
+  x = m_r/m_e, Lr = ln[(m_e/m_r) alpha^-2], w m_e c^2): SE (alpha/pi) alpha^6/n^3 x^3 [A62 Lr^2 + A61 Lr + G_SE]; VP (alpha/pi) alpha^6/n^3 x^3
+  [V61 Lr + G_VP + G_VP^(R) (Wichmann-Kroll)]; dwie petle (alpha/pi)^2 alpha^4/n^3 x^3 [B50 alpha + alpha^2 (B63 Lr^3 + B62 Lr^2 + B61 Lr + B60)];
+  trzy petle (alpha/pi)^3 alpha^4/n^3 x^3 C40 (S); odrzut (m_e/m_p) alpha^6/n^3 [D60 + D72 alpha Lr^2]; wyzsze rzedy rozmiaru jadra (C_eta,
+  C_theta, P1/2), E_NSE, E_NVP, wlasna energia jadra E_SEN, VP mionowa x (1 + 0,671 hadronowej), polaryzowalnosc protonu -0,070 kHz/n^3 (S).
+  Tabele G_SE, G_VP, B61, B60 dla n = 1, 2, 3, 4, 6, 8 (S), 2, 4 (P), D (4, 6, 8, 12); miedzy n liniowo, poza tablica wartosc skrajna.
+  Pominiete jak w #25: czlony momentu magnetycznego l >= 1 (silnik ma a_e w imporcie 21); Delta B71, C50.
+  l >= 1: srednia (2j + 1)-wazona po j (import #25 nie zna j) -- pominiety rozszczep j nowych czlonow 2P1/2 - 2P3/2 +0,0104 MHz (2P1/2 o
+  +0,0069 MHz od sredniej) -- ujawnione.
+PRZEWIDYWANIA (out/pred1013.txt).  Delta 1S -3,5734, 2S -0,4248, 2P +0,0185, 3S -0,1264, 3P +0,0063, 3D +0,0002, 4S -0,0536 MHz.
+  2S1/2 - 2P1/2: 1058,2945 -> 1057,8512 MHz wobec 1057,8298(32) (Bezginov i in., Science 365, 1007 (2019)): +0,4647 -> +0,0214 MHz.
+  2P3/2 - 2S1/2: 9910,7754 -> 9911,2186 MHz wobec 9911,200(12) (Hagley, Pipkin, PRL 72, 1172 (1994)): -0,4246 -> +0,0186 MHz.
+  1S - 2S (srodek nadsubtelnej): reszta -3,1525 -> -0,0039 MHz wobec 2 466 061 413,187035(10) MHz (Parthey i in., PRL 107, 203001 (2011)).
+  3D5/2 - 3S1/2: 4013,0946 -> 4013,2212 MHz wobec 4013,204(78) (Clark i in. 1979).  Linie 2p -> 1s +3,5919 MHz = +0,014855 ueV.
+HIPOTEZY.
+ H1013a  Sonda po zmianie: F poziomow (1S, 2S, 2P1/2, 2P3/2, 3S, 3P1/2, 3D5/2, 4S, 4F7/2) przesuniete o Delta(n, l) z ana1013 do 0,01 MHz;
+        U (1S, 2S) i wiazanie bez zmiany.  Przewidywanie: TAK.
+ H1013b  Regresja (6 przebiegow jak 721: 1, 2, L2, 5Ps, 5H, 6; stary = git archive cc5426fa): nowy z CREM_NO_H_LAMB6=1 = stary bajt w bajt
+        we wszystkich 6; nowy bez przelacznika = stary w przebiegach Ps (1, 2, L2, 5Ps, 6).  5H moze sie roznic -- raport.  Przewidywanie: TAK.
+ H1013c (GLOWNA, pomiar)  |2S1/2 - 2P1/2 - pomiar| < 0,05 MHz, |2P3/2 - 2S1/2 - pomiar| < 0,05 MHz, |1S - 2S - pomiar| < 0,1 MHz.
+        Przewidywanie: TAK.
+ H1013d  Walidacja PASS po przeliczeniu wierszy [W] linii wodoru 2p -> 1s w tym samym commicie.  Przewidywanie: TAK.
+DECYZJA  a, b, c, d TAK -> zmiana domyslna (commit); ktorakolwiek NIE -> kod cofniety do cc5426fa, raport.
+LIMITS.  Srednia po j dla l >= 1 (wyzej); tabele tylko dla czesci stanow (interpolacja w n); niepewnosci teorii (B60 1S +-19,7 itd.) nie
+  propagowane; stale silnika (alpha^-1 137,035999177) bez zmian.  Ps (p-Ps / o-Ps): nie dotyczy (import tylko e-p).  Wodor F = 0 / F = 1:
+  przesuniecie wspolne (niezalezne od spinu jadra) -- linie obu skladowych przesuniete tak samo.
+UJAWNIENIE.  Drzewo cc5426fa; sonda p1013_before i ana1013.py uruchomione przed preregiem (stan silnika i przewidywania, jak 721).
+UZUPELNIENIE 1 (2026-12-11 20:45, po biegach; wynik out/ana1013.txt, out/regression1013.txt, out/validation.txt, out/validation_after.txt).
+CZASY.  Kod 17:29 - 17:30 (po preregu), sonda po zmianie 17:30.  Regresja (runs/reg.sh): pierwszy bieg przerwany koncem sesji / restartem
+  maszyny (scratchpad usuniety, log pusty -- nie archiwizowany); ponowiony 18:43: build 18:46, walidacja 18:55, old 19:00 - 19:27, new
+  19:32 - 19:59, new_off 20:04 - 20:31; walidacja po przeliczeniu wierszy [W] (runs/val.sh) 20:42; 0 OOM (journalctl).
+ODSTEPSTWA.  (1) przerwany i ponowiony bieg regresji (wyzej; te same polecenia, nowa sciezka scratchpadu).  (2) runs/val.sh dopisany po
+  preregu -- tylko przebudowa walidacji z nowymi wierszami [W], przewidziana w H1013d.
+WERDYKTY.
+ H1013a TAK: F 9 poziomow nowe - stare = Delta z ana1013 do 7e-7 MHz (prog 0,01); U (1S, 2S) i wiazanie bez zmiany; z CREM_NO_H_LAMB6=1
+       sonda = przed bajt w bajt.
+ H1013b TAK: new_off = old bajt w bajt we wszystkich 6 (1, 2, L2, 5Ps, 5H, 6); new = old w 1, 2, L2, 5Ps, 6; 5H takze bajt w bajt (nie
+       roznil sie -- raport; przyczyna nie badana).
+ H1013c TAK (GLOWNA): 2S1/2 - 2P1/2 1057,8512 MHz - 1057,8298(32) = +0,0214 MHz (< 0,05; 6,7 sigma pomiaru); 2P3/2 - 2S1/2 9911,2186 -
+       9911,200(12) = +0,0186 MHz (< 0,05; 1,6 sigma); 1S - 2S srodek nadsubtelnej reszta -0,0039 MHz (< 0,1; bylo -3,1525).
+ H1013d TAK: walidacja przed przeliczeniem FAIL tylko na 2 wierszach [W] linii H 2p -> 1s (odchylka 1,47e-8 / 1,52e-8 eV wobec 5e-10);
+       po przeliczeniu (2P1/2 10,198804673 -> 10,198804688, 2P3/2 10,198855789 -> 10,198855804 eV) 25/25, verdict PASS, EXIT 0.
+ DECYZJA: zmiana domyslna (commit); CREM_NO_H_LAMB6=1 przywraca stan cc5426fa.
+RAPORT.  Linie 2p -> 1s obu skladowych nadsubtelnych (F = 0 i F = 1) +3,5919 MHz = +0,014855 ueV; 1S -3,5734, 2S -0,4248, 2P +0,0185 MHz.
+  Pozostala reszta 2S - 2P1/2 +0,0214 MHz to w jednej trzeciej (0,0069) srednia po j (2P1/2 dokladnie: +0,0145); reszta w granicach
+  niepewnosci teorii B60 / G_SE (nie propagowanej).
+POST HOC.  Brak.

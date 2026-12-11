@@ -12676,6 +12676,25 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Wodór: przesunięcie Lamba i linia 1S–2S zgodne z pomiarem do setnych części megaherca (audyt 1013)
+
+Energie poziomów wodoru biorą małe poprawki z elektrodynamiki kwantowej (QED) jako import z literatury (od audytu 721). Ten import
+kończył się na jednym rzędzie rozwinięcia, więc przesunięcie Lamba 2S₁/₂ − 2P₁/₂ odbiegało od pomiaru o +0,46 MHz, a linia 1S–2S
+o −3,15 MHz. Dodaliśmy następny rząd i dwie poprawki dwupętlowe według zestawienia CODATA 2010 (Mohr, Taylor, Newell, RMP 84, 1527
+(2012)); przełącznik `CREM_NO_H_LAMB6=1` przywraca stan sprzed zmiany.
+
+| wielkość | przed | po | pomiar |
+|---|---|---|---|
+| 2S₁/₂ − 2P₁/₂ | 1058,2945 MHz (+0,4647) | 1057,8512 MHz (+0,0214 = +8,9·10⁻⁵ µeV) | 1057,8298(32) MHz (Bezginov i in., Science 365, 1007 (2019)) |
+| 2P₃/₂ − 2S₁/₂ | 9910,7754 MHz (−0,4246) | 9911,2186 MHz (+0,0186 = +7,7·10⁻⁵ µeV) | 9911,200(12) MHz (Hagley, Pipkin, PRL 72, 1172 (1994)) |
+| 1S–2S, środek nadsubtelnej (reszta) | −3,1525 MHz | −0,0039 MHz (−1,6·10⁻¹²) | 2 466 061 413,187035(10) MHz (Parthey i in., PRL 107, 203001 (2011)) |
+| linia 2p → 1s, 2P₁/₂ / 2P₃/₂ (F = 0 i F = 1 tak samo) | 10,198804673 / 10,198855789 eV | 10,198804688 / 10,198855804 eV (121,5673819 / 121,5667726 nm; +3,5919 MHz = +0,014855 µeV) | — |
+
+Pozostała odchyłka przesunięcia Lamba (+0,021 MHz, 6,7 niepewności pomiaru) w jednej trzeciej wynika z tego, że import uśrednia
+poprawki po dwóch stanach j poziomu 2P; reszta mieści się w niepewnościach samej teorii. Pozytonium (p-Ps i o-Ps) to nie dotyczy, a
+regresja na przebiegach pozytonium i na wychwycie wodoru wyszła identyczna co do bajtu. Pierwszy bieg regresji przerwał restart
+komputera; powtórzyliśmy go bez zmian. Dane: `audits/data/section-1013/`.
+
 #### Szum jednej z metod pomiaru zamknięty jako nieistotny (audyt 1012)
 
 Jedna z dwóch części pomiaru struktury poziomów pozytonium (ta z opóźnionymi polami) ma drobny szum numeryczny przy bardzo

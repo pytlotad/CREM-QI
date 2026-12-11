@@ -1,0 +1,10 @@
+AUDYT 1013 -- PROVENANCE (IMPORT QED WODORU alpha (Z alpha)^6 + B50 I WYZSZE, ZMIANA DOMYSLNA; CREM_NO_H_LAMB6=1 PRZYWRACA STAN SPRZED)
+Kod: drzewo cc5426fa + modules/crem_collapse.hpp (hydrogenQedAlpha6, wywolana w hydrogenLambShift) + modules/maxwell_validation.hpp
+  (wiersze [W] H 2p -> 1s 2P1/2 / 2P3/2 przeliczone).
+Prereg prereg1013.txt (2026-12-11 17:29; UZUPELNIENIE 1 po biegach).
+Zrodlo: CODATA 2010 (Mohr, Taylor, Newell, RMP 84, 1527 (2012), arXiv:1203.5425), rown. 36 - 80, tabele V - X.
+Sonda: p1013.cpp (= p721) -> out/p1013_before.txt (cc5426fa), out/p1013_after.txt (po zmianie); ana1013.py -> out/pred1013.txt
+  (przewidywania, przed kodem), out/ana1013.txt (porownanie z pomiarami: Bezginov 2019, Hagley-Pipkin 1994, Parthey 2011, Clark 1979).
+Regresja: runs/reg.sh (old = git archive cc5426fa, new, new_off z CREM_NO_H_LAMB6=1; 6 biegow 1, 2, L2, 5Ps, 5H, 6) ->
+  out/regression1013.txt, out/validation.txt (przed przeliczeniem [W]); runs/val.sh -> out/validation_after.txt (PASS).
+  Surowe out/err: runs/runs1013.tar.xz (bez distributions/).  out/reg1013.log -- znacznik konca.

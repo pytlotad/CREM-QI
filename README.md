@@ -12676,6 +12676,14 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Reguła z audytu 1001 zostaje poza silnikiem (audyt 1002, decyzja autora)
+
+Przeniesienie reguły z audytu 1001 do silnika okazało się dużą przebudową: widmo trzeba by liczyć dla każdego przelotu osobno (z
+funkcji, których standardowa biblioteka nie ma), zmienić sposób losowania fotonów i zmienić warunek wychwytu, co przesunęłoby wyniki
+eksperymentu 5. Pomiaru, z którym dałoby się porównać widmo z tego eksperymentu, nie ma. Autor zdecydował: zostawić regułę jako
+sprawdzoną poza silnikiem, tak jak wcześniej prototyp pola lokalnego. Silnik nadal daje fotonowi hamowania energię z lokalnej częstości:
+krawędź widma jest poprawna, kształt ma znane ograniczenie (audyt 1000).
+
 #### Promieniowanie hamowania z widma całego przelotu: kształt się zgadza (audyt 1001)
 
 W audycie 1000 foton hamowania dostawał częstość z miejsca, w którym elektron akurat był, i kształt widma wychodził zły. Teraz

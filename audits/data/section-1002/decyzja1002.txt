@@ -1,0 +1,17 @@
+AUDYT 1002 -- DECYZJA AUTORA: REGULA FOTONU SWOBODNO-SWOBODNEGO Z WIDMA FOURIERA (F0, 1001) ZAMKNIETA OFFLINE, BEZ PRZENIESIENIA DO
+SILNIKA (BEZ BIEGOW, BEZ ZMIANY KODU).
+DATA 2026-12-11 15:39.  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1001: przeniesienie F0 do silnika), a po przedstawieniu kosztu
+  wybor autora: "Zamknac offline".
+CO BY WYMAGALO PRZENIESIENIE (odczyt crem_trajectory.hpp, hazard ok. 2255 - 2280, wychwyt 2595 - 2633, omega(r) 1749 / 2085):
+  (1) widmo na trajektorie (mimosrod e), nie usrednione po parametrze zderzenia: funkcje Macdonalda K_{i nu}(nu e), brak w C++, kwadratura
+      traci precyzje przy duzym nu (wolne elektrony) -- tylko przez tablice (nu, e) liczona w mpmath i interpolowana;
+  (2) hazard P(t)/<hbar omega> zamiast P(t)/(hbar omega(r)), z progiem podczerwieni (liczba miekkich fotonow rozbiezna logarytmicznie);
+  (3) wychwyt z wylosowanego hbar omega > E_kin zamiast hbar omega(r) > E_kin -- zmienia eksperyment 5 (zestaw produkcyjny 5Ps), wiec jako
+      zmiana domyslna nie przeszlaby kontroli 848; tylko jako przelacznik.
+DLACZEGO ZAMKNIETE.  Regula "hbar + bilans" jest udowodniona offline dla cyklotronu (998: linie Browna-Gabrielsego do 3,7e-8 delta) i
+  fotonu hamowania (1001: rog klasyczny 0,971 - 0,999 dokladnego czynnika Gaunta, 13,6 eV do 2 %); w produkcji foton swobodno-swobodny
+  wystepuje tylko w eksperymencie 5, dla ktorego nie ma pomiaru widma do porownania.  Jak L8 (988): dowod offline, silnik bez zmian.
+STAN SILNIKA.  Para zwiazana: foton = E(n) - E(n') od 352 (999).  Para niezwiazana bez wychwytu: hbar omega(r) lokalne (1000: ksztalt
+  0,80 - 0,90 dokladnego klasycznie, 1,6 - 2,2 x przy keV; krawedz Duane'a-Hunta poprawna) -- znane ograniczenie, zapisane w Model.md.
+  Wychwyt: bilans E_kin + B/n^2, poziom z hbar omega(r) (549).
+KANALY.  Wodor F = 0 / F = 1 i p-Ps / o-Ps -- regula swobodno-swobodna nie zalezy od spinu.

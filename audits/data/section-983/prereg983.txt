@@ -1,0 +1,42 @@
+AUDYT 983 -- L7 BRAMKA (v): SPOJNA KONSTRUKCJA KOPII -- FAZA KATOWA l theta (RADANG 1) I SREDNIA PO PRECESJI DLA WSZYSTKICH STANOW (RADSYM 2)
+(program ../section-982/local982.cpp bez zmian; wodor F=0 / F=1, Ps p-Ps / o-Ps, 2p i 2s; tylko pomiar; SILNIK NIETKNIETY).
+PREREG 2026-12-11 01:58 (przed skryptami, analiza i biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 982).
+JUZ PRZED PREREGIEM (ujawnione):
+  - 981 (RADANG 1, bez symetrii): tau 2p wodoru 0,962 ns = 0,60 x 1,600 ns, 2s / 2p 2,41 (wodor), 2,47 (Ps); harmoniki zrzutow: 1s m 0 88 %,
+    2p m 1 64 %, 2s m 0 40 %.  Zrzuty 1s z faza katowa (A_S_<kanal>.0, .1; t 4000, 8000) w archiwum 981.
+  - 982 (faza dzialania + RADSYM): RADSYM 1 tau 0,87 x, 2s / 2p 1e-8; RADSYM 2 (2p -> m 1) tau 2,27 x -- kopia z faza dzialania ma w 2p harmonike
+    m ~ 2.  Przy fazie katowej harmonika fazy 2p to m = l = 1, wiec rzut P_1 powinien zachowac wiekszosc elementu (64 % mocy zrzutu 2p w m 1).
+KONSTRUKCJA.  Bez zmian programu: RADANG 1 (zapis l_w theta_w) i RADSYM 2 (zarodek -> P_0, kopia gorna -> P_{l_u}: 2p P_1, 2s P_0).  Kopia jak 979 / 981
+  (RADW 1, RADWC = W, RADSUB 2).  Jedna regula dla wszystkich stanow.
+BIEGI (8, tylko faza 2).  Linie faza 2 z ../section-981/runs/jobs981.py (2p i 2s w 4 kanalach, TSEED 1000, TEND 2600, 2 zrzuty x 8 katow x +/-,
+  RADS0S 0,01) + RADSYM 2; zarodki z archiwum 981.  xargs -P 4; ~10 min.
+ANALIZA (jak ana982).  M = srednia po 2 zrzutach i 8 katach.
+REGULY (kazdy kanal osobno).
+ H983v  M(2s) / M(2p) <= 0,05.  Przewidywanie: TAK (z konstrukcji).
+ H983t (GLOWNA T)  tau 2p wodoru (F=0, F=1) w [0,9; 1,1] x 1,600 ns (pomiar: Bickel i Goodman, Phys. Rev. 148, 1 (1966)).  Przewidywanie: niepewne.
+ H983s  M(Ps) / M(wodor), 2p, w [3,8; 4,2].  Przewidywanie: TAK.
+ H983c  M(F=1) / M(F=0), M(o-Ps) / M(p-Ps), 2p, w [0,95; 1,05].  Przewidywanie: TAK.
+ Raport bez reguly: M(2p) / M(981) (udzial m 1 przy fazie katowej); |d12| wobec 0,745 (QM); Ps tau 2P wobec 3,19 ns (QM, brak pomiaru).
+DECYZJA.  v, t TAK -> jedna konstrukcja kopii (faza l theta, stan = srednia po precesji) daje regule Delta l i tau 2p do 10 %: bramka (v) zamknieta
+  przy tej konstrukcji (symetria jawna, nie z dynamiki); L7 do przegladu i zamkniecia.  t NIE -> tau zalezy od konstrukcji kopii bez spojnej
+  zgodnosci -- zamkniecie L7 z (ii) / (v) warunkowymi -- do autora.
+LIMITS.  Tylko pomiar; symetria jako srednia (nie z dynamiki, 982); faza bez czesci radialnej (981); C 137, q 10, k 1; jedna wielkosc zarodka 0,01.
+UJAWNIENIE.  runs/jobs983.py, runs/all.sh, ana983.py pisane po tym preregu; program ../section-982/local982.cpp; drzewo c89c051b.
+
+UZUPELNIENIE 1 (2026-12-11 02:07, po biegach i analizie).
+CZASY.  Budowa 01:59:16; 8 biegow do 02:05:39 (6 min); 0 FAIL, puste .err, brak OOM (journalctl -k od 01:55).  ana983 02:07.
+ODSTEPSTWA.  (1) runs/jobs983.py, runs/all.sh, ana983.py pisane po preregu.  (2) Kontrola po biegach: '# 982 LU' -- 2p l 1 z rzutem, 2s l 0 z rzutem
+  (wszystkie 8 biegow).  (3) W ana983 zmienna M978 niesie wartosci z 981 (nazwa historyczna, opisana w komentarzu).
+WERDYKTY (kazdy kanal osobno).
+  H983v  TAK: M(2s) / M(2p) = 1,0e-8 (F=0, F=1), 6,6e-9 (p-Ps, o-Ps) -- z konstrukcji.
+  H983t (GLOWNA T)  NIE: tau 2p wodoru 0,559 ns = 0,349 x 1,600 ns (F=0 = F=1); |d12| 1,261 = 1,69 x 0,745 (QM).
+  H983s  TAK: Ps / wodor 4,017 / 4,017.
+  H983c  TAK: F=1 / F=0 1,0000; o-Ps / p-Ps 0,9999.
+RAPORT.  M(2p) / M(981, bez symetrii) = 1,72 (wszystkie kanaly) -- symetryzacja obu stanow zwieksza element.  Ps tau 2P 1,112 / 1,113 ns = 0,349 x 3,19
+  (QM).  Zrzuty 4000 / 8000 zgodne do 2e-4 (2p); rozrzut po katach 0,4 - 0,8 %.
+POST HOC.  tau 2p wodoru w szesciu konstrukcjach kopii 975 - 983 (ta sama dynamika): faza dzialania 0,94 (979), z symetrycznym 1s 0,87 (982), z
+  symetria wszystkich stanow 2,27 (982); faza katowa 0,60 (981), z symetria wszystkich stanow 0,35 (983) -- rozrzut x 6,5.  Zgodnosc 0,94 z 979 jest
+  wiec wlasnoscia jednej konstrukcji, nie przewidywaniem; kopii brakuje czesci radialnej (fala stojaca z n_r = n - l - 1 wezlami), ktora w QM
+  ustala wielkosc elementu dipolowego.
+DECYZJA (wg preregu).  t NIE -> tau zalezy od konstrukcji kopii bez spojnej zgodnosci; zamkniecie L7 z (ii) i (v) warunkowymi albo czesc radialna
+  kopii -- do autora.

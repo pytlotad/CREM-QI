@@ -12676,6 +12676,22 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Czas życia 2p zależy od konstrukcji kopii — zgodność z audytu 979 nie jest jeszcze przewidywaniem (audyt 983)
+
+Sprawdziliśmy konstrukcję, która traktuje wszystkie stany jednakowo: faza kopii niesie część kątową l·θ, a kształt każdego stanu jest uśredniony po obrotach orbity, jak przy długiej pamięci pola.
+
+- **Reguła Δl spełniona:** przejście 2s → 1s znika.
+- **Czas życia 2p za krótki:** 0,559 ns wobec zmierzonych 1,600 ns, czyli 0,35. Element dipolowy jest 1,7 raza większy niż w QM. Pozytonium zachowuje się identycznie (0,35 wartości QM).
+
+Zestawienie wszystkich wariantów kopii przy tej samej dynamice (czas życia 2p wodoru względem pomiaru):
+
+| konstrukcja kopii | bez symetrii | z symetrią stanów |
+|---|---|---|
+| faza pełnego działania | 0,94 (979) | 0,87 (tylko 1s), 2,27 (wszystkie) (982) |
+| faza kątowa l·θ | 0,60 (981) | 0,35 (wszystkie) (983) |
+
+Wniosek: wynik 0,94 z audytu 979 jest własnością jednej konstrukcji, a nie przewidywaniem modelu, bo inne rozsądne konstrukcje dają od 0,35 do 2,27. Kopii brakuje części radialnej. W kwantowym atomie wielkość elementu dipolowego ustala radialna fala stojąca z węzłami, a kopia ma tylko rozmyty ślad orbity. To albo następny krok konstrukcji, albo zostawiamy go etapowi, który przebuduje stany.
+
 #### Reguła Δl z symetrii stanu s — ale jeszcze nie z jednej spójnej konstrukcji (audyt 982)
 
 Stan s w modelu to jedna elipsa. Gdyby jej oś obracała się (precesja) wiele razy w czasie pamięci pola, kopia rozmyłaby się w symetryczny pierścień, jak kwantowy stan l = 0. Najpierw sprawdziliśmy, czy da się to uzyskać wprost z dynamiki:

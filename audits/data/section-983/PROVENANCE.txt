@@ -1,0 +1,9 @@
+AUDYT 983 -- PROVENANCE (L7 BRAMKA (v): SPOJNA KONSTRUKCJA KOPII -- RADANG 1 + RADSYM 2)
+Drzewo bazowe: c89c051b (audyt 982).  Silnik nietkniety.
+Program: ../section-982/local982.cpp bez zmian (RADANG 1: faza zapisu l theta; RADSYM 2: zarodek -> P_0, kopia gorna -> P_l).
+  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000).
+Zarodki: zrzuty 1s z ../section-981/runs/runs981.tar.xz (A_S_<kanal>.0, .1; RADANG 1), kopiowane do out/runs przez runs/all.sh.
+Biegi: runs/jobs983.py (linie faza 2 z ../section-981/runs/jobs981.py: 2p i 2s w 4 kanalach, TSEED 1000, TEND 2600, + RADSYM 2).
+  runs/all.sh -> out/runs983.log; wyniki w runs/runs983.tar.xz.
+Pliki: prereg983.txt (2026-12-11 01:58, UZUPELNIENIE 1 po biegach), ana983.py -> out/ana983.txt.
+Pomiary: Bickel i Goodman, Phys. Rev. 148, 1 (1966) (tau 2p wodoru 1,600 ns).

@@ -1,0 +1,10 @@
+AUDYT 1036 -- PROVENANCE (ZALEZNOSC CZESTOSCI CYKLOTRONOWEJ OD SPINU: SALESI-RECAMI WOBEC DIRACA / PULAPKI I WOBEC MODELU;
+OFFLINE + SONDA STATYCZNA, BEZ BIEGOW, KOD BEZ ZMIAN)
+Drzewo 50ce9d3e.  Zrodla: G. Salesi, E. Recami, arXiv:hep-th/9802038v1 (PLA 267, 219 (2000)), rown. (9b), (14), (18), (20), (21),
+  przyklad liczbowy (ar5iv); D. Hanneke, S. Fogwell Hoogerheide, G. Gabrielse, PRA 83, 052122 (2011), arXiv:1009.4831, rown. (6)-(8),
+  tabela I (ar5iv, sek. I-III.F); 993 (dokladny ped ukryty Tulczyjewa).
+Prereg prereg1036.txt (2026-12-12 21:19; UZUPELNIENIE 1 21:22).
+Sonda p1036.cpp (modules/crem_collapse.hpp: allExternalForces, retardedExternalForces, relativisticAcceleration,
+  gExternalMagneticField; para proton,electron) -> out/p1036.txt (stderr out/p1036.err);
+  kompilacja: g++ -O2 -std=c++20 $(root-config --cflags) -I<repo> p1036.cpp $(root-config --libs).
+ana1036.py (mpmath 50 cyfr) -> out/ana1036.txt.

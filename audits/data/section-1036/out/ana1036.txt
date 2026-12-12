@@ -1,0 +1,33 @@
+(i) Salesi-Recami (18): omega^3 - 4(m^2 - 3 e s H) omega + 4 m e H = 0, hbar = c = m = 1, omega_H = eH
+  e +  x 1.0e-12  C_SR              3.0  druk (20): omega_1/omega_H - 1 przy s=+1/2: -1.5e-12; z (18): 1.5e-12  (21) lewa strona (omega_-1/2 - omega_+1/2)/omega_H / x: -3.0
+  e +  x 1.0e-9  C_SR              3.0  druk (20): omega_1/omega_H - 1 przy s=+1/2: -1.5e-9; z (18): 1.5e-9  (21) lewa strona (omega_-1/2 - omega_+1/2)/omega_H / x: -3.0
+  e +  x 1.0e-6  C_SR    3.00000000001  druk (20): omega_1/omega_H - 1 przy s=+1/2: -1.5e-6; z (18): 1.5e-6  (21) lewa strona (omega_-1/2 - omega_+1/2)/omega_H / x: -3.0
+  e +  x  0.001  C_SR    3.00000975005  druk (20): omega_1/omega_H - 1 przy s=+1/2: -0.0015; z (18): 0.0015025  (21) lewa strona (omega_-1/2 - omega_+1/2)/omega_H / x: -3.00000975
+  e -  x 1.0e-12  C_SR              3.0  druk (20): omega_1/omega_H - 1 przy s=+1/2: 1.5e-12; z (18): -1.5e-12  (21) lewa strona (omega_-1/2 - omega_+1/2)/omega_H / x: -3.0
+  e -  x 1.0e-9  C_SR              3.0  druk (20): omega_1/omega_H - 1 przy s=+1/2: 1.5e-9; z (18): -1.5e-9  (21) lewa strona (omega_-1/2 - omega_+1/2)/omega_H / x: -3.0
+  e -  x 1.0e-6  C_SR    3.00000000001  druk (20): omega_1/omega_H - 1 przy s=+1/2: 1.5e-6; z (18): -1.5e-6  (21) lewa strona (omega_-1/2 - omega_+1/2)/omega_H / x: -3.0
+  e -  x  0.001  C_SR    3.00000975005  druk (20): omega_1/omega_H - 1 przy s=+1/2: 0.0015; z (18): -0.0014975  (21) lewa strona (omega_-1/2 - omega_+1/2)/omega_H / x: -3.00000975
+(ii) Dirac (g = 2), m c^2 = 1, x = hbar omega_c/(m c^2): E^2 = 1 + 2x(n+1/2) -/+ x (mu || B: -x)
+  x 1.0e-12 n    0  C_D   0.999999999998   1/gamma^2 0.999999999998
+  x 1.0e-12 n 1000  C_D   0.999999997998   1/gamma^2 0.999999997998
+  x 1.0e-9 n    0  C_D      0.999999998   1/gamma^2 0.999999998
+  x 1.0e-9 n 1000  C_D   0.999997998004   1/gamma^2 0.999997998004
+  x 1.0e-6 n    0  C_D   0.999998000005   1/gamma^2 0.999998000004
+  x 1.0e-6 n 1000  C_D   0.998001999997   1/gamma^2 0.998001999996
+  x  0.001 n    0  C_D   0.998004737535   1/gamma^2 0.998003992016
+  x  0.001 n 1000  C_D   0.333111286883   1/gamma^2 0.333111259161
+(iii) Tulczyjew (993, exact): p = v [gamma m - gamma^2 q (s.B)/(m c^2)], omega = |q| B / K; mu || B <-> q (s.B) > 0
+  x 1.0e-9 v/c 0.001  gamma 1.0000005  C_T        1.0000005   Dirac (1/gamma^2) 0.999999
+  x 1.0e-9 v/c  0.01  gamma 1.000050004  C_T    1.00005000375   Dirac (1/gamma^2) 0.9999
+  x 1.0e-9 v/c   0.1  gamma 1.005037815  C_T    1.00503781526   Dirac (1/gamma^2) 0.99
+  x 1.0e-9 v/c   0.5  gamma 1.154700538  C_T    1.15470053838   Dirac (1/gamma^2) 0.75
+(iv) liczby (CODATA 2018: e/m = 1.75882001076e11 C/kg, hbar = 1.054571817e-34 J s, m c^2 = 0.51099895000 MeV, h = 6.62607015e-34)
+  Hanneke (tab. I): B 5.36 T  omega_c 9.42728e+11 rad/s  nu_c 1.5004e+11 Hz  lambda 1.99809e+6 nm  E 0.000620515 eV  x 1.21432e-9
+     C = 1: Delta omega 1144.77 rad/s  Delta nu 182.196 Hz  (7.53501e-7 ueV)  Delta nu/nu 1.21432e-9
+     C = 3: Delta omega 3434.31 rad/s  Delta nu 546.587 Hz  (2.2605e-6 ueV)  Delta nu/nu 3.64295e-9
+  Salesi-Recami: B 0.00034 T  omega_c 5.97999e+7 rad/s  nu_c 9.51745e+6 Hz  lambda 3.14993e+10 nm  E 3.9361e-8 eV  x 7.70275e-14
+     C = 1: Delta omega 4.60624e-6 rad/s  Delta nu 7.33106e-7 Hz  (3.03188e-15 ueV)  Delta nu/nu 7.70275e-14
+     C = 3: Delta omega 1.38187e-5 rad/s  Delta nu 2.19932e-6 Hz  (9.09564e-15 ueV)  Delta nu/nu 2.31083e-13
+     C = 1: 2 pi/Delta omega 1.36406e+6 s; przesuniecie po 40 min przy r = 0,5 m: 5.52749 mm
+     C = 3: 2 pi/Delta omega 454687.0 s; przesuniecie po 40 min przy r = 0,5 m: 16.5825 mm
+     druk pracy 1,34e-6: 2 pi/1,34e-6 = 4.68894e+6 s; 40 min, r = 0,5 m: 1.608 mm

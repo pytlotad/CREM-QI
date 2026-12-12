@@ -12729,6 +12729,19 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy spin zmienia częstość krążenia elektronu w polu magnetycznym (audyt 1036)
+
+Salesi i Recami (1998) twierdzą, że elektron ze spinem zgodnym z polem krąży w polu magnetycznym trochę wolniej niż elektron
+ze spinem przeciwnym, a różnica jest trzykrotnością tej, którą daje równanie Diraca. Przeliczyliśmy ich równanie: trójka się
+zgadza, ale w dwóch kolejnych wzorach mają odwrócony znak, a ich przykład liczbowy jest mniej więcej dziesięć razy za mały.
+Równanie Diraca, a tym samym wzór, którym posługują się pomiary pojedynczego elektronu w pułapce Penninga (Hanneke i in.,
+2011), daje współczynnik 1: w polu 5,36 T linia cyklotronowa o częstości 150 GHz (długość fali 2 mm, 0,62 meV) przesuwa się
+o 182 Hz między stanami spinu, a u Salesiego i Recamiego o 547 Hz. Forma ruchu spinu w naszym modelu (warunek Tulczyjewa)
+daje współczynnik 1, czyli to samo co Dirac. Sam silnik daje jednak zero: pęd związany ze spinem buduje tylko z pola
+partnera w atomie, a zewnętrzne pole magnetyczne działa w nim na ładunek i obraca moment, ale nie zmienia tego pędu.
+Efekt jest drobny (dwie dziesięciomiliardowe częstości na tesla) i żaden nasz wynik od niego nie zależy, bo atomy liczymy
+bez pola zewnętrznego. Zapisujemy go jako brak w silniku do uzupełnienia.
+
 #### Nowa wersja pracy Becka: relacja, która nie rozróżnia długości spinu (audyt 1035)
 
 W wersji ze stycznia 2026 r. Beck korzysta z relacji między spinem a drganiem elektronu, którą ktoś zaproponował jako test

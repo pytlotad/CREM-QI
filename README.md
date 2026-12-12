@@ -12676,6 +12676,23 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Czy połówkę momentu pędu da się wziąć z pola? Nie dość dokładnie (audyt 1018)
+
+Poprzedni audyt pokazał, że połówka w momencie pędu wymaga tylko, by faza orbity przesuwała się o π na każdy obieg
+promieniowy. Pytanie brzmiało: czy pole pamięci, z którego orbita przejmuje fazę, samo dostarcza tego π, i to z dokładnością
+około 0,001 rad, potrzebną, by nie zepsuć wyniku. Przeliczyliśmy to dla trzech orbit i 15 ustawień siły przejmowania
+(κ) i tłumienia pola (Γ):
+
+| orbita | co się dzieje |
+|---|---|
+| bez węzła promieniowego (dwie orbity) | błąd maleje jak Γ/κ, do 0,00005 rad |
+| z węzłem promieniowym | π trzymane tylko przy słabym κ (błąd 0,004 rad); przy silniejszym faza skacze na inną wartość |
+
+Najlepsze ustawienie daje błąd 0,004 rad na wszystkich orbitach naraz, czyli moment pędu za duży o 0,0006 ħ, tak samo dla
+wodoru (oba stany spinowe) i pozytonium (para i orto). To cztery razy za mało dokładnie. Ten sam konflikt widzieliśmy już
+wcześniej (audyt 758): mocniejsze przejmowanie fazy poprawia jedno, a psuje odporność drugiego. Wątek zamknęliśmy: połówka
+zostaje w modelu wpisana jako jedna liczba (π na obieg).
+
 #### Połówka momentu pędu bez skoku w punktach zwrotnych (audyt 1017)
 
 W prototypie pola lokalnego moment pędu orbity sam zatrzymuje się na wartościach l + ½ (½, 3/2, …), ale tylko dlatego, że do

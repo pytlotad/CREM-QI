@@ -1,0 +1,73 @@
+AUDYT 1018 -- KROK 2 DROGI L = (l + 1/2) hbar: CZY POSLIZG FAZY PRZEJETY Z RETARDOWANEGO POLA PAMIECI (744) TRAFIA W pi DO 1e-3 RAD.
+OFFLINE, SILNIK BEZ ZMIAN, PROGRAM 744 BEZ ZMIAN (tylko inne argumenty).
+PREREG 2026-12-12 07:58 (przed biegami).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1017: krok 2 -- poslizg z pola zamiast wpisu).
+JUZ PRZED PREREGIEM (znane).
+  - 1017: blokada L = l + 1/2 pola lokalnego dziala z ciaglym poslizgiem SLIP na okres radialny zamiast skoku -pi/2 (15 / 15);
+    J_r = n_r + SLIP / (2 pi), L = n - J_r, czyli blad poslizgu d = pi - SLIP daje dL = +d / (2 pi) we wszystkich pieciu kanalach
+    (wodor Z, F = 0, F = 1, p-Ps, o-Ps -- przesuniecie identyczne do 2 %).  Blokada pola lokalnego ma dokladnosc ~2e-4 hbar;
+    zeby jej dorownac, |d| <= ~1e-3 rad.
+  - 744 / 748 (lock744.cpp: pole ruchu wzglednego 2D -1/r + beta/r^2 na modach zwiazanych n_r <= 12, |m| <= 6, zrodlo przejmuje faze
+    pola pamieci retardowanego o tau, tlumienie Gamma): na torusach EBK (n_r, m) = (0, 1) / (0, 2) / (1, 1) przy kappa T 10, Gamma T 0,1:
+    d = 0,039 / 0,0095 / 0,0165 rad; przy (0, 1): kappa T 30 -> 0,014, 100 -> 0,011 (spadek wolniejszy niz 1 / kappa -- jakby
+    podloga).  tau T / 4, T / 2, T: -3,1048 / -3,1026 / -3,1057 (tau prawie bez wplywu).  Torus L = 0 -- wyjatek (mody +-m), pominiety.
+    Gamma nigdy nie byla zmieniana.  Krok fazy jawny Euler: kappa h = kappa T / STEPS (przy 100 / 2000 = 0,05).
+  - Sprawdzenie budowy (przed preregiem): lock744 skompilowany z archiwum, bieg 748 slip_k10_Jr0.5_L1.0 odtworzony bajt w bajt,
+    6 s na 100 okresow.  Innych biegow przed preregiem nie bylo.
+  - Pole i zrodlo dotycza ruchu wzglednego bez spinu w jednostkach zredukowanych (hbar = mu = 1): liczby sa wspolne dla wodoru (Z, F = 0,
+    F = 1) i Ps (p, o) z konstrukcji; przeniesienie na L przez 1017 jest identyczne w kazdym kanale.
+METODA.  ../section-744/lock744.cpp bez zmian (eps 0 -- czastka na zadanym torusie, harmonia sgn +1, tau T / 2, chi 0).
+  Siatka G: kappa T in {10, 30, 100, 300, 1000} x Gamma T in {0,1; 0,03; 0,01} x torusy (J_r, L) in {(0,5; 1), (0,5; 2), (1,5; 1)}
+    = 45 biegow.  Okresy = 15 / (Gamma T) (150 / 500 / 1500; stan przejsciowy e^-15).  STEPS = max(2000, 20 kappa T)
+    (kappa h <= 0,05: 2000 / 2000 / 2000 / 6000 / 20000).
+  Kontrola K: kappa T 10, Gamma T 0,1, (0,5; 1), 100 okresow, STEPS 2000 = archiwum 748 bajt w bajt.
+  Zbieznosc C (w punkcie (kappa T, Gamma T) najlepszym dla G wg max po torusach |d|, wszystkie 3 torusy): C1 STEPS x 2; C2 NRMAX 24,
+    MMAX 12.  Jesli najlepszych jest kilka (remis do 1e-5) -- ten z mniejszym kappa T, potem wiekszym Gamma T.
+  Miara: d = -(srednia kolowa remainder(slip + pi, 2 pi)) po ostatnich 20 % okresow, czyli SLIP = pi - d jak w 1017 (d > 0: poslizg
+    mniejszy od pi, L za duze o d / 2 pi).  Rozrzut = odchylenie standardowe tych wartosci.  ana1018.py (napisany przed wynikami).
+REGULA.
+ H1018k  K = archiwum 748 bajt w bajt.  Przewidywanie: TAK.
+ H1018g  (GLOWNA) Istnieje punkt siatki (kappa T, Gamma T), w ktorym |d| <= 1e-3 rad na wszystkich trzech torusach i rozrzut <= 1e-3.
+        Przewidywanie: niepewne; jesli podloga 748 (~0,01) skaluje sie z Gamma -- TAK przy Gamma T 0,01 i kappa T >= 300; jesli z
+        obcieciem modow lub kroku -- NIE.
+ H1018c  W punkcie wybranym jak wyzej: |d(C1) - d(G)| <= 3e-4 i |d(C2) - d(G)| <= 3e-4 na kazdym torusie (wynik nie jest artefaktem
+        kroku ani bazy).  Przewidywanie: TAK.
+ H1018r  (raport) d(kappa T) przy kazdym Gamma T i torusie; dopasowanie d = a / (kappa T) + b na kappa T >= 30; b wobec Gamma T.
+DECYZJA  g TAK i c TAK -> do autora: krok 2b (zrodlo pola propagujacego zasila zegar chi pola lokalnego zamiast wpisanego SLIP; ocena
+        wybrania torusa i blokady L lacznie) ma podstawe; podac wymagane (kappa T, Gamma T).
+        g TAK, c NIE -> wynik zalezny od numeryki; najpierw zbieznosc, bez kroku 2b.
+        g NIE -> przejecie fazy z pola pamieci w tej konstrukcji nie trafia w pi do 1e-3; rozdzielenie rol zamkniete; L = (l + 1/2) hbar
+        zostaje importem w postaci SLIP = pi (1017); watek L zamkniety (gate-then-move-on).
+LIMITS.  NR, 2D, beta 0,2 (potencjal modelowy jak 744), mody tylko zwiazane, czastka na torusie zadanym (eps 0 -- bez sprzezenia
+  zwrotnego, bez wyboru torusa: test samej dokladnosci poslizgu); A 1; tau T / 2; jeden ksztalt sprzezenia (sin).  Pomiar: brak
+  (wielkosc wewnetrzna); odniesienie -- pi scisle (Maslow, 743 / 748).
+UJAWNIENIE.  Drzewo 4248fffa.  Silnik produkcyjny nie jest dotykany.
+UZUPELNIENIE 1 (2026-12-12 09:00, po biegach; naglowek PREREG bez zmian).
+CZASY.  G + K: 46 biegow 07:58 - 08:38 (runs/all.sh, xargs -P 4), zaden FAIL; C (kappa T 10, Gamma T 0,01): 6 biegow 08:38 - 08:54
+  (runs/all.sh C 10 0.01).  ana1018.py -> out/ana1018_G.txt (przed C), out/ana1018.txt (po C; czesc G identyczna).
+ODSTEPSTWA.  Brak w kodzie i biegach.  Blad w preregu (ujawniony, werdykty bez zmian -- bramka na |d|): wzor d = -(srednia kolowa
+  remainder(slip + pi, 2 pi)) ma znak przeciwny do opisu slownego "d > 0: poslizg mniejszy od pi" i do konwencji 1017.  Ponizej
+  d1017 = -d(ana) = pi - |poslizg|, czyli L za duze o d1017 / 2 pi; linia "przeniesienie na L" w ana1018.txt ma przez to odwrocony znak.
+WERDYKTY.
+ H1018k  TAK -- K identyczny z archiwum 748 bajt w bajt.
+ H1018g  NIE (GLOWNA) -- zaden z 15 punktow (kappa T, Gamma T) nie daje |d| <= 1e-3 z rozrzutem <= 1e-3 na trzech torusach naraz;
+        najlepszy kappa T 10, Gamma T 0,01: max |d| 0,00397, rozrzut 0,00164 (torus (1, 1)).
+ H1018c  TAK -- w tym punkcie C1 (STEPS x 2) i C2 (NRMAX 24, MMAX 12) zmieniaja d o <= 2,5e-5.
+ H1018r  (raport) ponizej.
+RAPORT (d1017 = pi - |poslizg| [rad]; rozrzut w nawiasie).
+  Torusy n_r = 0, (0, 1) i (0, 2): przy kappa T 10 d1017 = +0,039 / +0,0118 / +0,0040 ((0, 1); Gamma T 0,1 / 0,03 / 0,01), czyli
+    d1017 = 3,9 Gamma T / kappa T (do 3 %); przy Gamma T 0,01 to samo prawo do kappa T 1000 ((0, 1): +0,00129 / +0,00040 / +0,00013 /
+    +0,00005 przy kappa T 30 / 100 / 300 / 1000).  Na (0, 2) przy duzym kappa podloga b ~ Gamma^2 (b = -0,029 / -0,0025 / -0,00027).
+    Ale rozrzut na (0, 1) rosnie z kappa: 0,0004 (kappa T 10 - 30) -> 0,002 - 0,024 (kappa T >= 100).
+  Torus n_r = 1, (1, 1): tylko przy kappa T 10 poslizg blisko -pi (d1017 +0,0164 / +0,0098 / +0,0039, rozrzut 0,0015 - 0,0016 przy
+    kazdym Gamma).  Przy kappa T >= 30 zrodlo zatrzaskuje sie gdzie indziej: poslizg -pi - 0,36 ... -0,40 rad (rozrzut 0,003 - 0,016
+    przy kappa T 30 - 100), a przy kappa T >= 300 brak zatrzasniecia (rozrzut 0,7 - 1,4 rad).
+  Przeniesienie na L (1017; jednakowe w kanalach Z, F = 0, F = 1, p-Ps, o-Ps): najlepszy punkt daje L za duze o +0,00063 / +0,00054
+    / +0,00062 hbar ((0, 1) / (0, 2) / (1, 1)) wobec blokady pola lokalnego ~2e-4 hbar; rozrzut (1, 1) 0,0016 rad = 2,6e-4 hbar.
+POST HOC (poza regula).
+  - Dwa wymagania sa sprzeczne w tej siatce: srednia na n_r = 0 chce duzego kappa / Gamma (d ~ Gamma / kappa), a torus z wezlem
+    radialnym (n_r = 1) gubi Maslowa juz przy kappa T 30 -- silne zrodlo sledzi faze pola chwilowo, takze przez wezel, gdzie faza
+    skacze o pi w nieokreslonym kierunku.  Okno moze istniec poza siatka (Gamma T <= 0,0025 przy kappa T 10 - 20), ale rozrzut (1, 1)
+    przy kappa T 10 (0,0016) nie maleje z Gamma.  Nie scigane (DECYZJA).
+  - Wynik zgodny z 758: to samo strojenie (kappa), ktore poprawia przejecie fazy, psuje odpornosc zrodla -- tu na torusie z wezlem.
+DECYZJA (wg preregu, g NIE).  Przejecie fazy z pola pamieci w tej konstrukcji nie trafia w pi do 1e-3 na wszystkich torusach;
+  rozdzielenie rol zamkniete bez kroku 2b.  L = (l + 1/2) hbar zostaje importem w postaci SLIP = pi (1017); watek L zamkniety.

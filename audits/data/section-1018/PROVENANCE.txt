@@ -1,0 +1,11 @@
+AUDYT 1018 -- PROVENANCE (KROK 2 DROGI L: DOKLADNOSC POSLIZGU MASLOWA PRZEJETEGO Z RETARDOWANEGO POLA PAMIECI)
+Drzewo bazowe: 4248fffa (audyt 1017).  Silnik produkcyjny nietkniety.
+Program: ../section-744/lock744.cpp bez zmian.  Kompilacja g++ -O3 -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000
+  na bieg).
+Biegi: runs/jobs1018.py -- etap G (46: K = 748 slip_k10_Jr0.5_L1.0, 100 okresow; G 45 = kappa T 10 / 30 / 100 / 300 / 1000 x Gamma T
+  0,1 / 0,03 / 0,01 x torusy (J_r, L) (0,5; 1) / (0,5; 2) / (1,5; 1), okresy 15 / Gamma T, STEPS max(2000, 20 kappa T), tau T / 2,
+  harmonia, eps 0) i etap C ("C 10 0.01": C1 STEPS x 2, C2 NRMAX 24 MMAX 12).  runs/all.sh -> out/runs1018.log, out/runsC1018.log;
+  wyniki w runs/runs1018.tar.xz (rozpakowanie: tar -C out -xJf runs/runs1018.tar.xz, potem ana1018.py).
+Bazy: ../section-748/out/slip/slip_k10_Jr0.5_L1.0.txt (K); ../section-1017 (przeniesienie d -> L).
+Pliki: prereg1018.txt (2026-12-12 07:58, UZUPELNIENIE 1 09:00), ana1018.py (napisany przed wynikami) -> out/ana1018_G.txt, out/ana1018.txt.
+Pomiary: brak (wielkosc wewnetrzna; odniesienie pi scisle).

@@ -14996,3 +14996,11 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
        poprawnie +(pi - SLIP) / 2 pi = +0,00621 (zgodnosc 0,2 %).  j: Ps |J - n| = tlo 953 (MAS 1) do 6 %; poslizg nie psuje J.
 1017d. DECYZJA.  Skok w punktach zwrotnych niepotrzebny; wystarcza calkowity poslizg pi na okres.  Krok 2 (poslizg z przejecia fazy
        pola propagujacego, 744) ma podstawe, ale wymaga dokladnosci ~1e-3 rad (744: 0,039).  Import L zostaje (SLIP = pi); silnik bez zmian.
+1018. Krok 2 drogi L: dokladnosc poslizgu Maslowa przejetego z retardowanego pola pamieci (data audits/data/section-1018/).
+1018a. WYNIK.  lock744 bez zmian; siatka kappa T 10 - 1000 x Gamma T 0,1 / 0,03 / 0,01 x torusy (0, 1), (0, 2), (1, 1).  Wg preregu:
+       k TAK (K = 748 bajtowo); g NIE GLOWNA (najlepszy kappa T 10 Gamma T 0,01: max |d| 0,0040 rad, rozrzut 0,0016); c TAK (<= 2,5e-5).
+1018b. RAPORT.  n_r = 0: d = 3,9 Gamma T / kappa T (do 5e-5); (1, 1): pi tylko przy kappa T 10, przy 30 - 100 poslizg -pi - 0,36 ... 0,40,
+       przy >= 300 brak zatrzasniecia.  L za duze o +6e-4 hbar w najlepszym punkcie (Z, F0, F1, pPs, oPs jednakowo).
+1018c. POST HOC.  Znak d w preregu odwrocony wobec opisu (bramka na |d|, bez wplywu).  Konflikt jak 758: duze kappa / Gamma pomaga
+       n_r = 0, psuje torus z wezlem.  Okno poza siatka (Gamma T <= 0,0025, kappa T 10 - 20) nie scigane.
+1018d. DECYZJA.  Rozdzielenie rol zamkniete bez kroku 2b; L = (l + 1/2) hbar zostaje importem SLIP = pi; watek L zamkniety.

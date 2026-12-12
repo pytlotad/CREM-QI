@@ -12676,6 +12676,22 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Precesja spinu z energią kinetyczną a pomiar momentu magnetycznego elektronu (audyt 1021)
+
+Gdyby postulat z poprzedniego audytu traktować dosłownie jako ruch spinu, spin elektronu obracałby się dodatkowo wokół
+kierunku jego prędkości z częstością mv²/ħ. Sprawdziliśmy to na najdokładniejszym pomiarze spinu elektronu: w pułapce
+Penninga (Hanneke, Fogwell, Gabrielse, PRL 100, 120801 (2008)) mierzy się, o ile szybciej spin obraca się w polu magnetycznym
+niż sam elektron po okręgu. Ta różnica to 0,00116 częstości obiegu, zmierzona z dokładnością 0,28 części na bilion.
+
+| | zmierzone | z dodatkową precesją |
+|---|---|---|
+| różnica częstości spinu i obiegu | 0,00116 × częstości obiegu | 1,0000007 × częstości obiegu |
+| g/2 | 1,001 159 652 180 73 (28) | ok. 2,0 |
+
+Odchyłka to 3,6 biliona niepewności pomiaru. Taka precesja byłaby też tysiące do milionów razy szybsza od rozszczepienia
+nadsubtelnego wodoru i pozytonium, więc zniszczyłaby stany F = 0 / F = 1 oraz podział na para- i ortopozytonium. Jako ruch
+spinu postulat jest wykluczony; w modelu może być najwyżej inną nazwą zegara fazy, który już mamy.
+
 #### Precesja spinu z energią kinetyczną jako źródło kwantowania? Nie (audyt 1020)
 
 Oceniliśmy pomysł spoza projektu: oś spinu cząstki miałaby obracać się z częstością mv²/ħ, a całka tej fazy po orbicie

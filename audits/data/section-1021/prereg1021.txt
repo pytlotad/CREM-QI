@@ -1,0 +1,49 @@
+AUDYT 1021 -- POSTULAT P3 JAKO FIZYCZNA PRECESJA SPINU WOBEC POMIARU g - 2 ELEKTRONU W PULAPCE PENNINGA (HANNEKE 2008).
+ANALITYCZNIE + RACHUNEK KONTROLNY (p1021.py); SILNIK I PROTOTYP BEZ ZMIAN.
+PREREG 2026-12-12 09:27 (przed rachunkiem).  Polecenie autora: "Zrobmy P3 jako precesja spinu wobec pomiaru.  Analityczne oszacowanie
+  przesuniecia omega_a w pulapce Penninga przy dodatkowej precesji mv^2/hbar wokol v^, z preregiem i bramka wobec Hanneke 2008."
+POMIAR.  D. Hanneke, S. Fogwell, G. Gabrielse, PRL 100, 120801 (2008), arXiv:0801.1134 -- streszczenie: g/2 = 1,001 159 652 180 73 (28)
+  [0,28 ppt] (sprawdzone w zrodle przed preregiem).  a_e = g/2 - 1 = 1,159 652 180 73e-3.  Pomiar: g/2 = 1 + nu_a / nu_c (z poprawkami
+  pulapki, tu pominietymi -- poprawki dotycza obu stron porownania jednakowo).
+JUZ PRZED PREREGIEM.  1020: P3 = zegar psi prototypu, nie daje kwantowania; rownanie (5) doslownie: ds/dt = (m v^2 / hbar) s x v^.
+  Szkic: elektron w polu B z^ -- predkosc i spin precesuja wokol z^ w tym samym kierunku z omega_c i omega_s = (g/2) omega_c.  W ukladzie
+  obracajacym sie z v^ (omega_c) pole efektywne spinu jest stale: Omega' = omega_a z^ + omega_P x'^, omega_P = m v^2 / hbar, wiec
+  zmierzona czestosc anomalii omega_a' = sqrt(omega_a^2 + omega_P^2), a os kwantowania spinu odchylona od z^ o atan(omega_P / omega_a).
+  Znak omega_P bez znaczenia (wchodzi kwadratem).
+METODA.  (1) p1021.py: calkowanie RK4 rownania ds/dt = (omega_s z^ + omega_P v^(t)) x s w ukladzie laboratoryjnym (omega_c = 1,
+  v^ = (cos t, sin t, 0), omega_s = 1 + a_e), porownanie z obrotem analitycznym w ukladzie wirujacym.  (2) delta(g/2) = (omega_a' -
+  omega_a) / omega_c dla stanu cyklotronowego n: m v^2 = 2 E_kin = (2n + 1) hbar omega_c, czyli omega_P = (2n + 1) omega_c (n = 0, 1 --
+  stany, w ktorych Hanneke 2008 mierzy; z tresci pracy, nie ze streszczenia).  (3) granica: najwieksze omega_P / omega_c zgodne z
+  bramka i odpowiadajaca mu energia kinetyczna w jednostkach hbar omega_c.  Ruch osiowy pominiety (skladowa v^ wzdluz z^ oscyluje z
+  omega_z, w pierwszym rzedzie usrednia sie; nie moze skasowac przesuniecia rzedu 1).
+REGULA.
+ H1021r  Rachunek kontrolny: rozwiazanie laboratoryjne = obrot analityczny w ukladzie wirujacym do 1e-9 (po 50 okresach cyklotronu, dla
+        omega_P / omega_c in {1e-4; 1e-2; 1; 3}).  Przewidywanie: TAK.
+ H1021g  (GLOWNA) P3 zgodne z pomiarem: |delta(g/2)| <= 3 x 0,28e-12 = 8,4e-13 w stanie n = 0.  Przewidywanie: NIE (delta ~ 1, o ~12
+        rzedow wielkosci ponad bramke).
+ H1021b  (raport) granica omega_P / omega_c i m v^2 / (hbar omega_c) z bramki (przyblizenie omega_P << omega_a: omega_P^2 / (2 omega_a)).
+ H1021m  (raport) kat osi kwantowania spinu od z^ przy n = 0; skladowa s_z nie jest zachowana (wykrywanie spinu przez s_z niemozliwe).
+ H1021h  (raport) to samo tempo w atomie (klasyczna srednia, wirial): wodor 1S (F = 0 / F = 1) i Ps 1S (p / o) wobec rozszczepienia
+        nadsubtelnego -- tylko rzad wielkosci.
+DECYZJA.  g NIE -> P3 jako fizyczna precesja spinu wykluczone pomiarem g - 2; w modelu P3 moze byc najwyzej nazwa zegara psi (1020);
+  watek P3 zamkniety.  g TAK -> do autora (P3 jako fizyka spinu nie wykluczone tym pomiarem).
+LIMITS.  NR; elektron punktowy w jednorodnym B, bez pola elektrostatycznego pulapki (ruch magnetronowy i osiowy pominiete); energia
+  cyklotronu z poziomu kwantowego (granica b niezalezna od tego wyboru); bez poprawek pulapki i QED (ta sama strona obu porownan).
+UJAWNIENIE.  Drzewo 55265f87.  Wartosc g/2 sprawdzona w streszczeniu arXiv przed preregiem.
+UZUPELNIENIE 1 (2026-12-12 09:31, po rachunku; naglowek PREREG bez zmian).
+CZASY.  p1021.py -> out/p1021.txt (13 s).
+ODSTEPSTWA.  Brak.  Liczby nadsubtelne w raporcie h (wodor 1 420,405751768 MHz, Ps 203,39 GHz) tylko do rzedu wielkosci; obie sa w
+  repozytorium z cytowaniem (Hellwig i in. 1970; Ritter i in. 1984).
+WERDYKTY.
+ H1021r  TAK -- rozwiazanie laboratoryjne = obrot w ukladzie wirujacym do 4,5e-10 (omega_P / omega_c 1e-4 / 1e-2 / 1 / 3).
+ H1021g  NIE (GLOWNA) -- n = 0: omega_a' / omega_c = 1,000000672 zamiast a_e = 1,159652e-3; delta(g/2) = 0,99884 = 1,2e12 x bramka
+        = 3,6e12 sigma; n = 1: 2,99884 (1,1e13 sigma).  Zmierzone g/2 = 1,001 159 652 180 73 (28) wyklucza P3 jako precesje spinu.
+ H1021b  (raport) zgodnosc z bramka wymaga omega_P / omega_c <= 4,4e-8, czyli m v^2 <= 4,4e-8 hbar omega_c -- energia kinetyczna
+        cyklotronu ponad 10^7 razy mniejsza niz w stanie podstawowym (hbar omega_c / 2).
+ H1021m  (raport) os kwantowania spinu odchylona od z^ o 89,93 stopnia; srednie s_z 1,3e-6 -- spin praktycznie poprzeczny do B,
+        wiec stany spinu "w gore / w dol" (wykrywane przez s_z) nie bylyby stacjonarne.
+ H1021h  (raport) atomy, klasyczna srednia: wodor 1S (F = 0 / F = 1) omega_P 4,1e16 rad/s = 4,6e6 x rozszczepienia nadsubtelnego;
+        Ps 1S (p-Ps / o-Ps) 1,0e16 rad/s = 8,1e3 x -- precesja P3 rozbilaby stany F i podzial p / o.
+POST HOC.  Brak.
+DECYZJA (wg preregu, g NIE).  P3 jako fizyczna precesja spinu wykluczone pomiarem g - 2 (o 12 rzedow wielkosci); w modelu P3 moze byc
+  najwyzej nazwa zegara psi (1020); watek P3 zamkniety.

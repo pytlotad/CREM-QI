@@ -1,0 +1,17 @@
+=== H1021r: lab RK4 vs analytic rotation in the rotating frame (50 cyclotron periods) ===
+  omega_P/omega_c 0.0001: max |s_lab - s_analytic| 3.64e-12
+  omega_P/omega_c 0.01  : max |s_lab - s_analytic| 4.50e-10
+  omega_P/omega_c 1     : max |s_lab - s_analytic| 8.68e-11
+  omega_P/omega_c 3     : max |s_lab - s_analytic| 6.28e-11
+H1021r: TAK
+=== H1021g (GLOWNA): delta(g/2) = (sqrt(a^2 + wP^2) - a) / 1, wP = (2n + 1) omega_c ===
+  n 0: omega_P/omega_c 1, omega_a'/omega_c 1.000000672 (pomiar a_e 1.159652180730e-03), delta(g/2) 0.998841020 = 1.19e+12 x bramka, 3.57e+12 sigma
+  n 1: omega_P/omega_c 3, omega_a'/omega_c 3.000000224 (pomiar a_e 1.159652180730e-03), delta(g/2) 2.998840572 = 3.57e+12 x bramka, 1.07e+13 sigma
+H1021g (GLOWNA): NIE
+=== H1021b (raport): granica z bramki 8,4e-13 ===
+  omega_P/omega_c <= 4.414e-08  ->  m v^2 <= 4.414e-08 hbar omega_c  (E_kin <= 2.207e-08 hbar omega_c; stan podstawowy 0,5)
+=== H1021m (raport): kat osi kwantowania spinu od z, n = 0 ===
+  atan(omega_P / omega_a) = 89.9336 deg; <s_z> po usrednieniu po precesji = cos^2 kata = 1.345e-06
+=== H1021h (raport): atomy, klasyczna srednia <m v^2> z wirialu ===
+  wodor 1S (F = 0 / F = 1), elektron: omega_P = 4.13e+16 rad/s, rozszczepienie nadsubtelne 2 pi nu = 8.92e+09 rad/s, stosunek 4.6e+06
+  Ps 1S (p-Ps / o-Ps), kazda czastka: omega_P = 1.03e+16 rad/s, rozszczepienie nadsubtelne 2 pi nu = 1.28e+12 rad/s, stosunek 8.1e+03

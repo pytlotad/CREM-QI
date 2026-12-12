@@ -1,0 +1,33 @@
+AUDYT 1023 -- BARIERA COMPTONA r* W SEKCJI 10: DLACZEGO (DRGANIE DIRACA 713 / 718) I CO WYKLUCZA POMIAR (GEOMETRIA BECKA = G2 713).
+DOKUMENTACJA; BEZ BIEGOW, BEZ ZMIANY KODU; SILNIK NIETKNIETY.
+PREREG 2026-12-12 09:44 (przed wpisem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z odpowiedzi o fragmencie Becka).
+ZRODLO OCENIANE.  J. L. Beck, "Free Electron Paths from Dirac's Wave Equation Elucidating Zitterbewegung and Spin", arXiv:2506.20857 (v3,
+  2026-01-19; naglowek: Foundations of Physics), sek. 2.1 (x = y + z: srodek spinowy y, ruch "zitter (spin)" z) i sek. 2.4 ("The zitter
+  (spin) motion ... cannot be observed directly because, moving at the speed of light, it is much too fast, and so the spatial location
+  x(tau) of the electron cannot be known more accurately than a position vector error of magnitude of the zitter motion radius
+  r0 = hbar/(2mc)"); sek. 2.3: ruch po okregu, r0 = c / omega0.  Praca bazowa: J. L. Beck, Found. Phys. 53:57 (2023).  Tekst odczytany
+  w zrodle (arXiv HTML) przed preregiem; we wklejonym fragmencie cytat przypisano sek. 2.1 -- w zrodle sek. 2.4.
+JUZ PRZED PREREGIEM.  713: G2 = petla o promieniu r* (promien zitterbewegung Huanga 1952 przy g = 2) daje <delta^2> = r*^2 = 1/3 Darwina;
+  w odczycie gestosci 2S1/2 - 2P1/2 = -14 584,93 MHz wobec +1 057,845 MHz (Lundeen, Pipkin 1981) -- H713c TAK (wykluczona);
+  G3 izotropowe 3D (amplituda hbar/2mc na os) odtwarza Darwina (reszta -137,66 MHz).  718: G3 wpisane jako uzasadnienie importu 17 / 21.
+  681: zatrzymanie zapadania = pointParticleBoundaryOf(pair).  physical_constants.hpp: r* = g hbar / (4 m c) = 193,30 fm.
+PYTANIA.
+ Q1  Czy r0 Becka = r* modelu?  (rachunek: r* / r0 = g/2.)
+ Q2  Dlaczego bariera (sekcja 10): odsylacz do 713 / 718 i zakres pary (681).
+ Q3  Geometria Becka (plaski okrag z predkoscia c) = G2 713: wynik wobec pomiaru, per kanal (wodor F = 0 / F = 1, p-Ps / o-Ps).
+DECYZJA.  Brak decyzji modelowej: punkt "Bariera Comptona" w sekcji 10 Model.md uzupelniony; Artykul.md par. 6 pkt 1; README; log.
+LIMITS.  Tylko istniejace zapisy (713, 718, 681, kod); zadnych nowych liczb poza r0 = hbar/(2 m c) z CODATA w kodzie.
+UJAWNIENIE.  Drzewo 79311c09.
+UZUPELNIENIE 1 (2026-12-12 09:46, po zestawieniu).
+CZASY.  Bez biegow.  ODSTEPSTWA.  Brak.
+WYNIKI.
+ Q1  r0 = hbar/(2 m c) = 193,08 fm; r* = (g/2) r0 = 193,30 fm (g/2 = 1,00116) -- ta sama skala, wzor rozni sie czynnikiem g/2;
+     r0 Becka = promien zitterbewegung Huanga 1952 (713, G2 przy g = 2).
+ Q2  Dlaczego: ladunek rozmyty szybkim ruchem o <delta^2> daje kontakt (1/6) <delta^2> lap V (713); izotropowe drganie Diraca o amplitudzie
+     hbar/2mc na os (<delta^2> = 3/4 lambda_C^2) daje Darwina i jest uzasadnieniem importu 17 / 21 (718); ponizej tej skali polozenie
+     punktowe i elektrodynamika punktowa traca sens -- dlatego przebieg sie konczy.  Od 681 skala zatrzymania jest wlasna dla pary.
+ Q3  Plaski okrag Becka = G2 713: 1/3 Darwina, 2S1/2 - 2P1/2 = -14 584,93 MHz wobec +1 057,845 MHz (Lundeen, Pipkin 1981) -- wykluczony;
+     rozmycie niezalezne od spinu: wodor F = 0 = F = 1, p-Ps = o-Ps (713).  Beck daje skale i interpretacje bariery, nie liczbe; jedyna
+     liczbowa konsekwencja (Darwin) rozstrzyga na korzysc izotropowego drgania 3D.
+POST HOC.  Brak.
+DECYZJA.  Wpis do sekcji 10 Model.md, par. 6 Artykul.md, README, log; kod bez zmian.

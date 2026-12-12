@@ -12676,6 +12676,16 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Dlaczego przebieg kończy się na barierze Comptona (audyt 1023)
+
+Model kończy przebieg, gdy cząstki zbliżą się na około 193 fm. Dotąd w opisie granic było to tylko zadeklarowane. Fragment
+pracy J. L. Becka (arXiv:2506.20857) zwrócił uwagę, że tę długość da się uzasadnić: elektron wykonuje bardzo szybki drobny
+ruch, więc jego położenia nie da się określić dokładniej niż na tę odległość. Model miał to już policzone (audyty 713 i 718):
+rozmycie ładunku takim ruchem daje człon Darwina w poziomach wodoru, ale tylko wtedy, gdy ruch jest izotropowy w trzech
+wymiarach. Płaski okrąg, który proponuje Beck, daje jedną trzecią tego członu i przesuwa 2S względem 2P o −14 585 MHz,
+podczas gdy pomiar daje +1 058 MHz. Opis granic modelu ma teraz to wyjaśnienie, a geometria płaskiego okręgu jest zapisana
+jako wykluczona pomiarem.
+
 #### Faza z energii kinetycznej na torze fali modelu: połówka bierze się z Langera (audyt 1022)
 
 Autor zaproponował konkretny test: policzyć fazę ∫mv²dt/ħ na tym samym torze, którego model używa do fal stanów (funkcja

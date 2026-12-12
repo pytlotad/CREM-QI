@@ -6600,7 +6600,7 @@ inline int runMaxwellSelfTest(
         agreementTableValues.push_back({"H 2P3/2 - 2P1/2 [MHz]",
             (fineCount[0]>0&&fineCount[1]>0)
                 ?(fineSum[1]/fineCount[1]-fineSum[0]/fineCount[0])*MHz
-                :std::numeric_limits<double>::quiet_NaN(),10969.070,0.0005});   // 810: exact Sommerfeld (was 10968.705)
+                :std::numeric_limits<double>::quiet_NaN(),10969.059,0.0005});   // 1027: exact j of alpha(Z alpha)^6 (was 10969.070; 810: 10968.705)
         // 2P1/2: basins (j = 1/2, F = 0) and (j = 1/2, F = 1)
         std::mt19937_64 hyperfineStream(520u);
         std::uniform_real_distribution<double> unit(0.0,1.0);

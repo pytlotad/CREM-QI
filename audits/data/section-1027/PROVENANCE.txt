@@ -1,0 +1,9 @@
+AUDYT 1027 -- PROVENANCE (SCISLE j CZLONOW alpha (Z alpha)^6 IMPORTU #25, WODOR; ZMIANA DOMYSLNA; CREM_H_LAMB6_J_AVG=1 PRZYWRACA 1013)
+Kod: drzewo 821919c2 + modules/crem_collapse.hpp (hydrogenQedAlpha6 z argumentem 2j, hydrogenAlpha6JSplit, wywolanie w
+  sommerfeldLevelFineStructureEnergy i galezi 763) + modules/maxwell_validation.hpp (wiersz [W] H 2P3/2 - 2P1/2 10969.070 -> 10969.059).
+Prereg prereg1027.txt (2026-12-12 10:01; UZUPELNIENIE 1 12:08).
+Sonda: p1027.cpp (= p1013) -> runs/probe.sh -> out/p1027_before.txt (821919c2), out/p1027_after.txt, out/p1027_avg.txt
+  (CREM_H_LAMB6_J_AVG=1); ana1027.py -> out/ana1027.txt.
+Regresja: runs/reg.sh (old = git archive 821919c2, new, new_off z CREM_H_LAMB6_J_AVG=1; biegi 1, 2, L2, 5Ps, 5H, 6) ->
+  out/regression1027.txt, out/validation.txt (przed przeliczeniem [W]); runs/val.sh -> out/validation_after.txt (PASS 25/25).
+  Surowe out/err: runs/runs1027.tar.xz (bez distributions/).  out/reg1027.log -- znacznik konca.

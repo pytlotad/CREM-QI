@@ -322,14 +322,14 @@ a dla temp E1 wodoru od dokładnego QM.
 | rozgałęzienie $3p\to2s$ / $4p\to2s$ | $0{,}139\pm0{,}019$ / $0{,}097\pm0{,}024$ (silnik) | QM 0,118 / 0,119 | zgodne [614] |
 | rozgałęzienie w $J$ przy E1 ($j'$) | $=6j$ do $10^{-3}$ | QM | dokładne dla spinu ½ [610] |
 | rozgałęzienie $F'$ przy $2p\to1s$ wodoru | 0/8, 5/19, 8/16, 0/21 (losowanie z wagą 6j [740], etykieta z księgi [741]) | QM 0, 1/3, 2/3, 0 | −0,65σ, −1,41σ; waga jest importem |
-| $2P_{3/2}-2P_{1/2}$ | 10 968,705 MHz | 10 969,045(15) MHz [HP94, LP81] | $+0{,}34$ MHz = Lamb $P$ i odrzut |
-| $2S_{1/2}-2P_{1/2}$ (Lamb) | 1057,851 MHz (import [721], [1013]) | 1057,8298(32) MHz [B19] | $+0{,}021$ MHz (+0,09 neV; przed [1013] $+0{,}46$); w ⅓ średnia po $j$ |
+| $2P_{3/2}-2P_{1/2}$ | 10 969,059 MHz [810, 1027] | 10 969,045(15) MHz [HP94, LP81] | $+0{,}014$ MHz ($+0{,}96\sigma$; przed [810] $+0{,}34$) |
+| $2S_{1/2}-2P_{1/2}$ (Lamb) | 1057,844 MHz (import [721], [1013], ścisłe $j$ [1027]) | 1057,8298(32) MHz [B19] | $+0{,}0145$ MHz (+0,06 neV, $+4{,}5\sigma$; przed [1027] $+0{,}021$, przed [1013] $+0{,}46$) |
 | 1S–2S (środek ciężkości) | reszta $-0{,}004$ MHz (import [721], [1013], stałe [724]) | 2 466 061 413,187 MHz [P11] | $1{,}6\cdot10^{-12}$ (przed [1013] $-3{,}15$ MHz bez $\alpha(Z\alpha)^6$; przed [724] $+3{,}94$, w tym $+7{,}9$ ze stałych) |
 | HFS $2P_{1/2}$ | 59,169 MHz | 59,22(14) MHz [LJP75] | $0{,}37\sigma$ |
 | HFS 1s | 1,420485 GHz | 1,420406 GHz [H70] | $+5{,}6\cdot10^{-5}$ |
 | $g_J/g_s-1$, H 1s | $-17{,}70\cdot10^{-6}$ | $-17{,}709(13)\cdot10^{-6}$ [TR77] | w niepewności |
 
-Zestawienie wszystkich linii z niepewnością pomiaru (18 pomiarów; bez linii wodoru mierzonych lepiej niż 1 kHz) daje $\chi^2=109{,}8$, w tym pozytonium 53,0 / 11 (p-Ps 0,5 / 1, o-Ps 24,6 / 7, HFS 27,2 / 2) i wodór 56,9 / 7; trzy największe odchylenia to Lamb wodoru $+6{,}7\sigma$ ($+4{,}5\sigma$ ze ścisłym $j$ w 2P), HFS Ps $+5{,}2\sigma$ wobec Rittera i in. (PRA 30, 1331 (1984)) przy $-0{,}6\sigma$ wobec [I14] i $\nu_0$ $-4{,}3\sigma$ wobec [G20] [1026].
+Zestawienie wszystkich linii z niepewnością pomiaru (18 pomiarów; bez linii wodoru mierzonych lepiej niż 1 kHz) daje $\chi^2=109{,}8$, w tym pozytonium 53,0 / 11 (p-Ps 0,5 / 1, o-Ps 24,6 / 7, HFS 27,2 / 2) i wodór 56,9 / 7; trzy największe odchylenia to Lamb wodoru $+6{,}7\sigma$ ($+4{,}5\sigma$ ze ścisłym $j$ w 2P), HFS Ps $+5{,}2\sigma$ wobec Rittera i in. (PRA 30, 1331 (1984)) przy $-0{,}6\sigma$ wobec [I14] i $\nu_0$ $-4{,}3\sigma$ wobec [G20] [1026]. Po rozdzieleniu członów $\alpha(Z\alpha)^6$ na $2P_{1/2}$ i $2P_{3/2}$ [1027] Lamb spada do $+4{,}5\sigma$, a $\chi^2$ do 82,9.
 
 ![Rys. 1. Kaskada E1 wodoru i płaszczyzna działań](rysunki/rys1_kaskada.svg)
 

@@ -1,0 +1,78 @@
+PREREG 1027 -- scisle j czlonow alpha (Z alpha)^6 importu #25 (wodor), zmiana domyslna
+Zapisano: 2026-12-12 10:01 CET (przed zmiana kodu i przed biegami)
+Polecenie autora: "Zrobmy 1" (kandydat 1 z 1026: Lamb wodoru, krok 1 -- scisle
+j w imporcie alpha (Z alpha)^6; zmiana domyslna z regresja).
+
+JUZ PRZED PREREGIEM
+- 1013 dodal hydrogenQedAlpha6 (modules/crem_collapse.hpp) z wartosciami
+  per j (G_SE, G_VP, B60, A61 przy l = 1; G_SE przy l = 2), ale silnik
+  bierze srednia (2j + 1) po j, bo hydrogenLambShift(a, L) nie zna j.
+- ana1013 wydrukowal: 2P1/2 minus srednia +0,006937 MHz; 2P1/2 - 2P3/2
+  nowych czlonow +0,010405 MHz.
+- 1026: z tym rozszczepieniem post hoc Lamb +0,0214 -> +0,0145 MHz
+  (+6,69 -> +4,52 sigma Bezginov 2019), 2P3/2 - 2S1/2 +0,0186 -> +0,0151
+  (+1,26 sigma Hagley-Pipkin), 2P3/2 - 2P1/2 10 969,0698 -> 10 969,0594
+  (+0,96 sigma); chi^2 glowne 109,82 -> 82,90 / 18.
+
+ZMIANA (jedna)
+- hydrogenQedAlpha6 dostaje argument j (2j); bez niego = srednia jak w 1013.
+- sommerfeldLevelFineStructureEnergy (i galaz opt-in 763) dodaje dla
+  pary nie czastka-antyczastka przy l >= 1 roznice
+  mc^2 [alpha6(n, l, j) - alpha6(n, l, srednia)] z j = k - 1/2, k z reguly
+  Q (ta sama k co w czlonie Sommerfelda); poza skalowaniem lambda.
+- Przelacznik CREM_H_LAMB6_J_AVG=1 przywraca stan 1013 bajt w bajt.
+- Stany S, Ps, muonium bez zmian (Ps: positroniumLambShift nietkniety;
+  hydrogenLambShift zwraca 0 poza wodorem).
+
+PYTANIA (hipotezy z progami)
+H1027a (zgodnosc z rachunkiem offline): sonda p1027 (= p1013) po zmianie:
+  F_2P1/2 - F_2P1/2(przed) = +0,006937 MHz i F_2P3/2 - przed = -0,003468
+  MHz, kazda do 1e-5 MHz; stany S (n = 1..4) bez zmian do 1e-9 MHz.
+H1027b (wylacznik): CREM_H_LAMB6_J_AVG=1 = stan sprzed (drzewo 821919c2)
+  bajt w bajt w 6 biegach regresji (1, 2, L2, 5Ps, 5H, 6).
+H1027c (zasieg): biegi Ps (1, 2, L2, 5Ps, 6) nowe = stare bajt w bajt;
+  5H moze sie roznic.
+H1027g (GLOWNA, pomiar): Lamb 2S1/2 - 2P1/2 silnika wobec Bezginov 2019
+  1057,8298(32) MHz: |z| < 5 (przed 6,69); 2P3/2 - 2S1/2 wobec Hagley,
+  Pipkin 1994 9911,200(12) |z| < 2; 2P3/2 - 2P1/2 wobec 10 969,045(15)
+  |z| < 2.
+H1027v: walidacja PASS po przeliczeniu wierszy [W] (2P3/2 - 2P1/2; linie
+  2p -> 1s, jesli sie ruszaja) -- przeliczenie tylko o wartosci sondy.
+
+DECYZJA
+- H1027a, b, c, v TAK i H1027g TAK -> zmiana domyslna zostaje; Lamb krok 2
+  (rozklad 2S i 2P1/2 czlon po czlonie wobec teorii) jako kandydat.
+- H1027a lub b NIE -> blad implementacji, naprawic przed commitem.
+- H1027g NIE przy a TAK -> zmiana zostaje (jest scislejsza), cel bez zmian.
+
+LIMITS
+- Regresja 6 biegow jak 1013; ulimit -v 4000000; LC_ALL=C; bez distributions/.
+- Wodor F = 0 / F = 1: rozszczepienie j nowych czlonow nie zalezy od F
+  (obie skladowe tak samo) -- raport podaje to wprost.
+
+UJAWNIENIE
+- Wartosc oczekiwana H1027a i liczby H1027g sa znane z 1026 (post hoc);
+  test sprawdza implementacje, nie odkrywa liczby.
+
+UZUPELNIENIE 1 (2026-12-12 12:08, po biegach; mtime pliku zostawiony na
+chwili preregu)
+CZASY: zmiana kodu i sonda 10:01-10:10; regresja (runs/reg.sh, 18 biegow)
+  ok. 10:12-11:55; walidacja po przeliczeniu wiersza [W] 12:00-12:08.
+ODSTEPSTWA: brak w regule. Sonda kompilowana z flagami ROOT (pierwsza
+  proba bez nich nie skompilowala sie; bez wplywu na liczby).
+WERDYKTY (wg litery):
+  H1027a TAK: 2P1/2 +0,006936 MHz (cel +0,006937, roznica 1e-6 =
+    rozdzielczosc wydruku), 2P3/2 -0,003468; stany S n = 1..4 dokladnie 0.
+  H1027b TAK: CREM_H_LAMB6_J_AVG=1 = 821919c2 bajt w bajt w 6 biegach
+    (oraz sonda p1027_avg = p1027_before).
+  H1027c TAK: biegi Ps bez zmian; 5H rowniez bajt w bajt.
+  H1027g TAK: Lamb +0,0214 -> +0,0145 MHz, z +6,69 -> +4,53 (< 5);
+    2P3/2 - 2S1/2 z +1,26; 2P3/2 - 2P1/2 10 969,0594 MHz, z +0,96.
+  H1027v TAK: przed przeliczeniem FAIL tylko na wierszu 2P3/2 - 2P1/2
+    (10 969,070, odchylenie -0,0106); po przeliczeniu na 10 969,059 PASS
+    25/25; linie 2p -> 1s bez zmian w drukowanej dokladnosci.
+RAPORT: rozszczepienie j nowych czlonow tez w 3P (+0,002499 / -0,001250),
+  3D (-0,000023 / +0,000016), 4P, 4D. F = 0 / F = 1 jednakowo.
+POST HOC: brak.
+DECYZJA: zmiana domyslna zostaje; Lamb krok 2 (rozklad 2S i 2P1/2 czlon po
+  czlonie wobec teorii) jako kandydat.

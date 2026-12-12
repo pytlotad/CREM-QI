@@ -12676,6 +12676,15 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Przesunięcie Lamba: poprawka rozdzielona na dwa stany 2P (audyt 1027)
+
+Najmniejsze poprawki QED wodoru dodane w audycie 1013 mają w stanach 2P inną wartość dla j = 1/2 i j = 3/2, ale silnik brał
+ich średnią, bo funkcja licząca tę poprawkę nie wiedziała, w którym z dwóch stanów jest elektron. Teraz dostaje j z tej samej
+reguły, która już wybiera stan w członie Sommerfelda. Stan 2P₁/₂ podnosi się o 6,9 kHz, 2P₃/₂ obniża o 3,5 kHz, a stany S, pozytonium
+i wszystkie biegi regresji zostają bez zmian. Przesunięcie Lamba spada z 21 do 14,5 kHz ponad pomiar (z 6,7 do 4,5 niepewności
+pomiaru), a struktura subtelna 2P₃/₂ − 2P₁/₂ wynosi 10 969,059 MHz, w niepewności pomiaru. Obie składowe nadsubtelne (F = 0 i F = 1)
+przesuwają się tak samo. Pozostałe 14,5 kHz to następny cel; przełącznik `CREM_H_LAMB6_J_AVG=1` przywraca stan sprzed zmiany.
+
 #### Jedno zestawienie: silnik wobec wszystkich pomiarów (audyt 1026)
 
 Po dwóch ostatnich importach poprawek QED (1013 dla wodoru, 1014 dla pozytonium) zebraliśmy w jednej tabeli wszystkie linie,

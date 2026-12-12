@@ -1,0 +1,33 @@
+Audyt 1027 -- scisle j czlonow alpha (Z alpha)^6 (wodor)
+zmiana poziomow (po - przed), MHz:
+  F_1S     +0.000000 MHz = +0.000e+00 ueV
+  U_1S_F1  +0.000000 MHz = +0.000e+00 ueV
+  F_2S     +0.000000 MHz = +0.000e+00 ueV
+  U_2S_F1  +0.000000 MHz = +0.000e+00 ueV
+  F_2P1/2  +0.006936 MHz = +2.868e-05 ueV
+  F_2P3/2  -0.003468 MHz = -1.434e-05 ueV
+  F_3S     +0.000000 MHz = +0.000e+00 ueV
+  U_3S_F1  +0.000000 MHz = +0.000e+00 ueV
+  F_3P1/2  +0.002499 MHz = +1.034e-05 ueV
+  F_3P3/2  -0.001250 MHz = -5.170e-06 ueV
+  F_3D3/2  -0.000023 MHz = -9.512e-08 ueV
+  F_3D5/2  +0.000016 MHz = +6.617e-08 ueV
+  F_4S     +0.000000 MHz = +0.000e+00 ueV
+  U_4S_F1  +0.000000 MHz = +0.000e+00 ueV
+  F_4P1/2  +0.001108 MHz = +4.582e-06 ueV
+  F_4P3/2  -0.000554 MHz = -2.291e-06 ueV
+  F_4D3/2  -0.000010 MHz = -4.136e-08 ueV
+  F_4D5/2  +0.000006 MHz = +2.481e-08 ueV
+  F_4F5/2  +0.000000 MHz = +0.000e+00 ueV
+  F_4F7/2  +0.000000 MHz = +0.000e+00 ueV
+H1027a: 2P1/2 +0.006936 (cel +0,006937), 2P3/2 -0.003468 (cel -0,003468), max |dS| 0.0e+00 -> TAK
+przelacznik CREM_H_LAMB6_J_AVG=1 = przed (sonda): TAK
+
+Lamb 2S1/2 - 2P1/2: silnik 1057.8443 MHz = 283.3994 mm = 4.374892 ueV
+   przed 1057.8512 -> po 1057.8443 MHz; wobec 1057.8298(0.0032) [Bezginov et al., Science 365, 1007 (2019)]: +0.0214 -> +0.0145 MHz (+0.00006 ueV), z +6.69 -> +4.53 (prog |z| < 5)
+2P3/2 - 2S1/2: silnik 9911.2151 MHz = 30.2478 mm = 40.989492 ueV
+   przed 9911.2186 -> po 9911.2151 MHz; wobec 9911.2000(0.012) [Hagley, Pipkin, PRL 72, 1172 (1994)]: +0.0186 -> +0.0151 MHz (+0.00006 ueV), z +1.55 -> +1.26 (prog |z| < 2)
+2P3/2 - 2P1/2: silnik 10969.0594 MHz = 27.3307 mm = 45.364385 ueV
+   przed 10969.0698 -> po 10969.0594 MHz; wobec 10969.0450(0.015) [Hagley, Pipkin 1994; Lundeen, Pipkin, PRL 46, 232 (1981)]: +0.0248 -> +0.0144 MHz (+0.00006 ueV), z +1.65 -> +0.96 (prog |z| < 2)
+H1027g: TAK
+F = 0 / F = 1: rozszczepienie j nowych czlonow nie zalezy od F -- obie skladowe przesuniete tak samo (energia poziomu, nie kontakt).

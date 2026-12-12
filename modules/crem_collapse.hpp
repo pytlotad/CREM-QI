@@ -1251,9 +1251,10 @@ inline double positroniumLambShift(double semiMajorAxis,
 // two loops (a/pi)^2 a^4/n^3 x^3 [B50 a + a^2 (B63 Lr^3 + B62 Lr^2 + B61 Lr + B60)];  three loops (a/pi)^3 a^4/n^3 x^3 C40 (S);
 // recoil (m_e/m_p) a^6/n^3 [D60 + D72 a Lr^2];  nuclear size beyond leading order (C_eta, C_theta; P1/2), E_NSE, E_NVP, nuclear
 // self-energy, muonic + hadronic VP, proton polarizability.  Tables at n = 1, 2, 3, 4, 6, 8 (S), 2, 4 (P), D at 4, 6, 8, 12:
-// linear in n between them, end values beyond.  l >= 1: (2j + 1)-weighted j average (the import knows no j; the left-out j split of
-// 2P is +0.0104 MHz).  Offline check: audits/data/section-1013/ana1013.py.
-inline double hydrogenQedAlpha6(int n,int l,double lnk0,double x,double r,double Lr) {
+// linear in n between them, end values beyond.  l >= 1: j2 = 0 -> (2j + 1)-weighted j average (hydrogenLambShift knows no j);
+// j2 = 2j -> that j (audit 1027: the split is added by sommerfeldLevelFineStructureEnergy at rule Q's k = j + 1/2; 2P1/2 +0.006937,
+// 2P3/2 -0.003468 MHz from the average; CREM_H_LAMB6_J_AVG=1 restores 1013).  Offline check: audits/data/section-1013/ana1013.py.
+inline double hydrogenQedAlpha6(int n,int l,double lnk0,double x,double r,double Lr,int jTwice=0) {
     static const bool off=std::getenv("CREM_NO_H_LAMB6")!=nullptr;
     if(off) return 0.0;
     const double a=fineStructureConstant, x3=x*x*x, n3=static_cast<double>(n)*n*n, d=l==0?1.0:0.0;
@@ -1322,7 +1323,27 @@ inline double hydrogenQedAlpha6(int n,int l,double lnk0,double x,double r,double
         return se+vp+two+three+rec+ns+sen+muvp+pol;
     };
     if(l==0) return one(1);
+    if(jTwice==2*l-1||jTwice==2*l+1) return one(jTwice);
     return (2.0*l*one(2*l-1)+(2.0*l+2.0)*one(2*l+1))/(4.0*l+2.0);
+}
+// j split of the alpha (Z alpha)^6 terms (audit 1027): mc^2 [alpha6(j) - alpha6(j average)] for hydrogen at l >= 1, k = j + 1/2
+// in hbar from rule Q; zero for S states, other pairs, and with CREM_H_LAMB6_J_AVG=1 (state of 1013).
+inline double hydrogenAlpha6JSplit(double semiMajorAxis,int l,double kHbar) {
+    static const bool avg=std::getenv("CREM_H_LAMB6_J_AVG")!=nullptr||std::getenv("CREM_NO_H_LAMB")!=nullptr;
+    if(avg||l<1||!qedHigherOrder()||particleAntiparticlePair()||!(semiMajorAxis>0.0)) return 0.0;
+    const double me=std::min(firstMass,secondMass), mp=std::max(firstMass,secondMass);
+    if(std::abs(me-electronMass)>1.0e-6*electronMass
+       ||std::abs(mp-1.67262192595e-27)>1.0e-6*mp) return 0.0;
+    const int n=std::max(1,static_cast<int>(std::lround(
+        std::sqrt(semiMajorAxis/pairBohrRadius(activePair)))));
+    if(l>n-1) return 0.0;
+    const int k=static_cast<int>(std::lround(kHbar/hbar));
+    if(k!=l&&k!=l+1) return 0.0;
+    const int nt=std::min(n,betheLogarithmMaxN);
+    const double lnk0=betheLogarithmTable[betheLogarithmIndex(nt,std::min(l,nt-1))];
+    const double a=fineStructureConstant;
+    const double mr=me*mp/(me+mp), x=mr/me, r=me/mp, Lr=std::log(1.0/(x*a*a));
+    return electronMass*c*c*(hydrogenQedAlpha6(n,l,lnk0,x,r,Lr,2*k-1)-hydrogenQedAlpha6(n,l,lnk0,x,r,Lr));
 }
 inline double hydrogenLambShift(double semiMajorAxis,
                                 double orbitalAngularMomentum) {
@@ -1476,11 +1497,13 @@ inline double sommerfeldLevelFineStructureEnergy(double semiMajorAxis,
     // would otherwise read the l + 1 Bethe logarithm).
     if(lsFromPrecessionEnabled()) {   // audit 763: j-dependent part from the spin precession
         double e=0.0;
-        if(precessionSpinOrbitEnergy(semiMajorAxis,l,k,e)) return langer+e;
+        if(precessionSpinOrbitEnergy(semiMajorAxis,l,k,e))
+            return langer+e+hydrogenAlpha6JSplit(semiMajorAxis,l,k);   // audit 1027
     }
     const double lamb=hydrogenLambShift(semiMajorAxis,(l+0.5)*hbar);
     return langer+lambda*(levelFineStructureEnergy(semiMajorAxis,k)
-        -hydrogenLambShift(semiMajorAxis,k)-(langer-lamb));
+        -hydrogenLambShift(semiMajorAxis,k)-(langer-lamb))
+        +hydrogenAlpha6JSplit(semiMajorAxis,l,k);   // audit 1027
 }
 // LEVEL ENERGY FROM THE TRANSPORT (audit 657; opt-in CREM_PS_TRANSPORT_LEVEL=1).
 // The Ps spin rule's rates are the gradient of F_tr (positroniumTransportEnergy),

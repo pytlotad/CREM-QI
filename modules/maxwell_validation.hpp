@@ -6600,7 +6600,7 @@ inline int runMaxwellSelfTest(
         agreementTableValues.push_back({"H 2P3/2 - 2P1/2 [MHz]",
             (fineCount[0]>0&&fineCount[1]>0)
                 ?(fineSum[1]/fineCount[1]-fineSum[0]/fineCount[0])*MHz
-                :std::numeric_limits<double>::quiet_NaN(),10969.046,0.0005});   // 1029: anomalous part with (m_r/m)^2 (was 10969.059; 1027: 10969.070; 810: 10968.705)
+                :std::numeric_limits<double>::quiet_NaN(),10969.045,0.0005});   // 1030: anomalous part at leading order (was 10969.046; 1029: 10969.059; 1027: 10969.070; 810: 10968.705)
         // 2P1/2: basins (j = 1/2, F = 0) and (j = 1/2, F = 1)
         std::mt19937_64 hyperfineStream(520u);
         std::uniform_real_distribution<double> unit(0.0,1.0);

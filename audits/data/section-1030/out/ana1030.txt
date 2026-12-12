@@ -1,0 +1,34 @@
+Audyt 1030 -- czesc anomalna Sommerfelda tylko w rzedzie wiodacym (wodor)
+zmiana poziomow (po - przed), MHz:
+  F_1S     +0.000000 MHz = +0.000e+00 ueV
+  U_1S_F1  +0.000000 MHz = +0.000e+00 ueV
+  F_2S     +0.000000 MHz = +0.000e+00 ueV
+  U_2S_F1  +0.000000 MHz = +0.000e+00 ueV
+  F_2P1/2  +0.000701 MHz = +2.899e-06 ueV
+  F_2P3/2  -0.000144 MHz = -5.955e-07 ueV
+  F_3S     +0.000000 MHz = +0.000e+00 ueV
+  U_3S_F1  +0.000000 MHz = +0.000e+00 ueV
+  F_3P1/2  +0.000207 MHz = +8.561e-07 ueV
+  F_3P3/2  -0.000051 MHz = -2.109e-07 ueV
+  F_3D3/2  +0.000017 MHz = +7.031e-08 ueV
+  F_3D5/2  -0.000006 MHz = -2.481e-08 ueV
+  F_4S     +0.000000 MHz = +0.000e+00 ueV
+  U_4S_F1  +0.000000 MHz = +0.000e+00 ueV
+  F_4P1/2  +0.000084 MHz = +3.474e-07 ueV
+  F_4P3/2  -0.000022 MHz = -9.098e-08 ueV
+  F_4D3/2  +0.000007 MHz = +2.895e-08 ueV
+  F_4D5/2  -0.000003 MHz = -1.241e-08 ueV
+  F_4F5/2  +0.000002 MHz = +8.271e-09 ueV
+  F_4F7/2  +0.000000 MHz = +0.000e+00 ueV
+H1030a: max |przesuniecie - przewidywanie| 1.0e-06 MHz (prog 2e-6), max |dS| 0.0e+00 (prog 0) -> TAK
+przelacznik CREM_H_ANOM_EXACT=1 = przed (sonda): TAK
+H1030t (ana1028 na nowym drzewie): E_L(2P1/2) - YPP -0.262 kHz, 2S -0.014 kHz, Lamb - YPP +0.251 kHz (progi |.| <= 0,5) -> TAK
+
+Lamb 2S1/2 - 2P1/2: silnik 1057.8344 MHz = 283.4021 mm = 4.374851 ueV
+   przed 1057.8351 -> po 1057.8344 MHz; wobec 1057.8298(0.0032) [Bezginov et al., Science 365, 1007 (2019)]: +0.0053 -> +0.0046 MHz (+0.00002 ueV), z +1.65 -> +1.43 (prog |z| < 2)
+2P3/2 - 2S1/2: silnik 9911.2104 MHz = 30.2478 mm = 40.989473 ueV
+   przed 9911.2105 -> po 9911.2104 MHz; wobec 9911.2000(0.012) [Hagley, Pipkin, PRL 72, 1172 (1994)]: +0.0105 -> +0.0104 MHz (+0.00004 ueV), z +0.88 -> +0.87 (prog |z| < 2)
+2P3/2 - 2P1/2: silnik 10969.0448 MHz = 27.3308 mm = 45.364324 ueV
+   przed 10969.0456 -> po 10969.0448 MHz; wobec 10969.0450(0.015) [Hagley, Pipkin 1994; Lundeen, Pipkin, PRL 46, 232 (1981)]: +0.0006 -> -0.0002 MHz (-0.00000 ueV), z +0.04 -> -0.02 (prog |z| < 1)
+H1030g: TAK
+F = 0 / F = 1: zmiana jest w energii poziomu F, nie w kontakcie U -- obie skladowe przesuniete tak samo.

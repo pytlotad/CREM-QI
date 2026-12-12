@@ -1,0 +1,27 @@
+YPP 2S: suma wierszy 1044.994663 MHz, Total 1044.99466 (roznica +3.00e-06)
+YPP 2P1/2: suma wierszy -12.839463 MHz, Total -12.839463 (roznica +0.00e+00)
+B silnika 3288051231.57597 MHz; x a^2 mc^2/2 3288051231.575972 (roznica -2.3e-06 MHz)
+
+Q1: E_L silnika = F - (E_D + E_M + B/4) [YPP rown. (2), (3), (5), stale silnika]
+  2S     F -12636.0293895; E_D+E_M+B/4 -13681.024035564; E_L silnika 1044.994646; YPP 1044.99466; roznica -0.014 kHz = -5.763e-08 ueV
+  2P1/2  F -13693.863760453; E_D+E_M+B/4 -13681.024035564; E_L silnika -12.83972489; YPP -12.839463; roznica -0.262 kHz = -1.083e-06 ueV
+  rozklad silnika: czesc bez importu Lamba (CREM_NO_H_LAMB=1) i import:
+    2S     bez Lamba - (E_D+E_M+B/4) -0.001574 MHz; import Lamba +1044.996220 MHz
+    2P1/2  bez Lamba - (E_D+E_M+B/4) -16.922874 MHz; import Lamba +4.083149 MHz
+    g = 2 (lambda = 1), bez Lamba: F_2S -13681.025609857, F_2P1/2 -13681.025609857 -> degeneracja Diraca w silniku (roznica +0.0e+00 MHz)
+Lamb silnika 1057.834371 MHz; YPP 1057.83412; silnik - YPP +0.251 kHz; YPP - Bezginov +4.320 kHz
+
+H1028s (|E_L(2P1/2) silnik - YPP| <= 2 kHz): TAK (-0.262 kHz; 2S -0.014 kHz)
+H1028t (Lamb silnik - YPP w [+8; +12] kHz): NIE (+0.251 kHz)
+H1028r: nachylenie Lamba w R_p: YPP FNS 329.3 kHz/fm, Horbatsch-Hessels 336.0 kHz/fm; R_p dla zgody YPP z Bezginovem 0.8278 fm wobec 0,833(10) fm Bezginova (-0.52 sigma) -> TAK
+
+Q2 (2P1/2): czesc anomalna silnika = F(lambda = |g| - 1) - F(lambda = 1), obie bez importu Lamba:
+  silnik -16.92129999 MHz
+  wiodacy -a_e a^4 mc^2 (m_r/m)^1/24 = -16.9205991499 MHz; silnik - ten -0.701 kHz
+  wiodacy -a_e a^4 mc^2 (m_r/m)^2/24 = -16.9113889196 MHz; silnik - ten -9.911 kHz
+  wiodacy -a_e a^4 mc^2 (m_r/m)^3/24 = -16.9021837027 MHz; silnik - ten -19.116 kHz
+  RRM 2P1/2 z SE przy zalozeniu "magnetyczny x^2, reszta SE x^3": +11.767 kHz (YPP RRM +11.741 kHz)
+  RRM 2P1/2 z SE przy zalozeniu "magnetyczny x^1, reszta SE x^3": +2.543 kHz (YPP RRM +11.741 kHz)
+  RRM 2P1/2 z SE przy zalozeniu "wszystko x^3": +20.986 kHz (YPP RRM +11.741 kHz)
+  roznica silnika x^1 -> x^2 w czlonie wiodacym: -9.210 kHz; reszta anomalna silnika ponad wiodacy x^1: -0.701 kHz (rzad a_e (Z a)^6 z dokladnej energii Sommerfelda; YPP ma ten rzad w G_SE, silnik tez w imporcie 1013 -- podwojne liczenie?)
+  bilans 2P1/2: zmierzone silnik - YPP -0.262 kHz = x^1 -> x^2 -9.210 + nadwyzka Sommerfelda -0.701 + reszta +9.649 kHz

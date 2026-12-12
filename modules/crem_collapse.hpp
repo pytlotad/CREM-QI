@@ -1471,6 +1471,26 @@ inline bool precessionSpinOrbitEnergy(double semiMajorAxis,int l,double kHbar,do
     energy=((g-1.0)+g*m/M)*fineStructureConstant*hbar*c/(2.0*m*m*c*c)*r3*hbar*hbar*cLS;
     return true;
 }
+// ANOMALOUS PART AT LEADING ORDER ONLY (audit 1030; default, CREM_H_ANOM_EXACT=1 restores 1029).  With the hydrogen
+// alpha (Z alpha)^6 import on (1013), its G_SE is the complete one-loop self-energy minus lower orders (CODATA 2010,
+// RMP 84, 1527, eqs. 36-37; Jentschura-Mohr numerics), so it holds the magnetic a_e (Z alpha)^6 order; the exact
+// Sommerfeld difference times (|g| - 2) counted it again (1028: 2P1/2 -0.70 kHz).  Then the anomalous part is A40's
+// magnetic term with (m_r/m)^2 and the measured a_e: (|g| - 2) x lead, lead = -x m c^2 alpha^4/(2 n^3) (1/k - 1/(l + 1/2)).
+// False (keep the exact Sommerfeld difference) for other pairs (muonium) and with the import off.
+inline bool hydrogenAnomalousLeadingOnly(double semiMajorAxis,int l,double kHbar,double& lead) {
+    static const bool off=std::getenv("CREM_H_ANOM_EXACT")!=nullptr||std::getenv("CREM_NO_H_LAMB")!=nullptr
+        ||std::getenv("CREM_NO_H_LAMB6")!=nullptr;
+    if(off||l<1||!qedHigherOrder()||particleAntiparticlePair()||!(semiMajorAxis>0.0)) return false;
+    const double me=std::min(firstMass,secondMass), mp=std::max(firstMass,secondMass);
+    if(std::abs(me-electronMass)>1.0e-6*electronMass
+       ||std::abs(mp-1.67262192595e-27)>1.0e-6*mp) return false;
+    const int n=std::max(1,static_cast<int>(std::lround(
+        std::sqrt(semiMajorAxis/pairBohrRadius(activePair)))));
+    if(l>n-1) return false;
+    const double a=fineStructureConstant, x=mp/(me+mp), k=kHbar/hbar;
+    lead=-x*me*c*c*a*a*a*a/(2.0*n*n*n)*(1.0/k-1.0/(l+0.5));
+    return true;
+}
 // Level energy F with import 21 and the anomalous moment (audit 516,
 // default; CREM_SOMMERFELD_DIRAC_G=1 keeps g = 2).  F(L_l) at Langer's
 // L_l = (l + 1/2) hbar is the (2j + 1)-weighted mean of F(k = l) and
@@ -1478,7 +1498,8 @@ inline bool precessionSpinOrbitEnergy(double semiMajorAxis,int l,double kHbar,do
 // (2l + 1)), so F(k hbar) - F(L_l) is the level's spin-orbit energy at
 // g = 2, Thomas included.  Scaled by lambda = |g| - 1 of the lighter
 // particle, as in Breit-Pauli (audit 514a: hydrogen lambda = 1 + 2 a_e);
-// linear, the only form that works (514).  Since 1029 lambda = 1 + (|g| - 2) m_r/m.
+// linear, the only form that works (514).  Since 1029 lambda = 1 + (|g| - 2) m_r/m; since 1030 the anomalous part
+// at leading order only when the hydrogen alpha (Z alpha)^6 import is on (hydrogenAnomalousLeadingOnly).
 inline double sommerfeldLevelFineStructureEnergy(double semiMajorAxis,
         Vec3 axis,const Vec3& firstMoment,const Vec3& secondMoment,
         double orbitalAngularMomentum) {
@@ -1508,8 +1529,12 @@ inline double sommerfeldLevelFineStructureEnergy(double semiMajorAxis,
             return langer+e+hydrogenAlpha6JSplit(semiMajorAxis,l,k);   // audit 1027
     }
     const double lamb=hydrogenLambShift(semiMajorAxis,(l+0.5)*hbar);
-    return langer+lambda*(levelFineStructureEnergy(semiMajorAxis,k)
-        -hydrogenLambShift(semiMajorAxis,k)-(langer-lamb))
+    const double so=levelFineStructureEnergy(semiMajorAxis,k)
+        -hydrogenLambShift(semiMajorAxis,k)-(langer-lamb);
+    double lead=0.0;
+    if(!diracG&&!anomX1&&hydrogenAnomalousLeadingOnly(semiMajorAxis,l,k,lead))   // audit 1030
+        return langer+so+(gLight-2.0)*xReduced*lead+hydrogenAlpha6JSplit(semiMajorAxis,l,k);
+    return langer+lambda*so
         +hydrogenAlpha6JSplit(semiMajorAxis,l,k);   // audit 1027
 }
 // LEVEL ENERGY FROM THE TRANSPORT (audit 657; opt-in CREM_PS_TRANSPORT_LEVEL=1).

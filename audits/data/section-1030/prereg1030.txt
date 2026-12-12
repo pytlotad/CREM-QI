@@ -1,0 +1,98 @@
+PREREG 1030 -- czesc anomalna Sommerfelda tylko w rzedzie wiodacym (Z alpha)^4,
+rzad a_e (Z alpha)^6 zostaje w G_SE importu 1013 (wodor), zmiana domyslna
+Zapisano: 2026-12-12 18:08 CET (przed zmiana kodu i przed biegami)
+Polecenie autora: "Zrobmy 1" (kandydat 1 z 1029: podwojne a_e (Z a)^6,
+-0,70 kHz w 2P1/2, wobec G_SE importu 1013).
+
+JUZ PRZED PREREGIEM
+- 1028/1029: E_L(2P1/2) silnika - YPP (arXiv:1809.00462, tab. VII) po 1029
+  -0,962 kHz; z tego -0,700 kHz to czesc anomalna dokladnej energii
+  Sommerfelda ponad rzad wiodacy a_e (Z a)^4 (rzad a_e (Z a)^6 i wyzej).
+- Zrodlo (CODATA 2010, Mohr, Taylor, Newell, RMP 84, 1527 (2012), arXiv
+  1203.5425, odczyt ar5iv 18:06): rown. (36)-(37) E_SE = (a/pi) (Z a)^4/n^3
+  F(Z a) mc^2, F = A41 L + A40 + A50 (Z a) + A62 ... + A61 ... + G_SE (Z a)^2;
+  A40 zawiera "the magnetic moment term -1/[2 kappa (2l+1)]" z czynnikiem
+  (m_r/m_e)^2; G_SE dla S i P n <= 4 z "direct numerical evaluations by
+  Jentschura and Mohr" pelnej jednopetlowej energii wlasnej. Wniosek
+  (moj, nie zdanie pracy): G_SE = F pelne - nizsze rzedy, wiec zawiera
+  jednopetlowy rzad magnetyczny (Z a)^6; silnik ma ten rzad drugi raz z
+  lambda [F(k) - F(L_l)] Sommerfelda (dokladnej w Z a).
+- Przed preregiem (18:05-18:08) sonda p1029 na drzewie 258ccea3 z i bez
+  CREM_SOMMERFELD_DIRAC_G=1 i rachunek czlonu wiodacego
+  2 a_e x * [-x mc^2 a^4/(2 n^3) (1/k - 1/(l + 1/2))]: przewidywane
+  przesuniecie (wiodacy - obecna czesc anomalna): 2P1/2 +0,000700,
+  2P3/2 -0,000145, 3P1/2 +0,000207, 3P3/2 -0,000051, 3D3/2 +0,000016,
+  3D5/2 -0,000007, 4P1/2 +0,000084, 4P3/2 -0,000022, 4D +0,000008 /
+  -0,000003, 4F +0,000002 / -0,000000 MHz; S: 0. Sonda p1028 na 258ccea3:
+  E_L(2P1/2) - YPP -0,962 kHz, 2S -0,014 kHz, Lamb - YPP +0,951 kHz.
+
+ZMIANA (jedna)
+- sommerfeldLevelFineStructureEnergy (galaz domyslna): gdy import
+  alpha (Z alpha)^6 wodoru jest wlaczony (para e-p / e+-pbar, jedna petla
+  wlaczona, bez CREM_NO_H_LAMB i CREM_NO_H_LAMB6), czesc anomalna
+  (|g| - 2) x D zastapiona przez (|g| - 2) x D_lead,
+  D_lead = -x m c^2 alpha^4/(2 n^3) (1/k - 1/(l + 1/2)) (czlon magnetyczny
+  A40 CODATA z (m_r/m)^2 i zmierzonym a_e). W innych parach (muonium) i
+  przy wylaczonym imporcie -- bez zmian (stan 1029).
+- Przelacznik CREM_H_ANOM_EXACT=1 przywraca stan 258ccea3 bajt w bajt.
+- Galaz opt-in 763 bez zmian. Ps, stany S bez zmian.
+
+PYTANIA (hipotezy z progami)
+H1030a (zgodnosc z rachunkiem przed preregiem): sonda p1030 (= p1029):
+  przesuniecia F wszystkich stanow l >= 1 (n = 2..4) = przewidywane wyzej
+  do 2e-6 MHz; S dokladnie 0.
+H1030b (wylacznik): CREM_H_ANOM_EXACT=1 = 258ccea3 bajt w bajt (sonda i 6
+  biegow regresji 1, 2, L2, 5Ps, 5H, 6).
+H1030c (zasieg): biegi Ps (1, 2, L2, 5Ps, 6) nowe = stare bajt w bajt;
+  5H moze sie roznic.
+H1030t (teoria): sonda p1028 na nowym drzewie, ana1028 bez zmian:
+  |E_L(2P1/2) silnik - YPP| <= 0,5 kHz i |Lamb silnik - YPP| <= 0,5 kHz
+  (oczekiwane -0,262 i +0,251 kHz).
+H1030g (pomiar): Lamb wobec Bezginov et al. 2019 1057,8298(32) MHz |z| < 2
+  (oczekiwane +1,43); 2P3/2 - 2S1/2 wobec Hagley, Pipkin 1994
+  9911,200(12) |z| < 2; 2P3/2 - 2P1/2 wobec 10 969,045(15) |z| < 1.
+H1030v: walidacja PASS po przeliczeniu wierszy [W], ktore sie ruszaja
+  (oczekiwany 2P3/2 - 2P1/2: 10 969,046 -> 10 969,045).
+
+DECYZJA
+- a, b, c, t, v TAK -> zmiana domyslna zostaje; watek Lamba wodoru
+  zamkniety (reszta wobec teorii < 0,5 kHz, wobec pomiaru = promien
+  protonu, 1028); nastepny cel z zestawienia chi^2 (Ps).
+- a lub b NIE -> blad implementacji, naprawic przed commitem.
+- t NIE przy a TAK -> wniosek o G_SE niepotwierdzony; zmiana nie zostaje
+  (wycofac, raport).
+
+LIMITS
+- Regresja 6 biegow jak 1029; ulimit -v 4000000; LC_ALL=C; bez
+  distributions/; biegi w scratchpadzie, kopie drzewa bez audits/.
+- Wodor F = 0 / F = 1: zmiana w energii poziomu, nie w kontakcie --
+  obie skladowe jednakowo.
+
+UJAWNIENIE
+- Liczby H1030a, t, g sa znane przed preregiem (rachunek wyzej); test
+  sprawdza implementacje i zgodnosc z teoria YPP przy tym samym R_p.
+- Twierdzenie, ze G_SE zawiera rzad magnetyczny (Z a)^6, to wniosek z
+  definicji (36)-(37), nie cytat; sprawdzian zewnetrzny to H1030t (YPP
+  licza jednopetlowa energie wlasna wszystkich rzedow niezaleznie).
+
+UZUPELNIENIE 1 (2026-12-12 20:16, po biegach; mtime pliku zostawiony na
+chwili preregu)
+CZASY: zmiana kodu i sonda 18:08-18:20; regresja (runs/reg.sh, 18 biegow)
+  ok. 18:22-20:04; walidacja po przeliczeniu wiersza [W] 20:05-20:15.
+ODSTEPSTWA: brak w regule.
+WERDYKTY (wg litery):
+  H1030a TAK: max |przesuniecie - przewidywanie| 1,0e-6 MHz (prog 2e-6);
+    2P1/2 +0,000701, 2P3/2 -0,000144 MHz; S dokladnie 0.
+  H1030b TAK: CREM_H_ANOM_EXACT=1 = 258ccea3 bajt w bajt (sonda, 6 biegow).
+  H1030c TAK: biegi Ps bez zmian; 5H rowniez bajt w bajt.
+  H1030t TAK: E_L(2P1/2) - YPP -0,262 kHz, 2S -0,014 kHz, Lamb - YPP
+    +0,251 kHz (out/ana1028_new.txt).
+  H1030g TAK: Lamb 1057,8344 MHz, z +1,65 -> +1,43; 2P3/2 - 2S1/2 z +0,87;
+    2P3/2 - 2P1/2 10 969,0448 MHz, z -0,02.
+  H1030v TAK: przed przeliczeniem FAIL tylko na 2P3/2 - 2P1/2 (-0,0012);
+    po 10 969,046 -> 10 969,045 PASS 25/25 (72/72).
+RAPORT: F = 0 / F = 1 jednakowo. Reszta 2P1/2 wobec YPP -0,262 kHz bez
+  nazwanej przyczyny (ponizej progu).
+POST HOC: brak.
+DECYZJA: zmiana domyslna zostaje; watek Lamba wodoru zamkniety (reszta
+  wobec pomiaru = promien protonu, 1028); nastepny cel z chi^2: Ps.

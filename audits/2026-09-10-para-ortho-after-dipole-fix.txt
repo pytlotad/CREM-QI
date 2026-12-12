@@ -15079,3 +15079,11 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1029b. RAPORT.  F = 0 / F = 1 przesuniete jednakowo; Lamb silnik - YPP +10,16 -> +0,95 kHz.
 1029c. POST HOC.  Brak.
 1029d. DECYZJA.  Zmiana zostaje; kandydat: podwojne a_e (Z a)^6 (-0,70 kHz) wobec G_SE importu 1013.
+1030. Czesc anomalna Sommerfelda tylko w rzedzie wiodacym (a_e (Z a)^6 w G_SE importu 1013); zmiana domyslna,
+  CREM_H_ANOM_EXACT=1 przywraca 1029 (data audits/data/section-1030/).
+1030a. WYNIK.  Sonda: 2P1/2 +0,000701, 2P3/2 -0,000144 MHz = przewidywanie do 1e-6, S bez zmian (a TAK); przelacznik = 258ccea3
+  bajt w bajt (b TAK); biegi bajt w bajt (c TAK); E_L(2P1/2) - YPP -0,262 kHz, Lamb - YPP +0,251 kHz (t TAK); Lamb +1,43 sigma,
+  2P3/2 - 2S1/2 +0,87, 2P3/2 - 2P1/2 10 969,0448 MHz -0,02 sigma (g TAK); walidacja PASS po [W] 10 969,046 -> 10 969,045 (v TAK).
+1030b. RAPORT.  Zrodlo CODATA 2010 rown. (36)-(38); zawartosc G_SE to wniosek z definicji, potwierdzony przez t. F = 0 / F = 1 jednakowo.
+1030c. POST HOC.  Brak.
+1030d. DECYZJA.  Zmiana zostaje; watek Lamba wodoru zamkniety (reszta = promien protonu); nastepny cel z chi^2: pozytonium.

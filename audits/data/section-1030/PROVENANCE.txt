@@ -1,0 +1,12 @@
+AUDYT 1030 -- PROVENANCE (CZESC ANOMALNA SOMMERFELDA TYLKO W RZEDZIE WIODACYM, a_e (Z a)^6 W G_SE; WODOR; ZMIANA DOMYSLNA;
+CREM_H_ANOM_EXACT=1 PRZYWRACA 1029)
+Kod: drzewo 258ccea3 + modules/crem_collapse.hpp (hydrogenAnomalousLeadingOnly, wywolanie w sommerfeldLevelFineStructureEnergy)
+  + modules/maxwell_validation.hpp (wiersz [W] H 2P3/2 - 2P1/2 10969.046 -> 10969.045).
+Zrodlo: CODATA 2010, Mohr, Taylor, Newell, RMP 84, 1527 (2012), arXiv:1203.5425 (ar5iv), rown. (36)-(38), tab. VI.
+Prereg prereg1030.txt (2026-12-12 18:08; UZUPELNIENIE 1 20:16).
+Sonda: p1030.cpp (= p1029) -> runs/probe.sh -> out/p1030_before.txt (258ccea3), out/p1030_after.txt, out/p1030_exact.txt
+  (CREM_H_ANOM_EXACT=1); p1028 (section-1028) na nowym drzewie -> out/p1028_new.txt, ana1028.py bez zmian -> out/ana1028_new.txt;
+  ana1030.py -> out/ana1030.txt.
+Regresja: runs/reg.sh (old = git archive 258ccea3 bez audits/, new, new_off z CREM_H_ANOM_EXACT=1; biegi 1, 2, L2, 5Ps, 5H, 6) ->
+  out/regression1030.txt, out/validation.txt (przed przeliczeniem [W]); runs/val.sh -> out/validation_after.txt (PASS 25/25, 72/72).
+  Surowe out/err: runs/runs1030.tar.xz (bez distributions/).  out/reg1030.log -- znacznik konca.

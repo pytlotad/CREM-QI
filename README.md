@@ -12676,6 +12676,17 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Poziomy n = 2 wodoru zgodne z pełną teorią QED: koniec podwójnego liczenia (audyt 1030)
+
+Silnik liczył jeden mały człon dwa razy. Część energii z anomalnego momentu magnetycznego elektronu, która wynika z dokładnej
+(relatywistycznej) energii Sommerfelda, ma poza członem wiodącym także drobny wyższy rząd; ten sam rząd jest już zawarty w pełnej
+jednopętlowej energii własnej elektronu, którą silnik dostał z tablic CODATA w audycie 1013. Teraz część anomalna bierze tylko człon
+wiodący (tak jak w CODATA), a wyższy rząd zostaje w tablicy. Stan 2P₁/₂ podnosi się o 0,7 kHz, 2P₃/₂ obniża o 0,14 kHz; stany S,
+pozytonium i biegi regresji bez zmian. Poziomy 2S i 2P₁/₂ zgadzają się teraz z pełnym rachunkiem Yerokhina, Pachuckiego i Patkoša
+do 0,26 kHz, a przesunięcie Lamba jest 4,6 kHz (1,4 niepewności) nad pomiarem Bezginova — tyle, ile wynosi różnica promienia protonu
+(audyt 1028). Struktura subtelna 2P₃/₂ − 2P₁/₂: 10 969,045 MHz, równo z pomiarem. F = 0 i F = 1 przesuwają się tak samo. Przełącznik
+`CREM_H_ANOM_EXACT=1` przywraca stan sprzed zmiany.
+
 #### Przesunięcie Lamba wodoru w granicach pomiaru: poprawiony czynnik masy (audyt 1029)
 
 Poprawiliśmy błąd znaleziony w audycie 1028. Część energii stanów P pochodząca z anomalnego momentu magnetycznego elektronu

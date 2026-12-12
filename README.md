@@ -12676,6 +12676,16 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Model Becka z 2023 r.: ten sam Thomas, inny czynnik 2 (audyt 1024)
+
+J. L. Beck (Found. Phys. 2023, arXiv:2108.07267) opisuje elektron jako punkt krążący z prędkością światła wokół środka
+spinowego. U niego połowa sprzężenia spin–orbita wychodzi bez wprowadzania precesji Thomasa, a energia magnetyczna wychodzi
+dwa razy za mała i Beck nazywa to nierozwiązaną rozbieżnością. Porównaliśmy to z naszym modelem. Połowa spin–orbity to u nas
+ten sam efekt: wybór punktu, względem którego liczy się ruch spinu (warunek Tulczyjewa, audyty 570 i 993). Czynnika 2 w
+energii magnetycznej nasz model natomiast nie rozwiązuje, tylko go omija: moment magnetyczny elektronu (g) bierzemy z pomiaru.
+Propozycja Becka, by prawdopodobieństwa brać z równania Liouville’a dla warunków początkowych, nie odpowiada temu, co robi
+model: nasze wybory stanów używają reguły Borna wpisanej z zewnątrz, a u Becka reguła Borna też wchodzi osobno.
+
 #### Dlaczego przebieg kończy się na barierze Comptona (audyt 1023)
 
 Model kończy przebieg, gdy cząstki zbliżą się na około 193 fm. Dotąd w opisie granic było to tylko zadeklarowane. Fragment

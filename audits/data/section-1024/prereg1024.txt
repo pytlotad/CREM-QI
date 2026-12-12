@@ -1,0 +1,38 @@
+AUDYT 1024 -- MODEL BECKA (FOUND. PHYS. 2023) WOBEC MODELU: POLOWA SPIN - ORBITY, CZYNNIK 2 W ENERGII MAGNETYCZNEJ, LIOUVILLE.
+DOKUMENTACJA; BEZ BIEGOW, BEZ ZMIANY KODU; SILNIK NIETKNIETY.
+PREREG 2026-12-12 09:50 (przed wpisem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z odpowiedzi o fragmencie Becka 2023).
+ZRODLO.  J. L. Beck, "Neo-classical Relativistic Mechanics Theory for Electrons that Exhibits Spin, Zitterbewegung, Dipole Moments,
+  Wavefunctions and Dirac's Wave Equation", Foundations of Physics (maj 2023; volume / strony wg 2506.20857: 53:57), arXiv:2108.07267 v3
+  (tytul arXiv: "Relativistic Mechanics Theory for Electrons that Exhibits Spin, Zitterbewegung, Superposition and Produces Dirac's Wave
+  Equation").  Odczytane w zrodle (arXiv HTML v3) przed preregiem: Eq. (3.13) Phi = -(q/m)(B . s + E . d / c) = U_m + U_e (sek. 3.2);
+  "This agreement of 1/2 U_e is achieved without explicitly calling on Thomas precession" (sek. 3.2, po Eq. (3.17)); U_m Pauliego dwa razy
+  wieksze niz w teorii Becka (sek. 3.2), w streszczeniu "a discrepancy that has not been resolved"; sek. 5.1 Liouville dla laczego
+  rozkladu warunkow poczatkowych, sek. 5.2 regula Borna dla wynikow spinu (prawo Malusa).
+JUZ PRZED PREREGIEM (Model.md).  566: bez odrzutu Thomasa moment sily 4/3 (Ps) i 2 x (wodor) precesji; 567: odrzut domyslny; 570: pedy
+  spinu czterowektorowe z warunku Tulczyjewa (p - m u = S x F / (m c^2)), moment sily zgodny z precesja do 6e-4, bilans pedu 1 - 4 % przy
+  beta 0,1 - 0,2, kappa = 1/2 dawal polowe momentu sily; 574: suma chwilowa zostaje z L_T (kappa = 1/2); 706 / 711: spin - orbita
+  Breita - Pauliego z polowa Thomasa -- wodor 0,8912 (8/9), Ps o - p 0,958 - 1,019, przy 8192 krokach 0,9993 / 0,9994; 993: scisly ped ukryty
+  MPD z warunkiem Tulczyjewa daje Diraca do 0,0001 MHz w czesci nieparzystej; wejscia mierzone alpha, masy, mu, g nie sa importami (lista
+  importow); 713: petla momentu R = (g/2) lambda_C z mierzonego g; zasada III (regula Borna) -- import (619, 631, 591; 588 prawo 3 gamma).
+PYTANIA.
+ Q1  Polowa U_e (spin - orbita): skad u Becka, skad w modelu; czy to ten sam efekt.
+ Q2  Czynnik 2 w U_m Becka: czy model go rozstrzyga.
+ Q3  Liouville (Beck 5.1) wobec rzutow Borna modelu.
+DECYZJA.  Brak decyzji modelowej; wpis do Model.md (sekcja 2, ruch momentow), Artykul.md (akapit o polowie Thomasa), README, log.
+LIMITS.  Tylko zapisy Model.md i tekst Becka 2023 (bez wlasnego rachunku); bez nowych liczb.
+UJAWNIENIE.  Drzewo 1beb69f6.
+UZUPELNIENIE 1 (2026-12-12 09:52, po zestawieniu).
+CZASY.  Bez biegow.  ODSTEPSTWA.  Brak.
+WYNIKI.
+ Q1  Ten sam efekt w dwoch zapisach.  Beck: polowa U_e z rozkladu x = y + z (srodek spinowy y), bez jawnego Thomasa.  Model: polowa z
+     warunku Tulczyjewa (570; 993 scisle) -- srodek spinowy Becka pelni role srodka Tulczyjewa; w sumie chwilowej ta sama polowa jako L_T
+     z kappa = 1/2 (706).  Bez wyboru srodka (566, bez odrzutu) moment sily 4/3 / 2 x precesji.  Liczby modelu bez zmian: wodor 0,8912
+     (F = 0 / F = 1 jednakowo w tej czesci), Ps o - p 0,958 - 1,019 (0,9993 / 0,9994 przy 8192 krokach).  "kappa = 1/2 dawal polowe momentu
+     sily" (570) dotyczy spojnosci sumy opoznionej (moment sily wobec precesji BMT), nie polowy w energii spin - orbity.
+ Q2  Nie: model nie wyprowadza g ani mu -- sa wejsciami mierzonymi; petla momentu zbudowana z mierzonego g (713).  Rozbieznosc Becka
+     (petla zitter daje efektywnie g = 1) model omija pomiarem, nie rozwiazuje.  Dotyczy wodoru i Ps jednakowo.
+ Q3  Nie ten sam program: model nie propaguje rozkladu warunkow poczatkowych rownaniem Liouville'a jako zrodla prawdopodobienstw; wagi
+     wybierajacych rzutow (591, 619, 631) to regula Borna wpisana (zasada III, import).  U Becka Born tez wchodzi osobno (sek. 5.2).
+     Oba importuja Borna; Liouville go nie zastepuje.
+POST HOC.  Brak.
+DECYZJA.  Wpis do dokumentow; kod i liczby bez zmian.

@@ -12685,6 +12685,9 @@ ten sam efekt: wybór punktu, względem którego liczy się ruch spinu (warunek 
 energii magnetycznej nasz model natomiast nie rozwiązuje, tylko go omija: moment magnetyczny elektronu (g) bierzemy z pomiaru.
 Propozycja Becka, by prawdopodobieństwa brać z równania Liouville’a dla warunków początkowych, nie odpowiada temu, co robi
 model: nasze wybory stanów używają reguły Borna wpisanej z zewnątrz, a u Becka reguła Borna też wchodzi osobno.
+Audyt 1025 dopisał, że warunek, którym model wiąże spin z pędem (warunek Tulczyjewa), to jedna z tożsamości Becka uśredniona
+po bardzo szybkim drganiu elektronu; chwilowo Beck ten warunek odrzuca, ale jedyny skutek tej różnicy w atomie (rozmycie
+płaskim okręgiem) jest wykluczony pomiarem (audyt 1023).
 
 #### Dlaczego przebieg kończy się na barierze Comptona (audyt 1023)
 

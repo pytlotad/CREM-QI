@@ -590,7 +590,7 @@ $$
 =0{,}8912\quad\text{wobec}\quad \tfrac89=0{,}8889 .
 $$
 
-Połowę Thomasa daje $L_T$, który odejmuje dokładnie połowę $L_{q\mu}$; w sumie opóźnionej tę samą połowę daje warunek Tulczyjewa [570, 993]. Jest to ten sam efekt, który w modelu neoklasycznym Becka (Found. Phys. 2023, arXiv:2108.07267) wychodzi „bez jawnego Thomasa” z rozkładu na środek spinowy i ruch drgający; czynnik 2 w energii magnetycznej, który Beck zostawia otwarty, model omija, biorąc $g$ z pomiaru [1024]. Dla pozytonium różnica
+Połowę Thomasa daje $L_T$, który odejmuje dokładnie połowę $L_{q\mu}$; w sumie opóźnionej tę samą połowę daje warunek Tulczyjewa [570, 993]. Jest to ten sam efekt, który w modelu neoklasycznym Becka (Found. Phys. 2023, arXiv:2108.07267) wychodzi „bez jawnego Thomasa” z rozkładu na środek spinowy i ruch drgający; czynnik 2 w energii magnetycznej, który Beck zostawia otwarty, model omija, biorąc $g$ z pomiaru [1024]. Warunek Tulczyjewa modelu to tożsamość Becka $S^{\mu\nu}\pi_\nu=-(mc)^2z^\mu$ uśredniona po okresie drgania ($\langle z\rangle=0$); chwilowo Beck go odrzuca, a skutek chwilowego $z$ to wykluczone rozmycie płaskim okręgiem [713, 1025]. Dla pozytonium różnica
 o-Ps − p-Ps daje $0{,}958$–$1{,}019$ (przy 8192 krokach na orbitę $0{,}9993$–$0{,}9994$ [711]) wartości $\tfrac89(a\,\mathbf L\cdot\mathbf S+b\,S_{12})$ z multipletu
 $2^3P_J$ [H93] po odjęciu klasycznej energii dipol–dipol p-Ps. Czynnik $8/9$ to stosunek klasycznego
 $\langle r^{-3}\rangle$ na orbicie Langera do kwantowego. Jest to efekt kwantowy, w modelu nazwany regułą

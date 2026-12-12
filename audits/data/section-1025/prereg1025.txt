@@ -1,0 +1,24 @@
+AUDYT 1025 -- TOZSAMOSCI (3.11) BECKA 2023 WOBEC WARUNKU TULCZYJEWA MODELU (DOPISEK DO 1024).  DOKUMENTACJA; BEZ BIEGOW, KOD BEZ ZMIAN.
+PREREG 2026-12-12 09:54 (przed wpisem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z odpowiedzi o tozsamosciach (3.11)).
+ZRODLO.  J. L. Beck, Found. Phys. (2023), arXiv:2108.07267 v3, sek. 3.1 "Spin Tensor Definition and Associated Equations": Eq. (3.11)
+  (i) S u = 0, (ii) S udot = m c^2 u, (iii) S pi = -(m c)^2 z, (iv) S z = -(hbar / (2 omega0)) u, (v) S zdot = m c^2 z; u = xdot swietlne
+  (C1), pi = m ydot ped srodka spinowego, z = x - y ruch drgajacy (promien r0 = hbar/(2mc), czestosc omega0 = 2 m c^2 / hbar); po (3.11):
+  "some authors impose S^{mu nu} pi_nu = 0 instead, which does not hold in the neo-classical spin model presented here, as (iii) shows";
+  sek. 3.2: czlon E . d ma "temporal average (secular mean) of essentially zero".  Odczytane w zrodle przed preregiem.
+JUZ PRZED PREREGIEM.  570: p - m u = S x F / (m c^2) (Tulczyjew); 993: scisly ped ukryty MPD z warunkiem S^{mu nu} p_nu = 0, Dirac do
+  0,0001 MHz w czesci nieparzystej; silnik: ladunek i moment w jednym punkcie, bez stopnia swobody drgania (713 / 718: drganie tylko jako
+  rozmycie); 713 G2 (plaski okrag r*): 2S1/2 - 2P1/2 -14 584,93 MHz wobec +1 057,845 MHz (Lundeen, Pipkin 1981); 1023, 1024.
+  Proponowany test (S pi z firstDipole, elements.specificAngularMomentum, reducedMass) -- specificAngularMomentum to orbitalne L / mu
+  (crem_trajectory.hpp:3286), firstDipole tylko czesc magnetyczna; z nie istnieje w silniku; S p = 0 z konstrukcji.
+PYTANIE.  Q1  Relacja warunku Tulczyjewa modelu do (iii) Becka; czy test liczbowy na kodzie jest mozliwy; nazwana roznica.
+DECYZJA.  Dopisek do akapitu "Wobec modelu Becka" (Model.md, sekcja 2), wiersz tabeli, log; README i Artykul -- jedno zdanie.
+LIMITS.  Tylko zapisy; srednia <z> w polu zewnetrznym (poprawki) nie liczona.
+UJAWNIENIE.  Drzewo af1171ae.
+UZUPELNIENIE 1 (2026-12-12 09:56, po wpisie).
+CZASY.  Bez biegow.  ODSTEPSTWA.  Brak.
+WYNIK Q1.  Chwilowo: Beck S pi = -(m c)^2 z (|z| = r0 = 193 fm, obrot z omega0 = 1,55e21 rad/s), model S p = 0 (Tulczyjew).  Po usrednieniu
+  po okresie drgania <z> = 0 w ukladzie spoczynkowym srodka spinowego, wiec sredni tensor Becka spelnia warunek Tulczyjewa: warunek modelu
+  = (iii) Becka usrednione (rzad wiodacy w polach).  Test na kodzie niemozliwy (brak z) albo tautologiczny (S p = 0 wpisane).  Skutek
+  chwilowego z na poziomie atomu = G2 713 -- wykluczony pomiarem (1023); wodor F = 0 = F = 1, p-Ps = o-Ps.
+POST HOC.  Brak.
+DECYZJA.  Wpis wykonany; kod i liczby bez zmian.

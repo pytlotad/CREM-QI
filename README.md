@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Spin liczony względem którego punktu: ten sam czynnik 3 (audyt 1033)
+
+Rivas zauważa, że spin elektronu zależy od tego, względem jakiego punktu go liczymy: względem krążącego ładunku nie jest
+zachowany, względem środka masy jest. W naszym modelu ta sama sprawa ma postać małej części momentu pędu, którą audyt 643
+nazwał członem Thomasa. Porównaliśmy obie wielkości na orbitach atomu wodoru i pozytonium, licząc stronę modelu funkcją
+samego silnika. Wynik jest dokładny i wszędzie ten sam: u Rivasa ta poprawka jest równo 3 razy większa niż w modelu. To ten
+sam czynnik, który audyt 1032 znalazł w energii sprzężenia spin–orbita, tylko w innej wielkości — nasz model bierze połowę
+przesunięcia, którą daje uśrednienie położenia ładunku, Rivas dodaje jeszcze jedną całą przez swoją definicję środka masy.
+Nie zmienia to żadnej liczby silnika.
+
 #### Rivas w polu atomu: spin–orbita z przeciwnym znakiem (audyt 1032)
 
 W drugiej pracy (J. Phys. A 36, 4703 (2003)) Rivas pisze równania ruchu swojego elektronu w polu: ładunek krąży z prędkością

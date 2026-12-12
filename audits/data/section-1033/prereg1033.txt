@@ -1,0 +1,38 @@
+AUDYT 1033 -- SPIN WZGLEDEM SRODKA MASY U RIVASA, S_CM - S = (r - q) x P, WOBEC CZESCI THOMASA (1 - f_i) DELTA J_ukr,i (643).
+DOPISEK DO 1032.  OFFLINE (SONDA NA FUNKCJI SILNIKA + KWADRATURA), BEZ BIEGOW, KOD BEZ ZMIAN.
+PREREG 2026-12-12 20:49 (przed sonda i rachunkiem).  Polecenie autora: "Zrobmy 2" (kandydat 2 z oceny fragmentu o 0807.2512).
+ZRODLO.  Rivas, arXiv:physics/0312107, rown. (7)-(8) (odczyt doslowny w 1031): J = r x P + S, dS/dt = P x v; stad J = q x P + S_CM,
+  S_CM = S + (r - q) x P, dS_CM/dt = 0 (algebra; pracy 0807.2512 nie czytalem -- autor przytacza to samo).  1032: <r - q>_t =
+  +(3/2) S x V/(m c^2) (V prostopadle do S; skladowa wzdluz S = 0); P = m gamma V.
+JUZ PRZED PREREGIEM.  Model od 637: L kanoniczne, zachowane L_kan + S bez korekty; 643: L_kan - L_mech = sum f_i DJ_i,
+  f_i = 1 - m_j/(g_i M), reszta (1 - f_i) DJ_i = czlon Thomasa (konwencja spinu); DJ_i = (mu0 q_j/4 pi) <(m_i - (m_i.Rh) Rh)/R>
+  (crem_collapse.hpp hiddenAngularMomentumOrbitAveraged, 456).  Szacunek w odpowiedzi przed preregiem: (1 - f_i) DJ_i =
+  -(1/2)(V_i^2/c^2) S_i,perp (g sie skraca, wiral), Rivas <(r - q) x P>_i = -(3/2)(V_i^2/c^2) S_i,perp; stosunek 3 na orbicie kolowej.
+RACHUNEK.  Sonda p1033.cpp (pary proton,electron i positron,electron; stale i momenty silnika): model = (1 - f_i) x czesc i-ta
+  hiddenAngularMomentumOrbitAveraged (drugi moment zerowany); Rivas = (3/2) <(S_i x V_i) x V_i> m_i/(m_i c^2) srednia po czasie po
+  orbicie Keplera (V_i = (m_r/m_i) v_wzgl), S_i = sign(q_i) m^_i hbar/2.  Orbity: n = 2, e = 0 (kolowa) i e Langera l = 1
+  (e = sqrt(1 - (1,5/2)^2)); S wzdluz osi, peryapsis i kwadratury.
+PYTANIA.
+  H1033c (GLOWNA): wodor, elektron, orbita kolowa, wszystkie trzy kierunki S: |Rivas/model - 3| < 0,05.
+  H1033a: orbita Langera, S wzdluz osi orbity: |stosunek - 3| < 0,05 (wiral, przewidywane dokladnie 3); kierunki w plaszczyznie
+    -- raport (stosunek moze odbiegac od 3 przez <VV> wobec <Rh Rh/R>).
+  H1033p: Ps 2^3P (o-Ps, spiny rownolegle): suma po czastkach, stosunek jak wyzej |. - 3| < 0,05 (kolowa); p-Ps (spiny przeciwne):
+    obie strony = 0 (|.| < 1e-12 hbar wzglednie do skladnikow).
+DECYZJA.  Dopisek do wpisu "Wobec Rivasa" (1032): czesc Thomasa modelu = przesuniecie Mollera 1/2 (srednia ladunku), Rivas 3/2 =
+  1/2 + 1 (srodek (28)); tabela, paragraf, lista, README, Artykul, log.  Kod bez zmian.
+LIMITS.  Rivas dla protonu (czastka zlozona) tylko formalnie; uklad srodka masy pary, V_i nierelatywistyczne (gamma = 1 w P,
+  poprawka (V/c)^2 pominieta); wodor F = 0 / F = 1: bez zaleznosci od F.
+UJAWNIENIE.  Drzewo fa6bea56.  Wartosc 3 przewidziana algebraicznie przed preregiem (wynik nie niezalezny od 1032).
+UZUPELNIENIE 1 (2026-12-12 20:52, po sondzie; mtime pliku zostawiony na chwili preregu).
+CZASY.  p1033 20:50, ana1033.py 20:50-20:51.  ODSTEPSTWA.  Brak w regule.
+WERDYKTY (wg litery).
+  H1033c TAK: wodor, elektron, kolowa: stosunek 3,000000000 (os, peryapsis, kwadratura).
+  H1033a TAK: Langer, os 3,000000000; w plaszczyznie tez 3,000000000 (peryapsis, kwadratura) -- wbrew zastrzezeniu preregu:
+    dla Keplera <V V> = (k/m_r) <Rh Rh/R> (wiral tensorowy), wiec zgodnosc nie tylko na osi.
+  H1033p TAK: Ps wklady obu czastek rowne co do cyfry (e = 0 i Langer), o-Ps suma: stosunek 3; p-Ps suma = 0 po obu stronach.
+RAPORT.  Wodor 2P (elektron, S wzdluz osi): model -3,3246e-6 hbar, Rivas -9,9738e-6 hbar; Ps n = 2 na czastke -8,3205e-7 /
+  -2,4962e-6 hbar.  Proton: stosunek tez 3.  Interpretacja: czesc Thomasa modelu (1 - f_i) DJ_ukr,i = <(x - q) x P> z
+  przesunieciem 1/2 S x V/(m c^2) (Moller: srednia ladunku, 1032), Rivas 3/2 = 1/2 + 1 (srodek (28)).  g sie skraca.
+  Wodor F = 0 / F = 1 jednakowo.
+POST HOC.  Brak.
+DECYZJA.  Dopisek do "Wobec Rivasa"; kod bez zmian.

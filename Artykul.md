@@ -329,6 +329,8 @@ a dla temp E1 wodoru od dokładnego QM.
 | HFS 1s | 1,420485 GHz | 1,420406 GHz [H70] | $+5{,}6\cdot10^{-5}$ |
 | $g_J/g_s-1$, H 1s | $-17{,}70\cdot10^{-6}$ | $-17{,}709(13)\cdot10^{-6}$ [TR77] | w niepewności |
 
+Zestawienie wszystkich linii z niepewnością pomiaru (18 pomiarów; bez linii wodoru mierzonych lepiej niż 1 kHz) daje $\chi^2=109{,}8$, w tym pozytonium 53,0 / 11 (p-Ps 0,5 / 1, o-Ps 24,6 / 7, HFS 27,2 / 2) i wodór 56,9 / 7; trzy największe odchylenia to Lamb wodoru $+6{,}7\sigma$ ($+4{,}5\sigma$ ze ścisłym $j$ w 2P), HFS Ps $+5{,}2\sigma$ wobec Rittera i in. (PRA 30, 1331 (1984)) przy $-0{,}6\sigma$ wobec [I14] i $\nu_0$ $-4{,}3\sigma$ wobec [G20] [1026].
+
 ![Rys. 1. Kaskada E1 wodoru i płaszczyzna działań](rysunki/rys1_kaskada.svg)
 
 **Rys. 1.** (a) Kaskada E1 wodoru dla $n\le4$, ze schematyczną skalą energii. Grubość

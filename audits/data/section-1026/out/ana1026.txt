@@ -1,0 +1,110 @@
+Audyt 1026 -- zestawienie chi^2 silnika po 1013-1014 (bez biegow)
+zrodla liczb silnika:
+  nu0         18498.4108           section-1014/out/ana1014.txt
+  nu1         13012.5719           section-1014/out/ana1014.txt
+  nu2         8626.8737            section-1014/out/ana1014.txt
+  23S1-21P1   11185.5368           section-1014/out/ana1014.txt
+  1S-2S_oPs   1233607221           section-1014/out/ana1014.txt
+  HFS1S_Ps    203392.9295          section-1014/out/ana1014.txt
+  tau_pPs     125.161              ../../Model.md
+  tau_oPs     142.045709           section-1014/out/validation_after.txt
+  Lamb        1057.8512            section-1013/out/ana1013.txt
+  2P32-2S12   9911.2186            section-1013/out/ana1013.txt
+  2P32-2P12   10969.06982          section-1014/out/validation_after.txt
+  1S-2S_H     2466061413           section-1013/out/ana1013.txt
+  3D52-3S12   4013.2212            section-1013/out/ana1013.txt
+  HFS2P12_H   59.1687139           section-1014/out/validation_after.txt
+  HFS1S_H     1420.4855            section-955/out/ana955.txt
+  HFS2S_H     177.5606875          z kodu: HFS1S/8 (quiggaRosnerContactDensity n^-3, brak QED HFS wodoru)
+  tau_2p_H    1.59572              ../../Model.md
+  tau_3p_H    5.27013              ../../Model.md
+
+linia       kanal        silnik               pomiar         reszta         z         wzgl.        pomiar (cytat)
+nu0         Ps o         18498.4108000000     18501.02(0.61) -2.6092 MHz = -0.01079 ueV  z    -4.28  -1.41e-04  Gurung et al., PRL 125, 073002 (2020)
+nu0         Ps o         18498.4108000000     18499.65(4.2) -1.2392 MHz = -0.00512 ueV  z    -0.30  -6.70e-05  Hagena et al., PRL 71, 2887 (1993)
+nu1         Ps o         13012.5719000000     13012.42(1.7) +0.1519 MHz = +0.00063 ueV  z    +0.09  +1.17e-05  Hagena et al. 1993
+nu2         Ps o         8626.8737000000      8627.94(0.95) -1.0663 MHz = -0.00441 ueV  z    -1.12  -1.24e-04  Sheldon et al., PRL 131, 043001 (2023)
+nu2         Ps o         8626.8737000000      8624.38(1.5) +2.4937 MHz = +0.01031 ueV  z    +1.66  +2.89e-04  Hagena et al. 1993
+23S1-21P1   Ps o/p       11185.5368000000     11180(6.4) +5.5368 MHz = +0.02290 ueV  z    +0.86  +4.95e-04  Ley et al., Hyperfine Interact. 89, 327 (1994)
+1S-2S_oPs   Ps o         1233607220.9639000893 1233607216(3.2) +4.5639 MHz = +0.01887 ueV  z    +1.43  +3.70e-09  Fee et al., PRL 70, 1397 (1993)
+HFS1S_Ps    Ps o-p       203392.9295000000    203389.1(0.74) +3.8295 MHz = +0.01584 ueV  z    +5.17  +1.88e-05  Ritter et al., PRA 30, 1331 (1984)
+HFS1S_Ps    Ps o-p       203392.9295000000    203394.2(2.1) -1.2705 MHz = -0.00525 ueV  z    -0.62  -6.25e-06  Ishida et al., PLB 734, 338 (2014)
+tau_pPs     Ps p         125.1610000000       125.1423494(0.027) +0.0186506 ps  z    +0.70  +1.49e-04  Al-Ramadhan, Gidley, PRL 72, 1632 (1994)
+tau_oPs     Ps o         142.0457090000       142.0373842(0.026) +0.00832476 ns  z    +0.32  +5.86e-05  Vallery et al., PRL 90, 203402 (2003)
+Lamb        H (F-srodek) 1057.8512000000      1057.8298(0.0032) +0.0214 MHz = +0.00009 ueV  z    +6.69  +2.02e-05  Bezginov et al., Science 365, 1007 (2019)
+2P32-2S12   H (F-srodek) 9911.2186000000      9911.2(0.012) +0.0186 MHz = +0.00008 ueV  z    +1.55  +1.88e-06  Hagley, Pipkin, PRL 72, 1172 (1994)
+2P32-2P12   H (F-srodek) 10969.0698219000     10969.045(0.015) +0.0248219 MHz = +0.00010 ueV  z    +1.65  +2.26e-06  Hagley, Pipkin 1994; Lundeen, Pipkin, PRL 46, 232 (1981)
+3D52-3S12   H (F-srodek) 4013.2212000000      4013.204(0.078) +0.0172 MHz = +0.00007 ueV  z    +0.22  +4.29e-06  Clark et al. 1979
+HFS2P12_H   H F1-F0      59.1687139003        59.22(0.14) -0.0512861 MHz = -0.00021 ueV  z    -0.37  -8.66e-04  Lundeen, Jessop, Pipkin, PRL 34, 377 (1975)
+tau_2p_H    H            1.5957200000         1.6(0.004) -0.00428 ns  z    -1.07  -2.68e-03  Bickel, Goodman, Phys. Rev. 148, 1 (1966)
+tau_3p_H    H            5.2701300000         5.58(0.13) -0.30987 ns  z    -2.38  -5.55e-02  Bickel, Goodman 1966
+1S-2S_H     H (F-srodek) 2466061413.1831998825 2466061413(1e-05) -0.0038352 MHz = -0.00002 ueV  z  -383.52  -1.56e-12  Parthey et al., PRL 107, 203001 (2011)  [klasa P]
+HFS1S_H     H F1-F0      1420.4855000000      1420.405752(1e-09) +0.0797482 MHz = +0.00033 ueV  z +79748232.00  +5.61e-05  Hellwig et al. 1970  [klasa P]
+HFS2S_H     H F1-F0      177.5606875000       177.5568343(6.7e-06) +0.0038532 MHz = +0.00002 ueV  z  +575.10  +2.17e-05  Kolachevsky et al. 2009  [klasa P]
+
+linie w trzech jednostkach (silnik):
+  nu0         18498.410800 MHz = 1.62064e+07 nm = 7.650328e-05 eV
+  nu1         13012.571900 MHz = 2.30387e+07 nm = 5.381567e-05 eV
+  nu2         8626.873700 MHz = 3.4751e+07 nm = 3.567788e-05 eV
+  23S1-21P1   11185.536800 MHz = 2.68018e+07 nm = 4.625966e-05 eV
+  HFS1S_Ps    203392.929500 MHz = 1.47396e+06 nm = 8.411656e-04 eV
+  Lamb        1057.851200 MHz = 2.83398e+08 nm = 4.374921e-06 eV
+  2P32-2S12   9911.218600 MHz = 3.02478e+07 nm = 4.098951e-05 eV
+  2P32-2P12   10969.069822 MHz = 2.73307e+07 nm = 4.536443e-05 eV
+  3D52-3S12   4013.221200 MHz = 7.47012e+07 nm = 1.659735e-05 eV
+  HFS2P12_H   59.168714 MHz = 5.06674e+09 nm = 2.447021e-07 eV
+  HFS1S_H     1420.485500 MHz = 2.11049e+08 nm = 5.874656e-06 eV
+  HFS2S_H     177.560688 MHz = 1.68839e+09 nm = 7.343320e-07 eV
+  1S-2S_oPs   1233607220.9639 MHz = 243.0209980 nm = 5.101789533 eV
+  1S-2S_H     2466061413.1832 MHz = 121.5673123 nm = 10.198810523 eV
+
+chi^2 glowne: 109.82 / 18  (Ps 52.95 / 11, wodor 56.87 / 7)
+  p-Ps               chi^2 0.49 / 1
+  o-Ps               chi^2 24.55 / 7
+  o-p (oba kanaly)   chi^2 27.16 / 2
+  o/p mieszane       chi^2 0.75 / 1
+  H srodek F         chi^2 49.91 / 4
+  H F1-F0            chi^2 0.13 / 1
+  H tempa            chi^2 6.83 / 2
+chi^2 bez Lamba (jedna linia): 65.10 / 17
+
+ranking |z| (glowne):
+     +6.69  Lamb        H (F-srodek) Bezginov et al., Science 365, 1007 (2019)
+     +5.17  HFS1S_Ps    Ps o-p       Ritter et al., PRA 30, 1331 (1984)
+     -4.28  nu0         Ps o         Gurung et al., PRL 125, 073002 (2020)
+     -2.38  tau_3p_H    H            Bickel, Goodman 1966
+     +1.66  nu2         Ps o         Hagena et al. 1993
+     +1.65  2P32-2P12   H (F-srodek) Hagley, Pipkin 1994; Lundeen, Pipkin, PRL 46, 232 (1981)
+     +1.55  2P32-2S12   H (F-srodek) Hagley, Pipkin, PRL 72, 1172 (1994)
+     +1.43  1S-2S_oPs   Ps o         Fee et al., PRL 70, 1397 (1993)
+     -1.12  nu2         Ps o         Sheldon et al., PRL 131, 043001 (2023)
+     -1.07  tau_2p_H    H            Bickel, Goodman, Phys. Rev. 148, 1 (1966)
+     +0.86  23S1-21P1   Ps o/p       Ley et al., Hyperfine Interact. 89, 327 (1994)
+     +0.70  tau_pPs     Ps p         Al-Ramadhan, Gidley, PRL 72, 1632 (1994)
+     -0.62  HFS1S_Ps    Ps o-p       Ishida et al., PLB 734, 338 (2014)
+     -0.37  HFS2P12_H   H F1-F0      Lundeen, Jessop, Pipkin, PRL 34, 377 (1975)
+     +0.32  tau_oPs     Ps o         Vallery et al., PRL 90, 203402 (2003)
+     -0.30  nu0         Ps o         Hagena et al., PRL 71, 2887 (1993)
+     +0.22  3D52-3S12   H (F-srodek) Clark et al. 1979
+     +0.09  nu1         Ps o         Hagena et al. 1993
+klasa P:
+  1S-2S_H     reszta -0.0038352 MHz = -0.0000 ueV, wzgl. -1.56e-12, z -384
+  HFS1S_H     reszta +0.0797482 MHz = +0.0003 ueV, wzgl. +5.61e-05, z +7.97e+07
+  HFS2S_H     reszta +0.0038532 MHz = +0.0000 ueV, wzgl. +2.17e-05, z +575
+
+zgodnosc wzajemna podwojnych pomiarow:
+  nu0         Gurung et al. vs Hagena et al.: +0.32 sigma
+  nu2         Sheldon et al. vs Hagena et al. 1993: +2.00 sigma
+  HFS1S_Ps    Ritter et al. vs Ishida et al.: -2.33 sigma
+
+H1026a chi^2/N < 2: NIE (6.10)
+H1026b brak |z| > 5 w glownych: NIE (max 6.69)
+H1026c najwiekszy |z| (R5) to wodor: TAK (Lamb, H (F-srodek), z +6.69)
+H1026d klasa P wzgl. < 1e-4: TAK (max 5.61e-05)
+NASTEPNY CEL (R5): Lamb (H (F-srodek)), reszta +0.0214 MHz = z +6.69 wobec Bezginov et al., Science 365, 1007 (2019)
+
+POST HOC -- scisle j w 2P (rozszczepienie j nowych czlonow 1013, ana1013):
+  Lamb        reszta +0.0214 -> +0.0145 MHz (+0.00006 ueV), z +6.69 -> +4.52
+  2P32-2S12   reszta +0.0186 -> +0.0151 MHz (+0.00006 ueV), z +1.55 -> +1.26
+  2P32-2P12   reszta +0.0248 -> +0.0144 MHz (+0.00006 ueV), z +1.65 -> +0.96
+  chi^2 glowne ze scislym j: 82.90 / 18

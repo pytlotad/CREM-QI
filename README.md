@@ -12676,6 +12676,19 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Jedno zestawienie: silnik wobec wszystkich pomiarów (audyt 1026)
+
+Po dwóch ostatnich importach poprawek QED (1013 dla wodoru, 1014 dla pozytonium) zebraliśmy w jednej tabeli wszystkie linie,
+które silnik liczy i dla których istnieje pomiar z podaną niepewnością: osobno pozytonium para i orto, osobno wodór.
+Dla każdej linii liczymy, o ile niepewności pomiaru silnik się myli. Na 18 pomiarach suma kwadratów tych odchyleń wynosi
+110 (gdyby silnik był dokładny, oczekiwalibyśmy około 18). Prawie cały nadmiar dają trzy linie: przesunięcie Lamba w wodorze
+(silnik o 21 kHz za wysoko, 6,7 niepewności pomiaru), rozszczepienie nadsubtelne pozytonium (5,2 niepewności wobec pomiaru
+Rittera z 1984 r., ale tylko 0,6 wobec nowszego Ishidy z 2014 r. — te dwa pomiary same się różnią) i jedna linia struktury
+n = 2 pozytonium (4,3 niepewności wobec Gurunga 2020). Czasy życia p-Ps i o-Ps zgadzają się w niepewności. Trzy linie wodoru
+mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) liczymy osobno: silnik trafia je względnie do
+0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
+z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
+
 #### Model Becka z 2023 r.: ten sam Thomas, inny czynnik 2 (audyt 1024)
 
 J. L. Beck (Found. Phys. 2023, arXiv:2108.07267) opisuje elektron jako punkt krążący z prędkością światła wokół środka

@@ -1,0 +1,9 @@
+AUDYT 1026 -- PROVENANCE (ZESTAWIENIE CHI^2 SILNIKA WOBEC POMIAROW PO 1013-1014)
+Drzewo bazowe: 46472353 (audyt 1025).  Bez biegow silnika, kod bez zmian.
+Zrodla liczb silnika (sprawdzane doslownie w ana1026.py): section-1014/out/ana1014.txt,
+  section-1014/out/validation_after.txt, section-1013/out/ana1013.txt, section-955/out/ana955.txt,
+  Model.md sek. 9 (tau p-Ps 575, tau 2p / 3p wodoru 738); HFS 2S wodoru z kodu
+  (modules/secular_spin_orbit.hpp:869 quiggaRosnerContactDensity, n^-3; modules/crem_collapse.hpp:920
+  qedHyperfineShiftPerDensity tylko dla par czastka-antyczastka).
+Pliki: prereg1026.txt (2026-12-12 09:56, UZUPELNIENIE 1 09:58), ana1026.py, out/ana1026.txt.
+Uruchomienie: python3 ana1026.py (z katalogu section-1026).

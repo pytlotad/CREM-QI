@@ -1,0 +1,105 @@
+PREREG 1026 -- zestawienie chi^2 silnika wobec pomiarow po audytach 1013-1014
+Zapisano: 2026-12-12 09:56 CET (przed napisaniem ana1026.py i przed jakimkolwiek rachunkiem)
+Polecenie autora: "Zrobmy 1" (kandydat 1 z raportu 1025: zestawienie chi^2
+silnika wobec pomiarow po 1013-1014, wszystkie linie wodoru F = 0 / F = 1 i Ps
+p / o w sigmach, najwieksze pozostale odchylenie jako nastepny cel; bez biegow).
+
+JUZ PRZED PREREGIEM (znane autorowi zestawienia z wczesniejszych audytow)
+- Ps po 1014 (ana1014.txt): reszty w sigmach -4,28 (nu0 Gurung), -0,30 (nu0
+  Hagena), +0,09 (nu1 Hagena), -1,12 (nu2 Sheldon), +1,66 (nu2 Hagena), +0,86
+  (2^3S1 - 2^1P1 Ley), +1,43 (1S-2S Fee), +5,17 (HFS Ritter), -0,62 (HFS
+  Ishida); chi^2 = 52,35 / 9.
+- Wodor po 1013 (ana1013.txt): Lamb +6,7 sigma (Bezginov), 2P3/2 - 2S1/2
+  +1,6 sigma (Hagley-Pipkin), 1S-2S -0,0039 MHz (Parthey, sigma 10 Hz),
+  3D5/2 - 3S1/2 +0,22 sigma (Clark).
+- Tabela sekcji 9 Model.md: 2P3/2 - 2P1/2 10 969,0698 MHz (walidacja 1014),
+  HFS 2P1/2 59,1687 MHz, czasy zycia 2p / 3p wodoru 1,59572 / 5,27013 ns,
+  p-Ps 125,161 ps, o-Ps 142,045709 ns (walidacja 1014).
+- HFS 1S wodoru silnika 1 420,4855 MHz (677, 955 "cel modelu"); gestosc
+  kontaktu silnika quiggaRosnerContactDensity przy L = hbar/2 = 1/(pi a^3 n^3),
+  wodor bez poprawki QED HFS (qedHyperfineShiftPerDensity tylko dla par
+  czastka-antyczastka), wiec HFS 2S silnika = HFS 1S / 8.
+Te liczby sa wiec znane; zestawienie ich nie odkrywa, tylko porzadkuje
+wedlug reguly ponizej.
+
+REGULA
+R1. Zbior linii (kazda z cytowanym pomiarem; liczba silnika z pliku
+    wyjsciowego audytu albo z walidacji 1014; zrodlo kazdej liczby w
+    ana1026.py):
+    Ps (kanal podany przy kazdej linii; p-Ps i o-Ps osobno):
+      o-Ps nu0, nu1, nu2 (2^3S1 - 2^3P_J); o/p 2^3S1 - 2^1P1; o-Ps 1S-2S;
+      o - p HFS 1S; tau p-Ps; tau o-Ps.
+    Wodor (F = 0 / F = 1 osobno tam, gdzie pomiar je rozroznia):
+      Lamb 2S1/2 - 2P1/2; 2P3/2 - 2S1/2; 2P3/2 - 2P1/2; 1S-2S (srodek
+      nadsubtelnej); 3D5/2 - 3S1/2; HFS 2P1/2 (F=1 - F=0); HFS 1S
+      (F=1 - F=0); HFS 2S (F=1 - F=0); tau 2p; tau 3p.
+    Pomiary i sigmy dokladnie jak w ana1014.py / ana1013.py / tabeli
+    sekcji 9; nowe tylko: Hellwig 1970 1 420,405751768(1) MHz, Kolachevsky
+    2009 177,5568343(67) MHz (obie juz w ana955.py), Al-Ramadhan, Gidley
+    1994 lambda_p = 7990,9(1,7) us^-1, Vallery 2003 lambda_o = 7,0404(13)
+    us^-1 (sigma stat i syst w kwadraturze), Bickel-Goodman 1966 1,600(4) /
+    5,58(13) ns, Lundeen-Jessop-Pipkin 1975 59,22(14) MHz, Hagley-Pipkin /
+    Lundeen-Pipkin 10 969,045(15) MHz.
+R2. z = (silnik - pomiar) / sigma_exp; tylko sigma pomiaru (bez niepewnosci
+    teorii -- zadnych sigm teorii spoza cytowanych zrodel).
+R3. Klasa P (precyzja): linie, w ktorych sigma_exp < 1 kHz (wodor 1S-2S,
+    HFS 1S, HFS 2S). Raportowane w sigmach i wzglednie, ale poza chi^2
+    glownym: silnik nie ma czlonow tej skali (struktura protonu, odrzut
+    wyzszego rzedu, QED HFS wodoru), a stale silnika (R_inf, r_p z CODATA
+    2022) sa z tych samych pomiarow wyznaczone.
+R4. chi^2 glowne = suma z^2 po liniach spoza klasy P; osobno sumy Ps i
+    wodoru; liczba stopni swobody = liczba pomiarow (silnik nie ma
+    parametrow dopasowanych do tych linii).
+R5. Nastepny cel = linia glowna o najwiekszym |z|. Jesli dwa pomiary tej
+    samej linii sa wzajemnie niezgodne (> 2 sigma miedzy soba), linia
+    zostaje celem tylko wtedy, gdy |z| > 3 wobec obu.
+
+PYTANIA (hipotezy z progami)
+H1026a: chi^2 glowne / liczba pomiarow < 2.
+H1026b: zadna linia glowna nie ma |z| > 5.
+H1026c: najwiekszy |z| w zbiorze glownym ma linia wodoru (nie Ps).
+H1026d: w klasie P wszystkie reszty wzgledne < 1e-4.
+
+DECYZJA
+- Nastepny cel wg R5 wpisany do raportu jako kandydat 1.
+- Brak zmian kodu, brak biegow silnika, brak zmian walidacji.
+
+LIMITS
+- Zadnych biegow; tylko rachunek arytmetyczny na liczbach z wyjsc 1013 /
+  1014 / walidacji / tabeli sekcji 9.
+- HFS 2S wodoru silnika nie jest drukowana przez silnik; ustalona z kodu
+  (n^-3 gestosci kontaktu) -- ujawnione jako "z kodu, nie z wydruku".
+- p-Ps 125,161 ps z tabeli (575); po 575 tempa anihilacji bez zmian.
+
+UJAWNIENIE
+- Progi H1026a-d wybrane przez wykonawce po przeczytaniu liczb z 1013 /
+  1014 (patrz JUZ PRZED PREREGIEM); hipotezy maja wiec charakter
+  porzadkujacy, nie odkrywczy.
+
+UZUPELNIENIE 1 (2026-12-12 09:58, po rachunku ana1026.py; mtime pliku
+zostawiony na chwili preregu)
+CZASY: prereg 09:56; ana1026.py napisany i uruchomiony 09:57-09:58.
+ODSTEPSTWA: brak w regule. Kazda liczba silnika sprawdzona w ana1026.py
+  doslownym wystapieniem w pliku zrodlowym (src()); HFS 2S wodoru z kodu
+  (HFS 1S / 8), jak zapowiedziano w LIMITS. Tau p-Ps / o-Ps przeliczone z
+  temp pomiaru (sigma stat i syst o-Ps w kwadraturze: 0,0013 us^-1).
+WERDYKTY (wg litery):
+  H1026a NIE: chi^2 glowne 109,82 / 18 = 6,10 (Ps 52,95 / 11, wodor
+    56,87 / 7).
+  H1026b NIE: Lamb 2S1/2 - 2P1/2 +6,69 sigma (Bezginov 2019), HFS Ps
+    +5,17 sigma (Ritter 1984).
+  H1026c TAK: najwiekszy |z| = Lamb wodoru (srodek F).
+  H1026d TAK: klasa P wzglednie 1S-2S -1,6e-12, HFS 1S +5,6e-5, HFS 2S
+    +2,2e-5 (max 5,6e-5 < 1e-4).
+RAPORT: ranking |z|: Lamb +6,69; HFS Ps Ritter +5,17; nu0 Gurung -4,28;
+  tau 3p -2,38; reszta |z| <= 1,66. Pary pomiarow: HFS Ps Ritter - Ishida
+  -2,33 sigma miedzy soba, nu2 Sheldon - Hagena +2,00, nu0 +0,32. Kanaly:
+  p-Ps chi^2 0,49 / 1, o-Ps 24,55 / 7, o - p (HFS) 27,16 / 2, o/p 0,75 / 1;
+  wodor srodek F 49,91 / 4, F1 - F0 (2P1/2) 0,13 / 1, tempa 6,83 / 2.
+  Bez Lamba chi^2 65,10 / 17.
+POST HOC (poza regula): scisle j w 2P (rozszczepienie j nowych czlonow
+  1013, juz drukowane w ana1013): Lamb +0,0214 -> +0,0145 MHz (+4,52
+  sigma), 2P3/2 - 2S1/2 +1,26, 2P3/2 - 2P1/2 +0,96 sigma; chi^2 82,90 /
+  18. Lamb zostaje pierwszy takze ze scislym j.
+DECYZJA: nastepny cel (R5) = Lamb wodoru 2S1/2 - 2P1/2, reszta +0,0214
+  MHz (+0,0145 ze scislym j) wobec Bezginov 2019. Bez zmian kodu.

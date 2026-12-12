@@ -1,0 +1,84 @@
+PREREG 1029 -- czesc anomalna Sommerfelda z (m_r/m)^2 (wodor), zmiana domyslna
+Zapisano: 2026-12-12 16:01 CET (przed zmiana kodu i przed biegami)
+Polecenie autora: "Zrobmy 1" (kandydat 1 z 1028: czesc anomalna 2P z
+czynnikiem (m_r/m)^2 zamiast (m_r/m)^1; zmiana domyslna z regresja).
+
+JUZ PRZED PREREGIEM
+- 1028: E_L(2P1/2) silnika -10,173 kHz od Yerokhin, Pachucki, Patkos
+  (arXiv:1809.00462, tab. VII); 2S zgodne (-0,014 kHz). Bilans: -9,210 kHz
+  z czynnika x = m_r/m w czesci anomalnej (lambda - 1) [F(k) - F(L_l)],
+  teoria ma x^2 (wiersz RRM YPP odtworzony tylko przy x^2); -0,701 kHz
+  a_e (Z alpha)^6 z Sommerfelda; -0,262 kHz bez nazwy.
+- Przed preregiem (16:00) sonda p1027 na drzewie c3ae4dd4 z i bez
+  CREM_SOMMERFELD_DIRAC_G=1: czesc anomalna 2P1/2 -16,921300, 2P3/2
+  +8,460444 MHz; przewidywane przesuniecie (x - 1) * czesc anomalna:
+  2P1/2 +0,009211, 2P3/2 -0,004605, 3P1/2 +0,002729, 3P3/2 -0,001365,
+  3D3/2 +0,000819, 3D5/2 -0,000546, 4P +0,001151 / -0,000576,
+  4D +0,000345 / -0,000230, 4F +0,000164 / -0,000123 MHz; S: 0.
+
+ZMIANA (jedna)
+- sommerfeldLevelFineStructureEnergy (galaz domyslna): lambda = |g| - 1
+  zastapione przez 1 + (|g| - 2) x, x = m_r/m lzejszej czastki
+  (m_r = m M/(m + M)). Galaz opt-in 763 (precesja) bez zmian (ma juz
+  x^2 w czynniku (g - 1) + g m/M).
+- Przelacznik CREM_H_ANOM_X1=1 przywraca stan c3ae4dd4 bajt w bajt.
+- Dotyczy pary nie czastka-antyczastka przy l >= 1 (wodor, antywodor,
+  muonium); Ps nie (funkcja wraca wczesniej); stany S nie.
+
+PYTANIA (hipotezy z progami)
+H1029a (zgodnosc z rachunkiem przed preregiem): sonda p1029 (= p1027) po
+  zmianie: przesuniecia F wszystkich stanow l >= 1 (n = 2..4) rowne
+  przewidywanym wyzej do 2e-6 MHz; stany S dokladnie 0.
+H1029b (wylacznik): CREM_H_ANOM_X1=1 = drzewo c3ae4dd4 bajt w bajt w 6
+  biegach regresji (1, 2, L2, 5Ps, 5H, 6) i w sondzie.
+H1029c (zasieg): biegi Ps (1, 2, L2, 5Ps, 6) nowe = stare bajt w bajt;
+  5H moze sie roznic.
+H1029g (GLOWNA, pomiar): Lamb 2S1/2 - 2P1/2 wobec Bezginov et al. 2019
+  1057,8298(32) MHz: |z| < 2 (przed +4,53); 2P3/2 - 2S1/2 wobec Hagley,
+  Pipkin 1994 9911,200(12): |z| < 2; 2P3/2 - 2P1/2 wobec 10 969,045(15):
+  |z| < 1.
+H1029v: walidacja PASS po przeliczeniu wierszy [W], ktore sie ruszaja
+  (oczekiwany tylko 2P3/2 - 2P1/2) -- przeliczenie o wartosc silnika.
+
+DECYZJA
+- a, b, c, v TAK i g TAK -> zmiana domyslna zostaje; nastepny kandydat:
+  podwojne a_e (Z alpha)^6 (-0,701 kHz) wobec G_SE importu 1013.
+- a lub b NIE -> blad implementacji, naprawic przed commitem.
+- g NIE przy a TAK -> zmiana zostaje (jest scisla wobec teorii), cel
+  Lamba bez zmian, szukac reszty.
+
+LIMITS
+- Regresja 6 biegow jak 1027; ulimit -v 4000000; LC_ALL=C; bez
+  distributions/; biegi w scratchpadzie.
+- Wodor F = 0 / F = 1: zmiana jest w energii poziomu, nie w kontakcie --
+  obie skladowe przesuniete jednakowo; raport podaje to wprost.
+
+UJAWNIENIE
+- Liczby H1029a i oczekiwane z H1029g sa znane (1028 post hoc i sonda
+  przed preregiem: Lamb ok. +5,3 kHz = +1,65 sigma; FS ok. +0,6 kHz).
+  Test sprawdza implementacje i zasieg, nie odkrywa liczby.
+
+UZUPELNIENIE 1 (2026-12-12 18:05, po biegach; mtime pliku zostawiony na
+chwili preregu)
+CZASY: zmiana kodu i sonda 16:01-16:10 (pierwsza proba sondy przerwana:
+  zapelniony scratchpad przy git archive z audits/; po wykluczeniu
+  audits/ z kopii drzewa powtorzona); regresja (runs/reg.sh, 18 biegow)
+  ok. 16:12-17:53; walidacja po przeliczeniu wiersza [W] 17:55-18:03.
+ODSTEPSTWA: brak w regule. Kopie drzewa w regresji bez audits/ (biegi
+  ich nie czytaja).
+WERDYKTY (wg litery):
+  H1029a TAK: max |przesuniecie - przewidywanie| 1,0e-6 MHz (prog 2e-6);
+    2P1/2 +0,009211, 2P3/2 -0,004605 MHz; stany S dokladnie 0.
+  H1029b TAK: CREM_H_ANOM_X1=1 = c3ae4dd4 bajt w bajt (sonda i 6 biegow).
+  H1029c TAK: biegi Ps bez zmian; 5H rowniez bajt w bajt.
+  H1029g TAK: Lamb 1057,8351 MHz, +0,0145 -> +0,0053 MHz, z +4,53 ->
+    +1,65 (< 2); 2P3/2 - 2S1/2 z +0,88; 2P3/2 - 2P1/2 10 969,0456 MHz,
+    z +0,04 (< 1).
+  H1029v TAK: przed przeliczeniem FAIL tylko na 2P3/2 - 2P1/2 (-0,0134);
+    po 10 969,059 -> 10 969,046 PASS 25/25 (72/72); linie 2p -> 1s w
+    tolerancji (2P1/2 +3,8e-11 eV).
+RAPORT: F = 0 / F = 1 jednakowo. Lamb silnik - YPP +10,16 -> +0,95 kHz
+  (pozostaje -0,70 kHz a_e (Z a)^6 i -0,26 kHz bez nazwy w 2P1/2).
+POST HOC: brak.
+DECYZJA: zmiana domyslna zostaje; kandydat: podwojne a_e (Z a)^6
+  (-0,70 kHz) wobec G_SE importu 1013.

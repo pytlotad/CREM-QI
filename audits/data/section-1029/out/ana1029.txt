@@ -1,0 +1,33 @@
+Audyt 1029 -- czesc anomalna Sommerfelda z (m_r/m)^2 (wodor)
+zmiana poziomow (po - przed), MHz:
+  F_1S     +0.000000 MHz = +0.000e+00 ueV
+  U_1S_F1  +0.000000 MHz = +0.000e+00 ueV
+  F_2S     +0.000000 MHz = +0.000e+00 ueV
+  U_2S_F1  +0.000000 MHz = +0.000e+00 ueV
+  F_2P1/2  +0.009211 MHz = +3.809e-05 ueV
+  F_2P3/2  -0.004605 MHz = -1.904e-05 ueV
+  F_3S     +0.000000 MHz = +0.000e+00 ueV
+  U_3S_F1  +0.000000 MHz = +0.000e+00 ueV
+  F_3P1/2  +0.002730 MHz = +1.129e-05 ueV
+  F_3P3/2  -0.001364 MHz = -5.641e-06 ueV
+  F_3D3/2  +0.000819 MHz = +3.387e-06 ueV
+  F_3D5/2  -0.000546 MHz = -2.258e-06 ueV
+  F_4S     +0.000000 MHz = +0.000e+00 ueV
+  U_4S_F1  +0.000000 MHz = +0.000e+00 ueV
+  F_4P1/2  +0.001151 MHz = +4.760e-06 ueV
+  F_4P3/2  -0.000575 MHz = -2.378e-06 ueV
+  F_4D3/2  +0.000346 MHz = +1.431e-06 ueV
+  F_4D5/2  -0.000230 MHz = -9.512e-07 ueV
+  F_4F5/2  +0.000164 MHz = +6.782e-07 ueV
+  F_4F7/2  -0.000124 MHz = -5.128e-07 ueV
+H1029a: max |przesuniecie - przewidywanie| 1.0e-06 MHz (prog 2e-6), max |dS| 0.0e+00 (prog 0) -> TAK
+przelacznik CREM_H_ANOM_X1=1 = przed (sonda): TAK
+
+Lamb 2S1/2 - 2P1/2: silnik 1057.8351 MHz = 283.4019 mm = 4.374854 ueV
+   przed 1057.8443 -> po 1057.8351 MHz; wobec 1057.8298(0.0032) [Bezginov et al., Science 365, 1007 (2019)]: +0.0145 -> +0.0053 MHz (+0.00002 ueV), z +4.53 -> +1.65 (prog |z| < 2)
+2P3/2 - 2S1/2: silnik 9911.2105 MHz = 30.2478 mm = 40.989473 ueV
+   przed 9911.2151 -> po 9911.2105 MHz; wobec 9911.2000(0.012) [Hagley, Pipkin, PRL 72, 1172 (1994)]: +0.0151 -> +0.0105 MHz (+0.00004 ueV), z +1.26 -> +0.88 (prog |z| < 2)
+2P3/2 - 2P1/2: silnik 10969.0456 MHz = 27.3308 mm = 45.364328 ueV
+   przed 10969.0594 -> po 10969.0456 MHz; wobec 10969.0450(0.015) [Hagley, Pipkin 1994; Lundeen, Pipkin, PRL 46, 232 (1981)]: +0.0144 -> +0.0006 MHz (+0.00000 ueV), z +0.96 -> +0.04 (prog |z| < 1)
+H1029g: TAK
+F = 0 / F = 1: zmiana jest w energii poziomu F, nie w kontakcie U -- obie skladowe przesuniete tak samo.

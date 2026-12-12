@@ -1,0 +1,9 @@
+AUDYT 1029 -- PROVENANCE (CZESC ANOMALNA SOMMERFELDA Z (m_r/m)^2, WODOR; ZMIANA DOMYSLNA; CREM_H_ANOM_X1=1 PRZYWRACA 1028)
+Kod: drzewo c3ae4dd4 + modules/crem_collapse.hpp (sommerfeldLevelFineStructureEnergy: lambda = 1 + (|g| - 2) m_r/m zamiast |g| - 1)
+  + modules/maxwell_validation.hpp (wiersz [W] H 2P3/2 - 2P1/2 10969.059 -> 10969.046).
+Prereg prereg1029.txt (2026-12-12 16:01; UZUPELNIENIE 1 18:05).
+Sonda: p1029.cpp (= p1027 = p1013) -> runs/probe.sh -> out/p1029_before.txt (c3ae4dd4), out/p1029_after.txt, out/p1029_x1.txt
+  (CREM_H_ANOM_X1=1); ana1029.py -> out/ana1029.txt.
+Regresja: runs/reg.sh (old = git archive c3ae4dd4 bez audits/, new, new_off z CREM_H_ANOM_X1=1; biegi 1, 2, L2, 5Ps, 5H, 6) ->
+  out/regression1029.txt, out/validation.txt (przed przeliczeniem [W]); runs/val.sh -> out/validation_after.txt (PASS 25/25, 72/72).
+  Surowe out/err: runs/runs1029.tar.xz (bez distributions/).  out/reg1029.log -- znacznik konca.

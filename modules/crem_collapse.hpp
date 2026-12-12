@@ -1478,7 +1478,7 @@ inline bool precessionSpinOrbitEnergy(double semiMajorAxis,int l,double kHbar,do
 // (2l + 1)), so F(k hbar) - F(L_l) is the level's spin-orbit energy at
 // g = 2, Thomas included.  Scaled by lambda = |g| - 1 of the lighter
 // particle, as in Breit-Pauli (audit 514a: hydrogen lambda = 1 + 2 a_e);
-// linear, the only form that works (514).
+// linear, the only form that works (514).  Since 1029 lambda = 1 + (|g| - 2) m_r/m.
 inline double sommerfeldLevelFineStructureEnergy(double semiMajorAxis,
         Vec3 axis,const Vec3& firstMoment,const Vec3& secondMoment,
         double orbitalAngularMomentum) {
@@ -1490,8 +1490,15 @@ inline double sommerfeldLevelFineStructureEnergy(double semiMajorAxis,
     const int l=std::max(1,static_cast<int>(
         std::lround(orbitalAngularMomentum/hbar-0.5)));
     const double langer=levelFineStructureEnergy(semiMajorAxis,(l+0.5)*hbar);
+    // audit 1029: the anomalous part (|g| - 2) carries x = m_r/m once more --
+    // F(k) - F(L_l) is already at the reduced mass (x^1), Breit-Pauli's a_e
+    // term is x^2 (Yerokhin, Pachucki, Patkos 2019; 1028: 2P1/2 -9.21 kHz).
+    // CREM_H_ANOM_X1=1 restores lambda = |g| - 1 (audit 516).
+    static const bool anomX1=std::getenv("CREM_H_ANOM_X1")!=nullptr;
+    const double gLight=std::abs(firstMass<secondMass?firstGFactor:secondGFactor);
+    const double xReduced=std::max(firstMass,secondMass)/(firstMass+secondMass);
     const double lambda=diracG?1.0
-        :std::abs(firstMass<secondMass?firstGFactor:secondGFactor)-1.0;
+        :anomX1?gLight-1.0:1.0+(gLight-2.0)*xReduced;
     // audit 721: the hydrogen Lamb import is j-independent -- it stays at
     // Langer's value and is kept out of the spin-orbit difference (k = l + 1
     // would otherwise read the l + 1 Bethe logarithm).

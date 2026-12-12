@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Rivas w polu atomu: spin–orbita z przeciwnym znakiem (audyt 1032)
+
+W drugiej pracy (J. Phys. A 36, 4703 (2003)) Rivas pisze równania ruchu swojego elektronu w polu: ładunek krąży z prędkością
+światła wokół środka masy, a środek masy definiuje tak samo jak dla cząstki swobodnej. Policzyliśmy dokładnie, gdzie średnio
+przebywa ładunek, gdy taki elektron się porusza: jest przesunięty w bok o 3/2 pewnej długości (spin razy prędkość przez mc²),
+a żeby dostać zmierzone sprzężenie spinu z orbitą, musiałby być przesunięty o −1/2 tej długości. W atomie wodoru dałoby to
+rozszczepienie 2P₃/₂ − 2P₁/₂ równe −32,8 GHz zamiast zmierzonych +10,97 GHz — odwrócone i trzy razy za duże. Nasz model ma
+właściwą połowę z warunku, którym wiąże spin z pędem (warunek Tulczyjewa). To nazwana różnica dwóch opisów, nie zmiana modelu.
+
 #### Rivas 2003: cząstka elementarna bez stanów wzbudzonych (audyt 1031)
 
 M. Rivas (arXiv:physics/0312107) nie wychodzi od równań ruchu, tylko od wymagania, by każdą zmianę stanu cząstki elementarnej

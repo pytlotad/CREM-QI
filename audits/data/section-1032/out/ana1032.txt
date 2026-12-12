@@ -1,0 +1,16 @@
+V/c 0.0   gamma 1.000000  |v_ladunku| - c max 1.1e-41  q: max|q - q0 - V t| (y: |q_y - q0_y|) 0.00e+00 R  delta = <r - q>_t: x -1.316e-43, y +0.000000000000 R  kappa = delta_y/(R V) n/d
+V/c 0.01  gamma 1.000050  |v_ladunku| - c max 1.1e-41  q: max|q - q0 - V t| (y: |q_y - q0_y|) 2.65e-41 R  delta = <r - q>_t: x -1.316e-43, y +0.015000000000 R  kappa = delta_y/(R V) +1.500000000
+V/c 0.05  gamma 1.001252  |v_ladunku| - c max 2.3e-41  q: max|q - q0 - V t| (y: |q_y - q0_y|) 4.02e-41 R  delta = <r - q>_t: x -1.314e-43, y +0.075000000000 R  kappa = delta_y/(R V) +1.500000000
+V/c 0.1   gamma 1.005038  |v_ladunku| - c max 2.3e-41  q: max|q - q0 - V t| (y: |q_y - q0_y|) 5.02e-41 R  delta = <r - q>_t: x -1.309e-43, y +0.150000000000 R  kappa = delta_y/(R V) +1.500000000
+V/c 0.3   gamma 1.048285  |v_ladunku| - c max 2.3e-41  q: max|q - q0 - V t| (y: |q_y - q0_y|) 6.89e-41 R  delta = <r - q>_t: x -1.255e-43, y +0.450000000000 R  kappa = delta_y/(R V) +1.500000000
+H1032e (q z (28): V = 0 |q| < 1e-12, ruch jednostajny < 1e-9 R): TAK
+H1032k (|kappa + 1/2| < 0,01 przy V/c = 0,01): kappa = +1.500000000 -> NIE
+H1032s (delta wzdluz V < 1e-9 R; wzdluz S = 0 z konstrukcji -- ruch plaski): TAK
+Rozklad (V/c = 0,01): delta = (<r>_t - x_c) + (x_c - q), x_c = pchniety srodek ukladu spoczynkowego (x = V t, y = 0)
+  <r_y>_t - x_c = +0.500000000 R V  (srednia ladunku po czasie lab wzgledem srodka pchnietego)
+  x_c - q_y     = +1.000000000 R V  (srodek pchniety wzgledem srodka masy Rivasa z (28))
+  energia: U = -e delta.E = -e kappa S.(V x E)/(m c^2) = (-2 kappa) x U_Dirac, U_Dirac = (e/(2 m c^2)) S.(V x E) (z Thomasem, g = 2)
+  kappa = +3/2 -> U = -3 U_Dirac; sama srednia ladunku (bez x_c - q) dalaby (-2 <r_y>/(R V)) U_Dirac
+  2P3/2 - 2P1/2 rzedu a^4, Rivas, q z (28) (kappa = +3/2)       -32831.064 MHz = -135.778 ueV (9.1314 mm) wobec 10969.045(15) MHz (Hagley, Pipkin 1994; Lundeen, Pipkin 1981)
+  2P3/2 - 2P1/2 rzedu a^4, sama srednia ladunku (kappa = +1/2)  -10943.688 MHz = -45.259 ueV (27.3941 mm) wobec 10969.045(15) MHz (Hagley, Pipkin 1994; Lundeen, Pipkin 1981)
+  2P3/2 - 2P1/2 rzedu a^4, Dirac z Thomasem (kappa = -1/2)      +10943.688 MHz = +45.259 ueV (27.3941 mm) wobec 10969.045(15) MHz (Hagley, Pipkin 1994; Lundeen, Pipkin 1981)

@@ -1,0 +1,46 @@
+AUDYT 1032 -- PED UKRYTY / PRZESUNIECIE SRODKA W MODELU RIVASA (J. PHYS. A 36, 4703 (2003), arXiv:physics/0112005) WOBEC
+WARUNKU TULCZYJEWA MODELU (570, 993, 835).  OFFLINE (RACHUNEK KINEMATYCZNY), BEZ BIEGOW SILNIKA, KOD BEZ ZMIAN.
+PREREG 2026-12-12 20:39 (przed rachunkiem).  Polecenie autora: "Zrobmy 2" (kandydat 2: ped ukryty Rivasa w polu [10], usredniony
+po drganiu, wobec Tulczyjewa modelu; hipoteza z progiem dla czynnika 1/2).
+ZRODLO (odczyt ar5iv v2 przed preregiem, przez agenta web-fetch; numery rownan wg ar5iv).  Sek. 3: K = H r/c^2 - P t - S x v/c^2,
+  J = r x P + S; w ukladzie srodka masy m c^2 r = S x v, R = S/mc, omega = mc^2/S.  Rown. (28) (wzgl., c = 1, R = 1):
+  q = r + 2 (r2.r2) r2 / [ (r2.r2)^(3/2) + (r3.r3) - 3 (r2.r3)^2 / (4 r2.r2) ],  rk = d^k r/dt^k.  Rown. (31)-(33) w polu:
+  P = m gamma(q') q' (ta sama definicja q co bez pola: "the same definition of the center of mass position"),
+  m q'' = (e/gamma)[E + r' x B - q'((E + r' x B).q')], pola w r; rownanie wewnetrzne (33) bez pola.  BRAK w pracy: rownania spinu
+  w polu, usrednienia, pedu ukrytego, Thomasa, spin-orbity, BMT, liczb wobec pomiaru.
+JUZ PRZED PREREGIEM.  Model: p - m u = S x F/(m c^2) (Tulczyjew, 570; dokladnie 993); start w srodku Tulczyjewa
+  x += lambda (S x v)/(2 m c^2), lambda* ok. 1 (835, 837).  713: okrag Rivasa = G2 (Darwin 1/3, 2S1/2 - 2P1/2 -14 584,93 MHz,
+  wykluczony).  Wniosek z rown. (32) przed rachunkiem: w ukladzie protonu (B = 0) jedyna zaleznosc sily na q od spinu to
+  <E(q + rho)> po czasie lab; rzad nieparzysty: przesuniecie delta = <r - q>_t.  Jesli delta = kappa S x V/(m c^2), energia
+  U = -e kappa S.(V x E)/(m c^2); spin-orbita Diraca z Thomasem (g = 2), (e/(2 m c^2)) S.(V x E), wymaga kappa = -1/2.
+RACHUNEK.  Okrag w ukladzie srodka masy: S = +z S, ladunek zgodnie z m c^2 r = S x v (ruch zgodny z zegarem patrzac z +z),
+  |v| = c, promien R.  Pchniecie V wzdluz x (prostopadle do S); linia swiata ladunku w czasie lab t; pochodne analityczne po t;
+  q(t) z rown. (28); delta = srednia (r - q) po jednym okresie w czasie lab (rowne kroki w t).  V/c = 0, 0,01, 0,05, 0,1, 0,3.
+PYTANIA.
+  H1032e (kontrola transkrypcji (28)): przy V = 0 |q| < 1e-12 R; przy V > 0 q porusza sie jednostajnie: max |q - q0 - V t| < 1e-9 R
+    (jesli NIE -- transkrypcja (28) zla albo definicja inna; wtedy wynik k nieobowiazujacy).
+  H1032k (GLOWNA): kappa = delta_y / (R V/c) przy V/c = 0,01: |kappa + 1/2| < 0,01 -> TAK (usredniony Rivas = spin-orbita Diraca
+    z Thomasem, ta sama polowa co Tulczyjew modelu); inaczej nazwana roznica (kappa = -1 / 0 / +1/2 ...).
+  H1032s (zasieg): skladowe delta wzdluz V i wzdluz S < 1e-9 R (przesuniecie tylko wzdluz S x V).
+DECYZJA.  Wpis "Wobec Rivasa" (sekcja 2 Model.md) uzupelniony o wynik; tabela, paragraf, lista, README, Artykul, log.  Kod bez zmian.
+LIMITS.  Tylko kinematyka swobodna (q' stale); w polu Rivas zachowuje te sama definicje q, wiec przesuniecie w ruchu orbitalnym
+  przy V(t) wolnozmiennym (omega_orb / omega_ZB ok. 1e-5) -- przyblizenie adiabatyczne.  Darwin (rzad parzysty) = G2 z 713, nie
+  liczony ponownie.  Ps (dwa okregi) nie liczony.  Wodor F = 0 / F = 1: spin-orbita bez zaleznosci od F.
+UJAWNIENIE.  Drzewo 50306176.  Oczekiwanie autora odpowiedzi: kappa = -1/2 (Moller) prawdopodobne, nieznane przed rachunkiem.
+UZUPELNIENIE 1 (2026-12-12 20:43, po rachunku; mtime pliku zostawiony na chwili preregu).
+CZASY.  ana1032.py 20:39-20:41 (mpmath, 40 cyfr; pochodne analityczne po parametrze, kwadratura po okresie).
+ODSTEPSTWA.  Brak w regule.  Dodano po regule (raport, nie werdykt): rozklad delta na (<r>_t - x_c) + (x_c - q) i skutek dla
+  2P3/2 - 2P1/2 rzedu a^4.
+WERDYKTY (wg litery).
+  H1032e TAK: V = 0 |q| = 0; ruch q jednostajny do 7e-41 R przy V/c 0,01-0,3; |v_ladunku| = c do 2e-41.
+  H1032k NIE: kappa = +1,500000000 przy kazdym V/c (0,01; 0,05; 0,1; 0,3) -- nie -1/2.
+  H1032s TAK: skladowa wzdluz V 1e-43 R.
+RAPORT.  delta = <r - q>_t = +(3/2) S x V/(m c^2) = (<r>_t - x_c) + (x_c - q) = +1/2 + 1 (w R V): srednia ladunku po czasie lab
+  przesunieta o +1/2 (efekt Mollera, dylatacja czasu po dwoch stronach okregu), a srodek masy Rivasa z (28) lezy o -1 od pchnietego
+  srodka spoczynkowego.  Energia w polu protonu (B = 0, rown. (32)): U = -e delta.E = -3 U_Dirac; 2P3/2 - 2P1/2 rzedu a^4:
+  -32 831,064 MHz (-135,778 ueV, 9,1314 mm) wobec +10 969,045(15) MHz -- znak odwrocony, 3 razy; sama srednia ladunku (kappa = 1/2)
+  dalaby -10 943,688 MHz (znak odwrocony).  Spin-orbita Diraca wymaga kappa = -1/2.  Stosunek -2 kappa nie zalezy od znaku ladunku
+  ani od zwrotu S.  F = 0 / F = 1 jednakowo; Ps nie liczony.
+POST HOC.  Brak.
+DECYZJA.  Nazwana roznica: usredniony model Rivasa z jego definicja srodka masy w polu (P = m gamma q') daje spin-orbite -3 x Dirac;
+  model (Tulczyjew, polowa) daje Diraca.  Wpis do "Wobec Rivasa"; kod bez zmian.

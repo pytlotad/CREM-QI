@@ -1,0 +1,9 @@
+AUDYT 1028 -- PROVENANCE (LAMB WODORU, KROK 2: ROZKLAD 2S I 2P1/2 SILNIKA WOBEC TEORII YPP 2019)
+Drzewo bazowe: 19f2120b (audyt 1027).  Bez biegow silnika, kod bez zmian.
+Zrodla teorii (odczyt ar5iv 2026-12-12 przez web-fetch, liczby doslownie w ana1028.py):
+  V. A. Yerokhin, K. Pachucki, V. Patkos, arXiv:1809.00462 (rown. (1)-(6), (41), (42); tabele VII, VIII);
+  M. Horbatsch, E. A. Hessels, Phys. Rev. A 93, 022513 (2016), arXiv:1601.01057 (R_p, tabele III, IV, VII).
+Pomiar: Bezginov i in., Science 365, 1007 (2019), 1057,8298(32) MHz, r_p 0,833(10) fm.
+Pliki: prereg1028.txt (2026-12-12 12:12, UZUPELNIENIE 1 12:14), p1028.cpp, run.sh, ana1028.py,
+  out/p1028.txt, out/p1028_nolamb.txt (CREM_NO_H_LAMB=1), out/p1028_g2_nolamb.txt (+ CREM_SOMMERFELD_DIRAC_G=1), out/ana1028.txt.
+Uruchomienie: bash run.sh; python3 ana1028.py.

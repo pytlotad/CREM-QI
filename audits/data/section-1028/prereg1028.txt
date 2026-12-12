@@ -1,0 +1,106 @@
+PREREG 1028 -- Lamb wodoru, krok 2: rozklad 2S i 2P1/2 silnika wobec teorii (Yerokhin, Pachucki, Patkos 2019)
+Zapisano: 2026-12-12 12:12 CET (przed sonda p1028 i ana1028.py)
+Polecenie autora: "Zrobmy 1" (kandydat 1 z 1027: rozklad 2S i 2P1/2 czlon
+po czlonie wobec opublikowanej teorii + test promienia protonu; bez biegow).
+
+JUZ PRZED PREREGIEM
+- Silnik po 1027: Lamb 2S1/2 - 2P1/2 = 1057,8443 MHz (sonda p1027_after),
+  Bezginov 2019 1057,8298(32): +14,5 kHz = +4,53 sigma.
+- Silnik ma promien protonu 0,84087 fm (hydrogenLambShift, protonRadius).
+- Zrodlo teorii (odczyt ar5iv 2026-12-12, web-fetch): V. A. Yerokhin,
+  K. Pachucki, V. Patkos, arXiv:1809.00462, "Theory of the Lamb shift in
+  hydrogen and light hydrogen-like ions" (dalej YPP):
+  * rown. (2): E = E_D + E_M + E_L, E_D -- Dirac bez odrzutu, rown. (3);
+    E_M rown. (5) = (m/M)(Z a)^2/(2N^2) - (m/M)^2 (Z a)^2/(2n^2)(m_r/m);
+    reszta odrzutu w E_L; E centroid nadsubtelnej (rown. (1)).
+  * tabela VII (MHz, R_p = 0,84087(39) fm): E_L(2S) = 1044,99466(23)(13),
+    E_L(2P1/2) = -12,839463(21); wiersze SE, Ue, WK, Ue(mu had), SESE,
+    SEVP, VPVP, QED(ho), RRM, REC, REC(ho), FNS, NUCL5, NUCL6, FNS(rad),
+    NSE (wartosci w ana1028.py doslownie).
+  * tabela VIII: 2S - 2P1/2 = 1,05783412(23)(13) GHz; Lundeen-Pipkin
+    przesuniety o 1,88 kHz (pozadiagonalna HFS, rown. (42)) "to comply
+    with the present definition".
+- Horbatsch, Hessels, PRA 93, 022513 (2016), arXiv:1601.01057 (odczyt
+  ar5iv): R_p 0,84087(39) fm; zmiana R_p o +0,03423 fm przesuwa wiazanie
+  2S o -15,3 kHz, 2P o -26,8 kHz (tabele III, IV -- przesuniecie calych
+  poziomow z R_inf).
+- Wiec przed rachunkiem wiadomo: teoria przy R_p silnika lezy +4,3 kHz nad
+  Bezginovem; silnik +10,2 kHz nad teoria (1057,8443 - 1057,83412).
+
+PYTANIA
+Q1 (lokalizacja poziomu): E_L silnika dla 2S i 2P1/2 osobno =
+   F_silnik - [E_D + E_M + B_n] (B_n = wiazanie Bohra silnika /n^2,
+   E_D, E_M z rown. (3), (5) YPP ze stalymi silnika), wobec tabeli VII.
+Q2 (czlon po czlonie): czlony hydrogenLambShift + hydrogenQedAlpha6
+   pogrupowane jak wiersze YPP; grupy: (i) jedna petla SE + Ue + WK +
+   Ue(mu had) + RRM w czesci jednopetlowej, (ii) dwie i trzy petle, (iii)
+   odrzut REC + REC(ho), (iv) jadro FNS + NUCL + FNS(rad) + NSE. Poniewaz
+   YPP podaje QED w granicy bez odrzutu (m_r -> 1) i RRM osobno, a silnik
+   z x^3, porownanie grup (i)-(ii) z RRM nie jest jednoznaczne -- raport
+   podaje obie wersje (RRM do (i) i rozdzielone proporcjonalnie).
+HIPOTEZY
+H1028s: |E_L silnik - YPP| <= 2 kHz dla 2P1/2 (reszta w 2S).
+H1028t: Lamb silnika - YPP (1057,83412) w [+8; +12] kHz (spojnosc z
+   liczba przed preregiem; sprawdza odczyt).
+H1028r: roznica teoria - Bezginov (-4,3 kHz) to promien protonu:
+   z nachyleniem z Horbatsch-Hessels liniowo w R_p, R_p potrzebny do
+   zgody teorii z Bezginovem miesci sie w 0,833(10) fm Bezginova.
+   (Nachylenie interwalu 2S - 2P1/2 z HH: (-15,3 + 26,8) kHz / 0,03423 fm
+   -- uwaga: HH przesuwaja tez R_inf; wspolne przesuniecie n = 2 nie
+   kasuje sie w calosci -- jesli niespojne z FNS YPP, raport podaje FNS
+   YPP: dE = 2 FNS dR/R.)
+
+DECYZJA
+- Grupa z najwieksza roznica silnik - YPP (|d| > 2 kHz) = konkretna
+  poprawka importu #25 jako kandydat (zmiana domyslna w nastepnym audycie).
+- Bez zmian kodu w tym audycie.
+
+LIMITS
+- Bez biegow silnika; sonda drukujaca czlony (p1028.cpp, kopia formul
+  hydrogenLambShift 1:1, suma sprawdzona wobec funkcji silnika do 1e-6 MHz).
+- Stale: silnika (alpha^-1 137,035999177, M/m z sondy); YPP z CODATA 2014 /
+  2018 -- roznica alpha 1e-10 wzgl. pomijalna dla E_L.
+
+UJAWNIENIE
+- Pierwsza wersja naglowka miala omylkowo 10:12; poprawiona przed
+  jakimkolwiek rachunkiem (date: 12:10).
+- Liczby +10,2 / +4,3 kHz znane przed preregiem (patrz wyzej).
+
+UZUPELNIENIE 1 (2026-12-12 12:14, po sondzie p1028 i ana1028.py; mtime
+pliku zostawiony na chwili preregu)
+CZASY: sonda p1028 (trzy wydruki: domyslny, CREM_NO_H_LAMB=1, ten sam +
+  CREM_SOMMERFELD_DIRAC_G=1) i ana1028.py 12:12-12:14.
+ODSTEPSTWA: (1) sonda nie kopiuje formul hydrogenLambShift czlon po
+  czlonie (LIMITS) -- zamiast tego wydruki silnika z przelacznikami
+  rozdzielaja: relatywistyka + odrzut / czesc anomalna (lambda) / import
+  Lamba; suma = F silnika z definicji. (2) Q2 grupy (i)-(iv) dla 2S
+  niewykonane: 2S zgodne z YPP w sumie do -0,014 kHz, rozklad nie zmienia
+  wniosku. Q2 wykonane dla 2P1/2 (czlon anomalny).
+WERDYKTY (wg litery):
+  H1028s NIE: E_L(2P1/2) silnika -12,849636 MHz wobec YPP -12,839463:
+    -10,173 kHz (2S: -0,014 kHz).
+  H1028t TAK: Lamb silnika 1057,844282 MHz - YPP 1057,83412 = +10,162 kHz.
+  H1028r TAK: nachylenie Lamba 329,3 kHz/fm (FNS YPP; Horbatsch-Hessels
+    336,0); R_p dla zgody YPP z Bezginovem 0,8278 fm wobec 0,833(10) fm
+    (-0,52 sigma).
+RAPORT: silnik przy g = 2 ma degeneracje Diraca 2S1/2 = 2P1/2 dokladnie;
+  relatywistyka + odrzut silnika = E_D + E_M YPP - 1,574 kHz w obu
+  poziomach (kasuje sie w Lambie; w 2S kompensuje ja import Lamba
+  +1,56 kHz nad YPP -- konwencja (m/M)^2 (Z a)^4, YPP rown. (41) w E_L).
+  Czesc anomalna 2P1/2 silnika -16,921300 MHz = wiodacy
+  -a_e a^4 mc^2 (m_r/m)^1/24 - 0,701 kHz. YPP RRM 2P1/2 +11,741 kHz
+  odtworzony z SE tylko przy czynniku (m_r/m)^2 dla czlonu magnetycznego
+  (+11,767 kHz; przy ^1 +2,543, przy ^3 +20,986). Bilans 2P1/2:
+  -10,173 = -9,210 (x^1 zamiast x^2) - 0,701 (rzad a_e (Z a)^6 z
+  dokladnej energii Sommerfelda, ktory YPP ma w G_SE, a silnik w G_SE
+  importu 1013 -- prawdopodobnie podwojnie) - 0,262 kHz (reszta).
+POST HOC (poza regula, rzut na nastepny audyt): x^2 zamiast x^1 w czesci
+  anomalnej (2P1/2 +9,21 kHz, 2P3/2 -4,61 kHz) dalby Lamb +5,3 kHz (+1,7
+  sigma Bezginov; +0,95 kHz nad YPP), 2P3/2 - 2S1/2 +10,5 kHz (+0,9
+  sigma), 2P3/2 - 2P1/2 +0,6 kHz (0,04 sigma). Liczby szacunkowe, bez
+  sondy.
+DECYZJA: najwieksza roznica grupy = czynnik masy zredukowanej czlonu
+  anomalnego (import 18 / 516: lambda = |g| - 1 skaluje roznice
+  Sommerfelda liczona z masa zredukowana). Kandydat: zmiana domyslna --
+  czesc anomalna z (m_r/m)^2 (oraz ocena podwojnego a_e (Z a)^6). Kod bez
+  zmian w tym audycie.

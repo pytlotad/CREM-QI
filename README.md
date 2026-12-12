@@ -12676,6 +12676,16 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Skąd reszta przesunięcia Lamba: zły czynnik masy w momencie anomalnym (audyt 1028)
+
+Porównaliśmy poziomy n = 2 silnika z najnowszym pełnym rachunkiem teoretycznym (Yerokhin, Pachucki, Patkoš), który używa tego samego
+promienia protonu co silnik. Poziom 2S zgadza się z teorią co do 14 Hz. Cała nadwyżka, 10 kHz, siedzi w 2P₁/₂ i ma prostą przyczynę:
+część energii pochodząca z anomalnego momentu magnetycznego elektronu powinna być pomnożona przez kwadrat stosunku masy
+zredukowanej do masy elektronu, a silnik mnoży ją przez ten stosunek w pierwszej potędze. Daje to 9,2 kHz, a kolejne 0,7 kHz to
+najpewniej ten sam mały człon policzony dwa razy. Pozostała różnica między teorią a pomiarem Bezginova (4,3 kHz) nie jest błędem
+silnika: odpowiada promieniowi protonu 0,828 fm, zgodnemu z tym, co z tego samego pomiaru podali autorzy (0,833(10) fm).
+Poprawka czynnika to następny krok; po niej Lamb powinien spaść do około +1,7 niepewności pomiaru.
+
 #### Przesunięcie Lamba: poprawka rozdzielona na dwa stany 2P (audyt 1027)
 
 Najmniejsze poprawki QED wodoru dodane w audycie 1013 mają w stanach 2P inną wartość dla j = 1/2 i j = 3/2, ale silnik brał

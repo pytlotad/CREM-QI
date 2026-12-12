@@ -1,0 +1,7 @@
+AUDYT 1022 -- PROVENANCE (FAZA P3 NA TORZE FALI EBK SILNIKA; GRANICA BEZ LANGERA)
+Drzewo bazowe: fea2b807 (audyt 1021).  Silnik bez zmian; bez biegow silnika.
+Kod odniesienia: modules/crem_trajectory.hpp -- ebk1::gl8, ebk1::integ, ebk1::mapping (Phi i kontrola fazy), ebkRadialWave1 (Q_L,
+  E = -1/(2 n^2), s0^2 = 2 n_r + 1); kwadratura przepisana 1 : 1 w p1022.py.
+Rachunki: p1022.py -> out/p1022.txt (kwadratura + orbita Keplera RK4, 2e5 krokow); diag1022.py -> out/diag1022.txt (POST HOC: 2e6, 2e7).
+Pliki: prereg1022.txt (2026-12-12 09:32, UZUPELNIENIE 1 09:39).
+Pomiary: brak (tozsamosc i granica wewnetrzna).

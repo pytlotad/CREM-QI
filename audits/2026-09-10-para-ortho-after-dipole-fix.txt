@@ -15025,3 +15025,9 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
        (F = 0 / F = 1), 8,1e3 x HFS Ps 1S (p / o).
 1021c. POST HOC.  Brak.
 1021d. DECYZJA.  P3 jako precesja spinu wykluczone pomiarem; najwyzej nazwa zegara psi (1020); watek P3 zamkniety; kod bez zmian.
+1022. Faza P3 na torze fali EBK silnika (ebkRadialWave1): nazwana granica, bez biegow silnika (data audits/data/section-1022/).
+1022a. WYNIK.  Wg preregu a TAK (kwadratura ebk1::mapping: J_r = n - L do 4e-16), b NIE wg litery (2 orbity l = 0 z Langerem przy
+       stalym kroku: 9,7e-8 / 1,1e-4), c TAK (Delta(l) = l + 1/2 - sqrt(l(l+1)) = 0,5 / 0,0858 / 0,0505), d TAK (tor silnika J_r = n_r + 1/2).
+1022b. RAPORT.  Faza P3 na okres radialny = 2 pi n przy kazdym L; czesc radialna 2 pi (n - L); l 3 analitycznie 0,0359.
+1022c. POST HOC.  b: krok 10 x / 100 x mniejszy -- zgodnosc do 1e-10 (blad h^4 w perycentrum).
+1022d. DECYZJA.  Polowka n_r + 1/2 tylko z Langera (import #6); Maslow zostaje importem; watek P3 zamkniety; kod bez zmian.

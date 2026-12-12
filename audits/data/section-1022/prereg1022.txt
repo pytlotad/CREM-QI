@@ -1,0 +1,45 @@
+AUDYT 1022 -- FAZA P3 (int m v^2 dt / hbar) NA TORZE FALI EBK SILNIKA (ebkRadialWave1): CZY DAJE 2 pi (n_r + 1/2) BEZ MASLOWA?
+NAZWANA GRANICA.  BEZ BIEGOW SILNIKA; RACHUNEK KONTROLNY p1022.py; KOD SILNIKA BEZ ZMIAN.
+PREREG 2026-12-12 09:32 (przed rachunkiem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z odpowiedzi o propozycji autora: policzyc faze P3
+  na torze ebkRadialWave1, modules/crem_trajectory.hpp, i sprawdzic, czy skok na obiegu daje 2 pi (n_r + 1/2)).
+JUZ PRZED PREREGIEM (z odpowiedzi poprzedzajacej audyt).
+  - ebkRadialWave1: Q_L = 2E + 2/r - (l + 1/2)^2 / r^2 przy E = -1/(2 n^2) (Langer, zasada I), mapowanie na oscylator z s0^2 = 2 n_r + 1;
+    ebk1::mapping liczy Phi = int_{r1}^{r2} sqrt(Q) dr (podstawienie x = r1 + (r2 - r1)(1 - cos th)/2, Gauss - Legendre 8, h_th = pi / 4000)
+    i skaluje faze do pi s0^2 / 2 = pi (n_r + 1/2); zwraca Phi / (pi s0^2 / 2).
+  - Tozsamosc Coulomba: oint p_r dr = 2 pi (n - L) dla L wstawionego do Q; faza P3 na okres radialny = oint p_r dr + L Delta phi,
+    Delta phi = 2 pi, czyli 2 pi n niezaleznie od L.  Wniosek z gory: na torze z Langerem "TAK" jest wpisane (polowka w L = l + 1/2,
+    import #6); bez Langera chybienie Delta = l + 1/2 - sqrt(l (l + 1)).
+METODA (p1022.py).  n <= 3, l < n; trzy wybory L w Q: Langer l + 1/2, "prawdziwe" sqrt(l (l + 1)), Bohr - Sommerfeld l.
+  (A) Phi ta sama kwadratura co ebk1::mapping (przepisana 1 : 1; wezly i wagi GL8 jak w kodzie): J_r = 2 Phi / (2 pi).
+  (B) orbita Keplera z momentem L i energia Bohra (RK4, 2e5 krokow na okres radialny, start w perycentrum): faza P3 na okres / 2 pi
+      i jej czesc radialna int p_r rdot dt / 2 pi.  Dla L = 0 (orbita radialna, zderzenie) tylko (A), granica raportowana.
+REGULA.
+ H1022a  (A) J_r = n - L do 1e-9 dla wszystkich (n, l, L) z L > 0; dla L = 0 do 1e-6 (pierwiastek w r = 0).  Przewidywanie: TAK.
+ H1022b  (B) faza P3 na okres / 2 pi = n i czesc radialna = n - L do 1e-8 (L > 0).  Przewidywanie: TAK.
+ H1022c  Chybienie bez Langera J_r(sqrt(l (l + 1))) - (n_r + 1/2) = l + 1/2 - sqrt(l (l + 1)) do 1e-9, niezalezne od n:
+        l 0 / 1 / 2 -> 0,5 / 0,0858 / 0,0505 (l 3 analitycznie 0,0359).  Przewidywanie: TAK.
+ H1022d  Na torze silnika (Langer) J_r = n_r + 1/2 i kontrola fazy Phi / (pi s0^2 / 2) = 1 do 1e-9 -- polowka pochodzi z L = l + 1/2.
+        Przewidywanie: TAK.
+DECYZJA.  a - d TAK -> zapisac granice: faza P3 przenosi polowke Maslowa tylko razem z importem #6 (L = (l + 1/2) hbar); cala faza P3
+  = 2 pi n niezaleznie od podzialu; bez Langera chybienie Delta(l) = l + 1/2 - sqrt(l (l + 1)) (0,5 przy l = 0, ~1/(8 l) dalej).
+  Watek P3 zamkniety.  Ktores NIE -> blad tozsamosci albo kwadratury: wyjasnic przed wpisem.
+LIMITS.  Rzad 0 toru (Q_L, rzad hbar^2 Q_1 w ebkRadialWave1 nie liczony -- zmienia ksztalt fali, nie energie toru); NR Coulomb bez spinu,
+  wspolny dla wodoru (F = 0 / F = 1) i Ps (p / o) w jednostkach zredukowanych; n <= 3.
+UJAWNIENIE.  Drzewo fea2b807.
+UZUPELNIENIE 1 (2026-12-12 09:39, po rachunku; naglowek PREREG bez zmian).
+CZASY.  p1022.py -> out/p1022.txt (30 s); POST HOC diag1022.py -> out/diag1022.txt (4 min 24 s).
+ODSTEPSTWA.  Brak w metodzie; diagnostyka zbieznosci kroku dopisana po wyniku (POST HOC).
+WERDYKTY.
+ H1022a  TAK -- kwadratura ebk1::mapping: J_r = n - L do 4e-16 (L > 0) i 1,2e-11 (L = 0) we wszystkich 18 przypadkach.
+ H1022b  NIE wg litery -- 10 / 12 orbit do 1,2e-9; dwie orbity Langera l = 0 (L = 1/2, e 0,968 / 0,986) przy 2e5 krokach: faza P3 / 2 pi
+        2,0000000971 (n 2) i 3,0001111 (n 3), czesc radialna 1,4999999995 / 2,4999997 -- domkniecie orbity 2e-7 / 2e-4 (staly krok RK4
+        w perycentrum).
+ H1022c  TAK -- chybienie bez Langera J_r - (n_r + 1/2) = l + 1/2 - sqrt(l (l + 1)) niezalezne od n: l 0 0,5000000000, l 1 0,0857864376,
+        l 2 0,0505102572 (n 1 - 3); l 3 analitycznie 0,0358983849.
+ H1022d  TAK -- tor silnika (Langer): J_r = n_r + 1/2 do 4e-16, kontrola fazy Phi / (pi s0^2 / 2) = 1,000000000000 w 6 stanach.
+POST HOC.  b: krok 10 x i 100 x mniejszy -- n 2: faza P3 / 2 pi - 2 = -1,1e-10, radialna - 3/2 = +6,5e-13; n 3: +1,0e-8 / +2,6e-10,
+  radialna -2,4e-11 / -1,3e-12 -- blad h^4 kroku, tozsamosc spelniona.  Rachunek nie zmienia zadnego wniosku.
+DECYZJA (wg preregu: a, c, d TAK; b NIE tylko numerycznie, po diagnostyce tozsamosc spelniona).  Granica zapisana: faza P3 na okres
+  radialny = 2 pi n niezaleznie od podzialu na J_r i L; czesc radialna = 2 pi (n - L), wiec 2 pi (n_r + 1/2) tylko przy L = l + 1/2
+  (import #6); bez Langera chybienie Delta(l) = l + 1/2 - sqrt(l (l + 1)) = 0,5 / 0,0858 / 0,0505 / 0,0359 (l 0 - 3).  Maslow zostaje
+  importem; watek P3 zamkniety.

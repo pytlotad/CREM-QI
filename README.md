@@ -12676,6 +12676,19 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Faza z energii kinetycznej na torze fali modelu: połówka bierze się z Langera (audyt 1022)
+
+Autor zaproponował konkretny test: policzyć fazę ∫mv²dt/ħ na tym samym torze, którego model używa do fal stanów (funkcja
+`ebkRadialWave1`), i zobaczyć, czy na jednym obiegu promieniowym wychodzi 2π(n_r + ½). Wychodzi, ale tylko dlatego, że tor ma
+już wpisaną długość Langera L = l + ½. Faza promieniowa jest równa 2π(n − L), więc połówka przechodzi z momentu pędu do części
+promieniowej, a cała faza na obieg to zawsze 2πn, niezależnie od tego, jak ją podzielić. Bez Langera faza mija cel o:
+
+| l | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| chybienie (w obiegach fazy) | 0,5 | 0,0858 | 0,0505 | 0,0359 |
+
+To jest nazwana, policzona granica: faza ruchu po torze nie wytwarza połówek, więc połówka Maslowa zostaje w modelu wpisana.
+
 #### Precesja spinu z energią kinetyczną a pomiar momentu magnetycznego elektronu (audyt 1021)
 
 Gdyby postulat z poprzedniego audytu traktować dosłownie jako ruch spinu, spin elektronu obracałby się dodatkowo wokół

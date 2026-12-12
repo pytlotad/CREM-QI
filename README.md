@@ -12676,6 +12676,14 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Wychwyt elektronu przez proton: nie ma z czym porównać (audyt 1016)
+
+Eksperyment 5 liczy, jak często swobodny elektron zostaje złapany przez proton z wypromieniowaniem fotonu. Przy energii
+zderzenia ok. 0,8 eV model daje przekrój 10 000 ± 2 400 barnów. Szukaliśmy pomiaru, z którym można by to porównać. Jedyny
+bliski to pomiar dla deuteronów w pierścieniu akumulacyjnym CRYRING (Quinteros i in., PRA 51, 1340 (1995)), ale jego liczby
+są tylko w płatnym pełnym tekście, a samo streszczenie mówi jedynie, że pomiar leży nieco powyżej prostej teorii. Dla
+pozytonium takiego pomiaru w ogóle nie ma. Wątek zamknęliśmy: wychwyt pozostaje porównany tylko z teorią.
+
 #### Kontrola zapadania klasycznego zamknięta (audyt 1015)
 
 Ostatnią otwartą sprawą w samej dynamice modelu było sprawdzenie integratora: gdy wyłączy się kwantowe kroki, orbita

@@ -1,0 +1,46 @@
+AUDYT 1038 -- MASA DYNAMICZNA MPD Z ENERGIA MOMENTU W POLU WOBEC ROZBIEZNOSCI gamma / (1/gamma^2) Z POST HOC 1036.
+OFFLINE (mpmath) + SONDA STATYCZNA SILNIKA PRZY DUZYCH v; BEZ BIEGOW, KOD BEZ ZMIAN (chyba ze regula nizej wskaze inaczej).
+PREREG 2026-12-12 23:25 (przed rachunkiem i sonda).  Polecenie autora: "Zrobmy 2" (kandydat 2 z 1037: masa dynamiczna MPD).
+JUZ PRZED PREREGIEM.  1036 POST HOC: forma 993 przy v/c = 0,5 C_T = gamma = 1,1547, Dirac (poziomy przy duzym n) 1/gamma^2 = 0,75;
+  C_T liczone przy STALYM v i STALYM spinie wlasnym s; C_D z poziomow Diraca przy STALYM n (= stalym p, stalym promieniu orbity)
+  i stalej liczbie m_s (wartosc wlasna sigma_z laboratoryjnego, dla p_z = 0).  1037: silnik C_E = gamma przy v = 0,01 c.
+  Szkic przed preregiem: 993 daje p = K v, K = gamma m - gamma^2 q (s.B)/(m c^2) = gamma [m - q (s.B')/(m c^2)], B' = gamma B
+  (pole w ukladzie spoczynkowym) -- czyli ped ukryty juz zawiera mase dynamiczna z energia (g = 2) momentu w polu spoczynkowym;
+  przez spin laboratoryjny Sigma = gamma s: K = gamma [m - q Sigma B/(m c^2)] = gamma M_Sigma; przy stalym p
+  Delta omega/omega = -d ln v = ... = hbar omega_c/(gamma^2 m c^2) dla Sigma = +/- hbar/2 -- jak Dirac.  Hipoteza: rozbieznosc
+  1036 to konwencja porownania (stale v zamiast stalego p: gamma^2; s zamiast Sigma: gamma), nie brak fizyki.
+RACHUNEK.  ana1038.py (mpmath 50 cyfr), g = 2, x = hbar omega_c/(m c^2) = 1e-9, v/c = 0,01; 0,1; 0,5; 0,9:
+  (a) tozsamosc K_993 = gamma (m - q s.B'/(m c^2)), B' = gamma B: roznica wzgledna;
+  (b) C przy stalym p (Sigma stale): C_p,Sigma; (c) przy stalym p (s stale): C_p,s; (d) przy stalym v: C_v,Sigma, C_v,s (= gamma);
+  (e) Dirac dokladnie z poziomow E(n, m_s) przy n = (gamma^2 - 1)/(2x) - 1 (ciagle): C_D;
+  (f) wariant z DODATKOWA masa dynamiczna M = m - mu.B'/c^2 na wierzchu 993 (podwojne liczenie?): C_p,Sigma.
+  p1038.cpp: p1036 z v/c = 0,01; 0,1; 0,5; 0,9; B = 1 T; D = 1 m; obie sumy; C_E przy stalym v (porownanie z (d) C_v,s = gamma).
+PYTANIA.
+  H1038a: (a) roznica wzgledna < 1e-30 przy kazdym v -> TAK (ped ukryty 993 = masa dynamiczna z energia momentu w polu
+    spoczynkowym, g = 2).
+  H1038b (GLOWNA): |C_p,Sigma / C_D - 1| < 1e-3 przy v/c = 0,5 i 0,9 -> TAK (forma modelu = Dirac przy wlasciwym porownaniu;
+    zadnej masy dynamicznej nie trzeba dodawac).
+  H1038f: (f) |C_p,Sigma(f) / C_D - 1| > 0,1 przy v/c = 0,5 -> TAK (dodatkowa masa dynamiczna bylaby podwojnym liczeniem).
+  H1038e: silnik |C_E / gamma - 1| < 1e-3 przy v/c = 0,5 i 0,9, obie sumy -> TAK (implementacja 1037 dokladna relatywistycznie).
+DECYZJA.  H1038a, b TAK -> kod bez zmian; POST HOC 1036 wyjasniony w Model.md (dopisek 1036/1037), tabela, paragraf, lista, README,
+  Artykul, log.  H1038b NIE -> raport i nazwana roznica; ewentualna zmiana kodu tylko w osobnym audycie.
+LIMITS.  Odpowiedniosc klasyczna: Sigma_z laboratoryjny <-> m_s Diraca (sigma_z komutuje z H przy p_z = 0) przyjeta, nie
+  wyprowadzona; stale p <-> stale n (akcja orbity); g = 2 w (a) (anomalia nie wchodzi do K ani do kwadratowego czlonu Diraca --
+  Hanneke rown. (6) -- wiec C nie zalezy od g).  Swobodny elektron; wodor F = 0 / F = 1, p-Ps / o-Ps nie dotyczy.
+UJAWNIENIE.  Drzewo 010e3509.  Szkic (a)-(b) zrobiony przed preregiem; wyniki liczbowe nie.
+UZUPELNIENIE 1 (2026-12-12 23:26, po rachunku i sondzie; mtime pliku zostawiony na chwili preregu).
+CZASY.  ana1038.py 23:25-23:26; p1038 23:26.  ODSTEPSTWA.  Brak w regule.  Godziny w tym uzupelnieniu najpierw wpisane
+  za pozno (23:29, 23:26-23:28) -- poprawione na rzeczywiste wg date przed commitem.
+WERDYKTY (wg litery).
+  H1038a TAK: max |K_993/K_dyn - 1| = 0 / 2,7e-51 (v/c 0,01-0,9); Sigma_z/s = gamma.
+  H1038b TAK: C_p,Sigma / C_D - 1 = -3,5e-19 (v/c = 0,5), -7,6e-20 (0,9); C_D = 1/gamma^2 = 0,75 / 0,19.
+  H1038f TAK: dodatkowa masa dynamiczna na wierzchu 993: C = 2/gamma^2 (1,5 przy 0,5 c) -- C/C_D - 1 = 1,0 (podwojne liczenie).
+  H1038e TAK: silnik C_E = 1,154700 (gamma 1,154700538) przy 0,5 c i 2,294157 (2,294157339) przy 0,9 c, obie sumy (|./gamma - 1| < 1e-6).
+RAPORT.  Cztery konwencje porownania (v/c = 0,5): staly p + Sigma 0,75 (= Dirac), staly p + s 0,866 (1/gamma), staly v + Sigma
+  1,000, staly v + s 1,1547 (gamma, to bylo w 1036 i w sondzie silnika).  Rozbieznosc POST HOC 1036 = gamma^2 (stale v zamiast
+  stalego p, czyli stalego promienia / n) razy gamma (s zamiast Sigma = gamma s), nie brak fizyki.  Ped ukryty 993 to dokladnie
+  masa dynamiczna m - q s.B'/(m c^2) z polem spoczynkowym B' = gamma B (czesc g = 2; anomalia nie wchodzi, jak w rown. (6) Hannekego).
+  findroot przy 0,9 c zostawil czesci urojone 1e-118 (szum numeryczny, bez znaczenia).
+  Wodor F = 0 / F = 1, p-Ps / o-Ps: nie dotyczy.
+POST HOC.  Brak.
+DECYZJA.  Kod bez zmian; zadnej masy dynamicznej nie dodawac (podwoilaby efekt).  POST HOC 1036 wyjasniony w Model.md.

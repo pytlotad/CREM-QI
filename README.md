@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Rozbieżność przy dużych prędkościach to sposób porównania, nie brak w modelu (audyt 1038)
+
+W audycie 1036 zauważyliśmy, że przy prędkościach bliskich prędkości światła nasza formuła i równanie Diraca rozchodzą się
+(1,15 wobec 0,75 przy połowie prędkości światła). Sprawdziliśmy, czy brakuje masy zależnej od energii momentu magnetycznego
+w polu. Nie brakuje: pęd związany ze spinem, który model już ma, jest dokładnie taką masą. Rozbieżność brała się z tego, co
+porównywaliśmy. Dirac porównuje stany spinu przy tym samym promieniu orbity i przy spinie mierzonym w laboratorium, a my
+porównywaliśmy je przy tej samej prędkości i przy spinie w układzie elektronu. Przy porównaniu takim jak u Diraca wyniki
+zgadzają się do 19 cyfr. Dodanie osobnej masy podwoiłoby efekt, więc kod zostaje bez zmian. Silnik daje właściwą wartość
+także przy 90% prędkości światła.
+
 #### Silnik uzupełniony: spin zmienia częstość krążenia w polu zewnętrznym (audyt 1037)
 
 Brak wykryty w audycie 1036 jest usunięty. Silnik dolicza teraz pęd związany ze spinem także wtedy, gdy siłę daje zewnętrzne

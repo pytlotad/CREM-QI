@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dwie części spinu u Rivasa: model ma już ich sumę (audyt 1034)
+
+Rivas dzieli spin elektronu na część od szybkiego krążenia ładunku (ona daje moment magnetyczny) i część od obrotu
+samej cząstki. Sprawdziliśmy, czy naszemu modelowi brakuje tej drugiej części. Nie brakuje: wektor spinu w modelu to cały
+spin, a stosunek momentu do spinu (g) bierzemy z pomiaru, czyli mamy gotowy wynik, który Rivas chce wyprowadzić z dwóch
+części. Druga część nie daje też mechanizmu w miejsce naszych importów: to, że spin elektronu jest połówkowy, wynika u
+Rivasa z kwantowania (cytuje osobną pracę), a ta część nie niesie momentu magnetycznego, więc nie może przyspieszyć
+promieniowania. Czynnik 9/8, który pojawia się w modelu przy stanach P, nie dotyczy spinu, tylko orbity: dla stanów D
+wynosi 25/24 i jest taki sam dla obu ułożeń spinów.
+
 #### Spin liczony względem którego punktu: ten sam czynnik 3 (audyt 1033)
 
 Rivas zauważa, że spin elektronu zależy od tego, względem jakiego punktu go liczymy: względem krążącego ładunku nie jest

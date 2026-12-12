@@ -1,0 +1,28 @@
+AUDYT 1034 -- DWUSKLADNIKOWY SPIN RIVASA (S = Z + W) WOBEC WEKTORA SPINU MODELU I CZYNNIKA 9/8.  DOKUMENTACJA; BEZ BIEGOW, KOD BEZ ZMIAN.
+PREREG 2026-12-12 20:59 (przed wpisem).  Polecenie autora: "Zrobmy 2" (kandydat 2 z oceny fragmentu o arXiv:physics/0106023).
+ZRODLA.  Rivas, arXiv:physics/0106023 (ar5iv, ok. 40k z 53k znakow doslownie, reszta ze streszczenia): rown. (12)-(13)
+  W = dL/d omega, L = T t' + R.r' + U.u' + W.omega; rown. (25) Z = u x U "is the spin of the system"; przyklad (15) bez czlonu W;
+  ze streszczenia (niesprawdzone doslownie): czesc zitterbewegung kwantuje sie calkowicie, polowkowo tylko czesc obrotowa, moment
+  magnetyczny tylko od czesci zitterbewegung, g = 2 -- cytowane z Rivas, Aguirregabiria, Hernandez, PLA 257, 21 (1999), nie
+  wyprowadzone; brak rownania W w polu; brak porownan z pomiarem.  Rivas physics/0312107 (doslownie, 1031): S = S_v + W,
+  |S| = hbar/2 z hbar omega/2 = m c^2, czesc antyorbitalna dwa razy wieksza od calkowitej.
+JUZ PRZED PREREGIEM.  Silnik: jeden wektor spinu hbar/2 w sprzezeniach (secular_spin_orbit.hpp 1043, 1124-1125, 1151, 1264,
+  1307-1314, 1382), mu = g (q/2m) S ze zmierzonym g; brak zmiennych ramki (1031).  468: M1 209Bi82+ tau >= 1,44 ms (hbar/2),
+  0,80 ms (sqrt(s(s+1))) wobec 0,351(16) ms (Klaft i in. 1994).  Import <S1.S2> +1/4 / -3/4 (1019).  9/8 = (l + 1/2)^2/(l(l + 1))
+  (957, #18); 3d (l = 2, 25/24) 0,992-0,994 (791); F = 1 i F = 0 w 0,2 % (800); Ps o - p (706); 789-790: roznica F(l) - F(l + 1).
+PYTANIA (opis, bez progu).  Q1 czy wektor spinu modelu to Z czy S = Z + W;  Q2 czy W daje mechanizm zamiast importu
+  (<S1.S2>, M1 468);  Q3 czy 9/8 jest czynnikiem dlugosci spinu.
+DECYZJA.  Dopisek do "Wobec Rivasa" (Model.md, sekcja 2), wiersz tabeli, paragraf, lista, README, Artykul, log.
+LIMITS.  Tylko zapisy; prace PLA 257, 21 (1999) nie czytana.
+UJAWNIENIE.  Drzewo 500bc75e.  Odpowiedzi znane z oceny fragmentu przed preregiem.
+UZUPELNIENIE 1 (20:59, po wpisie).
+CZASY.  Bez biegow.  ODSTEPSTWA.  Brak.
+WYNIK Q1.  Wektor modelu (hbar/2, mu ze zmierzonym g) = calkowite S Rivasa (Z + W) z wynikiem g = 2 wzietym z pomiaru (713, 1024);
+  osobne W zmienialoby cos tylko przy wlasnej dynamice w polu -- Rivas jej nie podaje (1032; 0106023 tez nie).
+WYNIK Q2.  Nie: polowkowosc W to kwantowanie (cytowane, [11] Rivasa = rownanie Diraca); klasycznie |Z + W| = hbar/2, S1.S2 = +-1/4,
+  import +1/4 / -3/4 zostaje; W nie niesie momentu, wiec nie promieniuje M1 -- 468 bez zmian (brak czynnika 2 = fluktuacje
+  prozni, Dalibard, Dupont-Roc, Cohen-Tannoudji 1982).
+WYNIK Q3.  Nie: 9/8 = (l + 1/2)^2/(l(l + 1)) zalezy od l (25/24 przy l = 2, sprawdzone 791), jednakowe dla F = 0 / F = 1 (800) i
+  o - p (706) -- czynnik orbitalny (Langer wobec l(l + 1), roznica skonczona w L, 789-790), nie dlugosc spinu.
+POST HOC.  Brak.
+DECYZJA.  Wpis wykonany; kod i liczby bez zmian.

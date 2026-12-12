@@ -1,0 +1,34 @@
+AUDYT 1015 -- ZAPADANIE KLASYCZNE n = 1 WOBEC WZORU PETERSA (KONTROLA INTEGRATORA, 856 - 861): SPRAWDZENIE BRAMKI I FORMALNE
+ZAMKNIECIE (BEZ BIEGOW, KOD BEZ ZMIAN).
+PREREG 2026-12-12 03:50 (przed zestawieniem).  Polecenie autora: "Zrobmy 3" (kandydat 3 z 1014: powrot do dynamiki, otwarta lista
+silnika).  Jedyna pozycja "w zakresie modelu" bez zamkniecia: czas zapadania n = 1 / wzor eliptyczny p-Ps 0,997, o-Ps 1,047 oraz
+reszta +0,5 % przy n = 2 (861b, 860d).
+JUZ PRZED PREREGIEM (liczby znane, bez wyliczenia bledow).  Archiwum 860 (ana860.txt, D ON, 16 ziaren na kanal): n = 1 p-Ps srednia
+  1,72332 +/- 0,0348105 ps, o-Ps 0,00180979 +/- 6,92849e-05 ns; wzor eliptyczny 1,72908 ps (oba kanaly, e0 = 0,866025); n = 2 p-Ps
+  1,00534 (rozrzut ziaren 1,0040 - 1,0060), o-Ps 1,00589 (1,0046 - 1,0064).  Regresja 1014 (runs1014.tar.xz, reg/new/1, 2, L2) podaje
+  dla n = 1 i o-Ps n = 2 te same liczby -- silnik po 862 - 1014 nie zmienil biegu przejscia.  Wydruk silnika: "+/-" to blad sredniej,
+  "sigma/mean" to rozrzut ziaren (p-Ps 0,0808, o-Ps 0,1531).  Strata na obieg przy n = 2 = 0,995 sredniej Larmora (858).  Bieg
+  przejscia nie wchodzi w czasy zycia (861: LEGACY = domyslny w czasach zycia, E[T], obserwablach laboratoryjnych); pomiaru zapadania
+  klasycznego nie ma (prawdziwe pozytonium nie zapada sie).
+REGULA (osobno p-Ps i o-Ps; sigma = blad sredniej z wydruku przeniesiony na iloraz).
+ H1015a  n = 1: |srednia / wzor eliptyczny - 1| <= 2 sigma w kazdym kanale.  Przewidywanie: TAK.
+ H1015b  n = 1: |iloraz o-Ps - iloraz p-Ps| <= 2 sigma roznicy (bledy niezalezne, w kwadraturze).  Przewidywanie: TAK.
+ H1015c  n = 2: |srednia / wzor eliptyczny - 1| <= 0,02 (prog H860m) w kazdym kanale.  Przewidywanie: TAK.
+ DECYZJA  a, b, c TAK -> watek zamkniety wg zasady "bramka spelniona -> zamknac": kontrola integratora zgodna ze wzorem w
+        niepewnosci, roznica kanalow nieistotna; zrodlo rozrzutu n = 1 (strata z jednej orbity, 858c) i reszty 0,5 % przy n = 2 (strata
+        0,995 Larmora) nie scigane; pozycja usunieta z listy otwartych Model.md.  Ktorekolwiek NIE -> raport, watek otwarty.
+LIMITS.  Bez biegow; 16 ziaren na kanal (archiwum 860, budzet 90 s, usable 16/16 -- bez cenzury); p-Ps n = 2 tylko z 860 (regresja
+  nie ma tego zestawu).  Bramka dotyczy tylko kontroli integratora; nie jest to porownanie z pomiarem.
+UJAWNIENIE.  Drzewo 65a4b11f.  Przy czytaniu logu przed preregiem zauwazono, ze wpis 860c podal "bledy ~0,08 / 0,13" -- to sa
+  rozrzuty ziaren (sigma/mean), nie bledy sredniej.
+UZUPELNIENIE 1 (2026-12-12 03:52, po zestawieniu; wynik out/out1015.txt).
+CZASY.  Prereg 03:50, zestawienie zaraz po nim, bez biegow.
+ODSTEPSTWA.  Brak.
+WERDYKTY.
+ H1015a TAK: n = 1 p-Ps 0,9967 +/- 0,0201 (-0,17 sigma), o-Ps 1,0467 +/- 0,0401 (+1,16 sigma).
+ H1015b TAK: o-Ps - p-Ps +0,050 +/- 0,045 (+1,12 sigma).
+ H1015c TAK: n = 2 p-Ps 1,00534, o-Ps 1,00589 (|-1| <= 0,0059).
+ DECYZJA: watek zamkniety; pozycja usunieta z listy otwartych.
+RAPORT.  Czas zapadania n = 1 p-Ps 1,723 +/- 0,035 ps, o-Ps 1,810 +/- 0,069 ps wobec wzoru 1,729 ps.  Sprostowanie 860c: "bledy ~0,08 /
+  0,13" byly rozrzutem ziaren; bledy sredniej 0,020 / 0,040.
+POST HOC.  Brak.

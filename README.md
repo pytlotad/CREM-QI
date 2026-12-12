@@ -12676,6 +12676,22 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Kontrola zapadania klasycznego zamknięta (audyt 1015)
+
+Ostatnią otwartą sprawą w samej dynamice modelu było sprawdzenie integratora: gdy wyłączy się kwantowe kroki, orbita
+pozytonium zapada się klasycznie, a czas tego zapadania powinien zgadzać się ze wzorem zamkniętym (dipolowym odpowiednikiem
+wzoru Petersa). Przy n = 2 zgadza się do 0,6 %. Przy n = 1 orbita robi tylko kilka obiegów, więc poszczególne biegi rozrzucają
+się o 8–15 %, a średnie wyglądały na różne w obu kanałach. Policzyliśmy niepewności średnich z 16 biegów na kanał:
+
+| kanał | czas zapadania n = 1 | wobec wzoru (1,729 ps) |
+|---|---|---|
+| parapozytonium | 1,723 ± 0,035 ps | 0,997 ± 0,020 (−0,2σ) |
+| ortopozytonium | 1,810 ± 0,069 ps | 1,047 ± 0,040 (+1,2σ) |
+
+Oba kanały zgadzają się ze wzorem, a ich różnica (+1,1σ) jest w granicach przypadku. Ten czas nie wchodzi do żadnej
+wielkości porównywanej z pomiarem, więc wątek zamknęliśmy bez dalszych biegów. Na liście otwartych spraw dynamiki modelu nie
+zostało nic; pozostałe rozbieżności z pomiarem to wyższe rzędy QED i znane spory samych pomiarów z teorią.
+
 #### Pozytonium: następny rząd poprawek QED w poziomach (audyt 1014)
 
 Poziomy pozytonium miały poprawki QED do rzędu mα⁵. Dodaliśmy cały następny rząd, mα⁶, z pracy Czarneckiego, Mielnikowa i

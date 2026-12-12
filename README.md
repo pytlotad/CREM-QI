@@ -12676,6 +12676,28 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Pozytonium: następny rząd poprawek QED w poziomach (audyt 1014)
+
+Poziomy pozytonium miały poprawki QED do rzędu mα⁵. Dodaliśmy cały następny rząd, mα⁶, z pracy Czarneckiego, Mielnikowa i
+Jełchowskiego (PRA 59, 4316 (1999)): dla stanów S dowolnego n i dla czterech stanów P. Przełącznik `CREM_NO_PS_LAMB6=1` przywraca
+stan sprzed zmiany. Silnik w stanach P brał już mały kawałek tego rzędu ze zmierzonego momentu magnetycznego elektronu; import
+go odejmuje, żeby nie liczyć go dwa razy.
+
+| wielkość (kanał) | przed | po | pomiar |
+|---|---|---|---|
+| 1S–2S (o-Ps) | +11,68 MHz (+3,7σ) | 1 233 607 220,96 MHz = 243,0210 nm = 5,1017895 eV: +4,56 MHz = +0,019 µeV (+1,4σ) | 1 233 607 216,4(3,2) MHz (Fee i in. 1993) |
+| HFS 1s (o-Ps − p-Ps) | 203 381,13 MHz | 203 392,93 MHz = 1,47396 mm = 841,17 µeV | 203 394,2(2,1) (Ishida i in. 2014): −13,1 → −1,3 MHz; 203 389,10(74) (Ritter i in. 1984): −8,0 → +3,8 MHz |
+| ν₀ = 2³S₁ − 2³P₀ (o-Ps) | 18 496,12 MHz | 18 498,41 MHz | 18 501,02(61) (Gurung i in. 2020): −4,90 → −2,61 MHz |
+| ν₁ (o-Ps) | 13 010,90 MHz | 13 012,57 MHz | 13 012,42(1,68) (Hagena i in. 1993): −1,52 → +0,15 MHz |
+| ν₂ (o-Ps) | 8 625,26 MHz | 8 626,87 MHz | 8 627,94(95) (Sheldon i in. 2023): −2,68 → −1,07 MHz |
+| 2³S₁ − 2¹P₁ (p-Ps w stanie P) | 11 183,90 MHz | 11 185,54 MHz | 11 180(6) (Ley i in. 1994): +3,90 → +5,54 MHz |
+
+Suma kwadratów odchyleń (χ²) dla dziewięciu pomiarów spadła z 244 do 52. Prawie cała reszta to dwa znane spory samych pomiarów z
+teorią: ν₀ Gurunga leży 4,5σ od pełnej teorii QED, a HFS Rittera ok. 3σ. Tego żaden import nie usunie. Linie 2p → 1s przesuwają się o
+−9,4 / −8,8 / −8,7 MHz (o-Ps, J = 0/1/2; ok. −0,037 µeV) i +3,0 MHz (p-Ps). Wodór jest bez zmian; w przebiegach produkcyjnych
+pozytonium zmienia się tylko końcowa energia spinowa w księgowaniu (o ~10⁻¹¹ keV). Brakuje jeszcze rzędu mα⁷ (rzędu 1 MHz w 1S–2S
+i HFS). Dane: `audits/data/section-1014/`.
+
 #### Wodór: przesunięcie Lamba i linia 1S–2S zgodne z pomiarem do setnych części megaherca (audyt 1013)
 
 Energie poziomów wodoru biorą małe poprawki z elektrodynamiki kwantowej (QED) jako import z literatury (od audytu 721). Ten import

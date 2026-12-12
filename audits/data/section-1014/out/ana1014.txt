@@ -1,0 +1,60 @@
+Ps: alpha^-1 137.035999177, m c^2 alpha^6 = 18.658054 MHz, g 2.002319304361
+Delta 1^3S1  +8.817375 MHz = +0.036466 ueV
+Delta 1^1S0  -2.978540 MHz = -0.012318 ueV
+Delta 2^3S1  +1.700189 MHz = +0.007031 ueV
+Delta 2^1S0  -0.445139 MHz = -0.001841 ueV
+Delta 3^3S1  +0.530702 MHz = +0.002195 ueV
+Delta 3^1S0  -0.104338 MHz = -0.000432 ueV
+Delta 2^1P1  +0.063288 MHz = +0.000262 ueV
+Delta 2^3P0  -0.588456 MHz = -0.002434 ueV  (CMY -0.571667, engine excess +0.016790)
+Delta 2^3P1  +0.023840 MHz = +0.000099 ueV  (CMY +0.028274, engine excess +0.004434)
+Delta 2^3P2  +0.084561 MHz = +0.000350 ueV  (CMY +0.078542, engine excess -0.006019)
+Delta 3^1P1  +0.018146 MHz = +0.000075 ueV
+Delta 3^3P0  -0.175363 MHz = -0.000725 ueV  (CMY -0.170389, engine excess +0.004975)
+Delta 3^3P1  +0.007157 MHz = +0.000030 ueV  (CMY +0.008471, engine excess +0.001314)
+Delta 3^3P2  +0.026125 MHz = +0.000108 ueV  (CMY +0.024341, engine excess -0.001783)
+centroid n = 2 P: +0.007977 MHz (engine part F); S centroid (aver) +1.163857 MHz
+centroid n = 3 P: +0.002597 MHz (engine part F); S centroid (aver) +0.371942 MHz
+lines (MHz): engine before -> predicted after (shift)
+  1S-2S_oPs    1233607228.0811 -> 1233607220.9639 (-7.1172 MHz = -0.02943 ueV)
+  HFS1S        203381.1335 -> 203392.9295 (+11.7959 MHz = +0.04878 ueV)
+  HFS2S        25422.6417 -> 25424.7870 (+2.1453 MHz = +0.00887 ueV)
+  nu0          18496.1222 -> 18498.4108 (+2.2886 MHz = +0.00947 ueV)
+  nu1          13010.8955 -> 13012.5719 (+1.6763 MHz = +0.00693 ueV)
+  nu2          8625.2580 -> 8626.8737 (+1.6156 MHz = +0.00668 ueV)
+  2^3S1-2^1P1  11183.8999 -> 11185.5368 (+1.6369 MHz = +0.00677 ueV)
+vs measurement (residual before -> predicted, in sigma):
+  nu0          18501.0200(0.61) Gurung et al., PRL 125, 073002 (2020): -4.8978 (-8.03 sigma) -> -2.6092 (-4.28 sigma)
+  nu0          18499.6500(4.18) Hagena et al., PRL 71, 2887 (1993): -3.5278 (-0.84 sigma) -> -1.2392 (-0.30 sigma)
+  nu1          13012.4200(1.68) Hagena et al. 1993: -1.5245 (-0.91 sigma) -> +0.1519 (+0.09 sigma)
+  nu2          8627.9400(0.95) Sheldon et al., PRL 131, 043001 (2023): -2.6820 (-2.82 sigma) -> -1.0663 (-1.12 sigma)
+  nu2          8624.3800(1.50) Hagena et al. 1993: +0.8780 (+0.59 sigma) -> +2.4937 (+1.66 sigma)
+  2^3S1-2^1P1  11180.0000(6.40) Ley et al., Hyperfine Interact. 89, 327 (1994): +3.8999 (+0.61 sigma) -> +5.5368 (+0.86 sigma)
+  1S-2S_oPs    1233607216.4000(3.20) Fee et al., PRL 70, 1397 (1993): +11.6811 (+3.65 sigma) -> +4.5639 (+1.43 sigma)
+  HFS1S        203389.1000(0.74) Ritter et al., PRA 30, 1331 (1984): -7.9665 (-10.77 sigma) -> +3.8295 (+5.17 sigma)
+  HFS1S        203394.2000(2.06) Ishida et al., PLB 734, 338 (2014): -13.0665 (-6.34 sigma) -> -1.2705 (-0.62 sigma)
+chi2 over 9 measurements: before 244.08 -> predicted 52.35
+engine 1^3S1  new - old +8.817375 vs import +8.817375 MHz (diff -2.9e-07)
+engine 1^1S0  new - old -2.978540 vs import -2.978540 MHz (diff -4.7e-07)
+engine 2^3S1  new - old +1.700189 vs import +1.700189 MHz (diff -2.5e-08)
+engine 2^1S0  new - old -0.445139 vs import -0.445139 MHz (diff -4.0e-07)
+engine 3^3S1  new - old +0.530702 vs import +0.530702 MHz (diff +2.4e-08)
+engine 3^1S0  new - old -0.104338 vs import -0.104338 MHz (diff -2.3e-07)
+engine 2^1P1  new - old +0.063287 vs import +0.063288 MHz (diff -6.0e-07)
+engine 2^3P0  new - old -0.588457 vs import -0.588456 MHz (diff -5.4e-07)
+engine 2^3P1  new - old +0.023840 vs import +0.023840 MHz (diff +5.6e-08)
+engine 2^3P2  new - old +0.084561 vs import +0.084561 MHz (diff +2.7e-07)
+engine 3^1P1  new - old +0.018145 vs import +0.018146 MHz (diff -7.7e-07)
+engine 3^3P0  new - old -0.175363 vs import -0.175363 MHz (diff +4.9e-07)
+engine 3^3P1  new - old +0.007157 vs import +0.007157 MHz (diff -4.2e-07)
+engine 3^3P2  new - old +0.026124 vs import +0.026125 MHz (diff -5.3e-07)
+  after nu0          18498.4108: -2.6092 MHz (-4.28 sigma) [Gurung et al., PRL 125, 073002 (2020)]
+  after nu0          18498.4108: -1.2392 MHz (-0.30 sigma) [Hagena et al., PRL 71, 2887 (1993)]
+  after nu1          13012.5719: +0.1519 MHz (+0.09 sigma) [Hagena et al. 1993]
+  after nu2          8626.8737: -1.0663 MHz (-1.12 sigma) [Sheldon et al., PRL 131, 043001 (2023)]
+  after nu2          8626.8737: +2.4937 MHz (+1.66 sigma) [Hagena et al. 1993]
+  after 2^3S1-2^1P1  11185.5368: +5.5368 MHz (+0.86 sigma) [Ley et al., Hyperfine Interact. 89, 327 (1994)]
+  after 1S-2S_oPs    1233607220.9639: +4.5639 MHz (+1.43 sigma) [Fee et al., PRL 70, 1397 (1993)]
+  after HFS1S        203392.9295: +3.8295 MHz (+5.17 sigma) [Ritter et al., PRA 30, 1331 (1984)]
+  after HFS1S        203392.9295: -1.2705 MHz (-0.62 sigma) [Ishida et al., PLB 734, 338 (2014)]
+chi2 after 52.35;  max |engine change - import| 7.73e-07 MHz

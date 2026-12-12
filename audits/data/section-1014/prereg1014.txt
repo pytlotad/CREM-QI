@@ -1,0 +1,70 @@
+AUDYT 1014 -- IMPORT BLOKU m alpha^6 POZIOMOW POZYTONIUM (ROZSZERZENIE IMPORTU #24, ZMIANA DOMYSLNA ENERGII POZIOMOW Ps;
+CREM_NO_PS_LAMB6=1 PRZYWRACA STAN SPRZED).
+PREREG 2026-12-12 00:06, zapisany PRZED zmiana kodu i PRZED przebiegami.  Drzewo 5451ddbc.  Polecenie autora: "Zrobmy 1" (kandydat 1
+  z 1013: blok m alpha^6 poziomow n = 2 Ps i alpha^6 w 1S - 2S).
+ZRODLO.  Czarnecki, Melnikov, Yelkhovsky, PRA 59, 4316 (1999), hep-ph/9901394: rown. (91) - (93) stany S dowolnego n
+  (E = E_aver + (1/4 - delta_J0) E_hfs; czlony m alpha^6 z ln(alpha/n) + Psi(n) + gamma_E, zeta(3), ln 2), rown. (C1) stany P dowolnego
+  n (n^3P_0,1,2, n^1P_1).  Tresc pobrana z ar5iv przez agenta pobierajacego (PDF nieczytelny); wzory przepisane w ana1014.py.
+  Pelny rzad m alpha^6 (radiacyjny, odrzutowy, anihilacyjny, radiacyjno-odrzutowy).  Pominiete: m alpha^7 ln^2 alpha (rown. 95, tylko
+  oszacowanie wiodacego logarytmu), stany l >= 2 (brak wzoru w zrodle -- import 0).
+UMIESZCZENIE W SILNIKU (jak 575 / 720).  Srodek ciezkosci (n, l) w F (positroniumLambShift; S: E_aver; P: (3P0 + 3 3P1 + 5 3P2 +
+  3 1P1)/12); reszta zalezna od spinu w U (spinCouplingEnergy): S tryplet +E_hfs/4, singlet -3 E_hfs/4; 3P_J w galezi QM spinu P
+  (import 18), 1P1 w galezi singletu.  NADMIAR SILNIKA: w trypletach P spin-orbita (2g - 1) i tensor (g/2)^2 biora zmierzone g, wiec
+  zawieraja juz czesc a_e ponad jedna petla (a_e - alpha/2 pi) i kwadrat jednej petli -- rzad m alpha^6, w (C1) policzony; import go
+  odejmuje (2P0 +0,0168, 2P1 +0,0044, 2P2 -0,0060 MHz).  Stany S: nadmiaru brak (575 skraca a_e do jednej petli w HFS).
+  Wodor (e-p): nie dotyczy (warunek pary czastka-antyczastka o masie elektronu).
+PRZEWIDYWANIA (out/pred1014.txt, ana1014.py na out/p1014_before.txt, przed kodem).  Delta (MHz): 1^3S1 +8,8174, 1^1S0 -2,9785,
+  2^3S1 +1,7002, 2^1S0 -0,4451, 2^3P0 -0,5885, 2^3P1 +0,0238, 2^3P2 +0,0846, 2^1P1 +0,0633.  Linie:
+  o-Ps 1^3S1 - 2^3S1 1 233 607 228,0811 -> 220,9639 MHz (-7,1172 MHz = -0,02943 ueV); Fee 1993 1 233 607 216,4(3,2): +3,65 -> +1,43 sigma.
+  HFS 1S (o-Ps - p-Ps) 203 381,1335 -> 203 392,9295 MHz (+11,80); Ritter 1984 203 389,10(74): -10,8 -> +5,2 sigma; Ishida 2014
+  203 394,2(2,1): -6,3 -> -0,6 sigma.
+  nu0 18 496,1222 -> 18 498,4108 (Gurung 2020 18 501,02(61): -8,0 -> -4,3 sigma -- znane napiecie QED - pomiar, nie usuwalne importem);
+  nu1 13 010,8955 -> 13 012,5719 (Hagena 1993: -0,9 -> +0,1 sigma); nu2 8 625,2580 -> 8 626,8737 (Sheldon 2023: -2,8 -> -1,1 sigma;
+  Hagena: +0,6 -> +1,7); p-Ps 2^3S1 - 2^1P1 11 183,8999 -> 11 185,5368 (Ley 1994 11 180(6,4): +0,6 -> +0,9 sigma).
+  chi^2 po 9 pomiarach 244,1 -> 52,4.
+HIPOTEZY.
+ H1014a  Sonda p1014 po zmianie: 14 stanow (n^3S1, n^1S0 n = 1 - 3; n^3P_J, n^1P1 n = 2, 3) przesuniete o Delta z ana1014 do 1e-4
+        MHz; z CREM_NO_PS_LAMB6=1 sonda = przed bajt w bajt.  Przewidywanie: TAK.
+ H1014b  Regresja (6 biegow jak 1013: 1, 2, L2, 5Ps, 5H, 6; stary = git archive 5451ddbc): nowy z CREM_NO_PS_LAMB6=1 = stary bajt
+        w bajt we wszystkich 6; nowy bez przelacznika = stary w 5H (wodor).  Biegi Ps moga sie roznic -- raport.  Przewidywanie: TAK.
+ H1014c (GLOWNA, pomiar)  chi^2 po 9 pomiarach (lista w ana1014.py: nu0 Gurung, Hagena; nu1 Hagena; nu2 Sheldon, Hagena; 2^3S1 -
+        2^1P1 Ley; 1S - 2S o-Ps Fee; HFS Ritter, Ishida) spada co najmniej trzykrotnie, i |1S - 2S o-Ps - Fee| < 2 sigma.
+        Przewidywanie: TAK.
+ H1014d  Walidacja PASS po przeliczeniu wierszy [W] Ps (HFS 1s, reszta 1S - 2S, nu_0,1,2, 2^3P_1 - 2^3P_0, 2^3P_2 - 2^3P_1,
+        2^3S_1 - 2^1P_1 -- ten wiersz liczony odtad z U singletu P, linie 2p -> 1s o-Ps J = 0, 1, 2 i p-Ps) w tym samym commicie.
+        Przewidywanie: TAK.
+DECYZJA  a, b, c, d TAK -> zmiana domyslna (commit); ktorakolwiek NIE -> kod cofniety do 5451ddbc, raport.
+LIMITS.  l >= 2 bez importu; m alpha^7 pominiete (oszacowanie wiodacego ln^2: 1S - 2S ok. +1,2 MHz, HFS ok. -0,9, n = 2 ok. +0,16
+  MHz); stale silnika bez zmian (alpha^-1 137,035999177); niepewnosci teorii nie propagowane; czlon P tryplet tylko w galezi QM spinu
+  (CREM_NO_P_STATE_QM_SPIN=1 -- bez importu spinowego).  p-Ps / o-Ps raportowane osobno (HFS = ich roznica; 1S - 2S mierzony dla o-Ps,
+  2^3S1 - 2^1P1 dla p-Ps w stanie P).  Wodor F = 0 / F = 1: nie dotyczy, 5H musi byc bez zmian.
+UJAWNIENIE (JUZ PRZED PREREGIEM).  Sonda p1014_before i ana1014.py uruchomione przed preregiem (stan silnika i przewidywania).  Po
+  przewidywaniach porownalem je w pamieci z sumami teorii w tabeli I zrodla: n = 2 wszystkie +0,16 MHz, 1S - 2S -1,22, HFS +0,92 MHz
+  -- rowne pominietemu czlonowi m alpha^7 ln^2 alpha (rown. 95) -- to sprawdzenie przepisania wzorow, nie odniesienie.  Wiersze [W]
+  Ps przejrzane w maxwell_validation.hpp przed preregiem.
+UZUPELNIENIE 1 (2026-12-12 02:08, po biegach; wynik out/ana1014.txt, out/regression1014.txt, out/validation.txt,
+  out/validation_after.txt).
+CZASY.  Kod 00:07 - 00:09 (po preregu), sonda po zmianie i z CREM_NO_PS_LAMB6=1 00:09; regresja (runs/reg.sh) build 00:11,
+  walidacja 00:20, old 00:25 - 00:52, new 00:57 - 01:24, new_off 01:29 - 01:56; walidacja po przeliczeniu [W] (runs/val.sh) 02:06;
+  0 OOM (journalctl).
+ODSTEPSTWA.  (1) Wiersz [W] "2^3S_1 - 2^1P_1" w maxwell_validation.hpp liczony odtad z F + U singletu P (zapowiedziane w H1014d).
+  (2) Walidacja przed przeliczeniem nie przechodzila takze w kontroli "langer-start-from-dynamics" (647) -- ta sama tabelowa linia
+  o-Ps 2p -> 1s J = 2 (5,1017412 eV) w drugim miejscu; przeliczona razem z wierszem J = 2 (5,1017411).  (3) Sonda wodoru p1013
+  zbudowana z nowego drzewa = 1013 after bajt w bajt (kontrola dodatkowa).
+WERDYKTY.
+ H1014a TAK: 14 stanow nowe - stare = Delta z ana1014 do 7,7e-7 MHz (prog 1e-4); z CREM_NO_PS_LAMB6=1 sonda = przed bajt w bajt.
+ H1014b TAK: new_off = old bajt w bajt w 6 biegach; new = old w 5H (i takze 5Ps, 6).  new rozni sie w 1, 2, L2 tylko wierszem
+       "terminal dipole-dipole" (U ksiegowania, -3,59142e-7 -> -3,59179e-7 keV w 1; 4,81975e-7 -> 4,81987e-7 keV w 2 i L2) i
+       zaokragleniem odchylen standardowych na poziomie 1e-13 keV / 1e-12 fs; srednie energie fotonow i czasy bez zmian.
+ H1014c TAK (GLOWNA): chi^2 po 9 pomiarach 244,08 -> 52,35 (x 1/4,66); 1S - 2S o-Ps 1 233 607 220,9639 MHz, +4,56 MHz = +1,43 sigma
+       od Fee 1993 (bylo +11,68, +3,65 sigma).
+ H1014d TAK: przed przeliczeniem FAIL na 9 wierszach Ps + kontroli 647; po przeliczeniu (HFS 203,381 -> 203,393 GHz, reszta 1S - 2S
+       11,68 -> 4,56 MHz, nu 720 -> -0,00124 / 0,00015 / 0,00249 GHz, 2P1 - 2P0 5,48584, 2P2 - 2P1 4,38570, 2^3S1 - 2^1P1 11,1855 GHz,
+       linia J = 2 5,1017411 eV) verdict PASS, EXIT 0.
+ DECYZJA: zmiana domyslna (commit); CREM_NO_PS_LAMB6=1 przywraca stan 5451ddbc.
+RAPORT.  Per kanal: o-Ps 1S - 2S +11,68 -> +4,56 MHz; HFS 1S (o-Ps - p-Ps) 203 381,13 -> 203 392,93 MHz (Ritter -8,0 -> +3,8 MHz,
+  -10,8 -> +5,2 sigma; Ishida -13,1 -> -1,3 MHz, -6,3 -> -0,6 sigma); o-Ps nu0 -4,90 -> -2,61 MHz (Gurung, -8,0 -> -4,3 sigma: znane
+  napiecie teoria - pomiar), nu1 -1,52 -> +0,15 (Hagena), nu2 -2,68 -> -1,07 (Sheldon, -2,8 -> -1,1 sigma); p-Ps 2^3S1 - 2^1P1
+  +3,90 -> +5,54 MHz (Ley, +0,6 -> +0,9 sigma).  Pozostale roznice do sum teorii zrodla = m alpha^7 ln^2 alpha (n = 2 +0,16, 1S - 2S
+  +1,2, HFS -0,9 MHz).
+POST HOC.  Brak.

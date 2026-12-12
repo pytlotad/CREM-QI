@@ -1,0 +1,12 @@
+AUDYT 1014 -- PROVENANCE (IMPORT BLOKU m alpha^6 POZIOMOW POZYTONIUM, ZMIANA DOMYSLNA; CREM_NO_PS_LAMB6=1 PRZYWRACA STAN SPRZED)
+Kod: drzewo 5451ddbc + modules/crem_collapse.hpp (positroniumAlpha6Active / Coefficient / Centroid / Spin; srodek ciezkosci w
+  positroniumLambShift, reszta spinowa w spinCouplingEnergy z odjeciem nadmiaru a_e w trypletach P) + modules/maxwell_validation.hpp
+  (wiersze [W] Ps przeliczone; wiersz 2^3S_1 - 2^1P_1 z U singletu P; kontrola 647 z nowa linia J = 2).
+Prereg prereg1014.txt (2026-12-12 00:06; UZUPELNIENIE 1 po biegach).
+Zrodlo: Czarnecki, Melnikov, Yelkhovsky, PRA 59, 4316 (1999), hep-ph/9901394, rown. (91) - (93), (C1) (tresc z ar5iv).
+Sonda: p1014.cpp -> out/p1014_before.txt (5451ddbc), out/p1014_after.txt, out/p1014_off.txt (CREM_NO_PS_LAMB6=1, = before);
+  ana1014.py -> out/pred1014.txt (przed kodem), out/ana1014.txt (zmiana silnika wobec importu, pomiary: Gurung 2020, Hagena 1993,
+  Sheldon 2023, Ley 1994, Fee 1993, Ritter 1984, Ishida 2014).
+Regresja: runs/reg.sh (old = git archive 5451ddbc, new, new_off; 6 biegow 1, 2, L2, 5Ps, 5H, 6) -> out/regression1014.txt,
+  out/validation.txt (przed przeliczeniem [W]); runs/val.sh -> out/validation_after.txt (PASS).  Surowe out/err: runs/runs1014.tar.xz
+  (bez distributions/).  out/reg1014.log -- znacznik konca.

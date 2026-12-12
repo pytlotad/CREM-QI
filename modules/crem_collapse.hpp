@@ -862,6 +862,61 @@ inline std::optional<double> pStateHyperfineEnergy(double semiMajorAxis,
     }
     return std::nullopt;
 }
+// POSITRONIUM m alpha^6 BLOCK (audit 1014, part of import 24; default, CREM_NO_PS_LAMB6=1 restores 720 - 1013, CREM_NO_PS_LAMB=1
+// and CREM_LO_QED=1 remove it too).  Czarnecki, Melnikov, Yelkhovsky, PRA 59, 4316 (1999), hep-ph/9901394: S states eqs. (91) - (93),
+// E = E_aver + (1/4 - delta_S0) E_hfs, with h = ln(alpha/n) + Psi(n) + gamma_E,
+//   E_aver = (1/(32 n^3)) [-h + (141/4) z3/pi^2 + (137/6 - 68/pi^2) ln2 + 1421/(27 pi^2) - 2435/432 - 7/n + 17/(12 n^2) - 69/(16 n^3)]
+//   E_hfs  = (1/n^3) [-(5/24) h + 1367/(648 pi^2) - 4297/3456 + (221/144 + 1/(2 pi^2)) ln2 - (53/(32 pi^2)) z3 + 5/(8n) - 85/(96 n^2)]
+// P states eq. (C1), n^3P_J and n^1P_1 (coefficients below), all in m c^2 alpha^6.  The full order (radiative, recoil, annihilation,
+// radiative recoil).  Placement as 575 / 720: the centre of gravity of (n, l) in F (positroniumLambShift), the spin-dependent rest
+// in U (spinCouplingEnergy).  P triplets: the engine's spin-orbit (2g - 1) and tensor (g/2)^2 with the measured g already hold the
+// part of a_e beyond one loop and the square of one loop (order m alpha^6, inside (C1)); spinCouplingEnergy subtracts it.  Omitted:
+// l >= 2 (no formula in the source), m alpha^7 ln^2 alpha (eq. 95).
+inline bool positroniumAlpha6Active() {
+    static const bool off=std::getenv("CREM_NO_PS_LAMB6")!=nullptr||std::getenv("CREM_NO_PS_LAMB")!=nullptr;
+    return !off&&qedHigherOrder()&&particleAntiparticlePair()
+        &&std::abs(firstMass-electronMass)<=1.0e-6*electronMass;
+}
+inline double positroniumAlpha6Coefficient(int n,int l,int S,int J) {
+    const double a=fineStructureConstant, z3=1.2020569031595942, l2=std::log(2.0), p2=pi*pi;
+    const double x=static_cast<double>(n), x2=x*x, x3=x2*x;
+    if(l==0) {
+        double h=std::log(a/x);
+        for(int k=1;k<n;++k) h+=1.0/k;                      // Psi(n) + gamma_E
+        const double aver=(-h+141.0/4.0*z3/p2+(137.0/6.0-68.0/p2)*l2+1421.0/(27.0*p2)-2435.0/432.0
+            -7.0/x+17.0/(12.0*x2)-69.0/(16.0*x3))/(32.0*x3);
+        const double hfs=(-5.0/24.0*h+1367.0/(648.0*p2)-4297.0/3456.0+(221.0/144.0+0.5/p2)*l2
+            -53.0/(32.0*p2)*z3+5.0/(8.0*x)-85.0/(96.0*x2))/x3;
+        return aver+(S==0?-0.75:0.25)*hfs;
+    }
+    if(l!=1) return 0.0;
+    double b;
+    if(S==0) b=163.0/4320.0+23.0/(120.0*x2)-69.0/(512.0*x3)-1.0/(12.0*x);
+    else if(J==2) b=-69.0/(512.0*x3)+559.0/(4800.0*x2)-169.0/(4800.0*x)+20677.0/432000.0-3.0/80.0*l2
+        +9.0*z3/(160.0*p2)+13.0/(128.0*p2);
+    else if(J==1) b=-69.0/(512.0*x3)+77.0/(320.0*x2)-25.0/(192.0*x)+l2/48.0-z3/(32.0*p2)
+        -179.0/(3456.0*p2)+493.0/17280.0;
+    else b=-69.0/(512.0*x3)+119.0/(240.0*x2)-1.0/(3.0*x)-923.0/4320.0+l2/8.0-3.0*z3/(16.0*p2)
+        -203.0/(576.0*p2);
+    return b/x3;
+}
+inline double positroniumAlpha6Centroid(int n,int l) {
+    if(l==0) return 0.25*positroniumAlpha6Coefficient(n,0,0,0)+0.75*positroniumAlpha6Coefficient(n,0,1,1);
+    if(l!=1||n<2) return 0.0;
+    return (positroniumAlpha6Coefficient(n,1,1,0)+3.0*positroniumAlpha6Coefficient(n,1,1,1)
+        +5.0*positroniumAlpha6Coefficient(n,1,1,2)+3.0*positroniumAlpha6Coefficient(n,1,0,1))/12.0;
+}
+// spin-dependent rest of state (S, J) in joules; n, l from (a, L) as positroniumLambShift
+inline double positroniumAlpha6Spin(double semiMajorAxis,double orbitalAngularMomentum,int S,int J) {
+    if(!positroniumAlpha6Active()||!(semiMajorAxis>0.0)||!(orbitalAngularMomentum>0.0)) return 0.0;
+    const int n=std::max(1,static_cast<int>(std::lround(std::sqrt(semiMajorAxis/pairBohrRadius(activePair)))));
+    const bool sBand=orbitalAngularMomentum<hbar*(1.0-1.0e-9);
+    if(!sBand&&n==1) return 0.0;
+    const int l=sBand?0:std::clamp(static_cast<int>(std::lround(orbitalAngularMomentum/hbar-0.5)),1,n-1);
+    if(l>1) return 0.0;
+    const double a=fineStructureConstant, a6=a*a*a*a*a*a;
+    return firstMass*c*c*a6*(positroniumAlpha6Coefficient(n,l,S,l==0?S:J)-positroniumAlpha6Centroid(n,l));
+}
 // QED correction to the s-state hyperfine splitting per unit contact
 // density (audit 575, import 16 and the magnetic contact at one loop;
 // CREM_LO_QED=1 removes it): Delta E_1s = alpha^4 m c^2 [-(alpha/pi)(8/9 +
@@ -923,7 +978,8 @@ inline double spinCouplingEnergy(double semiMajorAxis,double eccentricity,
             *bornSpinDotProduct(0.0)*quiggaRosnerContactDensity(semiMajorAxis,
                                                     orbitalAngularMomentum)
             -0.75*qedHyperfineShiftPerDensity()*quiggaRosnerContactDensity(
-                semiMajorAxis,orbitalAngularMomentum);   // audit 575
+                semiMajorAxis,orbitalAngularMomentum)    // audit 575
+            +positroniumAlpha6Spin(semiMajorAxis,orbitalAngularMomentum,0,1);   // audit 1014
     // VIRTUAL ANNIHILATION (audit 427, import 16, QED; default,
     // CREM_NO_VIRTUAL_ANNIHILATION_ENERGY=1 removes it).  A particle-
     // antiparticle triplet (C = -1) annihilates virtually into one photon,
@@ -1015,14 +1071,25 @@ inline double spinCouplingEnergy(double semiMajorAxis,double eccentricity,
                 cone.latch[std::clamp(J-(l-1),0,2)]);
         }
         tensor=soCoefficient*LS+tensorCoefficient*S12;
+        // audit 1014: m alpha^6 of the triplet P_J minus the engine's own a_e beyond strict one loop
+        if(positroniumAlpha6Active()) {
+            const double a1=fineStructureConstant/(2.0*pi);
+            const double g1=std::abs(firstGFactor)/2.0, g2=std::abs(secondGFactor)/2.0;
+            tensor+=positroniumAlpha6Spin(semiMajorAxis,orbitalAngularMomentum,1,J)
+                -soCoefficient*(1.0-(3.0+4.0*a1)/(2.0*g-1.0))*LS
+                -tensorCoefficient*(1.0-(1.0+2.0*a1)/(g1*g2))*S12;
+        }
     }
     // audit 575: the QED hyperfine correction, triplet share (with a channel)
     const double qedHyperfine=gSingletChannelEligible
         ?0.25*qedHyperfineShiftPerDensity()*quiggaRosnerContactDensity(
             semiMajorAxis,orbitalAngularMomentum):0.0;
+    // audit 1014: S triplet share of the m alpha^6 hyperfine block (with a channel, like 575)
+    const double alpha6Triplet=gSingletChannelEligible&&orbitalAngularMomentum<hbar*(1.0-1.0e-9)
+        ?positroniumAlpha6Spin(semiMajorAxis,orbitalAngularMomentum,1,1):0.0;
     return tensor-fermi*quiggaRosnerContactDensity(semiMajorAxis,
                                                   orbitalAngularMomentum)
-        +annihilationShift+qedHyperfine;
+        +annihilationShift+qedHyperfine+alpha6Triplet;
 }
 
 // LEVEL ENERGY BEYOND BOHR (audit 429).  The secular ladder is Bohr's
@@ -1140,6 +1207,9 @@ inline double positroniumLambShift(double semiMajorAxis,
     const double lnk0=betheLogarithmTable[betheLogarithmIndex(nt,std::min(l,nt-1))];
     const double a=fineStructureConstant, P=firstMass*c*c*a*a*a*a/8.0;
     const double n3=static_cast<double>(n)*n*n;
+    // audit 1014: centre of gravity of the m alpha^6 block of (n, l) (spin rest in spinCouplingEnergy)
+    const double alpha6=positroniumAlpha6Active()
+        ?firstMass*c*c*std::pow(a,6)*positroniumAlpha6Centroid(n,l):0.0;
     if(l==0) {
         double harmonic=0.0;
         for(int k=1;k<=n;++k) harmonic+=1.0/k;
@@ -1147,9 +1217,9 @@ inline double positroniumLambShift(double semiMajorAxis,
             +7.0*std::log(static_cast<double>(n))+8.0*lnk0-14.0*std::log(2.0)
             -49.0/15.0-7.0*(harmonic+(n-1.0)/(2.0*n)));
         const double convention=1.5*(a/pi)*(-32.0/9.0-2.0*std::log(2.0))/n3;
-        return P*(spinless+convention);
+        return P*(spinless+convention)+alpha6;
     }
-    return P*(-(16.0*a/(3.0*pi))/n3*(lnk0+7.0/(16.0*l*(l+1.0)*(2.0*l+1.0))));
+    return P*(-(16.0*a/(3.0*pi))/n3*(lnk0+7.0/(16.0*l*(l+1.0)*(2.0*l+1.0))))+alpha6;
 }
 // HYDROGEN LAMB SHIFT (audit 721, import 25 under principle IV, family of
 // import 11; default, CREM_NO_H_LAMB=1 removes it, CREM_LO_QED=1 too).  Only

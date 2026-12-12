@@ -6512,10 +6512,10 @@ inline int runMaxwellSelfTest(
         const double triplet1S=tripletS(1)
             -levelFineStructureEnergy(bohr,0.5*hbar);
         agreementTableValues.push_back({"HFS 1s Ps [GHz]",
-            (triplet1S-singlet1S)*GHz,203.381,0.0005});
+            (triplet1S-singlet1S)*GHz,203.393,0.0005});   // 1014 (was 203.381)
         agreementTableValues.push_back({"1S-2S residual [MHz]",
             (0.75*pairBindingEnergy(activePair)+tripletS(2)-tripletS(1))*MHz
-                -1233607216.4,11.68,0.05});
+                -1233607216.4,4.56,0.05});   // 1014 (was 11.68)
         // n = 2: 2^3P_J from the projection cosine of the J triangle
         const double a2=4.0*bohr, lP=1.5, sP=1.0;
         const double eP=std::sqrt(1.0-std::pow(lP/2.0,2));
@@ -6531,22 +6531,25 @@ inline int runMaxwellSelfTest(
         }
         const double triplet2S=tripletS(2)*GHz;
         const double nuMeasured[3]={18.49965,13.01242,8.62438};
-        const double nuTable[3]={-0.0035,-0.0015,0.0009};   // audit 720 (before: -0.270, -0.268, -0.265)
+        const double nuTable[3]={-0.00124,0.00015,0.00249};   // audit 1014 (720: -0.0035, -0.0015, 0.0009); audit 720 (before: -0.270, -0.268, -0.265)
         const char* nuRow[3]={"nu_0 residual [GHz]","nu_1 residual [GHz]",
                               "nu_2 residual [GHz]"};
         for(int J=0;J<3;++J)
             agreementTableValues.push_back({nuRow[J],
                 triplet2S-tripletP[J]-nuMeasured[J],nuTable[J],0.00005});
         agreementTableValues.push_back({"2^3P_1 - 2^3P_0 [GHz]",
-            tripletP[1]-tripletP[0],5.4852,0.00005});
+            tripletP[1]-tripletP[0],5.48584,0.00005});   // 1014 (was 5.4852)
         agreementTableValues.push_back({"2^3P_2 - 2^3P_1 [GHz]",
-            tripletP[2]-tripletP[1],4.3856,0.00005});
+            tripletP[2]-tripletP[1],4.38570,0.00005});   // 1014 (was 4.3856)
+        // audit 1014: the singlet P carries its own m alpha^6 spin rest in U
+        const double singletP=fineP+spinCouplingEnergy(a2,eP,zAxis,xAxis,
+            zAxis*(sign1*moment1),zAxis*(-sign2*moment2),lP*hbar);
         agreementTableValues.push_back({"2^3S_1 - 2^1P_1 [GHz]",
-            triplet2S-fineP*GHz,11.184,0.0005});
+            triplet2S-singletP*GHz,11.1855,0.0005});   // 1014 (was 11.184, F of 2^1P1 only)
         gSingletChannelEligible=savedChannel;
         // 2p -> 1s lines: o-Ps from the 2p starts above (J = 0, 1, 2 by
         // seed), p-Ps from its own 2p cascade
-        const double tableLines[3]={5.1017003,5.1017230,5.1017412};
+        const double tableLines[3]={5.1017003,5.1017230,5.1017411};   // 1014 (J = 2 was 5.1017412)
         const char* lineRow[3]={"o-Ps 2p -> 1s, J = 0 [eV]",
             "o-Ps 2p -> 1s, J = 1 [eV]","o-Ps 2p -> 1s, J = 2 [eV]"};
         int lineIndex=0;
@@ -6778,12 +6781,12 @@ inline int runMaxwellSelfTest(
         const double lifetimeRatio=
             1.0/langerFromDynamics.annihilationRateAtStop/groundLifetime;
         langerStartFromDynamicsOk=langerFromDynamics.emittedPhotonCount==1
-            &&std::abs(line-5.1017412)<=5.0e-8
+            &&std::abs(line-5.1017411)<=5.0e-8
             &&std::abs(lifetimeRatio-1.0)<1.0e-5;
         std::cout<<"\nLanger start from dynamics (audit 647): o-Ps from n = 2.3, "
                    "L = 1.38 hbar -> photons "<<langerFromDynamics.emittedPhotonCount
                  <<", 2p -> 1s line "<<std::setprecision(10)<<line
-                 <<" eV (table 5.1017412), tau/tau_1s - 1 "<<std::setprecision(6)
+                 <<" eV (table 5.1017411), tau/tau_1s - 1 "<<std::setprecision(6)
                  <<lifetimeRatio-1.0<<'\n';
     }
     // FORMATION AT THE LOCK'S RUNG (audit 648): the L the formation labels are

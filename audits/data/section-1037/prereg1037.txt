@@ -1,0 +1,39 @@
+AUDYT 1037 -- PED UKRYTY JEDNORODNEGO POLA ZEWNETRZNEGO W SILNIKU (FORMA TULCZYJEWA 993 DLA SILY LORENTZA POLA ZEWNETRZNEGO).
+ZMIANA DOMYSLNA; CREM_NO_EXT_HIDDEN=1 PRZYWRACA 1036 BIT W BIT.
+PREREG 2026-12-12 21:25 (przed zmiana kodu).  Polecenie autora: "Zrobmy 2" (kandydat 2 z 1036: ped ukryty pola zewnetrznego w silniku).
+JUZ PRZED PREREGIEM.  1036: silnik C = 0 (spin nie zmienia czestosci cyklotronowej; ped ukryty i sily Thomasa tylko z pola
+  Coulomba partnera), forma Tulczyjewa modelu C = gamma (1,00005 przy v = 0,01 c), Dirac / pulapka C = 1 (n = 0).  Wszystkie
+  biegi regresji i wiersze walidacji z sila maja gExternalMagneticField = 0; walidacja uzywa pola zewnetrznego tylko w
+  orbitAveragedBmtAngularVelocities (precesja, bez sil) i w galezi sekularnej (bez sil).
+ZMIANA (przed kodem).  Nowa funkcja externalFieldHiddenMomentumForces(s, suma): dla kazdej czastki z momentem
+  p_hid = (gamma/(m c^2)) [F x Sigma + (Sigma x v)(F.v)/c^2], F = q v x B_ext, Sigma = gamma s - gamma^2/(gamma+1) (v.s) v/c^2,
+  s = moment wlasny / gamma_g (jak tulczyjewExactCorrection, 994); sila -dp_hid/dt roznica centralna wzdluz
+  v(t) = v + a0 t, s(t) = s + sdot t, a0 = relativisticAcceleration(v, suma sil czastki, m), sdot z thomasBmtDipoleDerivatives
+  (historia jednego stanu, przyspieszenia wyzerowane, jak 994).  Dodawana na koncu allExternalForces (galaz zwykla) i
+  retardedExternalForces.  Zero (bez wywolania, bez dodawania) gdy B_ext = 0, bez sektora dipolowego albo z CREM_NO_EXT_HIDDEN.
+  Pole punktu zerowego (ZPF) nie wchodzi (domyslnie wylaczone).
+PYTANIA.
+  H1037p (GLOWNA): sonda p1036 (bez zmian) na nowym drzewie: |C_E - gamma| < 0,01 (gamma = 1,00005) przy D = 1 m, B = 1 T i 1e3 T,
+    obie sumy -> TAK; z CREM_NO_EXT_HIDDEN=1 C_E = 0 jak w 1036 (|C_E| < 1e-3).
+  H1037c (kontrola): regresja 6 biegow (1, 2, L2, 5Ps, 5H, 6) old (drzewo 65136b23) / new / new_off (CREM_NO_EXT_HIDDEN=1):
+    12/12 SAME (out i err bajt w bajt).
+  H1037v (kontrola): walidacja nowego drzewa PASS 72/72 bez zmiany wierszy [W].
+DECYZJA.  H1037p i H1037c, H1037v TAK -> zmiana zostaje domyslna; Model.md (dopisek 1036 w "Wobec Rivasa" + lista zmian silnika),
+  README, Artykul, log, configuration_panel (opis przelacznika).  H1037p NIE -> raport, zmiana wycofana.
+LIMITS.  Tylko pole zewnetrzne jednorodne, sila Lorentza; bez masy dynamicznej (POST HOC 1036: gamma wobec 1/gamma^2 Diraca przy
+  duzych v -- nie poprawiane); bez reakcji na partnerze (zrodlo pola zewnetrzne).  Pary zwiazane w polu zewnetrznym: wklad rzedu
+  hbar omega_c/(m c^2) ~ 2e-10/T sily Lorentza, nie mierzony.  Wodor F = 0 / F = 1, p-Ps / o-Ps: biegi bez pola -- bez zmian z konstrukcji.
+UJAWNIENIE.  Drzewo 65136b23.  Wartosc C_E = gamma oczekiwana z rachunku 1036 (iii) przed preregiem.
+UZUPELNIENIE 1 (2026-12-12 23:22, po sondzie, regresji i walidacji; mtime pliku zostawiony na chwili preregu).
+CZASY.  Zmiana kodu i sonda 21:25-21:26; regresja i walidacja (runs/reg.sh, 18 biegow) 21:27-23:21 (walidacja 21:38).
+ODSTEPSTWA.  Brak w regule.  Opis przelacznika C1u w configuration_panel.hpp dopisany po skopiowaniu drzewa do regresji
+  (tylko komentarz).
+WERDYKTY (wg litery).
+  H1037p TAK: C_E = 1,000048 (B = 1 T) i 1,000050 (1e3 T) przy D = 1 m, obie sumy; z CREM_NO_EXT_HIDDEN=1 wynik bajt w bajt = 1036
+    (C_E = 0).  Przy D = 1e-6 m, 1 T: 1,0046 / 1,0169 (reszta pol partnera jak w 1036).
+  H1037c TAK: old vs new 6/6 SAME, old vs new_off 6/6 SAME.
+  H1037v TAK: walidacja PASS 72/72 bez zmiany wierszy [W]; brak OOM (journalctl).
+RAPORT.  Silnik: spin zmienia czestosc cyklotronowa jak Dirac (C = gamma, 1 przy v -> 0); wodor F = 0 / F = 1, p-Ps / o-Ps --
+  biegi bez pola, bez zmian bajt w bajt.
+POST HOC.  Brak.
+DECYZJA.  Zmiana zostaje domyslna (CREM_NO_EXT_HIDDEN=1 przywraca 1036).

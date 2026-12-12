@@ -1,0 +1,8 @@
+AUDYT 1037 -- PROVENANCE (PED UKRYTY JEDNORODNEGO POLA ZEWNETRZNEGO W SILNIKU; ZMIANA DOMYSLNA; CREM_NO_EXT_HIDDEN=1 PRZYWRACA 1036)
+Kod: drzewo 65136b23 + modules/electrodynamics.hpp (externalFieldHiddenMomentumForces; dodawana na koncu allExternalForces
+  i retardedExternalForces, tylko przy niezerowym gExternalMagneticField) + modules/configuration_panel.hpp (opis C1u, komentarz).
+Prereg prereg1037.txt (2026-12-12 21:25; UZUPELNIENIE 1 23:22).
+Sonda: ../section-1036/p1036.cpp bez zmian, skompilowana na nowym drzewie -> out/p1036_new.txt, z CREM_NO_EXT_HIDDEN=1 ->
+  out/p1036_off.txt (= ../section-1036/out/p1036.txt bajt w bajt).
+Regresja: runs/reg.sh (old = git archive 65136b23 bez audits/, new, new_off z CREM_NO_EXT_HIDDEN=1; biegi 1, 2, L2, 5Ps, 5H, 6) ->
+  out/regression1037.txt (12/12 SAME), out/validation.txt (PASS 72/72).  Surowe out/err: runs/runs1037.tar.xz.  out/reg1037.log -- znacznik konca.

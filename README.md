@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Silnik uzupełniony: spin zmienia częstość krążenia w polu zewnętrznym (audyt 1037)
+
+Brak wykryty w audycie 1036 jest usunięty. Silnik dolicza teraz pęd związany ze spinem także wtedy, gdy siłę daje zewnętrzne
+pole magnetyczne, a nie tylko partner w atomie. Ten sam test co w 1036 daje teraz współczynnik 1,00005, czyli wynik równania
+Diraca z małą poprawką relatywistyczną dla prędkości elektronu w teście (zamiast zera). Wszystkie dotychczasowe biegi, liczone
+bez pola zewnętrznego, dają wyniki identyczne co do bitu, a walidacja przechodzi w całości. Poprzednie zachowanie można
+przywrócić przełącznikiem `CREM_NO_EXT_HIDDEN=1`.
+
 #### Czy spin zmienia częstość krążenia elektronu w polu magnetycznym (audyt 1036)
 
 Salesi i Recami (1998) twierdzą, że elektron ze spinem zgodnym z polem krąży w polu magnetycznym trochę wolniej niż elektron

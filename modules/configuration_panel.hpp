@@ -1100,6 +1100,14 @@ inline int zeroPointModes = 64;
 //      formula 1.005 (p-Ps) / 1.006 (o-Ps).  The LEGACY switch restores the
 //      frozen envelope bit for bit.  (Audit 860's CREM_JUMP_ECCENTRIC_SHAPE=1
 //      no longer has any effect.)
+// C1u. CREM_NO_EXT_HIDDEN=1 (audit 1037) -- the hidden momentum of the
+//      uniform external field is ON by default: allExternalForces and
+//      retardedExternalForces add -dp_hid/dt with the Tulczyjew p_hid (993)
+//      built from F = q v x B_ext, so the spin shifts the cyclotron rate by
+//      gamma hbar omega_c/(m c^2) (Dirac / Penning trap: 1 at n = 0; audit
+//      1036 measured 0 without it).  Nothing is computed when the external
+//      field is zero, so every run without a field is unchanged bit for bit.
+//      The switch restores 1036 bit for bit.
 //
 // C2.  THESE ONLY PRINT.  Diagnostics and censuses; they do not alter the
 //      trajectory, and are safe to leave on while measuring.

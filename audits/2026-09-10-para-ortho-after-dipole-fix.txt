@@ -15128,3 +15128,10 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1036b. RAPORT.  Druk (20)-(21) znak odwrotny niz (18); 5,36 T: Dirac 182,20 Hz, SR 546,59 Hz przy nu_c 150,04 GHz.
 1036c. POST HOC.  v = 0,5 c: Tulczyjew (stala masa) gamma = 1,155 wobec Diraca 1/gamma^2 = 0,75; rzad v^2 hbar omega_c/mc^2.
 1036d. DECYZJA.  Dopisek do "Wobec Rivasa"; silnik bez pedu ukrytego pola zewnetrznego (2,3e-10/T) -- kandydat; kod bez zmian.
+1037. Ped ukryty jednorodnego pola zewnetrznego w silniku (externalFieldHiddenMomentumForces, forma 993 z F = q v x B_ext);
+  ZMIANA DOMYSLNA, CREM_NO_EXT_HIDDEN=1 przywraca 1036 (data audits/data/section-1037/).
+1037a. WYNIK.  Sonda p1036 na nowym drzewie: C = 1,000048 (1 T), 1,000050 (1e3 T) = gamma; wylaczone = 1036 bajt w bajt.
+  H1037p, c, v TAK: regresja 12/12 SAME, walidacja PASS 72/72 bez zmiany [W].
+1037b. RAPORT.  Biegi bez pola (wodor F = 0 / F = 1, p-Ps / o-Ps) bez zmian z konstrukcji.
+1037c. POST HOC.  Brak.
+1037d. DECYZJA.  Zmiana domyslna; configuration_panel C1u.

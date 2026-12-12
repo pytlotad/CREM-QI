@@ -4794,6 +4794,45 @@ inline MutualForces tulczyjewExactCorrection(const State& s) {
     one(true); one(false);
     return out;
 }
+// Audit 1037: hidden momentum of the uniform EXTERNAL field.  The Tulczyjew condition (570, exact form 993) gives every
+// moment carrier p = gamma m v + p_hid, p_hid = (gamma/(m c^2)) [F x Sigma + (Sigma x v)(F.v)/c^2]; the engine built p_hid
+// (as L_T / Thomas back-reaction) only from the partner's Coulomb force, so in gExternalMagneticField the spin did not change
+// the cyclotron rate (audit 1036: C = 0 against Dirac 1).  Here F = q v x B_ext and the force -dp_hid/dt is taken along
+// v + a0 t, s + sdot t (a0 from the force sum without this term; sdot Thomas-BMT, one-state history with zeroed accelerations,
+// as 994).  Returns zero without computing anything when the field is zero, without the dipole sector, or with
+// CREM_NO_EXT_HIDDEN=1 (restores 1036 bit for bit).  The zero-point field is not included.
+inline bool gExternalHiddenMomentum=std::getenv("CREM_NO_EXT_HIDDEN")==nullptr;
+inline MutualForces externalFieldHiddenMomentumForces(const State& s,const MutualForces& total) {
+    MutualForces out{};
+    if(!gExternalHiddenMomentum||!gDipoleForceEnabled||!(gExternalMagneticField.squaredNorm()>0.0)) return out;
+    State localState{s}; localState.firstAcceleration={}; localState.secondAcceleration={};
+    const DipoleDerivatives derivatives=thomasBmtDipoleDerivatives(s,StateHistory{localState});
+    const Vec3 B=gExternalMagneticField;
+    const auto one=[&](bool first) {
+        const double gyro=first?firstGyromagneticRatioOf():secondGyromagneticRatioOf();
+        if(!(std::abs(gyro)>0.0)) return;
+        const Vec3 dip=first?(s.firstProperDipole.squaredNorm()>0.0?s.firstProperDipole:s.firstDipole)
+                            :(s.secondProperDipole.squaredNorm()>0.0?s.secondProperDipole:s.secondDipole);
+        if(!(dip.squaredNorm()>0.0)) return;
+        const Vec3 sp=dip/gyro, sr=(first?derivatives.first:derivatives.second)/gyro;
+        const double qp=first?firstCharge:secondCharge, mp=first?firstMass:secondMass, cc=c*c;
+        const Vec3 v=first?s.firstVelocity:s.secondVelocity;
+        const Vec3 a0=relativisticAcceleration(v,first?total.first:total.second,mp);
+        const double an=a0.norm(), vn=v.norm();
+        if(!(an>0.0)||!(vn>0.0)) return;
+        const auto pH=[&](const Vec3& vv,const Vec3& ss){
+            const Vec3 F=cross(vv,B)*qp;
+            const double gam=1.0/std::sqrt(std::max(1.0e-300,1.0-vv.squaredNorm()/cc));
+            const Vec3 Sig=ss*gam-vv*(gam*gam/(gam+1.0)*dot(vv,ss)/cc);
+            return (cross(F,Sig)+cross(Sig,vv)*(dot(F,vv)/cc))*(gam/(mp*cc)); };
+        const double tau=1.0e-5*vn/an;
+        const auto q=[&](double t){ return pH(v+a0*t,sp+sr*t); };
+        const Vec3 on=(q(tau)-q(-tau))*(-1.0/(2.0*tau));
+        if(first) out.first=on; else out.second=on;
+    };
+    one(true); one(false);
+    return out;
+}
 inline MutualForces allExternalForces(const State& s) {
     const bool tulExact=gThomasTulczyjewExact&&gThomasTulczyjewInstant;   // audit 994
     if((gSpinOrbitDirac||gSpinOrbitCanonical||tulExact)&&gMeasurementConservativeForce&&gDipoleForceEnabled&&!gSpinOrbitDiracInside) {   // audits 841, 843
@@ -4857,10 +4896,13 @@ inline MutualForces allExternalForces(const State& s) {
             +gZeroPointField.gradientForce(s.secondPosition,orbitalFrequency,
                 s.zeroPointPhase,s.secondDipole);
     }
-    return {positionForces.first + velocityForces.first
+    const MutualForces sum{positionForces.first + velocityForces.first
                 + mixedMagneticForces.first + externalField.first,
             positionForces.second + velocityForces.second
                 + mixedMagneticForces.second + externalField.second};
+    if(!gExternalHiddenMomentum||!gDipoleForceEnabled||!(gExternalMagneticField.squaredNorm()>0.0)) return sum;   // audit 1037
+    const MutualForces hid=externalFieldHiddenMomentumForces(s,sum);
+    return {sum.first+hid.first,sum.second+hid.second};
 }
 
 // ONE SOFTENING LENGTH FOR BOTH SIDES OF THE MOMENT-CHARGE INTERACTION
@@ -5988,10 +6030,13 @@ inline MutualForces retardedExternalForces(const State& s,
         const MutualForces dx=retardedSpinExactDelta(s,chargeCharge.first+tensorGradient.first+thomas.first+hiddenRate.first);
         zdc={zdc.first+dx.first,zdc.second+dx.second};
     }
-    return {chargeCharge.first+tensorGradient.first+externalField.first
+    const MutualForces sum{chargeCharge.first+tensorGradient.first+externalField.first
                 +thomas.first+hiddenRate.first+zdc.first,
             chargeCharge.second+tensorGradient.second+externalField.second
                 +thomas.second+hiddenRate.second+zdc.second};
+    if(!gExternalHiddenMomentum||!gDipoleForceEnabled||!(gExternalMagneticField.squaredNorm()>0.0)) return sum;   // audit 1037
+    const MutualForces hid=externalFieldHiddenMomentumForces(s,sum);
+    return {sum.first+hid.first,sum.second+hid.second};
 }
 
 struct CanonicalMomenta { Vec3 first, second; };

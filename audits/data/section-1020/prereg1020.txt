@@ -1,0 +1,45 @@
+AUDYT 1020 -- OCENA POSTULATU P3 ("PRECESJA OSI SPINU Z CZESTOSCIA mv^2/hbar JAKO NOSNIK FAZY") WOBEC ZASADY I I PROTOTYPU POLA
+LOKALNEGO.  BEZ BIEGOW SILNIKA I PROTOTYPU; JEDEN RACHUNEK KONTROLNY (p1020.py, orbita Keplera); KOD MODELU BEZ ZMIAN.
+PREREG 2026-12-12 09:21 (przed rachunkiem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z odpowiedzi o P3).
+TEKST OCENIANY (wklejony przez autora, rownania (5) - (7) referatu): (hbar / 2) ds/dt = (m v^2 / 2) [s x v^], d psi / dt = m v^2 / hbar,
+  lambda = h / (m v); teza: srednia <m v^2 / hbar> = 2B / (n hbar) = omega = dE/dJ, wiec "P3 odtwarza warunek kwantowania z fazy
+  mechanicznej, bez importu".
+JUZ PRZED PREREGIEM (znane, z odpowiedzi poprzedzajacej audyt).
+  - Faza P3 na obieg = (1 / hbar) int sum m_i v_i^2 dt = (1 / hbar) oint p . dx = 2 pi J / hbar -- to faza zrodla phi_s prototypu
+    pola lokalnego (871: phi_s = int sum p_i . v_i dt); 872 / 880: blokady przy calkowitym J, kontrola zegara lagranzjanu 2k / 3.
+  - Wirial: <m v^2> = -2E = k / a, wiec <m v^2 / hbar> = J omega / hbar = n omega, nie omega; tekst podaje 2B / (n hbar).
+  - Tempo gladkie -- brak skoku / poslizgu w punktach zwrotnych (Maslow); niezalezne od orientacji spinu.
+PYTANIA I REGULA.
+ H1020a  Rachunek kontrolny (orbita Keplera, mu = k = hbar = 1, n in {1; 2; 1,37}, e in {0; 0,5; 0,9}, 2D, RK4 z krokiem T / 2e5):
+        (i) oint m v^2 dt / (2 pi) = J = n do 1e-8; (ii) <m v^2> / (hbar omega) = n do 1e-8; (iii) przy n = 1,37 faza na obieg / 2 pi
+        = 1,37 -- warunek calkowitosci nie wynika z fazy.  Przewidywanie: TAK.
+ H1020b  Klasyfikacja wg kryterium 991 / 1019: P3 zastepuje regule "faza = S / hbar" postulatem o nosniku; cel blokady J (domkniecie
+        co 2 pi) pozostaje importem; liczba wpisanych liczb 1019 bez zmian (10).  Przewidywanie: TAK.
+ H1020c  Brak Maslowa: P3 daje J_r, L calkowite (jak 897 bez Maslowa); polowka L wymaga poslizgu pi na okres (1017), nie z P3.
+        Przewidywanie: TAK (wniosek z postaci rownania, bez biegu).
+ H1020d  Kanaly: tempo mv^2 / hbar nie rozroznia wodoru F = 0 / F = 1 ani p-Ps / o-Ps; importy spinowe 1019 bez zmian.  Przewidywanie: TAK.
+ H1020e  (raport) Rownanie (5) doslownie jako precesja spinu swobodnego elektronu: tempo przy 1 eV; test wobec pomiaru precesji spinu
+        (g - 2 w pulapce Penninga, Hanneke, Fogwell, Gabrielse, PRL 100, 120801 (2008)) -- tylko wskazany, nie liczony.
+DECYZJA.  a - d TAK -> P3 wpisane do Model.md (zasada I, bilans) jako rownowazne zegarowi psi prototypu: nie usuwa importu, nie daje
+  Maslowa ani kanalow spinowych; watek zamkniety (gate-then-move-on).  a NIE -> blad rachunku tej oceny, poprawic przed wpisem.
+LIMITS.  NR, Kepler bez spinu w rachunku kontrolnym; ocena tylko tekstu (5) - (7) w podanej postaci; bez porownania liczbowego e).
+UJAWNIENIE.  Drzewo 5facb0bc.  Autor referatu nieznany w repozytorium (tekst wklejony).
+UZUPELNIENIE 1 (2026-12-12 09:26, po rachunku; naglowek PREREG bez zmian).
+CZASY.  p1020.py -> out/p1020.txt (18 s).
+ODSTEPSTWA.  Brak w rachunku.  Sprostowanie przy okazji (pliki 1018 / 1019, tresc bez zmian): godziny UZUPELNIEN 1 wpisane z wyprzedzeniem
+  -- 1018 "09:00" -> 08:55, 1019 "09:30" -> 09:15 (commity 08:55 i 09:15); prereg1020 mial w pierwszym zapisie "09:50" zamiast 09:21,
+  poprawione przed rachunkiem.
+WERDYKTY.
+ H1020a  TAK -- faza na obieg / 2 pi = n i <m v^2> / (hbar omega) = n do 5e-12 przy n 1 / 2 / 1,37 i e 0 / 0,5 / 0,9; przy n = 1,37
+        faza 2 pi x 1,370000000 -- calkowitosc nie wynika z fazy.  Teza tekstu (srednia = omega) bledna o czynnik n; jego wzor 2B / (n hbar)
+        daje n^2 omega (przy n = 2: 4 omega, rachunek 2 omega).
+ H1020b  TAK -- P3 nadaje regule "faza = S / hbar" (cel blokady J, 1019) postac fizycznego nosnika; domkniecie co 2 pi nadal wpisane;
+        10 liczb 1019 bez zmian (P3 nie dodaje ani nie usuwa liczby; postulat zastepuje regule).
+ H1020c  TAK -- tempo m v^2 / hbar ciagle, bez skoku i bez poslizgu w punktach zwrotnych: faza radialna domyka sie na n_r, nie na
+        n_r + 1/2 (jak 897 bez Maslowa); polowka L (1017: pi na okres) nie z P3.
+ H1020d  TAK -- tempo nie zalezy od orientacji spinow: wodor F = 0 = F = 1, p-Ps = o-Ps; kontakt, SPS, anihilacja bez zmian.
+ H1020e  (raport) rownanie (5) doslownie: os spinu swobodnego elektronu precesuje wokol v^ z 2T / hbar = 3,04e15 rad/s przy 1 eV, bez
+        pola; test wobec g - 2 (Hanneke i in. 2008) nie liczony.
+POST HOC.  Brak.
+DECYZJA (wg preregu, a - d TAK).  P3 wpisane do Model.md jako rownowazne zegarowi psi prototypu pola lokalnego (871 - 880): nadaje
+  nosnik fazie S / hbar, nie usuwa importu, nie daje Maslowa ani kanalow spinowych; watek zamkniety.

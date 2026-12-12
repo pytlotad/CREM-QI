@@ -12676,6 +12676,15 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Precesja spinu z energią kinetyczną jako źródło kwantowania? Nie (audyt 1020)
+
+Oceniliśmy pomysł spoza projektu: oś spinu cząstki miałaby obracać się z częstością mv²/ħ, a całka tej fazy po orbicie
+miałaby dawać warunek kwantowania bez dodatkowego założenia. Ta faza po jednym obiegu to dokładnie działanie orbity
+podzielone przez ħ. Nasz prototyp pola lokalnego używa jej od audytu 871. Rachunek kontrolny na orbicie Keplera pokazuje,
+że dla orbity o działaniu 1,37ħ faza wynosi 2π × 1,37: niczego nie wybiera. Całkowitość trzeba dopisać, tak jak dotąd.
+Tempo jest gładkie, więc nie daje też połówek (Maslowa), i jest takie samo dla obu stanów spinowych wodoru oraz
+para- i ortopozytonium. Lista rzeczy wpisywanych z zewnątrz (audyt 1019) się nie zmienia.
+
 #### Co prototyp pola lokalnego wpisuje z zewnątrz: dziesięć liczb (audyt 1019)
 
 Po zamknięciu wątku połówki momentu pędu policzyliśmy, ile dokładnie prototyp pola lokalnego musi dostać z zewnątrz. Każdy

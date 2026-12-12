@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Rivas 2003: cząstka elementarna bez stanów wzbudzonych (audyt 1031)
+
+M. Rivas (arXiv:physics/0312107) nie wychodzi od równań ruchu, tylko od wymagania, by każdą zmianę stanu cząstki elementarnej
+dało się cofnąć zmianą układu odniesienia (cząstka nie ma stanów wzbudzonych). Sprawdziliśmy, że zmienne, którymi silnik
+opisuje jedną cząstkę (położenie, prędkość, kierunek momentu magnetycznego o stałej długości), spełniają to wymaganie. Rivas
+nie mówi natomiast nic o atomach, więc naszej zasady wyboru orbit (zasada I) nie uzasadnia ani nie podważa. Jego jedno
+przewidywanie, które da się porównać z pomiarem — że pozyton ma moment magnetyczny skierowany względem spinu tak samo jak
+elektron — odwraca znak głównej części rozszczepienia nadsubtelnego pozytonium: wyszłoby około −29 GHz zamiast zmierzonych
++203,39 GHz. Jest więc wykluczone; model ma orientację zgodną z pomiarem.
+
 #### Model Becka z 2023 r.: ten sam Thomas, inny czynnik 2 (audyt 1024)
 
 J. L. Beck (Found. Phys. 2023, arXiv:2108.07267) opisuje elektron jako punkt krążący z prędkością światła wokół środka

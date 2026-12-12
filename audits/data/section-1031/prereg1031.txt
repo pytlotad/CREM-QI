@@ -1,0 +1,36 @@
+AUDYT 1031 -- MODEL RIVASA (2003, arXiv:physics/0312107) WOBEC MODELU.  DOKUMENTACJA + RACHUNEK RZEDU WIODACEGO; BEZ BIEGOW, KOD BEZ ZMIAN.
+PREREG 2026-12-12 20:28 (przed wpisem i przed rachunkiem Q3).  Polecenie autora: "Zrobmy 2" (kandydat 2 z oceny fragmentu o Rivasie).
+ZRODLO.  M. Rivas, "Classical elementary particles, spin, zitterbewegung and all that", arXiv:physics/0312107 v1 (15 s.); sek. 1-7
+  odczyt ar5iv, sek. 7-10 odczyt PDF (strony 8-15) przed preregiem.  Sek. 5: "the kinematical space of a classical elementary particle
+  must necessarily be a homogeneous space of the kinematical group"; rown. (2), (4): L = T t' + R.r' + V.v' + W.omega (Euler, jednorodnosc
+  1. stopnia); rown. (7)-(8): J = L + S, S = v x V + W, dS/dt = P x v; sek. 7, rown. (10): r = S x v/(mc^2), promien R = S/mc, omega =
+  mc^2/S, S = hbar/2 z hbar omega/2 = mc^2; sek. 8: ladunek w r, promien hbar/2mc, g = 2 "plausible origin" [12]; sek. 10: srednia po
+  obrocie ladunku -- pole kulombowskie (od ok. 3 dlugosci Comptona), statyczne pole momentu mu, brak dipola elektrycznego; "This picture
+  predicts that the spin and magnetic moment of the particle and antiparticle have the same relative orientation" i "no clear
+  experimental evidence of this relative orientation can be found".
+JUZ PRZED PREREGIEM.  1023 (geometria Becka, r* = 193 fm; G2 713 wykluczony pomiarem), 1024, 1025 (warunek Tulczyjewa = (iii) Becka
+  usrednione; w silniku brak zmiennej z drgania).  Komentarz kodu crem_collapse.hpp przy imporcie 21: spin lzejszej czastki
+  s = sign(q) m^ (elektron: s antyrownolegly do mu, pozyton rownolegly -- orientacja Diraca).
+PYTANIA.
+  Q1  Zmienne stanu pojedynczej czastki w silniku wobec przestrzeni jednorodnej Rivasa (odczyt kodu: jakie zmienne, czy jakas dziala
+      jak stan wzbudzony).  Bez progu, opis.
+  Q2  Srednia pol Rivasa (sek. 10) wobec obrazu modelu (ladunek i moment w punkcie srodka masy).  Bez progu, opis.
+  Q3  (liczbowe, z progiem) Orientacja Rivasa (pozyton: mu antyrownolegly do S, jak elektron) wobec HFS 1S pozytonium.  Rzad wiodacy:
+      nu = (a^4 m c^2/h) [c_mag + 1/4], c_mag = +1/3 (Dirac) albo -1/3 (Rivas), 1/4 -- anihilacja wirtualna (tylko tryplet).
+      Pomiar: 203,38910(74) GHz (Ritter i in., PRA 30, 1331 (1984)), 203,3942(16)(13) GHz (Ishida i in. 2014).  Regula: wariant
+      wykluczony, jesli |nu/nu_pomiar - 1| > 0,05 (rzedy wyzsze ok. 5e-3 wzglednie); wariant Diraca musi dac |nu/nu_pomiar - 1| < 0,01.
+DECYZJA.  Wpis "Wobec Rivasa (2003)" obok akapitu o Becku (Model.md, sekcja 2), wiersz tabeli, paragraf, lista, README, Artykul, log.
+LIMITS.  Q3 tylko rzad wiodacy (bez biegow; silnik ma HFS Ps z poprawkami, 1026: +5,17 sigma Ritter, -0,62 Ishida -- przy orientacji
+  Diraca).  Wodor / antywodor nie rozstrzyga: w antywodorze odwrocone oba momenty, iloczyn bez zmian.
+UJAWNIENIE.  Drzewo 04655107.  Wynik Q3 przewidywalny z rzedu wielkosci (magnetyczna czesc 4/7 HFS), rachunek tylko go ustala.
+UZUPELNIENIE 1 (2026-12-12 20:31, po wpisie i rachunku).
+CZASY.  Bez biegow; ana1031.py 20:29.  ODSTEPSTWA.  Brak.
+WYNIK Q1.  Silnik (modules/state.hpp State): polozenie, predkosc, moment wlasny ProperDipole (niezalezny stopien swobody; dlugosc
+  przywracana po kazdym obrocie, electrodynamics.hpp applyDipoleRadiationTorque); przyspieszenie i dipol elektryczny laboratorium --
+  wielkosci pochodne.  Przestrzen (t, q, u, kierunek mu) jest jednorodna dla Poincarego; jednej czastce brak stanu wzbudzonego.  Brak
+  punktu ladunku r przy c (zmienna z Becka / r Rivasa) -- wybor wersji usrednionej (1025).
+WYNIK Q2.  Srednie Rivasa (sek. 10) = obraz modelu (ladunek i moment w srodku masy).  Zasada I poza zakresem Rivasa.
+WYNIK Q3 (wg reguly).  a^4 m c^2/h = 350,377081 GHz.  Dirac: +204,386630 GHz, wzgl. +4,90e-3 (Ritter), +4,88e-3 (Ishida) < 0,01 -- TAK.
+  Rivas: -29,198090 GHz (o-Ps pod p-Ps), wzgl. -1,14 > 0,05 -- WYKLUCZONY.
+POST HOC.  Brak.
+DECYZJA.  Wpis wykonany; kod i liczby bez zmian.

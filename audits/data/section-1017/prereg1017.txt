@@ -1,0 +1,78 @@
+AUDYT 1017 -- IMPORT L = (l + 1/2) hbar: CZY BLOKADA L POLA LOKALNEGO (953) PRZEZYWA, GDY SKOK MASLOWA -pi/2 W PUNKTACH ZWROTNYCH
+ZASTAPI CIAGLY POSLIZG FAZY -pi NA OKRES RADIALNY (POSTAC, W KTOREJ 744 PRZENOSI MASLOWA Z POLA DO ZRODLA).  OFFLINE, SILNIK BEZ ZMIAN.
+PREREG 2026-12-12 04:02 (przed kodem i biegami).  Polecenie autora: "Zrobmy 2" (kandydat 2 z 1015: import L = (l + 1/2) hbar).
+JUZ PRZED PREREGIEM (znane).
+  - 743: rownanie pola daje Maslowa (mody J_r = n_r + 1/2, Langer w 3D), zrodlo z faza dzialania klasycznego jest w przeciwfazie z
+    wlasnym modem (pi na okres radialny).  748: widmo rownania pola J_r = n_r + 1/2 do 4e-8.
+  - 744: zrodlo przejmujace faze retardowanego pola pamieci dostaje poslizg -3,1026 rad na okres radialny przy EBK (CIAGLY, nie skok),
+    ale nie wybiera torusa.  758: w jednym polu przejecie Maslowa i czucie niedopasowania wykluczaja sie (kappa T 0 ... 30).
+  - 769 - 774: pole propagujace z licznikiem kaustyk (skok wpisany) -- wybor torusa tylko czesciowo (ucinane biegi).
+  - 897 - 954 (L1, pole lokalne bez propagacji, zegar chi): z MAS 1 (phi_r -= pi/2 w kazdym punkcie zwrotnym) blokada L = l + 1/2 w
+    11 / 12 startow kazdego kanalu z zarodkiem J_r >= 1/2 (953); bez Maslowa (897) L plynie ku wartosciom calkowitym.  Bilans 991:
+    blokada L "warunkowa" -- skok -pi/2 wpisany w zegar.
+  - Nie znaleziono w logu proby rozdzielenia rol: pole lokalne chi wybiera torus (953), a Maslow wchodzi do zegara chi w postaci
+    ciaglej, takiej jak daje przejecie fazy z pola propagujacego (744).  Ten audyt sprawdza tylko pierwszy krok: czy blokada pola
+    lokalnego dziala z poslizgiem ciaglym (wpisanym jako tempo).  Jesli tak, krok drugi (poslizg z przejecia fazy osobnego pola
+    propagujacego) ma sens; jesli nie, rozdzielenie rol jest zamkniete bez budowy pola propagujacego.
+  - 953: czasy wychwytu (wodor / Ps): n 1 e 0,3 945 / 554; n 2 e 0,3 4 275 / 2 815 (-> 3/2); n 2 e 0,9 -> 1/2 przy J_r 3/2 1,2e4 / 0,6e4.
+METODA.  local1017.cpp = ../section-952/local952.cpp + MAS 2: przy RCLK != 0 w kazdym kroku phi_r -= he SLIP / T_r, T_r = czas
+  miedzy biezacym punktem zwrotnym a punktem zwrotnym dwa wstecz (start: T_r = T0 = 2 pi N0^3 / MU), bez skoku w punktach zwrotnych;
+  SLIP domyslnie pi.  MAS 0 / 1: kod bez zmian (wynik bajt w bajt jak local952).
+  Biegi (runs/jobs1017.py; linie 953 bez zmian poza MAS, SLIP, TEND):
+   K   1 bieg: X_P_Q_H_Z_n1 e 0,3 z MAS 1 i TEND 160000 (jak 953) -- porownanie bajtowe z archiwum 953.
+   A0  MAS 0, TEND 40000; A2  MAS 2 SLIP pi, TEND 40000; AS  MAS 2 SLIP 3,1026, TEND 40000.
+   Starty w kazdym ramieniu: n 1 e 0,3; n 2 e 0,3 (cel 3/2); n 2 e 0,9 (cel 1/2 przy J_r 3/2); kanaly Z, F = 0, F = 1, p-Ps, o-Ps
+   (wodor bez spinu, wodor F = 0 / F = 1, Ps p / o osobno) -- 15 biegow na ramie, razem 46.
+  Klasyfikacja jak ana953 (L_k = srednia ostatnich ~20 % cykli; blokada: rozrzut < 0,01 i |L_k - cel| < 0,01; cele l + 1/2 lub
+  calkowite).
+REGULA.
+ H1017k  K = archiwum 953 bajt w bajt.  Przewidywanie: TAK.
+ H1017z  A0 (bez Maslowa): blokad przy l + 1/2 <= 3 / 15.  Przewidywanie: TAK (897: ku calkowitym).
+ H1017m  (GLOWNA) A2: blokada przy l + 1/2 w >= 13 / 15 biegow i >= 2 / 3 w kazdym kanale.  Przewidywanie: TAK (warunek na pelny cykl
+        2 pi J_r - pi = 2 pi n_r nie zalezy od miejsca poslizgu), niepewne (wzajemna faza galezi przychodzacej i wychodzacej).
+ H1017j  W blokadach A2: |J - n| <= 1e-4 (blokada J nie zepsuta).  Przewidywanie: TAK.
+ H1017s  AS wobec A2 (pary bieg w bieg z blokada w obu): srednie L_k(AS) - L_k(A2) = -(pi - 3,1026) / (2 pi) = -0,00617 z dokladnoscia
+        +/- 30 % (-0,0080 ... -0,0043).  Przewidywanie: TAK (L = n - J_r przy J = n).
+ H1017t  (raport) t_cap A2 / t_cap 953 dla tych samych startow.
+ DECYZJA  m TAK -> do autora: krok 2 (poslizg z przejecia fazy osobnego pola propagujacego, 744, do zegara chi pola lokalnego) ma
+        podstawe; s TAK -> blad poslizgu 744 (-0,039 rad) przenosi sie na L jako -0,006 hbar, czyli przejecie musialoby byc dokladne
+        do ~1e-3 rad, by dorownac obecnej blokadzie.  m NIE -> blokada wymaga skoku w punkcie zwrotnym; rozdzielenie rol zamkniete
+        bez budowy pola propagujacego; import L zostaje.
+LIMITS.  Pole lokalne bez propagacji (871 - 954), q 100 (sila ~100 x fizycznej, jak 953), 2D (bez D3, jak 953); poslizg
+  ciagly wpisany jako tempo (to nadal import, tylko inna postac -- test wykonalnosci, nie wyprowadzenie); trzy starty na kanal;
+  TEND 40000 (>= 3 x najdluzszy t_cap 953 w wybranych startach).
+UJAWNIENIE.  Drzewo 53eb2ff9.  Silnik produkcyjny nie jest dotykany.
+UZUPELNIENIE 1 (2026-12-12 05:30, po biegach; naglowek PREREG bez zmian).
+CZASY.  46 biegow 04:03 - 05:23 (runs/all.sh, xargs -P 4), zaden FAIL; ana1017.py -> out/ana1017.txt.
+ODSTEPSTWA.  Brak w kodzie i biegach.  Dwa bledy w samym preregu (ujawnione, werdykty wg litery):
+  (1) H1017s: znak przewidywania odwrocony.  Z wlasnego argumentu preregu (L = n - J_r przy J = n) i J_r = n_r + SLIP / (2 pi):
+      mniejszy poslizg -> mniejsze J_r -> wieksze L, czyli L_k(AS) - L_k(A2) = +(pi - SLIP) / (2 pi) = +0,00621, nie -0,00617.
+  (2) H1017j: prog 1e-4 wziety z biegow wodoru 953; w Ps to samo |J - n| jest tlem integratora niezaleznym od Maslowa
+      (953, MAS 1: p-Ps n 1 +2,45e-4, n 2 e 0,9 +5,14e-4; o-Ps +3,25e-4 / +5,94e-4; tu A0 bez Maslowa p-Ps n 1 +2,60e-4).
+WERDYKTY.
+ H1017k  TAK -- K identyczny z archiwum 953 bajt w bajt.
+ H1017z  NIE -- A0: 5 / 15 przy l + 1/2 (po 1 / 3 w kazdym kanale, zawsze start n 1 e 0,3), 0 / 15 calkowitych.
+ H1017m  TAK (GLOWNA) -- A2: 15 / 15 przy l + 1/2, 3 / 3 w kazdym kanale (Z, F = 0, F = 1, p-Ps, o-Ps); rozrzut <= 0,0016.
+ H1017j  NIE -- wodor (Z, F0, F1) |J - n| <= 9,99e-5 we wszystkich 9; Ps 3,1e-5 ... 6,2e-4 (6 biegow ponad 1e-4).
+ H1017s  NIE -- srednia +0,00622 (N 15, zakres +0,00610 ... +0,00631) poza przedzialem [-0,0080; -0,0043] (znak).
+ H1017t  (raport) t_cap A2 / 953: wodor n 1 895 / 945, n 2 e 0,3 4 476 / 4 275, n 2 e 0,9 12 761 - 12 812 / 12 258;
+        Ps (p = o) 529 / 554, 3 016 / 2 815, 6 440 / 6 339 -- ten sam rzad, +/- 7 %.
+RAPORT (per kanal, A2 / AS / A0, L_k).
+  Z    n 1 e 0,3: 0,50012 / 0,50632 / 0,50582 dryf;  n 2 e 0,3: 1,49989 / 1,50615 / 1,46702 N;  n 2 e 0,9: 0,49853 / 0,50476 / 0,75235 N
+  F0   n 1 e 0,3: 0,50017 / 0,50637 / 0,50585 dryf;  n 2 e 0,3: 1,49989 / 1,50616 / 1,46703 N;  n 2 e 0,9: 0,49859 / 0,50480 / 0,75237 N
+  F1   n 1 e 0,3: 0,50017 / 0,50637 / 0,50585 dryf;  n 2 e 0,3: 1,49989 / 1,50616 / 1,46703 N;  n 2 e 0,9: 0,49859 / 0,50480 / 0,75238 N
+  pPs  n 1 e 0,3: 0,50038 / 0,50656 / 0,49798 dryf;  n 2 e 0,3: 1,49969 / 1,50600 / 1,49970 N;  n 2 e 0,9: 0,49711 / 0,50322 / 0,77369 N
+  oPs  n 1 e 0,3: 0,50046 / 0,50664 / 0,49815 dryf;  n 2 e 0,3: 1,49970 / 1,50601 / 1,49971 N;  n 2 e 0,9: 0,49719 / 0,50329 / 0,77373 N
+  J_r w blokadzie: A2 0,49998 (n_r 0) / 1,50043 (n_r 1, wodor), AS 0,49377 = 3,1026 / (2 pi) = 0,49379.
+POST HOC (poza regula).
+  - A0 n 1 e 0,3 to nie blokada, lecz przejscie przez 1/2 w biegu ucietym: rozrzut 0,005 - 0,006 (A2 0,0000), L konca ucieka dalej
+    (wodor 0,5058 -> 0,5088, Ps 0,4980 -> 0,5005), t_cap 1,5e4 - 2,3e4 wobec 529 - 895 w A2.  W n 2 A0 nie blokuje nigdzie.
+    Kontrola "bez Maslowa nie ma blokady" stoi, ale przy n 1 jej klasyfikator jest za luzny.
+  - H1017s z poprawnym znakiem: +0,00622 wobec +0,00621 (0,2 %) -- poslizg ciagly ustawia czesc ulamkowa J_r wprost:
+    J_r = n_r + SLIP / (2 pi), a L = n - J_r.  Dla bledu poslizgu 744 (-0,039 rad) L bylby za duzy o +0,0062 hbar.
+  - H1017j bez progu wzietego z wodoru: A2 = 953 (MAS 1) w Ps do 6 % (p-Ps n 1 2,63e-4 / 2,45e-4; n 2 e 0,9 5,42e-4 / 5,14e-4) --
+    poslizg nie psuje J.
+DECYZJA.  m TAK -> do autora: krok 2 (poslizg z przejecia fazy osobnego pola propagujacego, 744, do zegara chi) ma podstawe.
+  Wymog dokladnosci z (poprawionego) s: przejecie musi trafic w pi na okres do ~1e-3 rad, by blad L byl ponizej ~2e-4 hbar,
+  czyli 744 (-0,039 rad) jest ~40 x za malo dokladne.  Skok -pi/2 w punktach zwrotnych nie jest potrzebny; potrzebny jest tylko
+  calkowity poslizg pi na okres.  Import L zostaje (poslizg nadal wpisany), ale zmienia postac na jedna liczbe: SLIP = pi.

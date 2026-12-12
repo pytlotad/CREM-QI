@@ -14986,3 +14986,13 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1016b. RAPORT.  Wodor sigma 10 001,9 +/- 2 441,75 b przy <E_CM> 0,80 eV; Kramers 7 124,18 b; <sigma / sigma_K> 0,906 +/- 0,144.
 1016c. POST HOC.  Brak.
 1016d. DECYZJA.  Autor: watek zamkniety; wychwyt porownany tylko z teoria; kod bez zmian.
+1017. Import L = (l + 1/2) hbar: blokada L pola lokalnego z ciaglym poslizgiem Maslowa zamiast skoku (data audits/data/section-1017/).
+1017a. WYNIK.  local1017 = local952 + MAS 2 (phi_r -= he SLIP / T_r).  Wg preregu: k TAK (K = 953 bajtowo); z NIE (A0 5 / 15 przy
+       l + 1/2, wszystkie n 1 e 0,3); m TAK GLOWNA (A2 SLIP pi 15 / 15, 3 / 3 w kazdym kanale Z, F0, F1, pPs, oPs); j NIE (Ps |J - n|
+       do 6,2e-4); s NIE (AS - A2 +0,00622, prereg -0,00617).
+1017b. RAPORT.  J_r w blokadzie A2 0,49998 / 1,50043, AS 0,49377 = 3,1026 / 2 pi.  t_cap A2 / 953: wodor 895 / 945, 4 476 / 4 275,
+       12 761 / 12 258; Ps 529 / 554, 3 016 / 2 815, 6 440 / 6 339.
+1017c. POST HOC.  A0 n 1 = przejscie przez 1/2 w biegu ucietym (rozrzut 0,005 - 0,006, L dalej rosnie).  s: znak w preregu odwrocony;
+       poprawnie +(pi - SLIP) / 2 pi = +0,00621 (zgodnosc 0,2 %).  j: Ps |J - n| = tlo 953 (MAS 1) do 6 %; poslizg nie psuje J.
+1017d. DECYZJA.  Skok w punktach zwrotnych niepotrzebny; wystarcza calkowity poslizg pi na okres.  Krok 2 (poslizg z przejecia fazy
+       pola propagujacego, 744) ma podstawe, ale wymaga dokladnosci ~1e-3 rad (744: 0,039).  Import L zostaje (SLIP = pi); silnik bez zmian.

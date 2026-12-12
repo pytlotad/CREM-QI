@@ -12676,6 +12676,27 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Połówka momentu pędu bez skoku w punktach zwrotnych (audyt 1017)
+
+W prototypie pola lokalnego moment pędu orbity sam zatrzymuje się na wartościach l + ½ (½, 3/2, …), ale tylko dlatego, że do
+zegara fazy orbity dopisaliśmy skok o −π/2 w każdym punkcie najbliższym i najdalszym od jądra. Wcześniejszy audyt 744
+pokazał, że pole pamięci potrafi samo przekazać orbicie podobne przesunięcie fazy, ale w innej postaci: jako powolny,
+ciągły poślizg o około π na każdy obieg promieniowy. Sprawdziliśmy, czy taki ciągły poślizg (na razie wpisany ręcznie)
+wystarczy w miejsce skoku. Wystarcza:
+
+| kanał | bez połówki | ciągły poślizg π | skok (953) |
+|---|---|---|---|
+| wodór (bez spinu, F = 0, F = 1) | brak blokady przy n = 2 | 3 / 3 startów w każdym | 11 / 12 |
+| parapozytonium | brak blokady przy n = 2 | 3 / 3 | 11 / 12 |
+| ortopozytonium | brak blokady przy n = 2 | 3 / 3 | 11 / 12 |
+
+Przy n = 1 orbita bez połówki tylko przechodzi przez ½ i płynie dalej (nasza reguła klasyfikacji była tu za luźna i
+policzyła to jako blokadę). Z poślizgiem równym dokładnie temu, co dało pole w 744 (3,1026 zamiast π), moment pędu
+zatrzymuje się o 0,0062 ħ wyżej, zgodnie z rachunkiem do 0,2 % (w preregu pomyliliśmy znak tej poprawki). Wniosek: skok nie
+jest potrzebny, wystarcza całkowity poślizg π na obieg. Następny krok, czyli wzięcie poślizgu z pola zamiast wpisania go,
+ma sens, ale pole musiałoby trafiać w π około 40 razy dokładniej niż w 744. Do tego czasu połówka pozostaje wpisana, teraz
+jako jedna liczba.
+
 #### Wychwyt elektronu przez proton: nie ma z czym porównać (audyt 1016)
 
 Eksperyment 5 liczy, jak często swobodny elektron zostaje złapany przez proton z wypromieniowaniem fotonu. Przy energii

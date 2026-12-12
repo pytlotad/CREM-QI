@@ -637,7 +637,7 @@ Obok silnika zbudowaliśmy prototyp, w którym orbita zapisuje swoją fazę w po
 | wielkość | status | wynik |
 |---|---|---|
 | poziomy $n$ | przyciąganie wyprowadzone, cel $2\pi n$ importem | $J-n\le2{,}4\cdot10^{-5}$, $E=$ Bohr$(J)$ do $4{,}6\cdot10^{-6}$ [949, 954] |
-| moment $L=l+\tfrac12$ | warunkowe (skok Maslowa w zegarze, start $J_r\ge\tfrac12$) | 11/12 startów w każdym kanale [953] |
+| moment $L=l+\tfrac12$ | warunkowe (skok Maslowa lub ciągły poślizg $\pi$ na okres w zegarze, start $J_r\ge\tfrac12$) | 11/12 startów w każdym kanale [953]; z poślizgiem ciągłym 15/15 [1017] |
 | relatywistyka, precesja BMT | wyprowadzone | Sommerfeld do $0{,}2\%$, BMT do $6{,}6\cdot10^{-4}$ [945, 961] |
 | $2P_{3/2}-2P_{1/2}$ wodoru | znak i rząd wyprowadzone, $\langle r^{-3}\rangle$ importem | $0{,}885/0{,}890$ pomiaru; z importem $10\,959{,}06$ MHz ($45{,}323$ µeV), $-9{,}1\cdot10^{-4}$ [956, 957] |
 | Darwin, nadsubtelna, anihilacja | import (skok fazy ze współczynnikiem z wyniku) | 1S wodoru $1\,420{,}637$ MHz ($+1{,}6\cdot10^{-4}$), 1S Ps $203\,058{,}49$ MHz ($-1{,}6\cdot10^{-3}$) [946, 955, 962, 988] |
@@ -645,7 +645,7 @@ Obok silnika zbudowaliśmy prototyp, w którym orbita zapisuje swoją fazę w po
 | $\tau(2p)$ wodoru | warunkowe (konstrukcja śladu) | $0{,}94\times1{,}600$ ns; siedem konstrukcji $0{,}34$–$2{,}27\times$ [979, 984] |
 | reguła $\Delta l$, kształt stanu | import | tylko z jawnej symetrii; przekrycie z modem $0{,}69/0{,}17/0{,}61$ (1s/2s/2p) [982, 990] |
 
-Wszędzie poza częściami spinowymi wodór $F=0$ i $F=1$ oraz p-Ps i o-Ps dają te same liczby. Wynik jest negatywny w tym samym miejscu co w punkcie 5.1: dynamika pola przyciąga orbity do poziomów i wytwarza przejście z właściwą częstością, ale całkowitość, połówka Maslowa, współczynniki kontaktowe i kształt stanu muszą być wpisane. Prototyp nie zastępuje więc żadnego importu silnika [988, 991].
+Wszędzie poza częściami spinowymi wodór $F=0$ i $F=1$ oraz p-Ps i o-Ps dają te same liczby. Wynik jest negatywny w tym samym miejscu co w punkcie 5.1: dynamika pola przyciąga orbity do poziomów i wytwarza przejście z właściwą częstością, ale całkowitość, połówka Maslowa, współczynniki kontaktowe i kształt stanu muszą być wpisane. Prototyp nie zastępuje więc żadnego importu silnika [988, 991]. Połówka Maslowa nie musi jednak wchodzić jako skok w punktach zwrotnych: wystarcza ciągły poślizg fazy o $\pi$ na okres radialny, a część ułamkowa $J_r$ równa się wtedy wprost poślizgowi podzielonemu przez $2\pi$ [1017]. Poślizg przejęty dynamicznie z pola pamięci ($-3{,}1026$ rad [744]) dałby $L$ za duże o $0{,}006\hbar$, więc wyprowadzenie połówki z pola wymaga przejęcia fazy dokładnego do ok. $10^{-3}$ rad.
 
 ---
 

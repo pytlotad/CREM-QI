@@ -1,0 +1,13 @@
+AUDYT 1017 -- PROVENANCE (IMPORT L = (l + 1/2) hbar: BLOKADA POLA LOKALNEGO Z CIAGLYM POSLIZGIEM MASLOWA ZAMIAST SKOKU)
+Drzewo bazowe: 53eb2ff9 (audyt 1016).  Silnik produkcyjny nietkniety.
+Program: local1017.cpp = ../section-952/local952.cpp + MAS 2 (przy RCLK: phi_r -= he SLIP / T_r w kazdym kroku, T_r = czas miedzy
+  biezacym punktem zwrotnym a punktem zwrotnym dwa wstecz, start T0; SLIP domyslnie pi; MAS 0 / 1 bez zmian).  Kompilacja g++ -O3
+  -march=native -std=c++17 (runs/all.sh, xargs -P 4, ulimit -v 2500000 na bieg).
+Biegi: runs/jobs1017.py (46: K 1 = linia 953 X_P_Q_H_Z_n1_L1_q100_k10_e030 z MAS 1, TEND 1,6e5; A0 MAS 0, A2 MAS 2 SLIP pi,
+  AS MAS 2 SLIP 3,1026 -- po 15: starty n 1 e 0,3 / n 2 e 0,3 / n 2 e 0,9 x kanaly Z, F0, F1, p-Ps, o-Ps, TEND 4e4; linie 953 poza
+  MAS, SLIP, TEND bez zmian).  runs/all.sh -> out/runs1017.log; wyniki w runs/runs1017.tar.xz (rozpakowanie: tar -C out -xJf
+  runs/runs1017.tar.xz, potem ana1017.py -> out/ana1017.txt).
+Bazy: ../section-953/runs/jobs953.py (linie), ../section-953/runs/runs953.tar.xz (K i porownanie t_cap / J - n); ../section-911/ana911.py
+  (load); ../section-744 (poslizg -3,1026 rad na okres).
+Pliki: prereg1017.txt (2026-12-12 04:02, UZUPELNIENIE 1 05:30), ana1017.py (napisany przed wynikami).
+Pomiary: brak nowych (test wewnetrzny prototypu).

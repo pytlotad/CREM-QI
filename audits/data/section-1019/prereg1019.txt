@@ -1,0 +1,52 @@
+AUDYT 1019 -- BILANS IMPORTOW PROTOTYPU POLA LOKALNEGO PO 1017 - 1018: KAZDY IMPORT W NAJMNIEJSZEJ POSTACI (ILE LICZB WPISANO),
+STATUS WG KRYTERIUM 991, ODPOWIEDNIK W SILNIKU.  BEZ BIEGOW, BEZ ZMIANY KODU; SILNIK NIETKNIETY.
+PREREG 2026-12-12 09:14 (przed zestawieniem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1018).
+JUZ PRZED PREREGIEM (znane).
+  - 991: tabela "Bilans prototypu pola lokalnego" (Model.md, sekcja 5; out/zestawienie991.md) z kryterium: WYPROWADZONE / WARUNKOWE /
+    IMPORT, gdzie IMPORT obejmuje takze postac wpisana jako faza lub skok (lekcja 988).  Blokade L sklasyfikowano tam jako WARUNKOWE,
+    choc jej przyczyna -- skok Maslowa -pi/2 w zegarze chi -- jest postacia wpisana; po tym samym kryterium wiersz blokady J ma
+    "wyprowadzone przyciaganie, import cel 2 pi n".  To niespojnosc 991, widoczna przed preregiem.
+  - 1017: skok mozna zastapic jedna liczba SLIP = pi na okres radialny; J_r = n_r + SLIP / 2 pi.  1018: przejecie poslizgu z pola
+    pamieci nie trafia w pi do 1e-3 rad (najlepiej 0,004); watek L zamkniety, import zostaje.
+  - Postacie pozostalych importow (z paragrafow Model.md audytow zrodlowych): cel 2 pi n zegara psi (872, 879); Darwin -- skok
+    -pi / C^2 na perycentrum stanu S (946); kontakt -- skok -2 pi dJ <S1.S2>, dJ = (2/3) g1 g2 mu^2 / (m1 m2 C^2), <S1.S2> +1/4 / -3/4
+    (955); SPS -- w stanie S faza Thomasa - BMT wylaczona (955); anihilacja -- skok -2 pi dJ_a P_T, dJ_a = 2 mu^2 / (m1 m2 C^2) (962);
+    <1/r^3> -- czynnik (l + 1/2)^2 / (l (l + 1)) = 9/8 przy l = 1 (957, takze spin - spin 964); kat modelu wektorowego cos theta =
+    1/2, -1/2, -1 dla J = 2, 1, 0 (965); regula Delta l -- jawna symetria stanu s (981 - 984); ksztalt stanu -- mod (990).
+  - Lista importow silnika (Model.md, tabela "#"): #6 start Langera L = (l + 1/2) hbar; #17 / #21 kontakt stanow S (Darwin);
+    #16 wirtualna anihilacja w HFS; #10 / #11 kontakt Fermiego i liczby QED; #3 / #9 Delta l przy l = 0 i izotropia stanu s.
+ZRODLA.  Paragrafy i wiersze tabel Model.md audytow 872 - 990, 1017, 1018; out/zestawienie991.md; bez ponownej analizy archiwow.
+PYTANIA.
+ Q1  Dla kazdego importu prototypu: postac (gdzie wchodzi: zegar psi / chi, skok na perycentrum, czynnik w fazie, warunek), liczba
+     wpisanych liczb (stalych niewyliczonych przez prototyp; wejscia mierzone alpha, masy, g nie licza sie, jak w silniku), skad
+     wziete (QM, QED, wynik silnika), najlepsza proba wyprowadzenia i jej blad.
+ Q2  Spojnosc klasyfikacji 991 z wlasnym kryterium: kazdy wiersz sprawdzony; zmiany statusu z uzasadnieniem.
+ Q3  Odpowiednik kazdego importu w liscie silnika (numer #), tylko gdy tresc tej samej wielkosci jest wpisana w obu.
+KRYTERIUM (z gory, jak 991).  Status jak w 991.  Dodatkowo: wiersz "X" ma postac "przyciaganie / odpowiedz wyprowadzone, cel import",
+  gdy dynamika przyciaga do wartosci, ktora jest wpisana (jak blokada J).  "Liczba wpisanych liczb" = liczba stalych w postaci
+  importu, ktore autor podal z zewnatrz, dla kanalow, w ktorych import dziala (regula bez stalej = 0, funkcja = "funkcja").
+PRZEWIDYWANIE.  Q2: zmieni sie tylko wiersz blokady L (WARUNKOWE -> przyciaganie wyprowadzone, cel SLIP = pi import; zarodek
+  J_r >= 1/2 zostaje WARUNKOWY); reszta bez zmian.  Q1: lacznie ok. 10 - 12 liczb plus ksztalt stanu (funkcja) i dwie reguly.
+DECYZJA.  Brak decyzji modelowej: zestawienie do out/zestawienie1019.md; Model.md (tabela bilansu prototypu -- zmienione wiersze,
+  nowa tabela "importy w najmniejszej postaci"), Artykul.md (punkt 5.3), README.md.
+LIMITS.  Tylko istniejace zapisy; zadnych biegow; linie bez nowych liczb (te same co w 991).
+UJAWNIENIE.  Drzewo b00db5df.
+UZUPELNIENIE 1 (2026-12-12 09:30, po zestawieniu).
+CZASY.  Zestawienie -> out/zestawienie1019.md; bez biegow.
+ODSTEPSTWA.  Brak (tylko istniejace zapisy).
+WYNIKI.
+ Q1  10 importow: cel blokady J (0 liczb, regula faza = S / hbar), cel blokady L (1: pi na okres radialny), <1/r^3> (1: 9/8 przy l = 1),
+     Darwin (1: pi / C^2), kontakt (3: 2/3, +1/4, -3/4), SPS (0, regula), anihilacja (1: 2), kat modelu wektorowego (3: cos theta 1/2,
+     -1/2, -1), Delta l (0, regula symetrii), ksztalt stanu (funkcja).  Razem 10 liczb, 3 reguly, 1 funkcja.  Jedyna proba wyprowadzenia
+     z liczbowym bledem: L (1018: 0,004 rad -> 6e-4 hbar).  Kanaly: wodor F = 0 / F = 1 i p-Ps / o-Ps roznia sie tylko w kontakcie,
+     SPS, anihilacji (tylko o-Ps), kacie (tylko o-Ps n = 2) i <1/r^3> (stany P).
+ Q2  Dwie poprawki 991: (a) blokada L -- z WARUNKOWE na "przyciaganie wyprowadzone, cel import (SLIP = pi), zarodek J_r >= 1/2
+     warunkowy" (skok byl postacia wpisana, wiec importem wg kryterium 991); (b) SPS dopisany do tresci importu w wierszach nadsubtelnej
+     wodoru, 1S Ps i 1S - 2S o-Ps (status bez zmian).  13 pozostalych wierszy bez zmian.
+ Q3  Odpowiedniki w silniku: L -> #6; Darwin -> #17 / #21; kontakt -> #10, #7; anihilacja -> #16; <1/r^3> i kat -> #18; Delta l -> #3;
+     cel J -> zasada I (bez numeru); ksztalt -> zasada II; SPS -> brak bezposredniego.  Prototyp nie dodaje importu.
+PRZEWIDYWANIE wobec wyniku.  Q2: przewidziana tylko zmiana L -- doszla (b) SPS (tresc, nie status).  Q1: 10 liczb, 3 reguly (przewidziane
+  10 - 12 liczb i 2 reguly; trzecia regula to SPS).
+POST HOC.  Brak.
+DECYZJA.  Brak decyzji modelowej; tabela bilansu prototypu w Model.md poprawiona (wiersz L, SPS), nowa tabela importow w najmniejszej
+  postaci; Artykul.md punkt 5.3, README.md.

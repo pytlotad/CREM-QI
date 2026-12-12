@@ -12676,6 +12676,28 @@ atomu 3D). Sprawdzono wodór bez spinu, F = 0 i F = 1 oraz pozytonium bez spinu,
 Wniosek: druga liczba kwantowa jeszcze nie wynika z dynamiki — L pozostaje wpisane z zewnątrz. Mechanizm ma jednak dobry kierunek;
 następny krok to sprawdzić, czy silniejsza druga siła wystarczy, nie psując blokady J ani energii.
 
+#### Co prototyp pola lokalnego wpisuje z zewnątrz: dziesięć liczb (audyt 1019)
+
+Po zamknięciu wątku połówki momentu pędu policzyliśmy, ile dokładnie prototyp pola lokalnego musi dostać z zewnątrz. Każdy
+import zapisaliśmy w najprostszej postaci, w jakiej działa:
+
+| co | wpisane | gdzie działa |
+|---|---|---|
+| poziomy n | reguła: faza = działanie / ħ | wszędzie |
+| połówka momentu pędu | π na obieg promieniowy | wszędzie |
+| średnia 1/r³ stanów P | 9/8 | struktura subtelna wodoru, o-Ps n = 2 |
+| Darwin | π/C² | stany S |
+| kontakt magnetyczny | 2/3 oraz +¼ / −¾ (iloczyn spinów) | wodór F = 0 / F = 1, Ps |
+| brak spin–orbity w stanie S | reguła | stany S |
+| wirtualna anihilacja | 2 | tylko ortopozytonium |
+| kąt spinu do orbity | ½, −½, −1 | tylko ortopozytonium n = 2 |
+| reguła Δl = ±1 | symetria stanu s | przejścia |
+| kształt stanu | cała funkcja | elementy macierzowe |
+
+Razem: 10 liczb, 3 reguły i jedna funkcja. Każda z tych rzeczy poza dwiema regułami ma odpowiednik na liście importów
+głównego silnika, więc prototyp niczego tam nie dodaje ani nie usuwa. Przy okazji poprawiliśmy wcześniejsze zestawienie
+(audyt 991): połówka momentu pędu była tam opisana jako „warunkowa”, choć jest wpisana, tak jak cel poziomów n.
+
 #### Czy połówkę momentu pędu da się wziąć z pola? Nie dość dokładnie (audyt 1018)
 
 Poprzedni audyt pokazał, że połówka w momencie pędu wymaga tylko, by faza orbity przesuwała się o π na każdy obieg

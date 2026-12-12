@@ -1,0 +1,28 @@
+AUDYT 1035 -- BECK 2506.20857 v3 (19.01.2026) WOBEC MODELU: ROWNANIE (3.11), DLUGOSC SPINU, DRUGI CZLON GORDONA, TOZSAMOSC (iii).
+DOPISEK DO 1023-1025.  DOKUMENTACJA; BEZ BIEGOW, KOD BEZ ZMIAN.
+PREREG 2026-12-12 21:11 (przed wpisem).  Polecenie autora: "Zrobmy 2" (kandydat 2 z oceny propozycji testu (3.11)(iii)).
+ZRODLO.  J. L. Beck, "Free Electron Paths from Dirac's Wave Equation Elucidating Zitterbewegung and Spin", arXiv:2506.20857v3
+  (HTML arXiv, calosc doslownie, przez agenta web-fetch): (3.11) (1/m) pi^mu pi_mu = m c^2 + Phi (rownanie energii Diraca);
+  (3.6) S^{mu nu} = -m (z^mu u^nu - z^nu u^mu); S pi = -(mc)^2 z cytowane jako "Eq. (3.11)(iii)" pracy z 2023 (2108.07267);
+  (2.10) drugi czlon Gordona -(1/m) d_nu S~^{mu nu}; sek. 3.2: w ukladzie spoczynkowym prad magnetyzacji zero, drganie "entirely"
+  prad polaryzacji ((3.17)-(3.18)); sek. 2.3, (2.30): |s| = hbar/2; "does not emit or absorb radiation ... unless its inertia
+  center accelerates"; g = 2 stwierdzone, nie wyprowadzone; brak sqrt(s(s+1)), M1, S1.S2, porownan z pomiarem.
+JUZ PRZED PREREGIEM.  1023-1025 (wpis "Wobec modelu Becka"; 1025: brak z w silniku, test (iii) niemozliwy albo tautologiczny);
+  468 (209Bi82+ tau 0,351(16) ms; hbar/2 >= 1,44 ms; sqrt(s(s+1)) 0,80 ms), 471 (sqrt(s(s+1)) hbar jedyny obraz zgodny z 21 cm,
+  Sternem-Gerlachem i M1 Bi po czynniku 2 fluktuacji prozni), 735 (M1 z fali spinu).  Import <S1.S2> +1/4 / -3/4 (1019);
+  wiersz 8 tabeli importow = transport singletowy, bez dzialania od 581.
+PYTANIA (opis, bez progu).  Q1 czy (iii) rozroznia dlugosci spinu;  Q2 co Beck v3 mowi o dlugosci spinu i drugim czlonie Gordona
+  wobec M1 (468, 471).
+DECYZJA.  Dopisek do "Wobec modelu Becka" (Model.md, sekcja 2), wiersz tabeli, paragraf, lista, README, Artykul, log.
+LIMITS.  Tylko zapisy.
+UJAWNIENIE.  Drzewo 31bd9598.  Odpowiedzi znane z oceny propozycji przed preregiem.
+UZUPELNIENIE 1 (21:11, po wpisie).
+CZASY.  Bez biegow.  ODSTEPSTWA.  Brak.
+WYNIK Q1.  Nie: z (3.6) i z.u = 0, dla czastki swobodnej pi = m u: S^{mu nu} pi_nu = -m [z^mu (u.pi) - u^mu (z.pi)] = -(mc)^2 z^mu
+  przy kazdym promieniu drgania; wiaze tylko |z| = |s|/(mc), nie |s|.  Domyka sie przy hbar/2, sqrt(3) hbar/2 i hbar; w silniku
+  brak z (1025), z zbudowane ze spinu daje tozsamosc.
+WYNIK Q2.  Beck v3 przyjmuje |s| = hbar/2 (2.30); drugi czlon Gordona to u niego prad polaryzacji drgania (dipol d przy
+  omega0 = 2 m c^2/hbar = 1,55e21 rad/s, hbar omega0 = 1,022 MeV, srednia zero) -- nie dotyczy linii M1; prad magnetyzacji
+  (zrodlo M1 w QM) to klasycznie precesujacy moment, policzony w 468.  Dlugosc spinu rozstrzygaja pomiary (471): sqrt(s(s+1)).
+POST HOC.  Brak.
+DECYZJA.  Wpis wykonany; kod i liczby bez zmian.

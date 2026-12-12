@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Nowa wersja pracy Becka: relacja, która nie rozróżnia długości spinu (audyt 1035)
+
+W wersji ze stycznia 2026 r. Beck korzysta z relacji między spinem a drganiem elektronu, którą ktoś zaproponował jako test
+na naszym silniku: która z trzech długości spinu ją spełnia. Sprawdziliśmy, że ta relacja wynika wprost z definicji spinu u
+Becka i jest spełniona przy każdej długości — wiąże tylko promień drgania z długością spinu, nie samą długość. Sam Beck
+przyjmuje długość ħ/2, a człon prądu, który wskazuje, opisuje u niego drganie elektronu z energią około 1 MeV, nie promieniowanie
+magnetyczne atomu. O długości spinu rozstrzygnęły u nas pomiary (linia 21 cm, doświadczenie Sterna–Gerlacha i czas życia
+bizmutu, audyt 471).
+
 #### Dwie części spinu u Rivasa: model ma już ich sumę (audyt 1034)
 
 Rivas dzieli spin elektronu na część od szybkiego krążenia ładunku (ona daje moment magnetyczny) i część od obrotu

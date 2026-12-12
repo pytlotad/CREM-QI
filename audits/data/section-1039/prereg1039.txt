@@ -1,0 +1,53 @@
+AUDYT 1039 -- UKLAD BARUTA-ZANGHIEGO (PRL 52, 2009 (1984)) W JEDNORODNYM B: ZALEZNOSC CZESTOSCI CYKLOTRONOWEJ OD SPINU
+(WSPOLCZYNNIK C) WOBEC DIRACA / MODELU (1, 1036-1038) I SALESIEGO-RECAMIEGO (3); RESZTA ROWNANIA (27) Z FRAGMENTU.
+OFFLINE (numpy/scipy, calkowanie numeryczne), BEZ BIEGOW SILNIKA, KOD BEZ ZMIAN.
+PREREG 2026-12-12 23:33 (przed kodem).  Polecenie autora: "Zrobmy 2" (kandydat 2 z oceny fragmentu Barut-Zanghi).
+ZRODLA.  Rownania BZ w postaci z arXiv (PRL za paywallem; skan autora slaby): Salesi-Recami hep-th/9802038 rown. (5a)-(5d),
+  hep-th/9607211: xdot = v, vdot^mu = 4 S^{mu nu} pi_nu, Sdot^{mu nu} = v^nu pi^mu - v^mu pi^nu, pidot^mu = e F^{mu nu} v_nu,
+  hbar = c = 1; S^{mu nu} = (i/4) zbar [g^mu, g^nu] z, v^mu = zbar g^mu z; postac spinorowa zdot = -i (pi slash) z,
+  H = pi.v = m.  (27) z fragmentu autora: m xddot_mu = e F_{mu nu} xdot^nu + S_{mu nu} xdddot^nu (znaki ze skanu niepewne).
+JUZ PRZED PREREGIEM.  Salesi-Recami (18) z tych rownan + (9b): C = 3 (1036); Dirac / pulapka: 1; forma Tulczyjewa modelu i silnik:
+  1 (1036-1038).  Moj szkic (ocena fragmentu): (27) w jednorodnym B daje |C| = 1.  Wynik calkowania nieznany.
+RACHUNEK.  bz1039.py: calkowanie z, x^mu, pi^mu po tau (DOP853, rtol 1e-12); reprezentacja Diraca, metryka (+,-,-,-); m = e = 1,
+  B = x z^ (x = e B hbar/(m^2 c^2)); start: spinor dodatniej energii u(p), p = 0,01 m wzdluz x, chi = gora / dol (sigma_z; moment
+  || / anty B przy e > 0); x = 1e-3 i 1e-2, 3 okresy cyklotronowe; omega = |nachylenie fazy (pi_x, pi_y) wzgledem x^0| (dopasowanie
+  liniowe); C = (omega_par - omega_anti)/omega_sr / x.  Wariant: domieszka energii ujemnej 0,3 (zitterbewegung).
+  Kontrole: H = m, zbar z stale; vdot ze spinora = 4 S pi; B = 0: v = p/m stale.  (27): reszty R+/- = |m xddot - e F xdot -/+ S xdddot|
+  / |e F xdot| w 200 punktach (xdddot analitycznie z rownan BZ).
+PYTANIA.
+  H1039k (kontrola): |H - m| < 1e-9, |vdot - 4 S pi| < 1e-9 (wzglednie), B = 0: |v - p/m| < 1e-9 -> TAK.
+  H1039c (GLOWNA): x = 1e-3, start dodatniej energii: |C - 1| < 0,05 -> TAK (BZ = Dirac = model); |C - 3| < 0,05 -> NIE z nazwana
+    roznica (BZ = Salesi-Recami, model rozni sie od BZ); inaczej raport.  Kierunek (szybciej moment || B?) raportowany.
+  H1039z: C z domieszka 0,3 rozni sie od C bez domieszki o < 0,05 -> TAK (C nie zalezy od amplitudy drgania).
+  H1039r: jedna z reszt R+ / R- < 1e-6 we wszystkich punktach -> TAK (podaje znak (27)); obie > 1e-3 -> NIE ((27) z fragmentu nie
+    jest tozsamoscia ukladu BZ w tej normalizacji); inaczej raport.
+DECYZJA.  Wpis do Model.md ("Wobec Rivasa" / rodzina zitterbewegung) + tabela, paragraf, lista, README, Artykul, log.  Kod bez zmian.
+LIMITS.  Pole Coulomba (polowa Thomasa) NIE liczone: w BZ amplituda drgania zalezy od domieszki energii ujemnej, a efekt O(s) miesza
+  sie ze zmiana elementow orbity (L, E) -- osobny audyt.  Rozklad S = Q^P + Lambda (rown. (15)) i dynamika Lambda nie badane (brak
+  definicji Q, Lambda z czytelnego zrodla).  Spin laboratoryjny sigma_z przy p << m (gamma - 1 = 5e-5: konwencje 1038 bez znaczenia).
+  Wodor F = 0 / F = 1, p-Ps / o-Ps: nie dotyczy (swobodny elektron).
+UJAWNIENIE.  Drzewo 0515d15a.  Znaki (27) ze skanu autora; rownania BZ z prac Salesiego-Recamiego (nie z oryginalu PRL).
+UZUPELNIENIE 1 (2026-12-13 00:20, po calkowaniu; mtime pliku zostawiony na chwili preregu).
+CZASY.  Pierwszy bieg 23:34 przerwany (python3 -I bez pakietow uzytkownika: brak numpy); bz1039.py (konwencja preregu) 23:35-23:49;
+  po dodaniu przelacznika konwencji i kontroli w polu: oba biegi 23:50-00:19.
+ODSTEPSTWA.  Prereg jest wewnetrznie niespojny: postac spinorowa zdot = -i (pi slash) z daje vdot = -4 S pi, a zrodlo (5c) ma
+  vdot = +4 S pi (czyli zdot = +i (pi slash) z).  Kontrola H1039k "vdot = 4 S pi" w chwili startu byla pusta (S pi = 0 dla spinora
+  dodatniej energii przy B = 0: obie roznice 1,7e-18).  Po wykryciu dodano (poza regula) przelacznik SGN i kontrole w polu
+  (tau = T/2): konwencja preregu |vdot + 4 S pi| = 4e-17, |vdot - 4 S pi| = 1,8e-5; konwencja zrodla |vdot - 4 S pi| = 5e-17.
+  Werdykty ponizej wg litery dla konwencji preregu; wynik konwencji zrodla w RAPORCIE.
+WERDYKTY (wg litery, konwencja preregu SGN = -1).
+  H1039k TAK: max |H - H0| = 5,4e-10; |vdot - 4 S pi| = 1,7e-18 w starcie (pusta, zob. ODSTEPSTWA); B = 0 max |v - p/m| = 1,5e-11.
+  H1039c -- ani TAK, ani NIE (raport): C = -0,999951 (x = 1e-3), -1,000026 (x = 1e-2): modul 1, kierunek odwrotny niz Dirac.
+  H1039z NIE: domieszka 0,3 -> C = -1,378892 / -1,377751 (zmiana 0,38 > 0,05).
+  H1039r TAK: R- (m a = e F v - S j) max 1,08e-9 (domieszka 0) i 1,5e-10 (0,3); R+ = 2,0 / 4,9e3.
+RAPORT.  Konwencja zrodla (5c) (SGN = +1, out/bz1039_plus.txt): wszystko lustrzanie -- C = +0,999951 (1e-3), +1,000026 (1e-2):
+  szybciej krazy moment || B, jak Dirac i model (1036-1038); domieszka 0,3: +1,378892 / +1,377751; (27) w znaku fragmentu autora
+  (m a = e F v + S j) spelnione do 1,1e-9 (R- = 2,0).  Wniosek: uklad BZ w postaci Salesiego-Recamiego (5a)-(5d) daje przy starcie
+  dodatniej energii |C| = 1 (Dirac), nie 3 -- trojka z ich (18) nie wynika z tych rownan (rozbieznosc w ich wyprowadzeniu z (9b));
+  (27) z fragmentu to tozsamosc ukladu i ta sama postac co forma Tulczyjewa modelu (993: p_hid = F x Sigma <-> + S xdddot).
+  Kierunek C zalezy od znaku zdot (konwencja zrodla = Dirac).  C zalezy od amplitudy drgania (domieszka energii ujemnej):
+  klasyczny BZ nie ustala wspolczynnika bez reguly wyboru stanu; model nie ma drgania (= start dodatniej energii).
+  H0 przy domieszce 0,3 = 1,1978 (masa ukladu zmienia sie z domieszka).  Wodor F = 0 / F = 1, p-Ps / o-Ps: nie dotyczy.
+POST HOC.  Brak (normalizacja C przy domieszce przez H0 nie sprawdzana).
+DECYZJA.  Rodzina zitterbewegung: BZ (konwencja zrodla, bez drgania) = Dirac = model w jednorodnym B; (27) = forma Tulczyjewa.
+  Kod bez zmian.  Pole Coulomba (polowa Thomasa w BZ) i dynamika Lambda -- nadal otwarte (LIMITS).

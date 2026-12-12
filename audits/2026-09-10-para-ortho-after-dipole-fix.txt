@@ -15142,3 +15142,10 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1038b. RAPORT.  Rozbieznosc 1036 = gamma^2 (stale v zamiast stalego p) x gamma (s zamiast Sigma); godziny uzupelnienia poprawione.
 1038c. POST HOC.  Brak.
 1038d. DECYZJA.  Kod bez zmian; masy dynamicznej nie dodawac.
+1039. Uklad Baruta-Zanghiego (PRL 52, 2009) w jednorodnym B: wspolczynnik C i rownanie (27); offline numpy/scipy (calkowanie
+  ukladu spinorowego), bez biegow, kod bez zmian (data audits/data/section-1039/).
+1039a. WYNIK.  Wg litery (konwencja preregu zdot = -i pi slash z, sprzeczna z (5c)): H1039k TAK (kontrola pusta), H1039c raport
+  (C = -0,99995), H1039z NIE (domieszka 0,3: -1,379), H1039r TAK ((27) ze znakiem -).  Konwencja zrodla: C = +0,99995 / +1,00003.
+1039b. RAPORT.  BZ bez drgania = Dirac = model, nie 3; (27) w znaku autora = tozsamosc = forma Tulczyjewa (993); C zalezy od drgania.
+1039c. POST HOC.  Brak.  Pierwszy bieg przerwany (python3 -I bez numpy).
+1039d. DECYZJA.  Kod bez zmian; Coulomb (polowa Thomasa w BZ) i Lambda otwarte.

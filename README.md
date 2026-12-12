@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Klasyczny model elektronu Baruta i Zanghiego w polu magnetycznym (audyt 1039)
+
+Barut i Zanghi (1984) zbudowali klasyczny model elektronu, w którym ładunek drga z ogromną częstością wokół środka masy,
+tak jak przewiduje równanie Diraca. Policzyliśmy numerycznie ich równania dla elektronu krążącego w polu magnetycznym.
+Jeśli elektron startuje bez drgania, spin zmienia częstość krążenia dokładnie tak jak u Diraca i w naszym modelu
+(współczynnik 1), a nie trzykrotnie, jak twierdzili Salesi i Recami na podstawie tych samych równań. Równanie, które
+Barut i Zanghi podają jako postać trzeciego rzędu, spełnia się dokładnie i ma tę samą budowę co reguła spinu w naszym
+modelu. Jeśli dodać elektronowi drganie, współczynnik rośnie (do 1,38 przy sporej domieszce), więc ich model sam nie
+rozstrzyga wartości bez dodatkowej reguły. Uwaga o rzetelności: w planie rachunku wpisaliśmy odwrotny znak jednego
+równania niż w źródle; wynik dla tej wersji jest lustrzany (−1), co opisujemy wprost.
+
 #### Rozbieżność przy dużych prędkościach to sposób porównania, nie brak w modelu (audyt 1038)
 
 W audycie 1036 zauważyliśmy, że przy prędkościach bliskich prędkości światła nasza formuła i równanie Diraca rozchodzą się

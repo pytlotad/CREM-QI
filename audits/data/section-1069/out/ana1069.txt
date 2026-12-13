@@ -1,0 +1,38 @@
+prognoza: kontrola n 2 1.66412862e-06 Ha (1065: 1,66412862e-6) | n 3 1.64354429e-07 Ha = 1080.832 MHz
+=== per seria (q 10): per bieg Lk, dL, dr, ncyc, STOP; k -> 0: L0, dL0, J0 - 3, dJ_faz ===
+  F0 j 5/2 x k 0.5: Lk 2.999876 dL -7.08e-11 dr +0.00e+00 ncyc 2120 Jr 0.000000 st None
+  F0 j 5/2 x k 1.0: Lk 2.999876 dL +0.00e+00 dr +1.89e-11 ncyc 2120 Jr 0.000000 st None
+  F0 j 5/2 x k 2.0: Lk 2.999876 dL +0.00e+00 dr +0.00e+00 ncyc 2120 Jr 0.000000 st None
+  F0 j 5/2: L0 - 3.0 -1.238e-04 | dL0 -7.08e-11 | J0 - 3 -1.238e-04 | dJ_faz -4.500e-09 | held T
+  F1 j 5/2 x k 0.5: Lk 2.999876 dL -3.07e-10 dr +0.00e+00 ncyc 2120 Jr 0.000000 st None
+  F1 j 5/2 x k 1.0: Lk 2.999876 dL -9.43e-12 dr +9.43e-11 ncyc 2120 Jr 0.000000 st None
+  F1 j 5/2 x k 2.0: Lk 2.999876 dL +0.00e+00 dr +0.00e+00 ncyc 2120 Jr 0.000000 st None
+  F1 j 5/2: L0 - 3.0 -1.238e-04 | dL0 -3.11e-10 | J0 - 3 -1.238e-04 | dJ_faz +4.500e-09 | held T
+  F0 j 3/2 x k 0.5: Lk 2.000102 dL -9.23e-05 dr -6.26e-08 ncyc 2120 Jr 0.999657 st None
+  F0 j 3/2 x k 1.0: Lk 1.999661 dL -9.24e-05 dr -2.63e-08 ncyc 2120 Jr 1.000092 st None
+  F0 j 3/2 x k 2.0: Lk 1.998678 dL +2.74e-05 dr +4.82e-08 ncyc 2120 Jr 1.001065 st None
+  F0 j 3/2: L0 - 2.0 +5.936e-04 | dL0 -1.52e-04 | J0 - 3 -2.308e-04 | dJ_faz +1.012e-08 | held T
+  F1 j 3/2 x k 0.5: Lk 2.000102 dL -9.23e-05 dr -6.25e-08 ncyc 2120 Jr 0.999657 st None
+  F1 j 3/2 x k 1.0: Lk 1.999661 dL -9.24e-05 dr -2.63e-08 ncyc 2120 Jr 1.000092 st None
+  F1 j 3/2 x k 2.0: Lk 1.998678 dL +2.74e-05 dr +4.83e-08 ncyc 2120 Jr 1.001064 st None
+  F1 j 3/2: L0 - 2.0 +5.936e-04 | dL0 -1.52e-04 | J0 - 3 -2.308e-04 | dJ_faz -1.012e-08 | held T
+H1069h (GLOWNA H): TAK
+=== H1069d (GLOWNA D): Delta_rule / (Dirac + proton) w [0,998; 1,002] ===
+  F0: Delta_rule 1062.883 MHz | pred 1077.272 (el. 1080.832 + proton -3.560) | rule/pred 0.986643 N | per k -940.13 / -2945.95 / -6951.99 MHz
+  F1: Delta_rule 1070.122 MHz | pred 1084.392 (el. 1080.832 + proton +3.560) | rule/pred 0.986840 N | per k -932.97 / -2938.62 / -6944.80 MHz
+H1069d: NIE
+=== H1069j: srednia F Delta_rule / Dirac w [0,999; 1,001] ===
+  srednia 1066.502 MHz = 28.1099 cm = 4.41070 ueV | / Dirac 0.986742 N
+H1069j: NIE
+=== H1069e (raport): Delta_E0 i Delta_D wobec prognozy ===
+  F0: Delta_E0 27119.195 MHz (25.173943) | Delta_D 1066.442 MHz (0.989946)
+  F1: Delta_E0 27126.460 MHz (25.015369) | Delta_D 1066.563 MHz (0.983559)
+=== RAPORT ===
+  Dirac (mu) 1080.832 MHz; Dirac x (1 + 2 a_e) 1083.339 MHz; silnik 1080.82 MHz; pomiaru 3D5/2 - 3D3/2 brak (Model.md)
+  srednia 1066.502 MHz: wobec Dirac x (1 + 2 a_e) -1.554e-02, wobec silnika -1.325e-02
+  F0: 1062.883 MHz = 28.2056 cm = 4.39573 ueV
+  F1: 1070.122 MHz = 28.0148 cm = 4.42567 ueV
+=== WERDYKTY ===
+H1069h: TAK
+H1069d: NIE
+H1069j: NIE

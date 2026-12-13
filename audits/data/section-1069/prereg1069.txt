@@ -1,0 +1,60 @@
+PREREG 1069 -- 2026-12-13 20:03:52 CET
+TEST PROSPEKTYWNY SPHI (1065) Z REGULA ODCZYTU 1068 POZA 2P: STANY 3D WODORU, F = 0 / F = 1.
+(OFFLINE, PROGRAM ../section-1065/local1065.cpp BEZ ZMIAN; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1068).
+
+JUZ PRZED PREREGIEM
+- 1065: SPHI daje J_r calkowite; 2P3/2 = orbita kolowa L 2 (J_r 0), 2P1/2 = 2S1/2 = L 1 (J_r 1); 12/12 held przy q 10, TEND 6e4.
+- 1068: regula E_rule = D + (mu/n^3) dJ_faz, dJ_faz = (MS1 Phi1 [czlon protonu w psi] + X zdarzen)/2 pi; przy SPHI X = 0.
+  1065 F=0 / F=1: rule/prognoza 1,000020 / 1,000151; q 10 / 30 / 100 rozrzut 4e-4.
+- 1059 (local1058, DIRK, n 3, L 5/2, TEND 1,2e5): held NIE w 15/15 -- L dryfuje liniowo w k (dL -3,4e-5 / -1,38e-4 / -3,59e-4 przy
+  k 0,5 / 1 / 2, takze bez spinu), seria k 0,5 nie ustalona (dr 1,1e-6 - 1,2e-6, prog 1e-6).  Decyzja 1059: powtorzyc z TEND x 3
+  i kryterium dryfu L dostosowanym do n = 3, zapisanym przed biegami -- ponizej.
+- Model.md: dla 3D5/2 - 3D3/2 brak dostepnego pomiaru; mierzone 3D5/2 - 3S1/2 (Clark i in. 1979) zawiera Lamba 3S -- poza prototypem.
+  Dlatego bramka jest wobec prognozy Diraca (Sommerfeld z mu), nie pomiaru; silnik 1 080,82 MHz tylko w raporcie.
+- Prognoza (mpmath 30 cyfr, C 137, mu = M1/(M1 + 1), M1 1836,15267343; E_S(J_r, L) = mu C^2 [(1 + a^2/(J_r + sqrt(L^2 - a^2))^2)^-1/2 - 1]):
+  kontrola n 2: E_S(0, 2) - E_S(1, 1) = 1,66412862e-6 Ha (= 1065).  n 3: E_S(0, 3) - E_S(1, 2) = 1,6435443e-7 Ha -> 1 080,832 MHz (s2).
+  Czesc protonowa (cl_p z ana1068, n 3; MS1 odwrocone miedzy stanami): -/+ 5,41289e-10 Ha = -/+ 3,560 MHz dla F=0 / F=1.
+  Prognoza F=0 1 077,272 MHz, F=1 1 084,392 MHz.
+RACHUNEK / ZMIANA  Brak zmian w kodzie.  ana1069.py = metoda ana1068 (meas z ana911, k -> 0 liniowo, regula 1068 z n = 3, mode SPHI).
+BIEGI (local1065 bez zmian, xargs -P 3, ulimit -v 2500000, LC_ALL=C).  Linie 1065 H3 / H1 (SPHI=1) przeniesione na n = 3:
+  N0=3.00, TEND=360000 (~2 100 obiegow n = 3), H5 (3D5/2, MS jak H3 1065): E0 0.0 (L 3, kolowa, J_r 0), nazwy n3_L6;
+  H3 (3D3/2, MS jak H1 1065): E0 0.7453559925 = sqrt(1 - 4/9) (L 2, J_r 1), nazwy n3_L4.  F=0, F=1, q 10, k 0,5 / 1 / 2.  Razem 12.
+PYTANIA (wodor F = 0 i F = 1 osobno; Ps nie dotyczy -- regula jednocialowa)
+ H1069h (GLOWNA H)  Kazda seria (stan x kanal): kazdy bieg 0 STOP, |L_k/L - 1| <= 1e-2, |dr| < 1e-6 (jak ana911), a zamiast progu dL
+        per bieg: dryf L ekstrapolowany liniowo do k -> 0 |dL0| <= 3e-4 (= 1e-4 z ana911 przeskalowane z TEND 1,2e5 na 3,6e5, bo dL to roznica
+        srednich okien o stalym ulamku biegu; dryf proporcjonalny do k jest artefaktem sprzezenia usuwanym ekstrapolacja).  Przewidywanie: TAK.
+ H1069d (GLOWNA D)  Delta_rule (k -> 0) / prognoza (Dirac + proton) w [0,998; 1,002] dla F=0 i F=1.  Przewidywanie: TAK.
+ H1069j  Srednia F Delta_rule / 1,6435443e-7 w [0,999; 1,001] (czesc protonowa znosi sie w sredniej).  Przewidywanie: TAK.
+ H1069e  (raport) Delta_E0 / prognoza -- przewidywanie: odstaje (rozne orbity, offset J blokady 1065-1067); Delta_D tez w raporcie.
+DECYZJA
+  h, d TAK -> SPHI z regula 1068 przechodzi test prospektywny na l = 2: struktura subtelna Diraca z geometrii (bez importow) sprawdzona
+  dla n = 2 i n = 3; wiersz bilansu "struktura subtelna" -> SPHI + regula.  d NIE przy h TAK -> regula lub SPHI zalezy od n / l (raport
+  skladnikow D i dJ_faz).  h NIE -> biegi niewazne dla d / j (jak 1059).
+RAPORT  Delta w MHz, cm, ueV per kanal i srednia; wobec Diraca (mu), Diraca x (1 + 2 a_e) i silnika 1 080,82 MHz -- bez pomiaru (brak).
+LIMITS  Jedno q (10), MODE 1, plaszczyzna; start w blokadzie (nie wychwyt); 2 100 obiegow; prog dL0 wybrany przed biegami, ale po 1059.
+UJAWNIENIE  runs/jobs1069.py, runs/all.sh, ana1069.py pisane po tym preregu.  Prognoza policzona przed preregiem (skrypt w scratchpadzie,
+  przepisany do ana1069.py).
+
+UZUPELNIENIE 1 (2026-12-14 00:08:13 CET, po biegach; reguly wyzej bez zmian).
+CZASY.  runs/jobs1069.py, runs/all.sh po preregu; build 20:04:35, biegi 20:04 - 00:07:03 (12, 0 FAIL, puste *.err, 0 OOM w journalctl -k
+  od 20:00); ana1069.py napisany po starcie, przed wynikami (test dymny na czesciowym pliku: tylko klucze slownika, bez wartosci).
+  Biegi w runs/runs1069.tar.xz (rozpakowac do out/).
+ODSTEPSTWA.  Brak w regulach.  Po wynikach: posthoc1069.py -> out/posthoc1069.txt (POST HOC nizej).
+WERDYKTY (wodor F = 0, F = 1; Ps nie dotyczy).
+ H1069h (GLOWNA H) TAK: 12/12, 0 STOP, 2 120 cykli; L = 3 kolowa: L0 - 3 -1,24e-4, dL0 < 1e-9, J_r 0; L = 2: L0 - 2 +5,9e-4, dL0 -1,52e-4
+   (prog 3e-4), |dr| <= 6,3e-8, J_r 0,99966 / 1,00009 / 1,00106 (k 0,5 / 1 / 2).  Dryf L z 1059 nie wystapil w L = 3 i jest w progu w L = 2.
+ H1069d (GLOWNA D) NIE: rule/prognoza 0,986643 (F=0: 1 062,883 vs 1 077,272 MHz), 0,986840 (F=1: 1 070,122 vs 1 084,392 MHz).
+   Roznica F=1 - F=0 7,239 MHz (prognoza czesci protonowej 7,119 MHz -- trafiona do 1,7 %).
+ H1069j NIE: srednia F 1 066,502 MHz = 28,1099 cm = 4,41070 ueV, / Dirac 0,986742 (-1,33e-2).
+ H1069e (raport): Delta_E0 27 119 / 27 126 MHz (25 x prognozy; rozne orbity, jak przewidziano); Delta_D 1 066,44 / 1 066,56 MHz (0,990 / 0,984).
+RAPORT.  Dirac (mu) 1 080,832 MHz, x (1 + 2 a_e) 1 083,339 MHz (-1,55e-2), silnik 1 080,82 MHz (-1,33e-2); pomiaru 3D5/2 - 3D3/2 brak.
+POST HOC (nie reguly; out/posthoc1069.txt).  D - R_ref(J, L) (Sommerfeld przy J biegu) per stan: kolowa L 3 +4,06 / +5,68 / +8,86 MHz
+  (k 0,5 / 1 / 2) -> k 0 +2,47 MHz; eliptyczna L 2 (e 0,745) +2 022 / +4 029 / +8 038 MHz -> k 0 liniowo +17,1, parabola +12,4 MHz.
+  Deficyt Delta = reszta stanu eliptycznego minus kolowego (10 - 15 MHz).  Archiwum 1065 (n 2) ta sama miara: kolowa L 2 +18,4 MHz,
+  eliptyczna L 1 (nachylenie +5 400 MHz / k) +18,7 MHz -- reszty rowne, znosily sie w Delta; przy n 3 nie sa rowne.  Ekstrapolacja
+  liniowo / parabola / z k 1, 2 / z k 0,5, 1: F=0 1 062,9 / 1 067,5 / 1 060,1 / 1 065,7 MHz -- rozrzut 7 MHz, zaden wariant nie daje 1 077.
+  Czyli: albo poziom orbity eliptycznej ma przesuniecie zalezne od ksztaltu i n (przy n 2 przypadkiem rowne kolowej), albo krzywizna w k
+  ponizej k 0,5 (nachylenie 4x rozszczepienia) -- te biegi tego nie rozstrzygaja.
+DECYZJA (wg preregu).  h TAK, d NIE -> SPHI z regula 1068 nie przechodzi testu prospektywnego na 3D: -1,33e-2 wobec Diraca, ponad 6 x
+  tolerancji; czesc protonowa (roznica kanalow F) zgodna.  Wiersz bilansu "struktura subtelna": SPHI + regula sprawdzone tylko dla n 2;
+  zrodlo deficytu (ksztalt orbity vs ekstrapolacja w k) do rozstrzygniecia biegami stanu eliptycznego przy mniejszym k.

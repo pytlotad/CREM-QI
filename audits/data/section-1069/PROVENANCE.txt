@@ -1,0 +1,7 @@
+Audit 1069 -- test prospektywny SPHI (1065) z regula odczytu 1068 na stanach 3D wodoru: 3D5/2 (L 3, kolowa) i 3D3/2 (L 2), F = 0 / F = 1.
+prereg1069.txt    prereg 2026-12-13 20:03:52 CET + UZUPELNIENIE 1 (2026-12-14 00:08:13 CET)
+runs/jobs1069.py  linie H3 / H1 z ../section-1065/runs/jobs1065.py przeniesione na n 3 (N0 3, E0 0 / 0,7453559925, TEND 360000);  runs/all.sh (kompiluje ../section-1065/local1065.cpp bez zmian)
+runs/runs1069.tar.xz  wyjscia 12 biegow (tar -cJf runs/runs1069.tar.xz -C out runs);  out/all1069.log  log
+ana1069.py        python3 ana1069.py > out/ana1069.txt (po rozpakowaniu archiwum do out/; prognoza Diraca mpmath w skrypcie)
+posthoc1069.py    python3 posthoc1069.py > out/posthoc1069.txt (POST HOC; porownanie z ../section-1065/runs/runs1065.tar.xz)
+Silnik bez zmian.

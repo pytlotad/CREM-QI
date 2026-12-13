@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Reguła spinu nie przechodzi testu na stanach 3D (audyt 1069)
+
+Sprawdziliśmy regułę spinu razem z nowym sposobem odczytu na stanach, których wcześniej nie dopasowywaliśmy: dwóch poziomach 3D
+wodoru (n = 3), w obu stanach spinowych wodoru. Przewidywanie zapisaliśmy przed symulacjami: teoria Diraca daje 1 080,8 MHz,
+a magnes protonu dokłada ∓3,6 MHz zależnie od stanu spinowego. Symulacje (12 przebiegów po około godzinie) trzymały orbity stabilnie
+— kłopot z dryfem z wcześniejszej próby zniknął. Rozszczepienie wyszło jednak 1 066,5 MHz (28,11 cm, 4,41 µeV), o 1,3 % za mało;
+dopuszczaliśmy 0,2 %. Część od protonu wyszła poprawnie (7,2 MHz różnicy między stanami spinowymi wobec przewidywanych 7,1 MHz).
+Niedobór siedzi w orbicie wydłużonej: jej energia silnie zależy od siły pól prowadzących, a po sprowadzeniu tej siły do zera
+zostaje nadwyżka ok. 12–17 MHz, której orbita kołowa nie ma. Przy n = 2 obie orbity miały taką samą nadwyżkę, więc znosiła się —
+stąd wcześniejszy sukces. Nie wiemy jeszcze, czy to cecha modelu, czy skutek zbyt dalekiej ekstrapolacji. Pomiaru tego
+rozszczepienia nie ma. Kod bez zmian.
+
 #### Nowy sposób odczytu poziomów: reguła spinu działa też w liniach (audyt 1068)
 
 Ustaliliśmy, jak odczytywać energię poziomu z symulacji, żeby nie przeszkadzała jej drobna, przypadkowa różnica zatrzasku między

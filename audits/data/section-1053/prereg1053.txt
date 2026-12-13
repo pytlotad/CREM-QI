@@ -1,0 +1,42 @@
+AUDYT 1053 -- POMIAR POLARYZACJI KOLOWEJ LINII E1 (LYMAN ALFA H, 2P -> 1S Ps) DO POROWNANIA Z REGULA SKRETNOSCI MODELU?
+DOKUMENTACJA (PRZEGLAD LITERATURY), BEZ BIEGOW, KOD BEZ ZMIAN.
+PREREG 2026-12-13 11:14 (po wyszukiwaniu, przed zapisem).  Polecenie autora: "Zrobmy to" (porownanie stopnia polaryzacji kolowej
+  Lyman alfa w funkcji kata z pomiarem, kandydat z odpowiedzi o skretnosci fotonu).
+JUZ PRZED PREREGIEM (wyszukiwanie).
+  Regula modelu (Model.md, sekcja fotonu; 330, 408, 523): kierunek ~ 1 + cos^2 theta wzgledem L (albo B), P(h = +1) =
+    (1 + c)^2 / (2 (1 + c^2)); w polu wagi sigma+/pi/sigma- = CG^2.  Stopien polaryzacji kolowej przy kacie theta:
+    P_c = 2 c / (1 + c^2) dla stanu w pelni zorientowanego.
+  Znalezione pomiary -- wszystkie mierza iloczyn (orientacja stanu po wzbudzeniu) x (czynnik geometryczny emisji):
+  (1) koincydencje elektron-foton, H(2p) i H(3d) przy 54,4 eV, parametr Stokesa P3 Lyman alfa (Kumar, Stelbovics, Williams;
+      przeglad Pramana 50, 683; Chwirot i Slevin; Farrell i in.) -- orientacja z dynamiki zderzenia (modele close-coupling);
+  (2) folia nachylona: C. J. Liu, T. J. Gay, K. P. Schuler, "Orientation of hydrogen 2p after tilted-foil excitation", Phys. Rev.
+      A 39, 5560 (1989) (abstrakt UNL Digital Commons; PDF 403): polaryzacja kolowa Lyman alfa 9-20 keV, nachylenie do 60 stopni,
+      dopasowanie modeli oddzialywania z folia;
+  (3) polarymetr protonowy (doktorat 1988, BNL, wiazka 20 keV H^-; fragmenty wyszukiwarki, rekordy ADS/INIS niedostepne):
+      polaryzacja protonu przeniesiona przez nadsubtelnosc na orientacje 2P, zdolnosc analizujaca 18,5 +- 0,05 %; glowna
+      niepewnosc z zalozonych populacji 3S / 3D wzgledem 2P (kaskady).
+  Nie znaleziono pomiaru, w ktorym orientacja stanu emitujacego jest znana niezaleznie od dynamiki wzbudzenia (np. Zeeman w
+  polu ze stanem przygotowanym optycznie) z cytowalnymi liczbami dla H lub Ps.
+PYTANIA.
+  H1053p: istnieje cytowalny pomiar polaryzacji kolowej linii E1 H lub Ps, ktory zalezy tylko od reguly emisji (bez modelu
+    wzbudzenia, populacji czy kaskad), z liczbami dostepnymi do przeczytania -> TAK = nowy wiersz chi^2; NIE = zapis i koniec.
+  H1053d: dla pomiarow (1)-(3) porownanie wymaga dynamiki wzbudzenia (zderzenie e-H, przejscie przez folie, populacje kaskad),
+    ktorej silnik nie liczy -> TAK = nie dopisywac wiersza.
+DECYZJA.  H1053p NIE -> bez wiersza chi^2; zapis w Model.md (wiersz tabeli audytow, paragraf, lista), README, Artykul, log;
+  notatka w pamieci, zeby nie powtarzac wyszukiwania.  Kod bez zmian.
+LIMITS.  Pelne teksty (2), (3) niedostepne; przeglad oparty na abstraktach i fragmentach.  Wodor F = 0 / F = 1: regula skretnosci
+  ta sama (E1 bez zmiany spinu), a (3) dotyczy wlasnie przeniesienia przez nadsubtelnosc (kanaly F) -- liczba zalezna od populacji.
+  p-Ps / o-Ps: pomiaru polaryzacji kolowej 2P -> 1S nie znaleziono.
+UJAWNIENIE.  Drzewo 9f47f673.  Wyszukiwanie przed preregiem (audyt dokumentacyjny).
+UZUPELNIENIE 1 (2026-12-13 11:14).
+CZASY.  Prereg 11:14; uzupelnienie 11:14 (bez rachunku).
+ODSTEPSTWA.  Brak.
+WERDYKTY (wg preregu).
+  H1053p NIE: brak pomiaru zaleznego tylko od reguly emisji.
+  H1053d TAK: (1) orientacja z dynamiki zderzenia e-H, (2) z oddzialywania z folia, (3) z populacji kaskad 3S / 3D -> silnik
+    tego nie liczy; wiersz chi^2 nie dopisany.
+RAPORT.  Regula skretnosci modelu = dipol E1 z QM (P_c = 2c/(1 + c^2) dla stanu w pelni zorientowanego) -- porownanie z
+  pomiarem wymagaloby importu orientacji wzbudzenia, czyli liczby spoza modelu.  Linie: Lyman alfa H 121,5674 nm = 10,19880 eV
+  = 2466060002 MHz (2P1/2) / 121,5668 nm (2P3/2); Ps 2P -> 1S 242,9837 nm = 5,102572 eV = 1233796349 MHz.
+POST HOC.  Brak.
+DECYZJA.  Kod bez zmian; temat zamkniety do czasu pomiaru z orientacja znana niezaleznie (np. stan przygotowany optycznie w polu).

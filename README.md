@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy ktoś zmierzył skrętność fotonu Lyman α? (audyt 1053)
+
+Model mówi, że foton wysłany wzdłuż osi obrotu elektronu jest prawoskrętny, w przeciwną stronę lewoskrętny, a w płaszczyźnie
+orbity spolaryzowany liniowo, z płynnym przejściem pomiędzy (tak samo jak mechanika kwantowa dla promieniowania dipolowego).
+Szukaliśmy pomiaru, który sprawdzałby samą tę regułę dla linii Lyman α wodoru (121,567 nm, 10,199 eV) albo dla pozytonium
+(242,984 nm, 5,103 eV). Pomiary istnieją, ale zawsze mierzą połączenie dwóch rzeczy: jak atom został ustawiony przy wzbudzeniu
+(zderzeniem z elektronem, przejściem przez nachyloną folię, przeniesieniem spinu protonu) i jak potem świeci. Pierwszej części
+model nie liczy, więc uczciwego porównania nie da się dziś zrobić. Kod się nie zmienił.
+
 #### Największa niezgodność to spór pomiaru z teorią (audyt 1052)
 
 Największe pozostałe odchylenie modelu od pomiaru dotyczy jednego przejścia w ortopozytonium: między stanami 2³S₁ i 2³P₀.

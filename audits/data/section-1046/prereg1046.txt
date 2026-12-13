@@ -1,0 +1,47 @@
+AUDYT 1046 -- ZESTAWIENIE chi^2 SILNIKA WOBEC POMIAROW PO AUDYTACH 1027-1045 (BEZ BIEGOW, KOD BEZ ZMIAN).
+PREREG 2026-12-13 08:09 (przed skryptem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1045).
+JUZ PRZED PREREGIEM.  1026: chi^2 glowne 109,82 / 18 (Ps 52,95 / 11, wodor 56,87 / 7); Lamb +6,69 sigma; regula R5 (najwiekszy
+  |z| z pominieciem pary pomiarow wzajemnie niezgodnych > 2 sigma, gdy |z| > 3 nie wobec obu).  Zmiany domyslne po 1026:
+  1027, 1029, 1030 (energie poziomow P/D wodoru; S bez zmian -- ana1027/1029/1030: F_1S, F_2S, F_3S +0,000000), 1037 (tylko pole
+  zewnetrzne; regresja SAME).  Ps bez zmian od 1014 (walidacja 1043: HFS 1s Ps 203,392929452 GHz, 1S-2S residual 4,56390118599,
+  tau o-Ps 142,045709 ns = 1026).  Nowe porownania z pomiarem: g_J/g_s - 1 H 1s (walidacja 1043 -17,7075147; Tiedeman i
+  Robinson 1977 -17,709(13)e-6), mu_e(H)/mu_p(H) wzgledem wolnych (1044: +0,02482 F = 1 / +0,02527 F = 0 [e-6]; pomiar
+  +0,0272(100)), mu_d(D)/mu_e(D) wzgledem wolnych (1045: -0,02830 F = 3/2 / -0,02800 F = 1/2; pomiar -0,0342(114)).
+RACHUNEK.  ana1046.py = ana1026.py z: (1) wodor P/D/S z out/p1030_after.txt sekcji 1030 (Lamb = F_2S - F_2P1/2, 2P3/2 - 2S1/2 =
+  F_2P3/2 - F_2S, 3D5/2 - 3S1/2 = F_3D5/2 - F_3S; kazda linia F sprawdzona doslownie), 2P3/2 - 2P1/2 i HFS 2P1/2 z walidacji 1043;
+  1S-2S wodoru z ana1013 (S bez zmian); Ps jak 1026; (2) trzy nowe wiersze glowne w ppm (jednostka bezwymiarowa, poza klasa P):
+  g_J (kanaly F rowne, 1042), mu_e(H)/mu_p(H) i mu_d(D)/mu_e(D) -- do chi^2 srednia obu kanalow F (jeden pomiar = jeden
+  wiersz), z kazdego kanalu raportowany osobno.  Pomiary i sigmy jak 1026 + nowe trzy.  z = (silnik - pomiar)/sigma pomiaru.
+PYTANIA.
+  H1046a: chi^2 glowne / N < 2 -> TAK.
+  H1046b: brak |z| > 5 w glownych -> TAK.
+  H1046c: najwiekszy |z| wg R5 to Ps (przewidywanie: nu0 Gurung) -> TAK.
+  H1046d: klasa P wzglednie < 1e-4 -> TAK.
+  H1046e: chi^2 wodoru (te same 7 wierszy co 1026) < 15 -> TAK (1026: 56,87).
+  H1046n: nowe trzy wiersze (g_J, mu(H), mu(D)) kazdy |z| < 2 w kazdym kanale -> TAK.
+DECYZJA.  Wpis do Model.md (tabela, paragraf, lista), README, Artykul, log; nastepny cel wg R5.  Kod bez zmian.
+LIMITS.  Bez biegow (liczby z wyjsc wczesniejszych audytow); sigmy tylko pomiarow; sredni kanal F w chi^2 dla mu(H), mu(D);
+  klasa P jak 1026 (MHz, sigma < 1 kHz).
+UJAWNIENIE.  Drzewo b2c38d51.
+
+UZUPELNIENIE 1 (2026-12-13 08:10, po ana1046.py; mtime pliku zostawiony na chwili preregu).
+CZASY.  ana1046.py 08:09-08:10 (dwa uruchomienia: drugie po poprawce etykiet grup -- "wodor+deuter", grupy nowych wierszy;
+  liczby bez zmian).
+ODSTEPSTWA.  Brak w rachunku.  H1046b nie przewidziala, ze HFS Ps wobec Rittera (+5,17 sigma, bez zmian od 1026) zostaje w
+  glownych -- werdykt wg litery.
+WERDYKTY (wg litery; out/ana1046.txt).
+  H1046a NIE: chi^2 glowne 63,09 / 21 = 3,00 (1026: 109,82 / 18).  Ps 52,95 / 11 (bez zmian), wodor+deuter 10,14 / 10.
+  H1046b NIE: max |z| 5,17 (HFS 1s Ps wobec Rittera 1984; Ishida 2014 -0,62; pomiary miedzy soba -2,33 sigma).
+  H1046c TAK: R5 -> nu0 Ps (Gurung 2020) -2,6092 MHz = -4,28 sigma (Ritter pominiety wg R5).
+  H1046d TAK: klasa P wzglednie max 5,61e-5 (HFS 1S wodoru; bez zmian).
+  H1046e TAK: chi^2 wodoru na 7 wierszach 1026: 9,80 (1026: 56,87).  Lamb +0,0046 MHz = +1,43 sigma, 2P3/2 - 2S1/2 +0,87,
+    2P3/2 - 2P1/2 -0,02, 3D5/2 - 3S1/2 +0,21, HFS 2P1/2 (F1 - F0) -0,37, tau 2p -1,07, tau 3p -2,38.
+  H1046n TAK: g_J +0,11 sigma (F = 0 = F = 1); mu(H) F = 1 -0,24, F = 0 -0,19; mu(D) F = 3/2 +0,52, F = 1/2 +0,54.
+RAPORT.  Ranking |z|: HFS Ps Ritter +5,17, nu0 Gurung -4,28, tau 3p -2,38, reszta |z| <= 1,66.  Kanaly Ps: p-Ps 0,49 / 1,
+  o-Ps 24,55 / 7, o - p 27,16 / 2, o/p 0,75 / 1.  Wodor F = 0 / F = 1 i deuter F = 1/2 / F = 3/2 raportowane osobno (wyzej).
+  nu0 silnika 18498,4108 MHz (16,2064 mm; 76,503 microeV); reszta wobec Gurunga -2,6092 MHz (-0,01079 microeV).
+POST HOC (kontekst, nie regula).  Sam pomiar Gurunga i in. (PRL 125, 073002 (2020)) odbiega od teorii QED (18498,25(8) MHz wg
+  zrodel wtornych) o ok. 4,2-4,5 sigma wg autorow (PRA 2021, abstrakt PREN2022 Babij); silnik lezy 0,16 MHz od tej teorii i
+  -0,30 sigma od Hageny 1993.  Wyszukiwanie, bez lektury pelnego tekstu.
+DECYZJA.  Nastepny cel wg R5: nu0 Ps -- ale napiecie pomiar-teoria jest po stronie pomiaru; zmiana silnika w strone Gurunga
+  oddalilaby go od QED.  Kod bez zmian.

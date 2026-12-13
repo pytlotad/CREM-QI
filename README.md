@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Nowy bilans zgodności z pomiarami (audyt 1046)
+
+Zestawiliśmy jeszcze raz wszystkie wyniki modelu, które można porównać z pomiarami: 21 liczb dla pozytonium, wodoru
+i deuteru. Miarą jest χ², czyli suma kwadratów odchyleń wyrażonych w niepewnościach pomiaru. Od poprzedniego bilansu
+(audyt 1026) spadła ona ze 109,8 do 63,1. Część wodorowa poprawiła się prawie sześciokrotnie (z 56,9 do 9,8): przesunięcie
+Lamba, dawniej odległe o 6,7 niepewności, jest teraz w odległości 1,4. Trzy nowe porównania (momenty magnetyczne w atomach
+wodoru i deuteru) zgadzają się w granicach niepewności. Prawie cały pozostały χ² pochodzi z dwóch pomiarów pozytonium.
+Jeden (rozszczepienie nadsubtelne, Ritter 1984) nie zgadza się z nowszym pomiarem tej samej wielkości. Drugi (przejście
+2³S₁ → 2³P₀, Gurung 2020) nie zgadza się z teorią QED. Model leży przy nowszym pomiarze i przy teorii.
+
 #### To samo dla deuteru (audyt 1045)
 
 Powtórzyliśmy rachunek z audytu 1044 dla deuteru, czyli wodoru z cięższym jądrem (proton i neutron). Jądro deuteru w atomie

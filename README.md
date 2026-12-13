@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Nowy sposób odczytu poziomów: reguła spinu działa też w liniach (audyt 1068)
+
+Ustaliliśmy, jak odczytywać energię poziomu z symulacji, żeby nie przeszkadzała jej drobna, przypadkowa różnica zatrzasku między
+orbitami. Energię bierzemy z kształtu orbity, a do niej dodajemy jawnie tylko te przesunięcia fazy, które model naprawdę wprowadza
+(fazę spinu i fazy wpisanych zdarzeń); samą przypadkową różnicę zatrzasku odrzucamy. Sprawdziliśmy to na zapisanych biegach. Tam,
+gdzie stary sposób był wiarygodny (oba stany na tej samej orbicie), nowy daje to samo do 0,01 %. Tam, gdzie stary zawodził (orbita
+kołowa i wydłużona), nowy daje rozszczepienie zgodne z przewidywaniem do 0,02 % w obu stanach spinowych wodoru, niezależnie od siły
+pól prowadzących. Średnio wychodzi 10 944,6 MHz (2,74 cm, 45,26 µeV) wobec zmierzonych 10 969,0 MHz — tyle, ile daje teoria Diraca
+bez drobnej poprawki od magnesu elektronu. Dzięki temu reguła spinu z poprzednich audytów zastępuje w liniach dwa dotychczas
+wpisane z zewnątrz człony jednym założeniem geometrycznym. Brakuje nadal przesunięcia Lamba (efekt elektrodynamiki kwantowej, poza
+modelem). Bez nowych symulacji; kod bez zmian.
+
 #### Różnica zatrzasku nie bierze się ze sposobu liczenia (audyt 1067)
 
 Sprawdziliśmy na zapisanych biegach prostą możliwość: że zegar modelu „domyka się” na całym okrążeniu orbity, która w ruchu

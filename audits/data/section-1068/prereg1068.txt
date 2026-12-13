@@ -1,0 +1,48 @@
+PREREG 1068 -- 2026-12-13 19:57:57 CET
+REGULA ODCZYTU POZIOMU: E_rule = D + (mu / n^3) dJ_faz, dJ_faz = (faza spinu w psi na cykl + fazy zdarzen na cykl) / 2 pi -- struktura z ksztaltu
+orbity przez D (slepe na offset blokady J), efekty dzialajace przez J (spin w psi, zdarzenia DIRK / DARW / HFC) jako jawne czlony fazowe.
+Test na archiwach 1058, 1065, 1066; bez biegow, kod bez zmian.  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1067).
+
+JUZ PRZED PREREGIEM
+- 1067: offset blokady J zalezy od q, kanalu spinowego i ksztaltu orbity -- nie definicja; E0 niewiarygodne dla stanow o roznych orbitach.
+- Wyprowadzenie reguly (przed rachunkiem): blokada psi trzyma faze na cykl 2 pi J - Sum MS Phi - X = 2 pi n (X = fazy odejmowane na zdarzeniach),
+  wiec J = n + dJ_faz + dJ_lock, dJ_faz = (Sum MS Phi + X) / 2 pi; E = D - mu/(2 J^2) ~ D - mu/(2 n^2) + (mu/n^3)(dJ_faz + dJ_lock).
+  Regula odrzuca dJ_lock (artefakt) i stala -mu/(2 n^2) wspolna dla stanow n = 2.  Sum MS Phi tylko z czlonow obecnych w psi:
+  1058 DIRK (stan nie-S): MS1 Phi1 + X_DIRK, X_DIRK = kappa_e (pi/C^2)(1/L - 1/(L + sigma)) na perycentrum (1 na cykl), L = 3/2, sigma = MS2;
+  1065 / 1066 SPHI: MS1 Phi1 (czlon elektronu usuniety z psi).  Phi1, Phi2 = kolumny wydruku (calka Omega na cykl), srednia ostatnich 20 %.
+- Znane: 1058 E0 Delta F=0 10 933,447, F=1 10 993,442 MHz (oba stany L 3/2 -- offset sie znosi); 1065 / 1066 D: 10 943,9 / 10 945,3 MHz (q 10),
+  proton F1 - F0 1,4 MHz; prognoza elektronowa (Sommerfeld C 137, s2) 1,66412862e-6 Ha = 10 943,688 MHz; czesc protonu klasyczna (ana1058 cl):
+  p = mu^2/(n^3 L^2 C^2) MS1 c1/M1.
+- Pomiary w repo: 2P3/2 - 2P1/2 10 969,045(15) MHz, 2P3/2 - 2S1/2 9 911,200(12) MHz (Hagley i Pipkin 1994).
+RACHUNEK (ana1068.py; meas z ana911; E_rule na bieg, potem k -> 0 liniowo; Delta = E_rule(j 3/2) - E_rule(j 1/2); s2 jak ana1058)
+PYTANIA (wodor F = 0 i F = 1 osobno)
+ H1068r (GLOWNA R)  Zgodnosc z E0 tam, gdzie E0 jest wiarygodne (1058, ta sama orbita): |Delta_rule / Delta_E0 - 1| < 1e-3, F=0 i F=1.
+        Przewidywanie: TAK.
+ H1068s (GLOWNA S)  1065 (q 10, rozne orbity): |Delta_rule / (1,66412862e-6 + Delta_p) - 1| < 2e-3, F=0 i F=1, Delta_p = p(L 2) - p(L 1)
+        z MS1 kazdego stanu.  Przewidywanie: niepewne.
+ H1068q  Stabilnosc w q (1066, q 10 / 30 / 100): (max - min) / srednia Delta_rule < 1e-3, F=0 i F=1.  Przewidywanie: TAK.
+ H1068m (raport)  srednia F wobec 10 969,045(15) MHz; 2P3/2 - 2S1/2 z SPHI (2S1/2 = 2P1/2) wobec 9 911,200(12) MHz; MHz, cm, ueV.
+DECYZJA
+  R i S TAK -> regula odczytu przyjeta dla prototypu (D + jawne fazy przez J); SPHI z ta regula zastepuje DIRK i DARW w liniach.
+  R NIE -> regula nie odtwarza wiarygodnego E0 (bledny bilans faz); S NIE -> raport czesci protonu / reszty.
+LIMITS  Tylko archiwa; liniowe k -> 0; pierwszy rzad w dJ; bez QED (Lamb poza modelem).
+UJAWNIENIE  ana1068.py pisany po tym preregu.
+
+UZUPELNIENIE 1 -- 2026-12-13 19:59:09 CET
+CZASY  ana1068.py po preregu; pierwsze uruchomienie przerwane bledem odczytu kappa_e (indeks pola naglowka "# 1058 DIRK 1 kappa_e X": 4 -> 5)
+        przed wydrukiem wynikow; poprawione, uruchomione ponownie (out/ana1068.txt).
+ODSTEPSTWA  jw. (poprawka techniczna przed wynikami).
+WERDYKTY
+ H1068r (GLOWNA R)  TAK: 1058 (DIRK, L 3/2) Delta_rule F=0 10 933,535 MHz wobec E0 10 933,447 (1,000008), F=1 10 992,323 wobec 10 993,442
+        (0,999898); samo D daje -5,6 / -5,9 MHz (DIRK dziala przez J) -- regula przywraca.
+ H1068s (GLOWNA S)  TAK: 1065 (SPHI, L 2 / L 1, q 10) Delta_rule F=0 10 902,322 MHz wobec prognozy 10 902,102 (el. 10 943,688 + proton -41,586;
+        1,000020), F=1 10 986,930 wobec 10 985,274 (+41,586; 1,000151).
+ H1068q  TAK: q 10 / 30 / 100: F=0 10 902,322 / 10 902,448 / 10 897,582 MHz (rozrzut 4,5e-4), F=1 10 986,930 / 10 985,670 / 10 982,497 (4,0e-4).
+ H1068m (raport)  srednia F 10 944,626 MHz = 2,73918 cm = 45,26333 ueV, -2,23e-3 od Hagley i Pipkin 1994 10 969,045(15) (Dirac bez a_e
+        -2,31e-3); 2P3/2 - 2S1/2 (2S1/2 = 2P1/2 w SPHI) +1,043e-1 od 9 911,200(12) MHz -- brak przesuniecia Lamba (QED poza modelem).
+        F=0 10 902,322 MHz = 2,74980 cm = 45,08838 ueV; F=1 10 986,930 MHz = 2,72863 cm = 45,43829 ueV.
+RAPORT  Regula odtwarza wiarygodne E0 (ta sama orbita) do 1e-4 i daje dla roznych orbit Dirac + czesc protonu zgodnie z prognoza klasyczna
+        do 2e-4, stabilnie w q.  Offset blokady J (1065-1067) przestaje wplywac na linie.
+POST HOC  brak.
+DECYZJA  Wg preregu R i S TAK -> regula odczytu przyjeta dla prototypu: E_rule = D + (mu / n^3)(faza spinu w psi + fazy zdarzen) / 2 pi.
+        SPHI z ta regula zastepuje DIRK i DARW w liniach (jeden postulat geometryczny zamiast dwoch importow).

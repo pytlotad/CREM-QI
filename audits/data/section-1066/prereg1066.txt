@@ -1,0 +1,42 @@
+PREREG 1066 -- 2026-12-13 18:30:16 CET
+OFFSET BLOKADY J ZALEZNY OD KSZTALTU ORBITY POD SPHI: SERIA W q (SPRZEZENIE chi) DLA 2P3/2 (KOLOWA L 2) I 2P1/2 (L 1), WODOR F = 0 / F = 1.
+local1065 bez zmian.  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1065).
+
+JUZ PRZED PREREGIEM
+- 1065 (q 10, k 0,5 / 1 / 2, k -> 0 liniowo): J0 - 2 = +3,109e-6 / +3,129e-6 (L 2, F=0 / F=1), -2,7509e-5 / -2,7590e-5 (L 1); Delta z E0
+  3,30 x prognozy 1,66412862e-6 Ha (10 943,688 MHz po s2), per k 32 968 / 29 861 / 23 597 MHz; w D Delta / prognoza 1,00009.
+- q = KAPR / KAPPA(k 1), KAPPA(k 1) = -2,001089234e-7; ana911: granica w q liniowo do q -> 0 (lim, QS 10 / 30 / 100).
+- Orbita kolowa: J_r 0, brak ruchu radialnego -- sila chi ~ 0, offset spodziewany niezalezny od q; L 1: offset moze pochodzic z chi.
+BIEGI  local1065, linie H3 / H1 z jobs1065 (SPHI 1) z KAPR = q KAPPA(k 1) dla q 30 i 100 (nazwy q30 / q100), k 0,5 / 1 / 2, F=0 i F=1:
+  24 biegi (q 10 z archiwum 1065).  xargs -P 3, ulimit -v 2500000, LC_ALL=C.
+ANALIZA (ana1066.py; meas / held z ana911, k -> 0 liniowo dla kazdego q, potem q -> 0 liniowo w q jak lim ana911; dodatkowo 1/q -> 0)
+PYTANIA (F = 0 i F = 1 osobno)
+ H1066h  24 biegi: 0 STOP, held (ana911) przy L 2 / 1.  Przewidywanie: TAK.
+ H1066o (GLOWNA O)  Offset zalezy od q: |dJ(q 100)| < |dJ(q 10)| / 3, dJ = J0(L 2) - J0(L 1) (k -> 0), F=0 i F=1.  Przewidywanie: niepewne.
+ H1066d (GLOWNA D)  Linia z E0 w granicy q -> 0 (liniowo w q): srednia F Delta / prognoza w [0,995; 1,005].  Przewidywanie: niepewne.
+ H1066p  ta sama srednia w 2e-3 od Hagley i Pipkin 1994 10 969,045(15) MHz.  Przewidywanie: NIE (Dirac bez a_e -2,31e-3).
+ Raport: J0 i E0 kazdego stanu wobec q; granica 1/q -> 0; D dla porownania; MHz, cm, ueV.
+DECYZJA
+  O i D TAK -> offset J to artefakt sprzezenia chi; linia SPHI z E0 w granicy q -> 0 = Dirac: SPHI zastepuje DIRK i DARW w liniach.
+  O NIE -> offset nie pochodzi z chi (zrodlo w psi / ksztalcie orbity); raport.  O TAK, D NIE -> raport reszty.
+LIMITS  Jedno MODE 1, n = 2, plaszczyzna; liniowe granice z trzech punktow.
+UJAWNIENIE  runs/jobs1066.py, runs/all.sh, ana1066.py pisane po tym preregu.
+
+UZUPELNIENIE 1 -- 2026-12-13 19:51:49 CET
+CZASY  Build 18:30:56, biegi 18:31-19:51:08 (24, 0 FAIL), pliki .err puste, bez OOM (journalctl -k od 18:30: 0).  ana1066.py napisany po
+        starcie, przed wynikami.
+ODSTEPSTWA  brak.
+WERDYKTY (out/ana1066.txt; k -> 0 dla kazdego q)
+ H1066h  TAK: 24/24 held, 0 STOP (L 2,000003; L 1: 0,99999 / 0,99988 / 0,99953 przy q 10 / 30 / 100).
+ H1066o (GLOWNA O)  NIE: dJ = J0(L 2) - J0(L 1) = +3,062e-5 / +1,465e-5 / -4,008e-5 (F=0; F=1 +3,072e-5 / +1,475e-5 / -3,998e-5) --
+        liniowe w q (nachylenie -7,846e-7 na jednostke q, reszta 1,5e-7), zero przy q ~ 49, nie maleje jak 1/q.  Orbita kolowa: J0 - 2
+        +3,109e-6 niezalezne od q; L 1: J0 - 2 = -3,524e-5 + 7,846e-7 q (F=0; F=1 -3,532e-5).
+ H1066d (GLOWNA D)  NIE: Delta z E0 q 10 / 30 / 100 = 36 099,65 / 22 983,13 / -21 991,59 MHz (F=0), 36 184,06 / 23 065,97 / -21 906,57 (F=1);
+        q -> 0 liniowo 42 449,0 / 42 532,5 MHz, srednia / prognoza 3,8827.
+ H1066p  NIE: 42 490,747 MHz = 0,70555 cm = 175,72761 ueV, +2,87.
+RAPORT  Poziom D stabilny w q: Delta_D 10 943,908 / 10 944,034 / 10 939,168 MHz (F=0), 10 945,344 / 10 944,084 / 10 940,911 (F=1) -- q 100
+        -4e-4.  Offset J ma dwie czesci: liniowa w q (sila chi na orbicie eliptycznej) i staly reszta przy q -> 0 (-3,5e-5 przy L 1 wobec
+        +3,1e-6 kolowej; Z L 3/2 z 1065: -1,68e-5) -- rosnie z mimosrodem, zrodlo w psi / dynamice MODE 1, nie w chi.
+POST HOC  Linia z E0 rowna D przy q ~ 49 (dJ = 0) -- punkt strojenia, nie wynik.
+DECYZJA  Wg preregu O NIE -> offset nie jest artefaktem samego sprzezenia chi: czesc liniowa z chi, reszta (zalezna od mimosrodu) z psi /
+        MODE 1.  SPHI nadal nie zastepuje DIRK w liniach E0; poziom D niesie regule poprawnie (Dirac do 1e-4 przy q 10-30).

@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd różnica zatrzasku między orbitami (audyt 1066)
+
+Sprawdziliśmy, czy różnica „zatrzasku” między orbitą kołową a wydłużoną, która psuła odczyt linii w poprzednim audycie, bierze się
+z drugiego, pomocniczego pola prowadzącego. Zmienialiśmy siłę tego pola dziesięciokrotnie. Różnica zmienia się z nią liniowo — przy
+pewnej sile przechodzi nawet przez zero — ale nie znika, gdy siłę tego pola sprowadzić do zera: zostaje część zależna od tego, jak
+bardzo orbita jest wydłużona. Jej źródło leży więc w głównym zegarze modelu, a nie w polu pomocniczym. Rozszczepienie odczytane
+z samego kształtu orbit pozostaje przy tym zgodne z teorią Diraca (10 939–10 945 MHz przy każdej sile pola). Wodór w obu stanach
+spinowych zachowuje się tak samo. Silnik bez zmian.
+
 #### Reguła spinu wbudowana w ruch orbity: działa na orbicie, nie jeszcze w liniach (audyt 1065)
 
 Wbudowaliśmy w program regułę z poprzedniego audytu: faza spinu elektronu liczona względem orbity. Skutek jest ciekawy: zamiast

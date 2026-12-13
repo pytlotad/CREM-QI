@@ -15276,3 +15276,11 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
   Staly opor po przejsciu -7e-6 / -4e-6 (H888s NIE) nie byl w tabeli.
 1055c. POST HOC.  Linia z fotonu - linia z poziomow 6,5e-7 = 1 563 MHz (wodor), 833 / 800 MHz (p-Ps / o-Ps).
 1055d. DECYZJA.  Tabela L0 poprawiona (n = 3, reszta Ps, MODE 1, staly opor); L0 odniesieniem w czesciach TAK; kod bez zmian.
+1056. Blokady n = 3 na J_phi w 4 kanalach przy C 137, od gory (N0 3,02) i od dolu (2,98); local878 bez zmian, ustawienia 880;
+  8 biegow + kontrola bajtowa (data audits/data/section-1056/).
+1056a. WYNIK.  Wg preregu wszystkie TAK: c (= 880 bajt w bajt), o (glowna, LOCK_phi 4/4), u (4/4), j (|dJ_phi| 3,7e-9 wodor,
+  1,4e-5 Ps), s (spin = 880 n 1 / 9 do 3e-4, p-Ps 0), w (wychwyt 15 800 - 27 200 <= 37 500).
+1056b. RAPORT.  J_phi - 3 -1,24e-4 (wodor), -4,5e-4 (Ps), dryf Ps 2e-5; linia 3 -> 2 wodor 656,5200 nm = 1,888506 eV, -145 ueV od
+  Bohra; Ps 1 312,567 nm, -247 / -254 ueV (kontrola, bez pomiaru).
+1056c. POST HOC.  Brak.  (Po wynikach poprawiony znak linii raportu i lista werdyktow w ana1056.py; werdykty bez zmian.)
+1056d. DECYZJA.  Wiersz "poziomy" tabeli L0: n = 1, 2, 3 w 4 kanalach przy C 137 (poprawka 1055 domknieta); kod bez zmian.

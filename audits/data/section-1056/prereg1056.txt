@@ -1,0 +1,58 @@
+PREREG 1056 -- 2026-12-13 11:30:44 CET
+BLOKADY n = 3 NA FAZIE CALKOWITEJ J_phi W 4 KANALACH PRZY C 137, OD GORY I OD DOLU (kandydat 1 z 1055; jak 880, tylko n = 3).
+(OFFLINE, PROGRAM ../section-878/local878.cpp BEZ ZMIAN, CLOCK 3 = S3, OMEGA 0, MODE 0; SILNIK NIETKNIETY).
+Polecenie autora: "Zrobmy 1".
+
+JUZ PRZED PREREGIEM
+- 1055: tabela L0 twierdzila blokady n = 1, 2, 3 w 4 kanalach; n = 3 bylo tylko w 872 GH / GP (bez spinu, w waskie, TEND 6e4):
+  wodor 3,02 -> J 2,9997857 (dryf 2,6e-5), 2,98 -> 2,9997705; Ps 3,02 -> 2,9996011 (dryf 5,0e-4), 2,98 -> 2,9987881 (dryf 4,6e-4);
+  872 POST HOC: J - n = -a (Gamma T)^2 / n, a 0,022 (wodor n 3), Ps n 3 a 0,010 (Gamma T 0,34).
+- 880 (te same ustawienia, n = 1, 2): LOCK_phi 16/16, J_phi - 2 = +3e-6 (wodor), +1,2e-5 (Ps), spin_k n = 1 / n = 2 = 4,000
+  (F=0 1,3310e-5 / 3,3275e-6), wychwyt n = 2 7 900-8 100.  Czasy biegow 880 n = 2 (TEND 1e5): ~10-20 min przy -P 3.
+- Kod local878.cpp i skrypty 880 (runs/jobs880.py, runs/all.sh) przeczytane.
+
+RACHUNEK
+  Wodor F = 0 (MS1 -1/2, MS2 +1/2), F = 1 (+1/2, +1/2), W 2,0; Ps M1 1, G1 g_e, p-Ps (-1/2, +1/2), o-Ps (+1/2, +1/2), W 4,0; DX = W / 5;
+  C 137, Gamma 1e-3, kappa domyslne.  Okres n = 3: wodor 170 j.a. (Gamma T 0,17), Ps 339 (0,34).  TEND 1,5e5 (wodor ~880 obiegow, Ps ~440).
+  Przewidywanie skali spinu (~1/n^2 z 880): spin_k(n 3) = spin_k(880 O n 1) / 9: F=0 1,4789e-6, F=1 1,4879e-6, o-Ps 2,2233e-6, p-Ps 0.
+BIEGI (jeden proces = jeden bieg, xargs -P 3, ulimit -v 2500000, LC_ALL=C; nazwy i parametry jak 880):
+  O : kolowe, N0 3,02; 4 kanaly (4).    U : kolowe, N0 2,98; 4 kanaly (4).
+  C : kontrola kompilacji -- 880 O_P2_pPs (TEND 1e5) powtorzony, cmp z archiwum 880 (1).    Razem 9.
+DEFINICJE: dokladnie jak 880 (funkcja summ z ana880.py skopiowana bez zmian): J_phi, LOCK_phi (TRZYMA, dryf < 0,002,
+  |J_phi,k - n| < 0,005), czas wychwytu, spin_k.
+PYTANIA
+ H1056c  C bajt w bajt = archiwum 880.  Przewidywanie: TAK.
+ H1056o (GLOWNA)  O: LOCK_phi 4/4 (wodor F=0, F=1, p-Ps, o-Ps osobno).  Przewidywanie: TAK.
+ H1056u  U: LOCK_phi 4/4.  Przewidywanie: TAK.
+ H1056j  jedna blokada: |J_phi,k(O) - J_phi,k(U)| < 1e-4 w kazdym kanale (4/4).  Przewidywanie: TAK (niepewne dla Ps, Gamma T 0,34).
+ H1056s  skala spinu: |spin_k / przewidywanie - 1| < 2 % w O dla F=0, F=1, o-Ps (3); p-Ps |spin_k| < 1e-9.  Przewidywanie: TAK.
+ H1056w  wychwyt O i U w <= TEND / 4 = 37 500 (zasada: bieg >= 4 x wychwytu), 8/8.  Przewidywanie: niepewne.
+DECYZJA
+  H1056o, u TAK (z c TAK) -> wiersz "poziomy" tabeli L0 dostaje n = 3 w 4 kanalach przy C 137 (poprawka 1055 cofnieta w tej czesci).
+  H1056o lub u NIE -> wiersz zostaje "n = 3 tylko bez spinu"; raport, ktory kanal / kierunek.  H1056w NIE przy LOCK -> zapisac jako
+  wychwyt bliski konca biegu (bez przedluzania w tym audycie).  H1056c NIE -> wyniki niewazne.
+RAPORT  per bieg jak 880; J_phi - 3 wobec -a (Gamma T)^2 / n z 872; E_k (j.a.) i linia 3 -> 2 z E_k(n 3) i E_k(n 2, 880 O) w MHz, nm, eV
+  wobec Bohra (bez porownania z pomiarem w tym audycie: model bez Lamba i struktury subtelnej; to kontrola).
+LIMITS  Plaszczyzna, MODE 0, spin tylko jako faza, bez reakcji promienistej; jedno W; tylko orbity kolowe.
+UJAWNIENIE  runs/jobs1056.py, runs/all.sh, ana1056.py pisane po tym preregu.
+
+UZUPELNIENIE 1 (2026-12-13 12:17:59 CET, po biegach; reguly wyzej bez zmian).
+CZASY.  runs/jobs1056.py, runs/all.sh 11:31 (po preregu), build 11:31:21, biegi 11:31-12:17:37 (9, 0 FAIL, puste *.err, 0 OOM
+  w journalctl -k od 11:30); ana1056.py napisany po starcie, przed wynikami.  Biegi zarchiwizowane w runs/runs1056.tar.xz (rozpakowac do out/).
+ODSTEPSTWA (ujawnione).  ana1056.py v1 po wynikach poprawiony w dwoch miejscach raportu (werdykty bez zmian): (1) linia 3 -> 2 liczona
+  jako E(2) - E(3) (znak ujemny) -> E(3) - E(2); (2) lista werdyktow na koncu pomijala H1056u (wiersz H1056u byl wyzej, TAK).
+WERDYKTY (wodor F = 0, F = 1, p-Ps, o-Ps).
+ H1056c TAK: C_O_P2_pPs = 880 O_P2_pPs bajt w bajt.
+ H1056o (GLOWNA) TAK 4/4: O (N0 3,02) LOCK_phi -- J_phi 2,9998762 (F=0, F=1), 2,9995519 (p-Ps, o-Ps); dryf 2,9e-8 / 2,2e-5.
+ H1056u TAK 4/4: U (N0 2,98) J_phi 2,9998762 / 2,9995380; dryf 2,8e-8 / 2,1e-5.
+ H1056j TAK 4/4: |J_phi(O) - J_phi(U)| 3,7e-9 (wodor), 1,4e-5 (Ps; dryf Ps ~2e-5 -- jeszcze nie w pelni stacjonarne).
+ H1056s TAK: spin_k / (880 n 1 / 9) - 1 = +1e-4 (F=0, F=1), +3e-4 (o-Ps); p-Ps 0 dokladnie.
+ H1056w TAK 8/8: wychwyt wodor 15 806 / 15 932, Ps 25 400 / 27 171 (<= 37 500; TEND 1,5e5).
+RAPORT.  J_phi - 3: wodor -1,24e-4 (872 POST HOC -2,1e-4), Ps -4,5e-4 / -4,6e-4 (872: -3,8e-4); L_k / L0 0,993 / 1,007.
+  Linia 3 -> 2 (E_k n 3 z O, n 2 z 880 O; kontrola wobec Bohra, bez pomiaru): wodor F=0 456 638 733,4 MHz = 656,5200 nm = 1,888506 eV,
+  -7,675e-5 = -145,0 ueV od Bohra; F=1 456 638 719,1 MHz, -145,0 ueV; p-Ps 228 401 635,3 MHz = 1 312,5670 nm = 0,944593 eV, -2,609e-4 =
+  -246,5 ueV; o-Ps 228 399 849,3 MHz = 1 312,5773 nm = 0,944586 eV, -2,687e-4 = -253,9 ueV.  Odchylka glownie z J_phi - 3 (przesuniecie
+  pamieci ~(Gamma T)^2), nie fizyka.
+POST HOC.  Brak.
+DECYZJA (wg preregu).  H1056o, u TAK -> wiersz "poziomy" tabeli L0: n = 1, 2, 3 w 4 kanalach przy C 137, od gory i od dolu (poprawka 1055
+  w tej czesci cofnieta); zastrzezenie: przesuniecie J_phi - 3 do -4,6e-4 w Ps i resztkowy dryf Ps 2e-5.

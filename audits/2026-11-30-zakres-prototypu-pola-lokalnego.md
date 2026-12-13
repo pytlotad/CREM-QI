@@ -39,7 +39,7 @@ Dla przejść dodatkowo:
 
 | obszar | stan | audyty |
 |---|---|---|
-| poziomy | blokady na fazie całkowitej J_φ = J − s są dynamicznie przyciągające: n = 1, 2 od góry i od dołu, ten sam stan, 4 kanały, C = 137 (880: 16/16, J_φ − n ≤ 1,3·10⁻⁵); n = 3 tylko bez spinu (872, wodór i Ps, odchyłka do 3,4·10⁻⁴ / 2,3·10⁻³, niepełna stacjonarność) — poprawka 1055 | 872, 879, 880, 1055 |
+| poziomy | blokady na fazie całkowitej J_φ = J − s są dynamicznie przyciągające: n = 1, 2, 3 od góry i od dołu, ten sam stan, 4 kanały, C = 137 (880: n = 1, 2 16/16, J_φ − n ≤ 1,3·10⁻⁵; 1056: n = 3 8/8, J_φ − 3 = −1,24·10⁻⁴ wodór, −4,6·10⁻⁴ Ps, dryf Ps 2·10⁻⁵) — poprawka 1055 domknięta w 1056 | 872, 879, 880, 1055, 1056 |
 | ciemność | stan zablokowany prawie nie promieniuje: R = (ΓT/π)², a przy reakcji od \|ψ\|² pole nie dopłaca | 876, 877 |
 | przejście 2 → 1 | kończy się blokadą n = 1: \|J_k − 1\| ≤ 1,0·10⁻⁶, do 2,6·10⁻⁶ od blokady statycznej 885; foton = \|ΔE\| do 7·10⁻⁷; dług pola ≤ 2,3·10⁻⁷; linia z poziomów = linia z fotonu do 7·10⁻⁷ (1 563 MHz w wodorze); stały opór −7·10⁻⁶ (wodór) / −4·10⁻⁶ (Ps) nie gaśnie (H888s NIE) — doprecyzowanie 1055 | 882–888, 1055 |
 | energia poziomu | E = Bohr(J_φ + s), gdzie s to precesja Thomasa–BMT w obiegu (wzór do 4·10⁻⁵, ~1/c², ~1/L²); linia = Bohr + spin + J_φ (reszta ≤ 10⁻⁹ Ha w wodorze; Ps 4,9 / 5,6·10⁻⁹ Ha, p-Ps / o-Ps, bo blokada Ps n = 1 ma resztę 2,5·10⁻⁹ Ha nieznanego pochodzenia — poprawka 1055) | 889, 890, 1055 |
@@ -66,7 +66,7 @@ Tor L7 jest równoległy (patrz decyzja (b)).
 
 | etap | co dodaje | bramka |
 |---|---|---|
-| **L0** rdzeń (zamknięty) | blokady J, ciemność, przejście z bilansem, rozkład poziomów, MODE 1 kołowe | spełnione w 872–891 (tabela w punkcie 1; sprawdzone w 1055: analizy odtworzone bajt w bajt, trzy wiersze z poprawionym zasięgiem); odniesienie dla dalszych etapów |
+| **L0** rdzeń (zamknięty) | blokady J, ciemność, przejście z bilansem, rozkład poziomów, MODE 1 kołowe | spełnione w 872–891 (tabela w punkcie 1; sprawdzone w 1055: analizy odtworzone bajt w bajt, trzy wiersze z poprawionym zasięgiem; n = 3 w 4 kanałach domknięte w 1056); odniesienie dla dalszych etapów |
 | **L1** kwantowanie L w płaszczyźnie | druga faza zegara, kątowa (apsydalna), tak by pole blokowało dwa działania, J_r i L (warunek EBK dla dwóch działań, w tym kandydat Langera L = l + ½); bez spinu, potem 4 kanały | (i) z mimośrodów startowych e ∈ [0; 0,9] blokady w dyskretnych L: rozrzut L_k < 1 % odstępu w ≥ 90 % biegów; (ii) dyskretne wartości to l + ½ (Langer) albo l + 1, zapisane w preregu jako alternatywy; (iii) stan o najmniejszym L przy n = 1 bez spadku na centrum przez ≥ 4 × czas wychwytu (ryzyko 872–874); (iv) energia = Bohr(n) niezależnie od L przy κ → 0 (MODE 0) |
 | **L2** quasi-3D | płaszczyzna orbity ⊥ L w 3D; pole w płaszczyźnie orbity, która obraca się z L; spin jako wektor (BMT w 3D) | (i) bez spinu płaszczyzna stała do 10⁻⁶ rad na obieg; (ii) ze spinem precesja płaszczyzny i spinu zgodna z BMT (wzór analityczny, 1 %); (iii) wynik L1 bez zmian |
 | **L3** relatywistyka dla stanów (n, L) | MODE 1 dla stanów z L1; precesja apsyd jako obserwabla | wodór bez spinu: energia (κ → 0) = Sommerfeld dla kwantowanych (n, L) do 1 %; tempo precesji apsyd = Sommerfeld (znak, 1 %); Ps tylko raport (dwa ciała, Breit) |

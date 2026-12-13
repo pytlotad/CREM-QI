@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Poziom n = 3 też się trzyma (audyt 1056)
+
+Poprzedni audyt wykazał, że poziom n = 3 prototypu sprawdzono dotąd tylko bez spinu. Teraz zrobiliśmy to w pełnym ustawieniu
+odniesienia: osiem symulacji orbity n = 3, startujących trochę powyżej i trochę poniżej poziomu, dla wodoru F = 0 i F = 1 oraz
+para- i ortopozytonium. Wszystkie osiem zostało złapanych przez poziom i na nim zostało. Z góry i z dołu trafiały w to samo
+miejsce (w wodorze identycznie do miliardowych części). Mały wkład spinu zmalał względem n = 1 dokładnie dziewięć razy, jak
+przewidywał wzór. Kontrolny bieg z wcześniejszego audytu dał wynik znak w znak taki sam. Poziom leży trochę poniżej 3
+(o 0,0001 w wodorze i 0,0005 w pozytonium) przez skończoną pamięć pola. Kod się nie zmienił.
+
 #### Czy fundament prototypu pola lokalnego naprawdę stoi? (audyt 1055)
 
 Prototyp, w którym atom prowadzi własne pole, opiera się na pierwszym, „zamkniętym” etapie L0 (audyty 871–891). W tym etapie

@@ -1,0 +1,52 @@
+=== wszystkie biegi 1056 ===
+  C_O_P2_pPs Ps p-Ps  n 2 e 0.00 N0 2.02 obiegi    992 L0 2.0200 L_k/L0 0.9901 rmin 7.9998  J 2.000012 spin +0.000e+00 J_phi 2.000012 dryf 0.0e+00 LOCK_phi T  t_wych 8095  TRZYMA
+  O_H3_F0   H  F0    n 3 e 0.00 N0 3.02 obiegi    881 L0 3.0200 L_k/L0 0.9933 rmin 9.0040  J 2.999878 spin +1.479e-06 J_phi 2.999876 dryf 2.9e-08 LOCK_phi T  t_wych 15806  TRZYMA
+  O_H3_F1   H  F1    n 3 e 0.00 N0 3.02 obiegi    881 L0 3.0200 L_k/L0 0.9933 rmin 9.0040  J 2.999878 spin +1.488e-06 J_phi 2.999876 dryf 2.9e-08 LOCK_phi T  t_wych 15806  TRZYMA
+  O_P3_oPs  Ps o-Ps  n 3 e 0.00 N0 3.02 obiegi    440 L0 3.0200 L_k/L0 0.9932 rmin 17.9940  J 2.999554 spin +2.224e-06 J_phi 2.999552 dryf 2.2e-05 LOCK_phi T  t_wych 25400  TRZYMA
+  O_P3_pPs  Ps p-Ps  n 3 e 0.00 N0 3.02 obiegi    440 L0 3.0200 L_k/L0 0.9932 rmin 17.9940  J 2.999552 spin +0.000e+00 J_phi 2.999552 dryf 2.2e-05 LOCK_phi T  t_wych 25400  TRZYMA
+  U_H3_F0   H  F0    n 3 e 0.00 N0 2.98 obiegi    884 L0 2.9800 L_k/L0 1.0067 rmin 8.8852  J 2.999878 spin +1.479e-06 J_phi 2.999876 dryf 2.8e-08 LOCK_phi T  t_wych 15932  TRZYMA
+  U_H3_F1   H  F1    n 3 e 0.00 N0 2.98 obiegi    884 L0 2.9800 L_k/L0 1.0067 rmin 8.8852  J 2.999878 spin +1.488e-06 J_phi 2.999876 dryf 2.8e-08 LOCK_phi T  t_wych 15932  TRZYMA
+  U_P3_oPs  Ps o-Ps  n 3 e 0.00 N0 2.98 obiegi    442 L0 2.9800 L_k/L0 1.0066 rmin 17.7608  J 2.999540 spin +2.224e-06 J_phi 2.999538 dryf 2.1e-05 LOCK_phi T  t_wych 27171  TRZYMA
+  U_P3_pPs  Ps p-Ps  n 3 e 0.00 N0 2.98 obiegi    442 L0 2.9800 L_k/L0 1.0066 rmin 17.7608  J 2.999538 spin +0.000e+00 J_phi 2.999538 dryf 2.1e-05 LOCK_phi T  t_wych 27171  TRZYMA
+H1056c (kontrola = 880 O_P2_pPs bajt w bajt): TAK
+H1056o (O: LOCK_phi 4/4 -- F0 T, F1 T, p-Ps T, o-Ps T): TAK
+H1056u (U: LOCK_phi 4/4 -- F0 T, F1 T, p-Ps T, o-Ps T): TAK
+  F0   : J_phi O 2.9998762 U 2.9998762 |d| 3.7e-09 T;  E_k O -0.0555298432 U -0.0555298433
+  F1   : J_phi O 2.9998762 U 2.9998762 |d| 3.6e-09 T;  E_k O -0.0555298429 U -0.0555298429
+  p-Ps : J_phi O 2.9995519 U 2.9995380 |d| 1.4e-05 T;  E_k O -0.0277860796 U -0.0277863348
+  o-Ps : J_phi O 2.9995519 U 2.9995380 |d| 1.4e-05 T;  E_k O -0.0277860384 U -0.0277862937
+H1056j (jedna blokada, |dJ_phi| < 1e-4, 4/4): TAK
+  O F0: spin_k +1.4790e-06 wobec 1.4789e-06 (880 n 1 / 9): +0.0001 T
+  O F1: spin_k +1.4880e-06 wobec 1.4879e-06 (880 n 1 / 9): +0.0001 T
+  O p-Ps: |spin_k| 0.0e+00 < 1e-9 T
+  O o-Ps: spin_k +2.2241e-06 wobec 2.2233e-06 (880 n 1 / 9): +0.0003 T
+H1056s (skala spinu ~1/n^2): TAK
+  O_H3_F0: t_wych 15806 (TEND 149925) T
+  O_H3_F1: t_wych 15806 (TEND 149925) T
+  O_P3_oPs: t_wych 25400 (TEND 149952) T
+  O_P3_pPs: t_wych 25400 (TEND 149952) T
+  U_H3_F0: t_wych 15932 (TEND 149971) T
+  U_H3_F1: t_wych 15932 (TEND 149971) T
+  U_P3_oPs: t_wych 27171 (TEND 149868) T
+  U_P3_pPs: t_wych 27171 (TEND 149867) T
+H1056w (wychwyt <= TEND / 4 = 37 500, 8/8): TAK
+=== RAPORT ===
+  O F0   : J_phi - 3 -1.238e-04 (872: -a (Gamma T)^2 / n = -2.11e-04), L_k/L0 0.9933, obiegi 881
+  U F0   : J_phi - 3 -1.238e-04 (872: -a (Gamma T)^2 / n = -2.11e-04), L_k/L0 1.0067, obiegi 884
+  O F1   : J_phi - 3 -1.238e-04 (872: -a (Gamma T)^2 / n = -2.11e-04), L_k/L0 0.9933, obiegi 881
+  U F1   : J_phi - 3 -1.238e-04 (872: -a (Gamma T)^2 / n = -2.11e-04), L_k/L0 1.0067, obiegi 884
+  O p-Ps : J_phi - 3 -4.481e-04 (872: -a (Gamma T)^2 / n = -3.84e-04), L_k/L0 0.9932, obiegi 440
+  U p-Ps : J_phi - 3 -4.620e-04 (872: -a (Gamma T)^2 / n = -3.84e-04), L_k/L0 1.0066, obiegi 442
+  O o-Ps : J_phi - 3 -4.481e-04 (872: -a (Gamma T)^2 / n = -3.84e-04), L_k/L0 0.9932, obiegi 440
+  U o-Ps : J_phi - 3 -4.620e-04 (872: -a (Gamma T)^2 / n = -3.84e-04), L_k/L0 1.0066, obiegi 442
+  linia 3 -> 2 F0   : 456,638,733.4 MHz = 656.5200 nm = 1.888506 eV; Bohr 456,673,782.2 MHz; model - Bohr -35,048.8 MHz (-7.675e-05) = -145.0 ueV
+  linia 3 -> 2 F1   : 456,638,719.1 MHz = 656.5200 nm = 1.888506 eV; Bohr 456,673,782.2 MHz; model - Bohr -35,063.0 MHz (-7.678e-05) = -145.0 ueV
+  linia 3 -> 2 p-Ps : 228,401,635.3 MHz = 1312.5670 nm = 0.944593 eV; Bohr 228,461,247.2 MHz; model - Bohr -59,612.0 MHz (-2.609e-04) = -246.5 ueV
+  linia 3 -> 2 o-Ps : 228,399,849.3 MHz = 1312.5773 nm = 0.944586 eV; Bohr 228,461,247.2 MHz; model - Bohr -61,397.9 MHz (-2.687e-04) = -253.9 ueV
+=== WERDYKTY ===
+H1056c: TAK
+H1056o: TAK
+H1056u: TAK
+H1056j: TAK
+H1056s: TAK
+H1056w: TAK

@@ -1,0 +1,9 @@
+AUDYT 1044 -- PROVENANCE (EKRANOWANIE PROTONU g_p(H)/g_p I mu_e(H)/mu_p(H) NA SCIEZCE MECHANICZNEJ; F = 0 / F = 1; 1037 I BEZ)
+Drzewo d00cdb9a.  Pomiary: mu_e(H)/mu_p(H) = -658,210 7058(66) (Winkler, Kleppner, Myint, Walther, PRA 5, 83 (1972); CODATA 2022
+  D41 MIT-72); a_e = 1,159 652 180 59(13)e-3 (Fan i in. 2023, D1); mu_p/mu_N = 2,792 847 344 62(82) (Schneider i in., Science 358,
+  1081 (2017), D40); m_p/m_e = 1836,152 673 426(32) (CODATA 2022).  Zrodlo liczb: Mohr, Newell, Taylor, Tiesinga, CODATA 2022,
+  arXiv:2409.03787v1 (Tabela XXV, Tabela XXIV, rown. (196)-(197), (210)), wyciag pdftotext pliku pobranego 2026-12-13.
+Prereg prereg1044.txt (2026-12-13 07:57; UZUPELNIENIE 1 08:00).
+p1044.cpp (= ../section-1042/p1042.cpp + tempo spinu protonu): g++ -O2 -std=c++20 $(root-config --cflags) -I<repo> p1044.cpp
+  $(root-config --libs); LC_ALL=C, ulimit -v 4000000.  ./p1044 kolo 4000, langer 16000, langer 64000 (POST HOC)
+  -> out/p1044_<tryb>_<N>_new.txt; CREM_NO_EXT_HIDDEN=1 ./p1044 langer 16000 -> out/p1044_langer_16000_off.txt (stderr *.err).

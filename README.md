@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Proton w atomie wodoru też „czuje” mniejsze pole, zgodnie z pomiarem (audyt 1044)
+
+W polu magnetycznym elektron w atomie zaczyna dodatkowo krążyć i ten prąd osłabia pole w miejscu protonu (ekranowanie).
+Policzyliśmy to wprost na orbicie z silnika: moment protonu w atomie wychodzi mniejszy o 17,73 części na milion, w obu
+stanach spinu (F = 0 i F = 1). Najdokładniej zmierzono stosunek momentów elektronu i protonu w atomie wodoru (Winkler
+i współpracownicy, MIT 1972). Wobec stosunku dla swobodnych cząstek, znanego z innych pomiarów, jest on większy o
+0,0272 ± 0,0100 części na milion. Model daje 0,025, zgodnie z pomiarem. To jest ta część rozszczepienia poziomów wodoru
+w polu (formuła Breita–Rabiego), która zależy od pola. Część niezależna od pola (rozszczepienie nadsubtelne 1S) wynika
+z efektu kontaktowego i tą drogą nie da się jej policzyć.
+
 #### Test czynnika g poprawiony (audyt 1043)
 
 Usunęliśmy błąd znaleziony w audycie 1042. Automatyczny test uśredniał wynik po 4000 ustawieniach orbity w taki sposób, że

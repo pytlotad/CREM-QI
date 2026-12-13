@@ -1,0 +1,52 @@
+AUDYT 1044 -- ZEEMAN WODORU 1s (CZESC ZALEZNA OD POLA W FORMULE BREITA-RABIEGO): EKRANOWANIE PROTONU g_p(H)/g_p NA SCIEZCE
+MECHANICZNEJ SILNIKA I STOSUNEK mu_e(H)/mu_p(H) WOBEC POMIARU MIT-72; F = 0 I F = 1 OSOBNO.  SONDA, BEZ BIEGOW, KOD BEZ ZMIAN.
+PREREG 2026-12-13 07:57 (przed kodem sondy).  Polecenie autora: "Zrobmy 2" (kandydat 2 z 1043: Breit-Rabi wodoru 1S w polu).
+JUZ PRZED PREREGIEM.  Breit-Rabi 1S ma trzy parametry: Delta E_hfs (kontakt, ciezar przy B = 0 -- sciezka mechaniczna go nie
+  daje: klasyczny dipol usredniony po orbicie s), g_e(H) (1041-1043: delta_e = -17,7075e-6 przy L = hbar/2, -17,7067e-6 przy
+  L = hbar, F = 0 = F = 1) i g_p(H) (nie liczone).  Pomiar zaleznej od pola czesci: mu_e(H)/mu_p(H) = -658,210 7058(66)
+  [1,0e-8] (Winkler, Myint, Kleppner, Walther, PRA 5, 83 (1972); CODATA 2022 dana D41, MIT-72).  Wolny stosunek z pomiarow:
+  mu_e/mu_p = -(1 + a_e)(m_p/m_e)/(mu_p/mu_N), a_e = 1,159 652 180 59(13)e-3 (Fan i in. 2023, D1), mu_p/mu_N =
+  2,792 847 344 62(82) (Schneider i in., Science 358, 1081 (2017), D40), m_p/m_e = 1836,152 673 426(32) (CODATA 2022, wartosc
+  zalecana -- zdominowana przez pulapki Penninga; niepewnosc pomijalna) -> -658,210 687 891.  Zmierzone
+  delta_e - delta_p = [mu_e(H)/mu_p(H)]/[mu_e/mu_p] - 1 = +0,0272(100)e-6.  (Teoria CODATA, tylko dla orientacji, nie
+  odniesienie: g_e(H)/g_e = 1 - 17,7054e-6, g_p(H)/g_p = 1 - 17,7354e-6, roznica +0,0300e-6.)  Oczekiwanie klasyczne przed
+  rachunkiem: ekranowanie Lamba z pradu Larmora orbity, alfa^2/3 <1/r> a0 = 17,750e-6 (<1/r> = 1/a dla kazdej orbity Keplera).
+RACHUNEK.  p1044.cpp = ../section-1042/p1042.cpp z dodanym tempem spinu protonu: Omega_p,z = -(q_p/m_p) thomasBmtEffectiveField(
+  v_p, localRelativisticFields(s,{s}).at_p, g_p).z, srednia po 2T, R_p = [<Omega_p,z>(+B) - <Omega_p,z>(-B)]/(2 Omega_p,free),
+  delta_p = R_p - 1; delta_e jak w 1042; trzy ramki; B0 = 1 T; start adiabatyczny.  Kanaly F = 1 (spiny e, p wzdluz +z, rownolegle),
+  F = 0 (e +z, p -z).  Biegi: kolo N = 4000; langer N = 16000; langer N = 16000 z CREM_NO_EXT_HIDDEN=1.
+PYTANIA.
+  H1044c (kontrola): delta_e z p1044 = wartosci 1042 (kolo -17,7067, langer -17,7075) do 0,0001e-6 w obu kanalach.
+  H1044p: langer, nowy: |delta_p - (-17,750e-6)| < 0,05e-6 w F = 0 i F = 1 -> TAK (ekranowanie Lamba klasycznie).
+  H1044m (GLOWNA): langer, nowy: |(1 + delta_e)/(1 + delta_p) - 1 - 0,0272e-6| < 0,020e-6 (2 sigma pomiaru) w F = 0 i w F = 1
+    -> TAK; inaczej NIE (podac wartosc i odchylenie w sigma).
+  H1044f: |delta_p(F = 1) - delta_p(F = 0)| < 0,005e-6 (langer).
+  H1044n: |delta_p nowy - wylaczony| < 0,005e-6 (langer, oba kanaly).
+DECYZJA.  Wpis do Model.md (dopisek przy 1041-1042, wiersz tabeli porownan z pomiarem), tabela audytow, paragraf, lista, README,
+  Artykul, log.  Kod bez zmian.
+LIMITS.  Suma chwilowa, momenty zamrozone, spiny wzdluz z (jak 1041/1042); Delta E_hfs 1S poza sciezka mechaniczna (Breit-Rabi
+  w calosci nie liczony); m_p/m_e z wyrownania CODATA (nie pojedynczy pomiar); p-Ps / o-Ps nie dotyczy (omega_L = 0).
+UJAWNIENIE.  Drzewo d00cdb9a.  Liczby D1, D40, D41, m_p/m_e i Tabela XXIV z tekstu CODATA 2022 (Mohr, Newell, Taylor, Tiesinga, arXiv:2409.03787v1 -- plik
+  pobrany 2026-12-13, wyciag pdftotext); Schneider 2017 potwierdzony wyszukiwaniem.
+
+UZUPELNIENIE 1 (2026-12-13 08:00, po biegach sondy; mtime pliku zostawiony na chwili preregu).
+CZASY.  Kompilacja i trzy biegi 07:58:28-07:58:47; POST HOC langer N = 64000 07:59.  stderr puste.
+ODSTEPSTWA.  Brak w rachunku.  Godzina naglowka uzupelnienia wpisana najpierw z wyprzedzeniem (08:01), poprawiona przed commitem.
+WERDYKTY (wg litery; langer N = 16000, nowy, chyba ze zaznaczono).
+  H1044c TAK: delta_e kolo -17,7067e-6, langer -17,7075e-6 w obu kanalach (= 1042).
+  H1044p TAK: delta_p F = 1 -17,7323e-6, F = 0 -17,7328e-6; |roznica od -17,750e-6| = 0,018e-6 < 0,05e-6.
+    Ramki (F = 1): n = x -17,7409, n = y -8,8539, n = z -26,6020; kolo L = hbar: -17,7302 (n = x, y -13,30, n = z -26,59).
+  H1044m TAK: (1 + delta_e)/(1 + delta_p) - 1 = +0,02482e-6 (F = 1), +0,02527e-6 (F = 0) wobec zmierzonego +0,0272(100)e-6:
+    -0,24 sigma / -0,19 sigma (< 2 sigma).  Kolo: +0,02346e-6.
+  H1044f TAK: |F = 1 - F = 0| = 0,0005e-6 < 0,005e-6.
+  H1044n TAK: nowy - wylaczony: F = 1 +0,0029e-6, F = 0 +0,0011e-6 (wylaczony -17,7352 / -17,7339; stosunek +0,02873 / +0,02741)
+    < 0,005e-6.
+RAPORT.  Linia spinowa protonu przy 1 T: swobodny 42,577478 MHz (7,0411 m; 0,176086 microeV); ekranowanie w H 1s -754,997 Hz
+  (-3,1224e-6 microeV).  Linia elektronu jak 1042.  Teoria CODATA (orientacyjnie) g_p(H)/g_p - 1 = -17,7354e-6: silnik -17,7323
+  (wylaczony 1037 -17,7352).  p-Ps / o-Ps nie dotyczy.
+POST HOC.  Langer N = 64000: delta_p -17,7326 (F = 1) / -17,7323 (F = 0), stosunek +0,02519 / +0,02485 -- kanaly zamienione
+  wobec N = 16000: roznica F i czesc roznicy nowy - wylaczony (~0,0005e-6) to szum numeryczny calkowania.
+DECYZJA.  Czesc Breita-Rabiego zalezna od pola (g_e(H), g_p(H), ich stosunek) na sciezce mechanicznej zgodna z pomiarem MIT-72
+  w obu kanalach.  Kod bez zmian.  Delta E_hfs 1S (kontakt) poza sciezka mechaniczna -- bez zmian w tym audycie.
+  Kolejnosc autorow MIT-72 w JUZ PRZED PREREGIEM ("Winkler, Myint, Kleppner, Walther") bledna; wlasciwa: P. F. Winkler,
+  D. Kleppner, T. Myint, F. G. Walther (sprawdzona wyszukiwaniem przed commitem); liczby bez zmian.

@@ -1,0 +1,53 @@
+AUDYT 1050 -- WIERZCHOLEK ANIHILACJI W RZEDZIE WIODACYM Z REGULY GEOMETRYCZNEJ ZAMIAST LICZBY QED sigma v = 4 pi r_e^2 c.
+ZMIANA KODU BEZ ZMIANY BITOW (przeformulowanie importu #11 pkt 1); bez biegow regresji.
+PREREG 2026-12-13 10:35 (przed zmiana kodu i rachunkiem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1049); decyzja autora
+  (pytanie przed preregiem): "Geometria r_e" -- para anihiluje, gdy srodki zblizaja sie na sume klasycznych promieni
+  r_1 + r_2 = 2 r_e, strumien z predkoscia c, tylko singlet; zakres tylko rzad wiodacy (2 gamma), eps_OP i poprawki alfa/pi
+  zostaja importem.
+JUZ PRZED PREREGIEM.
+  Kod: pairAnnihilationRadius() (pair_configuration.hpp, 681) = k|q1 q2|/(m c^2) tylko dla pary czastka-antyczastka (rowne masy,
+    przeciwne ladunki), 0 dla innych; tempo 4.0*pi*R*R*c w crem_collapse.hpp (annihilationRateCoefficient, 342/681) i
+    secular_spin_orbit.hpp (gammaPara, 681).  Tozsamosc 4 pi r_e^2 c = pi (2 r_e)^2 c; w arytmetyce double czynniki 2 i 4 sa
+    dokladne, wiec oczekiwana identycznosc bitowa.
+  Silnik tau p-Ps 125,161 ps wobec 125,1423494(27) ps (Al-Ramadhan, Gidley, PRL 72, 1632 (1994); ana1046: +0,70 sigma).
+ZMIANA.  pair_configuration.hpp: pairContactDistance() = r_1 + r_2 = 2 pairAnnihilationRadius() (0 dla par bez anihilacji),
+  geometricAnnihilationRateCoefficient() = pi d^2 c; oba miejsca tempa wolaja te funkcje.  Komentarze: regula, jej dwa postulaty
+  (odleglosc kontaktu = suma promieni klasycznych, strumien c) i warunek pary czastka-antyczastka (nie wyprowadzony).
+RACHUNEK.  (b) chk1050.cpp na naglowkach silnika: stara formula 4.0*pi*R*R*c i nowa funkcja dla par e+e-, mu+mu-, p pbar, e-p
+  (applyPair) oraz 10^6 losowych R w [1e-18, 1e-12] m -- porownanie bitowe; budowa p585 i programu glownego z nowym kodem.
+  (t) ana1050.py (mpmath): Gamma_LO = pi (2 r_e)^2 c |psi_1S(0)|^2 (|psi(0)|^2 = 1/(pi (2 a_0)^3), masa zredukowana m/2) wobec
+  alfa^5 m c^2 / (2 hbar); usrednienie spinowe (1/4) pi (2 r_e)^2 c = pi r_e^2 c.
+PYTANIA.
+  H1050b (GLOWNA): nowe funkcje = stara formula bit w bit we wszystkich przypadkach (b); budowy bez bledow.
+  H1050t: Gamma_LO z reguly / (alfa^5 m c^2 / 2 hbar) - 1 < 1e-25 (mpmath, 40 cyfr).
+  H1050s: srednia po spinach = pi r_e^2 c (granica niskoenergetyczna sigma v anihilacji swobodnej, jak w beam_lab_plots.hpp).
+  H1050m: tau p-Ps silnika bez zmian (bity) -> z wobec Al-Ramadhana i Gidleya +0,70 < 2 -> TAK.
+DECYZJA.  Model.md: zasada IV i import #11 pkt 1 -- liczba sigma v zastapiona regula geometryczna z dwoma postulatami i warunkiem
+  pary; tabela audytow, paragraf, lista; README; Artykul; log.  Bez regresji i walidacji (bity bez zmian, sprawdzone w (b)).
+LIMITS.  To przeformulowanie, nie wyprowadzenie: odleglosc 2 r_e i strumien c sa postulatami (trajektoria 1S nie schodzi ponizej
+  ~0,13 a; predkosc wzgledna ~alfa c, nie c); warunek pary czastka-antyczastka zostaje (wodor F = 0 / F = 1: brak anihilacji jak
+  dotad, pairContactDistance = 0).  p-Ps / o-Ps: ta sama regula; o-Ps przez eps_OP (import).  Kanaly H bez zmian.
+UJAWNIENIE.  Drzewo cf0482b5.  Postac reguly wybrana przez autora sposrod trzech zaproponowanych.
+UZUPELNIENIE 1 (2026-12-13 10:39, po zmianie kodu i rachunku).
+CZASY.  Prereg 10:35; zmiana kodu, chk1050 i budowy 10:36-10:38; ana1050.py 10:39.
+ODSTEPSTWA.  (1) Pierwsza wersja ana1050.py brala sigma pomiaru p-Ps zaokraglone do 0,0270 ps (z +0,69); poprawiona przed
+  uzupelnieniem na sigma z tempa 7990,9(1,7) us^-1 jak ana1046 (0,0266 ps, z +0,70) -- ta sama wartosc co w preregu.
+  (2) Budowy: crem_interactions i crem_interactions_validation (make) oraz p585 w kopii drzewa roboczego (git ls-files modules,
+  Makefile, crem_interactions.cpp, tools) w scratchpadzie; jedyne ostrzezenie (crem_collapse.hpp:9042, eigenDeltaE) jest
+  sprzed zmiany.  Walidacji nie uruchamiano (bity bez zmian; hook prywatnosci jak 1043).
+WERDYKTY (wg preregu).
+  H1050b TAK: e+e-, mu+mu-, p pbar, e-p (0) -- stara formula i nowa funkcja bit w bit, takze z mnozeniem przez gestosc i czynnik
+    QED (drugie miejsce); 10^6 losowych R: 0 roznic bitowych; budowy bez bledow.
+  H1050t TAK: Gamma_LO = pi (2 r_e)^2 c / (pi (2 a_0)^3) = alfa^5 m c^2 / (2 hbar) = 8,032502916789e9 s^-1 (wzgl. 0 przy 40
+    cyfrach); tau_LO 124,494197 ps.
+  H1050s TAK: (1/4) pi (2 r_e)^2 c = pi r_e^2 c.
+  H1050m TAK: tau p-Ps silnika 125,161 ps bez zmian, wobec 125,1423494(266) ps: +0,70 sigma.
+RAPORT.  Import #11 pkt 1 nie jest juz liczba, tylko regula: sigma v = pi (r_1 + r_2)^2 c dla singletu pary czastka-antyczastka.
+  Liczba importow sie nie zmniejsza: liczbe 4 pi zastapily dwa postulaty (kontakt na sumie promieni klasycznych, strumien c)
+  i warunek pary, ktory i tak juz byl (681).  Zysk: jedna regula obejmuje kazda pare czastka-antyczastka (mu+mu-: d = 2,7257e-17 m,
+  tau_LO p-stanu 1S 0,602095 ps -- raport, brak pomiaru) i daje srednia po spinach pi r_e^2 c bez nowej liczby.  p-Ps / o-Ps:
+  oba tempa przez te sama regule (o-Ps x eps_OP, import), bity bez zmian; wodor F = 0 / F = 1: d = 0, brak anihilacji jak dotad.
+  Linia 2 gamma p-Ps: 511 keV na foton (m c^2 = 0,51099895 MeV = 2,4263 pm = 1,2356e20 Hz) -- bez zmian.
+POST HOC.  Brak.
+DECYZJA.  Model.md (zasada IV, import #11 pkt 1, tabela audytow, paragraf, lista), README, Artykul, log.  Kod: nowe funkcje w
+  pair_configuration.hpp, dwa wywolania; bity bez zmian.

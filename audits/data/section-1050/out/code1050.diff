@@ -1,0 +1,53 @@
+diff --git a/modules/crem_collapse.hpp b/modules/crem_collapse.hpp
+index b165797b..008ed00b 100644
+--- a/modules/crem_collapse.hpp
++++ b/modules/crem_collapse.hpp
+@@ -4124,8 +4124,9 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
+     // which with |psi_1s(0)|^2 gives 124.5 ps; eps_OP the triplet's 3 gamma
+     // suppression (import).  The model supplies <n> and w.
+     // audit 681: the pair's own radius, 0 for a pair that does not annihilate
++    // audit 1050: the geometric rule pi (r_1 + r_2)^2 c, same bits
+     const double annihilationRateCoefficient=
+-        4.0*pi*pairAnnihilationRadius()*pairAnnihilationRadius()*c;
++        geometricAnnihilationRateCoefficient();
+     double annihilationSurvival=1.0, annihilationMeanAccumulated=0.0;
+     double annihilationRateHeld=-1.0, annihilationTimeHeld=0.0;
+     const auto integrateAnnihilationTo=[&](double time) {
+diff --git a/modules/pair_configuration.hpp b/modules/pair_configuration.hpp
+index d2c03c2f..867f516b 100644
+--- a/modules/pair_configuration.hpp
++++ b/modules/pair_configuration.hpp
+@@ -204,3 +204,18 @@ inline double pairAnnihilationRadius() {
+     return coulombConstant*std::abs(firstCharge)*std::abs(secondCharge)
+         /(firstMass*speedOfLight*speedOfLight);
+ }
++// GEOMETRIC ANNIHILATION RULE (audit 1050; author's choice, replaces the
++// number sigma v = 4 pi r_e^2 c of import #11 item 1 -- same bits).  A
++// particle-antiparticle pair in the singlet annihilates when the centres come
++// within the sum of the two classical radii, d = r_1 + r_2 (= 2 r_e for e+e-),
++// with the flux taken at c:  sigma v = pi d^2 c.  Two postulates (contact
++// distance, flux at c) and one condition (particle-antiparticle pair, d = 0
++// otherwise -- not derived).  4 pi R^2 c and pi (2R)^2 c differ only by
++// powers of two, so the double is bit-identical (chk1050).
++inline double pairContactDistance() {
++    return 2.0*pairAnnihilationRadius();
++}
++inline double geometricAnnihilationRateCoefficient() {
++    const double d=pairContactDistance();
++    return pi*d*d*speedOfLight;
++}
+diff --git a/modules/secular_spin_orbit.hpp b/modules/secular_spin_orbit.hpp
+index f6987422..da27944f 100644
+--- a/modules/secular_spin_orbit.hpp
++++ b/modules/secular_spin_orbit.hpp
+@@ -1385,8 +1385,8 @@ inline bool positroniumFieldRuleExternal(const Vec3& base1,const Vec3& base2,
+     if(sBand) {
+         const double density=quiggaRosnerContactDensity(semiMajorAxis,
+             orbitalAngularMomentum.norm());
+-        const double gammaPara=4.0*pi*pairAnnihilationRadius()   // audit 681
+-            *pairAnnihilationRadius()*c*density*paraRateQedFactor();
++        const double gammaPara=geometricAnnihilationRateCoefficient()  // 681, 1050
++            *density*paraRateQedFactor();
+         const double epsilon=4.0*(pi*pi-9.0)*fineStructureConstant/(9.0*pi)
+             *orthoRateQedFactor()/paraRateQedFactor();   // audit 575
+         kappa=0.25*gammaPara*(1.0-epsilon);

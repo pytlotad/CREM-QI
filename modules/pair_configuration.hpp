@@ -204,3 +204,18 @@ inline double pairAnnihilationRadius() {
     return coulombConstant*std::abs(firstCharge)*std::abs(secondCharge)
         /(firstMass*speedOfLight*speedOfLight);
 }
+// GEOMETRIC ANNIHILATION RULE (audit 1050; author's choice, replaces the
+// number sigma v = 4 pi r_e^2 c of import #11 item 1 -- same bits).  A
+// particle-antiparticle pair in the singlet annihilates when the centres come
+// within the sum of the two classical radii, d = r_1 + r_2 (= 2 r_e for e+e-),
+// with the flux taken at c:  sigma v = pi d^2 c.  Two postulates (contact
+// distance, flux at c) and one condition (particle-antiparticle pair, d = 0
+// otherwise -- not derived).  4 pi R^2 c and pi (2R)^2 c differ only by
+// powers of two, so the double is bit-identical (chk1050).
+inline double pairContactDistance() {
+    return 2.0*pairAnnihilationRadius();
+}
+inline double geometricAnnihilationRateCoefficient() {
+    const double d=pairContactDistance();
+    return pi*d*d*speedOfLight;
+}

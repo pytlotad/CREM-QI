@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Anihilacja jako zderzenie dwóch kulek (audyt 1050)
+
+Tempo, w jakim elektron i pozyton w parapozytonium znikają, zamieniając się w dwa fotony, model brał dotąd jako gotową liczbę
+z elektrodynamiki kwantowej: 4πr_e²c, gdzie r_e = 2,818 fm to klasyczny promień elektronu. Ta liczba ma prosty sens
+geometryczny: to pole tarczy o promieniu 2r_e, czyli przekrój dwóch kulek o promieniu r_e, które się stykają, pomnożone przez
+prędkość światła. Zgodnie z decyzją autora zapisaliśmy to jako regułę modelu: cząstka i antycząstka w stanie singletowym znikają,
+gdy ich środki zbliżą się na sumę klasycznych promieni, a strumień liczymy z prędkością światła. Wynik liczbowy jest identyczny
+co do ostatniego bitu, więc czas życia parapozytonium zostaje 125,161 ps (pomiar 125,142 ps, odchylenie 0,7 niepewności).
+Reguła działa od razu dla każdej pary cząstka–antycząstka, na przykład dla mionu i antymionu. Uczciwie: to nowe sformułowanie,
+a nie wyprowadzenie. Zamiast liczby 4π mamy dwa założenia: odległość kontaktu i prędkość c. Wodór (F = 0 i F = 1) dalej nie
+anihiluje, bo elektron i proton nie są parą cząstka–antycząstka. Fotony mają po 511 keV (2,4263 pm, 1,2356·10²⁰ Hz).
+
 #### Czasy życia stanów s i d wodoru (audyt 1049)
 
 Dotąd porównywaliśmy z pomiarami tylko stany p. Znaleźliśmy pomiar Goodmana i Donahue z 1966 roku, który podaje czasy życia

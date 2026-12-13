@@ -1,0 +1,10 @@
+AUDYT 1050 -- PROVENANCE (REGULA GEOMETRYCZNA ANIHILACJI; KOD ZMIENIONY, BITY BEZ ZMIAN)
+Drzewo bazowe cf0482b5.  Zmiana: modules/pair_configuration.hpp (pairContactDistance, geometricAnnihilationRateCoefficient),
+  modules/crem_collapse.hpp (annihilationRateCoefficient), modules/secular_spin_orbit.hpp (gammaPara) -> out/code1050.diff.
+chk1050.cpp (naglowki silnika, applyPair dla e+e-, mu+mu-, p pbar, e-p; 10^6 losowych R, mt19937_64 ziarno 1050):
+  g++ -O2 -std=c++20 -I../../../modules -I../../.. chk1050.cpp -> out/chk1050.txt.
+Budowy (kopia drzewa roboczego w scratchpadzie): make crem_interactions crem_interactions_validation; p585 jak 1048.
+ana1050.py (mpmath, 40 cyfr) -> out/ana1050.txt; sprawdza doslownie stale z section-1030, chk1050.txt i ana1046 (tau p-Ps,
+  pomiar Al-Ramadhan, Gidley, PRL 72, 1632 (1994): 7990,9(1,7) us^-1).
+Postac reguly: decyzja autora (pytanie przed preregiem, wariant "Geometria r_e").
+Prereg prereg1050.txt (2026-12-13 10:35; UZUPELNIENIE 1 10:39).

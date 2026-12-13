@@ -4124,8 +4124,9 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
     // which with |psi_1s(0)|^2 gives 124.5 ps; eps_OP the triplet's 3 gamma
     // suppression (import).  The model supplies <n> and w.
     // audit 681: the pair's own radius, 0 for a pair that does not annihilate
+    // audit 1050: the geometric rule pi (r_1 + r_2)^2 c, same bits
     const double annihilationRateCoefficient=
-        4.0*pi*pairAnnihilationRadius()*pairAnnihilationRadius()*c;
+        geometricAnnihilationRateCoefficient();
     double annihilationSurvival=1.0, annihilationMeanAccumulated=0.0;
     double annihilationRateHeld=-1.0, annihilationTimeHeld=0.0;
     const auto integrateAnnihilationTo=[&](double time) {

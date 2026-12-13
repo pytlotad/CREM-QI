@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Test na stanach 3D jeszcze nie rozstrzygnął (audyt 1059)
+
+Sprawdziliśmy regułę spinu na stanach, na których jej nie dopasowywano: 3D wodoru (n = 3, l = 2). Przed symulacjami zapisaliśmy, co
+powinno wyjść: rozszczepienie 3D₅/₂ − 3D₃/₂ większe od klasycznego o czynnik 25/24, a stan j = 5/2 o 2/5 rozszczepienia nad
+średnią, j = 3/2 o 3/5 pod nią. Położenie stanów wyszło prawie dokładnie (stosunek 0,667 przy przewidywanych 2/3), ale samo
+rozszczepienie o 0,26 % za małe. Okazało się, że przy n = 3 orbity prototypu nie są jeszcze w pełni ustalone: moment pędu
+powoli dryfuje we wszystkich biegach, także bez spinu, a najsłabiej prowadzona seria nie zdążyła się uspokoić. Zgodnie z
+wcześniej zapisaną zasadą taki test się nie liczy. Gdy pominąć nieustaloną serię (to już wybór po wynikach), rozszczepienie
+zgadza się z przewidywaniem do 0,08 %. Pomiaru tego rozszczepienia w wodorze nie ma; wynosi ono około 1 080 MHz (27,7 cm,
+4,47 µeV). Trzeba powtórzyć z dłuższymi biegami. Silnik się nie zmienił.
+
 #### Reguła zbudowana i działa (audyt 1058)
 
 Regułę z poprzedniego audytu (spin elektronu dodaje do kątowego ruchu orbity plus albo minus połowę) wbudowaliśmy w program

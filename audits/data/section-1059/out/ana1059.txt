@@ -1,0 +1,24 @@
+=== per seria (q 10, k -> 0): E0, J0 - n, L0 - 5/2, trzymanie, NDIRK ===
+  Z   j 0/2: E0 -5.553151888984e-02 | J0 - n -1.6361e-04 | L0 - 5/2 +2.443e-04 | trzymanie N | NDIRK []
+  F0  j 5/2: E0 -5.553145338339e-02 | J0 - n -1.6185e-04 | L0 - 5/2 +2.462e-04 | trzymanie N | NDIRK [707, 707, 707]
+  F0  j 3/2: E0 -5.553161721168e-02 | J0 - n -1.6626e-04 | L0 - 5/2 +2.417e-04 | trzymanie N | NDIRK [707, 707, 707]
+  F1  j 5/2: E0 -5.553145289344e-02 | J0 - n -1.6184e-04 | L0 - 5/2 +2.463e-04 | trzymanie N | NDIRK [707, 707, 707]
+  F1  j 3/2: E0 -5.553161769558e-02 | J0 - n -1.6628e-04 | L0 - 5/2 +2.417e-04 | trzymanie N | NDIRK [707, 707, 707]
+H1059h (15 biegow: 0 STOP, trzymanie, |L0 - 5/2| < 1e-3; zle: ["('Z', 0)", "('F0', 5)", "('F0', 3)", "('F1', 5)", "('F1', 3)"]): NIE
+=== H1059d: Delta_F / [(25/24) Delta_cl,e + Delta_cl,p] w [0,998; 1,002] ===
+  F0: Delta 1077.3721 MHz | pred 1080.1728 MHz (25/24 el. 1083.3272 + proton -3.1544) | stosunek 0.997407 | per k 1077.229 / 1080.467 / 1080.180 MHz
+  F1: Delta 1083.7763 MHz | pred 1086.4816 MHz (25/24 el. 1083.3272 + proton 3.1544) | stosunek 0.997510 | per k 1083.554 / 1086.887 / 1086.442 MHz
+H1059d: F0 N, F1 N -> NIE
+=== H1059c: srodek multipletu (srednie F), x = (E_5/2 - E_Z) / (E_Z - E_3/2) w [2/3 -+ 0,0133] ===
+  E_5/2 - E_Z +432.3963 MHz, E_3/2 - E_Z -648.1779 MHz, x 0.66710 (regula 2/3; bez reguly 1); srodek z wagami - E_Z +0.1667 MHz (+1.54e-04 Delta)
+  F0: E_5/2 - E_Z +430.7853, E_3/2 - E_Z -646.5868 MHz, x_F 0.66625
+  F1: E_5/2 - E_Z +434.0073, E_3/2 - E_Z -649.7690 MHz, x_F 0.66794
+H1059c: TAK
+=== RAPORT: 3D5/2 - 3D3/2 (brak pomiaru; odniesienia teoretyczne) ===
+  srednia F 1080.5742 MHz = 27.7438 cm = 4.46890 ueV; Dirac (mu) 1080.8321 MHz, x (1 + 2 a_e) 1083.3389 MHz -> -2.552e-03; silnik (Model.md) 1 080,82 MHz -> -2.274e-04
+  F0: 1077.3721 MHz = 27.8263 cm = 4.45565 ueV, wobec Dirac x (1 + 2 a_e) -5.508e-03
+  F1: 1083.7763 MHz = 27.6618 cm = 4.48214 ueV, wobec Dirac x (1 + 2 a_e) +4.038e-04
+=== WERDYKTY ===
+H1059h: NIE
+H1059d: NIE
+H1059c: TAK

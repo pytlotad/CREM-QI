@@ -1,0 +1,53 @@
+PREREG 1059 -- 2026-12-13 13:32:17 CET
+TEST PROSPEKTYWNY REGULY k = L + sigma (DIRK, 1058) POZA 2P: STANY 3D WODORU (n = 3, l = 2, L = 5/2), F = 0 / F = 1.
+(OFFLINE, PROGRAM ../section-1058/local1058.cpp BEZ ZMIAN; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1058).
+
+JUZ PRZED PREREGIEM
+- 1058 (2P): Delta / prognoza 0,99948 / 0,99956, srodek x = 0,5024, srednia 10 963,445 MHz (-5,1e-4 od Hagley i Pipkin 1994).
+- 1057: dla l = 2 regula / pochodna = 25/24; polozenie +2/5 Delta (j = 5/2) i -3/5 Delta (j = 3/2) wzgledem poziomu L.
+- Model.md: dla n = 3 wewnatrz l brak dostepnego pomiaru (przewidywanie silnika 3D 1 080,82 MHz); mierzony jest tylko 3D5/2 - 3S1/2
+  (Clark i in. 1979), ktory zawiera przesuniecie Lamba 3S -- prototyp go nie ma.  Dlatego bramki ponizej sa wobec prognozy reguly,
+  a liczby Diraca / silnika tylko w raporcie.
+- Linie 957 / 1058 (q 10, k 0,5 / 1 / 2, MODE 1, C 137, TEND 6e4 przy n = 2 = 1 193 obiegow).
+
+BIEGI (local1058 bez zmian, xargs -P 3, ulimit -v 2500000, LC_ALL=C).  Linie 1058 H3 / H1 przeniesione na n = 3, L = 5/2: N0=3.00,
+  E0 = sqrt(1 - (5/6)^2) = 0.5527707984, TEND 120000 (~700 obiegow n = 3; koszt), nazwy n3_L5:
+  H5 / H3 : wodor F=0, F=1, j = 5/2 (MS2 +1/2, jak j = 3/2 w 1058) / j = 3/2 (spiny odwrocone), DARW=1 DSEL=1 DIRK=1 (12).
+  Z : linia 947 B_P_Q_H_Z (bez spinu) przeniesiona tak samo, k 0,5 / 1 / 2 (3).   Razem 15.  Ps nie dotyczy (regula jednocialowa).
+ANALIZA (ana1059.py = ana1058 z n = 3, L = 5/2; Z z wlasnych biegow; bez kontroli bajtowych -- program ten sam co 1058).
+PYTANIA (wodor F = 0 i F = 1 osobno, gdzie dotyczy)
+ H1059h  15 biegow: 0 STOP, trzymanie (held); |L0 - 5/2| < 1e-3 (k -> 0) w seriach H.  Przewidywanie: TAK.
+ H1059d (GLOWNA D)  Delta_F / [(25/24) Delta_cl,e + Delta_cl,p] w [0,998; 1,002] (n 3, L 5/2), F = 0 i F = 1.  Przewidywanie: TAK.
+ H1059c (GLOWNA C)  srednie F: x = (E_5/2 - E_Z) / (E_Z - E_3/2) w [2/3 - 0,0133; 2/3 + 0,0133] (+2/5 / -3/5; bez reguly bylby 1).
+        Przewidywanie: TAK.
+DECYZJA
+  d i c TAK -> regula k = L + sigma przechodzi test prospektywny poza punktem kalibracji (l = 2): czynnik (l + 1/2)^2/(l(l + 1)) i wagi
+  2j + 1 wynikaja z niej takze dla D; wiersz bilansu "struktura subtelna" -- regula sprawdzona dla l = 1, 2.  d NIE -> raport (nieliniowosc
+  przy n = 3, mniej obiegow); c NIE -> raport poziomu odniesienia Z.  h NIE -> biegi niewazne dla d / c.
+RAPORT  Delta w MHz, cm, ueV per kanal i srednia; wobec Diraca (masa zredukowana, x (1 + 2 a_e)) i przewidywania silnika 1 080,82 MHz --
+  bez porownania z pomiarem (brak).
+LIMITS  Jedno q, MODE 1, plaszczyzna; start w blokadzie L = 5/2 (nie wychwyt); 700 obiegow.
+UJAWNIENIE  runs/jobs1059.py, runs/all.sh, ana1059.py pisane po tym preregu.
+
+UZUPELNIENIE 1 (2026-12-13 15:15:50 CET, po biegach; reguly wyzej bez zmian).
+CZASY.  runs/jobs1059.py, runs/all.sh po preregu; bieg probny 2 000 j.a. (tylko czy dziala: 15 s, 20 MB) przed startem; build 13:33:31,
+  biegi 13:33-15:14:58 (15, 0 FAIL, puste *.err, 0 OOM w journalctl -k od 13:33); ana1059.py napisany po starcie, przed wynikami.
+  Biegi w runs/runs1059.tar.xz (rozpakowac do out/).
+ODSTEPSTWA.  Brak w regulach.  Pliki po wynikach: held1059.py -> out/held1059.txt (diagnostyka kryterium held), posthoc1059.py ->
+  out/posthoc1059.txt (POST HOC nizej).
+WERDYKTY (wodor F = 0, F = 1; Ps nie dotyczy).
+ H1059h NIE: held N w 15/15 seriach -- takze Z bez spinu.  Przyczyna (out/held1059.txt): L dryfuje liniowo w k przy n = 3 (dL -3,4e-5 /
+   -1,38e-4 / -3,59e-4 przy k 0,5 / 1 / 2, prog 1e-4) i seria k 0,5 nie ustalona (dryf J_phi 1,1e-6 - 1,2e-6, prog 1e-6); 0 STOP,
+   |L0 - 5/2| 2,4e-4 (< 1e-3); J0 - 3 = -1,6e-4 (jak 1056).  Dryf ten sam ze spinem i bez -- wlasnosc L1 przy n = 3, nie DIRK.
+ H1059d (GLOWNA D) NIE: Delta / prognoza 0,997407 (F=0), 0,997510 (F=1); Delta 1 077,372 / 1 083,776 MHz; per k F=0 1 077,23 / 1 080,47 /
+   1 080,18 MHz -- k 0,5 odstaje.
+ H1059c (GLOWNA C) TAK formalnie: x = 0,66710 (F=0 0,66625, F=1 0,66794; regula 2/3, bez reguly 1); srodek z wagami - E_Z +0,167 MHz
+   (1,5e-4 Delta).  Wg DECYZJI preregu (h NIE -> biegi niewazne dla d / c) wynik c nie zalicza testu.
+RAPORT.  Srednia F 1 080,574 MHz = 27,7438 cm = 4,46890 ueV; Dirac (mu) 1 080,832 MHz, x (1 + 2 a_e) 1 083,339 MHz (-2,55e-3); silnik 1 080,82
+  MHz (-2,3e-4).  Brak pomiaru 3D5/2 - 3D3/2 (Model.md).
+POST HOC (nie reguly; out/posthoc1059.txt).  Ekstrapolacja z ustalonych serii k 1, 2: Delta / prognoza 1,000538 (F=0), 1,000783 (F=1),
+  x = 0,66722, srednia 1 084,043 MHz = 27,6550 cm = 4,48324 ueV (Dirac x (1 + 2 a_e) +6,4e-4).  Czyli regula trafia w 25/24 i 2/5 : 3/5,
+  gdy seria jest ustalona -- ale to wybor po wynikach.
+DECYZJA (wg preregu).  h NIE -> test prospektywny 3D nieudany z powodu nieustalonych biegow (dryf L przy n = 3 i za krotki bieg przy k 0,5),
+  nie z powodu reguly; wiersz bilansu: regula sprawdzona dla l = 1 (1058); l = 2 -- wskazanie POST HOC, nie wynik.  Do powtorzenia z
+  dluzszym biegiem (TEND x 3) i kryterium dryfu L dostosowanym do n = 3 zapisanym przed biegami.

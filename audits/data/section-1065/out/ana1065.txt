@@ -1,0 +1,51 @@
+=== H1065k: K (SPHI nieustawione) = 947 B bajtowo ===
+  K: IDENT
+H1065k: TAK
+=== per seria (q 10, k -> 0): E0, J0 - n, L0 - L, trzymanie, Jr i zdarzenia MAS na cykl (k 0,5 / 1 / 2) ===
+  Z   j 0/2: E0 -1.249350280629e-01 | J0 - 2 -1.6792e-05 | L0 - 1.5 +2.676e-05 | trzymanie T | held per k [np.True_, np.True_, np.True_] | Jr [np.float64(0.499977), np.float64(0.500002), np.float64(0.500059)] | nT [np.float64(2.0), np.float64(2.0), np.float64(2.0)]
+      k05: Lk 1.499996 dL +1.48e-06 dr -8.65e-08 ncyc 1192 st None
+      k10: Lk 1.499969 dL -9.03e-07 dr +7.41e-08 ncyc 1192 st None
+      k20: Lk 1.499906 dL -4.18e-06 dr +1.56e-08 ncyc 1192 st None
+  F0  j 3/2: E0 -1.249319849615e-01 | J0 - 2 +3.1090e-06 | L0 - 2.0 +3.095e-06 | trzymanie T | held per k [np.True_, np.True_, np.True_] | Jr [np.float64(0.0), np.float64(0.0), np.float64(0.0)] | nT [np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+      k05: Lk 2.000003 dL -8.88e-16 dr +4.44e-16 ncyc 1192 st None
+      k10: Lk 2.000003 dL -8.88e-16 dr +8.88e-16 ncyc 1192 st None
+      k20: Lk 2.000003 dL -8.88e-16 dr -4.44e-16 ncyc 1192 st None
+  F0  j 1/2: E0 -1.249374743782e-01 | J0 - 2 -2.7509e-05 | L0 - 1.0 -1.120e-05 | trzymanie T | held per k [np.True_, np.True_, np.True_] | Jr [np.float64(0.999944), np.float64(0.999944), np.float64(0.999945)] | nT [np.float64(2.0), np.float64(2.0), np.float64(2.0)]
+      k05: Lk 0.999982 dL +1.70e-06 dr +2.88e-07 ncyc 1192 st None
+      k10: Lk 0.999977 dL +1.45e-06 dr +7.81e-08 ncyc 1192 st None
+      k20: Lk 0.999963 dL +5.00e-07 dr +2.78e-08 ncyc 1192 st None
+  F1  j 3/2: E0 -1.249319824353e-01 | J0 - 2 +3.1290e-06 | L0 - 2.0 +3.115e-06 | trzymanie T | held per k [np.True_, np.True_, np.True_] | Jr [np.float64(0.0), np.float64(0.0), np.float64(0.0)] | nT [np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+      k05: Lk 2.000003 dL +0.00e+00 dr -8.88e-16 ncyc 1192 st None
+      k10: Lk 2.000003 dL +0.00e+00 dr +4.44e-16 ncyc 1192 st None
+      k20: Lk 2.000003 dL +0.00e+00 dr +0.00e+00 ncyc 1192 st None
+  F1  j 1/2: E0 -1.249374846876e-01 | J0 - 2 -2.7590e-05 | L0 - 1.0 -1.131e-05 | trzymanie T | held per k [np.True_, np.True_, np.True_] | Jr [np.float64(0.999944), np.float64(0.999944), np.float64(0.999945)] | nT [np.float64(2.0), np.float64(2.0), np.float64(2.0)]
+      k05: Lk 0.999982 dL +1.65e-06 dr +2.88e-07 ncyc 1192 st None
+      k10: Lk 0.999976 dL +1.43e-06 dr +7.83e-08 ncyc 1192 st None
+      k20: Lk 0.999963 dL +4.93e-07 dr +2.72e-08 ncyc 1192 st None
+H1065h (GLOWNA H; 0 STOP, held, 12 biegow; zle: 0): TAK
+=== H1065u: kontrola C (SPHI 0, k 1): NIE held przy L = 2 / 1 w >= 3/4 ===
+  C3 F0: held True | Lk 2.000006 dL -4.44e-16 Jr 0.000000 nT 0.000 st None
+  C1 F0: held False | Lk 1.015014 dL +3.20e-03 Jr 0.984927 nT 2.000 st None
+  C3 F1: held True | Lk 2.000006 dL +4.44e-16 Jr 0.000000 nT 0.000 st None
+  C1 F1: held False | Lk 1.015013 dL +3.20e-03 Jr 0.984927 nT 2.000 st None
+H1065u: 2/4 nie held -> NIE
+=== H1065d (GLOWNA D): srednia F Delta / 1,66412862e-6 Ha w [0,998; 1,002] ===
+  F0: Delta 5.489417e-06 Ha = 36099.652 MHz (stosunek 3.298673) | per k 32967.64 / 29860.58 / 23596.55 MHz
+  F1: Delta 5.502252e-06 Ha = 36184.062 MHz (stosunek 3.306386) | per k 33051.57 / 29944.10 / 23679.12 MHz
+  srednia F 5.495834e-06 Ha, stosunek 3.302530
+H1065d: NIE
+=== H1065c: x = (E_3/2 - E_Z) / (E_Z - E_1/2) (srednie F) w [0,49; 0,51] ===
+  E_3/2 - E_Z +20020.433 MHz, E_1/2 - E_Z -16121.424 MHz, x 1.24185 (prognoza 0,499988)
+H1065c: NIE
+=== H1065p: srednia F wobec Hagley i Pipkin 1994 ===
+  srednia 36141.857 MHz = 0.82949 cm = 149.47071 ueV; +2.295e+00 = +104.1064 ueV = +1678187.5 sigma (1058: 10 963,445)
+  F0: 36099.652 MHz = 0.83046 cm = 149.29617 ueV, +2.291e+00
+  F1: 36184.062 MHz = 0.82852 cm = 149.64526 ueV, +2.299e+00
+H1065p: NIE
+=== WERDYKTY ===
+H1065k: TAK
+H1065h: TAK
+H1065u: NIE
+H1065d: NIE
+H1065c: NIE
+H1065p: NIE

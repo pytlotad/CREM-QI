@@ -1,0 +1,63 @@
+PREREG 1065 -- 2026-12-13 16:49:28 CET
+BUDOWA REGULY GEOMETRYCZNEJ Z 1064: FAZA SPINORA ELEKTRONU WZGLEDEM PROMIENIA W ZEGARZE chi (SPHI) ZAMIAST IMPORTU DIRK; STANY n = 2
+WODORU F = 0 / F = 1.  local1065 = local1058 + SPHI; silnik nietkniety.  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1064).
+
+JUZ PRZED PREREGIEM
+- 1064: spin elektronu precesuje z rozeta (rho_e 1,002), wzgledem promienia obraca sie o 2 pi na okres radialny; proton rho 0,003.
+  Keppeler (PRL 89, 210405, 2002): faza spinora m_s alpha_r, alpha_r = 2 pi, znosi Maslova 1/2 -> calkowite J_r (Sommerfeld 1916).
+- Wniosek przed kodem (rachunek w glowie): faza m_s 2 pi = +-pi; w zegarze z blokada fazy (mod 2 pi) +pi i -pi sa nierozroznialne,
+  wiec obie orientacje spinu daja z Maslovem -pi faze 0 mod 2 pi: J_r calkowite, L = n - J_r calkowite (k = L), Sommerfeld = Dirac;
+  2P3/2 = (J_r 0, L 2) -- orbita KOLOWA (bez punktow zwrotnych: MAS nie liczy, ryzyko utraty blokady), 2P1/2 = 2S1/2 = (J_r 1, L 1).
+  Spin rozroznia stany tylko przez reszte MS2 (Delta-varpi - Omega_e T) ~ a_e alpha^2 (efekt rzedu alpha^4 w energii przy psi J = n).
+- local1058 przeczytany: chi RCLK 1 d phi_r/dt = (p.r^)(v.r^), MAS -pi/2 na punkt zwrotny (histereza MTOL); kolumna Jr = calka rrate.
+  1058 H3/H1: MODE 1, q 10, k 0,5 / 1 / 2, N0 2, E0 0,6614378278 (L 3/2), DARW 1 DSEL 1 DIRK 1; metoda ana957/ana1058 (meas / held ana911,
+  k -> 0 liniowo, s2 = (137 / 137,035999177)^2).  Wyniki 1058: Delta F=0 10 933,447, F=1 10 993,442 MHz, srednia 10 963,445.
+- Prognoza (mpmath, C 137, mu wodoru, przeskalowana s2): E_S(0, 2) - E_S(1, 1) = 1,66412862e-6 Ha -> 10 943,688 MHz; x (srodek wzgledem
+  E_S(1/2, 3/2) = Z) = 0,499988.  Pomiar: Hagley i Pipkin 1994 10 969,045(15) MHz.
+ZMIANA (local1065.cpp = local1058.cpp + SPHI; SPHI 0 -> wydruk identyczny z local1058)
+  SPHI 1 (wymaga RCLK 1, MAS 1, DIRK 0, SOQ 0, DARW 0): (a) zegar chi: d phi_r += MS2 (theta_dot - Omega_2), theta_dot = (r x v_rel)/r^2,
+  Omega_2 = om2 (Thomas-BMT elektronu) -- osobny czlon (nie wchodzi do kolumny Jr); (b) zegar psi: bez ciaglego czlonu elektronu MS2 Omega_2
+  we wszystkich stanach (czlon protonu zostaje).  Naglowek "# 1065 SPHI 1" tylko przy SPHI 1.
+BIEGI (S3, MODE 1, linie H3 / H1 z jobs1058 z: E0 -> 0 (j = 3/2, L 2) albo 0,8660254038 (j = 1/2, L 1), bez DARW / DSEL / DIRK, + SPHI=1)
+  H3 / H1 : F=0, F=1, q 10, k 0,5 / 1 / 2 (12).  C : te same starty k 1, SPHI 0 (4; kontrola, czy blokada calkowita pochodzi z SPHI).
+  K : linia K z jobs1058 (SPHI nieustawione) -- cmp z archiwum 947 B.  Razem 17; xargs -P 3, ulimit -v 2500000, LC_ALL=C.
+ANALIZA (ana1065.py; metoda ana1058; Li = 2 / 1; Z z archiwum 947 B_P_Q_H_Z)
+PYTANIA (F = 0 i F = 1 osobno)
+ H1065k  K bajt w bajt = 947 B.  Przewidywanie: TAK.
+ H1065h (GLOWNA H)  12 biegow SPHI: 0 STOP, held (ana911) przy L = 2 / 1.  Przewidywanie: niepewne (orbita kolowa j = 3/2).
+ H1065u  Kontrola C (SPHI 0): co najmniej 3/4 NIE held przy L = 2 / 1.  Przewidywanie: TAK.
+ H1065d (GLOWNA D)  srednia F Delta (k -> 0) / prognoza 1,66412862e-6 Ha w [0,998; 1,002].  Przewidywanie: niepewne.
+ H1065c  srodek: x = (E_3/2 - E_Z)/(E_Z - E_1/2) (srednie F) w [0,49; 0,51].  Przewidywanie: niepewne.
+ H1065p  srednia Delta (MHz, s2) w 2e-3 od Hagley i Pipkin 1994.  Przewidywanie: NIE (Dirac -2,31e-3; anomalia a_e nie w rzedzie alpha^2).
+ Raport: F = 0 / F = 1 osobno (czesc protonu), J_r i L w blokadach, liczba zdarzen MAS na cykl.
+DECYZJA
+  h i d TAK -> SPHI zastepuje DIRK i DARW: dwa importy (regula k = L + sigma, skok Darwina S) -> jeden postulat geometryczny (rama spinu);
+  2S1/2 = 2P1/2 z dynamiki.  h NIE -> raport, ktory stan nie trzyma (kolowy?).  d NIE przy h TAK -> raport odchylenia.
+LIMITS  Jedno q (10), MODE 1, plaszczyzna; tylko n = 2; bez QED; Ps nie dotyczy (rho 0,75, 1064).
+UJAWNIENIE  local1065.cpp, runs/jobs1065.py, runs/all.sh, ana1065.py pisane po tym preregu.
+
+UZUPELNIENIE 1 -- 2026-12-13 17:48:51 CET
+CZASY  Build 16:50:37, biegi 16:50-17:48:08 (17, 0 FAIL), pliki .err puste, bez OOM (journalctl -k od 16:49: 0).  ana1065.py napisany po
+        starcie, przed wynikami.
+ODSTEPSTWA  brak w regulach.  posthoc1065.py dopisany po wynikach.
+WERDYKTY (out/ana1065.txt)
+ H1065k  TAK (K = 947 B bajtowo).
+ H1065h (GLOWNA H)  TAK: 12/12 held, 0 STOP.  j = 3/2: L 2,000003, J_r 0 (orbita kolowa, 0 zdarzen MAS); j = 1/2: L 0,99998, J_r 0,99994,
+        2 zdarzenia MAS na cykl; F = 0 i F = 1 tak samo.
+ H1065u  NIE (2/4): bez SPHI orbita kolowa L 2 tez trzyma (J_r 0 -- trywialny punkt staly chi bez punktow zwrotnych), L 1 nie trzyma
+        (dL +3,2e-3, Lk 1,015, J_r 0,985 -- dryf ku L = 3/2).  Blokade L = 1 (J_r calkowite) daje SPHI; L = 2 nie wymaga reguly.
+ H1065d (GLOWNA D)  NIE: srednia F Delta (E0) 5,496e-6 Ha = 3,30 x prognozy (F=0 36 099,652 MHz, F=1 36 184,062); per k 32 968 / 29 861 /
+        23 597 MHz (k 0,5 / 1 / 2).  Przyczyna: offset blokady J zalezy od stanu -- J0 - 2 = +3,1e-6 (kolowa), -2,75e-5 (L 1), -1,68e-5 (Z);
+        mu dJ / J^3 = +3,9e-7 / -3,44e-6 Ha, roznica ~3,8e-6 Ha ~ 25 GHz.
+ H1065c  NIE: x = 1,2419 (E0).
+ H1065p  NIE (jak przewidziano, ale z powodu d): 36 141,857 MHz, +2,30.
+POST HOC (posthoc1065.py, out/posthoc1065.txt; poziom D = E + mu/(2 J^2), slepy na offset J, k -> 0)  Delta_D F=0 10 943,908 MHz (D / prognoza
+        1,000020), F=1 10 945,344 (1,000151); srednia 10 944,626 MHz = 2,73918 cm = 45,26333 ueV, -2,23e-3 od Hagley i Pipkin 1994 (Dirac bez
+        a_e -2,31e-3); x_D 0,50276; D0 - Rref (Sommerfeld z k = L) +2,6..2,8e-9 Ha w kazdym stanie spinowym.  Czesc protonu F1 - F0 1,4 MHz
+        (1058: +-29,6).  To wskazanie, nie wynik: wg preregu linie przez E0.
+RAPORT  Regula geometryczna dziala na orbicie: J_r calkowite, L = 2 / 1 trzymane, ksztalt orbity daje rozszczepienie Diraca do 1e-4 w D.
+        Linia przez E0 psuje roznica offsetow blokady J miedzy orbita kolowa a eliptyczna (ten sam problem nie wystepowal w 1058, bo oba
+        stany mialy te sama orbite L = 3/2).
+DECYZJA  Wg preregu h TAK, d NIE -> raport odchylenia: odchylenie to offset J blokady psi zalezny od ksztaltu orbity (~3e-5), nie regula.
+        SPHI nie zastepuje jeszcze DIRK w liniach; kandydat: usunac zaleznosc offsetu J od ksztaltu orbity (q -> 0 / wieksze q, albo
+        odczyt linii z D z uzasadnieniem, ze faza spinu nie dziala juz przez J).

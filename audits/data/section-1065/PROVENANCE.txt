@@ -1,0 +1,10 @@
+Audit 1065 -- budowa reguly geometrycznej z 1064 (SPHI: faza spinora elektronu wzgledem promienia w zegarze chi) zamiast DIRK; wodor n = 2.
+prereg1065.txt    prereg 2026-12-13 16:49:28 CET + UZUPELNIENIE 1 (17:48:51 CET)
+local1065.cpp     local1058.cpp + SPHI (SPHI 0 = local1058 bajtowo; kontrola K = 947 B)
+runs/jobs1065.py  z jobs1058.py: K; H3 (L 2, E0 0) / H1 (L 1, E0 0,8660254038) z SPHI=1 zamiast DARW/DSEL/DIRK; C3 / C1 bez SPHI (k 1)
+runs/all.sh       kompilacja, 17 biegow -P 3;  out/all1065.log  log
+runs/runs1065.tar.xz  wyjscia (tar -cJf runs/runs1065.tar.xz -C out runs)
+ana1065.py        python3 ana1065.py > out/ana1065.txt (po rozpakowaniu archiwum do out/runs; czyta ../section-947/runs/runs947.tar.xz, ../section-911/ana911.py,
+                  ../section-912/out/p912_proton_A.txt)
+posthoc1065.py    po wynikach; out/posthoc1065.txt
+Silnik bez zmian.

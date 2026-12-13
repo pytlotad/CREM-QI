@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Reguła spinu wbudowana w ruch orbity: działa na orbicie, nie jeszcze w liniach (audyt 1065)
+
+Wbudowaliśmy w program regułę z poprzedniego audytu: faza spinu elektronu liczona względem orbity. Skutek jest ciekawy: zamiast
+„połówek” w ruchu orbity pojawiają się liczby całkowite, jak w starej teorii Sommerfelda z 1916 roku. Stan 2P₃/₂ staje się orbitą
+kołową, a stany 2P₁/₂ i 2S₁/₂ — jedną i tą samą orbitą wydłużoną; obie trzymały się stabilnie we wszystkich biegach, w obu stanach
+spinowych wodoru. Rozszczepienie między nimi, odczytane z samego kształtu orbit, zgadza się z teorią Diraca do 0,01 % (10 944,6 MHz,
+2,74 cm, 45,26 µeV; pomiar 10 969,0 MHz — brakujące 0,2 % to znana poprawka od nieco silniejszego magnesu elektronu). Ale z góry
+umówiony sposób odczytu energii dał wynik trzy razy za duży: orbity kołowa i wydłużona „zatrzaskują się” na minimalnie różnych
+wartościach całkowitego obrotu, a to w energii waży więcej niż samo rozszczepienie. Reguła działa więc w ruchu, ale zanim zastąpi
+dotychczasowy wpisany człon w liniach, trzeba usunąć tę różnicę zatrzasku. Silnik bez zmian.
+
 #### Skąd spin bierze „pół” (audyt 1064)
 
 Reguła, która dobrze opisuje rozszczepienie poziomów przez spin (spin dodaje do obrotu orbity plus albo minus połowę), była dotąd

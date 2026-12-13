@@ -15174,3 +15174,11 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1042c. POST HOC.  Sekularna przy 3 ramkach -17,7075 = mechaniczna; srednia z 3 osi niezalezna od bazy (5 baz, 2e-6 ppm);
   4000 orientacji walidacji -17,6968: azymut normalnej i obrot peryapsis o ten sam kat zloty (+0,0107).
 1042d. DECYZJA.  Kod bez zmian; probkowanie orientacji w wierszu [W] walidacji -- kandydat.
+1043. Wiersz [W] walidacji g_J H 1s: trzy osie orbity (dokladna srednia izotropowa) zamiast 4000 orientacji ze skorelowanym
+  katem zlotym; zmiana tylko walidacji (maxwell_validation.hpp), dynamika bez zmian (data audits/data/section-1043/).
+1043a. WYNIK.  Wg preregu H1043v TAK (engine -17,7075147, tablica -17,7075, limit 5e-5; PASS), H1043a TAK (wobec 1037 tylko
+  linie czasu; 72/72 PASS).
+1043b. RAPORT.  Od pomiaru -17,709(13)e-6: 0,0015e-6 (42 Hz przy 1 T) zamiast 0,012e-6; F = 0 / F = 1 rowne (1042).
+  Binarke walidacji uruchomil skrypt run1043.sh na polecenie autora (hook prywatnosci; linia atrybucji pominieta w zapisie).
+1043c. POST HOC.  Brak.
+1043d. DECYZJA.  Commit kodu walidacji.

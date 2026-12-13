@@ -1,0 +1,38 @@
+AUDYT 1043 -- WIERSZ [W] WALIDACJI "H 1s g_J/g_s - 1": DOKLADNA SREDNIA IZOTROPOWA (TRZY OSIE ORBITY) ZAMIAST 4000 ORIENTACJI
+ZE SKORELOWANYM KATEM ZLOTYM.  ZMIANA TYLKO WALIDACJI (maxwell_validation.hpp), DYNAMIKA BEZ ZMIAN.
+PREREG 2026-12-13 07:08 (przed zmiana kodu).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1042).
+JUZ PRZED PREREGIEM.  1042 POST HOC: sciezka sekularna przy L = hbar/2 (jak wiersz walidacji, B 1e-3 T): 4000 orientacji
+  -17,6968e-6 (azymut normalnej pi (3 - sqrt 5) k i obrot peryapsis 2,399963 k -- ten sam kat zloty, korelacja), 3 ramki
+  -17,7075e-6, piec losowych baz -17,707515 ... -17,707517e-6 (forma kwadratowa, srednia niezalezna od bazy).  Walidacja 1037:
+  engine -17,6968213731, table -17,70, limit 0,005 (PASS).  Pomiar -17,709(13)e-6 (Tiedeman i Robinson, PRL 39, 602 (1977)).
+  Przeglad: inne uzycia kata zlotego w modules/ -- sphereQuadratureView (fallback, jeden kierunek, bez drugiego kata) i wiersz
+  H 2P3/2 - 2P1/2 walidacji (jeden kierunek spinu) -- bez pary skorelowanych katow; jedyne miejsce z para: wiersz g_J.
+ZMIANA.  maxwell_validation.hpp, blok "g_J of the bound electron": petla po 4000 orientacjach zastapiona trzema ramkami
+  (normalna z / peryapsis x, normalna x / peryapsis y, normalna y / peryapsis z; srednia arytmetyczna = dokladna srednia
+  izotropowa dla formy kwadratowej, 1042); wartosc tablicy -17,70 -> -17,7075, halfUnit 0,005 -> 0,00005; komentarz z 1043.
+  Model.md wiersz [W], Artykul tabela: -17,70 -> -17,7075.
+PYTANIA.
+  H1043v: walidacja na nowym drzewie: wiersz g_J engine w [-17,70760, -17,70740] (= -17,7075 +- 0,0001) i PASS.
+  H1043a: pozostale wiersze walidacji bez zmian wobec section-1037/out/validation.txt (tekst identyczny poza wierszem g_J
+    i ewentualnymi liniami czasu/pamieci) i werdykt PASS z ta sama liczba wierszy.
+DECYZJA.  TAK -> commit (kod walidacji + Model.md, README, Artykul, log).  Regresja dynamiki (reg.sh) nie dotyczy
+  (zmiana tylko walidacji).
+LIMITS.  Tylko wiersz walidacji; sciezka sekularna bez zmian; orbita L = hbar/2 jak dotad.
+UJAWNIENIE.  Drzewo a691849e.
+
+UZUPELNIENIE 1 (2026-12-13 07:50, po walidacji; mtime pliku zostawiony na chwili preregu).
+CZASY.  Zmiana kodu 07:09; budowa crem_interactions_validation w kopii drzewa (git archive a691849e bez audits/ + nowy
+  maxwell_validation.hpp) 07:10-07:11; walidacja 07:40:42-07:49:17.
+ODSTEPSTWA.  Uruchomienie binarki walidacji przez agenta zablokowal hook prywatnosci (binarka wypisuje linie atrybucji z
+  adresem); walidacje uruchomiono skryptem run1043.sh na wyrazne polecenie autora; skrypt zapisuje wynik bez pierwszej linii
+  (atrybucji).  Porownanie z section-1037/out/validation.txt takze bez pierwszej linii.
+WERDYKTY (wg litery).
+  H1043v TAK: engine -17,7075147018 (w [-17,70760, -17,70740]), table -17,7075, deviation -1,47e-5 (limit 5e-5); verdict PASS.
+  H1043a TAK: poza wierszem g_J roznia sie tylko linie czasu (branch speedup, coherent/LL cost = iloraz wallSeconds,
+    validation wall, field-step rate, estimated s/ps, czas 399,669 -> 407,354 s w wierszu kaskady); kategorie 30/30, 25/25,
+    10/10, 2/2, 5/5 PASS (72/72), werdykt PASS.
+RAPORT.  Wiersz [W] g_J/g_s - 1 = -17,7075e-6 wobec pomiaru -17,709(13)e-6 (Tiedeman i Robinson 1977): roznica 0,0015e-6
+  (42 Hz linii spinowej przy 1 T, 1,7e-7 microeV), wczesniej 0,012e-6 (z bledem probkowania).  Wodor F = 0 / F = 1: wiersz
+  liczy spin elektronu przy momencie protonu wzdluz z (jak dotad); 1042 pokazal F = 1 - F = 0 = 0.  Ps nie dotyczy.
+POST HOC.  Brak.
+DECYZJA.  Commit: maxwell_validation.hpp + Model.md (wiersz [W], dopisek), README, Artykul (tabela, zdanie), log.

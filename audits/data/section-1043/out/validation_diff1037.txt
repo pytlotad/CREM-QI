@@ -1,0 +1,26 @@
+93c93
+< branch speedup:     1.7174825
+---
+> branch speedup:     1.0334004
+120c120
+< coherent/LL cost:   0.99407507
+---
+> coherent/LL cost:   0.99418508
+187,188c187,188
+< validation wall:    67.859906 s
+< field-step rate:    3.4777531 steps/s
+---
+> validation wall:    70.988522 s
+> field-step rate:    3.3244811 steps/s
+190c190
+< estimated s/ps:     5.9400191e+08
+---
+> estimated s/ps:     6.2138779e+08
+200c200
+<   worst |tau/tau_1s - 1| 2.53564e-11 (limit 1e-5), worst 3d line - 2p line 1.77636e-15 eV (limit 1e-8), closest 2p lines 1.81377e-05 eV (> 1e-6), 399.669 s
+---
+>   worst |tau/tau_1s - 1| 2.53564e-11 (limit 1e-5), worst 3d line - 2p line 1.77636e-15 eV (limit 1e-8), closest 2p lines 1.81377e-05 eV (> 1e-6), 407.354 s
+217c217
+<   H 1s g_J/g_s - 1 [1e-6]: engine -17.6968213731, table -17.7, deviation 0.00317863 (limit 0.005)
+---
+>   H 1s g_J/g_s - 1 [1e-6]: engine -17.7075147018, table -17.7075, deviation -1.47018e-05 (limit 5e-05)

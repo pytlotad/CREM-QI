@@ -6628,24 +6628,24 @@ inline int runMaxwellSelfTest(
                 ?(hyperfineSum[1]/hyperfineCount[1]
                   -hyperfineSum[0]/hyperfineCount[0])*MHz
                 :std::numeric_limits<double>::quiet_NaN(),59.169,0.0005});
-        // g_J of the bound electron, H 1s at L = hbar/2 (499 T1)
+        // g_J of the bound electron, H 1s at L = hbar/2 (499 T1).  Audit 1043:
+        // the orbit-averaged linear response is a quadratic form in the orbit's
+        // axes, so the mean over B along the normal, the periapsis and the third
+        // axis is the exact isotropic average (basis-independent to 2e-12,
+        // audit 1042).  The former 4000 Fibonacci orientations turned the
+        // periapsis by the same golden angle as the normal's azimuth, which
+        // correlated the two and biased the value by +0.0107 ppm (-17.6968).
         const double weakField=1.0e-3;
         const double freeRate=dot(thomasBmtEffectiveField({},
             {{},zAxis*weakField},secondGFactor)
             *(-secondCharge/secondMass),zAxis);
         const double reduced=firstMass*secondMass/(firstMass+secondMass);
         double larmorSum=0.0; int larmorCount=0;
-        const int orientations=4000;
-        for(int k=0;k<orientations;++k) {
-            const double cz=1.0-2.0*(k+0.5)/orientations;
-            const double sz=std::sqrt(1.0-cz*cz);
-            const double azimuth=pi*(3.0-std::sqrt(5.0))*k;
-            const Vec3 normal{sz*std::cos(azimuth),sz*std::sin(azimuth),cz};
-            const Vec3 helper=std::abs(normal.z)<0.9?zAxis:xAxis;
-            Vec3 periapsis=cross(normal,helper);
-            periapsis=periapsis*(1.0/periapsis.norm());
-            const double turn=2.399963*k;
-            periapsis=periapsis*std::cos(turn)+cross(normal,periapsis)*std::sin(turn);
+        const Vec3 yAxis{0.0,1.0,0.0};
+        const Vec3 frameNormals[3]={zAxis,xAxis,yAxis};
+        const Vec3 framePeriapses[3]={xAxis,yAxis,zAxis};
+        for(int k=0;k<3;++k) {
+            const Vec3 normal=frameNormals[k], periapsis=framePeriapses[k];
             double rate[2];
             for(int sign=0;sign<2;++sign) {
                 gExternalMagneticField=zAxis*(sign?-weakField:weakField);
@@ -6662,8 +6662,8 @@ inline int runMaxwellSelfTest(
             }
         }
         agreementTableValues.push_back({"H 1s g_J/g_s - 1 [1e-6]",
-            larmorCount>0?(larmorSum/larmorCount-1.0)*1.0e6
-                :std::numeric_limits<double>::quiet_NaN(),-17.70,0.005});
+            larmorCount==3?(larmorSum/larmorCount-1.0)*1.0e6
+                :std::numeric_limits<double>::quiet_NaN(),-17.7075,0.00005});   // 1043: exact isotropic mean (was -17.70 with 4000 correlated orientations)
         // Hydrogen 2p -> 1s lines (audit 642): two cascades from 2p, seeds
         // of probe 623 i = 5 (j = 1/2, F = 1 at formation, e / p spins
         // antiparallel -- the case where the |L| constraint of 634 turned

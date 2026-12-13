@@ -1,0 +1,6 @@
+AUDYT 1043 -- PROVENANCE (WIERSZ [W] WALIDACJI g_J H 1s: TRZY OSIE ORBITY ZAMIAST 4000 SKORELOWANYCH ORIENTACJI; ZMIANA TYLKO WALIDACJI)
+Kod: drzewo a691849e + modules/maxwell_validation.hpp (blok "g_J of the bound electron"; diff w out/maxwell_validation_1043.diff).
+Prereg prereg1043.txt (2026-12-13 07:08; UZUPELNIENIE 1 07:50).
+Walidacja: kopia drzewa (git archive bez audits/) + nowy plik, make crem_interactions_validation; uruchomienie run1043.sh
+  (LC_ALL=C, ulimit -v 4000000; wynik bez pierwszej linii atrybucji) -> out/validation.txt; roznica wobec
+  ../section-1037/out/validation.txt (bez pierwszej linii) -> out/validation_diff1037.txt.

@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Test czynnika g poprawiony (audyt 1043)
+
+Usunęliśmy błąd znaleziony w audycie 1042. Automatyczny test uśredniał wynik po 4000 ustawieniach orbity w taki sposób, że
+dwa kąty były ze sobą powiązane. Teraz liczy trzy ustawienia: pole magnetyczne kolejno wzdłuż każdej z trzech osi orbity.
+Dla tej wielkości to dokładna średnia po wszystkich kierunkach. Test pokazuje teraz −17,7075 części na milion, o 0,0015
+od pomiaru (−17,709 ± 0,013), zamiast dawnego −17,697. Wszystkie inne testy dają te same wyniki co przedtem. Sam model
+się nie zmienił, zmienił się tylko sposób sprawdzania.
+
 #### Czynnik g elektronu w wodorze dla orbity wydłużonej i drobny błąd w teście (audyt 1042)
 
 Powtórzyliśmy rachunek z audytu 1041 dla mocno wydłużonej orbity (moment pędu ħ/2), bo właśnie tę orbitę sprawdza

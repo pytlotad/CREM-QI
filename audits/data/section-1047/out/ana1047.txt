@@ -1,0 +1,19 @@
+Audyt 1047 -- czas zycia 3p (i 2p) wodoru
+QM nierel. (masa zredukowana): calki radialne <1s|r|2p> 1.2902662020 a, <1s|r|3p> 0.5166892426 a, <2s|r|3p> 3.0648154066 a
+  A(2p->1s) 6.264903e+08 s^-1, A(3p->1s) 1.672527e+08 s^-1, A(3p->2s) 2.244828e+07 s^-1
+  tau_2p 1.596194 ns, tau_3p 5.271453 ns
+silnik tau_2p 1.59572 ns (wzgl. -2.97e-04), tau_3p 5.27013 ns (wzgl. -2.51e-04)
+tau_3p wobec Bickel, Goodman, Phys. Rev. 148, 1 (1966): 5.58(0.13) ns, reszta -0.30987 ns, z -2.38
+tau_3p wobec Etherton et al., PRA 2, 2177 (1970): 5.41(0.18) ns, reszta -0.13987 ns, z -0.78
+zgodnosc wzajemna Bickel - Etherton: +0.77 sigma
+(raport) srednia wazona 5.522(0.105) ns, z silnika -2.39; QM nierel. wobec sredniej -2.37
+chi^2 glowne 1046 + wiersz Etherton: 63.69 / 22 (dodane 0.60)
+R5: tau_3p (pary zgodne, max |z| 2.38) < |z| nu0 4.28 -> cel nadal nu0
+H1047k (|tau silnik / QM - 1| < 1e-4, 2p i 3p): NIE
+H1047e (|z| wobec Ethertona < 2): TAK (-0.78)
+H1047m (Bickel - Etherton < 2 sigma): TAK (+0.77)
+H1047r (R5 nadal nu0): TAK
+linia 3p -> 1s (Ly beta) i 3p -> 2s (H alfa) -- czestosci z poziomow Bohra masy zredukowanej:
+  Ly beta  2922712207.6348 MHz = 102.5734 nm = 12.087366 eV
+  H alfa   456673782.4429 MHz = 656.4696 nm = 1.888651 eV
+  Ly alfa  2466038425.1919 MHz = 121.5684 nm = 10.198715 eV

@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czas życia stanu 3p wodoru (audyt 1047)
+
+W bilansie z audytu 1046 trzecim co do wielkości odchyleniem był czas życia stanu 3p wodoru: model daje 5,270 ns, a pomiar
+Bickela i Goodmana z 1966 roku 5,58 ± 0,13 ns, czyli 2,4 niepewności więcej. Sprawdziliśmy dwie rzeczy. Po pierwsze,
+policzyliśmy dokładny wynik mechaniki kwantowej: 5,271 ns. Model różni się od niego o 0,025 %, czyli o 1,3 ps. To znana
+od audytu 738 drobna reszta i jest ona sto razy mniejsza od niepewności pomiaru. Odchylenie od pomiaru ma więc sama mechanika
+kwantowa, nie tylko model. Po drugie, znaleźliśmy drugi, niezależny pomiar: Etherton i współpracownicy w 1970 roku zmierzyli
+5,41 ± 0,18 ns. Od niego model odbiega tylko o 0,8 niepewności. Autorzy pomiaru z 1966 roku sami piszą, że ich wynik jest
+o 3 % za duży przez kaskady, czyli przez atomy, które spadają do stanu 3p z wyższych stanów i wydłużają widoczny zanik.
+Stan 3p świeci linią Lyman β (102,573 nm = 12,087 eV = 2,9227·10¹⁵ Hz) i linią H α (656,470 nm = 1,889 eV = 4,5667·10¹⁴ Hz).
+Wynik jest ten sam dla obu stanów spinowych wodoru (F = 0 i F = 1). Kod się nie zmienił.
+
 #### Nowy bilans zgodności z pomiarami (audyt 1046)
 
 Zestawiliśmy jeszcze raz wszystkie wyniki modelu, które można porównać z pomiarami: 21 liczb dla pozytonium, wodoru

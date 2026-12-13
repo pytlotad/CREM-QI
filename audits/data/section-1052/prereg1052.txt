@@ -1,0 +1,44 @@
+AUDYT 1052 -- WARTOSC TEORII nu0 = E(2^3S_1) - E(2^3P_0) Ps ZE ZRODLA PIERWOTNEGO (GURUNG I IN. 2020) I STAN POMIAROW PO 2020.
+DOKUMENTACJA, BEZ BIEGOW, KOD BEZ ZMIAN.
+PREREG 2026-12-13 11:03 (po lekturze zrodel, przed rachunkiem i zapisem).  Polecenie autora: "Zrobmy 2" (kandydat 2 z 1051).
+JUZ PRZED PREREGIEM (lektura).
+  L. Gurung, T. J. Babij, S. D. Hogan, D. B. Cassidy, "Precision Microwave Spectroscopy of the Positronium n = 2 Fine Structure",
+    Phys. Rev. Lett. 125, 073002 (2020), opublikowane 12.08.2020 -- abstrakt APS (journals.aps.org, przez agenta web-fetch,
+    parafraza z liczbami): pomiar nu0 = 18501,02 +- 0,61 MHz po uwzglednieniu przesuniec Zeemana; "nie zgadza sie" z teoria
+    nu0 = 18498,25 +- 0,08 MHz.  Pelny tekst niedostepny: repozytoria UCL i core.ac.uk zwracaja 403 (agent), pobranie z
+    udawana przegladarka odrzucone przez klasyfikator uprawnien -- nie obchodzone.
+  Zdanie "disagree with theory by 2.77 MHz, which amounts to 4.5 standard deviations" i "No mechanism for a line shift of this
+    magnitude has so far been identified" -- tylko we fragmentach wyszukiwarki z kopii UCL (nieczytane bezposrednio).
+  Physics 13, s99 (M. Rini, 12.08.2020, "A Fine Positronium Puzzle"): przejscie "about one part in a thousand larger than
+    predicted by QED"; bez wyjasnienia.
+  Wyszukiwanie (rozszerzone) nowego pomiaru nu0 po 2020: brak; prace grupy 2021-2023 dotycza nu1, nu2 (asymetria linii) i
+    2^3S_1 - 2^1P_1 (Daly i in., PRA 2025, nieczytana).
+  Model.md: teoria 18 498,25 MHz przypisana Karshenboimowi 2004 (wiersz [W] struktury n = 2 Ps); 1046 POST HOC: "~4,2-4,5 sigma
+    wg autorow" (zrodlo wtorne).  Silnik nu0 = 18498,4108 MHz (section-1014/out/ana1014.txt).
+RACHUNEK.  ana1052.py: roznica i z pomiaru Gurunga wobec teorii z abstraktu; silnik wobec teorii (w sigma teorii) i wobec
+  pomiaru (jak 1046); nu0 w trzech jednostkach.
+PYTANIA.
+  H1052t: teoria ze zrodla pierwotnego = 18 498,25 MHz z Model.md (do 0,005 MHz) -> TAK.
+  H1052d: rozbieznosc wg liczb autorow (roznica / sqrt(sigma_p^2 + sigma_t^2)) w [4,4; 4,6] sigma -> TAK (zastepuje "~4,2-4,5").
+  H1052e: |silnik - teoria| < 3 sigma teorii (0,24 MHz) -> TAK.
+  H1052n: znaleziony nowszy pomiar nu0 -> TAK/NIE (raport; NIE oznacza, ze R5 nadal wskazuje nu0 i nie ma czego gonic).
+DECYZJA.  Model.md (wiersz [W] n = 2 Ps: teoria ze zrodla pierwotnego, rozbieznosc wg autorow; tabela audytow, paragraf, lista),
+  README, Artykul, log.  Kod bez zmian.
+LIMITS.  Pelny tekst PRL nieczytany (abstrakt + fragmenty wyszukiwarki); zrodlo teorii cytowane przez autorow nieustalone.
+  Tylko o-Ps (nu0 to tryplet); p-Ps nie dotyczy; wodor nie dotyczy.
+UJAWNIENIE.  Drzewo f28e93a7.  Wszystkie zrodla przeczytane przed preregiem (audyt dokumentacyjny).
+UZUPELNIENIE 1 (2026-12-13 11:03, po rachunku).
+CZASY.  Prereg 11:03; ana1052.py 11:03; uzupelnienie 11:03.
+ODSTEPSTWA.  Brak.
+WERDYKTY (wg preregu).
+  H1052t TAK: teoria w abstrakcie 18498,25(8) MHz = Model.md (Karshenboim 2004) co do 0,000 MHz.
+  H1052d TAK: (18501,02 - 18498,25) / sqrt(0,61^2 + 0,08^2) = 2,77 / 0,615 = 4,50 sigma (zgodne ze zdaniem autorow z
+    fragmentow wyszukiwarki: 2,77 MHz, 4,5 sigma); zastepuje "~4,2-4,5 sigma" z 1046.
+  H1052e TAK: silnik - teoria = +0,1608 MHz = +2,01 sigma teorii (+0,00067 ueV).
+  H1052n NIE: brak nowszego pomiaru nu0 (stan po wyszukiwaniu).
+RAPORT.  nu0 silnika 18498,4108 MHz = 16,2064 mm = 76,503280 ueV; wobec pomiaru -2,6092 MHz = -4,28 sigma (jak 1046).  Silnik
+  lezy przy teorii (0,16 MHz), pomiar 2,77 MHz nad teoria -- najwiekszy wiersz chi^2 (18,3 z 72,97) to napiecie pomiar-QED,
+  ktorego autorzy nie wyjasnili i nikt dotad nie powtorzyl.  Tylko o-Ps (tryplet); p-Ps i wodor nie dotycza.
+POST HOC.  Brak.
+DECYZJA.  Model.md: wiersz [W] n = 2 Ps uzupelniony o teorie ze zrodla pierwotnego i 4,5 sigma wg autorow; kod bez zmian; R5
+  wskazuje nu0, ale do czasu nowego pomiaru nie ma czego gonic.

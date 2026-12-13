@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Największa niezgodność to spór pomiaru z teorią (audyt 1052)
+
+Największe pozostałe odchylenie modelu od pomiaru dotyczy jednego przejścia w ortopozytonium: między stanami 2³S₁ i 2³P₀.
+Model daje 18 498,41 MHz (16,206 mm, 76,503 µeV), a pomiar Gurunga i współpracowników z 2020 roku 18 501,02 ± 0,61 MHz.
+Sprawdziliśmy w samym abstrakcie pracy, z czym porównują to autorzy: teoria (QED) daje 18 498,25 ± 0,08 MHz, czyli pomiar
+odbiega od teorii o 2,77 MHz, o 4,5 niepewności. Autorzy nie znaleźli przyczyny i od tamtej pory nikt tej wielkości nie
+zmierzył ponownie. Model różni się od teorii tylko o 0,16 MHz. Ta niezgodność nie jest więc wadą modelu, lecz otwartym sporem
+między pomiarem a teorią. Dotyczy tylko ortopozytonium. Kod się nie zmienił.
+
 #### Skąd prędkość światła w regule anihilacji? (audyt 1051)
 
 Reguła z audytu 1050 mówi, że elektron i pozyton znikają, gdy ich środki zbliżą się na dwa klasyczne promienie, a strumień

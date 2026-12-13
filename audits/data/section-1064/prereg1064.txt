@@ -1,0 +1,67 @@
+PREREG 1064 -- 2026-12-13 16:42:38 CET
+PRZEGLAD: DYNAMICZNE ZRODLO +-1/2 W REGULE k = L + sigma -- SPIN JAKO DODATKOWY OBROT RAMY ORBITY O pi NA OBIEG (FAZA SPINORA m_s alpha,
+alpha = 2 pi).  Bez biegow, kod bez zmian; rachunek mpmath / kwadratura wzoru Thomasa-BMT z local888.
+Polecenie autora: "Zrobmy to: Szukanie dynamicznego zrodla +-1/2, np. spin jako dodatkowy obrot ramy orbity o pi na obieg. To czysto
+koncepcyjny przeglad, ktory mogl by zamienic import w wyprowadzenie".
+
+JUZ PRZED PREREGIEM
+- Model: 1057 (Sommerfeld z k = j + 1/2 = Dirac; regula k = L + sigma = import), 1058 (DIRK: faza kappa_e (pi/C^2)(1/L - 1/(L + sigma)) na
+  perycentrum zamiast ciaglego czlonu BMT elektronu; 2P srednia -5,1e-4 od Hagley i Pipkin 1994 10 969,045(15) MHz), 1059 (3D nierozstrzygniety).
+  Zegar psi: dphi -= MS1 om1 + MS2 om2 (Thomas-BMT, wzglednie laboratorium); chi: Maslov -pi/2 na punkt zwrotny -> J_r = n_r + 1/2.
+- Literatura (odczytana przed preregiem, agent web-fetch, wersja HTML arXiv quant-ph/0207095v1; S. Keppeler, Torus quantization for spinning
+  particles, Phys. Rev. Lett. 89, 210405 (2002)): oint p dx = 2 pi hbar (n_j + mu_j/4 + m_s alpha_j/(2 pi)), alpha_j = kat obrotu
+  klasycznego wektora spinu na cyklu; dla relatywistycznego problemu Keplera alpha_L = alpha_r = 2 pi (bez wyprowadzenia w PRL, odsylacz
+  do Ann. Phys. 304, 40 (2003)); "poprawki falowe (Maslov 1/2) i spinowe (1/2) znosza sie" -> calkowite dzialania Sommerfelda 1916.
+  Agent zauwazyl mozliwa niespojnosc czynnika 2 miedzy wzorami (16) i (19) w wersji HTML -- nie rozstrzygniete.
+- Rachunek w glowie przed preregiem (do sprawdzenia): (a) roznica skonczona 1/(L - 1/2) - 1/(L + 1/2) = 1/(L^2 - 1/4) = 1/(l(l + 1)) -- regula
+  to QM <L.S><r^-3>; (b) BMT elektronu (g = 2, z Thomasem) na orbicie: obrot na okres = (g - 1) pi mu^2 / (C^2 L^2) = precesja peryhelium
+  Sommerfelda pi alpha^2 / k^2 w pierwszym rzedzie -> spin elektronu nieruchomy w ramie rozety, wzgledem promienia obraca sie dokladnie
+  2 pi na okres radialny (= alpha_r = 2 pi Keplera); (c) proton: obrot ~ (g_p/2)(mu/M_T) pi/(C^2 L^2) ~ 0,003 precesji -- nie zwiazany z rozeta;
+  (d) czysto geometryczny obrot ramy (2 pi wzgledem promienia) dotyczy KAZDEGO spinu, takze protonu i obu czastek Ps.
+RACHUNEK (ana1064.py)
+  E_S(n_r, k) = mu c^2 [(1 + alpha^2 / (n_r + sqrt(k^2 - alpha^2))^2)^(-1/2) - 1], n_r + k = n; alpha = 1/137,035999177, g_e 2,00231930436092,
+  M1 1836,15267343, g_p 5,5856946893.  Obrot spinu na okres: kwadratura Gaussa-Legendre'a (anomalia mimosrodowa) wzoru om() z local888
+  (pola MODE 0: E = r/r^3, B z ruchu drugiej czastki), orbita Keplera (n, L), C = 1/alpha.  Precesja Sommerfelda dpi = 2 pi (L/sqrt(L^2 -
+  alpha^2) - 1).  rho = (obrot spinu na okres) / dpi.
+PYTANIA
+ H1064k  Liczenie Keplera: pary calkowite (I_r = n_r + 1/2 + s, L = l + 1/2 + s', s, s' = +-1/2, I_r >= 0, L >= 1) daja dla n <= 6 ten sam
+         zbior poziomow z krotnosciami (l, j) co Dirac (k = j + 1/2: k < n dwa razy, k = n raz) -- tozsame z regula k = L + sigma, J_r = n - k.
+         Przewidywanie: TAK.
+ H1064p (GLOWNA P)  Spin elektronu zwiazany z rozeta: |rho_e - 1| < 5e-3 w wodorze (F = 0 i F = 1 -- ten sam elektron) dla (n, L) = (2, 1/2),
+         (2, 3/2), (3, 3/2), (3, 5/2).  Przewidywanie: TAK.
+ H1064q  Proton niezwiazany: |rho_p| < 0,01 dla tych samych orbit.  Przewidywanie: TAK.
+ H1064a  Wariant ciagly k = L + sigma rho_e (rho_e z wzoru modelu, n = 2, L = 3/2): 2P3/2 - 2P1/2 w 5e-4 od Hagley i Pipkin 1994.
+         Przewidywanie: niepewne.
+ H1064s  Ps (raport): rho elektronu i pozytonu (n = 2, L = 3/2) -- czy regula geometryczna przewiduje przesuniecie k w Ps.
+ H1064d (GLOWNA D)  Status: import zamieniony na regule geometryczna "faza spinu liczona wzgledem ramy orbity dla spinu zwiazanego z rozeta
+         (rho ~ 1), wzgledem laboratorium dla niezwiazanego (rho ~ 0)" -- TAK, jesli P i q TAK; to nadal postulat (wybor ramy), ale bez liczby
+         wlozonej z zewnatrz.  Pelne wyprowadzenie (bez postulatu) -- poza zakresem.
+DECYZJA
+  D TAK -> kandydat do budowy: w zegarze chi (radialnym) faza -MS2 x (obrot spinu wzgledem promienia) zamiast importu DIRK; test na 2P i 3D.
+  D NIE -> regula zostaje importem; raport, co zawodzi (proton / Ps).
+LIMITS  Pierwszy rzad w alpha^2 dla obrotu spinu (pola MODE 0); bez QED; literatura odczytana z HTML (PDF nieczytelny dla narzedzia).
+UJAWNIENIE  ana1064.py pisany po tym preregu.
+
+UZUPELNIENIE 1 -- 2026-12-13 16:43:44 CET
+CZASY  ana1064.py napisany po preregu, uruchomiony raz (out/ana1064.txt).
+ODSTEPSTWA  brak w regulach.  Rachunek w glowie (b) przed preregiem mial czynnik mu^2 ((g - 1) mu^2 = 1,00123); kwadratura daje rho_e
+        1,0020-1,0023 ~ g - 1 = 1,00232 (bez mu^2) -- wydruk kolumny "(g-1) mu^2" zostawiony jako zapis bledu.
+WERDYKTY
+ H1064k  TAK: regula k = L + sigma (J_r = n - k) daje dla n <= 6 te same krotnosci k co Dirac (k < n dwa razy, k = n raz).
+ H1064p (GLOWNA P)  TAK: rho_e = 1,002004 / 1,002289 / 1,002285 / 1,002308 dla (n, L) = (2, 1/2), (2, 3/2), (3, 3/2), (3, 5/2) -- spin
+        elektronu obraca sie na okres tak jak peryhelium (rozeta), z nadwyzka ~ g - 1 = 1,00232; wzgledem promienia: 2 pi (alpha_r Keplera).
+        F = 0 i F = 1: ten sam elektron (rho nie zalezy od MS).
+ H1064q  TAK: rho_p = 0,003040 (wszystkie orbity) -- proton praktycznie nieruchomy w laboratorium.
+ H1064a  NIE: k = L + sigma rho_e daje 2P3/2 - 2P1/2 10 975,024 MHz = 2,73159 cm = 45,38905 ueV, +5,45e-4 od Hagley i Pipkin 1994
+        10 969,045(15) MHz (prog 5e-4); regula sztywna (rho 1) 10 943,688 MHz, -2,31e-3.  Wariant ciagly przenosi anomalie ~1,25 x za mocno.
+ H1064s (raport)  Ps: rho elektronu = rho pozytonu = 0,751143 (wobec precesji jednocialowej) -- ani zwiazany (1), ani swobodny (0).
+ H1064d (GLOWNA D)  TAK (wg reguly preregu: P i q TAK).
+RAPORT  Liczba +-1/2 nie musi byc wkladana: to faza spinora m_s alpha z alpha = 2 pi -- obrot ramy orbity (promienia) wzgledem spinu
+        na okres radialny; MS = +-1/2 juz jest w zegarze modelu.  Wkladany zostaje wybor ramy: faza liczona wzgledem orbity tylko dla spinu,
+        ktory precesuje razem z rozeta (elektron, rho 1,002), a wzgledem laboratorium dla spinu nieruchomego (proton, rho 0,003).  Geometria
+        sama (2 pi wzgledem promienia) dotyczy kazdego spinu -- bez kryterium rho przesunelaby k takze o spin protonu.  Ps (rho 0,75) poza
+        regula -- struktura Ps to inny problem (spin-spin, anihilacja).
+POST HOC  brak.
+DECYZJA  Wg preregu D TAK -> import liczbowy zamieniony na regule geometryczna z dynamicznym kryterium (rho z wzoru Thomasa-BMT modelu);
+        nadal postulat (wybor ramy), nie pelne wyprowadzenie.  Kandydat do budowy: w zegarze chi faza -MS2 x (obrot spinu elektronu wzgledem
+        promienia) zamiast importu DIRK; test na 2P i 3D (z dluzszym biegiem 1059).

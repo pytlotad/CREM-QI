@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd spin bierze „pół” (audyt 1064)
+
+Reguła, która dobrze opisuje rozszczepienie poziomów przez spin (spin dodaje do obrotu orbity plus albo minus połowę), była dotąd
+wpisana z zewnątrz. Sprawdziliśmy w literaturze i rachunkiem, skąd ta połowa może pochodzić. Fizyk S. Keppeler pokazał w 2002 roku,
+że spin elektronu na orbicie wokół jądra obraca się względem orbity dokładnie o pełny kąt na każde okrążenie, a obiekt o spinie ½
+przy pełnym obrocie zmienia fazę o połowę cyklu — stąd „pół”. W naszym modelu policzyliśmy, jak obraca się spin elektronu na
+orbitach wodoru: dokładnie razem z obrotem samej orbity (zgodność do 0,2 %, czyli o tyle, o ile elektron ma magnes nieco silniejszy
+niż 2). Spin protonu prawie się nie obraca. Wynika z tego reguła bez wkładanej liczby: „pół” daje tylko spin, który obraca się
+razem z orbitą — elektronowy, nie protonowy. Sam wybór, względem czego liczyć fazę spinu, pozostaje jednak założeniem. Próba
+wyliczenia z tego także drobnej poprawki od nieco silniejszego magnesu elektronu dała wynik o 0,05 % za duży. W pozytonium oba
+spiny obracają się „w trzech czwartych” i reguła nic o nim nie mówi. Bez symulacji; kod bez zmian.
+
 #### Pamięć przejścia zostaje także bez hamowania (audyt 1063)
 
 Sprawdziliśmy, czy różnica między orbitą n = 1 po przejściu a orbitą przygotowaną od razu zniknie, gdy po wylądowaniu wyłączymy

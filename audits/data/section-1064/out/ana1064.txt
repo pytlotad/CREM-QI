@@ -1,0 +1,23 @@
+n 1 Dirac k-multiset {1: 1}  rule {1: 1}
+n 2 Dirac k-multiset {1: 2, 2: 1}  rule {1: 2, 2: 1}
+n 3 Dirac k-multiset {1: 2, 2: 2, 3: 1}  rule {1: 2, 2: 2, 3: 1}
+n 4 Dirac k-multiset {1: 2, 2: 2, 3: 2, 4: 1}  rule {1: 2, 2: 2, 3: 2, 4: 1}
+n 5 Dirac k-multiset {1: 2, 2: 2, 3: 2, 4: 2, 5: 1}  rule {1: 2, 2: 2, 3: 2, 4: 2, 5: 1}
+n 6 Dirac k-multiset {1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 1}  rule {1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 1}
+H1064k: TAK
+
+## spin rotation per radial period / Sommerfeld perihelion precession (rho), hydrogen (electron = particle 2)
+n 2 L 0.5  dpi 6.692832e-04 rad  electron 6.706248e-04 (rho_e 1.002004; (g-1) mu^2 = 1.001228)  proton 2.034371e-06 (rho_p 0.003040)
+n 2 L 1.5  dpi 7.435424e-05 rad  electron 7.452442e-05 (rho_e 1.002289; (g-1) mu^2 = 1.001228)  proton 2.260412e-07 (rho_p 0.003040)
+n 3 L 1.5  dpi 7.435424e-05 rad  electron 7.452415e-05 (rho_e 1.002285; (g-1) mu^2 = 1.001228)  proton 2.260412e-07 (rho_p 0.003040)
+n 3 L 2.5  dpi 2.676722e-05 rad  electron 2.682900e-05 (rho_e 1.002308; (g-1) mu^2 = 1.001228)  proton 8.137484e-08 (rho_p 0.003040)
+H1064p (GLOWNA P): TAK
+H1064q: TAK
+
+rule k = L + sigma (rho 1)       2P3/2 - 2P1/2 10943.688 MHz = 2.73941 cm = 45.25946 ueV; vs Hagley-Pipkin 1994 -2.312e-03
+continuous k = L + sigma rho_e   2P3/2 - 2P1/2 10975.024 MHz = 2.73159 cm = 45.38905 ueV; vs Hagley-Pipkin 1994 +5.451e-04
+H1064a: NIE
+
+## Ps (raport): positron = particle 1 (M1 1, g_e)
+n 2 L 3/2  dpi 7.435424e-05  electron 5.585065e-05 (rho 0.751143)  positron 5.585065e-05 (rho 0.751143)
+H1064d (GLOWNA D): TAK

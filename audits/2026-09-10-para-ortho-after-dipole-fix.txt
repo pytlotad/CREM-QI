@@ -15316,3 +15316,11 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
   (-4,15e-6 srodka 1S-2S Parthey 2011); D_E wodor -4 336 MHz, Ps -9 024 MHz.
 1060c. POST HOC.  Brak.
 1060d. DECYZJA.  Konto E_f zostaje; U nie jest energia pola ani poprawka poziomu; kandydat 2 z 1056 zamkniety.
+1061. Rozbicie czlonu jawnego dU/dt|_r na zegar P, zapis W, zanik G i skok J (sonda local1061 = local888 + DUDT, tylko linie "#";
+  888 A4 x 4 kanaly, 4 biegi) (data audits/data/section-1061/).
+1061a. WYNIK.  Wg preregu k TAK (dane = archiwum 888 bajtowo, kontrole 6/6), z NIE formalnie (kwadratura 1e-8, teleskop chybiony o |dJ|
+  -- U poczatkowe po skoku TJ), c NIE (glowna, 0/4: P 0,756 wodor F=0 / F=1, 0,646 p-Ps / o-Ps; W 0,214 / 0,309; G 0,030 / 0,045).
+1061b. RAPORT.  Przed TDRAG P 97,7 / 94,9 %; blokada n 2: P = -G (781 / 773 MHz na obieg wodor); n 1: P 1 171 = W 990 + G 162 MHz;
+  odciecie GBAL wodor 3,4 % pracy, Ps 0.
+1061c. POST HOC.  posthoc1061.py: z U sprzed skoku teleskop domkniety do 3-8e-16 (4/4).
+1061d. DECYZJA.  Prace pola niosa zegar i zapis razem; zaden czlon nie jest sam energia pola; konto E_f zostaje.

@@ -1,0 +1,8 @@
+Audit 1061 -- rozbicie dU/dt|_r (zegar P, zapis W, zanik G, skok J) w przejsciu 2 -> 1 (888 A4, 4 kanaly).
+prereg1061.txt    prereg 2026-12-13 15:27:15 CET + UZUPELNIENIE 1 (15:51:16 CET)
+local1061.cpp     local888.cpp + DUDT (tylko linie "#": "# 1061 CYC", "# 1061 SUM"); DUDT 0 = local888 bajtowo
+runs/jobs1061.py  888 A4 x 4 (jobs888.py bez zmian) + DUDT=1;  runs/all.sh  kompilacja, kontrole C1-C3, biegi -P 2
+runs/runs1061.tar.xz  wyjscia biegow i kontroli (tar -cJf runs/runs1061.tar.xz -C out runs)
+ana1061.py        python3 ana1061.py out/all1061.log > out/ana1061.txt (log: kontrole IDENT; po rozpakowaniu archiwum do out/runs)
+posthoc1061.py    po wynikach (czyta out/runs po rozpakowaniu archiwum); out/posthoc1061.txt
+Silnik i programy 888 bez zmian.

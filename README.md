@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd pole bierze pracę: zegar i zapis razem (audyt 1061)
+
+Poprzedni audyt pokazał, że pole wykonuje przy przejściu z n = 2 na n = 1 pracę tysiące razy większą niż zmiana jego energii
+położenia, bo fala sama zmienia się w czasie. Teraz rozłożyliśmy tę zmianę na trzy źródła: obrót wewnętrznego zegara cząstki
+wobec zapisanej fali, dopisywanie nowej fali przez cząstkę i zanikanie starej. W przejściu około trzech czwartych pracy
+(w pozytonium dwie trzecie) daje obrót zegara, jedną piątą do jednej trzeciej dopisywanie, kilka procent zanik; wszystkie
+działają w tę samą stronę. Żadne źródło nie przeważa na tyle, by uznać je za jedyną energię pola. Na orbicie zatrzymanej
+w n = 2 obrót zegara równoważy zanik, w n = 1 głównie dopisywanie. Wodór w obu stanach spinowych i para- i ortopozytonium
+zachowują się tak samo. Jedno z zapisanych przed biegami sprawdzeń (czy rachunek się domyka) formalnie nie przeszło — sonda
+źle przypisała skok orbity na początku przejścia; po poprawieniu tego po fakcie wszystko się domyka. Silnik bez zmian.
+
 #### Energia oddziaływania nie zastępuje konta pola (audyt 1060)
 
 Pole prowadzące przyciąga cząstkę tak, jakby miało energię położenia U (zależną od tego, gdzie cząstka jest względem fali).

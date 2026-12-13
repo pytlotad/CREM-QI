@@ -1,0 +1,61 @@
+PREREG 1061 -- 2026-12-13 15:27:15 CET
+ROZBICIE CZLONU JAWNEGO dU/dt|_r NA ZEGAR, ZAPIS I ZANIK: KTORY CZLON NIESIE PRACE PROWADZENIA (~6,5e-3 Ha) W PRZEJSCIU 2 -> 1?
+Polecenie autora: "Zrobmy 1" (kandydat 1 z 1060).  Sonda tylko z wydrukiem: local1061 = local888 + DUDT (linie "#"), dynamika bez zmian.
+
+JUZ PRZED PREREGIEM
+- 1060: U = -kappa Re[Psi e^{-i phi}], Psi = F e^{-GAM t}; spadek U przez przejscie 1,6e-6 Ha, praca -W_g 6,5e-3 Ha (wodor A4).
+- local888 przeczytany: F zmienia sie tylko przez zapis (deposit po kroku); faza zegara phi (CLOCK 3: dphi = sum p.v - spin); sila
+  Fg = -grad U (przy GBAL ograniczona: przy E_f <= -EDEB odcinana skladowa wzdluz v, praca 0); skok skryptowy TJ = TDRAG = 30000 do kola
+  NJ 1,865010 (zmiana polozenia bez pracy).  Czasy 888: 16 biegow ~57 min przy -P 3.
+- Wyniki 888 / 1060 (archiwa) znane; nowe biegi nie byly uruchamiane.
+
+ZMIANA (local1061.cpp = local888.cpp + DUDT; DUDT 0: wyjscie identyczne z local888)
+  dU/dt = grad U . v_rel + dU/dt|_r,  dU/dt|_r = G + P (+ zapis skokowo),
+    G = kappa GAM Re[Psi e^{-i phi}]           (zanik),
+    P = -kappa phidot Im[Psi e^{-i phi}]       (obrot fazy zegara, phidot z deriv, ze spinem),
+    zapis: dU_W = U(po deposit) - U(przed deposit) przy tym samym stanie i czasie,
+    skok: dU_J = U(start kroku) - U(po deposit poprzedniego kroku).
+  W kazdym kroku: dU_M = U(koniec, przed deposit) - U(start); calki G, P i W_full = int Fg_bez_odciecia . v_rel wagami RK4 (jak W_g).
+  Sumy osobno dla t < TDRAG i t >= TDRAG (jak WgTD): linia "# 1061 SUM iv dUtot dM dW dJ G P Wfull Wg"; co obieg "# 1061 CYC k t dM dW dJ G P Wfull".
+  Tozsamosci: dUtot = dM + dW + dJ (teleskop), dM = -Wfull + G + P (do bledu kwadratury).
+BIEGI  888 A4 x 4 kanaly (wodor F=0, F=1, p-Ps, o-Ps), ustawienia z jobs888 bez zmian + DUDT 1; kontrole bajtowe: krotkie C1, C2, C3 z 888
+  (DUDT 0 i DUDT 1 bez linii "#" wobec local888).  -P 2, ulimit -v 2500000.
+PYTANIA (kazdy kanal osobno)
+ H1061k  Kontrola: C1-C3 DUDT 0 = local888 bajtowo; linie danych (bez "#") biegow DUDT 1 = archiwum 888 A4 bajtowo (4/4).
+ H1061z  Domkniecie: |dM - (-Wfull + G + P)| < 1e-3 |Wfull| po TDRAG (4/4) i |dUtot - (dM + dW + dJ)| < 1e-12.
+ H1061c (GLOWNA C)  Czlon dominujacy po TDRAG: ktory z G, P, W (zapis), J (skok) spelnia |Wfull - X| < 0,1 |Wfull|?  Wg preregu pytanie
+        rozstrzygajace: P (zegar) dominujacy w 4/4.  Przewidywanie: niepewne (zapis i zegar moga byc duze i sie znosic).
+ H1061o (raport)  Odciecie GBAL: Wfull - Wg (praca odcieta) po TDRAG; przed TDRAG: G, P, W, Wfull (blokada n = 2 i dojscie).
+ H1061s (raport)  Bilans na blokadach (okna jak 1060: n = 2 cykle t w [0,8 TDRAG; TDRAG), n = 1 ostatnie 20 %): srednie tempa na obieg
+        G, P, W, Wfull (w Ha / jednostke czasu i w MHz na obieg).
+DECYZJA
+  P dominujacy -> praca prowadzenia to obrot zegara wobec zapisanego pola: energia pola musi byc liczona w ukladzie zegara (kandydat:
+  energia z czestosci fazy, nie z U).  W dominujacy -> prace niesie zapis (zrodlo): konto pola = energia zapisu.  Zaden -> znoszenie sie
+  czlonow; raport ich wielkosci.  H1061z NIE -> rozklad niewazny (blad kwadratury), naprawa sondy przed wnioskami.
+LIMITS  Jedno ramie (A4), jedno ustawienie (S3, C 137, Gamma 1e-3); sonda tylko z wydrukiem.
+UJAWNIENIE  local1061.cpp, jobs1061.py, all.sh, ana1061.py pisane po tym preregu.
+
+UZUPELNIENIE 1 -- 2026-12-13 15:51:16 CET
+CZASY  Kontrole 15:30:38; biegi 15:30-15:50:51 (4, -P 2), pliki .err puste, bez OOM (journalctl -k od 15:28: 0).
+ODSTEPSTWA  brak w regulach.  posthoc1061.py dopisany po wynikach (nizej).
+WERDYKTY (out/ana1061.txt)
+ H1061k  TAK: C1-C3 DUDT 0 i dane DUDT 1 = local888 bajtowo (6/6); linie danych A4 x 4 = archiwum 888 bajtowo (12 400 / 12 400 / 6 204 / 6 203).
+ H1061z  NIE (0/4), formalnie: kwadratura domknieta |dM - (-Wfull + G + P)| / |Wfull| = 0,9-9,4e-9, ale |dUtot - (dM + dW + dJ)|
+        = 1,2e-7 = |dJ|: sonda bierze U poczatkowe przedzialu 1 juz PO skoku skryptowym TJ = TDRAG, a dJ liczy ten skok -- blad
+        ksiegowania w definicji, nie kwadratury.  Wg decyzji preregu rozklad formalnie niewazny.
+ H1061c (GLOWNA C)  NIE (0/4): brak czlonu dominujacego (> 90 %).  Po TDRAG (X / Wfull): zegar P 0,756 (wodor F=0, F=1), 0,646 (p-Ps,
+        o-Ps); zapis W 0,214 / 0,309; zanik G 0,030 / 0,045; skok J 2e-5.  Wszystkie tego samego znaku (dodaja sie, nie znosza);
+        suma - dUtot = 1,00002 Wfull.
+ H1061o (raport)  Odciecie GBAL po TDRAG: wodor 2,159e-4 Ha (3,4 % Wfull; konto 888 liczy W_g = -6,517e-3 zamiast -6,301e-3), Ps 0.
+        Przed TDRAG (dojscie N0 2,02 i blokada n = 2): Wfull -2,461e-3 (wodor) / -1,231e-3 (Ps): P 97,7 % / 94,9 %, G 2,2 % / 4,9 %,
+        zapis 1e-5.
+ H1061s (raport)  Blokada n = 2 (przed TDRAG): G = -P (na obieg -773 / +781 MHz wodor, -1 529 / +1 543 MHz Ps), zapis ~0,
+        Wfull +8,4 / +14,8 MHz na obieg.  Blokada n = 1 (koniec): P +1 171 MHz na obieg = zapis -990 + zanik -162 (+ Wfull +18,7) wodor;
+        Ps P +2 321 = -1 979 - 323 (+19,8).  F=0 = F=1 i p-Ps = o-Ps do 1e-4 wzglednie.
+RAPORT  Praca prowadzenia w przejsciu to w 2/3-3/4 obrot zegara wobec zapisanego pola, w 1/5-1/3 zapis zrodla, w 3-5 % zanik.  Na
+        blokadzie n = 2 obrot zegara rownowazy zanik, na n = 1 -- glownie zapis.
+POST HOC (posthoc1061.py, out/posthoc1061.txt)  Z U poczatkowym sprzed skoku (Ulast przedzialu 0): dUtot - (dM + dW + dJ) = 3-8e-16
+        w 4/4 -- teleskop domkniety; brak w H1061z to wylacznie ksiegowanie skoku.  Udzialy G / P / W od tego niezalezne (calki krokowe).
+DECYZJA  Wg preregu: H1061z NIE -> rozklad formalnie niewazny; H1061c NIE -> zaden czlon nie dominuje, raport wielkosci.  Po fakcie
+        przyczyna znana i nieistotna dla udzialow; wynik C traktowac jako wskazanie: prace niosa zegar i zapis razem, wiec energia pola
+        nie jest ani sama energia fazy zegara, ani sama energia zapisu.  Konto E_f (882-888) zostaje.

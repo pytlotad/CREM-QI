@@ -1,0 +1,47 @@
+# 1061: dU/dt split, 888 A4 + DUDT 1
+controls C1-C3 (DUDT0 and DUDT1 data): 6/6 IDENT
+A4_H_F0 data lines vs archive 888: IDENT (12400 / 12400 lines)
+A4_H_F1 data lines vs archive 888: IDENT (12400 / 12400 lines)
+A4_P_pPs data lines vs archive 888: IDENT (6204 / 6204 lines)
+A4_P_oPs data lines vs archive 888: IDENT (6203 / 6203 lines)
+H1061k: TAK
+
+## sums (Ha); iv 0: t < TDRAG, iv 1: t >= TDRAG
+H_F0   iv 0 dUtot +2.336098e-06 dM +2.301263e-06 dW +3.483497e-08 dJ +0.000000e+00 G -5.532717e-05 P -2.403216e-03 Wfull -2.460845e-03 Wg -2.460845e-03
+H_F0   iv 1 dUtot +1.690948e-06 dM +1.349598e-03 dW -1.347907e-03 dJ -1.216043e-07 G -1.894397e-04 P -4.761644e-03 Wfull -6.300682e-03 Wg -6.516622e-03
+H_F1   iv 0 dUtot +2.336098e-06 dM +2.301262e-06 dW +3.483542e-08 dJ +0.000000e+00 G -5.532720e-05 P -2.403214e-03 Wfull -2.460842e-03 Wg -2.460842e-03
+H_F1   iv 1 dUtot +1.690920e-06 dM +1.349596e-03 dW -1.347905e-03 dJ -1.216048e-07 G -1.894397e-04 P -4.761646e-03 Wfull -6.300682e-03 Wg -6.516621e-03
+P_pPs  iv 0 dUtot +2.311450e-06 dM +2.278112e-06 dW +3.333848e-08 dJ +0.000000e+00 G -6.066289e-05 P -1.167802e-03 Wfull -1.230743e-03 Wg -1.230743e-03
+P_pPs  iv 1 dUtot +1.709031e-06 dM +1.351426e-03 dW -1.349717e-03 dJ -1.201464e-07 G -1.952588e-04 P -2.819553e-03 Wfull -4.366238e-03 Wg -4.366238e-03
+P_oPs  iv 0 dUtot +2.311458e-06 dM +2.278117e-06 dW +3.334077e-08 dJ +0.000000e+00 G -6.066586e-05 P -1.167487e-03 Wfull -1.230431e-03 Wg -1.230431e-03
+P_oPs  iv 1 dUtot +1.729075e-06 dM +1.351075e-03 dW -1.349346e-03 dJ -1.201768e-07 G -1.952734e-04 P -2.819670e-03 Wfull -4.366018e-03 Wg -4.366018e-03
+
+## H1061z closure (iv 1)
+H_F0   |dM-(-Wfull+G+P)|/|Wfull| 9.422e-09  |dUtot-(dM+dW+dJ)| 1.216e-07  NIE
+H_F1   |dM-(-Wfull+G+P)|/|Wfull| 8.924e-10  |dUtot-(dM+dW+dJ)| 1.216e-07  NIE
+P_pPs  |dM-(-Wfull+G+P)|/|Wfull| 2.416e-09  |dUtot-(dM+dW+dJ)| 1.201e-07  NIE
+P_oPs  |dM-(-Wfull+G+P)|/|Wfull| 1.812e-09  |dUtot-(dM+dW+dJ)| 1.202e-07  NIE
+H1061z: 0/4 -> NIE
+
+## H1061c (GLOWNA C): dominant term, |Wfull - X| < 0.1 |Wfull| (iv 1)
+H_F0   Wfull -6.300682e-03  X/Wfull: G +0.0301 P +0.7557 W +0.2139 J +0.0000  (G+P+W+J-dUtot)/Wfull 1.000019  dominant brak
+H_F1   Wfull -6.300682e-03  X/Wfull: G +0.0301 P +0.7557 W +0.2139 J +0.0000  (G+P+W+J-dUtot)/Wfull 1.000019  dominant brak
+P_pPs  Wfull -4.366238e-03  X/Wfull: G +0.0447 P +0.6458 W +0.3091 J +0.0000  (G+P+W+J-dUtot)/Wfull 1.000028  dominant brak
+P_oPs  Wfull -4.366018e-03  X/Wfull: G +0.0447 P +0.6458 W +0.3091 J +0.0000  (G+P+W+J-dUtot)/Wfull 1.000028  dominant brak
+H1061c (GLOWNA C, P dominujacy): 0/4 -> NIE
+
+## H1061o (raport): clip and pre-TDRAG
+H_F0   after: Wfull - Wg +2.159399e-04 (clipped work)  before: G -5.5327e-05 P -2.4032e-03 W +3.4835e-08 Wfull -2.4608e-03 dUtot +2.3361e-06
+H_F1   after: Wfull - Wg +2.159388e-04 (clipped work)  before: G -5.5327e-05 P -2.4032e-03 W +3.4835e-08 Wfull -2.4608e-03 dUtot +2.3361e-06
+P_pPs  after: Wfull - Wg +0.000000e+00 (clipped work)  before: G -6.0663e-05 P -1.1678e-03 W +3.3338e-08 Wfull -1.2307e-03 dUtot +2.3115e-06
+P_oPs  after: Wfull - Wg +0.000000e+00 (clipped work)  before: G -6.0666e-05 P -1.1675e-03 W +3.3341e-08 Wfull -1.2304e-03 dUtot +2.3115e-06
+
+## H1061s (raport): mean rates on locks (Ha / time unit; per cycle in MHz)
+H_F0   n2 [24000,30000) cycles  119 T 50.293  G -2.3361e-09 P +2.3603e-09 W +1.1898e-12 M -1.1895e-12 Wfull +2.5335e-11  | per cycle MHz: G -773.06 P +781.05 W +0.39 Wfull +8.38
+H_F0   n1 last 20%      cycles 2479 T 6.287  G -3.9132e-09 P +2.8310e-08 W -2.3944e-08 M +2.3944e-08 Wfull +4.5206e-10  | per cycle MHz: G -161.87 P +1171.04 W -990.47 Wfull +18.70
+H_F1   n2 [24000,30000) cycles  119 T 50.293  G -2.3361e-09 P +2.3603e-09 W +1.1898e-12 M -1.1898e-12 Wfull +2.5332e-11  | per cycle MHz: G -773.06 P +781.05 W +0.39 Wfull +8.38
+H_F1   n1 last 20%      cycles 2479 T 6.287  G -3.9132e-09 P +2.8310e-08 W -2.3944e-08 M +2.3944e-08 Wfull +4.5205e-10  | per cycle MHz: G -161.87 P +1171.03 W -990.46 Wfull +18.70
+P_pPs  n2 [24000,30000) cycles   58 T 100.532  G -2.3116e-09 P +2.3329e-09 W +1.0413e-12 M -1.0416e-12 Wfull +2.2349e-11  | per cycle MHz: G -1529.06 P +1543.15 W +0.69 Wfull +14.78
+P_pPs  n1 last 20%      cycles 1240 T 12.566  G -3.9041e-09 P +2.8074e-08 W -2.3931e-08 M +2.3931e-08 Wfull +2.3928e-10  | per cycle MHz: G -322.80 P +2321.24 W -1978.65 Wfull +19.78
+P_oPs  n2 [24000,30000) cycles   58 T 100.533  G -2.3116e-09 P +2.3329e-09 W +1.0413e-12 M -1.0417e-12 Wfull +2.2331e-11  | per cycle MHz: G -1529.06 P +1543.15 W +0.69 Wfull +14.77
+P_oPs  n1 last 20%      cycles 1240 T 12.567  G -3.9042e-09 P +2.8070e-08 W -2.3927e-08 M +2.3926e-08 Wfull +2.3924e-10  | per cycle MHz: G -322.83 P +2321.02 W -1978.41 Wfull +19.78

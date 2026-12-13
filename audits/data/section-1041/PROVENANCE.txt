@@ -1,0 +1,5 @@
+AUDYT 1041 -- PROVENANCE (CZYNNIK g ELEKTRONU ZWIAZANEGO W H 1s NA SCIEZCE MECHANICZNEJ; F = 0 / F = 1; ZE ZMIANA 1037 I BEZ)
+Drzewo ede4cda5.  Pomiar: J. S. Tiedeman, H. G. Robinson, PRL 39, 602 (1977): g_J(H 1s)/g_s - 1 = -17,709(13)e-6 (za 498).
+Prereg prereg1041.txt (2026-12-13 04:23; UZUPELNIENIE 1 04:25).
+Sonda p1041.cpp: g++ -O2 -std=c++20 $(root-config --cflags) -I<repo> p1041.cpp $(root-config --libs); LC_ALL=C, ulimit -v 4000000.
+  ./p1041 > out/p1041_new.txt (stderr out/p1041_new.err); CREM_NO_EXT_HIDDEN=1 ./p1041 > out/p1041_off.txt (out/p1041_off.err).

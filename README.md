@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Elektron w atomie wodoru w polu magnetycznym: druga, niezależna droga daje ten sam wynik (audyt 1041)
+
+Moment magnetyczny elektronu związanego w atomie wodoru jest o 17,709 części na milion mniejszy niż swobodnego (pomiar
+Tiedemana i Robinsona z 1977 r.). Nasz model odtwarzał to dotąd uproszczoną drogą: rachunkiem uśrednionym po orbicie.
+Teraz policzyliśmy to wprost. Elektron krąży wokół protonu pod działaniem wszystkich sił silnika, łącznie z siłą
+zewnętrznego pola magnetycznego, a obrót jego spinu liczymy chwila po chwili wzdłuż tej orbity. Wynik to −17,707 części na
+milion, zarówno gdy spiny elektronu i protonu są równoległe (F = 1), jak i przeciwne (F = 0). Zgadza się z pomiarem
+w jego niepewności i z drogą uproszczoną. Zmiana z audytu 1037 przesuwa wynik o niecałą tysięczną część na milion, czyli
+o wielkość niemierzalną. Ważny szczegół: wynik wymaga, by pole było włączane powoli w porównaniu z okresem obiegu, tak jak
+w każdym doświadczeniu. Pole włączone nagle dałoby inną orbitę i wartość bliską zeru.
+
 #### Model Baruta i Zanghiego w atomie: spin–orbita z odwrotnym znakiem (audyt 1040)
 
 Te same równania Baruta i Zanghiego, które w jednorodnym polu magnetycznym zgadzały się z Diracem (audyt 1039), policzyliśmy

@@ -1,0 +1,55 @@
+AUDYT 1041 -- CZYNNIK g ELEKTRONU ZWIAZANEGO W WODORZE 1s NA SCIEZCE MECHANICZNEJ SILNIKA (SILA LORENTZA POLA ZEWNETRZNEGO
++ THOMAS-BMT WZDLUZ CALKOWANEJ ORBITY), F = 0 I F = 1 OSOBNO, ZE ZMIANA 1037 I BEZ NIEJ, WOBEC POMIARU -17,709(13)e-6.
+SONDA NA FUNKCJACH SILNIKA, BEZ BIEGOW PRODUKCYJNYCH, KOD BEZ ZMIAN.
+PREREG 2026-12-13 04:23 (przed kodem sondy).  Polecenie autora: "Zrobmy 2" (kandydat 2 z 1040: Zeeman wodoru, F = 0 / F = 1).
+JUZ PRZED PREREGIEM.  498/499: sciezka sekularna (orbitAveragedBmtAngularVelocities + Larmor orbity 499) daje g_J/g_s - 1 =
+  -17,697e-6 (L = hbar/2) i -17,706e-6 (L = hbar); wiersz [W] walidacji -17,70.  Pomiar -17,709(13)e-6 (Tiedeman i Robinson,
+  PRL 39, 602 (1977)).  498f i 499e: "sciezka pelna nie przeliczona".  1037: sila -dp_hid/dt pedu ukrytego pola zewnetrznego
+  w allExternalForces / retardedExternalForces (CREM_NO_EXT_HIDDEN=1 wylacza).  Oszacowanie przed rachunkiem: p_hid / (m omega_L r)
+  ~ alfa^2, wiec wklad 1037 do g_J ~ alfa^2 x 9e-6 ~ 5e-10 (ponizej rozdzielczosci).
+RACHUNEK.  p1041.cpp (#include modules/crem_collapse.hpp, jak p1036): para proton,electron; srodek masy w poczatku, orbita
+  kolowa wzgledna r = pairBohrRadius, v = sqrt(k/(mu r)) (L = hbar), normalna orbity n = x, y, z (srednia z trzech = srednia
+  izotropowa dla formy kwadratowej w n); B = +-B0 z, B0 = 1 T.  Start adiabatyczny (Larmor/Faraday): v_i += omega_L x r_i,
+  omega_L = secularLarmorAngularVelocity().  RK4 na pozycjach i predkosciach z relativisticAcceleration(allExternalForces(s))
+  (suma chwilowa), N = 4000 krokow na okres keplerowski T, dwa okresy; momenty wlasne zamrozone (precesja nadsubtelna 1,4 GHz
+  wobec obiegu 6,6e15 Hz), lab = wlasny, elektryczny = v x mu/c^2.  Tempo spinu elektronu Omega_z = -(q/m) B_eff.z,
+  B_eff = thomasBmtEffectiveField(v_e, localRelativisticFields(s, {s}).at_e, g_e), srednia trapezowa po 2T.
+  R = [<Omega_z>(+B) - <Omega_z>(-B)] / (2 Omega_free), Omega_free jak w walidacji; g_J/g_s - 1 = R - 1, srednia po n.
+  Kanaly: F = 1 -- spin elektronu +z, spin protonu +z (rownolegle); F = 0 -- spin elektronu +z, spin protonu -z.
+  Biegi sondy: domyslny (nowy) i CREM_NO_EXT_HIDDEN=1 (wylaczony 1037); B0 = 1 T i 0,1 T; start adiabatyczny i bez Larmora.
+PYTANIA.
+  H1041c (kontrola): obrot normalnej orbity n0 = x wokol z: [phi(+B) - phi(-B)]/2 po 2T = omega_L 2T do 1e-2 wzglednie (oba kanaly).
+  H1041g (GLOWNA): nowy, start adiabatyczny, B0 = 1 T: |g_J/g_s - 1 - (-17,709e-6)| < 0,05e-6 w F = 0 i w F = 1 -> TAK;
+    poza tym w ktorymkolwiek kanale -> NIE (podac wartosc).
+  H1041f: |(F = 1) - (F = 0)| < 0,02e-6 -> TAK.
+  H1041n: |nowy - wylaczony| < 0,01e-6 w kazdym kanale -> TAK (1037 nie rusza g_J).
+  H1041b: |B0 = 0,1 T - B0 = 1 T| < 0,02e-6 (nowy, adiabatyczny, kazdy kanal) -> TAK (liniowosc).
+  R (raport, bez reguly): start bez Larmora (nagle wlaczenie pola).
+DECYZJA.  Wynik zgodny -> sciezka mechaniczna = sekularna = pomiar; dopisek do 498/499 i 1037 w Model.md, tabela, paragraf, lista,
+  README, Artykul, log.  Niezgodny -> raport i kandydat; kod bez zmian w tym audycie.
+LIMITS.  Suma chwilowa (allExternalForces), nie opozniona; momenty zamrozone; orbita kolowa L = hbar (nie Langer L = hbar/2);
+  B^2 i wyzsze znoszone przez +-B; spin elektronu tylko wzdluz z; proton bez wlasnego g w tescie; p-Ps / o-Ps nie dotyczy
+  (omega_L = 0, g_J Ps poza tym audytem).
+UJAWNIENIE.  Drzewo ede4cda5.
+
+UZUPELNIENIE 1 (2026-12-13 04:25, po biegach sondy; mtime pliku zostawiony na chwili preregu).
+CZASY.  Kompilacja 04:24; oba biegi (nowy i CREM_NO_EXT_HIDDEN=1) 04:24:17-04:24:35.  stderr puste.
+ODSTEPSTWA.  Brak w rachunku.  Godzina naglowka uzupelnienia wpisana najpierw z wyprzedzeniem (04:33), poprawiona przed commitem.
+WERDYKTY (wg litery).
+  H1041c TAK: [phi(+B) - phi(-B)]/2 = 2,673177e-5 wobec omega_L 2T = 2,673106e-5 (stosunek 1,000027, oba kanaly, oba pola).
+  H1041g TAK: nowy, adiabatyczny, 1 T: F = 1 -17,7067e-6, F = 0 -17,7067e-6; |roznica od -17,709e-6| = 0,0023e-6 < 0,05e-6.
+    Normalne: n = x, y -19,9274 / -19,9271e-6, n = z -13,2656e-6 (anizotropia jak w formie kwadratowej, srednia izotropowa).
+  H1041f TAK: F = 1 - F = 0 = 0,0000e-6 (do 4 miejsc).
+  H1041n TAK: nowy - wylaczony = -0,0007e-6 w obu kanalach (wylaczony -17,7060e-6) < 0,01e-6; rzad zgodny z oszacowaniem
+    alfa^2 x 9e-6.
+  H1041b TAK: 0,1 T = 1 T do 4 miejsc (-17,7067e-6) w obu kanalach.
+RAPORT.  Sciezka mechaniczna = sekularna 499 (-17,706e-6 przy L = hbar) do 0,001e-6 = pomiar w niepewnosci 0,013e-6.
+  Linia przejscia spinowego elektronu przy 1 T: swobodny 28,024951 GHz (10,6973 mm; 115,9019 microeV); przesuniecie wiazania
+  -496,229 kHz (-2,05224e-3 microeV) wobec zmierzonego -496,294(364) kHz; roznica +64 Hz (2,7e-7 microeV); wklad 1037 20 Hz.
+  R (start nagly, bez predkosci Larmora): +0,0168e-6 (F = 1) / +0,0977e-6 (F = 0) przy obu polach (wylaczony +0,0175 / +0,0984):
+  wklad ruchu orbity +alfa^2/2 zamiast +alfa^2/6 -- wynik zalezy od sposobu wlaczenia pola; fizyczny jest start adiabatyczny
+  (pole wlaczane wolno wobec okresu obiegu; zgodny z pomiarem), nagly daje tez zaleznosc od F (0,08e-6).
+  p-Ps / o-Ps nie dotyczy (omega_L = 0).
+POST HOC.  Brak.
+DECYZJA.  Sciezka mechaniczna potwierdza g_J ze sciezki sekularnej (zamyka 498f/499e); 1037 zmienia g_J o -7e-10 (ponizej pomiaru).
+  Kod bez zmian.

@@ -1,0 +1,85 @@
+PREREG 1055 -- 2026-12-13 11:23:29 CET
+Dokladne sprawdzenie etapu L0 drogi pola lokalnego ("rdzen, zamkniety": blokady J, ciemnosc,
+przejscie z bilansem, rozklad poziomow, MODE 1 kolowe; audyty 871-891), tabela punktu 1 w
+audits/2026-11-30-zakres-prototypu-pola-lokalnego.md. Bez biegow prototypu, kod bez zmian.
+
+JUZ PRZED PREREGIEM
+- Przeczytana tabela punktu 1 (wiersze: poziomy / ciemnosc / przejscie 2 -> 1 / energia poziomu /
+  relatywistyka / elipsy) i wiersz L0 tabeli etapow.
+- Przeczytane linie werdyktow (H8xx...: TAK/NIE) z zapisanych out/ana8xx*.txt sekcji 872, 876-891.
+  Widac, ze czesc werdyktow tych audytow to NIE (np. 872p, 879o, 880e, 883j, 884r, 885s/p, 887m/a/k,
+  888w, 890e/r, 891e). Nie czytano jeszcze, ktore liczby tabeli L0 z ktorych linii pochodza.
+- Archiwa: runs/runs8xx.tar.xz w kazdej sekcji 871-891 (87 MB razem); skrypty ana*.py czytaja
+  out/runs (881, 882: archiwum ma juz prefiks out/runs).
+
+RACHUNEK
+1. Odtworzenie: kopia sekcji 871-891 w scratchpadzie (drzewo repo nietkniete), rozpakowanie archiwow
+   do out/runs (i out/runs_ph itp. wg zawartosci), uruchomienie KAZDEGO ana*.py sekcji 871-891,
+   wyjscie do nowego pliku, cmp z zapisanym out/ana*.txt.
+2. Mapa twierdzen: dla kazdego wiersza tabeli L0 znalezc w zapisanych (i odtworzonych) wyjsciach
+   liczby, na ktorych stoi, oraz werdykt, z ktorego pochodzi; osobno H F=0, H F=1, p-Ps, o-Ps.
+
+PYTANIA (wszystkie TAK/NIE, wg regul ponizej)
+H1055r  Odtwarzalnosc: kazdy ana*.py 871-891 z archiwum daje wyjscie bajt w bajt rowne zapisanemu.
+        TAK, jesli wszystkie identyczne; wyjatki tylko jawnie opisane w UZUPELNIENIU zapisanego
+        audytu (np. plik v1) nie licza sie jako NIE.
+H1055j  Blokady J: J_phi przyciagajace od gory i od dolu dla n = 1, 2, 3 w 4 kanalach.
+        TAK, jesli istnieje werdykt TAK (prereg) obejmujacy n = 1, 2 od gory i od dolu w 4 kanalach
+        ORAZ wynik dla n = 3 w 4 kanalach (prereg lub jawny raport).
+H1055d  Ciemnosc: R = (Gamma T/pi)^2 (granica malego b wzoru R_p) i brak doplaty pola przy reakcji
+        od |psi|^2. TAK, jesli werdykty glowne 876 i 877 sa TAK i liczby R/R_p tego potwierdzaja
+        w 4 kanalach (wyjatki poza zakresem musza byc jawne w tabeli L0, inaczej NIE).
+H1055p  Przejscie 2 -> 1: liczby 2,6e-6 (J = 1), 7e-7 (foton = |dE|), 2,3e-7 (dlug pola) i "linia z
+        poziomow = linia z fotonu" sa w wyjsciach 882-888, w 4 kanalach, i stoja na werdyktach TAK.
+        TAK, jesli wszystkie cztery; liczba z werdyktu NIE albo z POST HOC bez zaznaczenia -> NIE.
+H1055e  Energia poziomu: wzor s do 4e-5, skalowanie ~1/c^2 i ~1/L^2, reszta linii <= 1e-9 Ha
+        w 889/890 na werdyktach TAK, 4 kanaly. Regula jak H1055p.
+H1055m  MODE 1 kolowe = Sommerfeld do 0,3 % (890 i pozniej), 4 kanaly. Regula jak H1055p.
+H1055k  Elipsy: energia z ekstrapolacji kappa -> 0 (891, werdykt glowny TAK).
+H1055L  L0 "zamkniety" bez zastrzezen: TAK, jesli H1055r i wszystkie H1055j, d, p, e, m, k sa TAK.
+
+DECYZJA
+- H1055L TAK -> L0 zostaje jako odniesienie, wpis "sprawdzone 1055".
+- H1055L NIE -> tabela L0 dostaje poprawki (liczby i zastrzezenia wg mapy), L0 nadal odniesieniem
+  tylko w czesciach z TAK; bez nowych biegow w tym audycie.
+
+LIMITS
+- Bez biegow prototypu; tylko ponowne analizy z archiwow. Pamiec: ulimit -v 4000000, LC_ALL=C.
+- Rozpakowanie tylko w scratchpadzie; distributions/ nietkniete.
+
+UJAWNIENIE
+- Werdykty zapisanych wyjsc byly widziane przed preregiem (patrz wyzej).
+
+UZUPELNIENIE 1 (2026-12-13 11:26:36 CET, po analizie; reguly wyzej bez zmian).
+CZASY.  Kopia sekcji 871-891 i rozpakowanie 21 archiwow w scratchpadzie po preregu; 26 skryptow ana*.py uruchomionych kolejno
+  (LC_ALL=C, ulimit -v 4000000), rc 0 wszystkie, pliki .err puste; ana1055.py pisany po preregu, uruchomiony po odtworzeniu.
+ODSTEPSTWA (ujawnione).  (1) ana1055.py v1: wyrazenie regularne werdyktow 888 nie lapalo wiersza "H888m (GLOWNA M) TAK" (H1055p
+  wyszlo NIE z bledu parsowania) -- poprawione, H1055p TAK.  (2) v1 miala tez blad wzoru okresu (1/n^3 zamiast n^3) w wydruku
+  (Gamma T/pi)^2 -- poprawiony przed pierwszym uruchomieniem.  (3) Prog MODE 1 w v1 0,35 %, w v2 0,3 % (liczba z tabeli L0) -- werdykt
+  ten sam (NIE).  Wynik koncowy = v2 (out/ana1055.txt).
+WERDYKTY (wodor F = 0, F = 1, p-Ps, o-Ps).
+ H1055r TAK: 26/26 skryptow 871-891 bajt w bajt (out/repro1055.txt).
+ H1055j NIE: 880 (C 137) LOCK_phi 16/16 -- n = 1, 2, od gory i od dolu, 4 kanaly, J_phi 0,999998-2,000013, dryf <= 1,9e-10.  n = 3: tylko
+   872 GH / GP (S3 bez spinu, wodor 8/8, Ps w 24/24; przesuniecie 1e-4 - 3,4e-4 wodor, 4e-4 - 2,3e-3 Ps, "jeszcze nie w pelni
+   stacjonarne"); kanaly spinowe 872 S startowaly tylko z 1,03 / 2,03.  "n = 1, 2, 3 ... 4 kanaly" bez pokrycia dla n = 3.
+ H1055d TAK: 877 F R_p = (Gamma T/pi)^2 do 1e-3 (4,005e-6 / 2,562e-4 wodor, 1,600e-5 / 1,023e-3 Ps), E_rad / (P_L T R_p) 0,946-0,999,
+   W_g / (P_L T) <= 9,0e-4, PRZETRWA 8/8; H876l, H877f TAK.  Odchylenie 0,946 (wodor n = 1) = wygladzenie jadra (876 POST HOC).
+ H1055p TAK: 888 A4 / A5 PRZEJSCIE 8/8, |J_k - 1| 2,0e-7 (wodor) / 1,0e-6 (Ps), d wobec 885 S0 +6,0e-7 / +2,6e-6, 1 - phi -6,3e-7 ..
+   -6,9e-7, dlug -2,28e-7 / -1,16e-7; foton / poziomy - 1 +6,3e-7 / +6,3e-7 / +6,8e-7 / +6,5e-7; H888m TAK.  Uwaga: "2,6e-6" to d
+   (wobec blokady statycznej), nie |J_k - 1|; H888s NIE -- staly opor -7,1e-6 (wodor) / -3,7e-6 (Ps) nie gasnie (tabela L0 milczy).
+ H1055e NIE: wzor s do 3,6e-5 (24/24), 1/c^2 (6/6), 1/L^2 (890 S 8/8) -- TAK; reszta "<= 1e-9 Ha" tylko wodor (statycznie <= 4,8e-10,
+   linia 888 A4 -9,5e-10).  Ps n = 1: statycznie 2,5e-9 - 2,7e-9 (H889e, H889z NIE), linia 888 A4 p-Ps 4,9e-9, o-Ps 5,6e-9 Ha (32 / 37 MHz).
+ H1055m NIE: 890 wodor Z n = 1 0,9999, n = 2 0,9968 (= "0,3 %"), F = 0 / F = 1 n = 2 0,9961 (0,39 %); 894 n = 1 wodor i Ps (Z, F=0, F=1,
+   p-Ps, o-Ps) 0,9993 wobec Sommerfelda + 2 ciala (H894s, H894p TAK); Ps n = 2 kolowe MODE 1 bez wzoru dwoch cial (raport 890).  Werdykt
+   glowny 890 R NIE (elipsa); kolowe = jego podpunkty.
+ H1055k TAK: 891 K0 D <= 3,0e-11 Ha (8/8, 4 kanaly), liniowe w kappa do 2e-4; H891g TAK.  (H891e NIE: E8 bez danych.)
+ H1055L NIE.
+RAPORT.  Liczby tabeli L0 sa prawdziwe dla wodoru w wiekszosci wierszy; trzy wiersze przesadzaja zasieg: n = 3 (bez spinu), reszta linii
+  (Ps 5x wieksza), MODE 1 (0,39 % w kanalach spinowych n = 2, Ps n = 2 nie sprawdzone).  Przejscie ma niewymieniony staly opor.
+POST HOC (nie reguly).  Linie z poziomow i z fotonu (888 A4) roznia sie o 1 563 MHz (wodor) i 833 / 800 MHz (Ps) -- to samo 6,5e-7,
+  wiec "linia z poziomow = linia z fotonu" jest prawdziwa do 7e-7 wzglednie, ale nie do skali struktury nadsubtelnej (F=1 - F=0 -516 MHz
+  identyczne w obu, bo przesuniecie wspolne).
+DECYZJA (wg preregu, galaz NIE).  Tabela punktu 1 zakresu 2026-11-30 poprawiona: wiersze poziomy, przejscie, energia poziomu,
+  relatywistyka -- liczby i zastrzezenia jak wyzej; L0 zostaje odniesieniem w czesciach TAK (blokady n = 1, 2; ciemnosc; przejscie;
+  wzor spinu; elipsy kappa -> 0).  Bez nowych biegow.  Kandydaci do domkniecia: blokada n = 3 w 4 kanalach przy C 137 (880-podobny bieg),
+  zrodlo reszty Ps n = 1 2,5e-9 Ha (889 POST HOC (a)).

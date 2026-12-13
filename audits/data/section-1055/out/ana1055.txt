@@ -1,0 +1,88 @@
+=== 0. odtwarzalnosc (out/repro1055.txt) ===
+  skryptow 26, IDENT 26, rc!=0 0
+=== 1. blokady J_phi (880: C 137, O = od gory N0 n+0,02, U = od dolu n-0,02; 872: bez spinu) ===
+  880 O H n 1 F0   J_phi 1.000000 dryf 0.0e+00 LOCK T
+  880 O H n 1 F1   J_phi 1.000000 dryf 0.0e+00 LOCK T
+  880 O H n 2 F0   J_phi 2.000003 dryf 0.0e+00 LOCK T
+  880 O H n 2 F1   J_phi 2.000003 dryf 0.0e+00 LOCK T
+  880 O P n 1 oPs  J_phi 0.999999 dryf 0.0e+00 LOCK T
+  880 O P n 1 pPs  J_phi 0.999999 dryf 0.0e+00 LOCK T
+  880 O P n 2 oPs  J_phi 2.000012 dryf 0.0e+00 LOCK T
+  880 O P n 2 pPs  J_phi 2.000012 dryf 0.0e+00 LOCK T
+  880 U H n 1 F0   J_phi 1.000000 dryf 0.0e+00 LOCK T
+  880 U H n 1 F1   J_phi 1.000000 dryf 0.0e+00 LOCK T
+  880 U H n 2 F0   J_phi 2.000003 dryf 0.0e+00 LOCK T
+  880 U H n 2 F1   J_phi 2.000003 dryf 0.0e+00 LOCK T
+  880 U P n 1 oPs  J_phi 0.999998 dryf 1.9e-10 LOCK T
+  880 U P n 1 pPs  J_phi 0.999998 dryf 0.0e+00 LOCK T
+  880 U P n 2 oPs  J_phi 2.000013 dryf 0.0e+00 LOCK T
+  880 U P n 2 pPs  J_phi 2.000013 dryf 0.0e+00 LOCK T
+  880: n = 1, 2 x od gory/od dolu x 4 kanaly LOCK 16/16; n = 3 w 880: 0 biegow
+  872 (S3 bez spinu, c brak -- MODE 0 NR, wodor / Ps): wodor LOCK 23/24 (n = 1 7/8, n = 2 8/8, n = 3 8/8; |d| 0,02 12/12), pozytonium 24/24 (12/12); 0 falszywych.
+  872 kanaly spinowe S (F=0, F=1, p-Ps, o-Ps): starty 1,03 / 2,03 -- n = 3 nie bylo
+=== 2. ciemnosc (876 L: zablokowane; 877 F: reakcja od |psi|^2, c 137) ===
+  877 H n 1 F0   R_p 4.005e-06  (Gamma T/pi)^2 4.000e-06  E_rad/(P_L T R_p) 0.9464  W_g/(P_L T) +3.09e-06  PRZETRWA  T
+  877 H n 1 F1   R_p 4.005e-06  (Gamma T/pi)^2 4.000e-06  E_rad/(P_L T R_p) 0.9464  W_g/(P_L T) +2.80e-06  PRZETRWA  T
+  877 H n 2 F0   R_p 2.562e-04  (Gamma T/pi)^2 2.560e-04  E_rad/(P_L T R_p) 0.9963  W_g/(P_L T) +3.00e-04  PRZETRWA  T
+  877 H n 2 F1   R_p 2.562e-04  (Gamma T/pi)^2 2.560e-04  E_rad/(P_L T R_p) 0.9963  W_g/(P_L T) +3.01e-04  PRZETRWA  T
+  877 P n 1 oPs  R_p 1.600e-05  (Gamma T/pi)^2 1.600e-05  E_rad/(P_L T R_p) 0.9853  W_g/(P_L T) +1.54e-05  PRZETRWA  T
+  877 P n 1 pPs  R_p 1.600e-05  (Gamma T/pi)^2 1.600e-05  E_rad/(P_L T R_p) 0.9853  W_g/(P_L T) +1.54e-05  PRZETRWA  T
+  877 P n 2 oPs  R_p 1.023e-03  (Gamma T/pi)^2 1.024e-03  E_rad/(P_L T R_p) 0.9990  W_g/(P_L T) +8.88e-04  PRZETRWA  T
+  877 P n 2 pPs  R_p 1.023e-03  (Gamma T/pi)^2 1.024e-03  E_rad/(P_L T R_p) 0.9990  W_g/(P_L T) +8.97e-04  PRZETRWA  T
+  werdykty glowne: [('H876l', 'TAK'), ('H877f', 'TAK')]
+=== 3. przejscie 2 -> 1 (888 A4 GLOWNA M, A5; okno od TDRAG) ===
+  A4 H_F0   PRZEJSCIE |J_k - 1| 2.0e-07  d (wobec 885 S0) +5.99e-07  1-phi -6.34e-07  dlug E_f -2.28e-07  T
+  A5 H_F0   PRZEJSCIE |J_k - 1| 2.0e-07  d (wobec 885 S0) +5.99e-07  1-phi -6.36e-07  dlug E_f -2.28e-07  T
+  A4 H_F1   PRZEJSCIE |J_k - 1| 2.0e-07  d (wobec 885 S0) +5.99e-07  1-phi -6.34e-07  dlug E_f -2.28e-07  T
+  A5 H_F1   PRZEJSCIE |J_k - 1| 2.0e-07  d (wobec 885 S0) +5.99e-07  1-phi -6.36e-07  dlug E_f -2.28e-07  T
+  A4 P_pPs  PRZEJSCIE |J_k - 1| 1.0e-06  d (wobec 885 S0) +2.59e-06  1-phi -6.75e-07  dlug E_f -1.16e-07  T
+  A5 P_pPs  PRZEJSCIE |J_k - 1| 1.0e-06  d (wobec 885 S0) +2.59e-06  1-phi -6.92e-07  dlug E_f -1.16e-07  T
+  A4 P_oPs  PRZEJSCIE |J_k - 1| 1.0e-06  d (wobec 885 S0) +2.59e-06  1-phi -6.48e-07  dlug E_f -1.16e-07  T
+  A5 P_oPs  PRZEJSCIE |J_k - 1| 1.0e-06  d (wobec 885 S0) +2.59e-06  1-phi -6.67e-07  dlug E_f -1.16e-07  T
+  A4 F0    linia: poziomy 2,465,954,554.1 MHz, foton 2,465,956,117.0 MHz, foton/poziomy - 1 +6.34e-07
+  A4 F1    linia: poziomy 2,465,954,038.4 MHz, foton 2,465,955,601.3 MHz, foton/poziomy - 1 +6.34e-07
+  A4 p-Ps  linia: poziomy 1,233,692,177.0 MHz, foton 1,233,693,009.6 MHz, foton/poziomy - 1 +6.75e-07
+  A4 o-Ps  linia: poziomy 1,233,628,409.5 MHz, foton 1,233,629,209.1 MHz, foton/poziomy - 1 +6.48e-07
+  werdykty 888: [('H888r', 'TAK'), ('H888m', 'TAK'), ('H888s', 'NIE'), ('H888t', 'TAK'), ('H888z', 'TAK')]  (H888w NIE = blad znaku preregu, POST HOC <= 7,2e-9)
+=== 4. energia poziomu (889: E = Bohr(J_phi + s); 890 A: s ~ 1/L^2) ===
+  s_k/s_przewid - 1: -3.61e-05 .. +3.82e-06 (22 biegow ze spinem; p-Ps s_k = 0)
+  wodor n 1: max |reszta| statycznie 4.8e-10 Ha (8 biegow)
+  wodor n 2: max |reszta| statycznie 2.8e-10 Ha (8 biegow)
+  Ps    n 1: max |reszta| statycznie 2.7e-09 Ha (6 biegow)
+  Ps    n 2: max |reszta| statycznie 4.2e-11 Ha (6 biegow)
+  889 H889l (888 A4, linia = Bohr + spin + J_phi): reszty [-9.5e-10, 4.9e-09, 5.6e-09] Ha (wodor F=0; p-Ps; o-Ps)
+  werdykty 889: [('H889c', 'TAK'), ('H889e', 'NIE'), ('H889f', 'TAK'), ('H889l', 'TAK'), ('H889s', 'TAK'), ('H889z', 'NIE')]
+=== 5. MODE 1 kolowe (890 B wodor; 894 C / CP wodor i Ps, energia Jacksona) ===
+  890 wodor F0  n 1: E - E_B / Sommerfeld 0.9998
+  890 wodor F0  n 2: E - E_B / Sommerfeld 0.9961
+  890 wodor F1  n 1: E - E_B / Sommerfeld 0.9998
+  890 wodor F1  n 2: E - E_B / Sommerfeld 0.9961
+  890 wodor Z   n 1: E - E_B / Sommerfeld 0.9999
+  890 wodor Z   n 2: E - E_B / Sommerfeld 0.9968
+  894 CP_Z    n 1: D / R_ref (Sommerfeld + 2 ciala) 0.9993
+  894 CP_oPs  n 1: D / R_ref (Sommerfeld + 2 ciala) 0.9993
+  894 CP_pPs  n 1: D / R_ref (Sommerfeld + 2 ciala) 0.9993
+  894 C_F0    n 1: D / R_ref (Sommerfeld + 2 ciala) 0.9993
+  894 C_F1    n 1: D / R_ref (Sommerfeld + 2 ciala) 0.9993
+  894 C_Z     n 1: D / R_ref (Sommerfeld + 2 ciala) 0.9993
+  werdykty: [('H890r', 'NIE'), ('H890s', 'TAK'), ('H894p', 'TAK'), ('H894s', 'TAK')]  (890 R NIE przez elipse; kolowe n 1, 2 = podpunkty T)
+  Ps kolowe n = 2 MODE 1: tylko raport 890 (-2,60e-7 wobec czastki probnej -2,08e-7), bez wzoru dwoch cial
+=== 6. elipsy: kappa -> 0 (891) ===
+  K0_F0_e1   D +2.97e-11 Ha
+  K0_F0_e2   D +2.93e-11 Ha
+  K0_F1_e1   D +2.97e-11 Ha
+  K0_F1_e2   D +2.93e-11 Ha
+  K0_oPs_e1  D -1.89e-12 Ha
+  K0_oPs_e2  D +7.75e-12 Ha
+  K0_pPs_e1  D -1.89e-12 Ha
+  K0_pPs_e2  D +7.75e-12 Ha
+  werdykty 891: [('H891e', 'NIE'), ('H891g', 'TAK'), ('H891h', 'TAK'), ('H891k', 'TAK')]
+=== WERDYKTY ===
+H1055r: TAK
+H1055j: NIE
+H1055d: TAK
+H1055p: TAK
+H1055e: NIE
+H1055m: NIE
+H1055k: TAK
+H1055L: NIE

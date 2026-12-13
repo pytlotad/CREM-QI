@@ -12729,6 +12729,21 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy fundament prototypu pola lokalnego naprawdę stoi? (audyt 1055)
+
+Prototyp, w którym atom prowadzi własne pole, opiera się na pierwszym, „zamkniętym” etapie L0 (audyty 871–891). W tym etapie
+pole utrzymuje poziomy n, stan stacjonarny prawie nie świeci, a przejście z n = 2 na n = 1 oddaje foton o energii równej różnicy
+poziomów. Sprawdziliśmy go dokładnie, bez nowych symulacji. Wszystkie 26 analiz z tamtych audytów policzyliśmy ponownie z
+zapisanych biegów i każda dała dokładnie ten sam wynik, znak w znak. Potem porównaliśmy każdą liczbę z tabeli podsumowującej
+L0 z tymi wynikami, osobno dla wodoru F = 0 i F = 1 oraz para- i ortopozytonium.
+
+Większość się zgadza. Stan zablokowany jest ciemny zgodnie ze wzorem. Przejście kończy się w n = 1 (do jednej milionowej), a
+foton niesie energię różnicy poziomów do 7·10⁻⁷. Poziomy n = 1 i n = 2 przyciągają orbitę z góry i z dołu we wszystkich czterech
+kanałach. Trzy twierdzenia tabeli sięgały jednak dalej niż dowody. Poziom n = 3 sprawdzono tylko bez spinu. Mała reszta energii
+(poniżej 10⁻⁹ Ha) dotyczy tylko wodoru, a w pozytonium jest pięć razy większa. Zgodność z Sommerfeldem do 0,3 % dotyczy orbit
+bez spinu, a ze spinem przy n = 2 wynosi 0,39 %. Tabela nie mówiła też, że po przejściu zostaje mały, niegasnący opór. Tabelę
+poprawiliśmy. Kod się nie zmienił.
+
 #### Czy pole samo daje prawdopodobieństwa kwantowe? (audyt 1054)
 
 W mechanice kwantowej atom w mieszaninie dwóch stanów, np. pół na pół, przy pomiarze trafia do jednego z nich z

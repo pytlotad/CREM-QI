@@ -1,0 +1,7 @@
+AUDYT 1055 -- PROVENANCE (DOKLADNE SPRAWDZENIE RDZENIA L0 POLA LOKALNEGO 871-891; ODTWORZENIE ANALIZ Z ARCHIWOW, BEZ BIEGOW, KOD BEZ ZMIAN)
+Drzewo 2ef9e772.  Odtworzenie: kopia ../section-871 ... ../section-891 w scratchpadzie, runs/*.tar.xz rozpakowane do out/ (881, 882: archiwum
+  z prefiksem out/runs), kazdy ana*.py (26) uruchomiony w swojej sekcji, wyjscie porownane cmp z zapisanym out/<nazwa>.txt
+  -> out/repro1055.txt; kopia usunieta po analizie.
+ana1055.py -> out/ana1055.txt: czyta zapisane out/ana876-891, 894 .txt i werdykty z prereg872, 876, 877, 888, 889, 890, 891, 894.
+Twierdzenia: audits/2026-11-30-zakres-prototypu-pola-lokalnego.md, punkt 1 i wiersz L0 (poprawione w tym audycie).
+Prereg prereg1055.txt (2026-12-13 11:23; UZUPELNIENIE 1 11:26).

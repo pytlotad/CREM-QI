@@ -1,0 +1,47 @@
+AUDYT 1054 -- ZASADA III (REGULA BORNA) NA POLU LOKALNYM: CZY ZEJSCIE Z PROGU / WYBOR MODU DAJE STATYSTYKE BORNA PRZY
+MIESZANINIE STANOW?  PRZEGLAD ARCHIWOW, BEZ BIEGOW, KOD BEZ ZMIAN.
+PREREG 2026-12-13 11:17 (po lekturze kodu i opisow, przed przeliczeniem archiwum).  Polecenie autora: "Zrobmy to: Zasada III na
+  polu lokalnym ... czy zejscie z progu daje statystyke Borna przy mieszaninie stanow".
+JUZ PRZED PREREGIEM (lektura).
+  Regula Borna w silniku (zasada III, Model.md): wybor stanu przy powstaniu = rzut stanu koherentnego, P(k) = |c_k|^2; chwila
+    zdarzenia bez pamieci przy stalym tempie.  Na polu lokalnym nie byla badana jako osobne pytanie.
+  (A) Prototyp pola prowadzacego 2D (772-775, guide772/773): starty z mieszaniny 2-4 modow o losowych wagach w i fazach; opis
+    773: "zwyciezca tylko w 4/24 jest wsrod modow startu"; ana773.txt: zwyciezca = mod o najwiekszej wadze 2/24.
+  (B) Stala norma pola (784, guide784): "mieszaniny startowe stoja (w_max ~ 0,63)"; post784.txt: mediany w_max 0,625 -> 0,661 ->
+    0,636 (R6) i 0,635 -> 0,629 -> 0,606 (R8).
+  (C) Tor promieniowania L7 (971-985, local979): prawo RR 6 -- moc Crisp-Jaynesa P = FACC w A_dyn p1 p2, p2 = (E - E1N)/(E2N - E1N)
+    z energii orbity (nie waga modu), p1 = max(1 - p2, DELTA) (prog DELTA); moment sily zachowujacy J_r; brak elementu losowego.
+    Biegi zejscia 980 / 985: wszystkie z blokady n = 2, L = 3/2 (D_..._n2_L3), kanaly wodor F = 0 / F = 1, p-Ps / o-Ps.
+RACHUNEK.  ana1054.py: z archiwum section-773 (starts773.txt, out/ana773.txt, blok G, sukcesy): liczba zwyciezcow wsrod modow
+  startu wobec Borna (oczekiwane = wszystkie), liczba zwyciezcow = mod o najwiekszej wadze wobec oczekiwania Borna sum max(w),
+  log-wiarygodnosc Borna sum ln w(zwyciezca).  (B), (C): zapis z archiwum / kodu (bez rachunku).
+PYTANIA.
+  H1054a (A): czestosci zwyciezcow zgodne z Born -- zwyciezca zawsze wsrod modow startu i liczba "zwyciezca = najciezszy" w
+    2 sigma (dwumianowo) od sum max(w) -> TAK = Born w prototypie 2D.
+  H1054b (B): bez tlumienia mieszanina rozstrzyga sie (mediana w_max na koncu > 0,9) -> TAK.
+  H1054c (C): prawo zejscia zawiera element losowy / rozgalezienie, ktore przy starcie z mieszaniny daje pelny foton z
+    prawdopodobienstwem p2(0) -> TAK.
+  H1054s (C): ktorykolwiek bieg zejscia L7 startowal z mieszaniny (p2(0) < 1 - DELTA) -> TAK.
+DECYZJA.  Wszystkie NIE -> zasada III pozostaje importem rowniez na drodze pola lokalnego; zapis w bilansie importow prototypu
+  (Model.md), tabela audytow, paragraf, lista, README, Artykul, log.  Kod bez zmian.
+LIMITS.  Przeglad istniejacych biegow -- nowych startow z mieszaniny nie robiono; (A) to prototyp 2D bez spinu (p-Ps = o-Ps
+  identycznie, wodor bez kanalow F); (C) w kanalach F = 0 / F = 1 i p-Ps / o-Ps to samo prawo deterministyczne.
+UJAWNIENIE.  Drzewo ba4529f6.  Liczby (A) i (B) znane z opisow przed preregiem; ana1054 przelicza (A) z archiwum.
+UZUPELNIENIE 1 (2026-12-13 11:18, po przeliczeniu).
+CZASY.  Prereg 11:17; ana1054.py 11:18; uzupelnienie 11:18.
+ODSTEPSTWA.  Brak.
+WERDYKTY (wg preregu).
+  H1054a NIE: zwyciezca wsrod modow startu 4/24 (Born 24/24), 20 zwyciezcow z P_Born = 0 (log-wiarygodnosc -inf); zwyciezca =
+    mod najciezszy 2/24 wobec 15,81 +- 2,14 wg Borna (-6,5 sigma).  Wybor robi dynamika (atraktor dysypatywny, 784), nie wagi.
+  H1054b NIE: przy stalej normie mieszaniny stoja -- mediany w_max 0,636 (R6) i 0,606 (R8) na koncu (post784.txt).
+  H1054c NIE: prawo RR 6 jest deterministycznym rownaniem rozniczkowym (moc ~ p1 p2, p2 z energii orbity, prog DELTA); start z
+    mieszaniny dalby ciagle zejscie i ulamek energii fotonu, nie pelny foton z prawdopodobienstwem p2(0).
+  H1054s NIE: wszystkie biegi zejscia L7 (980, 985) startowaly z blokady n = 2, L = 3/2 (p2 ~ 1).
+RAPORT.  Na zadnym poziomie pola lokalnego statystyka Borna nie wychodzi: (A) wybor zalezy od dynamiki, nie od |c|^2, (B) bez
+  tlumienia nie ma wyboru, (C) zejscie jest polklasyczne (Crisp-Jaynes) i deterministyczne -- losowosc (chwila i kanal) jest w
+  silniku importem zasady III, a w prototypie prog DELTA tylko uruchamia zejscie ze stanu czystego.  Kanaly: (A), (B) bez spinu
+  (p-Ps = o-Ps); (C) wodor F = 0 / F = 1 i p-Ps / o-Ps -- to samo prawo, deterministyczne w kazdym.  Linia przejscia 2 -> 1
+  prototypu: wodor 10,1937 eV = 121,628 nm, Ps 5,098 eV = 243,21 nm (986), bez zmian.
+POST HOC.  Brak.
+DECYZJA.  Zasada III zostaje importem takze na drodze pola lokalnego; kod bez zmian.  Ewentualny test wprost (start L7 z
+  mieszaniny p2(0) = 0,5) przewidywalny z prawa RR 6 (ulamkowe zejscie) -- nie uruchamiac bez nowego mechanizmu losowosci.

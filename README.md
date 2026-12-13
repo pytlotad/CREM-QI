@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy pole samo daje prawdopodobieństwa kwantowe? (audyt 1054)
+
+W mechanice kwantowej atom w mieszaninie dwóch stanów, np. pół na pół, przy pomiarze trafia do jednego z nich z
+prawdopodobieństwem równym jego udziałowi (reguła Borna). Silnik modelu losuje to wprost, czyli bierze tę regułę jako założenie.
+Sprawdziliśmy w zapisanych wcześniej biegach, czy prototyp, w którym atom prowadzi własne pole, daje tę regułę sam. Nie daje.
+Gdy pole startowało z mieszaniny kilku stanów, wygrywał zwykle stan, którego na starcie w ogóle nie było (20 razy na 24), a stan
+o największym udziale wygrał 2 razy zamiast oczekiwanych około 16. Bez tłumienia mieszanina w ogóle się nie rozstrzyga. Zejście
+z n = 2 na n = 1 jest w prototypie płynne i z góry określone, więc z mieszaniny dałoby ułamek fotonu zamiast całego fotonu
+z pewnym prawdopodobieństwem. Wynik jest ten sam dla wodoru (F = 0 i F = 1) i pozytonium (para i orto). Reguła Borna zostaje
+założeniem. Kod się nie zmienił.
+
 #### Czy ktoś zmierzył skrętność fotonu Lyman α? (audyt 1053)
 
 Model mówi, że foton wysłany wzdłuż osi obrotu elektronu jest prawoskrętny, w przeciwną stronę lewoskrętny, a w płaszczyźnie

@@ -1,0 +1,46 @@
+AUDYT 1051 -- CZY STRUMIEN c REGULY ANIHILACJI (1050) WYNIKA Z DRGANIA DIRACA MODELU (718)?  OFFLINE, BEZ BIEGOW, KOD BEZ ZMIAN.
+PREREG 2026-12-13 10:57 (przed rachunkiem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1050).
+JUZ PRZED PREREGIEM.
+  Regula 1050: sigma v = pi (r_1 + r_2)^2 c; postulaty: kontakt na sumie promieni klasycznych, strumien c.
+  Obiekt modelu (713/718, decyzja autora po 717): izotropowe drganie Diraca, amplituda hbar/(2mc) na os, czestosc 2 m c^2/hbar,
+    czyli na kazdej osi x_i = A cos(w t + phi_i), amplituda predkosci A w = c na os.  Geometria Becka (plaski okrag, predkosc c)
+    wykluczona pomiarem w 1023 -- tylko raport.
+  Szacunek w glowie przed preregiem: dla obiektu 718 przy niezaleznych fazach <|dv|^2> = 3 c^2, wiec <|dv|> ~ 1,6 c (oczekuje
+    NIE w glownym pytaniu); dla wartosci wlasnych skladowej predkosci Diraca (+-c) roznica skladowych wzdluz osi ma <|.|> = c.
+RACHUNEK.  zit1051.py (numpy, 10^7 losowan na wariant, ziarno 1051; tam, gdzie jest, wzor analityczny):
+  (D)  obiekt 718, dwie czastki, 6 niezaleznych faz: <|v1 - v2|>/c (pelna predkosc wzgledna -- strumien kinetyczny sigma <v_rel>);
+       oraz <|v1n - v2n|>/c (skladowa wzdluz linii srodkow, analitycznie 8/pi^2).
+  (Dc) obiekt 718 z fazami skorelowanymi (druga czastka faza + pi na kazdej osi): to samo.
+  (A)  wartosci wlasne skladowej predkosci Diraca +-c (jedna skladowa ostra), dwie niezalezne czastki: <|dv_n|>/c (analit. 1).
+  (B)  izotropowe kierunki, predkosc c kazdej czastki, niezalezne: <|v1 - v2|>/c (analit. 4/3).
+  (C)  okrag Becka, predkosc c, wspolplaszczyznowe, niezalezne fazy: <|v1 - v2|>/c (analit. 4/pi) -- raport.
+PYTANIA.
+  H1051k (kontrola): Monte Carlo = wzory analityczne (A, B, C, D-skladowa) do 1e-3 wzglednie.
+  H1051g (GLOWNA): obiekt modelu 718, strumien kinetyczny: |<|v1 - v2|>/c - 1| < 1e-3 -> TAK = postulat "strumien c" wynika
+    z drgania 718 i przestaje byc postulatem.
+  H1051n: obiekt 718, skladowa wzdluz linii srodkow: |<|dv_n|>/c - 1| < 1e-3.
+  H1051q: wartosci wlasne Diraca, skladowa wzdluz linii srodkow: |<|dv_n|>/c - 1| < 1e-3 (raport, czy jakikolwiek wariant daje c).
+DECYZJA.  H1051g TAK -> postulat strumienia zastapiony w Model.md wnioskiem z 718 (kod bez zmian, liczba ta sama).  H1051g NIE ->
+  postulat zostaje; zapis, ktore warianty daja c i dlaczego zaden nie jest obiektem modelu w statystyce strumienia (bez wyboru
+  wariantu po fakcie).  Dokumentacja: Model.md (tabela, paragraf, lista), README, Artykul, log.
+LIMITS.  Klasyczna srednia predkosci zamiast amplitudy QED; brak korelacji spinowej singletu w (D) poza wariantem Dc (rozmycie nie
+  zalezy od spinu, 1023: p-Ps = o-Ps, wodor F = 0 = F = 1 -- wodor i tak bez anihilacji).  Postulat odleglosci 2 r_e nie badany.
+UJAWNIENIE.  Drzewo c4ffbdfa.  Szacunek (D) w glowie przed preregiem, zapisany wyzej.
+UZUPELNIENIE 1 (2026-12-13 10:58, po rachunku).
+CZASY.  Prereg 10:57; zit1051.py 10:58.
+ODSTEPSTWA.  Brak.
+WERDYKTY (wg preregu).
+  H1051k TAK: MC = analityka do 3,5e-4 (8/pi^2, 1, 4/3, 4/pi dwa razy).
+  H1051g NIE: obiekt 718, fazy niezalezne: <|v1 - v2|> = 1,62411(19) c (<|dv|^2> = 3 c^2, zgodnie z szacunkiem).
+  H1051n NIE: obiekt 718, skladowa wzdluz linii srodkow: 0,81184(18) c (8/pi^2 = 0,81057 dla osi ustalonej).
+  H1051q TAK: wartosci wlasne skladowej predkosci Diraca +-c, skladowa wzdluz linii srodkow: 0,99965(32) c, analitycznie 1
+    dokladnie ((2c + 0 + 0 + 2c)/4).
+RAPORT.  Zaden wariant klasyczny nie daje c: obiekt 718 1,624 / 0,812 (fazy niezalezne), 2,388 / 1,273 (fazy przeciwne);
+  kierunki izotropowe 4/3; okrag Becka 4/pi.  c daje tylko obraz kwantowy: jedna ostra skladowa predkosci kazdej czastki z
+  wartosciami +-c, mierzona wzdluz linii srodkow.  To nie jest obiekt modelu (718 to klasyczne drganie ze wszystkimi trzema
+  skladowymi naraz) ani statystyka strumienia kinetycznego (pelna predkosc wzgledna) -- wg preregu postulat zostaje.
+  p-Ps / o-Ps: wynik nie zalezy od spinu (ta sama liczba dla obu kanalow; wariant Dc jako granica korelacji).  Wodor F = 0 / F = 1:
+  nie dotyczy (bez anihilacji).  Linie bez zmian (fotony 2 gamma 511 keV = 2,4263 pm = 1,2356e20 Hz).
+POST HOC.  Brak.
+DECYZJA.  Kod bez zmian; postulat "strumien c" zostaje; w Model.md zapis: klasyczne drganie 718 daje 1,62 c, a c dokladnie
+  tylko wartosci wlasne skladowej Diraca wzdluz linii srodkow.

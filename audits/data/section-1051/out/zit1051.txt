@@ -1,0 +1,11 @@
+Audyt 1051 -- strumien c z drgania Diraca? (N = 10000000 na wariant, ziarno 1051, c = 1)
+(D) obiekt 718, fazy niezalezne: <|v1-v2|> 1.62411(0.00019); <|dv_n|> (n izotropowe) 0.81184(0.00018); <|dv_z|> 0.81052(0.00019) [analit. 8/pi^2 = 0.81057]; <|dv|^2> 2.9995 [3]
+    pojedyncza czastka <|v|> 1.19379, <|v|^2> 1.5000 [3/2]
+(Dc) obiekt 718, fazy przeciwne: <|v1-v2|> 2.38758(0.00017); <|dv_z|> 1.27326(0.00019) [analit. 4/pi = 1.27324]
+(A) wartosci wlasne skladowej +-c, niezalezne: <|dv_n|> 0.99965(0.00032) [analit. 1]
+(B) kierunki izotropowe, predkosc c: <|v1-v2|> 1.33320(0.00015) [analit. 4/3 = 1.33333]
+(C) okrag Becka, wspolplaszczyznowe: <|v1-v2|> 1.27355(0.00019) [analit. 4/pi = 1.27324]
+H1051k (MC = analityka do 1e-3): TAK (max wzgl. 3.5e-04)
+H1051g (obiekt 718, <|v1-v2|> = c do 1e-3): NIE (1.62411)
+H1051n (obiekt 718, <|dv_n|> = c do 1e-3): NIE (0.81184)
+H1051q (wartosci wlasne Diraca, <|dv_n|> = c do 1e-3): TAK (0.99965)

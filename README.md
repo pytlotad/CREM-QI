@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd prędkość światła w regule anihilacji? (audyt 1051)
+
+Reguła z audytu 1050 mówi, że elektron i pozyton znikają, gdy ich środki zbliżą się na dwa klasyczne promienie, a strumień
+liczymy z prędkością światła c. Sprawdziliśmy, czy tę prędkość daje drganie ładunku, które model już ma (drganie Diraca: ładunek
+drży z amplitudą ħ/2mc w każdym kierunku, a jego prędkość na każdej osi sięga c). Średnia prędkość, z jaką dwa takie ładunki
+zbliżają się do siebie, wynosi jednak 1,62 c, a jej składowa wzdłuż linii łączącej środki 0,81 c, nie c. Dokładnie c wychodzi
+tylko w obrazie kwantowym, w którym prędkość elektronu mierzona wzdłuż dowolnej osi ma zawsze wartość +c albo −c. Tego obrazu
+klasyczny model nie zawiera, więc prędkość c zostaje założeniem. Wynik jest ten sam dla parapozytonium i ortopozytonium.
+Kod się nie zmienił.
+
 #### Anihilacja jako zderzenie dwóch kulek (audyt 1050)
 
 Tempo, w jakim elektron i pozyton w parapozytonium znikają, zamieniając się w dwa fotony, model brał dotąd jako gotową liczbę

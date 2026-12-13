@@ -1,0 +1,50 @@
+PREREG 1060 -- 2026-12-13 15:21:50 CET
+ENERGIA ODDZIALYWANIA U = -kappa Re[psi e^{-i phi}] ZAMIAST KONTA E_f: CZY U JEST ENERGIA POLA, KTOREJ KONTO 882-888 TYLKO SLEDZI?
+(DIAGNOSTYKA NA ARCHIWACH 888 i 889, BEZ BIEGOW, KOD BEZ ZMIAN).  Polecenie autora: "Zrobmy to: Kandydat 2 z 1056: energia oddzialywania
+U = -kappa Re[psi e^{-i phi}] zamiast konta E_f."
+
+JUZ PRZED PREREGIEM
+- local888 (przeczytany): sila prowadzenia na ruchu wzglednym Fg = kappa grad Re[psi e^{-GAM t} e^{-i phi}] = -grad U, U = -kappa val;
+  val jest probkowane w kazdym kroku i srednia z obiegu drukowana w kolumnie Rread (12.) kazdej linii cyklu; KAPPA w naglowku "# 871".
+  Konto: od TDRAG E_f -= W_g (praca prowadzenia na ruchu wzglednym), GRET 3: E_f -= 2 GAM E_f dt -> Lret (do fotonu); wiec
+  E_f + Lret = -W_g(od TDRAG) = -WgTD (linia "# 888 SUM").
+- Tozsamosc: dU/dt wzdluz toru = grad U . v + dU/dt|_r, wiec W_g = -dU + int dU/dt|_r dt.  Konto rowna sie zmianie U wtedy i tylko wtedy,
+  gdy czlon jawny dU/dt|_r (zapis zrodla, zanik GAM, obrot fazy zegara) jest maly.
+- Widziane przy sprawdzaniu naglowkow: linia SUM biegu 888 A4_H_F0 (WgTD -6,5166e-3, Lret 6,5168e-3, Ef -2,28e-7).  Kolumny Rread
+  nie byly ogladane w zadnym biegu.
+- 888 A4 / A5 (odniesienie: GRET 3, EDEB 1e-4 / 1e-5, E1L), R4, A0; 889: statyczne blokady n = 1, 2 (start kolowy N0 1,00 / 2,00),
+  program 888 bez zmian; historia linii (889 POST HOC b): J_phi statycznie +5 258 MHz, dynamicznie (888 A4) +931 MHz w linii wodoru.
+
+RACHUNEK (ana1060.py, archiwa runs888.tar.xz, runs889.tar.xz; bez biegow)
+  U = -KAPPA x Rread (srednia obiegu).  Okna: blokada n = 2 dynamiczna = cykle z t w [0,8 TDRAG; TDRAG) biegu 888; blokada n = 1 = ostatnie
+  20 % cykli; 889 statyczne = ostatnie 20 % cykli.  E = kolumna E (srednia okna).
+PYTANIA (wodor F = 0, F = 1, p-Ps, o-Ps osobno)
+ H1060w (GLOWNA W)  Praca prowadzenia przez przejscie = spadek U: |(-WgTD) - (U_1 - U_2)| < 0,1 |WgTD| w 888 A4, A5, R4, A0 (16/16).
+        Przewidywanie: niepewne.
+ H1060h (GLOWNA H)  U usuwa zaleznosc linii od historii: D_E = L_dyn - L_stat (L = E(n 2) - E(n 1); dyn = 888 A4, stat = 889), D_EU to samo
+        z E + U; TAK, jesli |D_EU| < 0,1 |D_E| w 4/4 kanalach.  Przewidywanie: niepewne.
+ H1060m (raport)  |U| na blokadach n = 1, 2 (statycznie i dynamicznie) wobec |E_f(kon)|, dlugu 2,3e-7 i przesuniec J_phi (w Ha i MHz).
+DECYZJA
+  W TAK -> konto E_f jest tylko historia U: kandydat do budowy (przelacznik: energia pola = U, budzet prowadzenia i zwrot z U zamiast
+  calki W_g).  H TAK -> energie poziomow czytac jako E + U (linia bez historii).  Oba NIE -> U nie jest brakujaca energia pola (dominuje
+  czlon jawny dU/dt|_r); konto zostaje; raport, ktory czlon niesie energie.
+LIMITS  Tylko srednie obiegu (Rread), nie wartosci chwilowe; okna jak wyzej; jedno ustawienie (S3, C 137, Gamma 1e-3).
+UJAWNIENIE  ana1060.py pisany po tym preregu.
+
+UZUPELNIENIE 1 -- 2026-12-13 15:23:47 CET
+CZASY  ana1060.py na archiwach 888 / 889 (sekundy); bez biegow.
+ODSTEPSTWA  brak (okna, progi i definicje jak w preregu).
+WERDYKTY (out/ana1060.txt)
+ H1060w (GLOWNA W)  NIE, 0/16: U1 - U2 = 1,33-1,59e-6 Ha, -WgTD = 4,29-7,10e-3 Ha; ich stosunek ~4 100 (wodor A4); rel 0,9996-0,9998.
+        Praca prowadzenia prawie w calosci pochodzi z czlonu jawnego dU/dt|_r (zapis, zanik, obrot fazy zegara), nie ze spadku U.
+ H1060h (GLOWNA H)  NIE, 0/4: |D_EU / D_E| = 1,033 (wodor F=0, F=1), 1,034 (p-Ps, o-Ps); U pogarsza historie o 3 %.
+        D_E: wodor -6,59e-7 Ha (-4 336 MHz), Ps -1,37e-6 Ha (-9 024 MHz).
+ H1060m (raport)  U > 0 na blokadach: n = 1 3,89e-6 Ha (wodor, = 25 596 MHz = 105,86 ueV), Ps 3,855e-6; n = 2 2,335e-6 / 2,310e-6;
+        stosunek n1 / n2 = 1,666 (nie 4 jak 1/n^2).  Wklad U do linii 2 -> 1: statycznie -1,555e-6 Ha = -10 233 MHz = 2,930 cm
+        = 42,32 ueV (wodor; Ps -10 168 MHz), wzglednie -4,15e-6 srodka 1S-2S Parthey 2011; dwa rzedy wiecej niz dlug konta 2,3e-7
+        i ~17 x |E_f(kon)| (2,3e-7 wodor, 1,2e-7 Ps; znak przeciwny).  Kanaly F=0 / F=1 i p-Ps / o-Ps identyczne do 1e-10 Ha w U.
+RAPORT  U nie jest energia pola, ktora sledzi konto 882-888: konto (E_f + Lret = -W_g) mierzy prace sily o jawnie zaleznym od czasu
+        potencjale; ta praca jest ~4e3 razy wieksza od zmiany U.  Liczenie U do energii poziomu przesuwa linie o ~10 GHz i nie usuwa
+        zaleznosci od historii.
+POST HOC  brak.
+DECYZJA  Oba NIE -> wg preregu konto E_f zostaje; U nie zastepuje konta ani nie wchodzi do energii poziomow.  Kandydat 2 z 1056 zamkniety.

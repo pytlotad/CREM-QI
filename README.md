@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Energia oddziaływania nie zastępuje konta pola (audyt 1060)
+
+Pole prowadzące przyciąga cząstkę tak, jakby miało energię położenia U (zależną od tego, gdzie cząstka jest względem fali).
+Sprawdziliśmy, czy to U jest właśnie tą energią pola, którą program dotąd liczył osobnym kontem. Nie jest. Przy przejściu
+z n = 2 na n = 1 pole wykonuje pracę około 4 000 razy większą niż zmiana U: prawie cała praca bierze się z tego, że fala
+sama się zmienia w czasie (obraca się jej faza, jest dopisywana i zanika), a nie z tego, że cząstka zsuwa się po U.
+Dodanie U do energii poziomów też nie pomaga: przesuwa linię o około 10 GHz (2,9 cm, 42 µeV) i nie usuwa różnicy między
+orbitą zatrzymaną po przejściu a orbitą przygotowaną od razu — wręcz ją powiększa o 3 %. Tak samo w obu stanach spinowych
+wodoru i w para- i ortopozytonium. Wniosek: konto pola zostaje, a U nie jest brakującą energią. Bez nowych symulacji —
+policzone z zapisanych wcześniej biegów; silnik się nie zmienił.
+
 #### Test na stanach 3D jeszcze nie rozstrzygnął (audyt 1059)
 
 Sprawdziliśmy regułę spinu na stanach, na których jej nie dopasowywano: 3D wodoru (n = 3, l = 2). Przed symulacjami zapisaliśmy, co

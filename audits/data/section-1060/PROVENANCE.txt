@@ -1,0 +1,6 @@
+Audit 1060 -- energia oddzialywania U = -kappa Re[psi e^{-i phi}] wobec konta E_f (diagnostyka na archiwach, bez biegow).
+prereg1060.txt   prereg 2026-12-13 15:21:50 CET + UZUPELNIENIE 1 (15:23:47 CET)
+ana1060.py       czyta ../section-888/runs/runs888.tar.xz (A4, A5, R4, A0 x 4 kanaly) i ../section-889/runs/runs889.tar.xz
+                 (statyczne blokady n 1, 2); U = -KAPPA x Rread (kolumna 12, srednia obiegu); WgTD z linii "# 888 SUM".
+out/ana1060.txt  wyjscie: python3 ana1060.py > out/ana1060.txt
+Programy 888 / 889 i silnik bez zmian.

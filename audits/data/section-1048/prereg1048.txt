@@ -1,0 +1,43 @@
+AUDYT 1048 -- CZASY ZYCIA 4p I 5p WODORU W SILNIKU (SONDA p585 NA HEAD) WOBEC DOKLADNEGO QM I POMIARU ETHERTONA I IN. 1970.
+PREREG 2026-12-13 08:19 (przed biegami i rachunkiem).  Polecenie autora: "Zrobmy 3" (kandydat 3 z 1047).
+JUZ PRZED PREREGIEM.
+  Etherton, Beyer, Maddox, Bridwell, Phys. Rev. A 2, 2177 (1970) (abstrakt APS, czytany w 1047): beam-foil, tau_4p = 11,25 +- 0,78 ns,
+    tau_5p = 21,9 +- 3,0 ns; "All three decay curves displayed a long-lived component" (kaskady).
+  Silnik: 738 (sonda p585, emisja deterministyczna, CREM_EMISSION_LEDGER=1) tau_4p = 12,30223 ns (chwila fotonu w H4p.err);
+    5p nigdy nie liczone w silniku (733: fala EBK offline 23,999 ns, przed 738).  Model.md, wiersz "czas zycia 4p / 5p wodoru":
+    nieaktualny (od 734: 12,412 / 23,999) i ze zdaniem "pomiar Ethertona sam lezy ~9 % nad QM" -- 11,25 / 12,30 = 0,915, wiec
+    ponizej QM (blad znaku w opisie; do poprawy).
+RACHUNEK / BIEGI.
+  (b) p585 zbudowana z drzewa HEAD (f4ae0e84 + 1047 = a1d80934, kod silnika bez zmian od 1043) w scratchpadzie; biegi H4p
+    (NLEV=4, LFRAC=0,375) i H5p (NLEV=5, LFRAC=0,3), PAIR=proton,electron, CREM_EMISSION_LEDGER=1, ziarno 0 -- jak probes.sh 738;
+    tau = t pierwszego fotonu (prog deterministyczny przy sredniej chwili).  Jeden stan = jeden proces, ulimit -v 4000000.
+  (q) ana1048.py (mpmath): dokladne nierelatywistyczne tempa E1 z masa zredukowana dla wszystkich kanalow np -> n's, n'd
+    (n' < n); tau_4p, tau_5p QM; z silnika i QM wobec Ethertona; chi^2 1047 + dwa wiersze.
+PYTANIA.
+  H1048c (kontrola): tau_4p HEAD = 12,30223 ns z 738 do 1e-5 wzglednie (kod temp bez zmian od 738).
+  H1048q: |tau silnik / tau QM - 1| < 5e-4 dla 4p i dla 5p (738: 2p, 3p -3,0 / -2,5e-4).
+  H1048e (GLOWNA): |z| silnika wobec Ethertona < 2 dla 4p i dla 5p (osobno; TAK gdy oba).
+  H1048r: chi^2 z dwoma wierszami; wg R5 nastepny cel nadal nu0 Ps -> TAK.
+DECYZJA.  Wiersz 4p / 5p w Model.md uaktualniony (silnik HEAD, QM, Etherton z z, poprawka znaku), tabela audytow, paragraf, lista,
+  README, Artykul (wiersz tau(np)), log.  Kod bez zmian.
+LIMITS.  Jedna sonda na stan, emisja deterministyczna (nie Poisson); kanal fotonu losowany -- liczy sie chwila, nie kanal.
+  QM nierelatywistyczne (~1e-5).  Wodor F = 0 / F = 1: tempo E1 nie zalezy od F w tym rzedzie (sonda bez spinu jadra -- jedna
+  liczba dla obu kanalow).  Pomiar beam-foil z kaskadami.  Ps nie dotyczy.
+UJAWNIENIE.  Drzewo a1d80934.  Wartosci pomiaru i silnika 738 znane przed preregiem; QM 4p/5p znane z Model.md (12,30 / 23,78).
+UZUPELNIENIE 1 (2026-12-13 08:25, po biegach i rachunku).
+CZASY.  Prereg 08:19; budowa p585 z HEAD; biegi 08:20:42 (start), H4p do 08:22:12, H5p do 08:25:02; ana1048.py 08:25.
+ODSTEPSTWA.  Brak.
+WERDYKTY (wg preregu).
+  H1048c TAK: tau_4p HEAD = 12,302232 ns = 738 (chwila fotonu identyczna; energia fotonu 2,042540773587e-18 J wobec
+    2,042540770478e-18 w 738 -- poziomy zmienione po 738, tempo nie).
+  H1048q TAK: silnik / QM - 1 = 4p -2,30e-4, 5p -2,18e-4 (QM 12,305062 / 23,788831 ns).
+  H1048e TAK: wobec Ethertona i in. 1970: 4p 12,3022 wobec 11,25(78) ns: +1,35 sigma; 5p 23,7836 wobec 21,9(3,0) ns: +0,63 sigma.
+  H1048r TAK: chi^2 65,90 / 24 (+2,21); R5 -> nadal nu0 Ps.
+RAPORT.  Silnik i QM maja te same z (+1,35 / +0,63); pomiar / QM = 0,914 / 0,921, a w 3p (1047) 1,026 -- znak odwrotny niz
+  w 3p, wiec nie jedna systematyka pomiaru wzgledem QM.  Rozgalezienie do 1s: 4p 0,8390, 5p 0,8177 (QM).  Linie (poziomy Bohra,
+  masa zredukowana): Ly gamma 3082548031,49 MHz = 97,2548 nm = 12,748394 eV; H beta 616509606,30 MHz = 486,2738 nm =
+  2,549679 eV; Pa alfa 159835823,86 MHz = 1875,6274 nm = 0,661028 eV; Ly delta 3156529184,25 MHz = 94,9753 nm = 13,054356 eV;
+  H gamma 690490759,05 MHz = 434,1730 nm = 2,855640 eV.  Wodor F = 0 / F = 1 ta sama liczba (tempo E1 bez F).  Ps nie dotyczy.
+  W Model.md poprawiony znak: pomiar Ethertona lezy ~8-9 % PONIZEJ QM (opis od 734 mowil "nad").
+POST HOC.  Brak.
+DECYZJA.  Wiersz 4p / 5p w Model.md uaktualniony; kod bez zmian; czasy zycia np wodoru zamkniete (bramka spelniona).

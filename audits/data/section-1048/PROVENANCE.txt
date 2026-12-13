@@ -1,0 +1,9 @@
+AUDYT 1048 -- PROVENANCE (CZASY ZYCIA 4p I 5p WODORU; KOD BEZ ZMIAN)
+Drzewo a1d80934.  p585 = ../section-585/p585.cpp zbudowana z git archive HEAD (bez audits/) w scratchpadzie:
+  g++ -O2 -std=c++20 $(root-config --cflags) -I. -Imodules p585.cpp -o p585 $(root-config --libs).
+run.sh (uruchamiany z katalogu biegu obok ../p585): H4p (NLEV=4, LFRAC=0.375) i H5p (NLEV=5, LFRAC=0.3), PAIR=proton,electron,
+  CREM_EMISSION_LEDGER=1, ziarno 0, ulimit -v 4000000 -> out/H4p.{out,err}, out/H5p.{out,err}.
+ana1048.py (mpmath, dokladne tempa E1 z masa zredukowana, wszystkie kanaly np -> n's, n'd) -> out/ana1048.txt; sprawdza
+  doslownie stale z section-1030, wynik 738 (section-738/out/probes/new/H4p.err) i chi^2 z section-1047/out/ana1047.txt.
+Pomiar: Etherton, Beyer, Maddox, Bridwell, Phys. Rev. A 2, 2177 (1970), abstrakt APS (czytany w 1047): 11,25(78) / 21,9(3,0) ns.
+Prereg prereg1048.txt (2026-12-13 08:19; UZUPELNIENIE 1 08:25).

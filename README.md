@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czasy życia stanów 4p i 5p wodoru (audyt 1048)
+
+Ten sam pomiar z 1970 roku, który w audycie 1047 rozstrzygnął sprawę stanu 3p, podaje też czasy życia stanów 4p i 5p:
+11,25 ± 0,78 ns i 21,9 ± 3,0 ns. Uruchomiliśmy model dla obu stanów; stan 5p policzył po raz pierwszy. Wyniki to 12,302 ns
+i 23,784 ns. Dokładna mechanika kwantowa daje 12,305 ns i 23,789 ns, czyli model różni się od niej o 0,02 %. Od pomiaru model
+odbiega o 1,35 i 0,63 niepewności, dokładnie tyle samo co mechanika kwantowa. Stan 4p świeci głównie linią Lyman γ
+(97,255 nm = 12,748 eV = 3,0825·10¹⁵ Hz) i H β (486,274 nm = 2,550 eV = 6,1651·10¹⁴ Hz), a stan 5p linią Lyman δ
+(94,975 nm = 13,054 eV) i H γ (434,173 nm = 2,856 eV). Czas życia stanu 4p jest identyczny z policzonym w audycie 738,
+czyli późniejsze zmiany modelu go nie ruszyły. Wynik jest ten sam dla F = 0 i F = 1. Kod się nie zmienił.
+
 #### Czas życia stanu 3p wodoru (audyt 1047)
 
 W bilansie z audytu 1046 trzecim co do wielkości odchyleniem był czas życia stanu 3p wodoru: model daje 5,270 ns, a pomiar

@@ -1,0 +1,23 @@
+Audyt 1048 -- czasy zycia 4p i 5p wodoru
+kontrola: normalizacja R_41, R_51, R_32 do 1e-20; tau_3p 5.271453 ns = ana1047
+4p: A(->1s) 6.81867e+07, A(->2s) 9.66806e+06, A(->3s) 3.06512e+06, A(->3d) 3.47536e+05 s^-1
+    tau_4p QM 12.305062 ns; rozgalezienie do 1s 0.8390
+5p: A(->1s) 3.43753e+07, A(->2s) 4.94832e+06, A(->3s) 1.63771e+06, A(->4s) 7.37186e+05, A(->3d) 1.49536e+05, A(->4d) 1.88458e+05 s^-1
+    tau_5p QM 23.788831 ns; rozgalezienie do 1s 0.8177
+silnik HEAD: tau_4p 12.302232 ns (738: 12.302232; wzgl. +0.0e+00), tau_5p 23.783636 ns
+silnik / QM - 1: 4p -2.30e-04, 5p -2.18e-04
+tau_4p wobec Etherton et al., PRA 2, 2177 (1970): 11.25(0.78) ns, reszta +1.0522 ns, z silnika +1.35, z QM +1.35, pomiar/QM 0.914
+tau_5p wobec Etherton et al., PRA 2, 2177 (1970): 21.90(3.00) ns, reszta +1.8836 ns, z silnika +0.63, z QM +0.63, pomiar/QM 0.921
+chi^2 glowne 1047 + wiersze 4p, 5p: 65.90 / 24 (dodane 2.21)
+H1048c (4p HEAD = 738 do 1e-5): TAK (+0.0e+00)
+H1048q (|silnik/QM - 1| < 5e-4, 4p i 5p): TAK
+H1048e (|z| wobec Ethertona < 2, 4p i 5p): TAK (+1.35 / +0.63)
+H1048r (R5 nadal nu0, |z| < 4.28): TAK
+linie (poziomy Bohra masy zredukowanej):
+  Ly gamma 3082548031.4899 MHz = 97.2548 nm = 12.748394 eV
+  H beta   616509606.2980 MHz = 486.2738 nm = 2.549679 eV
+  Pa alfa  159835823.8550 MHz = 1875.6274 nm = 0.661028 eV
+  Ly delta 3156529184.2456 MHz = 94.9753 nm = 13.054356 eV
+  H gamma  690490759.0537 MHz = 434.1730 nm = 2.855640 eV
+  Pa beta  233816976.6108 MHz = 1282.1672 nm = 0.966989 eV
+  Br alfa  73981152.7558 MHz = 4052.2815 nm = 0.305961 eV

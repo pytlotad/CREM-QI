@@ -15149,3 +15149,11 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1039b. RAPORT.  BZ bez drgania = Dirac = model, nie 3; (27) w znaku autora = tozsamosc = forma Tulczyjewa (993); C zalezy od drgania.
 1039c. POST HOC.  Brak.  Pierwszy bieg przerwany (python3 -I bez numpy).
 1039d. DECYZJA.  Kod bez zmian; Coulomb (polowa Thomasa w BZ) i Lambda otwarte.
+1040. Uklad Baruta-Zanghiego w polu Coulomba: spin-orbita lambda (precesja peryapsis s || L wobec anty); offline numpy/scipy,
+  bez biegow, kod bez zmian (data audits/data/section-1040/).
+1040a. WYNIK.  Wg preregu H1040k TAK (E 1e-13, J_z 2,6e-10), H1040l NIE (lambda_BZ = -0,4954 przy L = 25: sam Thomas, znak
+  odwrotny niz Dirac / model +1/2), H1040s TAK (L = 50: -0,4954).
+1040b. RAPORT.  2P3/2 - 2P1/2 rzedu alfa^4 w BZ -10 843 MHz (-44,84 microeV, 27,65 mm) wobec +10 969,045(15) MHz; F = 0 / F = 1
+  jednakowo; Ps nie liczony.
+1040c. POST HOC.  (27) ma tylko S xdddot (Thomas / ped ukryty), brak sily dipolowej w polu ruchowym (+1 w modelu).
+1040d. DECYZJA.  Kod bez zmian; BZ nie zastapi dynamiki modelu w polu atomu; Lambda otwarta.

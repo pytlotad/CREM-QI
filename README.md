@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Model Baruta i Zanghiego w atomie: spin–orbita z odwrotnym znakiem (audyt 1040)
+
+Te same równania Baruta i Zanghiego, które w jednorodnym polu magnetycznym zgadzały się z Diracem (audyt 1039), policzyliśmy
+dla elektronu krążącego wokół jądra. Mierzyliśmy, o ile szybciej obraca się orbita, gdy spin jest ustawiony zgodnie z ruchem
+orbitalnym, niż gdy przeciwnie. U Diraca i w naszym modelu współczynnik tego efektu wynosi +½. W modelu Baruta i Zanghiego
+wyszło −0,495, czyli znak odwrotny, tyle, ile daje sama poprawka Thomasa. Wynik jest taki sam dla dwóch rozmiarów orbity.
+Gdyby tak było w przyrodzie, poziom 2P₃/₂ wodoru leżałby niżej niż 2P₁/₂, o około 10 843 MHz (45 µeV), a zmierzono, że leży
+wyżej o 10 969 MHz. Prawdopodobna przyczyna: w równaniach Baruta i Zanghiego brak siły, jaką pole działa na moment magnetyczny
+elektronu w ruchu. W jednorodnym polu ta siła znika, dlatego tam wyniki się zgadzały. Nasz model tę siłę ma i daje +½, więc
+kod zostaje bez zmian.
+
 #### Klasyczny model elektronu Baruta i Zanghiego w polu magnetycznym (audyt 1039)
 
 Barut i Zanghi (1984) zbudowali klasyczny model elektronu, w którym ładunek drga z ogromną częstością wokół środka masy,

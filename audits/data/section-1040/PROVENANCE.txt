@@ -1,0 +1,8 @@
+AUDYT 1040 -- PROVENANCE (UKLAD BARUTA-ZANGHIEGO W POLU COULOMBA: SPIN-ORBITA lambda; OFFLINE, BEZ BIEGOW, KOD BEZ ZMIAN)
+Drzewo 808b42c1.  Zrodla: A. O. Barut, N. Zanghi, PRL 52, 2009 (1984); rownania w postaci G. Salesi, E. Recami,
+  arXiv:hep-th/9802038 (5a)-(5d), konwencja zrodla zdot = +i (pi slash) z (1039).  Pomiar 2P: Hagley i Pipkin 1994 + Lundeen
+  i Pipkin 1981 (za 1032).
+Prereg prereg1040.txt (2026-12-13 00:23; UZUPELNIENIE 1 2026-12-13 02:35).
+bz1040.py (numpy 2.5.4, scipy 1.18.1, DOP853; BZ rtol 1e-12, odniesienie rtol 1e-13): python3 bz1040.py bz|ref k L s
+  -> out/runs/{bz,ref}_k{k}_L{L}_s{+,-}.txt (wiersz podsumowania + precesje kolejnych obiegow); log_bz_* = stdout biegow BZ.
+Biegi: ref k = 1 L = 25, k = 2 L = 50, s = +/- 0,5 (00:23); bz te same (00:23-02:33).

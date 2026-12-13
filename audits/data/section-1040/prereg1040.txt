@@ -1,0 +1,47 @@
+AUDYT 1040 -- UKLAD BARUTA-ZANGHIEGO W POLU COULOMBA: SPINOWA CZESC PRECESJI PERYAPSIS (WSPOLCZYNNIK SPIN-ORBITY lambda) WOBEC
+DIRACA / MODELU (lambda = 1/2, polowa Thomasa, 1032) I WARIANTOW (-1/2 sam Thomas, 1 bez Thomasa, -3/2 Rivas).
+OFFLINE (numpy/scipy), BEZ BIEGOW SILNIKA, KOD BEZ ZMIAN.
+PREREG 2026-12-13 00:23 (przed kodem).  Polecenie autora: "Zrobmy 2" (kandydat 2 z 1039: BZ w polu Coulomba).
+JUZ PRZED PREREGIEM.  1039: uklad BZ w postaci (5a)-(5d) Salesiego-Recamiego, konwencja zrodla zdot = +i (pi slash) z (vdot = +4 S pi),
+  start dodatniej energii: w jednorodnym B C = +1 (Dirac, model); (27) m xddot = e F xdot + S xdddot = tozsamosc; domieszka drgania
+  zmienia C.  W (27) jedynym czlonem spinowym jest S xdddot (bez jawnej sily dipolowej) -- wynik w polu Coulomba nieznany.
+RACHUNEK.  bz1040.py: (a) BZ: zdot = +i (pi slash) z, xdot^mu = v^mu, pidot = e(E v^0 + v x B), pidot^0 = e E.v, e = m = 1,
+  e E = -k x/r^3 (jadro nieskonczenie ciezkie, nieruchome), B = 0; start: x = (r_p, 0, 0), pi = (sqrt(1+p^2), 0, p, 0), spinor u(p)
+  dodatniej energii, spin wzdluz +z (|| L) i -z; (b) odniesienie: H = sqrt(1 + p^2) - k/r + lambda k s L_z/r^3 (s = +/- 1/2),
+  te same x, p.  Orbita e = 0,3, k = 1, L = 25 (r_p = a(1-e), p = L/r_p, v_p = 0,052, s/L = 0,02), ok. 3 obiegi; kontrola k = 2,
+  L = 50 (to samo v, s/L = 0,01).  Peryapsis: zdarzenia r.rdot = 0 (minimum), skupienia filtrowane, kat polozenia ladunku;
+  precesja na obieg = srednia roznic katow - 2 pi.  D_BZ = prec(+) - prec(-); D_ref(lambda) liniowe w lambda (liczone przy lambda = 1/2);
+  lambda_BZ = (1/2) D_BZ / D_ref(1/2).
+PYTANIA.
+  H1040k (kontrola): BZ: E = pi^0 - k/r i J_z = (x x pi)_z + S^12 stale do 1e-8 wzglednie; odniesienie: H stale do 1e-9.
+  H1040l (GLOWNA): L = 25: |lambda_BZ - 1/2| < 0,05 -> TAK (BZ = Dirac = model, polowa Thomasa); |lambda_BZ + 1/2| < 0,05 -> NIE
+    (sam czlon Thomasa); |lambda_BZ - 1| < 0,05 -> NIE (bez Thomasa); |lambda_BZ + 3/2| < 0,05 -> NIE (Rivas); inaczej raport.
+  H1040s: |lambda_BZ(L = 50) - lambda_BZ(L = 25)| < 0,02 -> TAK (efekt liniowy w s/L, zanieczyszczenie maly).
+DECYZJA.  Wpis do Model.md (dopisek 1039) + tabela, paragraf, lista, README, Artykul, log.  Kod bez zmian.
+LIMITS.  Polozenie ladunku x BZ wobec polozenia kanonicznego odniesienia rozni sie o O(S v/m) (zanieczyszczenie precesji
+  Sommerfelda rzedu (S v/m)/r ~ 5e-5 wzglednie -- kontrolowane przez H1040s); start dodatniej energii (drganie z pola male, jak w 1039);
+  dynamika Lambda nie badana; jadro bez odrzutu (wodor F = 0 / F = 1 jednakowo -- spin jadra nieobecny; Ps nie liczony).
+UJAWNIENIE.  Drzewo 808b42c1.  Konwencja zrodla z 1039 (+i) od poczatku.
+
+UZUPELNIENIE 1 (2026-12-13 02:35, po calkowaniu; mtime pliku zostawiony na chwili preregu).
+CZASY.  Odniesienie (4 biegi) 00:23; BZ k = 1, L = 25 (s = +/- 1/2) 00:23-01:47; BZ k = 2, L = 50 00:23-02:33.
+ODSTEPSTWA.  Brak w rachunku.  Zdarzen r.rdot = 0 w BZ 16 na bieg (drganie ladunku), filtr skupien zostawil 4 peryapsis jak w
+  odniesieniu; rozrzut precesji na obieg w BZ 1,2e-4 (L = 25) / 6,1e-5 (L = 50) jest wspolny dla s = +/- (faza drgania przy
+  wyborze minimum) i znosi sie w roznicy obieg po obiegu (D_BZ: 4,0146e-4, 4,0142e-4, 4,0126e-4).
+WERDYKTY (wg litery).
+  H1040k TAK: BZ max |dE/E0| = 1,1e-13 / 4,9e-14 / 9,5e-14 / 1,1e-13, max |dJz/Jz| = 2,55e-10 - 2,65e-10 (< 1e-8);
+    odniesienie max |dH/H| = 6,7e-16 - 1,3e-15 (< 1e-9).
+  H1040l NIE (sam czlon Thomasa): L = 25: D_BZ = prec(+) - prec(-) = +4,0138e-4, D_ref(1/2) = -4,0512e-4,
+    lambda_BZ = -0,49539 (|lambda_BZ + 1/2| = 0,0046 < 0,05); znak odwrotny niz Dirac / model (+1/2).
+  H1040s TAK: L = 50: D_BZ = +2,0069e-4, D_ref = -2,0256e-4, lambda_BZ = -0,49540; roznica 1,0e-5 < 0,02.
+RAPORT.  Uklad BZ (konwencja zrodla, start dodatniej energii) w polu Coulomba ma spin-orbite -1/2 zamiast +1/2: spin || L
+  precesuje szybciej (w odniesieniu Diraca wolniej).  Odstep 2P3/2 - 2P1/2 rzedu alfa^4 (Dirac +10 943,688 MHz, 1032)
+  bylby w BZ odwrocony: -0,9908 x = -10 843 MHz (-44,84 microeV, 27,65 mm) wobec +10 969,045(15) MHz zmierzonych (Hagley i
+  Pipkin 1994 + Lundeen i Pipkin 1981).  Srednia precesja (Sommerfeld) BZ 5,03788e-3 wobec odniesienia 5,03262e-3 (pi k^2/L^2
+  = 5,02655e-3): roznica 1,0e-3 wzglednie, wspolna dla obu spinow.  Wodor F = 0 / F = 1 jednakowo (spin jadra nieobecny, jadro
+  bez odrzutu); p-Ps / o-Ps nie liczone.
+POST HOC (interpretacja, nie badana osobno).  -1/2 = sam czlon Thomasa / pedu ukrytego: (27) ma jako jedyny czlon spinowy
+  S xdddot (forma Tulczyjewa, 1039) i nie ma sily dipolowej grad(mu.B') ladunku w polu ruchowym, ktora w modelu daje +1
+  (1/2 = 1 - 1/2, 1032).  W jednorodnym B (1039) sila dipolowa znika, dlatego tam BZ = Dirac.
+DECYZJA.  BZ (27) nie zastapi dynamiki modelu w polu Coulomba: brak sily dipolowej daje odwrocona spin-orbite.  Kod bez zmian.
+  Dynamika Lambda nadal otwarta.

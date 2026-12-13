@@ -1,0 +1,42 @@
+PREREG 1067 -- 2026-12-13 19:54:31 CET
+ZRODLO OFFSETU BLOKADY J ZALEZNEGO OD MIMOSRODU (MODE 1): CZY ZEGAR psi ZAMYKA FAZE NA SUROWYM DZIALANIU OKRESU RADIALNEGO A
+(Z PRECESJA), A NIE NA J_tot = A - L (dtheta - 2 pi) / 2 pi?  Diagnostyka na archiwach 911, 1065, 1066; bez biegow, kod bez zmian.
+Polecenie autora: "Zrobmy 1" (kandydat 1 z 1066).
+
+JUZ PRZED PREREGIEM
+- 1066: J0 - 2 (k -> 0) dla L 1 (SPHI) = -3,52e-5 + 7,85e-7 q, kolowa L 2: +3,1e-6 (bez zaleznosci od q); Z L 3/2 (1065, q 10) -1,68e-5.
+- Kod (local888 / local1058): J_tot = Ac/2pi - Lc (|dtheta| - 2pi)/2pi, A = Ac/2pi (dzialanie sum p.v na cykl); cykl = perycentrum przy
+  E0 >= 0,1, inaczej obrot o 2 pi (kolowe: A = J_tot).  Zegar S3: dphi = sum p.v (- spin).
+- Rachunek w glowie: jesli blokada trzyma A = n, to J_tot - n = -L dpi / 2 pi, dpi Sommerfelda ~ pi alpha^2 / L^2 -> -alpha^2 / (2L):
+  C 137: L 1/2 -5,3e-5, L 1 -2,66e-5, L 3/2 -1,78e-5; kolowe 0.  Rzad i znak jak obserwacje, liczby nie sprawdzone.
+- Archiwa: 911 (2, 1/2) H Z / F0 / F1 i Ps pPs / oPs, q 10 / 30 / 100, k 2 / 4 / 8; 1065 + 1066 (2, 1) i (2, 2) H F0 / F1, q 10 / 30 / 100,
+  k 0,5 / 1 / 2.  Kolumn A w tych archiwach nie ogladano.
+RACHUNEK (ana1067.py; meas z ana911; dla kazdej serii k -> 0 liniowo, potem q -> 0 liniowo w q jak lim ana911)
+  J00, A00, dph00 (kolumna dtheta-2pi), wobec -L dpi_S / 2 pi (dpi_S = 2 pi (L / sqrt(L^2 - alpha^2) - 1), alpha = 1/C).
+PYTANIA (kazdy kanal osobno: wodor Z, F=0, F=1; Ps p-Ps, o-Ps)
+ H1067a (GLOWNA A)  Blokada na A: |A00 - n| < 0,2 |J00 - n| w kazdej serii eliptycznej (911 x 5, 1066 L 1 x 2 = 7/7).  Przewidywanie: niepewne.
+ H1067p (GLOWNA P)  Offset = precesja: |(J00 - n) / (-L dph00 / 2pi) - 1| < 0,2 w 7/7.  Przewidywanie: niepewne.
+ H1067s (raport)  dph00 wobec dpi_S (precesja MODE 1 = Sommerfeld?); kolowa L 2: J0 - n i A0 - n.
+DECYZJA
+  A i P TAK -> offset to definicja zamkniecia fazy psi (dzialanie na okres radialny z precesja): kandydat do budowy -- zdarzenie fazy
+  +L dpi na perycentrum (lub zegar na J_tot), wtedy J_tot = n dla kazdego ksztaltu i linie z E0 bez offsetu.  NIE -> raport, czego brakuje.
+LIMITS  Tylko archiwa; liniowe granice z trzech punktow; MODE 1 (MODE 0 bez precesji -- nie liczony).
+UJAWNIENIE  ana1067.py pisany po tym preregu.
+
+UZUPELNIENIE 1 -- 2026-12-13 19:55:28 CET
+CZASY  ana1067.py po preregu; pierwsze uruchomienie przerwane bledem (meas z Li = 0 -> Rref sqrt z liczby ujemnej) przed wydrukiem
+        jakichkolwiek wynikow; poprawione przekazanie L do meas, uruchomione ponownie (out/ana1067.txt).
+ODSTEPSTWA  jw. (poprawka techniczna przed wynikami).
+WERDYKTY (q -> 0, k -> 0)
+ H1067a (GLOWNA A)  NIE (0/7): A00 - 2 = +8,82e-5 (wodor Z, L 1/2), +1,413e-4 / +1,416e-4 (F=0 / F=1, L 1/2), +8,85e-4 / +9,65e-4 (p-Ps /
+        o-Ps, L 1/2), -8,6e-6 / -8,7e-6 (F=0 / F=1, L 1, SPHI) -- surowe dzialanie okresu radialnego tez nie jest zablokowane na n.
+ H1067p (GLOWNA P)  NIE (0/7): J00 - 2 = +3,83e-5 (Z), +9,14e-5 / +9,17e-5 (F=0 / F=1), +8,42e-4 / +9,21e-4 (p-Ps / o-Ps), -3,52e-5 / -3,53e-5
+        (L 1 SPHI) wobec -L dph00 / 2pi = -5,0e-5 (wodor L 1/2), -4,5e-5 (Ps), -2,66e-5 (L 1).  Znak i wielkosc nie pasuja poza L 1.
+ H1067s (raport)  J - A = -L dph / 2pi (tozsamosc kodu) potwierdzona; precesja MODE 1 wobec Sommerfelda: L 1 0,9997, wodor L 1/2 0,940,
+        Ps L 1/2 0,842 (dwucialowo inna).  Kolowa L 2: J0 - 2 = A0 - 2 = +3,11e-6 / +3,13e-6 (F=0 / F=1), bez zaleznosci od q.
+RAPORT  Offset nie wynika z definicji zamkniecia fazy (ani A, ani J_tot nie jest na n).  Jest silnie zalezny od q (911: J - 2 od +1,9e-5
+        przy q 10 do -1,7e-4 przy q 100, wodor Z), od kanalu spinowego (F vs Z przy L 1/2 +5,3e-5; Ps ~10 x wiecej) i od ksztaltu orbity.
+        Liniowa granica q -> 0 z trzech punktow przy tak duzej zmiennosci jest niepewna.
+POST HOC  brak.
+DECYZJA  Wg preregu A i P NIE -> offset nie jest artefaktem definicji J / A; zrodlo w samej rownowadze blokady (faza zrodlo / pole), do
+        zbadania odczytem fazy pola na torze.  Odczyt linii z D (slepy na offset J) pozostaje jedyna droga dla stanow o roznych orbitach.

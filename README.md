@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Różnica zatrzasku nie bierze się ze sposobu liczenia (audyt 1067)
+
+Sprawdziliśmy na zapisanych biegach prostą możliwość: że zegar modelu „domyka się” na całym okrążeniu orbity, która w ruchu
+relatywistycznym powoli się obraca, a my liczymy obrót bez tego dodatku. Gdyby tak było, różnica zatrzasku byłaby dokładnie równa
+temu obrotowi. Nie jest — ani przy jednym, ani przy drugim sposobie liczenia, w żadnym z siedmiu badanych przypadków (wodór bez
+spinu i w obu stanach spinowych, para- i ortopozytonium). Różnica silnie zależy od siły pól prowadzących, od stanu spinu i od
+kształtu orbity. Jej źródło leży więc w samym mechanizmie zatrzasku, a nie w definicji. Bez nowych symulacji; kod bez zmian.
+
 #### Skąd różnica zatrzasku między orbitami (audyt 1066)
 
 Sprawdziliśmy, czy różnica „zatrzasku” między orbitą kołową a wydłużoną, która psuła odczyt linii w poprzednim audycie, bierze się

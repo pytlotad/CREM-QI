@@ -1,0 +1,47 @@
+PREREG 1062 -- 2026-12-13 15:55:10 CET
+ZALEZNOSC LINII OD HISTORII A BILANS ZEGAR / ZAPIS / ZANIK NA BLOKADZIE n = 1: STATYCZNA (889) WOBEC DYNAMICZNEJ (888 A4 / 1061).
+Polecenie autora: "Zrobmy 1" (kandydat 1 z 1061).  Sonda local1061 (DUDT 1) bez zmian na ustawieniach 889 n1; 4 biegi.
+
+JUZ PRZED PREREGIEM (rachunki na archiwach 888 / 889 po 1061, przed tym preregiem -- ujawnione)
+- Historia linii (1060: D_E -6,59e-7 Ha wodor, -1,37e-6 Ps) siedzi w blokadzie n = 1: E1 dyn - stat +6,106e-7 (wodor F=0), +6,105e-7 (F=1),
+  +1,311e-6 (p-Ps, o-Ps); E2 dyn - stat -4,8e-8 / -6,1e-8.  E1 dyn - stat = mu (J1 dyn - J1 stat) (blokada kolowa na innym J).
+- Na dynamicznej n = 1 (ostatnie 20 %): tempo pracy prowadzenia +4,5206e-10 Ha/t (wodor) = -tempo oporu (Wrr -4,5202e-10); Ps +2,3928e-10 =
+  -2,3928e-10; E_f srednie -2,28e-7 / -1,16e-7.  Prawo oporu 882/888: P = 4 PFIX (1 - p2) p2, p2 = (E - E1L)/(E2L - E1L) obciete do [0, 1],
+  E1L = energia blokady statycznej (885 S0 = 889).  Rachunek ze sredniej: dE = (E2L - E1L) P / (4 PFIX) daje Ps 1,31e-6 (= obserwacji),
+  wodor 2,49e-6 (4 x obserwacji 6,1e-7) -- widziane przed preregiem, wiec NIE jest testem prospektywnym.
+- 1061 (dynamiczna n = 1, na obieg): wodor P +1 171, W -990, G -162, Wfull +18,7 MHz; Ps +2 321, -1 979, -323, +19,8 MHz.
+- W biegu statycznym (RR 0, GBAL 0, MODE 0) jedyna sila poza Coulombem to prowadzenie, wiec dE/dt = Wfull.
+BIEGI  local1061 (bez zmian), ustawienia jobs889 dla H_F0_n1, H_F1_n1, P_pPs_n1, P_oPs_n1 + DUDT=1 (TEND 60000); -P 2, ulimit -v 2500000.
+PYTANIA (kazdy kanal osobno; okno: ostatnie 20 % obiegow; tempa = suma / czas okna)
+ H1062k  Linie danych (bez "#") = archiwum 889 bajtowo (4/4).
+ H1062s (GLOWNA S)  Statycznie prowadzenie nie pompuje: |Wfull_stat| < 0,1 |Wfull_dyn| (tempo) w 4/4.  Przewidywanie: TAK.
+ H1062c (GLOWNA C)  Czlony pola tego samego rzedu w obu historiach: |X_stat - X_dyn| < 0,01 |X_dyn| dla X = P, W, G (na obieg) w 4/4.
+        Przewidywanie: niepewne.  TAK -> historia nie siedzi w polu (zegar / zapis / zanik), tylko w rownowadze pompowania z oporem.
+ H1062b (raport)  Rownowaga z prawem oporu: dE1 obserwowane wobec (E2L - E1L) Wfull_dyn / (4 PFIX); w MHz, cm, ueV.
+DECYZJA
+  S i C TAK -> zaleznosc linii od historii to artefakt prawa oporu 882 (p2 > 0 przy E > E1L: blokada dynamiczna stoi tam, gdzie opor
+  zjada stale pompowanie prowadzenia); naprawa = prawo oporu zerujace sie na blokadzie lub ze zrodla (kandydat).  C NIE -> pole niesie
+  historie; raport, ktory czlon.  S NIE -> blokada statyczna tez pompowana (dryf E), ponowne okno.
+LIMITS  Jedno ustawienie (S3, C 137, Gamma 1e-3); okno ostatnie 20 %.
+UJAWNIENIE  jobs1062.py, all.sh, ana1062.py pisane po tym preregu.
+
+UZUPELNIENIE 1 -- 2026-12-13 16:06:02 CET
+CZASY  Biegi 15:55-16:05:50 (4, -P 2), pliki .err puste, bez OOM (journalctl -k od 15:55: 0).
+ODSTEPSTWA  brak.
+WERDYKTY (out/ana1062.txt; na obieg w MHz, okno ostatnie 20 %)
+ H1062k  TAK (4/4 linie danych = archiwum 889 bajtowo).
+ H1062s (GLOWNA S)  TAK (4/4): statycznie Wfull +0,0018 MHz na obieg (wodor F=0, F=1), +0,0014 / +0,0015 (p-Ps / o-Ps); |Wfull_s / Wfull_d|
+        = 1e-4 (dynamicznie +18,70 / +19,78).
+ H1062c (GLOWNA C)  NIE (0/4): zanik G prawie ten sam (wodor -160,9 stat / -161,9 dyn, Ps -318,7 / -322,8; 0,6 % / 1,3 %), ale zegar
+        i zapis statycznie o ~55-63 % mniejsze: wodor P +532,7 / +1 171,0, W -371,8 / -990,5; Ps P +1 053,7 / +2 321,2, W -734,9 / -1 978,6.
+        Statycznie P = -(W + G) do 0,002 MHz; dynamicznie P + W + G = Wfull (+18,7 / +19,8).
+ H1062b (raport)  dE1 obs wodor +6,106e-7 Ha (+4 017,6 MHz, 7,462 cm, 16,615 ueV), Ps +1,311e-6 (+8 627,1 MHz, 3,475 cm, 35,679 ueV);
+        rownowaga z prawem oporu (srednia): wodor obs / pred 0,2456 (F=0 i F=1), Ps 0,9970 (p-Ps i o-Ps; widziane przed preregiem).
+RAPORT  Historia siedzi w polu, ale jako faza: przy tym samym zaniku (amplituda pola na torze ta sama) blokada dynamiczna ma ~2,2 x wiekszy
+        czlon zegara i ~2,7 x wiekszy zapis -- pole ma wieksza skladowa kwadraturowa Im[Psi e^{-i phi}] (zegar wyprzedza pole), co daje
+        stale pompowanie +18,7 / +19,8 MHz na obieg, zjadane przez opor 882 (p2 > 0 przy E > E1L).  W Ps rownowaga sredniej z prawem
+        oporu odtwarza przesuniecie do 0,3 %, w wodorze nie (x 4,1; przyczyna otwarta -- obciecie p2 przy wahaniach E w obiegu?).
+POST HOC  brak.
+DECYZJA  Wg preregu C NIE -> pole niesie historie; nosnikiem jest przesuniecie fazy zegar / pole (P i W), nie amplituda (G).  Mechanizm:
+        pompowanie utrzymywane przez opor po wyladowaniu.  Kandydat: bieg dynamiczny z wylaczeniem oporu po ustaleniu n = 1 -- czy faza i
+        E1 wracaja do blokady statycznej (historia znika) czy zostaja.

@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pamięć przejścia to przesunięcie fazy, podtrzymywane przez hamowanie (audyt 1062)
+
+Linia liczona po przejściu z n = 2 na n = 1 różni się od linii z orbit przygotowanych od razu o około 4 GHz w wodorze
+i 9 GHz w pozytonium. Okazało się, że prawie cała różnica siedzi w stanie końcowym n = 1: po przejściu orbita ustala się
+odrobinę wyżej (o 4 018 MHz, czyli 16,6 µeV, w wodorze). Porównaliśmy bilans pola na obu orbitach n = 1. Wielkość fali przy
+cząstce jest ta sama, ale po przejściu zegar cząstki i fala są względem siebie przesunięte w fazie — dwa człony bilansu są
+ponad dwa razy większe — i fala stale dokłada trochę energii, którą zabiera hamowanie użyte w programie do wywołania
+przejścia. Na orbicie przygotowanej od razu takiego dokładania nie ma. W pozytonium wielkość przesunięcia wynika dokładnie
+z prawa hamowania; w wodorze tylko w jednej czwartej — to jeszcze do wyjaśnienia. Wodór w obu stanach spinowych i para-
+i ortopozytonium zachowują się tak samo. Silnik bez zmian.
+
 #### Skąd pole bierze pracę: zegar i zapis razem (audyt 1061)
 
 Poprzedni audyt pokazał, że pole wykonuje przy przejściu z n = 2 na n = 1 pracę tysiące razy większą niż zmiana jego energii

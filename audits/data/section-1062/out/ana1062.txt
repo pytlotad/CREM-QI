@@ -1,0 +1,24 @@
+# 1062: static n = 1 (889 + DUDT 1) vs dynamic n = 1 (1061 A4); window: last 20 % of cycles
+H_F0   data vs 889: IDENT
+       stat: cycles 1908 T 6.2868  per cycle MHz: P +532.684 W -371.761 G -160.921 Wfull +0.0018  (Wfull rate +4.3378e-14 Ha/t)
+       dyn : cycles 2479 T 6.2868  per cycle MHz: P +1171.035 W -990.466 G -161.870 Wfull +18.6996  (Wfull rate +4.5206e-10 Ha/t)
+       H1062s |Wfull_s/Wfull_d| 0.0001 TAK ; H1062c rel P 5.45e-01 W 6.25e-01 G 5.86e-03 NIE
+       H1062b dE1 obs +6.1060e-07 Ha (+4017.6 MHz, 7.462 cm, 16.6153 ueV)  drag-balance +2.4858e-06  obs/pred 0.2456
+H_F1   data vs 889: IDENT
+       stat: cycles 1908 T 6.2868  per cycle MHz: P +532.684 W -371.761 G -160.921 Wfull +0.0018  (Wfull rate +4.3584e-14 Ha/t)
+       dyn : cycles 2479 T 6.2868  per cycle MHz: P +1171.034 W -990.465 G -161.870 Wfull +18.6993  (Wfull rate +4.5205e-10 Ha/t)
+       H1062s |Wfull_s/Wfull_d| 0.0001 TAK ; H1062c rel P 5.45e-01 W 6.25e-01 G 5.86e-03 NIE
+       H1062b dE1 obs +6.1053e-07 Ha (+4017.1 MHz, 7.463 cm, 16.6133 ueV)  drag-balance +2.4858e-06  obs/pred 0.2456
+P_pPs  data vs 889: IDENT
+       stat: cycles 954 T 12.5662  per cycle MHz: P +1053.662 W -734.941 G -318.725 Wfull +0.0014  (Wfull rate +1.7392e-14 Ha/t)
+       dyn : cycles 1240 T 12.5663  per cycle MHz: P +2321.235 W -1978.649 G -322.802 Wfull +19.7845  (Wfull rate +2.3928e-10 Ha/t)
+       H1062s |Wfull_s/Wfull_d| 0.0001 TAK ; H1062c rel P 5.46e-01 W 6.29e-01 G 1.26e-02 NIE
+       H1062b dE1 obs +1.3112e-06 Ha (+8627.1 MHz, 3.475 cm, 35.6786 ueV)  drag-balance +1.3151e-06  obs/pred 0.9970
+P_oPs  data vs 889: IDENT
+       stat: cycles 954 T 12.5669  per cycle MHz: P +1053.467 W -734.715 G -318.757 Wfull +0.0015  (Wfull rate +1.8105e-14 Ha/t)
+       dyn : cycles 1240 T 12.5670  per cycle MHz: P +2321.022 W -1978.410 G -322.830 Wfull +19.7819  (Wfull rate +2.3924e-10 Ha/t)
+       H1062s |Wfull_s/Wfull_d| 0.0001 TAK ; H1062c rel P 5.46e-01 W 6.29e-01 G 1.26e-02 NIE
+       H1062b dE1 obs +1.3109e-06 Ha (+8625.2 MHz, 3.476 cm, 35.6708 ueV)  drag-balance +1.3148e-06  obs/pred 0.9970
+H1062k: 4/4 -> TAK
+H1062s (GLOWNA S): 4/4 -> TAK
+H1062c (GLOWNA C): 0/4 -> NIE

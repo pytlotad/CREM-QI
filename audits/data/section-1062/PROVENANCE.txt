@@ -1,0 +1,7 @@
+Audit 1062 -- bilans zegar / zapis / zanik na blokadzie n = 1: statyczna (889 + DUDT 1) wobec dynamicznej (1061 A4).
+prereg1062.txt    prereg 2026-12-13 15:55:10 CET + UZUPELNIENIE 1 (16:06:02 CET)
+runs/jobs1062.py  889 H_F0_n1, H_F1_n1, P_pPs_n1, P_oPs_n1 (jobs889.py bez zmian) + DUDT=1;  runs/all.sh  kompilacja ../section-1061/local1061.cpp, -P 2
+runs/runs1062.tar.xz  wyjscia biegow (tar -cJf runs/runs1062.tar.xz -C out runs);  out/all1062.log  log biegow
+ana1062.py        python3 ana1062.py > out/ana1062.txt (po rozpakowaniu archiwum do out/runs; czyta tez ../section-1061/runs/runs1061.tar.xz
+                  i ../section-889/runs/runs889.tar.xz)
+Silnik i programy 888 / 1061 bez zmian.

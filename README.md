@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Jedna reguła zamiast dwóch poprawek (audyt 1057)
+
+W prototypie struktura subtelna wodoru (rozszczepienie 2P₃/₂ − 2P₁/₂) wychodziła z ruchu spinu, ale do zgodności z pomiarem
+trzeba było dopisać czynnik 9/8, a stany S potrzebowały osobnej, dopisanej poprawki Darwina. Do tego dwa stany j = 3/2 i
+j = 1/2 leżały symetrycznie wokół środka, a w rzeczywistości stan j = 3/2 jest o 1/3 rozszczepienia nad średnią ważoną,
+a j = 1/2 o 2/3 pod nią. Sprawdziliśmy rachunkiem (bez symulacji) jeden pomysł: spin elektronu dodaje do kątowego ruchu
+orbity dokładnie plus albo minus połowę. Stary wzór Sommerfelda z taką poprawką staje się dokładnie wzorem Diraca. Z tej
+jednej reguły wychodzą naraz: czynnik 9/8, właściwe położenie obu stanów i poprawka Darwina dla stanów S, a stan j = −1/2
+sam znika. Rozszczepienie 2P wychodzi 10 943,7 MHz (2,739 cm, 45,26 µeV), o 0,23 % poniżej pomiaru 10 969,0 MHz; po
+dodaniu znanej anomalii momentu magnetycznego elektronu (silnik już ją ma) zgodność wynosi 2·10⁻⁶. To wciąż reguła
+dopisana, nie wyprowadzona, ale jedna zamiast dwóch. Dotyczy wodoru, nie pozytonium. Kod się nie zmienił.
+
 #### Poziom n = 3 też się trzyma (audyt 1056)
 
 Poprzedni audyt wykazał, że poziom n = 3 prototypu sprawdzono dotąd tylko bez spinu. Teraz zrobiliśmy to w pełnym ustawieniu

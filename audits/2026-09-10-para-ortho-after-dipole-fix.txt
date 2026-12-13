@@ -15284,3 +15284,12 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
   Bohra; Ps 1 312,567 nm, -247 / -254 ueV (kontrola, bez pomiaru).
 1056c. POST HOC.  Brak.  (Po wynikach poprawiony znak linii raportu i lista werdyktow w ana1056.py; werdykty bez zmian.)
 1056d. DECYZJA.  Wiersz "poziomy" tabeli L0: n = 1, 2, 3 w 4 kanalach przy C 137 (poprawka 1055 domknieta); kod bez zmian.
+1057. Przeglad Sommerfeld-Dirac: spin jako skonczone przesuniecie dzialania katowego k = L + sigma (sigma = +-1/2); rachunek
+  mpmath i ulamki, bez biegow, kod bez zmian (data audits/data/section-1057/).  Kandydat 1 z 1056 oparty na nieaktualnym zakresie
+  (j = l +- 1/2 jest w L4, chi liczy dzialanie radialne) -- autor wybral przeglad.
+1057a. WYNIK.  i TAK (Sommerfeld k = j + 1/2 = Dirac do 50 cyfr), m TAK (k = 0 tylko S z sigma -1/2), q TAK (glowna: regula /
+  pochodna = (l + 1/2)^2 / (l (l + 1)) dokladnie, 9/8 dla l = 1), c TAK (wagi 2j + 1), s TAK (S: mu alpha^2 / (2 n^3) = cel 946),
+  p NIE (2P3/2 - 2P1/2 10 943,688 MHz, -2,31e-3 od Hagley i Pipkin 1994, prog 2e-3), r TAK.
+1057b. RAPORT.  1S 175,116 GHz, 2S 21,890 GHz (pelny wzor); Ps nie dotyczy.
+1057c. POST HOC.  Z a_e silnika Delta x (1 + 2 a_e) = 10 969,070 MHz (+2,3e-6, +1,7 sigma); 957 bylo blizej tylko przez nieliniowosc.
+1057d. DECYZJA.  Kandydat do budowy: jedna faza w zegarze psi zamiast SOQ (957) i DARW (946); kod bez zmian.

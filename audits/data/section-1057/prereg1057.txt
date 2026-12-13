@@ -1,0 +1,66 @@
+PREREG 1057 -- 2026-12-13 12:31:03 CET
+PRZEGLAD SOMMERFELD-DIRAC: CZY SPIN JAKO SKONCZONE PRZESUNIECIE DZIALANIA KATOWEGO (k = L + sigma, sigma = +-1/2) ZASTEPUJE
+IMPORTY L4 (9/8) I L5a (DARWIN S) ORAZ DAJE SRODEK MULTIPLETU Z WAGAMI 2j + 1.  Bez biegow, kod bez zmian; rachunek mpmath.
+Polecenie autora: "Zrobmy 1", po korekcie: wybrana opcja "Przeglad Sommerfeld-Dirac".
+
+JUZ PRZED PREREGIEM
+- Model (Model.md, 946, 956-958): L1 daje J_r = n_r + 1/2, L = l + 1/2 (Langer), J = n; MODE 1 na orbitach = Sommerfeld z k = L
+  (890, 894).  Spin-orbita: faza Thomasa-BMT w zegarze psi, s = sum MS c mu/(M C^2 L^2) (pochodna, "infinitezymalna"); 956: 2P
+  0,885 / 0,890 pomiaru; 957: import f = (l + 1/2)^2 / (l (l + 1)) = 9/8 dla l = 1 -> 10 959,062 MHz, -9,1e-4 od Hagley i Pipkin
+  1994 10 969,045(15) MHz; 958: srodek multipletu +-Delta/2 zamiast +Delta/3 / -2Delta/3 (brak wag 2j + 1).  946: Darwin S jako
+  skok fazy psi -pi/C^2 na perycentrum = import (Darwin + kontakt, mu alpha^2 / (2 n^3)); 1S 175,085 GHz.
+- Znany fakt (Sommerfeld 1916 / Dirac 1928): wzor Sommerfelda z k = j + 1/2 jest identyczny ze wzorem Diraca.
+- Rachunek w glowie przed preregiem (do sprawdzenia): w pierwszym rzedzie alpha^2 roznica skonczona 1/L - 1/(L + sigma) dla l = 1
+  daje 1/6 i -1/3 (stosunek 1 : 2 jak wagi), a pochodna sigma / L^2 daje +-2/9; 1/2 / (4/9) = 9/8.
+
+RACHUNEK (ana1057.py, mpmath 50 cyfr; jednostki atomowe, alpha z CODATA 2022 jak silnik, mu = m_p / (m_p + m_e) dla wodoru)
+  E_S(n_r, k) = mu c^2 [(1 + alpha^2 / (n_r + sqrt(k^2 - alpha^2))^2)^(-1/2) - 1]  (Sommerfeld, dzialania n_r, k)
+  E_D(n, j)   = mu c^2 [(1 + alpha^2 / (n - (j + 1/2) + sqrt((j + 1/2)^2 - alpha^2))^2)^(-1/2) - 1]  (Dirac, masa zredukowana -- bez odrzutu
+                wyzszego rzedu i bez QED)
+  Model dzis: J_r = n_r + 1/2, L = l + 1/2; regula proponowana: k = L + sigma, J_r' = J_r - sigma, sigma = +1/2 dla j = l + 1/2,
+  -1/2 dla j = l - 1/2 (rzut spinu elektronu na L).
+PYTANIA
+ H1057i  Tozsamosc: |E_S(n - (j + 1/2), j + 1/2) - E_D(n, j)| < 1e-40 Ha dla n <= 4, wszystkich j.  Przewidywanie: TAK.
+ H1057m  Odwzorowanie: dla n <= 4, l < n, sigma = +-1/2: (J_r - sigma, L + sigma) = (n - j - 1/2, j + 1/2), a jedyne pary z k = 0 to
+         l = 0, sigma = -1/2 (j = -1/2 nie istnieje).  Przewidywanie: TAK.
+ H1057q (GLOWNA)  Pierwszy rzad alpha^2: [1/L - 1/(L + 1/2)] - [1/L - 1/(L - 1/2)] (rozszczepienie z reguly) podzielone przez rozszczepienie
+         z pochodnej (2 x (1/2) / L^2) = (l + 1/2)^2 / (l (l + 1)) dokladnie (ulamki), l = 1..6 -- czyli import 957 wynika z reguly.
+         Przewidywanie: TAK.
+ H1057c  Wagi: (2j + 1)-wazona suma przesuniec pierwszego rzedu stanow j = l +- 1/2 (wzgledem L) = 0 dokladnie, l = 1..6 -- srodek
+         multipletu w poziomie L (+Delta l/(2l+1) ... ) jak w QM.  Przewidywanie: TAK.
+ H1057s  Stany S: przesuniecie pierwszego rzedu z L = 1/2 do k = 1 = mu alpha^2 / (2 n^3) (cel 946) dokladnie; pelne E_S(n_r, 1) - E_S(n_r + 1/2... )
+         raportowane w MHz dla 1S, 2S wobec 946 (175,085 / 21,902 GHz).  Przewidywanie: TAK.
+ H1057p  2P3/2 - 2P1/2 z reguly (pelny wzor, masa zredukowana) w 2e-3 od Hagley i Pipkin 1994 10 969,045(15) MHz.  Przewidywanie: TAK
+         (Dirac bez anomalii a_e ~ -1,8e-3 -- na granicy).
+ H1057r  Bilans importow: regula to jeden import (zadna dynamika prototypu nie daje skonczonego +-1/2 w dzialaniu katowym); TAK, jesli
+         q, c, s TAK -- wtedy jedna regula zastepuje dwa importy (9/8 z 957 i skok Darwina z 946) i usuwa blad srodka (958).
+DECYZJA
+  H1057r TAK -> kandydat do budowy (osobny audyt, decyzja autora): przelacznik w zegarze psi zastepujacy SOQ (957) i DARW (946) jedna
+  faza = 2 pi x [przesuniecie k o sigma w czlonie relatywistycznym].  NIE -> raport, ktora czesc nie wynika.
+  Pozytonium: regula jednocialowa -- tylko raport (struktura Ps to spin-spin + anihilacja, inny problem); kanaly wodoru F = 0 / F = 1:
+  regula dziala na spin elektronu, czesc protonu (F) bez zmian -- raport.
+LIMITS  Tylko rachunek; bez QED (Lamb, a_e), bez odrzutu wyzszego rzedu; zaden program nie uruchomiony.
+UJAWNIENIE  ana1057.py pisany po tym preregu.  Liczba pomiaru z Model.md (cytowana tam z niepewnoscia, sprawdzona w audytach 1013/1030).
+
+UZUPELNIENIE 1 (2026-12-13 12:32:26 CET, po rachunku; reguly wyzej bez zmian).
+CZASY.  ana1057.py napisany po preregu, uruchomiony raz (out/ana1057.txt).
+ODSTEPSTWA.  (1) Po zapisaniu preregu jeden znak spoza ASCII (l-kreska w "jednocialowa") zamieniony na ASCII, mtime przywrocony.  Brak innych.
+WERDYKTY (wodor; F = 0 / F = 1: regula dziala na spin elektronu, czesc protonu bez zmian; Ps -- raport).
+ H1057i TAK: E_S(n - j - 1/2, j + 1/2) = E_D(n, j) do 0 przy 50 cyfrach (n <= 4).
+ H1057m TAK: (J_r - sigma, L + sigma) = (n - j - 1/2, j + 1/2) dla wszystkich par; k = 0 tylko l = 0, sigma = -1/2 (n = 1..4).
+ H1057q (GLOWNA) TAK: rozszczepienie z reguly / z pochodnej = (l + 1/2)^2 / (l (l + 1)) dokladnie: 9/8, 25/24, 49/48, 81/80, 121/120,
+   169/168 (l = 1..6) -- import 957 wynika z reguly.
+ H1057c TAK: suma z wagami 2j + 1 = 0 dla l = 1..6; polozenie wzgledem srodka +l/(2l + 1) i -(l + 1)/(2l + 1) Delta (l = 1: +1/3, -2/3).
+ H1057s TAK: S: 1/L - 1/(L + 1/2) = 1 przy L = 1/2 -> mu alpha^2 / (2 n^3) = cel 946.  Pelny wzor: 1S 175,116495 GHz = 724,2236 ueV,
+   2S 21,8895618 GHz = 90,52795 ueV (946 dynamika 175,085 / 21,902; cel 946 175,093 / 21,887).
+ H1057p NIE: 2P3/2 - 2P1/2 z reguly 10 943,688 MHz = 2,73941 cm = 45,25946 ueV, -2,31e-3 (-0,105 ueV) od Hagley i Pipkin 1994
+   10 969,045(15) MHz (prog 2e-3).  Srodek 2P z wagami - poziom k = 3/2: -0,059 MHz; 2S1/2 = 2P1/2 (bez Lamba).
+ H1057r TAK: jedna regula (import) zastepuje import 9/8 (957) i skok Darwina (946) i usuwa blad srodka (958).
+RAPORT.  Ps (mu = 1/2, regula jednocialowa): 5 474,824 MHz -- bez znaczenia dla p-Ps / o-Ps.
+POST HOC (nie reguly).  (a) Brakujace -2,3e-3 to anomalia a_e: czlon spin-orbita ~ (g - 1), Delta x (1 + 2 a_e) z g_e silnika
+  (physical_constants.hpp, CODATA 2022 2,00231930436092) = 10 969,070 MHz, +2,3e-6 = +1,7 sigma pomiaru (reszta: przesuniecia Lamba
+  stanow P).  (b) -9,1e-4 z 957 bylo blizej pomiaru niz Dirac tylko przez nieliniowosc blokady (+9e-4, 958) -- zgodnosc czesciowo
+  przypadkowa.
+DECYZJA (wg preregu, galaz TAK).  Kandydat do budowy (osobny audyt, decyzja autora): przelacznik w zegarze psi zastepujacy SOQ (957) i
+  DARW (946) jedna faza -- przesuniecie k o sigma w czlonie relatywistycznym (plus a_e jak w silniku).  Regula jest importem (zadna
+  dynamika prototypu nie daje skonczonego +-1/2 w dzialaniu katowym), ale jednym zamiast dwoch, i daje wagi 2j + 1 bez dopisywania.

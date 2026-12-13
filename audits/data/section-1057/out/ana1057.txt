@@ -1,0 +1,29 @@
+=== H1057i: Sommerfeld(n - j - 1/2, j + 1/2) = Dirac(n, j) ===
+  max |E_S - E_D| = 0.0 Ha (n <= 4, wszystkie j)
+=== H1057m: (J_r - sigma, L + sigma) = (n - j - 1/2, j + 1/2) ===
+  wszystkie pary zgodne: True; k = 0 tylko dla [(1, 0, '-1/2'), (2, 0, '-1/2'), (3, 0, '-1/2'), (4, 0, '-1/2')]
+=== H1057q / H1057c: pierwszy rzad alpha^2 (w jednostkach mu alpha^2 / (2 n^3)) ===
+  l 1: przesuniecia j = l+1/2      1/6, j = l-1/2     -1/3; regula / pochodna = 9/8 (957: 9/8); suma z wagami 2j+1 = 0; polozenie wzgl. srodka    1/3 /   -2/3 Delta
+  l 2: przesuniecia j = l+1/2     1/15, j = l-1/2    -1/10; regula / pochodna = 25/24 (957: 25/24); suma z wagami 2j+1 = 0; polozenie wzgl. srodka    2/5 /   -3/5 Delta
+  l 3: przesuniecia j = l+1/2     1/28, j = l-1/2    -1/21; regula / pochodna = 49/48 (957: 49/48); suma z wagami 2j+1 = 0; polozenie wzgl. srodka    3/7 /   -4/7 Delta
+  l 4: przesuniecia j = l+1/2     1/45, j = l-1/2    -1/36; regula / pochodna = 81/80 (957: 81/80); suma z wagami 2j+1 = 0; polozenie wzgl. srodka    4/9 /   -5/9 Delta
+  l 5: przesuniecia j = l+1/2     1/66, j = l-1/2    -1/55; regula / pochodna = 121/120 (957: 121/120); suma z wagami 2j+1 = 0; polozenie wzgl. srodka   5/11 /  -6/11 Delta
+  l 6: przesuniecia j = l+1/2     1/91, j = l-1/2    -1/78; regula / pochodna = 169/168 (957: 169/168); suma z wagami 2j+1 = 0; polozenie wzgl. srodka   6/13 /  -7/13 Delta
+=== H1057s: stany S (L = 1/2 -> k = 1) ===
+  pierwszy rzad: 1 x mu alpha^2 / (2 n^3) (cel 946: 1)
+  1S: pelny wzor 175.116495 GHz = 724.2236 ueV; pierwszy rzad 175.093182 GHz; 946 (dynamika) 175.085 GHz, cel 946 175.093 GHz
+  2S: pelny wzor 21.8895618 GHz = 90.52795 ueV; pierwszy rzad 21.8866477 GHz; 946 (dynamika) 21.902 GHz, cel 946 21.887 GHz
+=== H1057p: 2P3/2 - 2P1/2 z reguly (Dirac, masa zredukowana, bez QED) ===
+  10943.68808 MHz = 2.73941 cm = 45.25946 ueV; pomiar 10969.045(0.015) MHz; wzgl. -0.002312 = -0.1049 ueV
+  dla porownania: 957 (import 9/8) 10 959,062 MHz (-9,1e-4); 956 (pochodna) 9 732,31 MHz (-1,13e-1)
+  srodek 2P (wagi 2j+1) - poziom L = 3/2 (Sommerfeld k = 3/2, dzisiejszy srodek modelu): -0.059357059 MHz; 2S1/2 - 2P1/2 = 0.0 MHz (bez Lamba)
+=== RAPORT: pozytonium (regula jednocialowa, mu = 1/2 -- nie fizyka Ps) ===
+  2P3/2 - 2P1/2 przy mu = 1/2: 5474.8241 MHz -- bez znaczenia dla Ps (spin-spin, anihilacja, oba spiny); p-Ps / o-Ps nie dotyczy
+=== WERDYKTY ===
+H1057i: TAK
+H1057m: TAK
+H1057q: TAK
+H1057c: TAK
+H1057s: TAK
+H1057p: NIE
+H1057r: TAK

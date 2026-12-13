@@ -1,0 +1,45 @@
+PREREG 1063 -- 2026-12-13 16:08:13 CET
+CZY ZALEZNOSC LINII OD HISTORII ZNIKA PO WYLACZENIU OPORU 882 NA USTALONEJ BLOKADZIE n = 1?
+Polecenie autora: "Zrobmy 1" (kandydat 1 z 1062).  local1063 = local1061 + DOFF (opor RR 4 = 0 dla t >= DOFF); silnik nietkniety.
+
+JUZ PRZED PREREGIEM
+- 1062: dynamiczna n = 1 (888 A4, koniec) stoi wyzej od statycznej (889) o dE1 +6,106e-7 Ha (wodor F=0 / F=1), +1,311e-6 (p-Ps / o-Ps);
+  prowadzenie pompuje +4,52e-10 / +2,39e-10 Ha/t, opor zjada to samo; zegar P i zapis W ~2,2 / 2,7 x wieksze niz statycznie, zanik G ten sam.
+  Statycznie: P na obieg +532,7 (wodor) / +1 053,7 (Ps) MHz, W -371,8 / -734,9, G -160,9 / -318,7.
+- Bez oporu jedyna sila poza Coulombem (MODE 0) to prowadzenie (GBAL: odciecie dopiero przy E_f <= -EDEB = -1e-4; E_f ~ -2e-7, GRET 3 do
+  promieniowania, bez sily), wiec po DOFF dE/dt = Wfull.  Gdyby pompowanie trwalo, E1 roslaby ~4,5e-7 / 1000 t (wodor).
+ZMIANA  DOFF (domyslnie -1 = brak): w RR 4 P_drag = 0 dla t >= DOFF; naglowek "# 1063 DOFF" tylko przy DOFF >= 0.
+BIEGI  888 A4 x 4 kanaly (jobs888 bez zmian) + DUDT=1 DOFF=90000 TEND=150000; kontrola: C2 z 888 bez DOFF = local1061 bajtowo, oraz linie
+  danych biegow z t < 90000 = archiwum 1061 A4 bajtowo.  -P 2, ulimit -v 2500000.
+PYTANIA (kazdy kanal osobno; okno konca: obiegi z t w [130000, 150000]; odniesienie statyczne: 889 / 1062, ostatnie 20 %)
+ H1063k  Kontrole jak wyzej (C2 bajtowo; dane t < 90000 = 1061 A4, 4/4).
+ H1063r (GLOWNA R)  Historia znika: |E1(okno) - E1_stat| < 0,1 |E1_dyn - E1_stat| (dyn = 888 A4 koniec) w 4/4.  Przewidywanie: niepewne.
+ H1063f (GLOWNA F)  Faza wraca: P i W na obieg w oknie w granicach 5 % wartosci statycznych (1062) w 4/4.  Przewidywanie: niepewne.
+ H1063t (raport)  Przebieg E1, P, W, Wfull po DOFF (srednie co 5000 t); E_f; czas powrotu (jesli jest).
+DECYZJA
+  R i F TAK -> zaleznosc linii od historii to artefakt prawa oporu 882: linie przejsc czytac po wylaczeniu oporu (albo prawo oporu
+  zerujace sie na blokadzie).  R NIE, F TAK -> faza wraca, energia nie (pole zapamietuje przesuniecie E): historia w orbicie.
+  F NIE -> pole utrzymuje przesunieta faze bez oporu (wlasna pamiec pola); raport przebiegu.
+LIMITS  Jedno ramie (A4), jedno DOFF, jedno ustawienie (S3, C 137, Gamma 1e-3).
+UJAWNIENIE  local1063.cpp, jobs1063.py, all.sh, ana1063.py pisane po tym preregu.
+
+UZUPELNIENIE 1 -- 2026-12-13 16:34:58 CET
+CZASY  Kontrola 16:09:17; biegi 16:09-16:34:44 (4, -P 2), pliki .err puste, bez OOM (journalctl -k od 16:08: 0).
+ODSTEPSTWA  brak.
+WERDYKTY (out/ana1063.txt)
+ H1063k  TAK: C2 bez DOFF = local1061 bajtowo; dane t < 90000 = 1061 A4 bajtowo (7 628 / 7 628 / 3 816 / 3 816 linii).
+ H1063r (GLOWNA R)  NIE (0/4): po wylaczeniu oporu E1 nie wraca, tylko podnosi sie i staje: okno - stat +7,242e-7 Ha (wodor F=0 i F=1;
+        +4 765,0 MHz, 6,292 cm, 19,707 ueV), +1,4298e-6 / +1,4295e-6 (p-Ps / o-Ps; +9 407,9 MHz, 3,187 cm, 38,908 ueV); stosunek do
+        przesuniecia z oporem 1,186 (wodor), 1,0905 (Ps).
+ H1063f (GLOWNA F)  NIE (0/4): P i W na obieg zostaja dynamiczne: wodor P +1 152,34 / W -990,47 (stat +532,68 / -371,76), Ps +2 301,45 /
+        -1 978,65 (stat +1 053,66 / -734,94); G bez zmian.
+ H1063t (raport)  Pompowanie gasnie w ~5 000-10 000 t po DOFF: Wfull na obieg 18,5 -> 0,94 -> -0,04 -> +0,0017 MHz (wodor; = poziom
+        statyczny 0,0018), Ps 20,9 -> 1,98 -> 0,09 -> 0,0002.  P spada tylko o pompowanie (1 170,8 -> 1 152,3), W i G stale.  E1 rosnie
+        o 1,4e-7 / 1,3e-7 (ostatnie pompowanie) i stoi do 150 000 (zmiany < 1e-10 Ha); E_f -> -1,8e-9 (wodor), +3,4e-9 (Ps).
+RAPORT  Po wylaczeniu oporu powstaje nowa stacjonarna blokada n = 1: bez pompowania (jak statyczna), ale z innym polem (zapis W 2,7 x,
+        zegar P 2,2 x wiekszy) i wyzsza energia (+4 765 MHz wodor, +9 408 MHz Ps).  Blokada n = 1 nie jest jednoznaczna: jej energia
+        zalezy od tego, jakie pole zostawila historia.
+POST HOC  brak.
+DECYZJA  Wg preregu F NIE -> pole utrzymuje przesunieta konfiguracje bez oporu (wlasna pamiec pola); zaleznosc linii od historii nie jest
+        artefaktem prawa oporu.  Blokada n = 1 ma rodzine stanow stacjonarnych o roznych E1 (co najmniej dwa: 889 i 1063) -- poziom
+        energii w prototypie nie jest funkcja samego n.

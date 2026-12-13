@@ -15332,3 +15332,10 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
   oporu obs / pred Ps 0,9970 (widziane przed preregiem), wodor 0,2456.
 1062c. POST HOC.  Brak.
 1062d. DECYZJA.  Historie niesie faza zegar / pole (P, W), nie amplituda (G); pompowanie utrzymywane przez opor 882 po wyladowaniu.
+1063. Wylaczenie oporu 882 na dynamicznej blokadzie n = 1 (local1063 = local1061 + DOFF; 888 A4 x 4, DOFF 90000, TEND 150000)
+  (data audits/data/section-1063/).
+1063a. WYNIK.  Wg preregu k TAK (dane przed DOFF = 1061 bajtowo), r NIE (glowna, 0/4: E1 nie wraca, staje +7,242e-7 Ha wodor = +4 765,0 MHz,
+  6,292 cm, 19,707 ueV; Ps +1,4298e-6 = +9 407,9 MHz), f NIE (glowna, 0/4: P / W zostaja dynamiczne, wodor 1 152 / -990 wobec 533 / -372).
+1063b. RAPORT.  Pompowanie gasnie w 5 000-10 000 t do poziomu statycznego; P spada o pompowanie, W i G stale; E1 stoi do 150 000.
+1063c. POST HOC.  Brak.
+1063d. DECYZJA.  Historia w polu, nie w oporze; blokada n = 1 ma co najmniej dwa stany stacjonarne -- poziom nie jest funkcja samego n.

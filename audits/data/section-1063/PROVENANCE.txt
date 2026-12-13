@@ -1,0 +1,7 @@
+Audit 1063 -- wylaczenie oporu 882 (DOFF 90000) na dynamicznej blokadzie n = 1 (888 A4 x 4 kanaly, TEND 150000).
+prereg1063.txt    prereg 2026-12-13 16:08:13 CET + UZUPELNIENIE 1 (16:34:58 CET)
+local1063.cpp     local1061.cpp + DOFF (RR 4: moc oporu 0 dla t >= DOFF); bez DOFF = local1061 bajtowo
+runs/jobs1063.py  888 A4 x 4 (jobs888.py bez zmian, TEND 150000) + DUDT=1 DOFF=90000;  runs/all.sh  kompilacja, kontrola C2, biegi -P 2
+runs/runs1063.tar.xz  wyjscia biegow i kontroli (tar -cJf runs/runs1063.tar.xz -C out runs);  out/all1063.log  log
+ana1063.py        python3 ana1063.py > out/ana1063.txt (po rozpakowaniu archiwum do out/runs; czyta archiwa 888, 889, 1061, 1062)
+Silnik bez zmian.

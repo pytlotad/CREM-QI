@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pamięć przejścia zostaje także bez hamowania (audyt 1063)
+
+Sprawdziliśmy, czy różnica między orbitą n = 1 po przejściu a orbitą przygotowaną od razu zniknie, gdy po wylądowaniu wyłączymy
+hamowanie, którym program wywołuje przejście. Nie znika. Dokładanie energii przez falę ustaje w ciągu kilku tysięcy jednostek
+czasu, ale orbita nie wraca do stanu z orbity przygotowanej: zostaje jeszcze trochę wyżej (o 4 765 MHz, 6,3 cm, 19,7 µeV
+w wodorze; 9 408 MHz w pozytonium) i stoi tam spokojnie do końca biegu. Fala wokół niej też zostaje inna niż na orbicie
+przygotowanej od razu. Wynika z tego, że w prototypie stan n = 1 nie jest jeden: są co najmniej dwa spokojne stany o nieco
+różnych energiach, a to, który się ustali, zależy od tego, jaką falę zostawiła historia. Wodór w obu stanach spinowych
+i para- i ortopozytonium tak samo. Silnik bez zmian.
+
 #### Pamięć przejścia to przesunięcie fazy, podtrzymywane przez hamowanie (audyt 1062)
 
 Linia liczona po przejściu z n = 2 na n = 1 różni się od linii z orbit przygotowanych od razu o około 4 GHz w wodorze

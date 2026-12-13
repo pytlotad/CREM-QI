@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czynnik g elektronu w wodorze dla orbity wydłużonej i drobny błąd w teście (audyt 1042)
+
+Powtórzyliśmy rachunek z audytu 1041 dla mocno wydłużonej orbity (moment pędu ħ/2), bo właśnie tę orbitę sprawdza
+automatyczny test modelu. Wynik to −17,7075 części na milion w obu stanach spinu protonu (pomiar: −17,709 ± 0,013).
+Nie zmienia się przy czterokrotnie i szesnastokrotnie drobniejszym kroku. Od wartości w teście (−17,697) różni się jednak
+o 0,0105, tuż ponad progiem, który ustaliliśmy z góry. Sprawdziliśmy dlaczego. Test uśrednia wynik po 4000 kierunkach
+ustawienia orbity, ale sposób wybierania kierunków wiąże ze sobą dwa kąty, przez co średnia jest lekko przesunięta.
+Dokładna średnia, policzona na kilka niezależnych sposobów, daje −17,7075, czyli to samo co pełny rachunek. Fizyka modelu
+się zgadza; do poprawy jest sposób uśredniania w teście.
+
 #### Elektron w atomie wodoru w polu magnetycznym: druga, niezależna droga daje ten sam wynik (audyt 1041)
 
 Moment magnetyczny elektronu związanego w atomie wodoru jest o 17,709 części na milion mniejszy niż swobodnego (pomiar

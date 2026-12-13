@@ -1,0 +1,51 @@
+AUDYT 1042 -- CZYNNIK g ELEKTRONU ZWIAZANEGO W H 1s NA SCIEZCE MECHANICZNEJ DLA ORBITY LANGERA (L = hbar/2, e = 0,866),
+F = 0 I F = 1 OSOBNO, ZE ZMIANA 1037 I BEZ, WOBEC POMIARU -17,709(13)e-6 I SCIEZKI SEKULARNEJ -17,697e-6 (499 T1, WALIDACJA).
+SONDA NA FUNKCJACH SILNIKA, BEZ BIEGOW PRODUKCYJNYCH, KOD BEZ ZMIAN.
+PREREG 2026-12-13 06:50 (przed kodem sondy).  Polecenie autora: "Zrobmy 2" (kandydat 2 z 1041: orbita Langera).
+JUZ PRZED PREREGIEM.  1041: orbita kolowa L = hbar: -17,7067e-6 w F = 0 i F = 1 (wylaczony 1037 -17,7060e-6), = sekularna
+  -17,706e-6.  499 T1: sekularna L = hbar/2 -17,697e-6; wiersz [W] walidacji (L = hbar/2) -17,70.
+RACHUNEK.  p1042.cpp = p1041.cpp z argumentami: tryb (kolo | langer) i N (kroki RK4 na okres keplerowski T); tylko B0 = 1 T
+  i start adiabatyczny.  Langer: a = pairBohrRadius, e = sqrt(1 - 1/4), start w apocentrum r_a = a(1 + e) z predkoscia
+  v_a = sqrt(k/(mu a) (1 - e)/(1 + e)) prostopadla (L = hbar/2), okno 2T.  Trzy ramki: z wzdluz n, wzdluz kierunku
+  apocentrum i wzdluz trzeciej osi (srednia trzech = srednia izotropowa dla formy kwadratowej w osiach orbity; ramki jak w 1041:
+  n = z z e1 = x, n = x z e1 = y, n = y z e1 = z, e1 = kierunek startu).  Biegi: kolo N = 4000; langer N = 4000, 16000, 64000
+  (domyslny) i langer N = 64000 z CREM_NO_EXT_HIDDEN=1.
+PYTANIA.
+  H1042c (kontrola): kolo N = 4000 odtwarza 1041: |wynik - (-17,7067e-6)| < 0,0001e-6 w F = 0 i F = 1.
+  H1042k (zbieznosc): langer |N = 64000 - N = 16000| < 0,005e-6 w F = 0 i F = 1.
+  H1042g (GLOWNA): langer N = 64000, nowy: |wynik - (-17,709e-6)| < 0,05e-6 w F = 0 i w F = 1 -> TAK; inaczej NIE.
+  H1042s: |langer N = 64000 - (-17,697e-6)| < 0,01e-6 (sekularna 499 T1) w obu kanalach -> TAK.
+  H1042f: |F = 1 - F = 0| < 0,02e-6 (langer N = 64000).
+  H1042n: |nowy - wylaczony| < 0,01e-6 (langer N = 64000) w obu kanalach.
+DECYZJA.  Wpis w Model.md (dopisek 1041 + wiersz [W]), tabela, paragraf, lista, README, Artykul, log.  Kod bez zmian.
+LIMITS.  Jak 1041 (suma chwilowa, momenty zamrozone, spin elektronu wzdluz z); trzy ramki zamiast 4000 orientacji 499
+  (dokladne dla formy kwadratowej); okno 2T od apocentrum; Ps nie dotyczy (omega_L = 0).
+UJAWNIENIE.  Drzewo c7862532.
+
+UZUPELNIENIE 1 (2026-12-13 07:04, po biegach sondy i POST HOC; mtime pliku zostawiony na chwili preregu).
+CZASY.  p1042: kompilacja i 5 biegow rownolegle 06:50:44-06:51:53; POST HOC p1042s 06:52-07:04 (trzy wersje).  stderr puste.
+ODSTEPSTWA.  Brak w rachunku sondy p1042.  p1042s (POST HOC) poprawiona przed pierwszym biegiem (brak argumentu L w wywolaniu -B
+  wykryty przy czytaniu, nie kompilowany).
+WERDYKTY (wg litery).
+  H1042c TAK: kolo N = 4000 -17,7067e-6 w F = 0 i F = 1 (jak 1041).
+  H1042k TAK: langer N = 4000, 16000, 64000: -17,7075e-6 we wszystkich (roznica < 0,0001e-6).
+  H1042g TAK: langer N = 64000, nowy: -17,7075e-6 w F = 0 i F = 1; |roznica od -17,709e-6| = 0,0015e-6 < 0,05e-6.
+    Ramki: n = x -17,7034, n = y -22,1536, n = z -13,2655 (e-6).
+  H1042s NIE: |-17,7075 - (-17,697)| = 0,0105e-6 > 0,01e-6 (tuz ponad progiem; przyczyna w POST HOC).
+  H1042f TAK: F = 1 - F = 0 = 0,0000e-6.
+  H1042n TAK: nowy - wylaczony = -0,0010e-6 (wylaczony -17,7065e-6; zmienia sie tylko ramka n = z: -13,2655 / -13,2626).
+RAPORT.  Linia spinowa elektronu przy 1 T (swobodna 28,024951 GHz, 10,6973 mm, 115,9019 microeV): przesuniecie wiazania
+  -496,252 kHz (-2,05233e-3 microeV) wobec zmierzonego -496,294(364) kHz; roznica +42 Hz (1,7e-7 microeV); wklad 1037 28 Hz.
+  Obrot normalnej orbity (ramka n = x) wobec omega_L 2T: 0,99926 (kolo 1,000027) -- bez reguly dla elipsy.
+  p-Ps / o-Ps nie dotyczy (omega_L = 0).
+POST HOC (p1042s.cpp, out/p1042s.txt; sciezka sekularna orbitAveragedBmtAngularVelocities jak wiersz walidacji).
+  (a) 4000 orientacji walidacji: L = hbar/2 -17,6968e-6 (= 499 T1), L = hbar -17,7057e-6.
+  (b) Te same 3 ramki co p1042: L = hbar/2 -17,7075e-6 = sciezka mechaniczna; L = hbar -17,7057e-6.
+  (c) Piec losowych baz ortonormalnych (z wzdluz kazdej osi, srednia): L = hbar/2 -17,707515 do -17,707517e-6, L = hbar
+      -17,705749e-6 -- srednia z trzech osi niezalezna od bazy do 2e-6 ppm: forma kwadratowa potwierdzona, 3 ramki = dokladna
+      srednia izotropowa.  (d) 40000 losowych obrotow Haara: -17,7001(115) / -17,6992(100) -- za malo dokladne, by rozstrzygac.
+  Wniosek: niezgodnosc H1042s to blad probkowania w walidacji (+0,0107e-6 przy e = 0,866; 300 Hz linii przy 1 T), nie fizyka:
+  azymut normalnej (pi (3 - sqrt 5) k) i obrot peryapsis (2,399963 k) to ten sam kat zloty, wiec kierunek peryapsis jest
+  skorelowany z normalna.  Dokladna wartosc sekularna i mechaniczna dla L = hbar/2: -17,7075e-6.
+DECYZJA.  Sciezka mechaniczna = sekularna (przy dokladnej sredniej) = pomiar dla orbity Langera w obu kanalach.  Kod bez zmian;
+  probkowanie orientacji w wierszu walidacji [W] -- kandydat (zmiana tylko walidacji, wartosc -17,70 -> -17,7075).

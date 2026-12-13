@@ -1,0 +1,61 @@
+PREREG 1058 -- 2026-12-13 12:37:28 CET
+BUDOWA REGULY k = L + sigma (1057) W ZEGARZE psi: PRZELACZNIK DIRK W local1058 = local957 + DIRK; STANY 2P WODORU F = 0 / F = 1.
+(OFFLINE, SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1057: budowa).  Prereg przed kodem i biegami.
+
+JUZ PRZED PREREGIEM
+- 1057: regula k = L + sigma odtwarza 9/8, wagi 2j + 1 i Darwina S; Dirac 2P3/2 - 2P1/2 10 943,688 MHz, z a_e 10 969,070.
+- local957: SOQ mnozy caly czlon Thomasa-BMT (elektron i proton) w stanach nie-S przez f = 9/8; DARW + DSEL: faza -pi/C^2 na perycentrum
+  w stanach S (|Lc| < LTH); SPS: bez fazy spinu w S.  957 (q 10, k 0,5 / 1 / 2 -> k -> 0): Delta F=0 10 925,473, F=1 10 992,652, srednia
+  10 959,062 MHz; nieliniowosc blokady +9e-4 (Delta957/Delta956 1,1260 zamiast 9/8); srodek +-Delta/2.
+- Konwencja z jobs957: elektron = czastka 2 (M2 1, G2 g_e); j = 3/2 <-> MS2 = +1/2 (F=0: MS1 -1/2, F=1: MS1 +1/2), j = 1/2: spiny
+  odwrocone.  ana957: Delta_cl = mu^2/(n^3 L^2 C^2) (MS1 c1/M1 + MS2 c2/M2), c2 = (G2/2 - 1/2) M1/MT + (G2/2) M2/MT; linie przy C 137
+  przeskalowane s2 = (137/alpha_inv)^2.
+
+ZMIANA (local1058.cpp = local957.cpp + DIRK; DIRK 0 -> wydruk identyczny z local957)
+  DIRK 1 (wymaga DARW 1 i DSEL 1): (a) w stanie nie-S (!inS) z zegara psi znika ciagly czlon elektronu MS2 Omega_2 (czlon protonu MS1
+  Omega_1 zostaje, bez SOQ); (b) na kazdym perycentrum, gdy |Lc| >= LTH: s.phi -= kappa_e (pi / C^2) (1/L - 1/(L + sigma)), L = l + 1/2,
+  l = max(1, round(|Lc| - 1/2)), sigma = MS2 sgn(Lc), kappa_e = 2 MU c2 / M2 (ten sam wspolczynnik elektronu co prognoza 956/957);
+  (c) stany S bez zmian (DARW: -pi/C^2, HFC, SPS jak w 955).  Naglowek "# 1058 DIRK ..." tylko przy DIRK 1.  SOQ i DIRK wykluczaja sie.
+  Pierwszy rzad: rozszczepienie elektronu = (9/8) Delta_cl,e (jak 957), ale stany przy +1/3 / -2/3 Delta zamiast +-1/2.
+BIEGI (S3, MODE 1, ustawienia linii 957; xargs -P 3, ulimit -v 2500000, LC_ALL=C):
+  K : linia K 957 (DIRK nieustawione) -- cmp z archiwum 947 B_P_F_H_F0_n2_L3_q10_k10.
+  S : linia S 957 z SOQ=1 zamienionym na DIRK=1 -- cmp z archiwum 955 A F0 1S (bez linii "# 1058").
+  H3 / H1 : wodor F=0, F=1, j = 3/2 / j = 1/2 (spiny odwrocone jak 957), q 10, k 0,5 / 1 / 2, + DARW=1 DSEL=1 DIRK=1 (12).
+  Razem 14.  Ps nie liczony: regula jednocialowa (1057) -- p-Ps / o-Ps nie dotyczy.
+ANALIZA (ana1058.py; metoda ana957: meas / held z ana911, ekstrapolacja k -> 0 liniowo; Z z archiwum 947 B_P_Q_H_Z).
+PYTANIA (wodor F = 0 i F = 1 osobno, gdzie dotyczy)
+ H1058k  K bajt w bajt = 947 B.  Przewidywanie: TAK.
+ H1058s  S (bez linii "# 1058") bajt w bajt = 955 A.  Przewidywanie: TAK.
+ H1058h  12 biegow H: 0 STOP, trzymanie (held z ana957).  Przewidywanie: TAK.
+ H1058d (GLOWNA D)  Delta_F / Delta_pred,F w [0,998; 1,002], F = 0 i F = 1; Delta_pred,F = (9/8) Delta_cl,e + Delta_cl,p (z naglowka
+        biegu).  Przewidywanie: TAK (957 mial nieliniowosc +9e-4 przy fazie ciaglej; tu faza zdarzeniowa jak 946).
+ H1058c (GLOWNA C)  srodek multipletu: srednie F (E_j = (E_F0 + E_F1)/2, czlon protonu sie znosi), x = (E_3/2 - E_Z) / (E_Z - E_1/2)
+        w [0,49; 0,51] (QM 1/2; 957: 1).  Przewidywanie: TAK.
+ H1058p  srednia F Delta w 2e-3 od Hagley i Pipkin 1994 10 969,045(15) MHz.  Przewidywanie: TAK.
+DECYZJA
+  H1058d i c TAK (z k, s, h) -> DIRK zastepuje SOQ (957) w stanach P jako jedna regula z DARW; wiersz bilansu "2P3/2 - 2P1/2" i L4:
+  import 9/8 -> regula k = L + sigma (jeden import wspolny z Darwinem S), srodek multipletu poprawiony.  d TAK, c NIE -> regula daje
+  rozszczepienie, ale nie srodek -- raport (poziom odniesienia E_Z).  d NIE -> raport nieliniowosci.  k lub s NIE -> niewazne.
+LIMITS  Jedno q (10), MODE 1, plaszczyzna (D3 0); tylko n = 2, l = 1; bez QED; Ps nie dotyczy.
+UJAWNIENIE  local1058.cpp, runs/jobs1058.py, runs/all.sh, ana1058.py pisane po tym preregu.
+
+UZUPELNIENIE 1 (2026-12-13 13:29:27 CET, po biegach; reguly wyzej bez zmian).
+CZASY.  local1058.cpp, runs/jobs1058.py, runs/all.sh po preregu (12:37-12:39), build 12:39:08, biegi 12:39-13:28:32 (14, 0 FAIL, puste *.err,
+  0 OOM w journalctl -k od 12:38); ana1058.py napisany po starcie, przed wynikami.  Biegi w runs/runs1058.tar.xz (rozpakowac do out/).
+ODSTEPSTWA (ujawnione).  (1) Kod: warunek w zegarze psi przepisany przed biegami na osobna galaz "if (DIRK && !inS) ... else <wyrazenie
+  957>", zeby przy DIRK 0 kompilator liczyl dokladnie stare wyrazenie (bajtowosc K).  (2) ana1058.py v1 przerwal sie na odczycie liczby
+  NDIRK (pole [2] zamiast [3]) po wydruku H1058k / s -- poprawiony indeks, bez innych zmian.
+WERDYKTY (wodor F = 0, F = 1; Ps nie dotyczy).
+ H1058k TAK: K = 947 B bajt w bajt.   H1058s TAK: S (bez "# 1058") = 955 A bajt w bajt (stany S bez zmian).
+ H1058h TAK: 12/12 trzyma, 0 STOP; NDIRK 1193 zdarzen w kazdym biegu; L0 - 3/2 +1,8e-5 .. +3,1e-5 (Lc > 0, sigma = MS2).
+ H1058d (GLOWNA D) TAK: Delta / pred = 0,999482 (F=0), 0,999562 (F=1); Delta F=0 10 933,447, F=1 10 993,442 MHz; pred 10 939,115 /
+   10 998,260 (9/8 el. 10 968,688 -/+ proton 29,572); per k F=0 10 932,84 / 10 932,77 / 10 931,55 MHz.
+ H1058c (GLOWNA C) TAK: x = 0,50242 (F=0 0,50143, F=1 0,50341; QM 0,5; 957: 1): E_3/2 - E_Z +3 666,271 MHz, E_1/2 - E_Z -7 297,174 MHz;
+   srodek z wagami 2j + 1 - E_Z +11,790 MHz (+1,1e-3 Delta).
+ H1058p TAK: srednia 10 963,445 MHz = 2,73447 cm = 45,34116 ueV, -5,105e-4 (-0,0232 ueV) od Hagley i Pipkin 1994 10 969,045(15) MHz
+   (957: -9,1e-4); F=0 -3,25e-3, F=1 +2,22e-3 (czesc orbitalna protonu +-29,6 MHz).
+RAPORT.  Nieliniowosc blokady -5e-4 (faza zdarzeniowa; 957 przy fazie ciaglej +9e-4).  Pomiar ma niepewnosc 1,4e-6, wiec -5,1e-4 to
+  -373 sigma -- zgodnosc na poziomie prototypu (prog 2e-3), nie pomiaru.
+POST HOC.  Brak.
+DECYZJA (wg preregu).  d i c TAK -> DIRK zastepuje SOQ w stanach P jako jedna regula z DARW (k = L + sigma: 9/8, wagi 2j + 1, Darwin S);
+  import 9/8 z 957 zastapiony regula 1057 (wciaz import, ale jeden dla P i S); srodek multipletu poprawiony.

@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Reguła zbudowana i działa (audyt 1058)
+
+Regułę z poprzedniego audytu (spin elektronu dodaje do kątowego ruchu orbity plus albo minus połowę) wbudowaliśmy w program
+prototypu w miejsce dopisanego czynnika 9/8 i policzyliśmy stany 2P wodoru od nowa (F = 0 i F = 1). Najpierw dwie kontrole:
+z wyłączoną regułą program daje znak w znak stare wyniki, a stan 1S, którego reguła nie zmienia, też wychodzi identycznie.
+Potem wynik. Rozszczepienie 2P₃/₂ − 2P₁/₂ wychodzi średnio 10 963,4 MHz (2,734 cm, 45,34 µeV), 0,05 % poniżej pomiaru
+10 969,0 MHz, czyli bliżej niż z czynnikiem 9/8 (0,09 %). Najważniejsze: oba stany leżą teraz tak jak w mechanice kwantowej —
+stan j = 3/2 o jedną trzecią rozszczepienia powyżej średniej, j = 1/2 o dwie trzecie poniżej (wcześniej symetrycznie, po
+połowie). Dwie dopisane poprawki (9/8 i Darwin) zastępuje teraz jedna reguła. Silnik się nie zmienił.
+
 #### Jedna reguła zamiast dwóch poprawek (audyt 1057)
 
 W prototypie struktura subtelna wodoru (rozszczepienie 2P₃/₂ − 2P₁/₂) wychodziła z ruchu spinu, ale do zgodności z pomiarem

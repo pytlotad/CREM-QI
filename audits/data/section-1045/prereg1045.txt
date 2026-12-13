@@ -1,0 +1,51 @@
+AUDYT 1045 -- DEUTER 1s W POLU: EKRANOWANIE DEUTERONU g_d(D)/g_d, g_e(D)/g_e I STOSUNEK mu_d(D)/mu_e(D) NA SCIEZCE MECHANICZNEJ
+SILNIKA WOBEC POMIARU MIT-84; F = 1/2 I F = 3/2 OSOBNO.  SONDA (DEUTERON ZDEFINIOWANY W SONDZIE), BEZ BIEGOW, KOD BEZ ZMIAN.
+PREREG 2026-12-13 08:04 (przed kodem sondy).  Polecenie autora: "Zrobmy 2" (kandydat 2 z 1044: ten sam test dla deuteru).
+JUZ PRZED PREREGIEM.  1044 (wodor, L = hbar/2): delta_e -17,7075, delta_p -17,7323 / -17,7328e-6, stosunek +0,0248 / +0,0253e-6
+  wobec +0,0272(100)e-6 (MIT-72).  Pomiar deuteru: mu_d(D)/mu_e(D) = -4,664 345 392(50)e-4 [1,1e-8] (CODATA 2022 D42, MIT-84,
+  za Mohrem i Taylorem (2000) sec. III.C.4).  Wolny stosunek z pomiarow: mu_d/mu_p = (1 + sigma_dp)/[mu_p(HD)/mu_d(HD)],
+  mu_p(HD)/mu_d(HD) = 3,257 199 516(10) (D49, Neronov i Seregin 2012; D47 3,257 199 531(29), D48 3,257 199 514(21) -- raport),
+  sigma_dp = 19,877(1)e-9 (D51, Puchalski i in. 2022 -- teoria molekularna, jedyna teoria w odniesieniu, ujawniona);
+  mu_p/mu_e wolny z 1044 (-658,210 687 891).  -> mu_d/mu_e = -4,664 345 5515e-4; zmierzone
+  delta_d - delta_e = [mu_d(D)/mu_e(D)]/[mu_d/mu_e] - 1 = -0,0342(114)e-6 (D47: -0,0296, D48: -0,0348).
+  (Teoria CODATA, orientacyjnie: g_e(D)/g_e - 1 = -17,7126e-6, g_d(D)/g_d - 1 = -17,7461e-6, roznica -0,0335e-6.)
+  Deuteron: m_d = 3,343 583 7768e-27 kg (CODATA 2022), mu_d/mu_N = 0,857 438 2338 (z D49, D51 i mu_p/mu_N Schneider 2017),
+  g (spin 1, wlasne magnetony) = 1,714 025 46, a_d = -0,14299.  Silnik zna tylko spin hbar/2: przy g = 1,71403 precesja
+  Larmora deuteronu jest wlasciwa (omega = mu_d B / hbar), a moment silnika = mu_d/2; przy 2g = 3,42805 moment wlasciwy,
+  precesja dwa razy za szybka.  Dla delta_d (stosunek) roznica tylko w czlonie Thomasa/odrzutu ~ alfa^2 m_e/m_d ~ 1e-3 ppm.
+RACHUNEK.  p1045.cpp = ../section-1044/p1044.cpp z argumentem pary: H (proton,electron), D (deuteron g = 1,714025, wariant
+  glowny), D2 (deuteron g = 3,428051); deuteron jako ParticleSpecies w sondzie, applyPair({deuteron, electron}).  Langer
+  L = hbar/2, N = 16000, B0 = 1 T, start adiabatyczny, trzy ramki; kanaly: spin jadra rownolegly do spinu elektronu (D: F = 3/2,
+  H: F = 1) i antyrownolegly (D: F = 1/2, H: F = 0).  Biegi: H, D, D2 (domyslny silnik, z 1037).
+PYTANIA.
+  H1045c (kontrola): H odtwarza 1044 (langer 16000): delta_e -17,7075, delta_p -17,7323 (F = 1) / -17,7328 (F = 0) do 0,0001e-6.
+  H1045d: D: |delta_d - (-17,750e-6)| < 0,05e-6 w obu kanalach.
+  H1045m (GLOWNA): D: |(1 + delta_d)/(1 + delta_e) - 1 - (-0,0342e-6)| < 0,023e-6 (2 sigma) w F = 1/2 i w F = 3/2 -> TAK.
+  H1045f: D: |delta_d(F = 3/2) - delta_d(F = 1/2)| < 0,005e-6 (szum calkowania ~0,0005, 1044).
+  H1045g: |delta_d(D2) - delta_d(D)| < 0,005e-6 (wybor g deuteronu nieistotny dla stosunku).
+  R (raport, bez reguly): delta_e(H) - delta_e(D) silnika wobec stosunku momentow atomowych H/D = 1,000 000 009 4(14) (Larson,
+    Valberg, Ramsey 1969, wg wyszukiwania; definicja wielkosci nie sprawdzona w tekscie -- tylko raport).
+DECYZJA.  Wpis do Model.md (dopisek przy 1044, wiersz tabeli porownan), tabela audytow, paragraf, lista, README, Artykul, log.
+  Kod bez zmian.
+LIMITS.  Jak 1044; deuteron jako czastka spinu hbar/2 z g dobranym do precesji (spin 1, moment kwadrupolowy i struktura jadra
+  pominiete); sigma_dp z teorii; bez wariantu CREM_NO_EXT_HIDDEN (1044: wplyw 1037 < 0,003e-6); Ps nie dotyczy.
+UJAWNIENIE.  Drzewo 812e5356.  Liczby D42, D47-D49, D51, m_d z tekstu CODATA 2022 (arXiv:2409.03787v1, wyciag pdftotext).
+
+UZUPELNIENIE 1 (2026-12-13 08:05, po biegach sondy; mtime pliku zostawiony na chwili preregu).
+CZASY.  Kompilacja 08:04-08:05; biegi H, D, D2 rownolegle 08:05:03-08:05:24.  stderr puste.
+ODSTEPSTWA.  Godzina naglowka uzupelnienia wpisana najpierw z wyprzedzeniem (08:06), poprawiona przed commitem.  (Sonda wypisuje (1 + delta_e)/(1 + delta_jadra) - 1, jak w 1044; dla deuteru porownywana wielkosc
+  (1 + delta_d)/(1 + delta_e) - 1 liczona z wypisanych delta.)
+WERDYKTY (wg litery; langer N = 16000).
+  H1045c TAK: H = 1044 bit w bit w wydruku (delta_e -17,7075, delta_p -17,7323 / -17,7328, stosunek +0,02482 / +0,02527).
+  H1045d TAK: D: delta_d = -17,7430e-6 (F = 3/2), -17,7427e-6 (F = 1/2); |roznica od -17,750| = 0,007e-6 < 0,05e-6.
+    delta_e(D) = -17,7147e-6 w obu kanalach.  Ramki (F = 3/2): n = x -17,7516, n = y -8,8592, n = z -26,6181.
+  H1045m TAK: (1 + delta_d)/(1 + delta_e) - 1 = -0,02830e-6 (F = 3/2), -0,02800e-6 (F = 1/2) wobec zmierzonego -0,0342(114)e-6:
+    +0,52 sigma / +0,54 sigma (< 2 sigma).  (Z D47: -0,0296 -> -0,1 sigma; z D48: -0,0348 -> +0,6 sigma.)
+  H1045f TAK: |F = 3/2 - F = 1/2| = 0,0003e-6.
+  H1045g TAK: D2 (g = 3,428): delta_d -17,7404 / -17,7414e-6 -- roznica od D 0,0026 / 0,0013e-6 < 0,005e-6.
+RAPORT.  Linia spinowa deuteronu przy 1 T: swobodna 6,535903 MHz (45,8686 m; 0,0270303 microeV); ekranowanie w D 1s -115,967 Hz
+  (-4,796e-7 microeV).  Teoria CODATA (orientacyjnie): delta_e(D) -17,7126, delta_d -17,7461 (silnik -17,7147, -17,7430).
+  R: delta_e(H) - delta_e(D) silnika = +0,0072e-6 (= teoria CODATA +0,0072) wobec 1,000 000 009 4(14) - 1 = +0,0094(14)e-6
+  (Larson, Valberg, Ramsey 1969; definicja nie sprawdzona w tekscie) -- 1,6 sigma, tylko raport.  Ps nie dotyczy.
+POST HOC.  Brak.
+DECYZJA.  Deuter: czesc Breita-Rabiego zalezna od pola zgodna z pomiarem MIT-84 w obu kanalach.  Kod bez zmian.

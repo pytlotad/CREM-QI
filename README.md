@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### To samo dla deuteru (audyt 1045)
+
+Powtórzyliśmy rachunek z audytu 1044 dla deuteru, czyli wodoru z cięższym jądrem (proton i neutron). Jądro deuteru w atomie
+odczuwa pole słabsze o 17,743 części na milion, a elektron ma moment mniejszy o 17,715 części na milion. Ich stosunek
+różni się od stosunku dla swobodnych cząstek o −0,028 części na milion. Zmierzono (MIT) −0,034 ± 0,011. Zgodność jest
+dobra, w obu stanach spinu (F = 1/2 i F = 3/2). Silnik zna tylko cząstki o spinie ½, a deuteron ma spin 1, więc sprawdziliśmy
+dwa sposoby jego opisu. Wynik prawie się od tego nie zmienia.
+
 #### Proton w atomie wodoru też „czuje” mniejsze pole, zgodnie z pomiarem (audyt 1044)
 
 W polu magnetycznym elektron w atomie zaczyna dodatkowo krążyć i ten prąd osłabia pole w miejscu protonu (ekranowanie).

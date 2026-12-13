@@ -1,0 +1,12 @@
+AUDYT 1049 -- PROVENANCE (CZASY ZYCIA 3s, 3d, 4s, 4d WODORU; KOD BEZ ZMIAN)
+Drzewo 74020e51.  p585 = ../section-585/p585.cpp zbudowana z git archive HEAD (bez audits/) w scratchpadzie:
+  g++ -O2 -std=c++20 $(root-config --cflags) -I. -Imodules p585.cpp -o p585 $(root-config --libs).
+run.sh (z katalogu biegu obok ../p585): H3s, H3d, H4s, H4d, PAIR=proton,electron, CREM_EMISSION_LEDGER=1, ziarno 0,
+  ulimit -v 4000000 -> out/H*.{out,err}.  4p z ../section-1048/out/H4p.err.
+ana1049.py (mpmath, dokladne tempa E1 z masa zredukowana, wszystkie kanaly nl -> n'(l+-1)) -> out/ana1049.txt; sprawdza
+  doslownie stale z section-1030, wyniki 738 (section-738/out/probes/new/H3s.err, H3d.err) i chi^2 z section-1048.
+Pomiar: A. S. Goodman, D. J. Donahue, Phys. Rev. 141, 1 (1966) -- cytowanie z przypisu 5 w Bickel, Goodman, Phys. Rev. 148, 1
+  (1966); liczby z preprintu NASA N66-16191 (NTRS 19660006902, ntrs.nasa.gov/api/citations/19660006902/downloads/
+  19660006902.pdf), tabele I i II czytane jako obrazy (pdftoppm); wersja drukowana nieczytana.
+Przeczytane, nie uzyte: Phys. Rev. 175, 44 (1968) (strony zablokowane; wg wyszukiwarki 2p / 3p).
+Prereg prereg1049.txt (2026-12-13 08:29; UZUPELNIENIE 1 09:09).

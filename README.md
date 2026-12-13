@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czasy życia stanów s i d wodoru (audyt 1049)
+
+Dotąd porównywaliśmy z pomiarami tylko stany p. Znaleźliśmy pomiar Goodmana i Donahue z 1966 roku, który podaje czasy życia
+stanów 3s, 3d, 4s, 4p i 4d. Model daje 158,35 ns (3s), 15,467 ns (3d), 226,50 ns (4s) i 36,149 ns (4d); stany 4s i 4d policzył
+po raz pierwszy. Dokładna mechanika kwantowa różni się od tego najwyżej o 0,034 %. Od pomiaru model odbiega o 1,67, 1,05, 1,50
+i 0,28 niepewności (4p o 0,92), czyli tyle samo co mechanika kwantowa. Pomiar daje stanom s czasy krótsze o 15–18 %, a stanom d
+dłuższe o 4 %. Autorzy sami piszą, że populacje stanów po przejściu przez folię nie są statystyczne, a dopasowanie kilku
+krzywych zaniku naraz trzeba robić ostrożnie. Stany 3s i 3d świecą linią H α (656,470 nm = 1,889 eV = 4,5667·10¹⁴ Hz), stany
+4s i 4d linią H β (486,274 nm = 2,550 eV), a 4s także linią Paschen α (1875,6 nm = 0,661 eV). Wynik jest ten sam dla F = 0
+i F = 1. Kod się nie zmienił.
+
 #### Czasy życia stanów 4p i 5p wodoru (audyt 1048)
 
 Ten sam pomiar z 1970 roku, który w audycie 1047 rozstrzygnął sprawę stanu 3p, podaje też czasy życia stanów 4p i 5p:

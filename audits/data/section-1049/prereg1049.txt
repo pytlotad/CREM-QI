@@ -1,0 +1,50 @@
+AUDYT 1049 -- CZASY ZYCIA STANOW s I d WODORU (3s, 3d, 4s, 4d) W SILNIKU (SONDA p585 NA HEAD) WOBEC DOKLADNEGO QM I POMIARU
+GOODMANA I DONAHUE 1966.  KOD BEZ ZMIAN.
+PREREG 2026-12-13 08:29 (przed biegami i rachunkiem).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1048).
+JUZ PRZED PREREGIEM.
+  A. S. Goodman, D. J. Donahue, "Mean Lives of Some States in Atomic Hydrogen", Phys. Rev. 141, 1 (1966) (cytowanie potwierdzone
+    w przypisie 5 Bickela i Goodmana, Phys. Rev. 148, 1 (1966); liczby z preprintu NASA N66-16191, NTRS 19660006902, skan
+    czytany jako obrazy, tabele I i II, str. 11-12): beam-foil, filtry H alfa / H beta, dopasowanie 2 (H alfa) i 3 (H beta)
+    eksponent; srednie zycia w 1e-8 s: 3s 13,5 +- 1,4; 3d 1,61 +- 0,06; 4s 18,6 +- 2,7; 4p 1,46 +- 0,25; 4d 3,77 +- 0,55
+    (niepewnosci = odchylenia standardowe z dopasowania).  Autorzy: populacje poczatkowe niestatystyczne (stany niskiego l
+    preferowane); dopasowanie wielu eksponent "must be performed with some care".  Tekst opublikowany niesprawdzony (preprint).
+  "Radiative Mean-Life Measurements of Some Atomic-Hydrogen Excited States Using Beam-Foil Excitation", Phys. Rev. 175, 44
+    (1968): wg wyszukiwarki w abstrakcie 1,60(1) i 5,5(2) (najpewniej 2p i 3p); strona zablokowana; nie uzyty.
+  Silnik 738 (section-738/out/probes/new, chwila pierwszego fotonu): tau_3s 158,3544 ns, tau_3d 15,46715 ns; 4p 12,302232 ns
+    (1048); 4s i 4d w silniku nie liczone.
+RACHUNEK / BIEGI.
+  (b) p585 z drzewa HEAD (74020e51, kod silnika = 1043) w scratchpadzie; biegi jak 738/1048: H3s (NLEV=3, LFRAC=1/6),
+    H3d (NLEV=3, LFRAC=5/6), H4s (NLEV=4, LFRAC=0,125), H4d (NLEV=4, LFRAC=0,625), PAIR=proton,electron, CREM_EMISSION_LEDGER=1,
+    ziarno 0; tau = t pierwszego fotonu.  Jeden stan = jeden proces, ulimit -v 4000000.
+  (q) ana1049.py (mpmath): dokladne nierelatywistyczne tempa E1 z masa zredukowana wszystkich kanalow nl -> n'(l +- 1), n' < n;
+    z silnika i QM wobec Goodmana i Donahue (3s, 3d, 4s, 4p, 4d); chi^2 1048 + wiersze.
+PYTANIA.
+  H1049c (kontrola): tau_3s, tau_3d HEAD = 738 do 1e-5 wzglednie.
+  H1049q: |tau silnik / tau QM - 1| < 1e-3 dla 3s, 3d, 4s, 4d (osobno; TAK gdy wszystkie).
+  H1049e (GLOWNA): |z| silnika wobec Goodmana i Donahue < 2 dla 3s, 3d, 4s, 4p, 4d (TAK gdy wszystkie).
+  H1049r: wg R5 nastepny cel nadal nu0 Ps -> TAK.
+DECYZJA.  Nowe wiersze w tabeli porownan Model.md (3s / 3d, 4s / 4d; 4p: drugi pomiar), tabela audytow, paragraf, lista, README,
+  Artykul (wiersze tau(ns), tau(nd)), log.  Kod bez zmian.
+LIMITS.  Pomiar: dopasowanie wielu eksponent z kaskadami, preprint zamiast wersji drukowanej.  Jedna sonda na stan, emisja
+  deterministyczna.  QM nierelatywistyczne; kanal E2 i dwufotonowy pominiete (< 1e-5).  Wodor F = 0 / F = 1: tempo E1 bez F
+  w tym rzedzie (sonda bez spinu jadra; jedna liczba dla obu kanalow).  Ps nie dotyczy.
+UJAWNIENIE.  Drzewo 74020e51.  Pomiar i liczby silnika 738 znane przed preregiem.
+UZUPELNIENIE 1 (2026-12-13 09:09, po biegach i rachunku).
+CZASY.  Prereg 08:29; budowa p585 z HEAD; biegi start 08:31:03, H3s do 08:46:52, H3d 08:48:26, H4s 09:06:01, H4d 09:09:04;
+  ana1049.py 09:09.  Miedzy biegami odpowiedz autorowi na pytanie pojeciowe (bez zmian w plikach audytu).
+ODSTEPSTWA.  Brak.
+WERDYKTY (wg preregu).
+  H1049c TAK: tau_3s 158,354368 ns, tau_3d 15,467154 ns = 738 (chwile fotonow identyczne; energie fotonow zmienione w 10.-11.
+    cyfrze przez poprawki poziomow po 738).
+  H1049q TAK: silnik / QM - 1 = 3s -2,17e-4, 3d -3,2e-5, 4s -3,35e-4, 4d -3,0e-5 (QM 158,388772 / 15,467653 / 226,573748 /
+    36,149631 ns).
+  H1049e TAK: wobec Goodmana i Donahue: 3s +1,67, 3d -1,05, 4s +1,50, 4p -0,92, 4d -0,28 sigma (max |z| 1,67).
+  H1049r TAK: chi^2 72,97 / 29 (+7,07); R5 -> nadal nu0 Ps.
+RAPORT.  Silnik i QM maja w kazdym wierszu ten sam z do 0,01.  Pomiar / QM: 3s 0,852, 4s 0,821 (s krotsze), 3d 1,041, 4d 1,043,
+  4p 1,187 -- wzor zgodny z uwaga autorow o niestatystycznych populacjach i wielu eksponentach.  4p Goodman-Donahue wobec
+  Ethertona i in. 1970: +1,28 sigma (zgodne).  Kanaly fotonu w sondach: 4s pierwszy foton 4s -> 3p (1,0591e-19 J,
+  Pa alfa 1875,6 nm), 4d -> 2p (H beta), 3s / 3d -> 2p (H alfa).  Linie: H alfa 456673782,44 MHz = 656,4696 nm = 1,888651 eV;
+  H beta 616509606,30 MHz = 486,2738 nm = 2,549679 eV; Pa alfa 159835823,86 MHz = 1875,6274 nm = 0,661028 eV.  Wodor F = 0 /
+  F = 1 jedna liczba (tempo E1 bez F).  Ps nie dotyczy.
+POST HOC.  Brak.
+DECYZJA.  Nowe wiersze w Model.md (3s / 3d, 4s / 4d) i drugi pomiar przy 4p; kod bez zmian; czasy zycia n <= 5 wodoru zamkniete.

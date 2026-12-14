@@ -1,0 +1,47 @@
+prognoza: kontrola n 2 1.66412862e-06 Ha (1065: 1,66412862e-6) | n 3 1.64354429e-07 Ha = 1080.832 MHz
+odniesienie czyste P = +18.923 MHz (1080, okna); ta sama miara meas z runs1080 A_n3_L6: +18.927 MHz
+=== per bieg ===
+  B  F0 k 0.5: R    +6.466 MHz | J - 3 -9.803e-05 | L - 3 -9.804e-05 | ncyc 175 | st None T
+  B  F0 k 1.0: R    +4.045 MHz | J - 3 -1.195e-04 | L - 3 -1.195e-04 | ncyc 175 | st None T
+  B  F0 k 2.0: R    +4.382 MHz | J - 3 -1.238e-04 | L - 3 -1.238e-04 | ncyc 175 | st None T
+  B  F1 k 0.5: R    +6.442 MHz | J - 3 -9.802e-05 | L - 3 -9.803e-05 | ncyc 175 | st None T
+  B  F1 k 1.0: R    +4.052 MHz | J - 3 -1.195e-04 | L - 3 -1.195e-04 | ncyc 175 | st None T
+  B  F1 k 2.0: R    +4.405 MHz | J - 3 -1.238e-04 | L - 3 -1.238e-04 | ncyc 175 | st None T
+  Q  F0 k 0.5: R    +6.447 MHz | J - 3 -9.803e-05 | L - 3 -9.804e-05 | ncyc 175 | st None T
+  Q  F0 k 1.0: R    +4.041 MHz | J - 3 -1.195e-04 | L - 3 -1.195e-04 | ncyc 175 | st None T
+  Q  F0 k 2.0: R    +4.399 MHz | J - 3 -1.238e-04 | L - 3 -1.238e-04 | ncyc 175 | st None T
+  Q  F1 k 0.5: R    +6.443 MHz | J - 3 -9.802e-05 | L - 3 -9.803e-05 | ncyc 175 | st None T
+  Q  F1 k 1.0: R    +4.032 MHz | J - 3 -1.195e-04 | L - 3 -1.195e-04 | ncyc 175 | st None T
+  Q  F1 k 2.0: R    +4.391 MHz | J - 3 -1.238e-04 | L - 3 -1.238e-04 | ncyc 175 | st None T
+  K  F0 k 1.0: R   +18.920 MHz | J - 3 -1.710e-07 | L - 3 -1.810e-07 | ncyc 175 | st None T
+  K  F1 k 1.0: R   +18.920 MHz | J - 3 -1.710e-07 | L - 3 -1.810e-07 | ncyc 175 | st None T
+  KQ F0 k 1.0: R   +18.927 MHz | J - 3 -1.710e-07 | L - 3 -1.810e-07 | ncyc 175 | st None T
+  KQ F1 k 1.0: R   +18.927 MHz | J - 3 -1.710e-07 | L - 3 -1.810e-07 | ncyc 175 | st None T
+  S  F0 k 0.5: R    +6.414 MHz | J - 3 -9.802e-05 | L - 3 -9.803e-05 | ncyc 175 | st None T
+  S  F0 k 1.0: R    +4.047 MHz | J - 3 -1.195e-04 | L - 3 -1.195e-04 | ncyc 175 | st None T
+  S  F0 k 2.0: R    +4.399 MHz | J - 3 -1.238e-04 | L - 3 -1.238e-04 | ncyc 175 | st None T
+=== R per wariant (serie k: k -> 0 liniowo) ===
+  B  F0: R    +6.298 MHz (+0.02605 ueV) | - B   +0.000 | - P  -12.625
+  B  F1: R    +6.265 MHz (+0.02591 ueV) | - B   +0.000 | - P  -12.658
+  Q  F0: R    +6.268 MHz (+0.02592 ueV) | - B   -0.030 | - P  -12.655
+  Q  F1: R    +6.264 MHz (+0.02591 ueV) | - B   -0.001 | - P  -12.659
+  K  F0: R   +18.920 MHz (+0.07825 ueV) | - B  +12.623 | - P   -0.003
+  K  F1: R   +18.920 MHz (+0.07825 ueV) | - B  +12.655 | - P   -0.003
+  KQ F0: R   +18.927 MHz (+0.07828 ueV) | - B  +12.629 | - P   +0.004
+  KQ F1: R   +18.927 MHz (+0.07828 ueV) | - B  +12.661 | - P   +0.004
+  S  F0: R    +6.238 MHz (+0.02580 ueV) | - B   -0.060 | - P  -12.685
+  B F0 wobec 1081 +2.663: +3.635 MHz N
+  B F1 wobec 1081 +2.652: +3.613 MHz N
+H1082h: NIE
+=== H1082s (GLOWNA S): dokladnie jeden z Q / K / S w P +- 2 MHz (w obu kanalach) ===
+  Q: poza | K: w P | S: poza
+H1082s: TAK
+=== H1082p: KQ w P +- 2 MHz ===
+H1082p: TAK
+=== RAPORT: addytywnosc (kanal osobno) ===
+  F0: R_B - P -12.625 | wklad chi (B - Q) +0.030 | psi (B - K) -12.623 | spin (B - S) +0.060 | suma -12.533 | spiny bez pol (KQ - P) +0.004 MHz
+  F1: R_B - P -12.658 | wklad chi (B - Q) +0.001 | psi (B - K) -12.655 | spin (B - S) +0.027 | suma -12.626 | spiny bez pol (KQ - P) +0.004 MHz
+=== WERDYKTY ===
+H1082h: NIE
+H1082s: TAK
+H1082p: TAK

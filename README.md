@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Winne jest pole prowadzące — ale nie jego siła (audyt 1082)
+
+Orbita kołowa 3D₅/₂ leżała o ok. 16 MHz za nisko. Wyłączaliśmy po kolei: pole prowadzące ψ, radialne pole χ i spiny cząstek.
+Tylko wyłączenie pola ψ przywraca poziom orbity do wartości czystej mechaniki (+18,92 MHz); χ i spiny zmieniają wynik o mniej
+niż 0,06 MHz (0,0002 µeV). Ciekawsze jest to, jak ψ działa: jego średnia siła maleje proporcjonalnie do siły sprzężenia i sama
+zmienia energię o niecałe 0,01 MHz. Od siły sprzężenia nie zależy za to punkt, w którym pole „zatrzaskuje” orbitę: przy n = 3 jej
+działanie J ustala się o 1,24·10⁻⁴ poniżej 3, przy n = 2 tylko o 3·10⁻⁶ powyżej 2. To ten zatrzask, a nie siła, idzie w parze
+z niedoborem. Następny krok: puścić samą mechanikę od takiego przesuniętego działania i sprawdzić, czy poziom zmienia się tak
+samo. Uwaga: krótkie przebiegi przy słabym sprzężeniu nie zdążyły się ustalić, więc liczby bezwzględne z tego audytu są
+przybliżone; porównanie wariantów przy tym samym sprzężeniu jest dokładne.
+
 #### Lepszy odczyt nie usuwa niedoboru 3D — ale wskazuje, gdzie on jest (audyt 1081)
 
 Powtórzyliśmy dokładnie ten sam test rozszczepienia poziomów 3D₅/₂ i 3D₃/₂ wodoru co w audycie 1069 (12 przebiegów, ruch

@@ -1,0 +1,7 @@
+Audit 1082 -- rozbior kolowej orbity n 3, L 3 (3D5/2) z polem: warianty B / Q (KAPR 0) / K (KAPPA 0) / KQ / S (bez spinu), F = 0 / F = 1, EJa.
+prereg1082.txt    prereg 2026-12-14 18:59:11 CET + UZUPELNIENIE 1 (19:29:49 CET)
+runs/jobs1082.py  linie 1069 H5 (../section-1069/runs/jobs1069.py) z TEND=30000 EAVG=1 i wylaczeniami;  runs/all.sh (kompiluje ../section-1080/local1080.cpp)
+runs/runs1082.tar.xz  wyjscia 19 biegow;  out/all1082.log  log
+ana1082.py        python3 ana1082.py > out/ana1082.txt (po rozpakowaniu archiwum do out/; funkcje z ../section-1069/ana1069.py; odniesienie z runs1080)
+posthoc1082.py    python3 posthoc1082.py > out/posthoc1082.txt (post hoc; archiwa 1081, 1065)
+Silnik bez zmian.

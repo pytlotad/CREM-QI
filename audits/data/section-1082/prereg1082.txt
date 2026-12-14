@@ -1,0 +1,52 @@
+PREREG 1082 -- 2026-12-14 18:59:11 CET
+ROZBIOR KOLOWEJ ORBITY n 3, L 3 (3D5/2) Z POLEM: KTORY ELEMENT OBNIZA RESZTE O ~16 MHz.  Wodor F = 0 / F = 1, odczyt EJa.
+(OFFLINE, PROGRAM ../section-1080/local1080.cpp BEZ ZMIAN, EAVG 1; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1081).
+
+JUZ PRZED PREREGIEM
+- 1081 (TEND 3,6e5, EJa): reszta R = D - R_ref(J, L) kolowej L 3 z polem (k -> 0 lin.) +2,663 (F=0) / +2,652 (F=1) MHz, per k
+  +3,08 / +3,53 / +4,37; eliptycznej L 2 +18,86 MHz.  1080 (bez pola, ta sama linia z KAPPA 0, KAPR 0, MS 0, bez SPHI, TEND 3e4,
+  H 0,005): kolowa n 3 L 3 R = +18,923 MHz.  Deficyt 3D (-17,0 MHz) ~ roznica kolowej z polem i bez (-16,26 MHz).
+- Linie 1069 H5 (kolowa) i 1076 F_n3_L6 roznia sie tylko: KAPPA (k x -2,001089234e-7), KAPR (-2,001089234e-6, q 10, staly w serii k),
+  MS1 / MS2 (F=0: -1/2, +1/2; F=1: +1/2, +1/2), SPHI 1, TEND.
+- 1074: chi (q -> 0) wnosi < 1 MHz (dane n 2).  Bez wlasnej prognozy, ktory element.
+ZMIANA  Brak w kodzie.  Linie 1069 H5 z TEND=30000 i EAVG=1 oraz wylaczeniami:
+  B  bazowa (F=0, F=1; k 0,5 / 1 / 2)                 6 biegow
+  Q  KAPR=0 (F=0, F=1; k 0,5 / 1 / 2)                  6
+  K  KAPPA=0 (F=0, F=1; KAPR q 10)                     2
+  KQ KAPPA=0 KAPR=0 (F=0, F=1; tylko spiny + SPHI)     2
+  S  MS1=0 MS2=0, bez SPHI (k 0,5 / 1 / 2; jeden kanal, bez spinu F nie istnieje)   3
+  Razem 19, xargs -P 3, ulimit -v 2500000.  Odniesienie czyste P: 1080 A_n3_L6 (+18,923 MHz; ta sama linia co KQ + S).
+ODCZYT  meas z ana911 (ostatnie 20 % cykli) z EJ := EJa; R = D - R_ref(mu, M, C, J, L) przy J, L biegu; serie k: liniowo k -> 0.
+PYTANIA (wodor F = 0 i F = 1 osobno)
+ H1082h (porzadkowa)  Wszystkie biegi bez STOP, >= 100 cykli; B (k -> 0) w +-1 MHz od 1081 (+2,663 / +2,652) w obu kanalach.
+ H1082s (GLOWNA S)  Dokladnie jeden z wariantow jednego wylaczenia (Q k -> 0, K, S k -> 0) daje R w +18,923 +- 2 MHz w obu kanalach
+   (dla S: jeden kanal) -- ten element jest zrodlem.
+ H1082p  KQ (tylko spiny + SPHI, bez pol) w +18,923 +- 2 MHz w obu kanalach (spiny same nie przesuwaja).
+ Raport: tabela R per wariant i kanal; roznice wobec B i wobec P; addytywnosc (R_B - R_P) wobec sumy wkladow.
+DECYZJA
+  s TAK: zrodlo zidentyfikowane -> nastepny audyt: dlaczego ten element przesuwa kolowa n 3, a nie eliptyczna / n 2 (zaleznosc od n, L).
+  s NIE (zaden): przesuniecie z wspoldzialania elementow -> rozbior par.  s NIE (wiecej niz jeden): kazdy z osobna -> addytywnosc z raportu.
+RAPORT  out/ana1082.txt; MHz i ueV.
+LIMITS  Tylko kolowa n 3 L 3; TEND 3e4 (12 x krotszy niz 1069); q 10 lub 0; H 0,005.
+UJAWNIENIE  Liczby 1080 / 1081 znane; wynikow wariantow nie znam.  ana1082.py pisany po preregu.
+
+UZUPELNIENIE 1 -- 2026-12-14 19:29:49 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 18:59:48, 19 biegow 18:59 - 19:28:22 (0 FAIL, puste *.err); ana1082.py napisany po starcie, przed wynikami (kompilacja skladni).
+ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1082.txt).
+ H1082h NIE: biegi bez STOP, 175 cykli, ale B (k -> 0) +6,298 / +6,265 MHz wobec 1081 +2,663 / +2,652 (+3,6 MHz).  Przy TEND 3e4 k 0,5 i 1
+   nieustalone (J - 3 -9,80e-5 / -1,195e-4 wobec -1,238e-4 w 1081); k 2 ustalone (+4,38 wobec +4,37 w 1081).  Ekstrapolacja k -> 0 z tych
+   biegow niewiarygodna; roznice wariantow przy tym samym k niezalezne od tego (nizej).
+ H1082s (GLOWNA S) TAK: jedynie K (KAPPA 0) daje P: +18,920 MHz w obu kanalach (P +18,923).  Q (KAPR 0) i S (bez spinu, bez SPHI) rowne B
+   bieg w bieg przy tym samym k do 0,03 MHz (k -> 0: B - Q +0,030 / +0,001, B - S +0,060 / +0,027 MHz).
+ H1082p TAK: KQ (tylko spiny + SPHI) +18,927 MHz w obu kanalach.
+RAPORT.  Zrodlo przesuniecia kolowej n 3 L 3: pole psi; chi, spiny i SPHI < 0,06 MHz.  B - P (k -> 0) -12,6 / -12,7 MHz (TEND 3e4;
+  przy 3,6e5 w 1081 -16,3).
+POST HOC (posthoc1082.py, out/posthoc1082.txt; nie reguly).  Calki sily psi po cyklu (FEM): srednia sila radialna proporcjonalna do k
+  (+1,41 / +2,81 / +5,62e-8), jej efekt energii przy stalym J (F^2 r0^3 / 2) <= 0,008 MHz; praca i moment psi na cykl -> 0 po ustaleniu.
+  Od k nie zalezy natomiast przesuniecie J w blokadzie: kolowa n 3 J - 3 = -1,238e-4 (k 2 tu i wszystkie k w 1069 / 1081), eliptyczna
+  n 3 L 2 -2,29e-4, kolowa n 2 (1065) +3,1e-6, eliptyczna n 2 L 1 -2,65e-5; bez psi (K) -1,7e-7.  Przesuniecie poziomu kolowej n 3 nie jest
+  wiec bezposrednim dzialaniem sily psi (ta znika z k), lecz idzie razem z punktem blokady J, ktory od k nie zalezy.
+DECYZJA (wg preregu).  s TAK: zrodlem jest psi -> nastepnie: dlaczego psi przesuwa kolowa n 3, a nie eliptyczna i n 2.  Post hoc wskazuje
+  punkt blokady J (k-niezalezny); test rozdzielajacy: czysta dynamika (KAPPA 0) startujaca przy J = 3 - 1,238e-4 (czy R zalezy od J poza
+  calkowitym) wobec biegu z psi.

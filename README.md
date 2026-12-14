@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Poziom orbity kołowej to „piła” (audyt 1084)
+
+Zmierzyliśmy, jak poziom orbity kołowej w samej mechanice zależy od jej działania J, w kilkunastu punktach przy n = 2 i n = 3.
+To nie jest prosta, tylko piła: poziom rośnie liniowo z J, a potem nagle spada o ok. 37 MHz (0,15 µeV) i rośnie od nowa. Nachylenie
+zgadza się do milionowej części z bardzo konkretną liczbą: stosunkiem masy elektronu do masy protonu razy częstość orbity — tak,
+jakby w tym fragmencie proton stał w miejscu. Wysokość skoku to dwukrotność stałego przesunięcia, które widzieliśmy we wszystkich
+orbitach (ok. 18,7 MHz), a środek piły wypada właśnie na tę wartość. Orbita lekko wydłużona (czytana w punkcie największego zbliżenia)
+żadnej piły nie ma. To tłumaczy niedobór 3D: pole ψ zatrzaskuje orbitę kołową n = 3 tuż za skokiem piły, gdzie poziom wynosi
++2,5 zamiast ok. +18,7 MHz. Udział m_e/m_p wskazuje na sposób liczenia energii orbit kołowych z ruchem środka masy. Następny krok:
+wypisać energię i pęd środka masy w każdym okrążeniu.
+
 #### Niedobór 3D to położenie orbity, nie działanie pola (audyt 1083)
 
 Puściliśmy samą mechanikę, bez żadnych pól prowadzących, z orbitą kołową ustawioną dokładnie tam, gdzie zatrzaskuje ją pole ψ:

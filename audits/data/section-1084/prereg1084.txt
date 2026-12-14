@@ -1,0 +1,55 @@
+PREREG 1084 -- 2026-12-14 19:49:08 CET
+SKAN R(J) ORBIT KOLOWYCH CZYSTEJ DYNAMIKI MODE 1 (n 2 i n 3) ORAZ PRAWIE KOLOWEJ e 0,15 (ODCZYT W PERYCENTRUM).  Kanal Z, odczyt EJa.
+(OFFLINE, ../section-1080/local1080.cpp bez zmian; silnik nietkniety.)  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1083).
+
+JUZ PRZED PREREGIEM
+- 1083: kolowa n 3 bez pola: R(J - 3 = -1,2397e-4) = +2,502, R(0) = +18,923 (1080), R(+1,2363e-4) = +35,324 MHz; dR/dJ 1,326e5 MHz / jedn. J
+  (2,0e-5 Ha = 5,4e-4 mu/J^3), liniowo i symetrycznie w trzech punktach.  Eliptyczna L 2 nieczula (-0,10 / -0,20 MHz).
+- 1080: kolowa n 2 R(0) = +17,347 MHz (H 0,005); jedyna odstajaca od wspolnej stalej 1,012 mu/C^4.
+- R(J) nie moze byc liniowe na calej jednostce J (n 2 i n 3 maja R ~ 17-19 MHz) -> albo szybkozmienne w J, albo zalezy od czegos
+  innego niz J (start N0, odczyt katowy).  Orbity kolowe (E0 < 0,1) czytane przez obrot katowy; E0 >= 0,1 przez perycentrum.
+- Program bierze N0 dowolne (envd); naglowek "# 871" drukuje N0 z 4 cyframi -- ana1084 bierze N0 z listy zadan, nie z naglowka.
+ZMIANA  Brak w kodzie.  Linie 1076 F_n3_L6 / F_n2_L4 (KAPPA 0, KAPR 0, MS 0, bez SPHI, TEND 3e4, H 0,005) + EAVG=1:
+  C3_*  kolowa n 3, N0 = 3 + d, d = -1e-3, -2,5e-4, -5e-5, -2e-5, +2e-5, +5e-5, +2,5e-4, +1e-3          8 biegow
+  C2_*  kolowa n 2, N0 = 2 + d, te same d                                                                8
+  P3_*  n 3, E0 0,15 (odczyt w perycentrum), N0 = 3 + d, d = -1,24e-4, 0, +1,24e-4                      3
+  Razem 19, xargs -P 3.  Punkty kolowe n 3 d 0 / -+1,24e-4 z archiwow 1080 / 1083; n 2 d 0 z 1080.
+ODCZYT  levc z ../section-1080/ana1080.py (okna 30 - 100 %, R_ref przy J, L okna); x = J_okna - n; fit liniowy R(x) wazony 1/sR^2.
+PYTANIA (kanal Z)
+ H1084h (porzadkowa)  19 biegow bez STOP, >= 100 cykli; kolowe |J - N0| <= 1e-6 (N0 z listy zadan).
+ H1084l (GLOWNA L)  Kolowa n 3 (11 punktow, |x| <= 1e-3): R(x) liniowe -- nachylenie w 1,326e5 +- 10 %, max |reszta fitu| <= 2 MHz.
+ H1084n  Nachylenie kolowej n 2 / n 3 w [2,53; 4,22] (= (3/2)^3 +- 25 %, skalowanie jak mu/J^3).
+ H1084p (GLOWNA P)  Prawie kolowa e 0,15 (perycentrum): |dR/dJ| <= 10 % nachylenia kolowej n 3 -> stromosc nalezy do odczytu katowego
+   orbit kolowych; > 10 % -> do dynamiki.
+ Raport: R(x) per punkt, rmax / rmin, reszty fitow; R przy x = 0 z fitow (n 2, n 3).
+DECYZJA
+  l TAK i p TAK: stromosc to odczyt kolowych przez obrot katowy -> nastepnie odczyt J kolowych przez cykl radialny / poprawka odczytu.
+  l TAK i p NIE: stromosc w dynamice (energia - J) lokalnie liniowa -> nastepnie zaleznosc od N0 startu wobec J (historia Keplera).
+  l NIE: R(x) nieliniowe / szybkozmienne -> kszalt z raportu decyduje o nastepnym kroku.
+RAPORT  out/ana1084.txt; MHz i ueV.
+LIMITS  Tylko kanal Z bez pola; TEND 3e4; H 0,005; |d| <= 1e-3.
+UJAWNIENIE  Liczby 1080 / 1083 znane; wynikow skanu nie znam.  ana1084.py pisany po preregu.
+
+UZUPELNIENIE 1 -- 2026-12-14 20:19:46 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 19:49:53, 19 biegow do 20:18:17 (0 FAIL, puste *.err); ana1084.py napisany po starcie, przed wynikami (kompilacja skladni).
+ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1084.txt).
+ H1084h TAK: bez STOP, 175 (n 3) / 594-596 (n 2) cykli; kolowe J - N0 = -1,71e-7 (n 3) / -3,92e-7 (n 2) we wszystkich punktach.
+ H1084l (GLOWNA L) NIE: R(x) kolowej n 3 nie jest liniowe -- pila.  x = J - 3: -1e-3 +37,29 | -2,5e-4 +36,10 | -1,24e-4 +2,50 |
+   -5e-5 +12,29 | -2e-5 +16,28 | 0 +18,92 | +2e-5 +21,58 | +5e-5 +25,55 | +1,24e-4 +35,32 | +2,5e-4 +1,72 | +1e-3 +0,42 MHz.
+   Rosnie z nachyleniem 1,32e5 MHz / jedn. J i skacze w dol o ~ 37 MHz (miedzy +1,24e-4 i +2,5e-4 oraz miedzy -2,5e-4 i -1,24e-4).
+   Fit liniowy globalny bez sensu (nachylenie -1,9e4, reszty do 19 MHz).
+ H1084n NIE (fit globalny 0,185).  Lokalne nachylenie przy x = 0 (punkty -+2e-5): n 3 1,3245e5, n 2 4,4668e5 MHz / jedn. J,
+   stosunek 3,372 (= (3/2)^3 do 0,1 %) -- gdyby regula byla na nachyleniach lokalnych, TAK.
+ H1084p (GLOWNA P) TAK: e 0,15 (perycentrum) R +18,770 / +19,005 / +18,878 MHz przy x -1,26e-4 / 0 / +1,22e-4; |dR/dJ| 2,1 % kolowej.
+RAPORT.  n 2 kolowa: -1e-3 +22,76 | -2,5e-4 +6,21 | -5e-5 -4,99 | -2e-5 +8,42 | 0 +17,35 | +2e-5 +26,29 | +5e-5 +39,72 | +2,5e-4 +28,47 |
+  +1e-3 +11,23 MHz (tez pila, krotszy okres).  rmax / rmin kolowych 1,000006 (n 3) / 1,000013 (n 2).
+POST HOC (nie reguly).  (1) Lokalne nachylenie = (m/M) mu / J^3 do 1e-6 (2,016e-5 Ha / (mu/27) = 5,44616e-4 = m_e / M_p 5,44617e-4):
+  lokalnie energia kolowej idzie jak -m_e / (2 J^2) zamiast -mu / (2 J^2), jakby proton stal.  (2) Skok ~ 37 MHz ~ 2 mu / C^4;
+  srodek pily ~ mu / C^4; przy J calkowitym (n 2 i n 3) punkt lezy blisko srodka.  Okres w J ~ 2,8e-4 (n 3), ~ 8e-5 (n 2) -- ~ J^3,
+  tzn. staly okres w energii ~ 1,0e-5 Ha.  (3) J trzyma start (J - N0 stale), wiec pila siedzi w energii, nie w odczycie J.
+  (4) energy() i angmom() licza sie w ukladzie laboratoryjnym (bez odjecia srodka masy); udzial m/M wskazuje na ruch protonu / srodka masy.
+  (5) Wniosek dla 3D: blokada psi stawia kolowa n 3 w x = -1,24e-4, tuz za skokiem pily (+2,5 MHz zamiast ~ +18,7) -- stad deficyt 1069 / 1081.
+DECYZJA (wg preregu: l NIE -> ksztalt decyduje).  Pila z nachyleniem (m/M) mu/J^3 i odczyt kolowych przez obrot katowy (p TAK) wskazuja
+  na odczyt energii orbit kolowych w ukladzie lab. ze srodkiem masy; nastepnie kolumna tylko-druk: energia i ped srodka masy na cykl
+  (oraz E w ukladzie srodka masy) na kilku punktach pily.

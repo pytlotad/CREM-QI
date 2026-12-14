@@ -1,0 +1,46 @@
+PREREG 1077 -- 2026-12-14 13:22:52 CET
+ROZBIOR CZYSTEJ DYNAMIKI MODE 1 (BEZ POLA psi / chi): KTORY CZLON DAJE ZALEZNE OD ORBITY ODCHYLENIA POZIOMU OD SOMMERFELDA (10 - 40 MHz)?
+(OFFLINE, PROGRAM ../section-1065/local1065.cpp BEZ ZMIAN, SPHI NIEUSTAWIONE; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1076).
+
+JUZ PRZED PREREGIEM
+- 1076 (baza: MODE 1, EFIX 1 CANON 1, XRET 1, LL 1, SRET 1, SAVG 1; KAPPA 0, KAPR 0; TEND 3e4; okna 30 - 100 %, R_ref przy J, L okna):
+  n 3 R = +18,936 / -0,715 / +39,544 / +33,746 MHz (L 3 / 5/2 / 2 / 3/2), n 2 +17,343 / +23,560 / +20,091 (L 2 / 3/2 / 1); kolowe ~ mu/C^4 = 18,66.
+  Rozrzut n 3 wzgledem kolowej: od -19,65 do +20,61 MHz (pasmo 40,3 MHz).
+- Kod (naglowek local1065 i linie 287 - 293): LL = Landau-Lifshitz (reakcja wlasna 1/c^3 z sily Coulomba); SRET / SAVG dzialaja tylko
+  w bloku LL (zwrot mocy LL wzdluz v_rel, SAVG: usredniony po orbicie); XRET = przeciwnosc wzajemnej sily LW rzedu 1/c^3 (pola symetryczne
+  w czasie do 1/c^3).  Pola LW (E, B) z historii ruchu, przeszlosc zasiana orbita Keplera.
+RACHUNEK  ana1077.py = levf z ana1076 (te same okna i R_ref).
+BIEGI (local1065, xargs -P 3, ulimit -v 2500000, LC_ALL=C).  7 linii 1076 (n 3: L 3, 5/2, 2, 3/2; n 2: L 2, 3/2, 1) w trzech wariantach:
+  A: LL=0 (bez reakcji wlasnej i zwrotu);  B: XRET=0 (wzajemna sila 1/c^3 opozniona, bez symetryzacji);  C: SAVG=0 (zwrot chwilowy).
+  Razem 21, nazwy {A,B,C}_n{n}_L{2L}.  Baza z archiwum 1076.
+PYTANIA (kanal Z, bez pola)
+ H1077h (GLOWNA H)  21 biegow: 0 STOP, >= 100 cykli, |<L> - L| <= 1e-2 L.  Przewidywanie: TAK (B: moze tracic energie -- raport dE/E).
+ H1077v (GLOWNA V)  W co najmniej jednym wariancie pasmo n 3 (max - min R(L) - R(L 3) po L 5/2, 2, 3/2) < 5 MHz (baza 40,3).
+        Przewidywanie: niepewne.
+ H1077c  W kazdym wariancie R orbit kolowych (n 2 i n 3) w 2 MHz od mu/C^4 = 18,66 MHz.  Przewidywanie: niepewne.
+DECYZJA
+  v TAK -> wylaczony czlon (wariant z najmniejszym pasmem) daje zalezne od orbity odchylenia; dalej poprawka tego czlonu w prototypie
+  i powtorzenie testu 3D.  v NIE -> zaden pojedynczy czlon; zrodlo w polach LW (retardacja rzedu 1/c^2 albo zasiew historii) albo w odczycie
+  (J, EJ); dalej test odczytu (np. energia kanoniczna vs EJ, dluzsze biegi).  c TAK -> stala mu/C^4 kinematyczna (z definicji energii).
+  h NIE -> biegi wariantu z STOP niewazne dla v / c.
+RAPORT  Tabela R +- blad per wariant i orbita (MHz, ueV), roznica wobec bazy, J - n, dE/E, cykle.
+LIMITS  Jedno C (137), TEND 3e4, odczyt jak 1076; warianty pojedyncze (bez kombinacji).
+UJAWNIENIE  runs/jobs1077.py, runs/all.sh, ana1077.py pisane po tym preregu.
+
+UZUPELNIENIE 1 (2026-12-14 13:56:21 CET, po biegach; reguly wyzej bez zmian).
+CZASY.  runs/jobs1077.py, runs/all.sh po preregu; build 13:23:44, biegi 13:23 - 13:55:45 (21, 0 FAIL, puste *.err, 0 OOM w journalctl -k
+  od 13:20); ana1077.py napisany po starcie, przed wynikami (test dymny na bazie 1076: tylko klucze).  Biegi w runs/runs1077.tar.xz.
+ODSTEPSTWA.  Brak.
+WERDYKTY (kanal Z, bez pola).
+ H1077h (GLOWNA H) TAK: 21/21, 0 STOP, 175 / 595 cykli; dE/E: A -6e-12 ... -1,1e-6, B +2e-8 ... +1,0e-5 (wzajemna sila 1/c^3 bez symetrii
+   pompuje energie), C -9e-8 ... +9e-8.
+ H1077v (GLOWNA V) NIE: pasmo n 3 wzgledem kolowej A (LL 0) 35,00, B (XRET 0) 41,17, C (SAVG 0) 19,40 MHz (baza 40,26); zaden < 5.
+ H1077c TAK: kolowe n 2 / n 3: A +17,59 / +18,92, B +17,09 / +18,93, C +17,58 / +18,91 MHz (mu/C^4 18,66).
+RAPORT.  Zmiany wobec bazy (n 3 L 3 / 5/2 / 2 / 3/2; n 2 L 2 / 3/2 / 1): A -0,02 / +0,15 / -13,96 (+-7,0) / +0,69; +0,25 / -1,49 (+-7,8) / +0,18;
+  B -0,01 / -0,05 / +0,86 / -0,82; -0,25 / -0,73 / -8,29; C -0,03 / +37,73 / -20,87 / -16,14; +0,24 / -4,71 / -0,19 MHz.
+POST HOC (nie reguly).  LL i XRET zmieniaja R prawie wylacznie w biegach z duzym bledem okien (n 3 L 2: +-2,5 ... 7,0; n 2 L 3/2: +-7,4 ... 7,8 MHz)
+  albo gdy energia dryfuje (B, n 2 L 1: dE/E 1e-5); poziom tych orbit fluktuuje miedzy oknami.  Skala: 20 MHz odpowiada bledowi
+  dzialania J 2,4e-8 (n 2) / 8,2e-8 (n 3) -- dokladnosc odczytu J z cyklu (kwadratura przy kroku H 0,005, perycentrum orbit eliptycznych)
+  moze byc podloga rozdzielczosci poziomu.
+DECYZJA (wg preregu).  v NIE -> zaden pojedynczy czlon MODE 1 nie daje odchylen zaleznych od orbity; c TAK -> stala mu/C^4 kinematyczna
+  (z definicji energii).  Dalej test odczytu: krok calkowania H 0,0025 w biegach bez pola (czy R orbit eliptycznych zalezy od H).

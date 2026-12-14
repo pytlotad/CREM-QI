@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Żaden pojedynczy składnik mechaniki nie jest winny (audyt 1077)
+
+Wyłączaliśmy po kolei trzy elementy relatywistycznej mechaniki modelu: hamowanie przez własne promieniowanie, symetryczną w czasie
+część wzajemnych sił i sposób oddawania energii traconej na promieniowanie. Żadna z tych zmian nie usunęła nieregularnych odchyleń
+energii orbit od klasycznego przewidywania (najlepsza zawęziła rozrzut z 40 do 19 MHz, ale nie do zera). Orbity kołowe zachowały
+we wszystkich wariantach stałe przesunięcie ok. 18,7 MHz, które wynika z samej definicji energii i nie wpływa na odległości między
+poziomami. Wiele wskazuje na to, że granicą dokładności jest sam pomiar „działania” orbity w symulacji: 20 MHz odpowiada błędowi
+rzędu jednej dziesięciomilionowej. To sprawdzimy, zmniejszając krok czasowy symulacji. Kod bez zmian.
+
 #### Sama mechanika modelu ma odchylenia tego samego rzędu (audyt 1076)
 
 Wyłączyliśmy całkowicie pola prowadzące i zostawiliśmy tylko ruch elektronu i protonu z ich wzajemnymi siłami relatywistycznymi

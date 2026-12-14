@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Odchylenie nie wynika z niepełnego wzorca porównania (audyt 1074)
+
+Sprawdziliśmy, czy odchylenie energii wydłużonych orbit nie bierze się po prostu z tego, że wzorzec, z którym porównujemy, pomija
+jakiś drobny efekt ruchu dwóch ciał (proton też się porusza, a jego ruch wpływa na energię w rzędzie stosunku mas). Policzyliśmy
+dokładnie klasyczną poprawkę dla dwóch ciał na orbitach o różnym wydłużeniu. Wychodzi dokładnie ta sama dla każdej orbity o danym
+n — i dokładnie taka, jaką wzorzec już zawiera. Wzorzec jest więc kompletny, a odchylenie jest cechą symulacji. Przy okazji
+sprawdziliśmy na starszych przebiegach, czy odchylenie zależy od siły pomocniczego pola prowadzącego: zależy, ale po sprowadzeniu
+tej siły do zera zmienia się tylko o niecały 1 MHz z ok. 18–19 MHz. Bez nowych symulacji; kod bez zmian.
+
 #### Odchylenie energii rośnie z wydłużeniem orbity także bez spinu (audyt 1073)
 
 Sprawdziliśmy, czy wzrost odchylenia energii z wydłużeniem orbity przy n = 3 nie jest skutkiem nowej reguły spinu. Policzyliśmy

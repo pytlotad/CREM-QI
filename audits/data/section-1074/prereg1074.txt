@@ -1,0 +1,49 @@
+PREREG 1074 -- 2026-12-14 09:44:55 CET
+CZY RESZTA POZIOMU R(e) TO BRAKUJACY CZLON ODRZUTU W ODNIESIENIU R_ref?  KLASYCZNA ENERGIA DWOCH CIAL Z LAGRANZJANU DARWINA W RZEDZIE
+alpha^2 m/M NA ORBICIE KEPLERA; DO TEGO ZALEZNOSC R OD SPRZEZENIA chi (q) Z ARCHIWOW 1065 / 1066.  (BEZ BIEGOW, KOD BEZ ZMIAN).
+Polecenie autora: "Zrobmy 1" (kandydat 1 z 1073).
+
+JUZ PRZED PREREGIEM
+- 1072 / 1073: przy n 3 R = D - R_ref ~ 2,49 + 31,4 e^2 MHz, takze bez spinu (L 3/2: +23,2); przy n 2 bez wspolnej funkcji e
+  (kolowa L 2 +18,5, L 3/2 Z +4,95, L 1 +17,4).  R_ref (ana911) = Sommerfeld(mu, J, L) + mu/(2 J^2) - 1/(8 M C^2 a^2), a = J^2/mu.
+- Rachunek w glowie przed preregiem (ujawniam): H2 = -p^4/(8 c^2)(1/m1^3 + 1/m2^3) - (p^2 + p_r^2)/(2 m1 m2 c^2 r); srednie Keplera
+  <1/r> = mu/J^2, <1/r^2> = mu^2/(J^3 L), <1/r^3> = mu^3/(J^3 L^3) daja <H2> - <-p^4/(8 mu^3 c^2)> = -mu^2/(8 M c^2 J^4) dokladnie,
+  bez L -- czyli dokladnie czlon odrzutu, ktory R_ref juz ma.  Przewidywanie stad: NIE.
+RACHUNEK (ana1074.py)  (A) mpmath, kwadratura po anomalii mimosrodowej orbity Keplera (a = J^2/mu, e = sqrt(1 - L^2/J^2)), C 137,
+  M1 1836,15267343, M2 1: Delta_D(J, L) = <H2> - <-p^4/(8 mu^3 c^2)> - (-mu^2/(8 M c^2 J^4)), dla n 2 (L 2, 3/2, 1, 1/2) i n 3 (L 3, 5/2,
+  2, 3/2, 1/2); w MHz przez s2.  (B) archiwa 1065 (q 10) i 1066 (q 30, 100): R (okna 30 - 100 %, k -> 0 wazone, funkcje ana1072) dla n 2
+  L 2 (kolowa) i L 1 (e 0,866), F0 / F1.
+PYTANIA (F = 0 i F = 1 osobno w B)
+ H1074a (GLOWNA A)  Delta_D zalezy od e i przy n 3 jego przyrost od e 0 do e 0,866 wynosi 23,5 MHz +- 30 % (wzrost R w 1072 / 1073).
+        Przewidywanie: NIE.
+ H1074k  Kwadratura = wzor analityczny (Delta_D = 0) do 1e-12 wzglednie wobec mu^2/(8 M c^2 J^4) dla wszystkich (n, L).  Przewidywanie: TAK.
+ H1074q  n 2: R zmienia sie z q -- |R(q 100) - R(q 10)| > 5 MHz w L 2 lub L 1 (sprzezenie chi wnosi do reszty).  Przewidywanie: niepewne.
+DECYZJA
+  a TAK -> reszta R(e) to brak w odniesieniu; poprawic R_ref, przeliczyc 1069 - 1073.  a NIE, k TAK -> odniesienie kompletne w rzedzie
+  alpha^2 m/M (klasyczny Darwin = Barker-Glover bez czlonu zaleznego od ksztaltu); reszta jest w dynamice prototypu.  q TAK -> reszta
+  zawiera wklad sprzezenia chi: dalej seria q przy n 3 (L 3 i L 2 / L 3/2) i granica q -> 0.  q NIE -> zrodlo w psi / MODE 1
+  (rozdzielczosc pola, kandydat 2 z 1073).
+RAPORT  Delta_D (MHz) per (n, L, e); R(q) per kanal, granica q -> 0 liniowo, roznica L 2 - L 1 w funkcji q.
+LIMITS  Pierwszy rzad w 1/c^2, srednia przy stalych dzialaniach (energia I rzedu); bez retardacji wyzszego rzedu i reakcji promienistej
+  (LL); q tylko przy n 2 (tylko tam archiwa).
+UJAWNIENIE  ana1074.py pisany po tym preregu; liczby R z 1065 q 10 widziane (1072), q 30 / 100 w tej mierze nieogladane (1066 / 1068
+  ogladaly E0, D i E_rule, nie R).
+
+UZUPELNIENIE 1 (2026-12-14 09:45:46 CET, po rachunku; reguly wyzej bez zmian).
+CZASY.  ana1074.py po preregu; jeden przebieg -> out/ana1074.txt.  Bez biegow.
+ODSTEPSTWA.  Brak.
+WERDYKTY (F = 0 i F = 1 osobno w B).
+ H1074a (GLOWNA A) NIE: Delta_D = 0 do 1e-37 Ha we wszystkich (n, L); przyrost od e 0 do 0,866 przy n 3 +6e-38 MHz (wymagane 23,5).
+ H1074k TAK: kwadratura = wzor analityczny; <H1> = -mu/(2 c^2)(1/(J^3 L) - 3/(4 J^4)) do 12 cyfr; odrzut -mu^2/(8 M c^2 J^4)
+   (-2,263e-10 Ha przy n 2, -4,471e-11 przy n 3) niezalezny od L.
+ H1074q TAK formalnie: kolowa L 2 R q 10 / 30 / 100 +18,444 / +17,121 / +12,531 (F=0), +18,585 / +17,310 / +12,445 MHz (F=1), liniowo w q
+   (-0,066 MHz / q), q -> 0 +19,10 / +19,31 MHz; L 1 (e 0,866) +17,71 / +16,33 / +20,61 (F=0), +17,16 / +15,90 / +18,49 (F=1), w szumie
+   (q -> 0 +16,20 / +16,69).
+RAPORT.  R(L 2) - R(L 1): +0,74 / +0,79 / -8,08 (F=0), +1,43 / +1,41 / -6,04 MHz (F=1) przy q 10 / 30 / 100.
+POST HOC (nie reguly).  Wklad chi do reszty jest maly przy q 10: granica q -> 0 zmienia R kolowej o +0,65 MHz, eliptycznej o -1,5 / -0,5 MHz
+  (w bledzie); reszty przy q -> 0 nadal ~ +16 - 19 MHz przy n 2.  Sprzezenie chi nie tlumaczy reszty rzedu 20 MHz, chyba ze przy n 3
+  zachowuje sie inaczej.
+DECYZJA (wg preregu).  a NIE, k TAK -> odniesienie R_ref kompletne w rzedzie alpha^2 m/M (klasyczny Darwin dwoch cial = Sommerfeld(mu)
+  + czlon odrzutu Barkera-Glovera, bez zaleznosci od ksztaltu); reszta R(e) jest w dynamice prototypu.  q TAK -> dalej seria q przy n 3
+  (kanal Z, L 3/2) i granica q -> 0; wedlug POST HOC wklad chi przy n 2 to < 1 MHz, wiec seria q przy n 3 rozstrzyga glownie, czy
+  zachowuje sie tak samo.

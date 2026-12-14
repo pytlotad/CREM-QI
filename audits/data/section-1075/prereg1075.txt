@@ -1,0 +1,38 @@
+PREREG 1075 -- 2026-12-14 09:49:10 CET
+TEST ROZDZIELCZOSCI SIATKI POLA: RESZTA POZIOMU R = D - R_ref ORBITY n 3, L 3/2 (e 0,866), KANAL Z, PRZY DX 0,2 ZAMIAST 0,4.
+(OFFLINE, PROGRAM ../section-1065/local1065.cpp BEZ ZMIAN, SPHI NIEUSTAWIONE; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy 2" (kandydat 2 z 1074).
+
+JUZ PRZED PREREGIEM
+- 1073 (DX 0,4, W 2, TEND 3,6e5): R(L 3/2) = +23,247 +- 1,063 MHz; per k +1 874,05 / +3 726,02 / +7 427,27 MHz (k 0,5 / 1 / 2).
+  n 3: R ~ 2,49 + 31,4 e^2 MHz (1072, 1073); 1074: odniesienie R_ref kompletne w rzedzie alpha^2 m/M, wklad chi (q -> 0) < 1 MHz.
+- Geometria: a = 9,005, perycentrum 1,21, apocentrum 16,8 j.a.; BOX 24; szerokosc zrodla W 2 > perycentrum (W bez zmian w tym audycie).
+- Bieg probny (tylko czas / pamiec, wyjscie odrzucone): TEND 2 000, k 1 -- DX 0,4 15 s, DX 0,2 46 s; pamiec 20 / 22 MB.
+RACHUNEK / ZMIANA  Brak zmian w kodzie.  ana1075.py = ana1073 (lev / ser z ana1072, okna 30 - 100 %, k -> 0 wazone).
+BIEGI (local1065, xargs -P 3, ulimit -v 2500000, LC_ALL=C).  Linie 1073 z DX=0.2000, nazwy *_dx02: k 0,5 / 1 / 2 (3).  ~2,5 h.
+PYTANIA (kanal Z)
+ H1075h (GLOWNA H)  3 biegi: 0 STOP, |L_k/L - 1| <= 1e-2, |dr| < 1e-6, |dL0| <= 3e-4.  Przewidywanie: TAK.
+ H1075r (GLOWNA R)  |R(DX 0,2) - R(DX 0,4)| > max(3 sigma, 5 MHz) (sigma: oba bledy w kwadraturze) -- reszta zalezy od siatki.
+        Przewidywanie: niepewne.
+ H1075z  R(DX 0,2) w 5 MHz od reszty orbity kolowej +2,49 MHz (reszta ksztaltu znika przy gestszej siatce).  Przewidywanie: niepewne.
+DECYZJA
+  h, r TAK -> reszta R(e) to (przynajmniej czesciowo) artefakt siatki pola; dalej DX -> 0 (DX 0,1 albo ekstrapolacja) i przeliczenie testu 3D
+  przy gestszej siatce.  z TAK -> calosc deficytu 3D z siatki.  r NIE -> siatka nie jest zrodlem; dalej szerokosc zrodla W albo skladniki
+  MODE 1 (LL, retardacja; kandydat 3 z 1074).  h NIE -> biegi niewazne dla r / z.
+RAPORT  R +- blad (MHz, ueV) przy DX 0,2 i 0,4; per k; nachylenie w k; J - 3, J_r, dr, dL.
+LIMITS  Jedno q (10), MODE 1, plaszczyzna, W 2; tylko jedna orbita (L 3/2); TEND 3,6e5.
+UJAWNIENIE  runs/jobs1075.py, runs/all.sh, ana1075.py pisane po tym preregu.
+
+UZUPELNIENIE 1 (2026-12-14 12:50:18 CET, po biegach; reguly wyzej bez zmian).
+CZASY.  runs/jobs1075.py, runs/all.sh po preregu; build 09:49:42, biegi 09:49 - 12:49:10 (3, 0 FAIL, puste *.err, 0 OOM w journalctl -k
+  od 09:45); ana1075.py napisany po starcie, przed wynikami.  Biegi w runs/runs1075.tar.xz.
+ODSTEPSTWA.  Linia RAPORT ekstrapolacji DX -> 0 w ana1075.py miala zly znak (R2 - d zamiast R2 + d); poprawiona po pierwszym przebiegu,
+  reguly r / z bez zmian.
+WERDYKTY (kanal Z).
+ H1075h (GLOWNA H) TAK: 3/3, 0 STOP, 2 120 cykli; |dr| <= 1,5e-8; dL0 -3,0e-6; J_r i J - 3 jak przy DX 0,4 (do 2e-5 / 1e-7).
+ H1075r (GLOWNA R) NIE: R(DX 0,2) +22,164 +- 2,082 MHz (+0,0917 ueV) wobec R(DX 0,4) +23,247 +- 1,063; roznica -1,083 (prog 7,01);
+   per k -1,86 / -0,50 / -2,22 MHz; nachylenie w k 3 701,57 wobec 3 702,02 MHz / k.
+ H1075z NIE: R(DX 0,2) - kolowa +19,67 MHz.
+RAPORT.  DX -> 0: liniowo +21,08 MHz, w DX^2 +21,80 MHz.
+POST HOC.  Brak.
+DECYZJA (wg preregu).  r NIE -> siatka pola nie jest zrodlem reszty R(e) (zmiana <= 2 MHz z ~ 23); dalej szerokosc zrodla W (2 > perycentrum
+  1,21) albo skladniki MODE 1 (LL, retardacja; kandydat 3 z 1074).

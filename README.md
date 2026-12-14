@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Odchylenie nie wynika z rozdzielczości siatki (audyt 1075)
+
+Sprawdziliśmy, czy odchylenie energii wydłużonych orbit nie jest skutkiem zbyt grubej siatki, na której liczone jest pole
+prowadzące. Powtórzyliśmy symulację orbity bez spinu (n = 3, mocno wydłużonej) z siatką dwa razy gęstszą. Odchylenie zmieniło się
+tylko o ok. 1 MHz (22,2 wobec 23,2 MHz), w granicach niepewności. Siatka nie jest więc przyczyną. Zostają: szerokość źródła pola
+(większa niż najbliższe zbliżenie elektronu do protonu na tej orbicie) albo elementy relatywistycznej dynamiki modelu. Kod bez zmian.
+
 #### Odchylenie nie wynika z niepełnego wzorca porównania (audyt 1074)
 
 Sprawdziliśmy, czy odchylenie energii wydłużonych orbit nie bierze się po prostu z tego, że wzorzec, z którym porównujemy, pomija

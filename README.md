@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Energia wydłużonych orbit w symulacji „pływa” (audyt 1078)
+
+Zmniejszyliśmy o połowę krok czasowy symulacji orbit bez pól prowadzących. Orbity kołowe nie drgnęły, ale energie dwóch orbit
+wydłużonych zmieniły się o 10–27 MHz — w różne strony i bez oznak zbiegania do jednej wartości. „Działanie” orbity (wielkość, z której
+liczymy, który to poziom) pozostało przy tym praktycznie identyczne. Zmienia się więc odczyt energii. W relatywistycznej mechanice
+z opóźnionymi oddziaływaniami energia samych cząstek nie jest dokładnie stała — część energii chwilowo siedzi w polu — i na orbitach
+wydłużonych ta wymiana wynosi ok. jednej dziesięciomilionowej energii, czyli dziesiątki MHz. To jest najpewniej granica dokładności
+odczytu poziomów w obecnym prototypie. Kod bez zmian.
+
 #### Żaden pojedynczy składnik mechaniki nie jest winny (audyt 1077)
 
 Wyłączaliśmy po kolei trzy elementy relatywistycznej mechaniki modelu: hamowanie przez własne promieniowanie, symetryczną w czasie

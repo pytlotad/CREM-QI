@@ -1,0 +1,42 @@
+PREREG 1078 -- 2026-12-14 13:58:42 CET
+KROK CALKOWANIA A ODCHYLENIA POZIOMU CZYSTEJ DYNAMIKI MODE 1: 7 ORBIT BEZ POLA PRZY H 0,0025 ZAMIAST 0,005.
+(OFFLINE, PROGRAM ../section-1065/local1065.cpp BEZ ZMIAN, SPHI NIEUSTAWIONE; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1077).
+
+JUZ PRZED PREREGIEM
+- 1076 (baza, H 0,005): n 3 R = +18,936 +- 0,001 / -0,715 +- 0,041 / +39,544 +- 2,459 / +33,746 +- 0,971 (L 3 / 5/2 / 2 / 3/2);
+  n 2 +17,343 +- 0,102 / +23,560 +- 7,381 / +20,091 +- 0,489 MHz (L 2 / 3/2 / 1).  1077: zaden pojedynczy czlon MODE 1 nie usuwa
+  odchylen; 20 MHz = blad J 2,4e-8 (n 2) / 8,2e-8 (n 3).
+- Kod: krok adaptacyjny he = H min(1, r^1,5) (RK4); H jest jedynym parametrem kroku.
+RACHUNEK  ana1078.py = levf z ana1076 (okna 30 - 100 %, R_ref przy J, L okna).
+BIEGI (local1065, xargs -P 3, ulimit -v 2500000, LC_ALL=C).  7 linii 1076 z H=0.0025, nazwy H_n{n}_L{2L}.  ~25 min.
+PYTANIA (kanal Z, bez pola)
+ H1078h (GLOWNA H)  7 biegow: 0 STOP, >= 100 cykli, |<L> - L| <= 1e-2 L.  Przewidywanie: TAK.
+ H1078k  Kolowe (n 2, n 3): |R(H/2) - R(H)| <= 0,5 MHz.  Przewidywanie: TAK.
+ H1078e (GLOWNA E)  Co najmniej 2 z 5 orbit eliptycznych: |R(H/2) - R(H)| > max(5 MHz, 3 sigma) -- odchylenia zaleza od kroku (podloga
+        numeryczna).  Przewidywanie: niepewne.
+DECYZJA
+  h, e TAK -> odchylenia poziomu orbit eliptycznych sa (przynajmniej czesciowo) numeryczne; dalej zbieznosc w H (H/4, ekstrapolacja H -> 0)
+  i powtorzenie testu 3D przy zbieznym kroku.  e NIE -> krok nie jest zrodlem; dalej odczyt (dudnienie z precesja, kandydat 2 z 1077) albo
+  zamkniecie watku 3D (kandydat 3).  h NIE -> biegi niewazne.
+RAPORT  R +- blad (MHz, ueV) przy H i H/2, roznica, J - n, dE/E; pasmo n 3; ekstrapolacja Richardsona RK4 R(0) ~ R(H/2) + (R(H/2) - R(H))/15.
+LIMITS  Jedno C, TEND 3e4, jeden podzial kroku.
+UJAWNIENIE  runs/jobs1078.py, runs/all.sh, ana1078.py pisane po tym preregu.
+
+UZUPELNIENIE 1 (2026-12-14 14:23:32 CET, po biegach; reguly wyzej bez zmian).
+CZASY.  runs/jobs1078.py, runs/all.sh po preregu; build 13:59:12, biegi 13:59 - 14:22:34 (7, 0 FAIL, puste *.err, 0 OOM w journalctl -k
+  od 13:55); ana1078.py napisany po starcie, przed wynikami.  Biegi w runs/runs1078.tar.xz.
+ODSTEPSTWA.  ana1078.py dwa razy padl przed wydrukiem wynikow (bledy techniczne importu z ana1077: znacznik ciecia trafial w napis,
+  podmiana sciezki out/runs nie obejmowala drugiego wystapienia); poprawione, reguly bez zmian.
+WERDYKTY (kanal Z, bez pola).
+ H1078h (GLOWNA H) TAK: 7/7, 0 STOP, 175 / 595 cykli.
+ H1078k TAK: kolowe n 3 +0,001, n 2 -0,109 MHz.
+ H1078e (GLOWNA E) TAK: 2/5 -- n 3 L 2 -26,577 +- 7,933 MHz (+39,544 -> +12,967), n 3 L 3/2 +9,832 +- 1,021 (+33,746 -> +43,578); poza progiem:
+   n 3 L 5/2 +0,146 +- 0,041, n 2 L 3/2 -18,014 +- 7,408 (2,4 sigma), n 2 L 1 +0,900 +- 4,969 MHz.
+RAPORT.  Pasmo n 3 wzgledem kolowej: H 40,26, H/2 44,15 MHz (-19,51 / -5,97 / +24,64).  J - n przy H/2 rowne H do 1e-9 (wplyw na R < 0,3 MHz).
+  Blad okien przy H/2: n 3 L 2 7,5, n 2 L 1 4,9 MHz (przy H 2,5 / 0,49).
+POST HOC (nie reguly).  Zmiany nie maleja jak H^4 (RK4) i zmieniaja znak -- brak zbieznosci; J sie nie zmienia, wiec zmiany R ida przez
+  energie E_J okien.  E_J (energia czastek z czlonem Darwina, bez energii pola) nie jest stala ruchu dynamiki opoznionej: przy orbitach
+  eliptycznych dryfuje / fluktuuje o dE/E ~ 1e-7 takze bez LL (1077 A: -1,6e-7 przy n 3 L 2), co odpowiada dziesiatkom MHz poziomu.
+DECYZJA (wg preregu).  h, e TAK -> odchylenia orbit eliptycznych sa numerycznie wrazliwe; wg preregu dalej zbieznosc w H.  POST HOC:
+  brak zbieznosci i nietkniete J wskazuja na odczyt energii E_J (nie zachowana w dynamice opoznionej) jako podloge -- najpierw analiza
+  archiwow (okno R wobec dryfu E_J), potem ewentualnie H/4.

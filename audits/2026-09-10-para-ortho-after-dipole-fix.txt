@@ -15437,4 +15437,10 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1077b. RAPORT.  LL 0 i XRET 0 zmieniaja R < 1 MHz poza biegami z duzym bledem okien; SAVG 0 przesuwa n 3 L 5/2 o +37,7 MHz.
 1077c. POST HOC.  20 MHz = blad J 2,4e-8 (n 2) / 8,2e-8 (n 3); odczyt J z cyklu moze byc podloga.
 1077d. DECYZJA.  Zaden pojedynczy czlon MODE 1; dalej krok calkowania H 0,0025 bez pola.
+1078. Krok calkowania H 0,0025 zamiast 0,005 w czystej dynamice MODE 1 bez pola, 7 orbit, kanal Z; local1065 bez zmian, 7 biegow
+  (data audits/data/section-1078/).
+1078a. WYNIK.  Wg preregu h TAK (glowna), k TAK (kolowe +-0,1 MHz), e TAK (glowna: n 3 L 2 -26,6 +- 7,9, L 3/2 +9,8 +- 1,0 MHz).
+1078b. RAPORT.  Pasmo n 3 40,3 -> 44,1 MHz; J nietkniete do 1e-9.  (ana1078 dwa razy padl przed wynikami -- import; poprawione.)
+1078c. POST HOC.  Brak zbieznosci w H; zmiany przez E_J, nie J; E_J nie jest stala ruchu dynamiki opoznionej (dE/E ~ 1e-7).
+1078d. DECYZJA.  Odchylenia numerycznie wrazliwe; podloga w odczycie energii; dalej analiza archiwow (R okna wobec dryfu E_J).
   rozbior czystej dynamiki MODE 1 (LL, retardacja).

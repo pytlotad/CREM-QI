@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Lepszy odczyt nie usuwa niedoboru 3D — ale wskazuje, gdzie on jest (audyt 1081)
+
+Powtórzyliśmy dokładnie ten sam test rozszczepienia poziomów 3D₅/₂ i 3D₃/₂ wodoru co w audycie 1069 (12 przebiegów, ruch
+identyczny co do cyfry), tylko energię czytaliśmy nowym sposobem: jako średnią po okrążeniu. Wynik: 1 063,8 MHz
+(28,18 cm, 4,400 µeV) wobec przewidywania Diraca 1 080,8 MHz — niedobór 1,6 %, praktycznie ten sam co wcześniej. Stara metoda
+dawała jednak absurdalnie silną zależność od siły pola prowadzącego (tysiące MHz); nowa — tylko kilka MHz, więc wynik jest teraz
+dużo pewniejszy. Część protonowa (różnica między stanami F = 0 i F = 1: 7,11 MHz wobec przewidywanych 7,12) zgadza się nadal.
+Najważniejsze: z nowym odczytem widać, który poziom jest „winny”. Wydłużona orbita 3D₃/₂ ma dokładnie takie przesunięcie jak
+bez pól prowadzących, a kołowa orbita 3D₅/₂ leży o ok. 16 MHz niżej. Następny krok: sprawdzić, który element (pole radialne,
+spiny czy pole prowadzące) obniża orbitę kołową przy n = 3.
+
 #### Średnia energia po okrążeniu usuwa „podłogę” (audyt 1080)
 
 Dopisaliśmy do prototypu kolumnę, która nic nie zmienia w ruchu, tylko podaje średnią energię cząstek po każdym okrążeniu.

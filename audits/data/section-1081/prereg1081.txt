@@ -1,0 +1,53 @@
+PREREG 1081 -- 2026-12-14 15:12:02 CET
+TEST 3D (1069) PONOWNIE Z ODCZYTEM EJa (SREDNIA CZASOWA E_J PO CYKLU, 1080): STANY 3D5/2 (L 3) I 3D3/2 (L 2) WODORU, F = 0 / F = 1.
+(OFFLINE, PROGRAM ../section-1080/local1080.cpp BEZ ZMIAN, EAVG 1; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1080).
+
+JUZ PRZED PREREGIEM
+- 1069 (local1065, 12 biegow, TEND 3,6e5, q 10, k 0,5 / 1 / 2): H1069h TAK, H1069d NIE (rule/prognoza 0,986643 F=0, 0,986840 F=1),
+  H1069j NIE (srednia 1 066,502 MHz, / Dirac 0,986742).  Czesc protonowa (roznica F) trafiona: 7,239 wobec 7,119 MHz.
+  Odczyt poziomu: E_J w zdarzeniu cyklu (Eev, perycentrum), srednia z ostatnich 20 % cykli, liniowo k -> 0, regula 1068.
+  Per k Delta_rule F=0: -940,13 / -2 945,95 / -6 951,99 MHz (nachylenie ~ 4 000 MHz / k).
+- 1080 (czysta dynamika bez pola, H 0,005 jak tu): EJa zbiezny w H do 0,11 MHz; R_a = 1,012 mu/C^4 wspolne dla orbit.  Przy H 0,005
+  odczyt Eev zawyzal poziom n 3 L 2 (e 0,745) o R_Eev - R_a = +20,56 MHz, kolowej L 3 o +0,01 MHz.
+- Szacunek przed biegami (przeniesienie bledu odczytu z 1080 bez pola, nie regula): Delta z EJa ~ 1 066,5 + 20,6 ~ 1 087 MHz
+  (/ Dirac ~ 1,006).  Pole psi / chi zmienia orbite (1069 post hoc: reszta kolowej k 0 +2,47 MHz, nie +18,9), wiec przeniesienie niepewne.
+- Prognoza (bez zmian z 1069): Dirac (mu) 1,6435443e-7 Ha = 1 080,832 MHz; czesc protonowa -/+ 3,560 MHz; F=0 1 077,272, F=1 1 084,392 MHz.
+ZMIANA  Tylko odczyt.  Biegi = 12 linii runs/jobs1069.py (te same nazwy) + EAVG=1, program local1080 (EAVG 1 -> dynamika identyczna
+  z local1065, sprawdzone w 1080).  ana1081.py = ana1069.py z EJ := EJa (zamiast Eev); reguly i progi 1069 bez zmian.
+BIEGI  12 (xargs -P 3, ulimit -v 2500000, LC_ALL=C), ~4 h jak 1069.
+PYTANIA (wodor F = 0 i F = 1 osobno; Ps nie dotyczy)
+ H1081i (porzadkowa)  Kazdy bieg: wszystkie wiersze poza kolumna EJa (i naglowkami # 1080 / # k t) identyczne z runs1069.
+ H1081h (GLOWNA H)  = H1069h (te same kryteria held; przy identycznej dynamice wynik musi byc TAK jak w 1069).
+ H1081d (GLOWNA D)  Delta_rule (EJa, k -> 0) / prognoza (Dirac + proton) w [0,998; 1,002] dla F=0 i F=1.
+ H1081j  Srednia F Delta_rule / 1,6435443e-7 w [0,999; 1,001].
+ Raport: Delta per k; Delta z Eev z tych samych biegow (musi odtworzyc 1069); reszta D - R_ref(J, L) per stan (k -> 0, jak post hoc 1069);
+  wariant kwadratowy w k; MHz, cm, ueV.
+DECYZJA
+  d TAK -> deficyt 1069 byl bledem odczytu; SPHI + regula 1068 przechodzi test prospektywny 3D; wiersz bilansu "struktura subtelna" -> n 2 i n 3.
+  d NIE, srednia blizej Diraca niz 1069 (|ratio - 1| < 1,33e-2) -> odczyt czesciowo; reszta w ekstrapolacji k lub w sprzezeniu z polem
+  (nastepnie mniejsze k z EJa).  d NIE i nie blizej -> deficyt nie w odczycie energii.
+RAPORT  out/ana1081.txt.
+LIMITS  Jedno q (10); trzy k; MODE 1, plaszczyzna; start w blokadzie; prognoza bez pomiaru (3D5/2 - 3D3/2 niezmierzone).
+UJAWNIENIE  Szacunek ~1 087 MHz policzony przed preregiem z liczb 1080 / 1069 (wyzej).  ana1081.py pisany po preregu.
+
+UZUPELNIENIE 1 -- 2026-12-14 18:55:31 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 15:12:40, 12 biegow 15:12 - 18:54:52 (0 FAIL, puste *.err); ana1081.py napisany po starcie, przed wynikami (tylko kompilacja
+  skladni, bez danych).
+ODSTEPSTWA.  Brak.
+WERDYKTY (wodor F = 0, F = 1; out/ana1081.txt).
+ H1081i TAK: 12/12 wierszy identycznych z runs1069 poza EJa.  Odczyt Eev z tych biegow odtwarza 1069 (1 062,883 / 1 070,122 MHz).
+ H1081h (GLOWNA H) TAK (jak 1069).
+ H1081d (GLOWNA D) NIE: F=0 1 060,288 MHz (pred 1 077,272; 0,984234), F=1 1 067,397 MHz (pred 1 084,392; 0,984328).
+   Per k (EJa) F=0 1 061,45 / 1 062,63 / 1 064,97 MHz (1069 Eev: -940 / -2 946 / -6 952); kwadratowo 1 060,263.
+ H1081j NIE: srednia 1 063,843 MHz = 28,1801 cm = 4,39970 ueV, / Dirac 0,984281 (Eev 0,986742) -- nie blizej Diraca.
+   Roznica F1 - F0 7,109 MHz wobec czesci protonowej 7,119 MHz (0,14 %).
+RAPORT.  Reszta D - R_ref (k -> 0 lin.): EJa kolowa L 3 +2,663 / +2,652 MHz (F=0 / F=1), eliptyczna L 2 +18,856 / +18,852 MHz;
+  Eev kolowa +2,55, eliptyczna +16,1 (per k +2 022 / +4 030 / +8 041 MHz).
+POST HOC (nie reguly).  (1) Ogromna zaleznosc od k w 1069 (nachylenie ~ 4 000 MHz / k) byla w calosci odczytem Eev: z EJa reszta
+  eliptycznej jest plaska w k (+18,90 / +18,87 / +18,97).  (2) Eliptyczna L 2 z polem = +18,86 MHz = stala czystej dynamiki z 1080
+  (+18,98 dla tej orbity, 1,012 mu/C^4 wspolnie).  (3) Kolowa L 3 z polem = +2,66 MHz wobec +18,92 bez pola: -16,26 MHz.  Deficyt Delta
+  (-17,0 MHz wobec Diraca) siedzi wiec w stanie KOLOWYM 3D5/2, nie w eliptycznym.  Rozni sie od 1080: pole psi (k -> 0), chi (KAPR q 10
+  staly w serii k, nie ekstrapolowany), spiny MS -1/2, +1/2, SPHI.  (4) Przy n 2 (1065, Eev) kolowa L 2 +18,4, eliptyczna L 1 +18,7 MHz
+  -- tam stany sie zgadzaly.
+DECYZJA (wg preregu).  d NIE i nie blizej -> deficyt nie w odczycie energii.  Post hoc lokalizuje go w kolowym 3D5/2 (-16 MHz wzgledem
+  czystej dynamiki); nastepnie rozbior kolowej n 3 L 3: KAPR 0 / MS 0 / KAPPA 0 krotkimi biegami z EJa.

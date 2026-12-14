@@ -1,0 +1,7 @@
+Audit 1071 -- ustalony bieg orbity eliptycznej 3D3/2 przy k 0,125 (TEND 1,44e6) i kontrola k 0,25, wodor F = 0 / F = 1.
+prereg1071.txt    prereg 2026-12-14 05:39:37 CET + UZUPELNIENIE 1 (07:41:00 CET)
+runs/jobs1071.py  linie eliptyczne z ../section-1070/runs/jobs1070.py z TEND 1440000, nazwy *_T4;  runs/all.sh (kompiluje ../section-1065/local1065.cpp bez zmian)
+runs/runs1071.tar.xz  wyjscia 3 biegow (wszystkie STOP przy t ~ 7,08e5);  out/all1071.log  log
+ana1071.py        python3 ana1071.py > out/ana1071.txt (po rozpakowaniu archiwum do out/; reszta z runs1069 / runs1070)
+posthoc1071.py    python3 posthoc1071.py > out/posthoc1071.txt (POST HOC: poziom w oknach 10 %, poziom z czesci ustalonej z bledem)
+Silnik bez zmian.

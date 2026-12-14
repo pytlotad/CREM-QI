@@ -1,0 +1,27 @@
+prognoza: kontrola n 2 1.66412862e-06 Ha (1065: 1,66412862e-6) | n 3 1.64354429e-07 Ha = 1080.832 MHz
+=== H1071h (GLOWNA H) ===
+  F0 k 0,125 T4: Lk 2.000569 dL +1.22e-04 dr -5.05e-07 ncyc 4169 Jr 0.999194 st STOP t 707759.2556 r nan N
+  F1 k 0,125 T4: Lk 2.000569 dL +1.22e-04 dr -5.05e-07 ncyc 4169 Jr 0.999194 st STOP t 707759.2456 r nan N
+H1071h: NIE
+=== H1071t: k 0,25 F=0, TEND 1,44e6 wobec 3,6e5 ===
+  D - R_ref T4 +1024.871 | 1070 +1014.447 | roznica +10.424 MHz | dr T4 +9.14e-09 | E_rule roznica +10.426 MHz
+H1071t: NIE
+=== H1071d (GLOWNA D): kolowa liniowo k 0,5/1/2; eliptyczna parabola k 0,125/0,25/0,5 ===
+  F0: Delta_rule 1048.449 MHz | pred 1077.272 | rule/pred 0.973244 N
+     warianty: lin3 1063.680 (0.98738) | para 1054.542 (0.97890) | par5 1065.092 (0.98869)
+  F1: Delta_rule 1055.696 MHz | pred 1084.392 | rule/pred 0.973537 N
+     warianty: lin3 1070.733 (0.98740) | para 1061.711 (0.97908) | par5 1072.089 (0.98866)
+H1071d: NIE
+=== H1071m: wyraz wolny D - R_ref z pary k 0,125-0,25 ===
+  F0: +25.439 MHz (prog 7.18) N | per k D - R_ref +519.943 / +1014.447 / +2021.717 / +4029.154 / +8038.359 | parabola k0 +31.526 | kolowa k0 +2.469
+  F1: +25.389 MHz (prog 7.34) N | per k D - R_ref +519.946 / +1014.504 / +2021.666 / +4028.955 / +8038.307 | parabola k0 +31.404 | kolowa k0 +2.459
+H1071m: NIE
+=== RAPORT ===
+  srednia F 1052.073 MHz = 28.4954 cm = 4.35102 ueV | / Dirac 0.973391 | Dirac x (1 + 2 a_e) -2.886e-02 | silnik -2.660e-02
+  F0: 1048.449 MHz = 28.5939 cm = 4.33604 ueV
+  F1: 1055.696 MHz = 28.3976 cm = 4.36601 ueV
+=== WERDYKTY ===
+H1071h: NIE
+H1071t: NIE
+H1071d: NIE
+H1071m: NIE

@@ -1,0 +1,53 @@
+PREREG 1071 -- 2026-12-14 05:39:37 CET
+USTALONY BIEG ORBITY ELIPTYCZNEJ 3D3/2 PRZY k 0,125 (TEND x 4): ROZSTRZYGNIECIE TESTU 3D SPHI + REGULA 1068, WODOR F = 0 / F = 1.
+(OFFLINE, PROGRAM ../section-1065/local1065.cpp BEZ ZMIAN; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1070).
+
+JUZ PRZED PREREGIEM
+- 1069: prognoza Dirac + proton 1 077,272 (F=0) / 1 084,392 MHz (F=1); kolowa L 3 (k 0,5 / 1 / 2 liniowo) wiarygodna (1070 l TAK).
+- 1070: eliptyczna k 0,125 przy TEND 3,6e5 nieustalona (dr -4,6e-6); k 0,25 ustalona (dr -5,0e-7).  POST HOC 1070: wyraz wolny D - R_ref
+  z par k 1-2 / 0,5-1 / 0,25-0,5: +19,95 / +14,28 / +7,18 MHz (F=0), maleje ku kolowej (+2,5); parabola k 0,25 / 0,5 / 1: 0,99806 / 0,99788.
+- Bieg 3,6e5 ~57 min; 1,44e6 ~4 h.
+RACHUNEK / ZMIANA  Brak zmian w kodzie.  ana1071.py = funkcje ana1070 / ana1069.
+BIEGI (local1065 bez zmian, xargs -P 3, ulimit -v 2500000, LC_ALL=C).  Linie 1070 z TEND=1440000, nazwy *_T4:
+  E : eliptyczna 3D3/2 (H3_*_n3_L4), k 0,125, F=0, F=1 (2).  T : eliptyczna k 0,25 F=0 (1; kontrola niezaleznosci od TEND).  Razem 3.
+PYTANIA (wodor F = 0 i F = 1 osobno)
+ H1071h (GLOWNA H)  Biegi E: 0 STOP, |L_k/L - 1| <= 1e-2, |dr| < 1e-6; seria eliptyczna k 0,125 (1071) / 0,25 (1070) / 0,5 (1069):
+        |dL0| <= 3e-4.  Przewidywanie: niepewne.
+ H1071t  Bieg T: D - R_ref w 1 MHz od biegu k 0,25 F=0 z 1070 (poziom ustalonego biegu nie zalezy od TEND).  Przewidywanie: TAK.
+ H1071d (GLOWNA D)  Delta_rule = E_rule(kolowa, k -> 0 liniowo z k 0,5 / 1 / 2, 1069) - E_rule(eliptyczna, k -> 0 parabola przez k 0,125
+        (1071) / 0,25 (1070) / 0,5 (1069)) / prognoza w [0,998; 1,002] dla F=0 i F=1.  Przewidywanie: niepewne.
+ H1071m  Wyraz wolny D - R_ref eliptycznej z pary k 0,125-0,25 < +7,18 MHz (F=0) / +7,34 MHz (F=1) -- trend z 1070 trwa.  Przewidywanie: TAK.
+DECYZJA
+  h, d TAK -> SPHI + regula 1068 zgodne z Dirakiem + protonem takze dla n 3 (l 2); deficyt 1069 byl krzywizna w k orbity eliptycznej;
+  regula warsztatowa: poziomy orbit eliptycznych z siatki k <= 0,5 parabola, biegi ustalone (dr < 1e-6); wiersz bilansu "struktura
+  subtelna" -> sprawdzone dla n 2 i 3.  h TAK, d NIE -> raport; reszta orbity eliptycznej zostaje otwarta (kandydaci 2, 3 z 1070).
+  t NIE -> poziom zalezy od dlugosci biegu; d wtedy tylko raport.  h NIE -> biegi niewazne dla d / m.
+RAPORT  Delta w MHz, cm, ueV per kanal i srednia; wobec Diraca, Diraca x (1 + 2 a_e), silnika 1 080,82 MHz; warianty ekstrapolacji
+  (liniowa z k 0,125 / 0,25 / 0,5, para k 0,125 / 0,25, parabola z 5 punktow).
+LIMITS  Jedno q (10), MODE 1, plaszczyzna; start w blokadzie; parabola przez 3 punkty wzmacnia blad k 0,125 x 2,67.
+UJAWNIENIE  runs/jobs1071.py, runs/all.sh, ana1071.py pisane po tym preregu.
+
+UZUPELNIENIE 1 (2026-12-14 07:41:00 CET, po biegach; reguly wyzej bez zmian).
+CZASY.  runs/jobs1071.py, runs/all.sh po preregu; build 05:40:12, biegi 05:40 - 07:39:39 (3, 0 FAIL, puste *.err, 0 OOM w journalctl -k
+  od 05:35); ana1071.py napisany po starcie, przed wynikami (test dymny na archiwum 1070: tylko klucze).  Biegi w runs/runs1071.tar.xz.
+ODSTEPSTWA.  Brak w regulach.  Luka ana1071: H1071t nie sprawdza STOP biegu T (bieg T tez STOP -- nizej).  Po wynikach: posthoc1071.py
+  -> out/posthoc1071.txt.
+WERDYKTY (wodor F = 0, F = 1).
+ H1071h (GLOWNA H) NIE: oba biegi k 0,125 STOP w t 707 759 (r nan), 4 169 cykli; przed STOP dr -5,05e-7 (ustalone), dL +1,2e-4.
+ H1071t NIE: bieg T (k 0,25, F=0) tez STOP w t 707 807 (r nan) -- wszystkie trzy biegi padaja przy t ~ 7,08e5 niezaleznie od k i kanalu
+   (limit programu local1065; przyczyna nieznana: ring historii ma kontrole, liczniki long).  D - R_ref +1 024,871 wobec 1070 +1 014,447
+   (+10,4 MHz).
+ H1071d (GLOWNA D) NIE (niewazne wg DECYZJI, h NIE): 0,973244 (F=0, 1 048,449 MHz), 0,973537 (F=1, 1 055,696 MHz).
+ H1071m NIE (niewazne): wyraz wolny pary k 0,125-0,25 +25,44 / +25,39 MHz (prog +7,18 / +7,34).
+RAPORT.  Srednia F wg regul 1 052,073 MHz = 28,4954 cm = 4,35102 ueV (0,973391 Diraca).
+POST HOC (nie reguly; out/posthoc1071.txt).  (1) Poziom w oknach 10 % biegu: orbita kolowa stala po 30 % (+4,06 MHz, rozrzut < 0,1 MHz);
+  eliptyczna po 20 - 30 % skacze miedzy oknami o +-5 - 10 MHz (k 0,25: 1 009,75 - 1 025,18; k 0,5: 2 019 - 2 044) -- odczyt z ostatnich 20 %
+  (ana911) ma wiec blad kilku MHz na punkt, a ekstrapolacja przy nachyleniu 4 000 MHz / k go wzmacnia; wskazanie POST HOC 1070 (krzywizna,
+  parabola 0,998) bylo w tym szumie.  (2) Poziom z okien 30 - 100 %, blad = rozrzut okien / sqrt 7, fit wazony: Delta / prognoza --
+  F=0: liniowo k 0,125 / 0,25 / 0,5 0,98684 +- 0,00185, parabola 0,98876 +- 0,00461, liniowo 5 pkt 0,98418 +- 0,00104, parabola 5 pkt
+  0,98563 +- 0,00169; F=1: 0,98715 +- 0,00183 / 0,98203 +- 0,00471 / 0,98530 +- 0,00104 / 0,98629 +- 0,00167.  Wszystkie warianty
+  0,982 - 0,989, od 1 o 2,4 - 15 sigma: deficyt ~ 1,4 % (15 MHz) jest realny, nie artefakt ekstrapolacji.
+DECYZJA (wg preregu).  h NIE -> biegi niewazne dla d / m.  POST HOC odwraca wskazanie 1070: deficyt 3D to reszta poziomu orbity
+  eliptycznej wzgledem Sommerfelda (~ +17 MHz wobec +2,5 kolowej), zalezna od ksztaltu i n (przy n 2 obie +18 MHz).  Dalej: kontrola bez
+  spinu (kandydat 2 z 1069) i zaleznosc reszty od mimosrodu (kandydat 3); odczyt poziomu orbit eliptycznych -- srednia z czesci ustalonej
+  z bledem z okien zamiast ostatnich 20 %; biegi nie dluzsze niz t ~ 7e5 (limit local1065).

@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Niedobór w stanach 3D jest jednak prawdziwy (audyt 1071)
+
+Chcieliśmy rozstrzygnąć poprzednią wskazówkę długim przebiegiem przy najsłabszych polach prowadzących. Wszystkie trzy długie
+przebiegi przerwały się jednak w tym samym momencie symulacji, niezależnie od ustawień — to ograniczenie programu, którego
+przyczyny jeszcze nie znamy. Według zapisanych z góry reguł test więc niczego nie rozstrzyga. Przy okazji sprawdziliśmy, jak
+stabilny jest odczyt energii: dla orbity kołowej wynik jest stały, ale dla wydłużonej skacze w trakcie przebiegu o 5–10 MHz.
+Wcześniejsza „poprawa” mieściła się w tym rozrzucie. Po uśrednieniu całej ustalonej części przebiegów, z rzetelnie policzoną
+niepewnością, rozszczepienie 3D wychodzi o ok. 1,4 % (ok. 15 MHz) mniejsze niż w teorii Diraca, w obu stanach spinowych wodoru,
+i to znacznie ponad niepewność. Niedobór jest więc cechą modelu: energia orbity wydłużonej przy n = 3 odbiega od przewidywania
+bardziej niż orbity kołowej. Wcześniejsza wskazówka (audyt 1070) jest odwołana. Kod bez zmian.
+
 #### Niedobór w stanach 3D to raczej skutek ekstrapolacji (audyt 1070)
 
 Sprawdziliśmy, skąd brał się niedobór 1,3 % w rozszczepieniu 3D. Powtórzyliśmy symulacje orbity wydłużonej przy słabszych polach

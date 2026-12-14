@@ -1,0 +1,49 @@
+PREREG 1079 -- 2026-12-14 14:26:49 CET
+ODCZYT ENERGII W CZYSTEJ DYNAMICE MODE 1: CZY RESZTA R OKNA ZALEZY OD DRYFU E_J W OKNIE ALBO OD FAZY PRECESJI; ZAKRES E_J WZDLUZ ORBITY.
+(ARCHIWA 1076, 1077, 1078; BEZ BIEGOW, KOD BEZ ZMIAN).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1078).
+
+JUZ PRZED PREREGIEM
+- 1076 - 1078 (bez pola, TEND 3e4): pasmo reszt n 3 wzgledem kolowej 40,3 MHz (H) / 44,1 MHz (H/2); zmiany z H do -26,6 MHz bez zbieznosci,
+  J nietkniete do 1e-9; dE/E ~ 1e-7 na orbitach eliptycznych.
+- Kod local1065: E_J w wierszu cyklu = energia chwilowa (EFIX 1: energy(s), czastki + czlon Darwina, bez energii pola) w zdarzeniu cyklu
+  (perycentrum dla E0 >= 0,1, obrot dla kolowych), Eev = interpolacja Lagrange'a na czas zdarzenia (loader uzywa Eev jako EJ); sEj = zakres
+  (max - min) E_J po wszystkich krokach od startu.  Kolumna dtheta-2pi = przesuniecie perycentrum na cykl.
+RACHUNEK (ana1079.py; 35 biegow: 1076 F, 1077 A / B / C, 1078 H; 7 orbit kazdy)
+  Per cykl: D_c = EJ_c + mu/(2 J_c^2) - R_ref(J_c, L_c).  Okna 4..10 z 10 (30 - 100 % cykli).
+  (D) dryf: w oknie w nachylenie s_w EJ wzgledem t (dopasowanie liniowe); w biegu R_w = R0 + beta s_w (7 okien), R0 = reszta przy zerowym
+      dryfie, blad z dopasowania.
+  (P) faza: varpi_c = suma dtheta-2pi do cyklu c; na cyklach 30 - 100 %: D_c = R0p + a cos varpi + b sin varpi; amplituda sqrt(a^2 + b^2) i jej
+      blad (z kowariancji, reszty jako szum).
+  (Z) zakres: sEj ostatniego wiersza w MHz (zmiennosc E_J wzdluz orbity i w czasie).
+PYTANIA (kanal Z, bez pola)
+ H1079d (GLOWNA D)  Baza 1076: pasmo n 3 (max - min R0(L) - R0(L 3) po L 5/2, 2, 3/2) < 5 MHz po korekcie dryfu.  Przewidywanie: niepewne.
+ H1079s (GLOWNA S)  R0 po korekcie dryfu zgodne miedzy H (1076) i H/2 (1078) dla 5 orbit eliptycznych (|roznica| <= max(5 MHz, 3 sigma)).
+        Przewidywanie: niepewne.
+ H1079p  Amplituda fazy precesji > 3 sigma i > 5 MHz w co najmniej 2 z 5 orbit eliptycznych bazy 1076.  Przewidywanie: niepewne.
+ H1079z  (raport) sEj orbit eliptycznych w MHz wieksze niz pasmo 40 MHz (zmiennosc E_J wzdluz orbity przewyzsza rozrzut poziomow).
+DECYZJA
+  d, s TAK -> korekta dryfu usuwa podloge: regula odczytu R0 (zerowy dryf) i powtorka testu 3D na archiwach 1069 - 1073 tym odczytem.
+  d NIE, p TAK -> poziom zalezy od orientacji orbity (faza precesji): odczyt przez srednia po pelnym obrocie precesji (dluzsze biegi).
+  d NIE, p NIE -> podloga nie w dryfie ani fazie; zostaje energia zachowana w prototypie (kandydat 2 z 1078) albo zamkniecie watku 3D.
+RAPORT  Per bieg: R (1076 - 1078), R0 (dryf) +- blad, beta, R0p, amplituda fazy +- blad, sEj (MHz), liczba pelnych obrotow precesji w oknach.
+LIMITS  7 okien na bieg (regresja na 7 punktach); 175 cykli przy n 3; faza z sumy dtheta-2pi od startu.
+UJAWNIENIE  ana1079.py pisany po tym preregu.
+
+UZUPELNIENIE 1 (2026-12-14 14:27:46 CET, po rachunku; reguly wyzej bez zmian).
+CZASY.  ana1079.py po preregu.  Bez biegow.
+ODSTEPSTWA.  Pierwszy przebieg padl przed wynikami (macierz osobliwa w dopasowaniu fazy dla orbit kolowych, precesja ~ 0); inv -> pinv,
+  reguly bez zmian.
+WERDYKTY (kanal Z, bez pola).
+ H1079d (GLOWNA D) NIE: pasmo R0 (po korekcie dryfu) n 3 41,57 MHz (-19,65 / +21,92 / +12,79) wobec 40,26 bez korekty.
+ H1079s (GLOWNA S) NIE: R0 H / H/2 -- n 3 L 2 +40,85 / +6,69 (-34,2 +- 10,5), n 3 L 3/2 +31,72 / +44,00 (+12,3 +- 1,5); pozostale w progu
+   (n 3 L 5/2 +0,15, n 2 L 3/2 -19,4 +- 45,5, n 2 L 1 -5,2 +- 10,9 MHz).
+ H1079p TAK formalnie, ale METODA NIEWAZNA: precesja w oknach 0,001 - 0,011 obrotu, wiec cos / sin varpi prawie stale -- dopasowanie
+   zdegenerowane (amplitudy 1e2 - 1e7 MHz z bledami tego samego rzedu); werdykt nie niesie informacji.
+ H1079z (raport): sEj (zakres E_J od startu) baza: n 3 L 3 0,0, L 5/2 110,9, L 2 356,2, L 3/2 1 754,6; n 2 L 2 0,3, L 3/2 1 097,8,
+   L 1 13 009,8 MHz -- dla orbit eliptycznych 3 - 300 razy wiecej niz pasmo 40 MHz.  (W wariantach A i C sEj ~ 50,3 MHz dla wielu orbit --
+   zakres po zmianie czlonow; nie analizowane.)
+POST HOC (nie reguly).  Korekta dryfu w oknach nic nie zmienia (beta nieistotne).  E_J wzdluz orbity eliptycznej zmienia sie o setki do
+  tysiecy MHz (energia czastek z czlonem Darwina nie jest stala ruchu przy polach opoznionych); odczyt w jednym punkcie (zdarzenie cyklu,
+  perycentrum) jest czuly na procent tej zmiennosci -- to tlumaczy podloge 10 - 40 MHz i brak zbieznosci w H.
+DECYZJA (wg preregu).  d NIE, p bez informacji -> podloga nie w dryfie; zostaje energia zachowana / usredniona po cyklu (kandydat 2 z 1078):
+  wydruk sredniej E_J po cyklu (czas) w prototypie i sprawdzenie zbieznosci w H na 7 orbitach bez pola.

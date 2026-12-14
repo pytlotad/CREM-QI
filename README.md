@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Energię mierzymy w złym miejscu orbity (audyt 1079)
+
+Przeanalizowaliśmy zapisane przebiegi bez pól prowadzących. Poprawka na powolny dryf energii niczego nie zmienia. Kluczowe okazało
+się co innego: energia samych cząstek zmienia się wzdłuż wydłużonej orbity o setki, a nawet tysiące MHz (na orbitach kołowych prawie
+wcale), bo przy opóźnionych oddziaływaniach część energii chwilowo siedzi w polu. Tymczasem odczytujemy ją w jednym punkcie orbity —
+w miejscu największego zbliżenia elektronu do protonu. Wystarczy, że ten odczyt chybi o procent tej zmienności, i mamy błąd
+10–40 MHz. Następny krok: liczyć średnią energię po całym okrążeniu. Bez nowych symulacji; kod bez zmian.
+
 #### Energia wydłużonych orbit w symulacji „pływa” (audyt 1078)
 
 Zmniejszyliśmy o połowę krok czasowy symulacji orbit bez pól prowadzących. Orbity kołowe nie drgnęły, ale energie dwóch orbit

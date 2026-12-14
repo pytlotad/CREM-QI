@@ -1,0 +1,42 @@
+=== per orbita: R z EJa (srednia po cyklu) i z Eev (zdarzenie), H i H/2 ===
+  n 3 L 3.0 H  : R_a   +18.923 +- 0.001 MHz (+0.0783 ueV) | R_Eev   +18.936 +- 0.001 | dryf EJa okno 4->10 +0.007 MHz | cykle 175 | st None | ident True T
+  n 3 L 3.0 H/2: R_a   +18.924 +- 0.000 MHz (+0.0783 ueV) | R_Eev   +18.936 +- 0.001 | dryf EJa okno 4->10 +0.003 MHz | cykle 175 | st None | ident True T
+  n 3 L 2.5 H  : R_a   +18.801 +- 0.035 MHz (+0.0778 ueV) | R_Eev    -0.715 +- 0.041 | dryf EJa okno 4->10 -0.181 MHz | cykle 175 | st None | ident True T
+  n 3 L 2.5 H/2: R_a   +18.911 +- 0.004 MHz (+0.0782 ueV) | R_Eev    -0.568 +- 0.001 | dryf EJa okno 4->10 +0.015 MHz | cykle 175 | st None | ident True T
+  n 3 L 2.0 H  : R_a   +18.981 +- 0.012 MHz (+0.0785 ueV) | R_Eev   +39.544 +- 2.459 | dryf EJa okno 4->10 -0.001 MHz | cykle 175 | st None | ident True T
+  n 3 L 2.0 H/2: R_a   +18.986 +- 0.027 MHz (+0.0785 ueV) | R_Eev   +12.967 +- 7.542 | dryf EJa okno 4->10 -0.023 MHz | cykle 175 | st None | ident True T
+  n 3 L 1.5 H  : R_a   +18.830 +- 0.008 MHz (+0.0779 ueV) | R_Eev   +33.746 +- 0.971 | dryf EJa okno 4->10 +0.025 MHz | cykle 175 | st None | ident True T
+  n 3 L 1.5 H/2: R_a   +18.826 +- 0.005 MHz (+0.0779 ueV) | R_Eev   +43.578 +- 0.316 | dryf EJa okno 4->10 +0.002 MHz | cykle 175 | st None | ident True T
+  n 2 L 2.0 H  : R_a   +17.347 +- 0.102 MHz (+0.0717 ueV) | R_Eev   +17.343 +- 0.102 | dryf EJa okno 4->10 -0.260 MHz | cykle 595 | st None | ident True T
+  n 2 L 2.0 H/2: R_a   +17.239 +- 0.018 MHz (+0.0713 ueV) | R_Eev   +17.235 +- 0.018 | dryf EJa okno 4->10 +0.131 MHz | cykle 595 | st None | ident True T
+  n 2 L 1.5 H  : R_a   +18.826 +- 0.008 MHz (+0.0779 ueV) | R_Eev   +23.560 +- 7.381 | dryf EJa okno 4->10 -0.030 MHz | cykle 595 | st None | ident True T
+  n 2 L 1.5 H/2: R_a   +18.825 +- 0.016 MHz (+0.0779 ueV) | R_Eev    +5.546 +- 0.633 | dryf EJa okno 4->10 +0.031 MHz | cykle 595 | st None | ident True T
+  n 2 L 1.0 H  : R_a   +18.839 +- 0.025 MHz (+0.0779 ueV) | R_Eev   +20.091 +- 0.489 | dryf EJa okno 4->10 +0.177 MHz | cykle 596 | st None | ident True T
+  n 2 L 1.0 H/2: R_a   +18.791 +- 0.016 MHz (+0.0777 ueV) | R_Eev   +20.991 +- 4.945 | dryf EJa okno 4->10 -0.090 MHz | cykle 596 | st None | ident True T
+H1080h: TAK
+=== H1080k (GLOWNA K): |R_a(H) - R_a(H/2)| <= max(2, 3 sigma) ===
+  n 3 L 3.0: EJa   -0.000 +- 0.001 MHz T | (Eev   -0.001 +- 0.001)
+  n 3 L 2.5: EJa   -0.110 +- 0.035 MHz T | (Eev   -0.146 +- 0.041)
+  n 3 L 2.0: EJa   -0.005 +- 0.030 MHz T | (Eev  +26.577 +- 7.933)
+  n 3 L 1.5: EJa   +0.005 +- 0.009 MHz T | (Eev   -9.832 +- 1.021)
+  n 2 L 2.0: EJa   +0.109 +- 0.104 MHz T | (Eev   +0.109 +- 0.104)
+  n 2 L 1.5: EJa   +0.001 +- 0.018 MHz T | (Eev  +18.014 +- 7.408)
+  n 2 L 1.0: EJa   +0.048 +- 0.030 MHz T | (Eev   -0.900 +- 4.969)
+H1080k: TAK
+=== H1080p (GLOWNA P): pasmo R_a(H/2) <= 5 MHz ===
+  n3 L3.0 +18.92 | n3 L2.5 +18.91 | n3 L2.0 +18.99 | n3 L1.5 +18.83 | n2 L2.0 +17.24 | n2 L1.5 +18.83 | n2 L1.0 +18.79 | pasmo 1.747 MHz
+H1080p: TAK
+=== H1080w: mediana sR_a / sR_Eev (H/2, 5 eliptycznych) <= 1/3 ===
+  ilorazy 3.770 0.004 0.017 0.025 0.003 | mediana 0.017
+H1080w: TAK
+=== RAPORT ===
+  mu/C^4 = 18.658 MHz
+  H   n 3: R_a +18.923 / +18.801 / +18.981 / +18.830 | pasmo 0.180 MHz
+  H   n 2: R_a +17.347 / +18.826 / +18.839 | pasmo 1.492 MHz
+  H/2 n 3: R_a +18.924 / +18.911 / +18.986 / +18.826 | pasmo 0.161 MHz
+  H/2 n 2: R_a +17.239 / +18.825 / +18.791 | pasmo 1.586 MHz
+=== WERDYKTY ===
+H1080h: TAK
+H1080k: TAK
+H1080p: TAK
+H1080w: TAK

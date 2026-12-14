@@ -1,0 +1,8 @@
+Audit 1080 -- poziom ze sredniej czasowej E_J po cyklu (EJa) w czystej dynamice MODE 1 bez pola, 7 orbit (n 2, n 3), kanal Z, H 0,005 i 0,0025.
+prereg1080.txt    prereg 2026-12-14 14:32:20 CET + UZUPELNIENIE 1 (15:08:47 CET)
+local1080.cpp     ../section-1065/local1065.cpp + EAVG (tylko druk; EAVG 0 -> wyjscie identyczne z local1065)
+runs/jobs1080.py  7 linii z ../section-1076/runs/jobs1076.py + EAVG=1 (A_*: H 0,005; B_*: H=0.0025);  runs/all.sh (kompiluje local1080.cpp)
+runs/runs1080.tar.xz  wyjscia 14 biegow;  out/all1080.log  log
+ana1080.py        python3 ana1080.py > out/ana1080.txt (po rozpakowaniu archiwum do out/; porownanie z ../section-1076 i ../section-1078 runs*.tar.xz)
+posthoc1080.py    python3 posthoc1080.py > out/posthoc1080.txt (post hoc, nie preregowane)
+Silnik bez zmian.

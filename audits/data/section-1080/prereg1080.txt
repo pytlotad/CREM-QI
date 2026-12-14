@@ -1,0 +1,63 @@
+PREREG 1080 -- 2026-12-14 14:32:20 CET
+Odczyt poziomu ze sredniej czasowej E_J po cyklu (EJa) w czystej dynamice MODE 1 bez pola (KAPPA 0, KAPR 0), 7 orbit n 2 i n 3, kanal Z,
+krok H 0,005 i H/2 0,0025.  Program offline local1080.cpp = local1065.cpp + przelacznik EAVG (tylko druk).  Silnik bez zmian.
+
+JUZ PRZED PREREGIEM
+- 1076-1079: reszta R = D - R_ref orbit eliptycznych 10-40 MHz, zalezna od ksztaltu i od kroku H (1078: n 3 L 2 -26,6, L 3/2 +9,8 MHz po H/2);
+  orbity kolowe ~ mu/C^4 = 18,66 MHz.  1079: E_J (EFIX 1: energy(s)) w kazdym cyklu zmienia sie o 110-13 000 MHz (sEj, zakres zerowany
+  w kazdym zdarzeniu cyklu), kolowe <= 0,3 MHz; odczyt jednopunktowy (Eev w perycentrum) wrazliwy na ulamek tej zmiennosci.
+- local1080.cpp: EAVG 1 (wymaga DIAG 1) dopisuje na koncu wiersza cyklu kolumne EJa = (1/T_c) calka E_J dt po cyklu (trapez na koncach
+  krokow, podzial w zdarzeniu jak Aacc).  Sprawdzone przed preregiem na F_n3_L3 (linia 1076, TEND 1500, H 0,005, 7 cykli):
+  EAVG 0 -> wyjscie bajtowo identyczne z local1065; EAVG 1 -> identyczne poza naglowkiem i ostatnia kolumna; EJa - EJ w ostatnich
+  4 cyklach +7,6e-10 / +2,0e-10 / -4,2e-10 / +3,9e-9 Ha, EJa miedzy cyklami ~ 3e-11 Ha.
+- Zastrzezenie: srednia po cyklu niezachowanej E_J rowna sie energii zachowanej tylko, gdy czesc oscylujaca ma srednia zero; nie jest
+  to zagwarantowane.  Test rozstrzyga zbieznosc w H i podloge, nie tozsamosc EJa z energia zachowana.
+
+ZMIANA
+- Tylko odczyt: dynamika identyczna z 1076 (H) i 1078 (H/2).  Poziom R_a jak levf z ../section-1076/ana1076.py (okna 4..10 z 10,
+  30-100 %, R_ref przy J, L okna, blad std/sqrt 7), z EJa w miejsce EJ (Eev).
+
+BIEGI
+- 14 biegow: 7 linii z ../section-1076/runs/jobs1076.py (TEND 3e4) + EAVG=1, nazwy A_n{n}_L{2L} (H 0,005) i B_n{n}_L{2L} (H=0.0025).
+  xargs -P 3, ulimit -v 2500000 na proces, scratchpad.
+
+PYTANIA
+- H1080h (porzadkowa): 14 biegow bez STOP, >= 100 cykli; wszystkie wiersze poza kolumna EJa (i naglowkiem # 1080 / # k t) identyczne
+  tekstowo z archiwami runs1076 (A) i runs1078 (B).
+- H1080k (GLOWNA K, zbieznosc w H): dla kazdej z 7 orbit |R_a(H) - R_a(H/2)| <= max(2 MHz, 3 sigma).
+- H1080p (GLOWNA P, podloga): pasmo (max - min) R_a(H/2) po 7 orbitach <= 5 MHz.
+- H1080w: mediana sR_a / sR_Eev (H/2, 5 orbit eliptycznych) <= 1/3.
+- Raport (bez reguly): R_a wobec R_Eev (1076 / 1078) i wobec mu/C^4; R_a per n; dryf EJa okno 4 -> okno 10 w MHz.
+
+DECYZJA
+- K TAK i P TAK: podloga byla odczytem; nastepnie ponowny odczyt testu 3D (1069-1071) z EAVG (nowe biegi z polem).
+- K TAK i P NIE: odczyt zbiezny, reszta zalezna od ksztaltu jest wlasnoscia dynamiki (nie odczytu); nastepnie jej rozklad na czlony
+  (LL / XRET / SAVG jak 1077) z EJa albo energia zachowana z polem.
+- K NIE: srednia po cyklu tez nie zbiega; problem w J lub w samej dynamice przy kroku H; nastepnie H/4 na dwoch orbitach.
+
+RAPORT
+- out/ana1080.txt; MHz, ueV; kanal Z (bez spinu: F=0 / F=1 nie dotyczy, linie bez pola).
+
+LIMITS
+- Czysta dynamika bez pola; TEND 3e4; dwa kroki H; jedna metoda sredniej (trapez).
+
+UJAWNIENIE
+- Kod local1080 i krotki bieg kontrolny (wyzej) przed preregiem; wynikow 14 biegow nie znam.
+
+UZUPELNIENIE 1 -- 2026-12-14 15:08:47 CET
+CZASY: build 14:33:11, 14 biegow 14:33-15:08 (xargs -P 3), ALLDONE 15:08:17; pliki .err puste.
+ODSTEPSTWA: brak.
+WERDYKTY (out/ana1080.txt):
+- H1080h TAK: 14 biegow bez STOP, 175 (n 3) / 595-596 (n 2) cykli; wszystkie wiersze poza EJa identyczne z runs1076 / runs1078.
+- H1080k TAK (glowna): |R_a(H) - R_a(H/2)| <= 0,110 MHz na wszystkich 7 orbitach (Eev: do 26,6 MHz).
+- H1080p TAK (glowna): R_a(H/2) = +18,92 / +18,91 / +18,99 / +18,83 (n 3, L 3 / 5/2 / 2 / 3/2), +17,24 / +18,83 / +18,79 (n 2, L 2 / 3/2 / 1)
+  MHz; pasmo 1,747 MHz (bez n 2 kolowej 0,195 MHz).
+- H1080w TAK: mediana sR_a / sR_Eev 0,017 (n 3 L 5/2: 3,77, tam oba < 0,005 MHz).
+RAPORT: dryf EJa okno 4 -> 10 |.| <= 0,26 MHz; mu/C^4 = 18,658 MHz.
+POST HOC (posthoc1080.py, out/posthoc1080.txt, nie preregowane):
+- 6 orbit poza kolowa n 2: R_a = +18,877 +- 0,075 MHz = 1,012 mu/C^4 (0,0781 ueV), niezaleznie od n i od ksztaltu (rmax/rmin 1-14).
+- Kolowa n 2 (L 2): +17,239 MHz = 0,924 mu/C^4; jedyna odstajaca (eliptyczne n 2 o 1,59 / 1,55 MHz wyzej).  Przyczyna nieznana.
+- Roznice poziomow w obrebie n 3: -0,013 / +0,062 / -0,098 MHz (struktura subtelna czystej dynamiki zgodna z Sommerfeldem + odrzut
+  do 0,1 MHz); n 2: +1,59 / +1,55 MHz (przez kolowa).
+- Wniosek: podloga 10-40 MHz z 1076-1079 byla w calosci odczytem jednopunktowym; stala ~ mu/C^4 wspolna dla poziomow znosi sie w liniach.
+DECYZJA: K TAK i P TAK wg preregu -> nastepnie ponowny odczyt testu 3D (1069-1071) z EAVG (biegi z polem); osobno kolowa n 2.

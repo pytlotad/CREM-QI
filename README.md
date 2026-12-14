@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Średnia energia po okrążeniu usuwa „podłogę” (audyt 1080)
+
+Dopisaliśmy do prototypu kolumnę, która nic nie zmienia w ruchu, tylko podaje średnią energię cząstek po każdym okrążeniu.
+Te same siedem orbit bez pól prowadzących przeliczyliśmy przy dwóch krokach czasowych. Z nowym odczytem poziom każdej orbity
+zmienia się przy połowie kroku najwyżej o 0,11 MHz (stary odczyt: do 27 MHz). Wszystkie orbity — kołowe i silnie wydłużone,
+przy n = 2 i n = 3 — dają to samo przesunięcie względem klasycznego wzoru Sommerfelda z odrzutem protonu: +18,9 MHz
+(ok. 0,08 µeV), czyli niemal dokładnie μc²α⁴. Takie wspólne przesunięcie znika w liniach widmowych, bo te są różnicami
+poziomów. Różnice poziomów przy n = 3 zgadzają się z Sommerfeldem do 0,1 MHz. Odstaje tylko kołowa orbita n = 2 (o 1,6 MHz),
+czego jeszcze nie rozumiemy. Wniosek: nieregularne odchylenia 10–40 MHz z ostatnich audytów pochodziły wyłącznie ze sposobu
+odczytu energii, nie z fizyki modelu. Następny krok: tym odczytem ponownie zmierzyć rozszczepienie poziomów n = 3 z polami
+prowadzącymi.
+
 #### Energię mierzymy w złym miejscu orbity (audyt 1079)
 
 Przeanalizowaliśmy zapisane przebiegi bez pól prowadzących. Poprawka na powolny dryf energii niczego nie zmienia. Kluczowe okazało

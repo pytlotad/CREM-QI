@@ -15431,6 +15431,7 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1076b. RAPORT.  n 2: +17,34 / +23,56 / +20,09 MHz; bez pola minus z blokada od -9,5 do +18,6 MHz.
 1076c. POST HOC.  Kolowe bez pola ~ mu/C^4 = 18,66 MHz (stala); reszta czystej dynamiki zalezna od orbity 10 - 40 MHz.
 1076d. DECYZJA.  Zrodlo reszty z blokada takze w sprzezeniu z psi; rozdzielczosc poziomu przy n 3 kilka % rozszczepienia 3D; dalej
+  rozbior czystej dynamiki MODE 1 (LL, retardacja).
 1077. Rozbior czystej dynamiki MODE 1 bez pola: warianty LL 0 / XRET 0 / SAVG 0, 7 orbit (n 2, n 3), kanal Z; local1065 bez zmian, 21 biegow
   (data audits/data/section-1077/).
 1077a. WYNIK.  Wg preregu h TAK (glowna), v NIE (glowna: pasmo n 3 35,0 / 41,2 / 19,4 MHz wobec 40,3), c TAK (kolowe ~ mu/C^4).
@@ -15450,4 +15451,11 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1079b. RAPORT.  sEj: kolowe <= 0,3 MHz, eliptyczne 110,9 / 356,2 / 1 754,6 (n 3), 1 097,8 / 13 009,8 MHz (n 2).  (Skrypt raz padl: pinv.)
 1079c. POST HOC.  E_J nie jest stala wzdluz orbity; odczyt w perycentrum czuly na procent zmiennosci -- podloga 10 - 40 MHz.
 1079d. DECYZJA.  Dalej srednia E_J po cyklu i zbieznosc w H na 7 orbitach bez pola.
-  rozbior czystej dynamiki MODE 1 (LL, retardacja).
+1080. Srednia czasowa E_J po cyklu (EJa) jako odczyt poziomu w czystej dynamice MODE 1, 7 orbit n 2 / n 3, kanal Z, H 0,005 i 0,0025;
+  local1080 = local1065 + EAVG (tylko druk), 14 biegow (data audits/data/section-1080/).
+1080a. WYNIK.  Wg preregu h TAK (wiersze identyczne z 1076 / 1078), k TAK (glowna: |R(H) - R(H/2)| <= 0,11 MHz), p TAK (glowna: pasmo
+  1,75 MHz), w TAK (rozrzut okien x 0,017).
+1080b. RAPORT.  R(H/2) n 3: +18,92 / +18,91 / +18,99 / +18,83; n 2: +17,24 / +18,83 / +18,79 MHz; mu/C^4 = 18,66 MHz.
+1080c. POST HOC.  6 orbit: +18,877 +- 0,075 MHz = 1,012 mu/C^4 niezaleznie od n i ksztaltu; kolowa n 2 +17,24 (nieznane).  Podloga
+  10 - 40 MHz byla odczytem w perycentrum.  sEj w 1079 to zakres w cyklu, nie od startu (sprostowanie opisu).
+1080d. DECYZJA.  Ponowny odczyt testu 3D (1069 - 1071) z EAVG w biegach z polem; osobno kolowa n 2.

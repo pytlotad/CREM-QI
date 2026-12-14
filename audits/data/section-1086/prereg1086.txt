@@ -1,0 +1,36 @@
+PREREG 1086 -- 2026-12-14 21:54:11 CET
+ORBITY ELIPTYCZNE (I KOLOWE) CZYSTEJ DYNAMIKI Z ODCZYTEM EJs (gamma - 1 BEZ KASOWANIA CYFR): 7 orbit 1080 (n 2, n 3), H i H/2, kanal Z.
+(OFFLINE, ../section-1085/local1085.cpp bez zmian, EAVG 1, CMD 1; silnik nietkniety.)  Polecenie autora: "Zrobmy 2" (kandydat 2 z 1085).
+
+JUZ PRZED PREREGIEM
+- 1080 (EJa): R(H/2) n 3 +18,92 / +18,91 / +18,99 / +18,83 (L 3 / 5/2 / 2 / 3/2), n 2 +17,24 / +18,83 / +18,79 (L 2 / 3/2 / 1) MHz;
+  zbieznosc w H do 0,11 MHz.
+- 1085: z EJs orbity kolowe n 2 i n 3 (20 punktow J) R_s = -0,03 / 0,00 MHz (pasmo <= 0,12); pila i stala ~ mu/C^4 = zaokraglenie
+  (gamma - 1) M C^2 protonu.  Orbit eliptycznych z EJs nie mierzono; oczekiwanie: R_s ~ 0 (zaokraglenie usrednione do ~ +18,9).
+- Szacunek 3D (1085): jesli eliptyczna n 3 L 2 ma R_s ~ 0, Delta 3D ~ 1 080 MHz (~ 0,999 Diraca).
+ZMIANA  Brak w kodzie.  14 linii runs/jobs1080.py (A_*: H 0,005; B_*: H 0,0025; te same nazwy) + CMD=1, program local1085.
+ODCZYT  levc (okna 30 - 100 %, R_ref przy J, L okna) z EJs (R_s) i EJa (R_a, kontrola).
+PYTANIA (kanal Z)
+ H1086h (porzadkowa)  14 biegow bez STOP; wiersze poza 6 kolumnami CMD identyczne z runs1080.
+ H1086e (GLOWNA E)  Wszystkie 7 orbit: |R_s(H/2)| <= 1 MHz.
+ H1086k  |R_s(H) - R_s(H/2)| <= max(2 MHz, 3 sigma) na kazdej orbicie.
+ Raport: R_s - R_a per orbita i krok; R_s n 3 L 2 (3D3/2) i n 3 L 3 (3D5/2) -> szacunek Delta 3D.
+DECYZJA
+  e TAK: zaokraglenie usrednia sie do tej samej stalej -- wszystkie R z 1076 - 1084 przesuniete o ~ -18,9 MHz; nastepnie test 3D z EJs.
+  e NIE: zaokraglenie eliptycznych nie jest stala -- raport per orbita decyduje (test 3D wymaga korekty ksztaltu).
+RAPORT  out/ana1086.txt; MHz i ueV.
+LIMITS  Kanal Z bez pola; TEND 3e4.
+UJAWNIENIE  Wynikow nie znam.  ana1086.py pisany po preregu.
+
+UZUPELNIENIE 1 -- 2026-12-14 22:28:02 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 21:54:38, 14 biegow do 22:27:39 (0 FAIL, puste *.err); ana1086.py napisany po starcie, przed wynikami (kompilacja skladni).
+ODSTEPSTWA.  all.sh uruchomiony z powloki w tle (&) zamiast przez zadanie w tle; dodatkowy proces czekal na ALLDONE.  Bez wplywu na biegi.
+WERDYKTY (out/ana1086.txt).
+ H1086h TAK: 14/14 bez STOP, wiersze poza CMD identyczne z runs1080.
+ H1086e (GLOWNA E) TAK: R_s(H/2) n 3 -0,028 / +0,087 / +0,007 / -0,008 (L 3 / 5/2 / 2 / 3/2), n 2 -0,114 / +0,010 / -0,032 (L 2 / 3/2 / 1) MHz.
+ H1086k TAK: |R_s(H) - R_s(H/2)| <= 0,111 MHz.
+RAPORT.  R_s - R_a od -17,35 (kolowa n 2) do -18,98 MHz -- odchylenia 1080 od zera to w calosci zaokraglenie; kolowa n 2 "odstajaca"
+  (+17,24) tez.  Szacunek Delta 3D z EJs: 1 063,843 + (-2,547) - (-18,980) = 1 080,276 MHz (/ Dirac 0,99949).
+POST HOC.  Brak.
+DECYZJA (wg preregu, e TAK).  Zaokraglenie usrednia sie do stalej ~ -18,9 MHz (kolowe zalezne od J -- 1085); czysta dynamika MODE 1
+  = Sommerfeld + odrzut do 0,12 MHz na 7 orbitach n 2 / n 3; nastepnie test 3D (1069 / 1081) z EJs.

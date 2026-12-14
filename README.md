@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Mechanika modelu zgadza się z Sommerfeldem co do 0,1 MHz (audyt 1086)
+
+Przeliczyliśmy z poprawionym odczytem energii także orbity wydłużone — siedem orbit przy n = 2 i n = 3, od kołowych po bardzo
+wydłużone, każdą przy dwóch krokach czasowych. Wszystkie zgadzają się z relatywistycznym wzorem Sommerfelda (z odrzutem protonu)
+do 0,12 MHz, czyli ok. 0,0005 µeV, i nie zmieniają się przy zmniejszeniu kroku. Odchylenia rzędu 17–19 MHz, które widzieliśmy
+wcześniej, były w całości tym samym błędem zaokrąglenia. Z tych liczb szacujemy, że test rozszczepienia 3D z poprawionym odczytem
+da ok. 1 080,3 MHz wobec 1 080,8 MHz przewidywania Diraca — następny krok to sprawdzić to pełnymi przebiegami.
+
 #### Piła była błędem zaokrąglenia (audyt 1085)
 
 Podejrzewaliśmy ruch środka masy, ale on okazał się pomijalny (miliardowe części). Prawdziwą przyczynę zdradziło nachylenie piły:

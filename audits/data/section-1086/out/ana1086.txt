@@ -1,0 +1,34 @@
+=== per orbita ===
+  n 3 L 3.0 H  : R_s   -0.029 +- 0.001 MHz (-0.00012 ueV) | R_a  +18.923 | R_s - R_a  -18.952 | cykle 175 | ident True | st None T
+  n 3 L 3.0 H/2: R_s   -0.028 +- 0.000 MHz (-0.00012 ueV) | R_a  +18.924 | R_s - R_a  -18.952 | cykle 175 | ident True | st None T
+  n 3 L 2.5 H  : R_s   -0.024 +- 0.036 MHz (-0.00010 ueV) | R_a  +18.801 | R_s - R_a  -18.825 | cykle 175 | ident True | st None T
+  n 3 L 2.5 H/2: R_s   +0.087 +- 0.002 MHz (+0.00036 ueV) | R_a  +18.911 | R_s - R_a  -18.824 | cykle 175 | ident True | st None T
+  n 3 L 2.0 H  : R_s   +0.001 +- 0.011 MHz (+0.00000 ueV) | R_a  +18.981 | R_s - R_a  -18.980 | cykle 175 | ident True | st None T
+  n 3 L 2.0 H/2: R_s   +0.007 +- 0.028 MHz (+0.00003 ueV) | R_a  +18.986 | R_s - R_a  -18.979 | cykle 175 | ident True | st None T
+  n 3 L 1.5 H  : R_s   -0.007 +- 0.008 MHz (-0.00003 ueV) | R_a  +18.830 | R_s - R_a  -18.837 | cykle 175 | ident True | st None T
+  n 3 L 1.5 H/2: R_s   -0.008 +- 0.005 MHz (-0.00003 ueV) | R_a  +18.826 | R_s - R_a  -18.834 | cykle 175 | ident True | st None T
+  n 2 L 2.0 H  : R_s   -0.006 +- 0.102 MHz (-0.00002 ueV) | R_a  +17.347 | R_s - R_a  -17.353 | cykle 595 | ident True | st None T
+  n 2 L 2.0 H/2: R_s   -0.114 +- 0.018 MHz (-0.00047 ueV) | R_a  +17.239 | R_s - R_a  -17.352 | cykle 595 | ident True | st None T
+  n 2 L 1.5 H  : R_s   +0.009 +- 0.005 MHz (+0.00004 ueV) | R_a  +18.826 | R_s - R_a  -18.817 | cykle 595 | ident True | st None T
+  n 2 L 1.5 H/2: R_s   +0.010 +- 0.017 MHz (+0.00004 ueV) | R_a  +18.825 | R_s - R_a  -18.815 | cykle 595 | ident True | st None T
+  n 2 L 1.0 H  : R_s   -0.053 +- 0.015 MHz (-0.00022 ueV) | R_a  +18.839 | R_s - R_a  -18.892 | cykle 596 | ident True | st None T
+  n 2 L 1.0 H/2: R_s   -0.032 +- 0.012 MHz (-0.00013 ueV) | R_a  +18.791 | R_s - R_a  -18.823 | cykle 596 | ident True | st None T
+H1086h: TAK
+=== H1086e (GLOWNA E): |R_s(H/2)| <= 1 MHz ===
+H1086e: TAK
+=== H1086k: |R_s(H) - R_s(H/2)| <= max(2, 3 sigma) ===
+  n 3 L 3.0: -0.001 +- 0.001 MHz T
+  n 3 L 2.5: -0.111 +- 0.036 MHz T
+  n 3 L 2.0: -0.006 +- 0.030 MHz T
+  n 3 L 1.5: +0.002 +- 0.010 MHz T
+  n 2 L 2.0: +0.108 +- 0.104 MHz T
+  n 2 L 1.5: -0.001 +- 0.017 MHz T
+  n 2 L 1.0: -0.021 +- 0.019 MHz T
+H1086k: TAK
+=== RAPORT: szacunek Delta 3D (1081: Delta EJa 1 063,843 MHz; kolowa R_a +2,66, eliptyczna R_a +18,86 z polem) ===
+  bez pola (H): R_s - R_a kolowa L 3 -18.952, eliptyczna L 2 -18.980 MHz; kolowa przy blokadzie (1085 Pc) R_s - R_a -2,547
+  szacunek Delta_EJs ~ 1 063,843 + (-2,547) - (-18.980) = 1080.276 MHz (Dirac 1 080,832; 0.99949)
+=== WERDYKTY ===
+H1086h: TAK
+H1086e: TAK
+H1086k: TAK

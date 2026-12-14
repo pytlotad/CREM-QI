@@ -1,0 +1,42 @@
+PREREG 1073 -- 2026-12-14 08:35:39 CET
+KONTROLA BEZ SPINU: RESZTA POZIOMU R = D - R_ref ORBITY n 3, L 3/2 (e 0,866) W KANALE Z; CZY WZROST Z e Z 1072 TO WLASNOSC KSZTALTU.
+(OFFLINE, PROGRAM ../section-1065/local1065.cpp BEZ ZMIAN, SPHI NIEUSTAWIONE; SILNIK NIETKNIETY).  Polecenie autora: "Zgodnie z
+rekomendacja" (po 1072 kandydat 1 z 1071: kontrola bez spinu).
+
+JUZ PRZED PREREGIEM
+- 1072 (okna 30 - 100 %, k -> 0 liniowo wazone): n 3 -- kolowa L 3 (SPHI) +2,490 +- 0,011, L 5/2 Z (e 0,553) +8,736 +- 1,852, L 2 (SPHI,
+  e 0,745) +23,995 +- 2,755 MHz; R = a + b e^2: a +2,49, b +31,39 MHz.  Przy n 2 brak wspolnej funkcji e; spin bez SPHI dodaje +27 ... +37 MHz.
+- W kanale Z (bez spinu) L jest polcalkowite (J_r = n_r + 1/2): przy n 3 dostepne L 5/2, 3/2, 1/2 (1/2 = stan S, R_ref bez Darwina -- pomijam).
+- Prognoza z dopasowania 1072 dla e 0,8660254: R = 2,49 + 31,39 x 0,75 = +26,03 MHz.
+RACHUNEK / ZMIANA  Brak zmian w kodzie.  ana1073.py = lev / ser z ../section-1072/ana1072.py.
+BIEGI (local1065, SPHI nieustawione = local1058 dla tych przelacznikow; xargs -P 3, ulimit -v 2500000, LC_ALL=C).  Linie 1059 Z_P_Q_H_Z
+  z E0 = 0.8660254038 (L 3/2), TEND 360000, nazwy n3_L3: k 0,5 / 1 / 2 (3).
+PYTANIA (kanal Z; F0 / F1 nie dotyczy -- bez spinu)
+ H1073h (GLOWNA H)  3 biegi: 0 STOP, |L_k/L - 1| <= 1e-2, |dr| < 1e-6; |dL0| (k -> 0) <= 3e-4.  Przewidywanie: TAK.
+ H1073f (GLOWNA F)  |R(L 3/2) - 26,03| <= max(3 sigma_R, 5 MHz): reszta bez spinu lezy na krzywej a + b e^2 z 1072 (wzrost z e jest
+        wlasnoscia ksztaltu orbity, nie SPHI).  Przewidywanie: niepewne.
+ H1073m  R(L 3/2) - R(L 5/2, 1072) > 2 sigma (wzrost z e w samym kanale Z).  Przewidywanie: TAK.
+DECYZJA
+  h, f TAK -> reszta poziomu przy n 3 to funkcja ksztaltu orbity niezalezna od spinu; deficyt 3D pochodzi z poziomu orbity (zegar psi / MODE 1),
+  nie z reguly SPHI; dalej szukac zrodla reszty w dynamice orbity eliptycznej (np. zaleznosc od W, DX -- rozdzielczosc pola).
+  h TAK, f NIE, m TAK -> wzrost z e jest, ale SPHI zmienia jego wielkosc; raport.  m NIE -> wzrost z e w 1072 pochodzi z SPHI.
+  h NIE -> biegi niewazne dla f / m.
+RAPORT  R +- blad (MHz, ueV), per k, cykle, dr, dL; R w funkcji e przy n 3 w kanale Z (L 5/2, 3/2) obok SPHI.
+LIMITS  Jedno q, MODE 1, plaszczyzna; TEND 3,6e5 (1059 Z: 1,2e5); prognoza z dopasowania do trzech punktow.
+UJAWNIENIE  runs/jobs1073.py, runs/all.sh, ana1073.py pisane po tym preregu.
+
+UZUPELNIENIE 1 (2026-12-14 09:37:56 CET, po biegach; reguly wyzej bez zmian).
+CZASY.  runs/jobs1073.py, runs/all.sh po preregu; build 08:36:20, biegi 08:36 - 09:37:17 (3, 0 FAIL, puste *.err, 0 OOM w journalctl -k
+  od 08:30); ana1073.py napisany po starcie, przed wynikami.  Biegi w runs/runs1073.tar.xz.
+ODSTEPSTWA.  Brak.
+WERDYKTY (kanal Z, bez spinu).
+ H1073h (GLOWNA H) TAK: 3/3, 0 STOP, 2 120 cykli; |dr| <= 3,8e-8; Lk 1,50046 / 1,50028 / 1,49990; dL0 +4,1e-5; J_r 1,4992 - 1,4998; J - 3 -3,1e-4.
+ H1073f (GLOWNA F) TAK: R(L 3/2, e 0,866) +23,247 +- 1,063 MHz = +0,0961 ueV wobec prognozy +26,03 (roznica -2,78, prog 5,0).
+ H1073m TAK: R(L 3/2) - R(L 5/2) +14,511 MHz (+6,8 sigma).
+RAPORT.  n 3, R(e): kolowa (SPHI) +2,490, L 5/2 Z +8,736, L 2 (SPHI) +23,995, L 3/2 Z +23,247 MHz; wobec 2,49 + 31,39 e^2 reszty 0 / -3,3 /
+  +4,1 / -2,8 MHz.
+POST HOC (nie reguly).  Sam kanal Z (2 punkty): R = -1,24 + 32,65 e^2 MHz -- nachylenie jak z SPHI (31,4); przy e 0,745 daje +16,9 MHz
+  wobec SPHI L 2 +24,0 +- 2,8 (roznica +7,1 MHz, 2,4 sigma): SPHI moze dokladac kilka MHz, ale dominujacy wzrost z e jest w orbicie bez spinu.
+DECYZJA (wg preregu).  h, f TAK -> reszta poziomu przy n 3 to funkcja ksztaltu orbity niezalezna od spinu (~ +31 MHz e^2); deficyt 3D
+  (1069 - 1071) pochodzi z poziomu orbity eliptycznej (zegar psi / MODE 1), nie z reguly SPHI.  Dalej: zrodlo reszty w dynamice orbity
+  eliptycznej, np. rozdzielczosc pola (W, DX) albo wielkosc proporcjonalna do e^2 w zegarze psi.

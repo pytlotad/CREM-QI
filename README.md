@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Odchylenie energii rośnie z wydłużeniem orbity także bez spinu (audyt 1073)
+
+Sprawdziliśmy, czy wzrost odchylenia energii z wydłużeniem orbity przy n = 3 nie jest skutkiem nowej reguły spinu. Policzyliśmy
+mocno wydłużoną orbitę zupełnie bez spinu. Przewidywanie z poprzedniej mapy, zapisane z góry, dawało 26,0 MHz; wyszło
+23,2 ± 1,1 MHz — zgodnie. Odchylenie rośnie więc z wydłużeniem orbity (mniej więcej jak kwadrat mimośrodu) niezależnie od spinu.
+Niedobór w rozszczepieniu 3D bierze się zatem z tego, jak model liczy energię wydłużonych orbit, a nie z reguły spinu. Reguła spinu
+może dokładać najwyżej kilka MHz. Kod bez zmian.
+
 #### Skąd niedobór: energia orbity zależy od jej kształtu (audyt 1072)
 
 Zebraliśmy z wcześniejszych symulacji wodoru wszystkie przebiegi zrobione w tych samych ustawieniach i dla każdej orbity

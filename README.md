@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd niedobór: energia orbity zależy od jej kształtu (audyt 1072)
+
+Zebraliśmy z wcześniejszych symulacji wodoru wszystkie przebiegi zrobione w tych samych ustawieniach i dla każdej orbity
+policzyliśmy, o ile jej energia odbiega od klasycznego przewidywania relatywistycznego (Sommerfelda) przy tym samym stanie. Przy
+n = 3 odchylenie wyraźnie rośnie z wydłużeniem orbity: od 2,5 MHz dla orbity kołowej do 24 MHz dla najbardziej wydłużonej. Stąd
+niedobór w rozszczepieniu 3D. Przy n = 2 takiej prostej zależności nie ma: orbita kołowa i jedna z wydłużonych mają przypadkiem
+prawie to samo odchylenie (ok. 18 MHz), i dlatego wcześniejszy test dla n = 2 wypadł tak dobrze. Odchylenie nie zmienia się też
+z n tak, jak skala poziomów. Mapa miesza jednak orbity liczone z różnymi ustawieniami spinu, a spin bez nowej reguły sam dodaje
+27–37 MHz. Czysta mapa wymaga przebiegów bez spinu. Bez nowych symulacji; kod bez zmian.
+
 #### Niedobór w stanach 3D jest jednak prawdziwy (audyt 1071)
 
 Chcieliśmy rozstrzygnąć poprzednią wskazówkę długim przebiegiem przy najsłabszych polach prowadzących. Wszystkie trzy długie

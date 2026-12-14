@@ -1,0 +1,50 @@
+PREREG 1072 -- 2026-12-14 08:33:12 CET
+MAPA RESZTY POZIOMU R = D - R_ref (Sommerfeld przy J biegu) W FUNKCJI MIMOSRODU I n, Z ARCHIWOW; ODCZYT Z OKIEN CZESCI USTALONEJ.
+(BEZ BIEGOW, KOD BEZ ZMIAN).  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 2 z 1071, potem 1).
+
+JUZ PRZED PREREGIEM
+- 1071 POST HOC: poziom orbity eliptycznej skacze miedzy oknami 10 % biegu o +-5 - 10 MHz; odczyt z okien 30 - 100 % z bledem.
+  Widziane liczby (odczyt ana911 z ostatnich 20 % albo z okien): n 2 kolowa L 2 (SPHI) +18,4, L 1 (SPHI, e 0,866) +18,7 MHz;
+  n 3 kolowa L 3 (SPHI) +2,5, L 2 (SPHI, e 0,745) +12 ... +20 MHz.  Pozostale serie ponizej nieogladane w tej mierze.
+- Inwentarz archiwow (skrypt w scratchpadzie): serie bez zdarzen (bez DARW / DSEL / DIRK / HFC / SPS / SOQ), MODE 1, C 137, W 2, DX 0,4,
+  RCLK 1 MAS 1, KAPR -2,001089e-6 (q 10), naglowki 893 / 894 / 895 / 899 / 901 / 918 / 920 / 921 / 922 / 923:
+  n 1 L 1/2 (e 0,866): 943 HN Z / F0 / F1, k 0,5 / 1 / 2;  n 2 L 1/2 (e 0,968): 943 HN Z / F0 / F1, k 2 / 4 / 8;
+  n 2 L 3/2 (e 0,661): 947 B Z / F0 / F1, k 0,5 / 1 / 2;  n 2 L 2 (kolowa) i L 1 (e 0,866): 1065 H3 / H1 F0 / F1 (SPHI), k 0,5 / 1 / 2;
+  n 3 L 5/2 (e 0,553): 1059 Z (bez spinu), k 0,5 / 1 / 2;  n 3 L 3 (kolowa) i L 2 (e 0,745): 1069 H5 / H3 F0 / F1 (SPHI), k 0,5 / 1 / 2.
+RACHUNEK (ana1072.py)  Per bieg: okna 4..10 z 10 (30 - 100 % cykli skonczonych), w oknie R = <EJ> + mu/(2<J>^2) - R_ref(mu, M, C, <J>, L_nom)
+  (R_ref z ana911), poziom = srednia okien, blad = odch. std okien / sqrt 7.  Seria: k -> 0 liniowo, dopasowanie wazone (1 / blad), blad z
+  kowariancji.  MHz przez s2 jak ana1068.  e = sqrt(1 - (L/n)^2).
+PYTANIA (wodor F = 0 i F = 1 osobno; Z bez spinu)
+ H1072e (GLOWNA E)  n 3: R rosnie z e -- R(kolowa) < R(L 5/2 Z) < R(L 2), kazda roznica > 2 sigma (srednie F dla SPHI).  Przewidywanie: TAK.
+ H1072n (GLOWNA N)  n 2 (k 0,5 / 1 / 2): R w L 2, L 3/2 (Z, F0, F1) i L 1 w pasmie 3 MHz (max - min).  Przewidywanie: niepewne.
+ H1072s  Ta sama orbita, kanaly bez zdarzen: |R_F0 - R_Z| i |R_F1 - R_Z| <= 2 MHz przy n 1 L 1/2 i n 2 L 3/2.  Przewidywanie: niepewne.
+ H1072c  Kolowe: R(n 3) / R(n 2) = (2/3)^3 = 0,296 w +-0,05 (skalowanie 1/n^3).  Przewidywanie: NIE (widziane 2,5 / 18,4).
+DECYZJA
+  e TAK, n TAK -> reszta rosnie z e tylko przy n 3: zalezy od n inaczej niz skala poziomu; kontrola bez spinu L 2 przy n 3 (kandydat 1 z 1071)
+  rozstrzygnie udzial SPHI.  e TAK, n NIE -> reszta zalezy od e takze przy n 2, a rownosc L 2 / L 1 przy n 2 byla przypadkiem; szukac wzoru
+  R(e, n) (raport: dopasowanie R = a/n^3 + b e^2/n^3 i R = a + b e^2 per n).  e NIE -> deficyt 3D nie jest gladka funkcja e; raport.
+  s NIE -> spin bez zdarzen zmienia R: kontrola bez spinu konieczna.
+RAPORT  Tabela R +- blad per seria (MHz i ueV) z n, L, e, kanalem; per k R; ncyc, dr, STOP.
+LIMITS  Rozne TEND (6e4 n 1 - 2, 1,2e5 n 3 Z, 3,6e5 n 3 SPHI) i rozne programy (local943 / 947 / 1058 / 1065 -- identyczne dla tych
+  przelacznikow wg kontroli bajtowych audytow); n 2 L 1/2 tylko k 2 / 4 / 8.
+UJAWNIENIE  ana1072.py pisany po tym preregu.
+
+UZUPELNIENIE 1 (2026-12-14 08:34:39 CET, po rachunku; reguly wyzej bez zmian).
+CZASY.  ana1072.py po preregu; jeden przebieg -> out/ana1072.txt.  Bez biegow.
+ODSTEPSTWA.  Brak.  Kontrola bajtowa programow (LIMITS): lancuch 947 K = 923, 1065 K = 947 B (prereg 947 / 1065); 943 nie sprawdzany
+  wprost wobec 947.
+WERDYKTY (wodor; Z bez spinu, F0 / F1).
+ H1072e (GLOWNA E) TAK: n 3 -- kolowa L 3 +2,490 +- 0,011, L 5/2 Z +8,736 +- 1,852, L 2 +23,995 +- 2,755 MHz; roznice +3,4 / +4,6 sigma.
+   R = a + b e^2: a +2,49, b +31,39 MHz (reszty -3,3 / +4,1).
+ H1072n (GLOWNA N) NIE: n 2 -- L 2 kolowa +18,44 / +18,59, L 3/2 Z +4,95, F0 +32,28, F1 +32,42, L 1 +17,71 / +17,16 MHz; pasmo 27,5 MHz.
+ H1072s NIE: F - Z +37,1 / +37,3 MHz (n 1 L 1/2), +27,3 / +27,5 MHz (n 2 L 3/2) -- spin bez SPHI (czlon BMT w psi) daje wklad do D.
+ H1072c NIE: kolowe R(n 3) / R(n 2) = 0,1345 (1/n^3: 0,2963).
+RAPORT.  L 1/2: n 1 +856 MHz, n 2 +166 MHz (R_ref bez Darwina -- stany S nie sa miara ksztaltu).  Wspolny wzor (a + b e^2)/n^3 nie pasuje
+  (reszty do 212 MHz).  F0 i F1 rowne we wszystkich seriach do 0,6 MHz (czesc protonu nie wchodzi do D).
+POST HOC (interpretacja, nie reguly).  Mapa miesza trzy konfiguracje spinu (Z, spin bez SPHI, SPHI), wiec przy n 2 nie daje jednej funkcji
+  e.  Czysta mapa ksztaltu wymaga jednego kanalu: Z (bez spinu) daje tylko polcalkowite L (J_r = n_r + 1/2), czyli n 3: L 5/2 (jest),
+  L 3/2 (e 0,866; brak w tej rodzinie), n 2: L 3/2 (jest).  Przy n 3 wzrost z e jest wyrazny (+31 MHz e^2), a deficyt 3D (1069 - 1071)
+  to roznica reszt L 2 i L 3 (+21,5 MHz w tej mierze).
+DECYZJA (wg preregu).  e TAK, n NIE -> reszta zalezy od e, przy n 2 nie monotonicznie; rownosc L 2 / L 1 przy n 2 (1065) byla przypadkiem.
+  Wzor R(e, n) nieznaleziony (a + b e^2 per n pasuje tylko przy n 3).  Dalej: kontrola bez spinu (kandydat 1 z 1071) w czystym kanale Z:
+  n 3 L 3/2 (e 0,866) k 0,5 / 1 / 2 -- z L 5/2 i ewentualnie L 1/2 daje R_Z(e) przy n 3 bez SPHI.

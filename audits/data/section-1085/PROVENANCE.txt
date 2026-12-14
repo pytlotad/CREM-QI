@@ -1,0 +1,7 @@
+Audit 1085 -- pila R(J) orbit kolowych: srodek masy czy zaokraglenie (gamma - 1) M C^2; kolumny tylko-druk CMD (local1085), 20 punktow.
+prereg1085.txt    prereg 2026-12-14 20:26:00 CET + UZUPELNIENIE 1 (20:57:15 CET)
+local1085.cpp     ../section-1080/local1080.cpp + CMD (tylko druk: Px Py EJi dJc Lcm EJs; CMD 0 -> wyjscie identyczne z local1080)
+runs/jobs1085.py  20 linii z 1080 / 1083 / 1084 + CMD=1;  runs/all.sh (kompiluje local1085.cpp)
+runs/runs1085.tar.xz  wyjscia 20 biegow;  out/all1085.log  log
+ana1085.py        python3 ana1085.py > out/ana1085.txt (po rozpakowaniu archiwum do out/; identycznosc z runs1080 / runs1083 / runs1084)
+Silnik bez zmian.

@@ -1,0 +1,47 @@
+PREREG 1085 -- 2026-12-14 20:26:00 CET
+PILA R(J) ORBIT KOLOWYCH: SRODEK MASY CZY ZAOKRAGLENIE (gamma - 1) M C^2?  Kolumny tylko-druk CMD w nowym programie local1085.cpp
+(= local1080 + CMD); te same punkty co 1080 / 1083 / 1084 (czysta dynamika, kolowe n 3 i n 2), kanal Z.  Silnik nietkniety.
+Polecenie autora: "Zrobmy 1" (kandydat 1 z 1084: energia i ped srodka masy na cykl).
+
+JUZ PRZED PREREGIEM
+- 1084: R(J) kolowych to pila; lokalne nachylenie (m/M) mu/J^3 (do 1e-6), skok ~ 37 MHz ~ 2 mu/C^4, okres w energii ~ 1,03e-5 Ha;
+  e 0,15 (perycentrum) plaska.  Blokada psi n 3 (J - 3 = -1,24e-4) tuz za skokiem -> deficyt 3D.
+- local1085: CMD 1 (wymaga EAVG 1, MODE 1) dopisuje Px Py (P = p1 + p2 w zdarzeniu), EJi = srednia po cyklu EJ - |P|^2/(2 MT),
+  dJc = (1/2pi) calka P.V_cm dt po cyklu, Lcm = srednia X_cm x P, EJs = srednia po cyklu EJ z gamma - 1 = x / (s (1 + s)),
+  s = sqrt(1 - x), x = u^2/C^2 (bez kasowania cyfr; dotad (gamma - 1) M C^2 dla protonu: gamma - 1 ~ 9e-13 przy ulp 2,2e-16 -> krok
+  energii ~ 7,7e-9 Ha ~ 50 MHz).  Ruch bez zmian.
+- Kontrola przed preregiem (C3_d+2.5e-4, TEND 1500): CMD 0 bajtowo jak local1080; CMD 1 identyczne poza 6 kolumnami; |P| ~ 1e-10,
+  EJi - EJa ~ 1e-24, dJc ~ 1e-14 (srodek masy pomijalny -- widziane przed preregiem); EJs - EJa = -2,66e-10 Ha (~ -1,75 MHz) w tym
+  jednym punkcie (pila tam +1,72 MHz) -- zaokraglenie istnieje, ale w tym punkcie mniejsze niz skok.
+ZMIANA  Brak w ruchu.  Biegi: 20 linii (CMD=1 dopisane): 1084 C3_* (8) i C2_* (8), 1083 Pc / Pcp, 1080 A_n3_L6 / A_n2_L4 (te same nazwy).
+  xargs -P 3, ulimit -v 2500000, TEND 3e4, H 0,005.
+ODCZYT  levc (okna 30 - 100 %, R_ref przy J, L okna) z kolumna EJs zamiast EJa (R_s), takze EJi (R_i) i EJa (R_a, kontrola z archiwum).
+PYTANIA (kanal Z)
+ H1085h (porzadkowa)  20 biegow bez STOP; wszystkie wiersze poza 6 nowymi kolumnami identyczne z archiwami 1080 / 1083 / 1084.
+ H1085c  Srodek masy pomijalny: |R_i - R_a| <= 0,1 MHz i |(mu/J^3) dJc| <= 0,1 MHz we wszystkich punktach.
+ H1085s (GLOWNA S)  Pila znika w EJs: pasmo R_s po 11 punktach n 3 <= 2 MHz i po 9 punktach n 2 <= 2 MHz.
+ Raport: R_s, R_a, EJs - EJa per punkt (MHz); srednia R_s per n wobec mu/C^4; lokalne nachylenie R_s.
+DECYZJA
+  s TAK: pila = zaokraglenie (gamma - 1) M C^2 protonu w odczycie energii; nastepnie test 3D (1069 / 1081) z odczytem EJs.
+  s NIE: zaokraglenie nie tlumaczy pily (srodek masy wg c); nastepnie zmiana H i TEND w punktach pily (numeryka vs fizyka).
+RAPORT  out/ana1085.txt; MHz i ueV.
+LIMITS  Kanal Z, czysta dynamika; TEND 3e4; H 0,005.
+UJAWNIENIE  Kontrola wyzej (jeden punkt, krotki bieg) przed preregiem; wynikow 20 biegow nie znam.  ana1085.py pisany po preregu.
+
+UZUPELNIENIE 1 -- 2026-12-14 20:57:15 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 20:26:47, 20 biegow do 20:56:36 (0 FAIL, puste *.err); ana1085.py napisany po starcie, przed wynikami (kompilacja skladni).
+ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1085.txt).
+ H1085h TAK: 20/20 bez STOP, wszystkie wiersze poza 6 nowymi kolumnami identyczne z archiwami 1080 / 1083 / 1084.
+ H1085c TAK: |R_i - R_a| <= 4,6e-5 MHz, (mu/J^3) max|dJc| <= 4,0e-5 MHz, |P| <= 2,1e-9 -- srodek masy pomijalny.
+ H1085s (GLOWNA S) TAK: n 3 R_s od -0,060 do +0,001 MHz (pasmo 0,061; R_a 36,87), n 2 od -0,082 do +0,033 (pasmo 0,115; R_a 44,72).
+RAPORT.  Srednia R_s: n 3 -0,030 MHz, n 2 -0,001 MHz (= -0,0016 / 0,0000 mu/C^4).  R_s - R_a od -39,7 do +5,0 MHz.  Lokalne nachylenie
+  R_s przy x 0: -72 (n 3), -516 (n 2) MHz / jedn. J (w granicy bledu; R_a 1,3e5 / 4,5e5).
+POST HOC (nie reguly).  (1) Pila i takze "wspolna stala" R ~ mu/C^4 ~ +18,9 MHz z 1076 - 1084 byly zaokragleniem (gamma - 1) M C^2
+  protonu w energy() prototypow local871 -> local1080 (gamma - 1 ~ 9e-13 przy ulp 2,2e-16).  Czysta dynamika MODE 1 orbit kolowych zgadza
+  sie z Sommerfeldem + odrzutem do 0,06 MHz.  (2) Orbity eliptyczne (1080: +18,88 MHz) maja zaokraglenie usrednione -- najpewniej ten sam
+  srodek ~ +18,9 -> R_s ~ 0; nie zmierzone tu.  (3) Silnik: modules/two_body_kinematics.hpp:84 uzywa postaci bez kasowania
+  (gamma - 1 = beta^2 gamma^2 / (gamma + 1)); bledu w silniku tu nie stwierdzono (nie sprawdzano wszystkich miejsc).  (4) Szacunek dla 3D:
+  kolowa przy blokadzie R_a +2,66 -> R_s ~ 0, eliptyczna R_a +18,86 -> R_s ~ 0 (jesli (2)), Delta ~ 1 063,8 + 16,2 ~ 1 080 MHz
+  (/ Dirac ~ 0,999) -- do sprawdzenia biegami.
+DECYZJA (wg preregu, s TAK).  Pila = zaokraglenie (gamma - 1) M C^2 protonu; nastepnie test 3D (1069 / 1081) z odczytem EJs.

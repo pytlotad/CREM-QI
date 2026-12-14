@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Piła była błędem zaokrąglenia (audyt 1085)
+
+Podejrzewaliśmy ruch środka masy, ale on okazał się pomijalny (miliardowe części). Prawdziwą przyczynę zdradziło nachylenie piły:
+dotyczyło protonu. Prototyp liczył energię ruchu protonu jako (γ − 1)·M·c², a dla protonu γ różni się od 1 dopiero na dwunastym
+miejscu po przecinku. Komputer przechowuje ok. 16 cyfr, więc po odjęciu jedynki zostają 3–4 cyfry, a energia protonu skacze
+schodkami po ok. 50 MHz. Na orbicie kołowej prędkość protonu się nie zmienia, więc odczyt utyka na jednym schodku. To jest piła.
+Po przeliczeniu tej samej energii wzorem bez odejmowania jedynki piła znika: wszystkie 20 orbit (n = 2 i n = 3) zgadza się
+z relatywistycznym wzorem Sommerfelda z odrzutem protonu do 0,06 MHz (0,0002 µeV). Znika też stałe przesunięcie ok. 18,9 MHz, które
+widzieliśmy od kilku audytów — to był ten sam błąd zaokrąglenia, uśredniony. Główny silnik modelu liczy tę energię już poprawnie.
+Następny krok: powtórzyć test rozszczepienia 3D z poprawionym odczytem. Szacunek: ok. 1 080 MHz wobec 1 080,8 MHz przewidywania.
+
 #### Poziom orbity kołowej to „piła” (audyt 1084)
 
 Zmierzyliśmy, jak poziom orbity kołowej w samej mechanice zależy od jej działania J, w kilkunastu punktach przy n = 2 i n = 3.

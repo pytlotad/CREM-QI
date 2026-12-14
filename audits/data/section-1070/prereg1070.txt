@@ -1,0 +1,52 @@
+PREREG 1070 -- 2026-12-14 00:17:44 CET
+RESZTA POZIOMU ORBITY ELIPTYCZNEJ 3D3/2 Z 1069: KRZYWIZNA W k PONIZEJ 0,5 CZY CECHA MODELU?  BIEGI PRZY k 0,125 / 0,25, WODOR F = 0 / F = 1.
+(OFFLINE, PROGRAM ../section-1065/local1065.cpp BEZ ZMIAN; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1069).
+
+JUZ PRZED PREREGIEM (1069, archiwum runs1069.tar.xz)
+- SPHI + regula 1068, n 3: Delta_rule / (Dirac + proton) 0,986643 (F=0), 0,986840 (F=1); prognoza 1 077,272 / 1 084,392 MHz.
+- POST HOC 1069: D - R_ref (R_ref ana911: Sommerfeld przy J biegu, L nominalne) -- kolowa L 3: +4,06 / +5,68 / +8,86 MHz (k 0,5 / 1 / 2)
+  -> k 0 liniowo +2,47 (F=0), +2,46 (F=1); eliptyczna L 2 (e 0,745): +2 022 / +4 029 / +8 038 MHz -> k 0 liniowo +17,1, parabola +12,4.
+  Archiwum 1065 (n 2): obie orbity +18 MHz.  Nachylenie eliptycznej ~4 000 MHz / k = 4 x rozszczepienie.
+- Biegi 1069 trzymaly (12/12); |dr| <= 6,3e-8; ~60 min / bieg.
+RACHUNEK / ZMIANA  Brak zmian w kodzie.  ana1070.py = funkcje ana1069 (meas ana911, regula 1068 przy n 3, mode SPHI).
+BIEGI (local1065 bez zmian, xargs -P 3, ulimit -v 2500000, LC_ALL=C).  Linie 1069 z KAPPA = k x KAPPA(k 1) (KAPR bez zmian):
+  E : eliptyczna 3D3/2 (H3_*_n3_L4), F=0, F=1, k 0,125 / 0,25 (4).  C : kolowa 3D5/2 (H5_*_n3_L6), F=0, F=1, k 0,25 (2).  Razem 6.
+  Biegi k 0,5 / 1 / 2 z archiwum 1069 (ten sam program i parametry).
+PYTANIA (wodor F = 0 i F = 1 osobno)
+ H1070h (GLOWNA H)  6 nowych biegow: 0 STOP, |L_k/L - 1| <= 1e-2, |dr| < 1e-6; seria eliptyczna k 0,125 / 0,25 / 0,5: |dL0| <= 3e-4 (jak 1069).
+        Przewidywanie: niepewne (slabsze sprzezenie).
+ H1070d (GLOWNA D)  Delta_rule = E_rule(kolowa, k -> 0 liniowo z k 0,5 / 1 / 2, 1069) - E_rule(eliptyczna, k -> 0 liniowo z k 0,125 / 0,25 / 0,5)
+        / prognoza 1069 w [0,998; 1,002] dla F=0 i F=1.  Przewidywanie: niepewne.
+ H1070l  Kolowa k 0,25: D - R_ref w 0,5 MHz od prostej 1069 (k 0,5 / 1 / 2) -- ekstrapolacja kolowej wiarygodna.  Przewidywanie: TAK.
+ H1070c  Eliptyczna: reszta D - R_ref (k -> 0 liniowo z k 0,125 / 0,25 / 0,5) rozni sie od 1069 liniowej (+17,1 MHz) o wiecej niz 3 MHz
+        (jest krzywizna ponizej k 0,5).  Przewidywanie: niepewne.
+DECYZJA
+  h, d TAK -> deficyt 1069 to artefakt ekstrapolacji w k stanu eliptycznego; SPHI + regula zgodne z Dirakiem takze przy n 3 (zaliczenie
+  z siatka k wybrana po 1069 -- prognoza ta sama, ujawnione); odczyt linii orbit eliptycznych wymaga k <= 0,5.
+  h TAK, d NIE, c NIE -> reszta orbity eliptycznej to cecha modelu (przesuniecie poziomu zalezne od ksztaltu / n); dalej kontrola bez
+  spinu (kandydat 2 z 1069) i zaleznosc od mimosrodu (kandydat 3).  h TAK, d NIE, c TAK -> krzywizna jest, ale nie tlumaczy calosci; raport.
+  h NIE -> biegi niewazne dla d / c.
+RAPORT  Delta w MHz, cm, ueV per kanal i srednia; wobec Diraca; per-k D - R_ref obu orbit; warianty ekstrapolacji (liniowa z 3 / 2 najnizszych
+  k, parabola z 5 punktow).
+LIMITS  Jedno q (10), MODE 1, plaszczyzna; start w blokadzie; TEND 3,6e5 jak 1069 (przy mniejszym k blokada slabsza).
+UJAWNIENIE  runs/jobs1070.py, runs/all.sh, ana1070.py pisane po tym preregu.  Siatka k wybrana po wynikach 1069.
+
+UZUPELNIENIE 1 (2026-12-14 02:15:39 CET, po biegach; reguly wyzej bez zmian).
+CZASY.  runs/jobs1070.py, runs/all.sh po preregu; build 00:18:30, biegi 00:18 - 02:14:56 (6, 0 FAIL, puste *.err, 0 OOM w journalctl -k
+  od 00:15); ana1070.py napisany po starcie, przed wynikami (test dymny na archiwum 1069: tylko klucze).  Biegi w runs/runs1070.tar.xz.
+ODSTEPSTWA.  Brak w regulach.  Po wynikach: posthoc1070.py -> out/posthoc1070.txt.
+WERDYKTY (wodor F = 0, F = 1).
+ H1070h (GLOWNA H) NIE: k 0,125 nieustalony w obu kanalach (dr -4,62e-6 / -4,63e-6 > 1e-6; 0 STOP, Lk 2,000486, J_r 0,99928); k 0,25
+   ustalony (dr -4,96e-7), kolowa k 0,25 ustalona (dr -5,2e-8); dL0 eliptycznej +3,1e-5.
+ H1070d (GLOWNA D) NIE (niewazne wg DECYZJI, h NIE): 0,983796 (F=0, 1 059,816 MHz), 0,983755 (F=1, 1 066,775 MHz).
+ H1070l TAK: kolowa k 0,25 -0,10 MHz od prostej 1069.
+ H1070c TAK formalnie (niewazne, h NIE): reszta eliptycznej k -> 0 z k 0,125 / 0,25 / 0,5 +20,18 / +20,32 MHz wobec 1069 +17,1 / +17,0.
+RAPORT.  D - R_ref eliptycznej per k (F=0): +523,81 / +1 014,45 / +2 021,72 / +4 029,15 / +8 038,36 MHz (k 0,125 / 0,25 / 0,5 / 1 / 2);
+  kolowa +3,17 / +4,06 / +5,68 / +8,86 (k 0,25 / 0,5 / 1 / 2).  Srednia F wg regul 1 063,296 MHz = 28,1946 cm = 4,39744 ueV (0,983775 Diraca).
+POST HOC (nie reguly; out/posthoc1070.txt).  Wyraz wolny eliptycznej z kolejnych par k (F=0): k 1-2 +19,95, k 0,5-1 +14,28, k 0,25-0,5
+  +7,18 MHz (F=1: +19,60 / +14,38 / +7,34) -- maleje ku reszcie kolowej (+2,3 ... +2,5); para k 0,125-0,25 +33,2 lamie trend, ale k 0,125
+  nieustalony.  Bez k 0,125: Delta_rule z pary k 0,25 / 0,5 1 072,818 / 1 079,755 MHz (0,99587 / 0,99572), parabola k 0,25 / 0,5 / 1
+  1 075,186 / 1 082,095 MHz (0,99806 / 0,99788 -- w tolerancji 2e-3).  Wskazanie: deficyt 1069 to w duzej czesci krzywizna w k stanu
+  eliptycznego; wybor wariantu po wynikach, wiec to nie wynik.
+DECYZJA (wg preregu).  h NIE -> biegi niewazne dla d / c.  Do rozstrzygniecia: k 0,125 (i ewentualnie 0,0625) eliptycznej z dluzszym biegiem
+  (dr przy k 0,25 5e-7, przy 0,125 4,6e-6 -- czas ustalania rosnie szybko przy malym k) i z kryterium ekstrapolacji zapisanym przed biegami.

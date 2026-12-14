@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Niedobór w stanach 3D to raczej skutek ekstrapolacji (audyt 1070)
+
+Sprawdziliśmy, skąd brał się niedobór 1,3 % w rozszczepieniu 3D. Powtórzyliśmy symulacje orbity wydłużonej przy słabszych polach
+prowadzących, żeby mniej polegać na sprowadzaniu ich siły do zera. Najsłabsze ustawienie nie zdążyło się ustalić w czasie symulacji,
+więc według zapisanych z góry reguł ta próba niczego nie rozstrzyga. Ustalone przebiegi pokazują jednak wyraźny trend: im słabsze
+pola, tym bardziej nadwyżka energii orbity wydłużonej maleje ku nadwyżce orbity kołowej (z ok. 20 do 7 MHz). Uwzględniając tę
+krzywiznę, rozszczepienie wychodzi 1 075–1 082 MHz w obu stanach spinowych wodoru, czyli w 0,2 % od przewidywania teorii Diraca.
+To wskazanie wybrane po wynikach, nie wynik — potrzebny dłuższy przebieg przy najsłabszych polach. Kod bez zmian.
+
 #### Reguła spinu nie przechodzi testu na stanach 3D (audyt 1069)
 
 Sprawdziliśmy regułę spinu razem z nowym sposobem odczytu na stanach, których wcześniej nie dopasowywaliśmy: dwóch poziomach 3D

@@ -1,0 +1,7 @@
+Audit 1070 -- reszta poziomu orbity eliptycznej 3D3/2 z 1069: biegi przy k 0,125 / 0,25 (eliptyczna) i 0,25 (kolowa), F = 0 / F = 1.
+prereg1070.txt    prereg 2026-12-14 00:17:44 CET + UZUPELNIENIE 1 (02:15:39 CET)
+runs/jobs1070.py  linie k 0,5 z ../section-1069/runs/jobs1069.py z KAPPA = k KAPPA(k 1);  runs/all.sh (kompiluje ../section-1065/local1065.cpp bez zmian)
+runs/runs1070.tar.xz  wyjscia 6 biegow (tar -cJf runs/runs1070.tar.xz -C out runs);  out/all1070.log  log
+ana1070.py        python3 ana1070.py > out/ana1070.txt (po rozpakowaniu archiwum do out/; k 0,5 / 1 / 2 z ../section-1069/runs/runs1069.tar.xz)
+posthoc1070.py    python3 posthoc1070.py > out/posthoc1070.txt (POST HOC)
+Silnik bez zmian.

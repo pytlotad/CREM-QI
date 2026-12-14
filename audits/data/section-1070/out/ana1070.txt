@@ -1,0 +1,39 @@
+prognoza: kontrola n 2 1.66412862e-06 Ha (1065: 1,66412862e-6) | n 3 1.64354429e-07 Ha = 1080.832 MHz
+=== H1070h (GLOWNA H): nowe biegi ===
+  F0 j 3/2 k0125: Lk 2.000486 dL +7.90e-07 dr -4.62e-06 ncyc 2120 Jr 0.999283 st None N
+  F0 j 3/2 k025: Lk 2.000350 dL -3.23e-05 dr -4.96e-07 ncyc 2120 Jr 0.999412 st None T
+  F0 j 5/2 k025: Lk 2.999876 dL -5.23e-08 dr -5.23e-08 ncyc 2120 Jr 0.000000 st None T
+  F0 eliptyczna dL0 (k 0,125 / 0,25 / 0,5) +3.08e-05 T
+  F1 j 3/2 k0125: Lk 2.000486 dL +8.02e-07 dr -4.63e-06 ncyc 2120 Jr 0.999283 st None N
+  F1 j 3/2 k025: Lk 2.000350 dL -3.22e-05 dr -4.95e-07 ncyc 2120 Jr 0.999412 st None T
+  F1 j 5/2 k025: Lk 2.999876 dL -5.22e-08 dr -5.22e-08 ncyc 2120 Jr 0.000000 st None T
+  F1 eliptyczna dL0 (k 0,125 / 0,25 / 0,5) +3.09e-05 T
+H1070h: NIE
+=== per k: D - R_ref [MHz] ===
+  F0 j 5/2: k 0.25: +3.167 | k 0.5: +4.059 | k 1.0: +5.677 | k 2.0: +8.858
+  F0 j 3/2: k 0.125: +523.810 | k 0.25: +1014.447 | k 0.5: +2021.717 | k 1.0: +4029.154 | k 2.0: +8038.359
+  F1 j 5/2: k 0.25: +3.157 | k 0.5: +4.051 | k 1.0: +5.674 | k 2.0: +8.858
+  F1 j 3/2: k 0.125: +523.901 | k 0.25: +1014.504 | k 0.5: +2021.666 | k 1.0: +4028.955 | k 2.0: +8038.307
+=== H1070d (GLOWNA D): Delta_rule (kolowa k 0,5/1/2; eliptyczna k 0,125/0,25/0,5) / prognoza ===
+  F0: Delta_rule 1059.816 MHz | pred 1077.272 | rule/pred 0.983796 N
+  F1: Delta_rule 1066.775 MHz | pred 1084.392 | rule/pred 0.983755 N
+H1070d: NIE
+=== H1070l: kolowa k 0,25 wobec prostej 1069 ===
+  F0: odchylenie -0.101 MHz T
+  F1: odchylenie -0.102 MHz T
+H1070l: TAK
+=== H1070c: reszta eliptycznej k 0 (k 0,125/0,25/0,5) wobec 1069 liniowej ===
+  F0: nowa +20.175 MHz | 1069 +17.115 | roznica +3.060 T (krzywizna)
+  F1: nowa +20.320 MHz | 1069 +16.990 | roznica +3.330 T (krzywizna)
+H1070c: TAK
+=== RAPORT ===
+  F0: Delta wg wariantu eliptycznej: lin3 1059.816 (0.98380) | lin2 1046.815 (0.97173) | par5 1062.062 (0.98588) | par3 1038.147 (0.96368)
+  F1: Delta wg wariantu eliptycznej: lin3 1066.775 (0.98375) | lin2 1053.796 (0.97179) | par5 1068.986 (0.98579) | par3 1045.144 (0.96381)
+  srednia F 1063.296 MHz = 28.1946 cm = 4.39744 ueV | / Dirac 0.983775
+  F0: 1059.816 MHz = 28.2872 cm = 4.38305 ueV
+  F1: 1066.775 MHz = 28.1027 cm = 4.41183 ueV
+=== WERDYKTY ===
+H1070h: NIE
+H1070d: NIE
+H1070l: TAK
+H1070c: TAK

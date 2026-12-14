@@ -1,0 +1,51 @@
+PREREG 1083 -- 2026-12-14 19:33:05 CET
+TEST ROZDZIELAJACY: CZY SAMO POLOZENIE J W PUNKCIE BLOKADY PSI PRZESUWA POZIOM?  Czysta dynamika MODE 1 (bez psi / chi, bez spinu)
+startujaca przy J z punktu blokady 1081, n 3, kanal Z, odczyt EJa.  (OFFLINE, ../section-1080/local1080.cpp bez zmian; silnik nietkniety.)
+Polecenie autora: "Zrobmy 1" (kandydat 1 z 1082).
+
+JUZ PRZED PREREGIEM
+- 1082: jedynym zrodlem obnizenia kolowej n 3 L 3 jest psi; srednia sila psi ~ k (efekt <= 0,008 MHz); punkt blokady J niezalezny od k:
+  kolowa J - 3 = -1,238e-4 (L - 3 tyle samo), eliptyczna L 2: J - 3 = -2,292e-4, L - 2 = +5,936e-4 (1081).
+- Reszty R = D - R_ref(J, L) (EJa): z psi (1081, TEND 3,6e5, k -> 0) kolowa +2,663 / +2,652, eliptyczna +18,856 / +18,852 MHz;
+  bez psi (1080, N0 3, okna) kolowa +18,923, eliptyczna L 2 +18,981 MHz; bez psi J - 3 ~ -1,7e-7 (1082 K).
+- R_ref liczone przy J, L biegu: sam ruch J (bez zmiany fizyki) nie powinien zmieniac R (R gladkie w J).  Oczekiwanie: R bez zmian.
+ZMIANA  Brak w kodzie.  Linia 1076 F_n3_L6 (KAPPA 0, KAPR 0, MS 0, bez SPHI, TEND 3e4, H 0,005) + EAVG=1, z:
+  Pc   N0=2.9998762  E0=0.0           (kolowa w punkcie blokady)
+  Pcp  N0=3.0001238  E0=0.0           (kolowa, przesuniecie przeciwne -- liniowosc)
+  Pe1  N0=2.9997708  E0=0.7453104297  (eliptyczna: J z blokady, L 2)
+  Pe2  N0=2.9997708  E0=0.7451333672  (eliptyczna: J i L z blokady, L 2,0005936)
+  Odniesienia N0 3: 1080 A_n3_L6 (kolowa) i A_n3_L4 (eliptyczna) -- z archiwum runs1080.  4 biegi, xargs -P 3.
+ODCZYT  levc z ../section-1080/ana1080.py (okna 30 - 100 %, R_ref przy J, L okna), jak 1080.
+PYTANIA (kanal Z; bez spinu F nie istnieje)
+ H1083h (porzadkowa)  4 biegi bez STOP, >= 100 cykli; J - N0 w oknach |.| <= 1e-6 (J trzyma start).
+ H1083c (GLOWNA C)  R(Pc) - R(N0 3, kolowa) w [-2; +2] MHz -> samo polozenie J nie przesuwa poziomu (oczekiwane TAK).
+   NIE z R(Pc) w +2,66 +- 3 MHz -> przesuniecie kolowej z psi wynika z polozenia J (blokada stawia orbite w zlym J).
+ H1083e  R(Pe2) - R(N0 3, eliptyczna) w [-2; +2] MHz.
+ Raport: Pcp, Pe1; dR/dJ; J - N0, L - L0.
+DECYZJA
+  c TAK -> psi zmienia zwiazek energia - J inaczej niz przez polozenie J (fazy / zegar / energia sprzezenia poza E_J); nastepnie kandydat 2
+   z 1082 (warunek blokady z kolumn PHD) albo bilans energii sprzezenia psi.
+  c NIE (R ~ +2,7) -> poziom zalezy od J poza wartoscia calkowita inaczej niz R_ref; nastepnie R_ref / regula odczytu przy niecalkowitym J.
+RAPORT  out/ana1083.txt; MHz i ueV.
+LIMITS  Tylko n 3, czysta dynamika, TEND 3e4, H 0,005.
+UJAWNIENIE  N0 / E0 policzone przed preregiem z liczb 1081; wynikow nie znam.  ana1083.py pisany po preregu.
+
+UZUPELNIENIE 1 -- 2026-12-14 19:42:10 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 19:33:43, 4 biegi do 19:41:18 (0 FAIL, puste *.err); ana1083.py napisany po starcie, przed wynikami (kompilacja skladni).
+ODSTEPSTWA.  Brak w regulach.  Blad w ana1083 (ujawniony, bez poprawki regul): N0 brane z naglowka "# 871", ktory drukuje N0 z 4 cyframi
+  (2,9999 / 3,0001 / 2,9998 zamiast 2,9998762 / 3,0001238 / 2,9997708), wiec kolumna J - N0 i kryterium h sa przesuniete o te zaokraglenia.
+WERDYKTY (out/ana1083.txt).
+ H1083h NIE (formalnie): bez STOP, 175 cykli; |J - N0| <= 1e-6 nie spelnione wg naglowka.  Z prawdziwym N0: kolowe J - N0 = -1,7e-7
+   (Pc J - 3 = -1,2397e-4, Pcp +1,2363e-4) -- trzymaja start; eliptyczne J - N0 = -9,9e-5 (J - 3 = -3,28e-4 zamiast -2,29e-4), tyle samo co
+   eliptyczna odniesienia przy N0 3 (J - 3 = -9,9e-5) -- przesuniecie wlasne startu eliptycznego.
+ H1083c (GLOWNA C) NIE: R(Pc) = +2,502 MHz, R(Pc) - R(N0 3) = -16,421 MHz; R(Pc) w +2,66 +- 3 -> galaz "polozenie J".
+ H1083e TAK: R(Pe2) - R(N0 3) = -0,195 MHz (eliptyczna nieczula na J).
+RAPORT.  Pcp (J - 3 = +1,24e-4): R +35,324, R - R(N0 3) +16,401 MHz -- symetrycznie, liniowo; dR/dJ kolowej +1,326e5 MHz na jednostke J
+  (= 2,0e-5 Ha = 5,4e-4 mu/J^3).  Pe1 -0,102 MHz.
+POST HOC (nie reguly).  Kolowa z psi (1081, J - 3 = -1,238e-4) +2,66 MHz wobec czystej dynamiki w tym samym J +2,50 MHz: roznica 0,16 MHz.
+  Cale obnizenie kolowej 3D5/2 wyjasnia polozenie J w punkcie blokady; psi nie robi nic poza ustawieniem J.  Eliptyczna nieczula na J
+  (dlatego jej reszta z psi = bez psi).  Wlasnosc czystej dynamiki: R(J) orbit kolowych ma stromosc 1,3e5 MHz / jedn. J, ktorej R_ref nie
+  zawiera; R(J) nie moze byc liniowe na calej jednostce (kolowa n 2: +17,24, n 3: +18,92), wiec zaleznosc jest szybkozmienna w J --
+  zrodlo nieznane (kandydaci: odczyt J orbit kolowych przez cykl katowy, start z historii Keplera).
+DECYZJA (wg preregu, galaz c NIE).  Poziom zalezy od J poza wartoscia calkowita inaczej niz R_ref -- dotyczy orbit kolowych czystej
+  dynamiki; nastepnie skan R(J) orbit kolowych bez pola (kilka przesuniec J, n 2 i n 3) i porownanie odczytu J kolowej przez perycentrum.

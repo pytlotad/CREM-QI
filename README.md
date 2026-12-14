@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Niedobór 3D to położenie orbity, nie działanie pola (audyt 1083)
+
+Puściliśmy samą mechanikę, bez żadnych pól prowadzących, z orbitą kołową ustawioną dokładnie tam, gdzie zatrzaskuje ją pole ψ:
+działanie J o 1,24·10⁻⁴ poniżej 3. Poziom spadł o 16,4 MHz (do +2,50 MHz, ok. 0,01 µeV) — tyle samo, co z polem (+2,66 MHz).
+Przesunięcie w drugą stronę podnosi go o 16,4 MHz. Pole ψ niczego więc nie „psuje” poza tym, że stawia orbitę w odrobinę złym
+miejscu. Orbita wydłużona 3D₃/₂ jest na takie przesunięcie nieczuła, dlatego wcześniej wyglądała na poprawną. Nowa zagadka dotyczy
+samej mechaniki: energia orbit kołowych zmienia się z J dużo szybciej, niż przewiduje wzór Sommerfelda, i nie może tak być
+na całym zakresie (przy n = 2 i n = 3 poziomy są prawie równe). Następny krok: zmierzyć, jak poziom orbity kołowej zależy od J
+w kilku punktach przy n = 2 i n = 3.
+
 #### Winne jest pole prowadzące — ale nie jego siła (audyt 1082)
 
 Orbita kołowa 3D₅/₂ leżała o ok. 16 MHz za nisko. Wyłączaliśmy po kolei: pole prowadzące ψ, radialne pole χ i spiny cząstek.

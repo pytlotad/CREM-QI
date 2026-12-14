@@ -1,0 +1,51 @@
+PREREG 1076 -- 2026-12-14 12:53:53 CET
+CZYSTA DYNAMIKA MODE 1 BEZ POLA psi I BEZ chi (KAPPA 0, KAPR 0): CZY KLASYCZNA DYNAMIKA DWOCH CIAL MODELU SAMA DAJE RESZTE R(e)?
+(OFFLINE, PROGRAM ../section-1065/local1065.cpp BEZ ZMIAN, SPHI NIEUSTAWIONE; SILNIK NIETKNIETY).  Polecenie autora: "zrobmy 1" (kandydat 1 z 1075).
+
+JUZ PRZED PREREGIEM
+- Reszta R = D - R_ref przy k -> 0 (okna 30 - 100 %): n 3 kolowa +2,49 (SPHI), L 5/2 Z +8,74, L 2 +24,0 (SPHI), L 3/2 Z +23,25 MHz (1072 / 1073);
+  n 2 kolowa L 2 +18,5 (SPHI), L 3/2 Z +4,95, L 1 +17,4 (SPHI).  Wykluczone: SPHI (1073), odniesienie w rzedzie alpha^2 m/M (1074),
+  chi (< 1 MHz, 1074), siatka pola (1075).
+- MODE 1 z LL 1 (reakcja promienista): bez blokady orbita powoli traci energie; oszacowanie dla n 3, e 0,866: wzgledny spadek energii
+  ~ 1e-3 na 3e4 j.a. -- D = E + mu/(2 J^2) liczone przy chwilowym J, wiec adiabatyczny spadek nie wchodzi do R.
+- Bieg probny 1075: 2 000 j.a. ~ 15 s (z polem; tu pole bez sily).
+RACHUNEK (ana1076.py)  Per bieg okna 4..10 z 10 (30 - 100 % cykli): R_w = <EJ> + mu/(2<J>^2) - R_ref(mu, M, C, <J>, <L>) -- R_ref przy
+  zmierzonym w oknie L (bez blokady L nie jest zatrzasniete; L z kolumny L); R = srednia okien, blad = odch. std / sqrt 7.  Raport takze
+  z L nominalnym.  MHz przez s2.
+BIEGI (local1065, xargs -P 3, ulimit -v 2500000, LC_ALL=C).  Linia 1073 k 1 (kanal Z, MS 0) z KAPPA=0 KAPR=0, TEND=30000, N0 / E0:
+  n 3: L 3 (E0 0.0), 5/2 (0.5527707984), 2 (0.7453559925), 3/2 (0.8660254038);  n 2: L 2 (0.0), 3/2 (0.6614378278), 1 (0.8660254038).
+  Razem 7, nazwy F_n{n}_L{2L}.
+PYTANIA (kanal Z, bez spinu)
+ H1076h (GLOWNA H)  7 biegow: 0 STOP, >= 100 cykli, |<L>_okna - L| <= 1e-2 L.  Przewidywanie: TAK.
+ H1076d (GLOWNA D)  n 3: R(L 3/2) - R(L 3) = +20,76 MHz +- max(5 MHz, 3 sigma) (roznica z biegow z blokada, k -> 0).  Przewidywanie: niepewne.
+ H1076e  n 3: R rosnie z e (L 3 < L 5/2 < L 2 < L 3/2), kazdy krok > 0.  Przewidywanie: niepewne.
+ H1076n  n 2: R(L 1) - R(L 2) = -1,1 i R(L 3/2) - R(L 2) = -13,5 MHz, kazde +- max(5 MHz, 3 sigma) (wzor n 2 z 1072).  Przewidywanie: niepewne.
+DECYZJA
+  h, d TAK -> reszta R(e) jest w klasycznej dynamice dwoch cial MODE 1 (pola opoznione / LL / czlony kanoniczne), nie w sprzezeniu z polem;
+  dalej rozbior MODE 1 (LL 0, retardacja; kandydat 2 z 1075).  d NIE -> czysta dynamika nie odtwarza reszty: zrodlo w sprzezeniu z polem psi,
+  ktore nie znika liniowo w k (blokada fazy); dalej W / blokada.  n wspiera / rozroznia przy n 2.  h NIE -> biegi niewazne dla d / e / n.
+RAPORT  R +- blad (MHz, ueV) per orbita; z L nominalnym; <J> - n, <L> - L, dryf energii; wobec R z blokada (k -> 0).
+LIMITS  Bez blokady J nie jest calkowite (start przy PSTART 1, J ~ n); odczyt przy chwilowych J, L; jedno C (137); 3e4 j.a.
+UJAWNIENIE  runs/jobs1076.py, runs/all.sh, ana1076.py pisane po tym preregu.
+
+UZUPELNIENIE 1 (2026-12-14 13:07:03 CET, po biegach; reguly wyzej bez zmian).
+CZASY.  runs/jobs1076.py, runs/all.sh po preregu; build 12:54:49, biegi 12:54 - 13:06:18 (7, 0 FAIL, puste *.err, 0 OOM w journalctl -k
+  od 12:50); ana1076.py napisany po starcie, przed wynikami.  Biegi w runs/runs1076.tar.xz.
+ODSTEPSTWA.  Brak.
+WERDYKTY (kanal Z, bez pola psi / chi).
+ H1076h (GLOWNA H) TAK: 7/7, 0 STOP, 175 (n 3) / 595 (n 2) cykli; |L - L_nom| <= 1,6e-6; J - n od -1,7e-7 (kolowe) do -6,4e-4 (L 1);
+   dE/E od -1,6e-11 do -1,2e-6 (LL).
+ H1076d (GLOWNA D) NIE: R(L 3/2) - R(L 3) +14,810 +- 0,971 MHz wobec +20,76 z blokada (prog 5).
+ H1076e NIE: n 3 R = +18,936 +- 0,001 / -0,715 +- 0,041 / +39,544 +- 2,459 / +33,746 +- 0,971 MHz (L 3 / 5/2 / 2 / 3/2) -- niemonotonicznie.
+ H1076n TAK: n 2 R(L 1) - R(L 2) +2,75 +- 0,50 (1072 -1,1), R(L 3/2) - R(L 2) +6,2 +- 7,4 MHz (1072 -13,5), oba w progu 5 / 3 sigma
+   (drugi przez duzy blad).
+RAPORT.  n 2: L 2 +17,343 +- 0,102, L 3/2 +23,56 +- 7,38, L 1 +20,091 +- 0,489 MHz.  Bez pola minus z blokada (k -> 0): n 3 +16,4 / -9,5 /
+  +15,5 / +10,5; n 2 -1,2 / +18,6 / +2,7 MHz.  R z L nominalnym = R z L okna do 0,03 MHz.
+POST HOC (nie reguly).  (1) Orbity kolowe bez pola: +17,34 (n 2) i +18,94 MHz (n 3) -- blisko mu/C^4 = 18,66 MHz (stala rzedu alpha^4 mu,
+  niezalezna od n?); stala przesuniecie znosi sie w rozszczepieniach przy tym samym n.  (2) Sama klasyczna dynamika MODE 1 odbiega od
+  Sommerfelda zaleznie od orbity o -19,7 ... +20,6 MHz wzgledem kolowej przy n 3 (nieregularnie w L), a granica k -> 0 z blokada rozni sie
+  od niej o -9 ... +19 MHz.  Oba efekty sa tego rzedu co deficyt 3D (~ 15 - 21 MHz).
+DECYZJA (wg preregu).  d NIE -> czysta dynamika nie odtwarza reszty z blokada; wg preregu zrodlo w sprzezeniu z polem psi.  POST HOC
+  zastrzezenie: czysta dynamika ma wlasne odchylenia od Sommerfelda tego samego rzedu (10 - 40 MHz, rzad alpha^3 - alpha^4 poziomu), wiec
+  rozdzielczosc poziomu prototypu przy n 3 to kilka % rozszczepienia 3D; test 3D z tolerancja 2e-3 jest ponizej tej rozdzielczosci.
+  Dalej: rozbior czystej dynamiki MODE 1 (LL 0, retardacja) na tanich biegach bez pola.

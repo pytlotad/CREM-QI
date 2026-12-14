@@ -1,0 +1,32 @@
+=== per orbita: R (R_ref przy J, L z okna) i R z L nominalnym ===
+  n 3 L 3.0 e 0.0000: R   +18.936 +- 0.001 MHz (+0.0783 ueV) | L nom.   +18.936 +- 0.001 | J - n -1.710e-07 | L - Lnom -1.810e-07 | dE/E -1.57e-11 | cykle 175 | st None T
+  n 3 L 2.5 e 0.5528: R    -0.715 +- 0.041 MHz (-0.0030 ueV) | L nom.    -0.715 +- 0.041 | J - n -2.320e-05 | L - Lnom -2.500e-07 | dE/E -1.45e-10 | cykle 175 | st None T
+  n 3 L 2.0 e 0.7454: R   +39.544 +- 2.459 MHz (+0.1635 ueV) | L nom.   +39.544 +- 2.459 | J - n -9.907e-05 | L - Lnom -3.880e-07 | dE/E -1.38e-07 | cykle 175 | st None T
+  n 3 L 1.5 e 0.8660: R   +33.746 +- 0.971 MHz (+0.1396 ueV) | L nom.   +33.746 +- 0.971 | J - n -4.261e-04 | L - Lnom -6.898e-07 | dE/E -3.88e-08 | cykle 175 | st None T
+  n 2 L 2.0 e 0.0000: R   +17.343 +- 0.102 MHz (+0.0717 ueV) | L nom.   +17.343 +- 0.102 | J - n -3.916e-07 | L - Lnom -4.060e-07 | dE/E -1.14e-09 | cykle 595 | st None T
+  n 2 L 1.5 e 0.6614: R   +23.560 +- 7.381 MHz (+0.0974 ueV) | L nom.   +23.548 +- 7.382 | J - n -7.423e-05 | L - Lnom -6.961e-07 | dE/E -8.52e-08 | cykle 595 | st None T
+  n 2 L 1.0 e 0.8660: R   +20.091 +- 0.489 MHz (+0.0831 ueV) | L nom.   +20.060 +- 0.490 | J - n -6.443e-04 | L - Lnom -1.555e-06 | dE/E -1.16e-06 | cykle 596 | st None T
+H1076h: TAK
+=== H1076d (GLOWNA D) ===
+  R(L 3/2) - R(L 3) +14.810 +- 0.971 MHz (z blokada +20,76)
+H1076d: NIE
+=== H1076e ===
+  n 3 R: +18.936 / -0.715 / +39.544 / +33.746
+H1076e: NIE
+=== H1076n ===
+  R(L 1.0) - R(L 2.0) +2.748 +- 0.500 MHz (1072 -1.1) T
+  R(L 1.5) - R(L 2.0) +6.216 +- 7.382 MHz (1072 -13.5) T
+H1076n: TAK
+=== RAPORT: wobec R z blokada (k -> 0, 1072 / 1073) ===
+  n 3 L 3.0: bez pola +18.936 | z blokada +2.49 | roznica +16.446 MHz
+  n 3 L 2.5: bez pola -0.715 | z blokada +8.74 | roznica -9.455 MHz
+  n 3 L 2.0: bez pola +39.544 | z blokada +24.00 | roznica +15.544 MHz
+  n 3 L 1.5: bez pola +33.746 | z blokada +23.25 | roznica +10.496 MHz
+  n 2 L 2.0: bez pola +17.343 | z blokada +18.51 | roznica -1.167 MHz
+  n 2 L 1.5: bez pola +23.560 | z blokada +4.95 | roznica +18.610 MHz
+  n 2 L 1.0: bez pola +20.091 | z blokada +17.43 | roznica +2.661 MHz
+=== WERDYKTY ===
+H1076h: TAK
+H1076d: NIE
+H1076e: NIE
+H1076n: TAK

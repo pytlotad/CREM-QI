@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Sama mechanika modelu ma odchylenia tego samego rzędu (audyt 1076)
+
+Wyłączyliśmy całkowicie pola prowadzące i zostawiliśmy tylko ruch elektronu i protonu z ich wzajemnymi siłami relatywistycznymi
+(z opóźnieniem i z odrzutem od promieniowania). Takie krótkie symulacje dla siedmiu orbit pokazały, że już sama ta mechanika
+odbiega od klasycznego przewidywania relatywistycznego o −1 do +40 MHz, bez prostej zależności od kształtu orbity. Orbity kołowe
+mają przesunięcie ok. 17–19 MHz, bliskie bardzo małej stałej wynikającej z wyższego rzędu teorii względności, które nie zmienia
+odległości między poziomami o tym samym n. Pozostała część zależy od orbity i jest tego samego rzędu co niedobór w stanach 3D.
+Wniosek: przy n = 3 model w obecnej postaci wyznacza energie poziomów z dokładnością kilku procent rozszczepienia 3D, więc test
+z tolerancją 0,2 % leży poniżej jego rozdzielczości. Kod bez zmian.
+
 #### Odchylenie nie wynika z rozdzielczości siatki (audyt 1075)
 
 Sprawdziliśmy, czy odchylenie energii wydłużonych orbit nie jest skutkiem zbyt grubej siatki, na której liczone jest pole

@@ -1,0 +1,44 @@
+PREREG 1088 -- 2026-12-15 05:57:46 CET
+PRZEGLAD SILNIKA (crem_interactions.cpp + modules/*.hpp, tools/*.cpp) POD KATEM KASOWANIA CYFR W gamma - 1 / ENERGII KINETYCZNEJ.
+Bez biegow, bez zmian kodu.  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1087).
+
+JUZ PRZED PREREGIEM
+- 1085 / 1086: w prototypach local871 -> local1080 energia (gamma - 1) M C^2 protonu liczona przez 1/sqrt(1 - u^2/C^2) - 1 traci cyfry
+  (gamma - 1 ~ 9e-13 przy ulp 2,2e-16; krok ~ 7,7e-9 Ha ~ 50 MHz; srednio +18,9 MHz w poziomie, pila +-18,7 MHz na orbitach kolowych).
+- 1085: modules/two_body_kinematics.hpp:84 uzywa gamma - 1 = beta^2 gamma^2 / (gamma + 1) (bez kasowania).  Reszty silnika nie ogladano.
+- Skala: elektron w wodorze n 1: gamma - 1 ~ 2,7e-5 (blad wzgledny ~ 1e-11, pomijalny); proton: ~ 1,5e-11 (n 1) .. 9e-13 (n 3) --
+  blad bezwzgledny ~ ulp * M c^2 ~ 2,2e-16 * 3,45e7 Ha ~ 7,7e-9 Ha (n niezalezny) ~ 50 MHz; pozytonium (m = 1): pomijalny.
+PROCEDURA
+- grep po wzorcach: "gamma *- *1", "g[0-9a-z_]* *- *1\.?0?\b" w wyrazeniach energii, "1 */ *std::sqrt\(1", "sqrt\(1\.?0? *- ",
+  "- *m[0-9a-z_]* *\* *c", "kinetic", "Ekin", "(gamma-1)", "gamma-1.0", "std::hypot", "sqrt(m*m" itp.; kazde trafienie przeczytane
+  w kontekscie.  Klasyfikacja miejsca:
+   A  liczy gamma - 1 (lub E - m c^2) odejmowaniem i wynik trafia do energii poziomu / linii / bilansu dla czastki o masie >= proton;
+   B  jak A, ale tylko elektron / pozyton lub tylko diagnostyka (wydruk, assert) -- blad < 1e-6 MHz albo bez wplywu na wynik;
+   C  postac stabilna albo nie dotyczy energii (np. transformacje Lorentza, przekroje).
+  Dla A: szacunek bledu ulp(gamma) * M c^2 w MHz przy n 1, 2, 3 i wskazanie, ktore pomiary / linie z tego korzystaja.
+PYTANIA
+ H1088a (GLOWNA A)  Brak miejsc klasy A w silniku.
+ H1088s  two_body_kinematics.hpp:84 jest jedyna droga liczenia energii kinetycznej w ruchu par (pomiar 699 i pochodne).
+ Raport: lista trafien z klasa i uzasadnieniem (out/review1088.txt).
+DECYZJA
+  a TAK: silnik wolny od bledu prototypow; wyniki linii wodoru bez korekty.
+  a NIE: kazde miejsce A -> kandydat poprawki (osobny audyt z biegiem kontrolnym i porownaniem linii).
+LIMITS  Przeglad wzorcowy (grep + czytanie); wyrazenia rozbite na kilka linii / zmiennych moga umknac -- czesciowo pokryte przez
+  wyszukiwanie definicji energii ("energy", "Energy", "kinetic") w plikach ruchu.
+UJAWNIENIE  Przed preregiem widziane tylko trafienia z 1085 (grep "gamma *- *1" w repozytorium, 10 linii).
+
+UZUPELNIENIE 1 -- 2026-12-15 05:59:03 CET (po przegladzie; reguly wyzej bez zmian)
+CZASY.  Przeglad 05:58 - 05:59 (grep + czytanie); lista w out/review1088.txt.
+ODSTEPSTWA.  Brak.
+WERDYKTY.
+ H1088a (GLOWNA A) TAK: brak miejsc klasy A.  Energia kinetyczna w silniku: kineticEnergyFromVelocity (long double, beta^2 gamma^2 /
+   (gamma + 1)) i freeTwoBodyKinematics / headOnLabKinematics (gamma_rel - 1 wymiernione, niezmiennik jako przyrost) -- bez kasowania cyfr.
+ H1088s NIE (formalnie): drog sa dwie (kineticEnergyFromVelocity przez kineticEnergy() oraz freeTwoBodyKinematics przez coulombPairEnergy /
+   relativeConservativeParticleEnergy); obie stabilne.
+RAPORT.  Klasa B: crem_collapse.hpp:10422 (bezpiecznik odrzutu, blad ~ 1e-7 eV wobec tolerancji 1,4e-5 eV), :10394-10404 i :4846 (diagnostyka),
+  beam_lab_plots.hpp:48 (wykresy wiazki elektronow).  Reszta klasa C (transformacje Lorentza wektorow, czynniki g, przekroje).
+POST HOC.  Brak.
+DECYZJA (wg preregu, a TAK).  Silnik wolny od bledu prototypow; wyniki linii wodoru bez korekty.  Blad (gamma - 1) M C^2 dotyczy tylko
+  prototypow offline local871 -> local1080 (poprawiony w local1085 kolumna EJs).
+LIMITS.  Przeglad wzorcowy; wyrazenia rozbite na zmienne o nietypowych nazwach mogly umknac, ale wszystkie definicje energii kinetycznej
+  (jedna funkcja kineticEnergy + kinematyka par) sa w two_body_kinematics.hpp.

@@ -1,0 +1,36 @@
+Audit 1088 -- przeglad silnika pod katem kasowania cyfr w gamma - 1 / energii kinetycznej (bez biegow, bez zmian kodu).
+Wyszukiwanie: grep (prereg1088.txt) po crem_interactions.cpp, modules/*.hpp, tools/*.cpp: 293 trafienia, 241 poza komentarzami; dodatkowo
+"(Factor|gamma*|lorentz*|g) - 1", "- restEnergy / m*c*c", "sqrt(m*m + p*p)", "hypot(", definicje funkcji energii.  Kazde istotne trafienie
+czytane w kontekscie.  Klasy: A (odejmowanie, czastka >= proton, energia poziomu / linii / bilansu), B (odejmowanie, ale elektron / pozyton
+albo tylko diagnostyka / bezpiecznik), C (postac stabilna albo nie energia).
+
+DROGI ENERGII KINETYCZNEJ W RUCHU PAR
+C  modules/two_body_kinematics.hpp:75-92  kineticEnergyFromVelocity: long double, gamma - 1 = beta^2 gamma^2 / (gamma + 1).
+C  modules/relativistic_kinematics.hpp:38  kineticEnergy(v, m) -> powyzsza (jedyna definicja kineticEnergy w silniku).
+C  modules/two_body_kinematics.hpp:283-338  freeTwoBodyKinematics: gamma_rel^2 - 1 z roznicy predkosci, gamma_rel - 1 wymiernione,
+     masa wewnetrzna = przyrost / (M + m); energie lab. przez beta^2 gamma^2 / (gamma + 1) -- bez kasowania.
+C  modules/two_body_kinematics.hpp:376-406  headOnLabKinematics: niezmiennik jako przyrost (bez odejmowania kwadratow energii spoczynkowej).
+C  modules/two_body_kinematics.hpp:50-57, 60-68, 104-117, 214-222  p z K: sqrt(K) sqrt(K + 2 m c^2); energia calkowita hypot (bez odejmowania).
+C  modules/electrodynamics.hpp:6208-6245  conservativeParticleEnergy / conservedParticleEnergy: kineticEnergy() + potencjaly.
+C  crem_interactions.cpp:2423-2448  coulombPairEnergy / relativeConservativeParticleEnergy: freeTwoBodyKinematics (stabilne).
+C  modules/crem_trajectory.hpp:64-115, 1687-1701; tools/field_energy_integral.cpp:244; tools/velocity_dependent_energy.cpp:86;
+     tools/ledger_engine_drift.cpp:60; modules/maxwell_validation.hpp:1383-1410  -- wszystkie przez kineticEnergy().
+
+INNE TRAFIENIA
+B  modules/crem_collapse.hpp:10314-10422  (invariantEnergyAfter - restEnergy) / reducedMass w double: odejmowanie energii spoczynkowej
+     pary; uzyte tylko jako bezpiecznik (recoiledSpecificEnergy < E_1s (1 + 1e-6) -> przerwij).  Zaokraglenie ~ ulp * (M + m) c^2
+     ~ 1e-7 eV (wodor) wobec tolerancji 1e-6 * 13,6 eV = 1,4e-5 eV -- bez wplywu na poziomy.
+B  modules/crem_collapse.hpp:10394-10404  (M c^2 - sqrt(inv)) / M c^2 -- zapis diagnostyczny (gPhotonBalanceAudit).
+B  modules/crem_collapse.hpp:4846-4848  wydruk diagnostyczny gamma - 1 (stderr).
+B  modules/beam_lab_plots.hpp:48  labKinetic = labEnergy - restEnergy (wiazka elektronow / pozytonow; wykresy).
+C  modules/electrodynamics.hpp:3602-3606, 5329; modules/maxwell_validation_backend.hpp:95; tools/rotating_pair_momentum_balance.cpp:313;
+     tools/moving_magnetization_field.cpp:23  -- (gamma - 1) * skladowa rownolegla w transformacji Lorentza wektora (blad wzgledny
+     ~ 1e-16 wektora, nie energia).
+C  modules/crem_collapse.hpp:934, 1035, 1079, 1471; modules/secular_spin_orbit.hpp:1169  -- g to czynnik g (g1 g2 - 1, 2g - 1), nie Lorentz.
+C  modules/beam_lab_plots.hpp:64-65  gamma^2 - 1 przy energiach wiazki (gamma - 1 nie male), przekroje.
+C  modules/ps_source.hpp:99-128  zrodlo wiazki Ps (masa elektronu), kinematyka.
+C  modules/secular_spin_orbit.hpp:367, 391  wariant diagnostyczny 801: predkosci z p / sqrt(m^2 + p^2), bez odejmowania.
+C  modules/qed_reference.hpp:80-149  zmienne Mandelstama z energii kinetycznej (bez odejmowania).
+C  tools/audit_relativistic_physics.cpp, modules/maxwell_validation.hpp (sqrt(1 - beta^2) itd.)  -- czynniki Lorentza / geometria, nie gamma - 1.
+
+KLASA A: brak.

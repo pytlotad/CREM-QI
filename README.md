@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Główny silnik nie ma błędu zaokrąglenia (audyt 1088)
+
+Skoro w prototypie energia ruchu protonu traciła cyfry, sprawdziliśmy cały kod głównego silnika modelu (ok. 51 tys. wierszy): każde
+miejsce, gdzie liczy się γ − 1, odejmuje energię spoczynkową albo liczy energię kinetyczną. Silnik robi to wszędzie bezpiecznie —
+wzorem, który nie odejmuje jedynki (β²γ²/(γ + 1)), i w podwyższonej precyzji. Jedyne odejmowanie energii spoczynkowej służy wyłącznie
+jako bezpiecznik przy emisji fotonu, a jego błąd (ok. 10⁻⁷ eV) jest sto razy mniejszy niż tolerancja tego bezpiecznika. Wyniki linii
+wodoru z silnika nie wymagają więc żadnej korekty; błąd dotyczył tylko prototypów badawczych.
+
 #### Rozszczepienie 3D zgadza się z Diracem (audyt 1087)
 
 Powtórzyliśmy test rozszczepienia poziomów 3D₅/₂ i 3D₃/₂ wodoru — te same przebiegi co w audytach 1069 i 1081, ruch identyczny

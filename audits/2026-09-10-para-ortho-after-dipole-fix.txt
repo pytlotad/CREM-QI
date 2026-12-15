@@ -15501,3 +15501,8 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1087b. RAPORT.  F=0 1 076,574, F=1 1 083,683 MHz; F1 - F0 7,109 (proton 7,119); reszty D - R_ref <= 0,09 MHz.
 1087c. POST HOC.  Reszta -0,70 MHz = punkt blokady (J, L) poza calkowitymi (-0,79 MHz z odniesienia); deficyt 1069 / 1081 = blad odczytu.
 1087d. DECYZJA.  SPHI + regula 1068 przechodzi test prospektywny 3D (n 2 i n 3); otwarte: punkt blokady (J, L).
+1088. Przeglad silnika pod katem kasowania cyfr w gamma - 1 / energii kinetycznej; bez biegow, bez zmian kodu (data audits/data/section-1088/).
+1088a. WYNIK.  Wg preregu a TAK (glowna: brak miejsc klasy A), s NIE formalnie (dwie stabilne drogi energii kinetycznej).
+1088b. RAPORT.  Klasa B: crem_collapse.hpp:10422 (bezpiecznik odrzutu, 1e-7 eV wobec 1,4e-5 eV), diagnostyka, wykresy wiazki.
+1088c. POST HOC.  Brak.
+1088d. DECYZJA.  Silnik wolny od bledu prototypow; wyniki linii wodoru bez korekty.

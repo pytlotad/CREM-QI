@@ -1,0 +1,45 @@
+PREREG 1087 -- 2026-12-14 22:29:47 CET
+TEST 3D (1069 / 1081) Z ODCZYTEM EJs (gamma - 1 BEZ KASOWANIA CYFR): 3D5/2 (L 3) I 3D3/2 (L 2) WODORU, F = 0 / F = 1.
+(OFFLINE, ../section-1085/local1085.cpp bez zmian, EAVG 1, CMD 1; silnik nietkniety.)  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1086).
+
+JUZ PRZED PREREGIEM
+- 1069 (Eev): Delta_rule F=0 1 062,883, F=1 1 070,122 MHz (0,9866 / 0,9868); 1081 (EJa, te same biegi): 1 060,288 / 1 067,397 (0,9842 / 0,9843).
+- 1085 / 1086: energia (gamma - 1) M C^2 protonu w prototypach traci cyfry (pila R(J) kolowych +- 18,7 MHz, srednia +18,9 MHz);
+  z EJs czysta dynamika = Sommerfeld + odrzut do 0,12 MHz (n 2, n 3, e do 0,87, H i H/2).
+- Szacunek (1086, z liczb 1081 / 1085 / 1086): Delta_EJs ~ 1 080,28 MHz (0,9995 Diraca); per kanal F=0 ~ 1 077,0, F=1 ~ 1 084,1 MHz.
+- Prognoza (jak 1069): Dirac (mu) 1 080,832 MHz; czesc protonowa -/+ 3,560; F=0 1 077,272, F=1 1 084,392 MHz.
+ZMIANA  Tylko odczyt: 12 linii runs/jobs1069.py (te same nazwy) + EAVG=1 CMD=1, program local1085 (ruch identyczny z 1069).
+  ana1087.py = ana1081.py z EJ := EJs; reguly i progi 1069 bez zmian.
+BIEGI  12, xargs -P 3, ulimit -v 2500000, ~ 4 h.
+PYTANIA (wodor F = 0 i F = 1 osobno; Ps nie dotyczy)
+ H1087i (porzadkowa)  Wiersze poza 7 kolumnami EAVG / CMD identyczne z runs1069.
+ H1087h (GLOWNA H)  = H1069h.
+ H1087d (GLOWNA D)  Delta_rule (EJs, k -> 0) / prognoza (Dirac + proton) w [0,998; 1,002] dla F=0 i F=1.
+ H1087j  Srednia F / 1,6435443e-7 w [0,999; 1,001].
+ Raport: per k, kwadratowo; Delta z EJa i Eev z tych samych biegow (1081 / 1069); reszty D - R_ref per stan; MHz, cm, ueV.
+DECYZJA
+  d TAK: SPHI + regula 1068 przechodzi test prospektywny 3D; struktura subtelna Diraca z geometrii sprawdzona dla n 2 i n 3; wiersz bilansu
+   "struktura subtelna" -> n 2 i n 3; deficyty 1069 - 1084 = blad odczytu prototypu.
+  d NIE: raport reszt per stan decyduje.
+RAPORT  out/ana1087.txt.
+LIMITS  q 10; trzy k; MODE 1, plaszczyzna; prognoza bez pomiaru (3D5/2 - 3D3/2 niezmierzone; Model.md).
+UJAWNIENIE  Szacunek 1 080,28 MHz przed preregiem; wynikow biegow nie znam.  ana1087.py pisany po preregu.
+
+UZUPELNIENIE 1 -- 2026-12-15 02:15:48 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 2026-12-14 22:30:14, 12 biegow do 2026-12-15 02:15:14 (0 FAIL, puste *.err); ana1087.py (= ana1081 z EJ := EJs) napisany
+  po starcie, przed wynikami (kompilacja skladni).
+ODSTEPSTWA.  Brak.  Etykieta naglowka w out/ana1087.txt "(poza EJa)" odziedziczona z ana1081 -- porownanie pomija 7 kolumn EAVG / CMD.
+WERDYKTY (wodor F = 0, F = 1; out/ana1087.txt).
+ H1087i TAK: 12/12 wierszy identycznych z runs1069 poza 7 kolumnami.
+ H1087h (GLOWNA H) TAK (jak 1069).
+ H1087d (GLOWNA D) TAK: F=0 1 076,574 MHz wobec 1 077,272 (0,999352), F=1 1 083,683 wobec 1 084,392 (0,999346).
+   Per k F=0 1 077,33 / 1 078,03 / 1 079,54; kwadratowo 1 076,672 MHz.
+ H1087j TAK: srednia 1 080,129 MHz = 27,7553 cm = 4,46705 ueV, / Dirac 0,999349.  F1 - F0 7,109 MHz (czesc protonowa 7,119).
+RAPORT.  Reszty D - R_ref (k -> 0): 3D5/2 +0,092 / +0,080, 3D3/2 -0,001 / -0,005 MHz (EJa: +2,66 / +18,86; Eev: +2,55 / +16,1).
+POST HOC (nie reguly).  Pozostale -0,70 MHz (-6,5e-4) wobec Diraca: odniesienie Sommerfelda w punktach blokady (J, L) = (3 - 1,238e-4,
+  3 - 1,238e-4) i (3 - 2,308e-4, 2 + 5,936e-4) daje rozszczepienie 1 080,036 MHz zamiast 1 080,829 (-0,79 MHz) -- glownie L stanu 3D3/2
+  przesuniete o +5,9e-4 przez blokade; po tym zostaje +0,09 MHz (reszta 3D5/2).  Deficyt 1069 / 1081 (-1,3 / -1,6 %) byl w calosci
+  bledem odczytu energii prototypu (zaokraglenie gamma - 1 protonu); punkt blokady psi daje -6,5e-4.
+DECYZJA (wg preregu, d TAK).  SPHI + regula 1068 przechodzi test prospektywny 3D: struktura subtelna Diraca z geometrii (bez importow)
+  sprawdzona dla n 2 (1065) i n 3 (1087) do 7e-4; czesc protonowa F = 0 / F = 1 zgodna do 0,14 %.  Wiersz bilansu "struktura subtelna"
+  -> n 2 i n 3.  Otwarte: punkt blokady (J, L) poza calkowitymi (-0,79 MHz przy n 3).

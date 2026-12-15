@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Rozszczepienie 3D zgadza się z Diracem (audyt 1087)
+
+Powtórzyliśmy test rozszczepienia poziomów 3D₅/₂ i 3D₃/₂ wodoru — te same przebiegi co w audytach 1069 i 1081, ruch identyczny
+co do cyfry — tylko z energią liczoną bez błędu zaokrąglenia. Wynik: 1 080,13 MHz (27,755 cm, 4,4671 µeV) wobec 1 080,83 MHz
+z teorii Diraca, czyli zgodność do 0,065 %, w obu stanach nadsubtelnych (F = 0: 1 076,57, F = 1: 1 083,68 MHz; różnica 7,11 MHz
+wobec przewidywanych 7,12). Niedobór 1,3–1,6 %, który goniliśmy przez kilkanaście audytów, był w całości błędem odczytu energii
+w prototypie. Model odtwarza więc strukturę subtelną wodoru z samej geometrii — bez wstawiania wzoru Diraca — dla n = 2 i n = 3.
+Pozostałe 0,7 MHz wynika z tego, że pole prowadzące zatrzaskuje orbitę odrobinę obok całkowitych wartości działania; to zostaje
+do zbadania. Pomiaru tego rozszczepienia w literaturze nie ma, dlatego porównujemy z teorią.
+
 #### Mechanika modelu zgadza się z Sommerfeldem co do 0,1 MHz (audyt 1086)
 
 Przeliczyliśmy z poprawionym odczytem energii także orbity wydłużone — siedem orbit przy n = 2 i n = 3, od kołowych po bardzo

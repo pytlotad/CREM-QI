@@ -1,0 +1,52 @@
+prognoza: kontrola n 2 1.66412862e-06 Ha (1065: 1,66412862e-6) | n 3 1.64354429e-07 Ha = 1080.832 MHz
+=== H1087i: identycznosc z runs1069 (poza EJa) ===
+  H5_P_F_H_F0_n3_L6_q10_k05: T
+  H5_P_F_H_F0_n3_L6_q10_k10: T
+  H5_P_F_H_F0_n3_L6_q10_k20: T
+  H5_P_F_H_F1_n3_L6_q10_k05: T
+  H5_P_F_H_F1_n3_L6_q10_k10: T
+  H5_P_F_H_F1_n3_L6_q10_k20: T
+  H3_P_F_H_F0_n3_L4_q10_k05: T
+  H3_P_F_H_F0_n3_L4_q10_k10: T
+  H3_P_F_H_F0_n3_L4_q10_k20: T
+  H3_P_F_H_F1_n3_L4_q10_k05: T
+  H3_P_F_H_F1_n3_L4_q10_k10: T
+  H3_P_F_H_F1_n3_L4_q10_k20: T
+H1087i: TAK
+=== H1087h (GLOWNA H) = H1069h ===
+  F0 j 5/2: L0 - 3.0 -1.238e-04 | dL0 -7.08e-11 | J0 - 3 -1.238e-04 | dJ_faz -4.500e-09 | held T | ncyc 2120/2120/2120 | st None/None/None
+  F1 j 5/2: L0 - 3.0 -1.238e-04 | dL0 -3.11e-10 | J0 - 3 -1.238e-04 | dJ_faz +4.500e-09 | held T | ncyc 2120/2120/2120 | st None/None/None
+  F0 j 3/2: L0 - 2.0 +5.936e-04 | dL0 -1.52e-04 | J0 - 3 -2.308e-04 | dJ_faz +1.012e-08 | held T | ncyc 2120/2120/2120 | st None/None/None
+  F1 j 3/2: L0 - 2.0 +5.936e-04 | dL0 -1.52e-04 | J0 - 3 -2.308e-04 | dJ_faz -1.012e-08 | held T | ncyc 2120/2120/2120 | st None/None/None
+H1087h: TAK
+=== H1087d (GLOWNA D): Delta_rule (EJs) / (Dirac + proton) w [0,998; 1,002] ===
+  F0: Delta_rule 1076.574 MHz | pred 1077.272 (el. 1080.832 + proton -3.560) | rule/pred 0.999352 T | per k 1077.33 / 1078.03 / 1079.54 | kwadr. 1076.672 | (EJa: 1060.288, Eev: 1062.883)
+  F1: Delta_rule 1083.683 MHz | pred 1084.392 (el. 1080.832 + proton +3.560) | rule/pred 0.999346 T | per k 1084.44 / 1085.16 / 1086.67 | kwadr. 1083.745 | (EJa: 1067.397, Eev: 1070.122)
+H1087d: TAK
+=== H1087j: srednia F / Dirac w [0,999; 1,001] ===
+  srednia 1080.129 MHz = 27.7553 cm = 4.46705 ueV | / Dirac 0.999349 T | (Eev 1066.502 MHz, / Dirac 0.986742)
+  roznica F1 - F0 7.109 MHz (proton pred 7.119)
+H1087j: TAK
+=== RAPORT: reszta D - R_ref(J, L) per stan (k -> 0 liniowo; per k) ===
+  EJs F0 j 5/2: per k +0.06 / +0.05 / -0.02 | k0 lin. +0.092 | kwadr. +0.037 MHz
+  EJs F1 j 5/2: per k +0.05 / +0.05 / -0.02 | k0 lin. +0.080 | kwadr. +0.017 MHz
+  EJs F0 j 3/2: per k +0.00 / +0.00 / +0.01 | k0 lin. -0.001 | kwadr. +0.005 MHz
+  EJs F1 j 3/2: per k -0.00 / +0.00 / +0.00 | k0 lin. -0.005 | kwadr. -0.016 MHz
+  EJa F0 j 5/2: per k +3.08 / +3.53 / +4.37 | k0 lin. +2.663 | kwadr. +2.608 MHz
+  EJa F1 j 5/2: per k +3.07 / +3.53 / +4.37 | k0 lin. +2.652 | kwadr. +2.589 MHz
+  EJa F0 j 3/2: per k +18.90 / +18.87 / +18.97 | k0 lin. +18.856 | kwadr. +18.985 MHz
+  EJa F1 j 3/2: per k +18.90 / +18.87 / +18.97 | k0 lin. +18.852 | kwadr. +18.969 MHz
+  Eev F0 j 5/2: per k +4.14 / +5.77 / +8.95 | k0 lin. +2.551 | kwadr. +2.483 MHz
+  Eev F1 j 5/2: per k +4.13 / +5.77 / +8.95 | k0 lin. +2.541 | kwadr. +2.466 MHz
+  Eev F0 j 3/2: per k +2021.55 / +4029.70 / +8040.51 | k0 lin. +16.149 | kwadr. +11.573 MHz
+  Eev F1 j 3/2: per k +2021.49 / +4029.50 / +8040.44 | k0 lin. +16.017 | kwadr. +11.776 MHz
+  F0: Delta_E0 27132.886 | Delta_D 1080.132 MHz (1.002655)
+  F1: Delta_E0 27140.021 | Delta_D 1080.125 MHz (0.996065)
+  Dirac (mu) 1080.832 MHz; Dirac x (1 + 2 a_e) 1083.339; silnik 1080.82; pomiaru 3D5/2 - 3D3/2 brak
+  F0: 1076.574 MHz = 27.8469 cm = 4.45235 ueV
+  F1: 1083.683 MHz = 27.6642 cm = 4.48175 ueV
+=== WERDYKTY ===
+H1087i: TAK
+H1087h: TAK
+H1087d: TAK
+H1087j: TAK

@@ -15506,3 +15506,8 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1088b. RAPORT.  Klasa B: crem_collapse.hpp:10422 (bezpiecznik odrzutu, 1e-7 eV wobec 1,4e-5 eV), diagnostyka, wykresy wiazki.
 1088c. POST HOC.  Brak.
 1088d. DECYZJA.  Silnik wolny od bledu prototypow; wyniki linii wodoru bez korekty.
+1089. Punkt blokady psi poza calkowitymi: opor pamieci pola x jadro W; model offline pola wobec archiwow; bez biegow (audits/data/section-1089/).
+1089a. WYNIK.  Wg preregu m TAK (glowna: kolowe n 3 -1,2379e-4 / model -1,2378e-4, n 2 +3,119e-6 / +3,125e-6), b TAK (slepe; druk kodu NIE), i TAK, e NIE.
+1089b. RAPORT.  Ps n 2 +1,2129e-5 / +1,2118e-5; n 1 do 3e-7; y ~ GAM^2 (n 3: -3,2e-5 przy GAM/2, -8,2e-6 przy GAM/4); 3D: J 3D5/2 -0,089, J 3D3/2 ~ -0,24 MHz.
+1089c. POST HOC.  2P1/2 (e 0,866, perycentrum < W) poza modelem zerowej mocy psi: chi i precesja porownywalne z oporem pamieci.
+1089d. DECYZJA.  Przesuniecie J w blokadzie = artefakt GAM / W, nie fizyka; dalej blokada chi (L 3D3/2, +0,96 MHz).

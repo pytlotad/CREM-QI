@@ -1,0 +1,97 @@
+AUDYT 1089 -- PUNKT BLOKADY PSI POZA CALKOWITYMI: OPOR PAMIECI POLA (WIEK DEPOZYTOW) x JADRO W; MODEL OFFLINE POLA WOBEC ARCHIWOW
+(BEZ BIEGOW CREM, BEZ ZMIAN KODU; model pola napisany w Pythonie wg local1065.cpp; dane: archiwa 1087, 1065, 1056, 885).
+PREREG 2026-12-15 06:15:39 CET.  Polecenie autora: "Zrobmy 1" (kandydat 1 z 1088: punkt blokady (J, L) poza calkowitymi, z archiwow, bez biegow).
+
+JUZ PRZED PREREGIEM (ujawnione)
+- 1087 / 1082 / 1083: kolowa n 3 (wodor, SPHI) J - 3 = -1,238e-4 niezaleznie od k (KAPPA); eliptyczna n 3 L 2: J - 3 -2,29e-4, L - 2 +5,9e-4
+  (k -> 0, L dryfuje); kolowa n 2 (1065) +3,1e-6; eliptyczna n 2 L 1 -2,75e-5.  1075: J - 3 niezalezne od DX (0,4 / 0,2) do 1e-7.
+  925 (1S, eliptyczna): y_psi niezalezne od GAM; 926: blokada 1S = zgodnosc fazy na orbicie precesujacej.  1056 RAPORT: J_phi - 3 wodor
+  -1,24e-4, Ps -4,5e-4 / -4,6e-4.  884 / 885: blokada n 1 przy koncie GBAL zasilonym 0,999996 - 1,000001 (biegi z GBAL, nie S0).
+- Przeglad przebiegu 1087 (H5 k10, H3 k10): J relaksuje od ~3 do punktu blokady w ~100-300 cyklach; kolumna dps (zegar psi na cykl / 2 pi)
+  = J_tot do 1e-8 w kolowej.  Punkt blokady to rownowaga dynamiczna, nie warunek poczatkowy.
+- Kod pola (local1065 = local878 = local885 w czesci pola): zapis co krok H przy r(t) z waga |v| H / (sqrt(2 pi) W), jadro Gaussa na siatce
+  DX obciete przy d^2 <= 9 W^2, dociera po TAUEX = 0,3 T0(N0), zanik GAM; sila KAPPA grad Re[psi e^{-i phi}] (Catmull-Rom).
+- MECHANIZM (rachunek przed preregiem): pole przy czastce pochodzi z poprzednich obiegow (TAUEX wyklucza biezacy); depozyty przed czastka sa
+  mlodsze niz za nia (zanik GAM) -> przy calkowitym J moment styczny != 0; blokada przesuwa J tak, by faza poslizgu go zniosla.
+  Najnizszy rzad (okrag, jadro nieobciete): y = J - n = -(GAM / om) (1 - (n W / a)^2) (1 - e^{-GAM T}) / (2 pi n).
+  Liczby juz policzone: wodor n 3 -1,244e-4, n 2 -3,4e-8 (czynnik jadra 1 - (n W / a)^2 = 1,1e-3: W = 2 ~ a / n), Ps n 3 (W 4) -4,58e-4,
+  Ps n 2 0.  Model ciagly z dokladna cieciwa i obcieciem 3W (bez skoku na granicy obciecia): wodor n 3 -1,291e-4, n 2 +1,51e-6, Ps n 3
+  -4,75e-4, Ps n 2 +6,0e-6.  Model siatkowy (ponizej) przy DX 0,1 / 0,05 dla wodoru n 3: -1,2377e-4 / -1,2370e-4 (kontrola zbieznosci kodu;
+  roznica wobec ciaglego = skok pola na granicy obciecia 3W, ktory program widzi przez siatke).  Modelu siatkowego przy DX biegow nie liczono.
+- Rozklad -0,80 MHz z post hoc 1087 (R_ref w punktach blokady): J kolowej 3D5/2 -0,089 MHz; 3D3/2: J -0,25, L +0,96 MHz.  Kolowa daje wiec
+  mala czesc; glowna czesc to L eliptycznej (blokada chi), poza zakresem modelu psi.
+
+MODEL (runs/gridmodel.py, po tym preregu tylko porzadkowanie; zmiany fizyki modelu zakazane)
+- Orbita: Kepler wzgledna, a = J^2 / mu, om = mu / J^3, e = sqrt(1 - (L / J)^2) (kolowa: e = 0), faza zrodla phi' = mu v^2 (okres: 2 pi J).
+- Pole w stanie ustalonym na orbicie scisle okresowej: zapisy z jednego okresu wieku [TAUEX, TAUEX + T) razy 1 / (1 - q),
+  q = e^{-GAM T - 2 pi i J}; zapisy co H; jadro na komorkach siatki (-BOX + i DX), obciecie d^2 <= 9 W^2; gradient Catmull-Rom 4 x 4.
+  TAUEX = 0,3 * 2 pi N0^3 / mu, BOX = ceil(N0^2 / mu (1 + E0) + max(3, 3 W + 1)) jak w programie (N0, E0, W, DX, GAM, H z naglowka biegu).
+- Kolowa: srednia sila styczna po polozeniu czastki (NP 256 punktow w cwiartce, symetria siatki).  Eliptyczna: srednia moc sily psi
+  (F . v) po czasie okresu (NP 600) i 4 orientacjach orbity wzgledem siatki (chi bez mocy: CHIP).  Punkt blokady y_pred = zero (sieczne).
+- Pominiete (ujawnione): precesja (~3,6e-5 rad / cykl n 3 L 2), PCOR, relatywistyczne a, om (O(alpha^2)), retardacja pola, chi.
+
+DANE (archiwa; y_obs = srednia ostatnich 20 % cykli; zegar psi: dps - n gdy kolumna dps jest (1065, 1087), inaczej
+  J_p - n = J_tot - (MS1 Phi1 + MS2 Phi2) / (2 pi) - n (local878 / local885, zegar z Thomasem-BMT)):
+  S3H  1087 H5_* (wodor n 3 kolowa, F0 / F1 x k 0,5 / 1 / 2; 6 biegow).
+  S2H  1065 H3_* (wodor n 2 kolowa SPHI, 6 biegow) i C3_* (bez SPHI, 2).
+  B3H  1056 O_H3_*, U_H3_* (wodor n 3 kolowa z wychwytu, N0 3,02 / 2,98; 4).   B3P  1056 O_P3_*, U_P3_* (Ps n 3, W 4; 4).
+  B2P  1056 C_O_P2_pPs (Ps n 2, W 4; 1).   B1   885 S0_* (n 1 kolowa, GBAL 0, wodor W 2 / Ps W 4; 4).
+  E3   1087 H3_* (wodor n 3 L 2 eliptyczna; 6).   E2   1065 H1_* (wodor n 2 L 1, 6) i K_* (n 2 L 3/2 kanal Z, 1).
+  Warunek ustalenia: |srednia(ostatnie 10 %) - srednia(70-80 %)| <= 2e-6; bieg nieustalony -> poza werdyktem (raport).
+
+PYTANIA / REGULY (tolerancja kolowych: |y_obs - y_pred| <= max(3e-6, 0,03 |y_pred|); eliptycznych: max(3e-6, 0,10 |y_pred|))
+ H1089i  Odczyt: w biegach z dps |dps - J_p| <= 2e-8 (S3H, S2H SPHI: J_p = J_tot - MS1 Phi1 / 2 pi).  Przewidywanie: TAK.
+ H1089m (GLOWNA M)  S3H i S2H: kazdy ustalony bieg w tolerancji kolowej (model siatkowy przy parametrach biegu).  Przewidywanie: TAK.
+ H1089b  Prognozy slepe: B3H, B3P, B2P, B1 -- kazdy ustalony bieg w tolerancji kolowej.  Przewidywanie: TAK.
+ H1089e  Eliptyczne E3, E2: kazdy ustalony bieg w tolerancji eliptycznej (zero mocy psi).  Przewidywanie: niepewne (pominieta precesja,
+         rzeczywiste L poza calkowitym, CHIR).
+ RAPORT: model wiodacy i ciagly przy tych samych parametrach; czula zaleznosc od W (czynnik 1 - (n W / a)^2) i GAM (y ~ GAM (1 - e^{-GAM T}));
+   zbieznosc numeryczna modelu (NP x 2, H x 2); wplyw na linie 3D: przesuniecie J kolowej -0,089 MHz, J eliptycznej -0,25 MHz -- jaka czesc
+   modelu; prognoza y przy GAM / 2 i GAM / 4 (do pozniejszych biegow); oba kanaly F (wodor) / p-Ps, o-Ps osobno.
+
+DECYZJA
+- m TAK: przesuniecie J w blokadzie kolowej = opor pamieci pola (skonczone GAM, jadro W), nie fizyka; n 2 bliskie zera to przypadek
+  W = a / n.  Dalej: (a) blokada chi (L eliptycznej, glowne -0,7 MHz) tym samym rachunkiem; (b) poprawka zegara psi o y_pred albo GAM -> 0.
+- m NIE: mechanizm niepelny lub model zly -- raport roznic, bez poprawek.
+- b NIE przy m TAK: model nie przenosi sie na inne W / n / masy -- do autora.
+- e TAK: J eliptycznej z tego samego mechanizmu; e NIE: dodatkowy wklad (precesja, chi) -- raport.
+
+RAPORT (format): tabela per bieg: zbior, kanal, k, y_obs, y_pred, roznica, T/N; srednie per zbior; linie: tylko rozklad -0,80 MHz (bez nowych
+  linii -- audyt nie zmienia modelu); znaczenie dla rozwoju modelu.
+LIMITS.  Mechanizm i liczby modelu wiodacego / ciaglego dla S3H, S2H, B3P, B2P znane przed preregiem (wyzej); wartosci obserwowane S3H, S2H,
+  E3, E2 znane (1065 / 1087), B3H / B3P w przyblizeniu (1056 RAPORT); B1 i B2P nieogladane.  Model pomija precesje i chi; eliptyczny tylko J.
+UJAWNIENIE.  Przed preregiem: przeglad dwoch przebiegow 1087, kod pola, model wiodacy / ciagly (liczby wyzej), kontrola siatkowa DX 0,1 / 0,05
+  dla wodoru n 3, wyszukanie biegow kolowych w listach zadan 870-1087 (885 G z GBAL 1 odrzucone: obcinanie konta przesuwa blokade).
+
+UZUPELNIENIE 1 -- 2026-12-15 06:27:27 CET (po analizie; reguly wyzej bez zmian)
+CZASY.  runs/gridmodel.py (Ring + Orbit; Orbit przyspieszony siatka czasow okresu po preregu -- ta sama fizyka, kontrola e = 0 wobec Ring
+  -1,2388e-4 / -1,2377e-4 przy DX 0,1), runs/lockmodel.py (wiodacy / ciagly), runs/ana1089.py napisane po preregu, przed wynikami;
+  analiza 06:19:18 - 06:27:10 (out/ana1089.txt).  Biegow CREM brak.
+ODSTEPSTWA.  (1) TAUEX i BOX brane z naglowka biegu (nie z N0 -- naglowek drukuje N0 z 4 cyframi); mimosrod z L / J.  (2) H1089i sprawdzone
+  takze na 2 biegach C3 (bez SPHI; J_p z obu skladnikow spinu) -- poza preregiem, wynik jak SPHI.  (3) Kod ana1089 liczy zbior bez ani jednego
+  biegu ustalonego jako N; prereg ("kazdy ustalony bieg") daje dla takiego zbioru werdykt pusty.  Dotyczy B3P (Ps n 3, 1056: TEND 1,5e5,
+  440 cykli, ustalenie 2,1e-5 > 2e-6): druk "H1089b: NIE" w out/ana1089.txt jest skutkiem kodu; werdykt wg preregu nizej.
+WERDYKTY (wodor F = 0 / F = 1; Ps p-Ps / o-Ps osobno; wszystkie kanaly identyczne do 1e-9).
+ H1089i TAK: |dps - J_p| <= 4,2e-10 (14 biegow).
+ H1089m (GLOWNA M) TAK: S3H (n 3) y_obs -1,2379e-4 wobec y_pred -1,2378e-4 (roznica -2 .. -5e-9, 6/6, F0 i F1); S2H (n 2) +3,1193e-6 wobec
+   +3,1250e-6 (roznica -6e-9, 8/8, w tym C3 bez SPHI).  Model wiodacy n 2 -3,4e-8, ciagly +1,5e-6: znak i wielkosc n 2 daje dopiero siatka
+   (skok obcietego jadra), przy czynniku jadra 1 - (n W / a)^2 = 1,1e-3.
+ H1089b TAK wg preregu (druk kodu NIE, ODSTEPSTWO 3): B3H (wodor n 3 z wychwytu N0 3,02 / 2,98) -1,2378 / -1,2379e-4 wobec -1,2378 / -1,2379e-4
+   (4/4, roznica <= 4e-9); B2P (Ps n 2, nieogladane) +1,2129e-5 wobec +1,2118e-5 (roznica 1,1e-8); B1 (n 1, nieogladane) wodor -4,10e-7 wobec
+   -7,03e-7, Ps -1,64e-6 wobec -1,96e-6 (roznica ~3e-7 < 3e-6, 4/4).  B3P nieustalone (raport): O -4,481e-4, U -4,620e-4 (zbiegaja z obu stron),
+   srednia -4,551e-4 wobec -4,553e-4; kazdy w tolerancji (1,4e-5).
+ H1089e NIE: E3 (n 3 L 2) 6/6 w tolerancji (y_obs -2,10 / -2,12 / -2,16e-4 przy k 0,5 / 1 / 2, zalezne od k; model -2,238e-4); E2K (n 2 L 3/2,
+   kanal Z) -1,612e-5 wobec -1,579e-5 T; E2 (n 2 L 1, e 0,866) 0/6: y_obs +0,03 / -1,24 / -3,71e-6 wobec -1,722e-5 N.
+RAPORT.  Zbieznosc modelu (S3H / S2H): NP x 2 -4,7e-9, H x 2 +3e-9 / +9e-9.  Wiodacy / ciagly / siatkowy: wodor n 3 -1,244 / -1,291 /
+  -1,238e-4; Ps n 3 -4,58 / -4,75 / -4,55e-4; Ps n 2 0 / +6,0e-6 / +1,21e-5; n 1 wodor +3,0e-6 / +3,4e-7 / -7,0e-7.  Prognoza GAM (wodor n 3):
+  1e-3 -1,238e-4, 5e-4 -3,23e-5, 2,5e-4 -8,24e-6 (~ GAM^2).  Rozszczepienie 3D: J 3D5/2 -0,089 MHz (model = obs); J 3D3/2 przy stalym L
+  -0,24 MHz (dps; z J_tot 1087 -0,25); L 3D3/2 (+0,96 MHz, blokada chi) poza modelem.
+POST HOC (nie reguly).  E2 (2P1/2): perycentrum a (1 - e) = 0,54 < W = 2 -- jadro obejmuje cala okolice perycentrum i obie galezie orbity,
+  precesja najwieksza (L 1); obserwowane y zalezy od k (sila psi w blokadzie niezerowa, rownowazona przez chi).  Model zerowej mocy psi
+  pomija chi i precesje, wiec dla orbit, gdzie te czlony sa porownywalne z oporem pamieci, nie wystarcza.  Liniowo k -> 0: E3 -2,08e-4
+  (model -2,24e-4), E2 +1,2e-6.
+DECYZJA (wg preregu, m TAK).  Przesuniecie J w blokadzie kolowej to opor pamieci pola: depozyty z poprzednich obiegow maja przed czastka inny
+  wiek niz za nia (GAM), co przy calkowitym J daje moment styczny; blokada przesuwa faze o y, by go zniesc.  y zalezy tylko od GAM, W, DX,
+  TAUEX, n, mu -- nie od k, spinu, kanalu ani dynamiki -- i maleje ~ GAM^2.  n 2 bliskie zera to przypadek W = a / n (dla wodoru W 2 i Ps W 4).
+  To artefakt parametrow pola, nie fizyka.  Dalej: (a) blokada chi (L 3D3/2, glowne +0,96 MHz) tym samym rachunkiem z chi;
+  (b) poprawka zegara psi o y_pred albo biegi z GAM / 4 (y n 3 -8e-6).

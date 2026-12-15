@@ -1,0 +1,8 @@
+Audit 1089 -- punkt blokady psi poza calkowitymi: opor pamieci pola (wiek depozytow) x jadro W; model offline pola wobec archiwow.
+Bez biegow CREM, bez zmian kodu silnika i prototypow.
+prereg1089.txt       prereg 2026-12-15 06:15:39 CET + UZUPELNIENIE 1 (06:27:27 CET)
+runs/gridmodel.py    model pola wg local1065.cpp (zapisy co H, jadro na siatce DX obciete 3W, TAUEX, GAM, Catmull-Rom); Ring (kolowa,
+                     zero sily stycznej), Orbit (Kepler, zero mocy psi)
+runs/lockmodel.py    model wiodacy (wzor) i ciagly (bez siatki) -- raport
+runs/ana1089.py      reguly H1089i / m / b / e; dane z archiwow runs1087, runs1065, runs1056, runs885 (rozpakowane do $SCR)
+out/ana1089.txt      wynik (SCR=<katalog roboczy> python3 runs/ana1089.py)

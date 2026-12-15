@@ -12729,6 +12729,19 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd się bierze przesunięcie punktu blokady (audyt 1089)
+
+W prototypie stan atomu „trzyma” pole ψ: cząstka zostawia w nim ślad z fazą swojego zegara, a ślad ją prowadzi. Stan kołowy n = 3
+ustawiał się jednak nie przy J = 3, tylko o 1,24·10⁻⁴ niżej, a stan n = 2 prawie dokładnie przy całkowitym. Okazało się, że to
+skutek pamięci pola, nie fizyki. Ślad dociera do pola z opóźnieniem i stopniowo zanika, więc przy cząstce leży ślad z poprzednich
+obiegów — przed nią młodszy, za nią starszy. Ta asymetria pcha cząstkę wzdłuż orbity, a blokada przesuwa fazę tak, żeby to pchnięcie
+znieść. Odtworzyliśmy pole w osobnym, prostym programie i policzyliśmy, gdzie pchnięcie znika: wynik zgadza się z przebiegami do
+dziewiątego miejsca po przecinku dla n = 3 i n = 2, także w przebiegach, których wcześniej nie oglądaliśmy (pozytonium n = 2,
+stany n = 1). Stan n = 2 wypada prawie zero przez przypadek: szerokość śladu W = 2 jest akurat równa promieniowi orbity podzielonemu
+przez n. Przesunięcie maleje z kwadratem szybkości zaniku pola, więc da się je usunąć dłuższą pamięcią pola. W rozszczepieniu 3D
+odpowiada jednak tylko za około 0,3 MHz; większa część pozostałej różnicy siedzi w drugim polu (χ), które ustawia kształt orbity —
+to następny krok.
+
 #### Główny silnik nie ma błędu zaokrąglenia (audyt 1088)
 
 Skoro w prototypie energia ruchu protonu traciła cyfry, sprawdziliśmy cały kod głównego silnika modelu (ok. 51 tys. wierszy): każde

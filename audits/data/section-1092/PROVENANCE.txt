@@ -1,0 +1,5 @@
+Audit 1092 -- slepy test 3D: prognoza modelu blokady psi + chi przy GAM 5e-4, DX 0,2 zapisana przed biegami.  Silnik bez zmian.
+prereg1092.txt     prereg 2026-12-16 13:17:55 CET
+runs/pred1092.py   prognoza (SCR, KIN = skompilowany ../section-1090/runs/kin1090.cpp) -> out/pred1092.txt, out/pred1092.json
+runs/jobs1092.py, runs/all.sh   8 biegow (../section-1085/local1085.cpp bez zmian)
+ana1092.py         reguly; REF=<rozpakowane runs1087> python3 ana1092.py > out/ana1092.txt

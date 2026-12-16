@@ -1,0 +1,31 @@
+PREREG 1092 -- 2026-12-16 13:17:55 CET
+SLEPY TEST 3D: PROGNOZA MODELU BLOKADY PSI + CHI (1089 / 1090) PRZY GAM 5e-4 I DX 0,2, ZAPISANA PRZED BIEGAMI (wodor F = 0 / F = 1; Ps nie dotyczy).
+(OFFLINE, ../section-1085/local1085.cpp BEZ ZMIAN; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy slepy test 3D z mniejszym GAM i DX 0,2".
+
+JUZ PRZED PREREGIEM
+- 1087 (GAM 1e-3, DX 0,4): odchylka rozszczepienia 3D5/2 - 3D3/2 od Diraca + protonu (regula 1068, EJs), k 0,5 / 1: F0 +0,059 / +0,757, F1 +0,047 /
+  +0,765 MHz; k -> 0 z tych dwoch k: -0,639 / -0,672 MHz (z trzech k -0,70).
+- 1090 po poprawce: model oddaje L i J 3D3/2 w 1087; werdykty po poprawce bledu przy znanych danych, dlatego ten test.
+- Model wobec 1087: bieg - model = +0,085 / +0,081 MHz (k 0,5 / 1) -- znana reszta energii, NIE dodana do prognozy.
+- KOREKTA ZAPOWIEDZI.  W 1091 napisalem, ze niedobor powinien zmalec z GAM.  Model daje co innego: opor psi (J) maleje ~GAM^2, ale L* chi nie:
+  N_chi i sztywnosc rosna razem ~1/GAM^2.  Zrodlo L* - 2: precesja p = 1/(2 C^2 L^2).  Model przy p = 0 / p / 2p: -3,8e-5 / +6,88e-4 / +1,414e-3.
+  Nazwa "opor pamieci chi" (1090) jest wiec bledna: to przesuniecie blokady chi na orbicie z precesja.
+ZMIANA  8 linii 1087 (k 0,5 i 1; nazwy te same): DX 0,4 -> 0,2; GAM 1e-3 -> 5e-4; KAPPA i KAPR x 0,25 (ta sama umowa 0,2 GAM^2 / mu, to samo tempo
+  ustalania na cykl).  W 2, TEND 3,6e5 (2 120 cykli), H 0,005 bez zmian.  k 2 pominiete (siatka minimalna; prognoza jest na kazde k).
+PROGNOZA (out/pred1092.txt / .json; runs/pred1092.py; bez parametrow dopasowanych)
+  3D5/2: J = L = 3 - 3,226e-5.   3D3/2: k 0,5 L - 2 +6,057e-4, J - 3 -6,48e-5; k 1 +4,807e-4, -6,43e-5; p-p L ~1e-5.
+  Odchylka rozszczepienia: k 0,5 -0,935; k 1 -0,733; k -> 0 -1,137 MHz (F0 = F1).  Rozszczepienie k -> 0: F0 1 076,135, F1 1 083,255 MHz.
+REGULY (F0 i F1 osobno; ana1092.py)
+ H1092h  (porzadkowa) 8/8 bez STOP, blokada trzyma (warunki 1069).  Przewidywanie: TAK.
+ H1092d  (GLOWNA D) |odchylka biegu - prognoza| <= 0,10 MHz przy k 0,5 i przy k 1 oraz <= 0,15 MHz przy k -> 0.  Przewidywanie: TAK.
+ H1092l  3D3/2: |L_bieg - L_prognoza| <= max(3e-5, 5 % |L - 2|) w 4/4.  Przewidywanie: TAK.
+ H1092j  |J_bieg - J_prognoza| <= 5e-6 w 8/8.  Przewidywanie: TAK.
+ H1092f  falowanie L 3D3/2 (p-p, druga polowa) <= 4e-5 w 4/4 (1087: 1,2 - 1,3e-4).  Przewidywanie: TAK.
+ RAPORT: zmiana wobec 1087; MHz, cm, ueV; kat precesji.
+DECYZJA
+- d i l TAK: niedobor 3D pochodzi z blokady psi + chi; czesc L nie zniknie przez GAM ani DX, trzeba zmienic budowe pola chi (np. zapis w ukladzie
+  obracajacym sie z orbita); zdanie "artefakt parametrow GAM" w dokumentach poprawic.
+- d NIE, l TAK: polozenie blokady dobre, ale energia ma inny skladnik -- raport.   l NIE: model 1090 nie przewiduje, wynik 1090 to opis po fakcie.
+LIMITS  Jedno q i jedno W; GAM i DX zmienione razem, wiec bieg nie rozdziela ich wplywu (model: DX daje glownie falowanie).
+UJAWNIENIE  ana1092.py napisany przed preregiem i sprawdzony na danych 1087 (skladnia; daje liczby 1087 podane wyzej); wynikow biegow nie znam.
+BIEGI  xargs -P 3, ulimit -v 2500000; szacunek z 1075: ~2,5 - 3 h na bieg, ~8 - 9 h razem.

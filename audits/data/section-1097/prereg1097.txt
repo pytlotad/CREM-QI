@@ -1,0 +1,33 @@
+PREREG 1097 -- 2026-12-16 21:08:41 CET
+SLEPY TEST 3D REGULY XROT 2 (oba pola w ukladzie osi elipsy) Z ODCZYTEM ZAPISANYM Z GORY, I SLEPY TEST SAMEJ POPRAWKI ODCZYTU W 2P (wodor F = 0 / F = 1).
+(OFFLINE, ../section-1096/local1096.cpp BEZ ZMIAN; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy slepy test 3D nowej reguly z poprawionym odczytem".
+
+JUZ PRZED PREREGIEM
+- 1096: XROT 2 daje przewidziany punkt blokady 2P, ale energia +0,2 do +0,3 MHz ponad prognoze (glowna regula NIE).  Post hoc: ruch calego atomu narasta przez
+  krok czasu (~H^2) i wchodzi do EJs i J; po odjeciu przyrostu 2P1/2 zgodne do 0,04 MHz przy GAM 5e-4.
+- KOREKTA REKOMENDACJI Z 1096: zakladalem, ze 3D sprawdzi takze poprawke odczytu.  Archiwum 1093: w 3D3/2 ped atomu rosnie ~100 razy slabiej (perycentrum dalej od
+  protonu), poprawka = 1e-4 MHz.  3D testuje wiec tylko regule XROT 2.  Poprawke odczytu testuja dodane biegi 2P1/2 z polowa kroku (H 0,0025).
+ODCZYT (ustalony teraz)  D = <EJs + mu / (2 J^2)> z ostatnich 20 % cykli minus przyrost ruchu atomu od cykli 2 - 21: dE = <EJa - EJi>, dJ = <dJc>;
+  D_popr = D - dE + (mu / n^3) dJ; poziom = D_popr + (mu / n^3) x faza protonu (1068).  Faza a_e dziala przez J i wchodzi do linii wzorem 1095 (sprawdzonym w 2P).
+PROGNOZA
+  3D (out/pred1096b.json, wypchnieta w commicie cd218f4b, przed biegami 1096; F0 = F1; GAM 5e-4): odchylka 3D5/2 - 3D3/2 od Diraca + a_e + protonu
+    k 0,5 / 1 / -> 0: +0,287 / +0,468 / +0,106 MHz.  3D3/2: L - 2 -1,523e-4 / -2,646e-4, J - 3 -5,830e-5 / -5,831e-5; 3D5/2: -3,226e-5.
+    Czyli k -> 0: F0 1 079,886, F1 1 087,005, srednia 1 083,445 MHz (Dirac + a_e 1 083,339).
+  2P1/2 przy H 0,0025: ruch atomu w D -0,318 -> -0,043 MHz (P ~ H^2 / 3,9 z orbit swobodnych, dopasowanie kwadratowe do biegow 1096);
+    odczyt SUROWY, bez zadnej poprawki, powinien wrocic do prognozy 1096: +0,549 / +0,603 / +0,495 MHz (oczekiwane +0,04 powyzej wartosci poprawionych).
+BIEGI  12 (runs/jobs1097.py): 2P1/2 H 0,0025, k 0,5 / 1, F0 / F1 (4; TEND 120 000); 3D3/2 i 3D5/2, XROT 2, RCOR 0, AEPSI 2, JDIG 1, DX 0,2, k 0,5 / 1, F0 / F1
+  (8; TEND 240 000 zamiast 360 000: w 1093 blokada ustalona po ~180 000).  2P3/2 z archiwum 1096 (H 0,005; kolowy, ped atomu nie rosnie).  Ok. 2 h 15 min.
+REGULY (ana1097.py)
+ H1097h  (porzadkowa) 12/12 bez STOP; zmiana L <= 3e-6 i J <= 1e-6 miedzy 60 - 80 % a 80 - 100 % cykli.
+ H1097l  |L - prognoza| <= 1,5e-5 (n 3) i 3e-6 (n 2); |J - prognoza| <= 1e-6; 12/12.
+ H1097d  (GLOWNA D) odchylka 3D w 0,05 MHz od prognozy przy k 0,5 i 1 oraz 0,08 MHz przy k -> 0, F0 i F1.
+ H1097r  (GLOWNA R) 2P przy H 0,0025: odczyt SUROWY w 0,10 / 0,10 / 0,20 MHz od prognozy (te same progi, ktorych nie spelnil 1096) ORAZ odczyt poprawiony zgodny
+         z poprawionym przy H 0,005 do 0,03 MHz przy kazdym k, F0 i F1.
+ H1097s  ruch atomu w D 2P1/2 przy H 0,0025: -0,043 +- 0,020 MHz, 4/4.
+ Przewidywania: wszystkie TAK; najmniej pewne l (3D3/2 k 1: w 1093 model mylil sie w L o 7,7e-6) i d.
+DECYZJA
+- l, d, r TAK: XROT 2 z ta regula odczytu wchodzi do zestawu prototypu dla n 2 i n 3 (zamiast PCOR + RCOR + XROT 1); dalej czynnik L / (L - MS2).
+- d TAK, r NIE: XROT 2 dobra dla 3D, przyczyna nadwyzki 2P zle rozpoznana -- nie wchodzi.   d NIE, r TAK: odczyt dobry, regula pol nie przenosi sie na n 3 -- nie wchodzi.
+LIMITS  Brak dostepnego pomiaru 3D5/2 - 3D3/2 (szukano ponownie, nie znaleziono), wiec 3D porownane z Diraciem + a_e, nie z doswiadczeniem.  Import a_e i czynnika L / (L - MS2);
+  w 3D faza a_e dodana wzorem, nie odczytana z biegu.  Jedno GAM, q, W, DX.  Pc z calego poprzedniego cyklu.  H 0,0025 tylko dla 2P1/2.
+UJAWNIENIE  ana1097.py napisany przed preregiem, sprawdzony na biegach TEND 5 000 (nieustalone; widziano L, J i odchylki w trakcie ustalania) i na archiwum 1096.

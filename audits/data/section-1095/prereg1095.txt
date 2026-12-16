@@ -1,0 +1,32 @@
+PREREG 1095 -- 2026-12-16 18:32:27 CET
+a_e W STRUKTURZE SUBTELNEJ PROTOTYPU: DLACZEGO g = 2,0023 NIE PRZESUWA POZIOMOW I CO DAJE FAZA ANOMALNA W ZEGARZE PSI (wodor 2P, F = 0 / F = 1).
+(OFFLINE, local1095.cpp = ../section-1093/local1093.cpp + AEPSI; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy a_e w strukturze subtelnej prototypu".
+
+JUZ PRZED PREREGIEM (rachunek)
+- 1094: srednia 2P3/2 - 2P1/2 przy k 0,5 i XROT 1 10 945,502 MHz; pomiar 10 969,045(15) MHz (Hagley, Pipkin 1994); brak 23,5 MHz.
+- SPHI: faza elektronu MS2 (theta' - Omega_2) wchodzi TYLKO do zegara chi.  Omega_2 na cykl / 2 pi = (1/2 + a) / (C L)^2, precesja apsyd p = (1/2) / (C L)^2:
+  przy g = 2 spin obraca sie razem z osia elipsy i reszta znika -- dlatego L calkowite daje Sommerfelda = Diraca dla g = 2.  Z a zostaje poslizg
+  -MS2 a / (C L)^2, ktory przesuwa L o ~3e-8, czyli poziom o ~1e-3 MHz: rzad alpha^4, nie alpha^2.  a_e jest wiec w programie, ale nie w zegarze energii.
+- Proton tym samym czlonem Thomasa-BMT wchodzi do zegara psi i przesuwa poziom (czesc protonowa, 1068).  Elektron ma tam wejsc tylko z czescia ANOMALNA
+  (czesc g = 2 juz siedzi w geometrii SPHI; calosc liczylaby sie podwojnie).
+ZMIANA  AEPSI 1: d phi_psi -= MS2 Omega_a, Omega_a = Omega_2(G2) - Omega_2(2)  (klasycznie; poziom MS2 a mu / (n^3 C^2 L^2)).
+        AEPSI 2: to samo razy L / (L - MS2)  (skonczone przesuniecie dzialania katowego o spin; MS2 a mu / (n^3 C^2 L (L - MS2)); ta sama postac co DIRK 1058).
+  STATUS: wartosc a_e (G2) to dana wejsciowa z pomiaru, nie wynik geometrii.  Czynnik L / (L - MS2) to HIPOTEZA: znalem wzor Diraca-Pauliego i wiem, ze z nim
+  sie zgadza; nie jest wyprowadzony z rownan prototypu.  Reguly 1 / L^2 nie dobieram -- jest wprost z Thomasa-BMT na orbicie.
+- Sprawdzone: AEPSI 0 = local1093 co do znaku; zmiana fazy na cykl zgodna ze wzorem do 1e-3 (TEND 2 000).
+PROGNOZA (out/pred1095.txt; F0 = F1)
+  AEPSI 1: 2P1/2 -25,381, 2P3/2 +6,345, rozszczepienie +31,726 MHz -> 10 977,228 MHz (+8,18 od pomiaru; 2,5 a_e zamiast 2 a_e Diraca-Pauliego).
+  AEPSI 2: 2P1/2 -16,921, 2P3/2 +8,460, rozszczepienie +25,381 MHz -> 10 970,883 MHz (+1,84 od pomiaru; reszta = przesuniecie pol z 1094).
+BIEGI  8: 2P1/2 i 2P3/2, F0 / F1, k 0,5, XROT 1, AEPSI 1 i 2 (linie 1094 A / D); AEPSI 0 z archiwum 1094.  Ok. 40 min.
+REGULY (ana1095.py)
+ H1095h  (porzadkowa) 8/8 ustalone, bez STOP (warunki 1094).
+ H1095e  (GLOWNA E) zmiana energii mechanicznej EJs wobec AEPSI 0 w tym samym stanie (czysty pomiar w biegu, bez reguly 1068) w 0,6 MHz od prognozy, 8/8.
+ H1095f  orbita bez zmian: |dL| <= 1e-6 i |dD| <= 0,6 MHz, 8/8 (a_e dziala przez J, nie przez ksztalt).
+ H1095p  (GLOWNA P) AEPSI 2: srednia F0 / F1 (1094 + zmiana EJs z biegow) w 3 MHz od pomiaru.
+ H1095q  AEPSI 1: srednia dalej niz 5 MHz od pomiaru (klasyczne 1 / L^2 nie wystarcza).
+ Przewidywania: wszystkie TAK.
+DECYZJA
+- e, f, p, q TAK: brak 2P wobec pomiaru = a_e w zegarze psi; AEPSI 2 do zestawu prototypu JAKO REGULA Z IMPORTEM POSTACI (jak DIRK); dalej wyprowadzenie
+  czynnika L / (L - MS2) z geometrii.   e TAK, p NIE: faza dziala, postac zla.   e NIE: faza w psi nie przenosi sie na energie -- raport.
+LIMITS  Jedno k i q; tylko 2P; H1095p nie jest slepym testem postaci (znana z teorii), tylko sprawdzeniem, ze prototyp ja niesie; stany S i poprawki QED poza zakresem.
+UJAWNIENIE  ana1095.py napisany przed preregiem i sprawdzony na danych 1094; po probie poprawiono regule p (brala a_e ze wzoru zamiast z biegow).

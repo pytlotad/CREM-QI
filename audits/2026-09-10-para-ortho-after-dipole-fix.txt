@@ -15518,3 +15518,10 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1090b. RAPORT.  J do 1,7e-7 (n 3) / 1,6e-6 (n 2); L(k) z rownowagi momentow bez dopasowania; sam opor chi +6,6e-4 (3D3/2).
 1090c. POST HOC.  Falowanie L do 1,3e-4 niewyjasnione (nie skok Maslova, nie siatka modelu); odchylka 2P1/2 ~ KAPR; NaN 1071 ~ przepelnienie e^{GAM t}.
 1090d. DECYZJA.  Model chi niepelny; niedoboru 3D nie przypisywac jeszcze w calosci blokadzie.
+1090e. SPROSTOWANIE (1091, 2026-12-16).  Skrypt liczyl kat orbity = 0 (repr liczby numpy).  Po poprawce: l TAK (glowna, 6/6), s TAK (-0,723 / -0,714 MHz),
+  b NIE (9/28, 2P1/2), j NIE formalnie (STOP); a - d wyzej niewazne w tej czesci.  DECYZJA: niedobor 3D = punkt blokady psi + chi, artefakt parametrow pola.
+1091. Falowanie L w blokadzie chi: siatka pola czy inna przyczyna; archiwa 1073 (DX 0,4) / 1075 (DX 0,2); bez biegow (audits/data/section-1091/).
+1091a. WYNIK.  Wg preregu g NIE formalnie (glowna: okres 0,042 -> 0,021 rad, przepowiedziane 0,0238 -> 0,0119), n NIE, k TAK, m TAK.
+1091b. RAPORT.  Amplituda 2,0e-5 -> 2,4e-6 (~DX^3); srednie L zgodne do 1,8e-5; 1087: wybor okna L zmienia wklad 3D3/2 o ok. -0,12 MHz.
+1091c. POST HOC.  Skrajne y elipsy wzgledem linii siatki: 94 - 96 % wariancji (DX 0,4), 71 - 77 % (DX 0,2).
+1091d. DECYZJA.  Wg preregu bez wyboru przyczyny; post hoc i poprawiony 1090 wskazuja siatke pola.  L usredniac po kacie albo DX 0,2.

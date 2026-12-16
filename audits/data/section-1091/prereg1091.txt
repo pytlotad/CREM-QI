@@ -1,0 +1,47 @@
+AUDYT 1091 -- FALOWANIE L W BLOKADZIE CHI: SIATKA POLA (DX) CZY INNA PRZYCZYNA; POROWNANIE ARCHIWOW 1073 (DX 0,4) I 1075 (DX 0,2)
+(BEZ BIEGOW CREM, BEZ ZMIAN KODU).
+PREREG 2026-12-16 12:23:41 CET.  Polecenie autora: "Zrobmy falowanie L z archiwow 1073 i 1075" (kandydat 1 z 1090).
+
+JUZ PRZED PREREGIEM (ujawnione)
+- 1090: L w biegach n 3 faluje (p-p do 1,3e-4) momentem chi; w 1087 k 0,5 okres w kacie ok. 0,025 rad (oko), DX / r_a = 0,4 / 15,7 = 0,0255.
+  Model siatkowy 1090 NIE daje zaleznosci momentu chi od kata (4 cyfry), czyli przemawia przeciw siatce.  Skok Maslova odrzucony.
+- 1073 (n 3, L 3/2, kanal Z, q 10, k 0,5 / 1 / 2, DX 0,4): p-p L w 2. polowie 8,4 / 7,9 / 8,6e-5 (wydruk 1090).  1075 = te same biegi, DX 0,2;
+  przebiegow 1073 i 1075 nie ogladano.  1075 podal: J_r i J jak przy DX 0,4 do 2e-5 / 1e-7, dL0 -3,0e-6.
+- Przepis: r_a = 9,005 (1 + 0,866) = 16,80; przesuniecie apocentrum o komorke: 0,0238 rad (DX 0,4), 0,0119 rad (DX 0,2).
+
+ANALIZA (runs/ana1091.py)
+- x = L(cykl) od cyklu 600 do konca, po odjeciu wielomianu 2. stopnia w om; om = suma (dtheta - 2 pi).
+- Okres P: najlepsze dopasowanie sinusa w om (najmniejsze kwadraty), P od 0,006 do 0,08 rad, krok 1 % ; R2 = czesc wariancji; A = odch. std. x.
+  Siatka okresow obejmuje harmoniczne, wiec podany tez drugi najlepszy okres (oddalony o > 20 %).
+- rho = korelacja x(cykl) miedzy DX 0,4 i DX 0,2 przy tym samym k.
+
+REGULY (kanal Z; 3 pary)
+ H1091g (GLOWNA G, siatka)  w >= 2 z 3 par: P(DX 0,4) w 0,0238 +-15 % ORAZ P(DX 0,2) w 0,0119 +-15 % ORAZ A(0,2) / A(0,4) <= 0,5.
+   Przewidywanie: niepewne (okres 1087 za, model 1090 przeciw).
+ H1091n (nie siatka)  w 3 z 3 par: rho >= 0,8 ORAZ A(0,2) / A(0,4) w [0,8; 1,25].  Przewidywanie: niepewne.
+ H1091k (okres w kacie czy w czasie)  w zbiorze DX 0,4: rozrzut (max - min) / srednia okresu w kacie mniejszy niz w cyklach.  Przewidywanie: TAK, jesli siatka.
+ H1091m  srednia L (ostatnie 20 %) przy DX 0,2 i 0,4 rozni sie o <= 5e-5 w 3/3.  Przewidywanie: TAK.
+ RAPORT: P, A, R2, drugi okres na bieg; to samo P dla 1087 (3D3/2, F0, k 0,5 / 1 / 2); granica k -> 0 L z pelnej 2. polowy wobec ostatnich 20 %
+   i jej wplyw na wklad 3D3/2 (kanal 1087).
+
+DECYZJA
+- g TAK: falowanie = siatka; poziomy z usrednienia po calkowitych okresach albo mniejszy DX; model 1090 ma luke w siatce.
+- n TAK: siatka wykluczona; przyczyna w dynamice (nastepny audyt).
+- oba NIE: raport, bez wyboru przyczyny.
+LIMITS.  Trzy pary w jednym stanie; calkowity kat 0,19 - 0,22 rad (8 - 9 okresow po 0,0238).  Post hoc wolno szukac innej przyczyny, oznaczonej.
+
+UZUPELNIENIE 1 -- 2026-12-16 13:00:04 CET (po analizie; reguly wyzej bez zmian)
+CZASY.  runs/ana1091.py napisany po preregu, przed wynikami; posthoc1091.py po wynikach.  Biegow CREM brak.
+ODSTEPSTWA.  Brak w regulach.  Wykryty blad 1090 (kat om) poprawiony i 1090 przeliczony (tam UZUPELNIENIE 2).
+WERDYKTY (kanal Z).
+ H1091g (GLOWNA G) NIE formalnie (0/3): okresy 0,0418 / 0,0426 / 0,0414 rad (DX 0,4) i 0,0210 / 0,0212 / 0,0214 (DX 0,2) poza przepowiedzianymi
+   0,0238 / 0,0119 (zalozone apocentrum); polowienie okresu (0,50) i spadek amplitudy (0,120 - 0,123 <= 0,5) spelnione.
+ H1091n NIE (0/3): rho -0,06 / -0,15 / -0,09.
+ H1091k TAK: rozrzut okresu 0,030 w kacie, 0,151 w cyklach.
+ H1091m TAK: srednie L zgodne do 1,8e-5 (-0,4 / +0,6 / +1,8e-5).
+RAPORT.  A 1,9 - 2,1e-5 (DX 0,4), 2,3 - 2,5e-6 (DX 0,2), stosunek ~ DX^3.  1087: okresy zle okreslone (krotki zakres kata); L - 2 (k -> 0) ostatnie 20 %
+  +5,94e-4, druga polowa +6,65e-4: wklad 3D3/2 rozni sie o ok. -0,12 MHz.
+POST HOC (nie reguly).  Faza skrajnych y obracajacej sie elipsy wzgledem linii siatki tlumaczy 94 - 96 % wariancji (DX 0,4) i 71 - 77 % (DX 0,2); kontrole
+  DX x 0,7 - 1,4: 17 - 63 % i 2 - 28 %.  Skan modelu kin1090: moment chi p-p 0,44 (DX 0,4) i 0,063 (DX 0,2), czyli L p-p ~4e-5 (kwazistatycznie, 5 katow).
+DECYZJA (wg preregu: oba NIE -> raport bez wyboru przyczyny).  Post hoc i poprawiony 1090 (korelacja 0,998 w tych biegach) wskazuja siatke pola:
+  nieregularnosc interpolacji gradientu przy stycznosci toru z linia siatki.  Regula g pozostaje NIE, bo przepowiedziany okres byl zly.

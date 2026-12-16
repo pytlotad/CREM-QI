@@ -12729,15 +12729,21 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd falowanie kształtu orbity (audyt 1091)
+
+W przebiegach kształt orbity nie stał w miejscu, tylko powoli falował. Porównaliśmy te same przebiegi policzone na zwykłej i na dwa
+razy gęstszej siatce pola: na gęstszej fala jest dwa razy krótsza i osiem razy mniejsza. Orbita bardzo powoli się obraca, a jej skrajne
+punkty mijają kolejne linie siatki — to ślad obliczeń, nie fizyka. Formalnie główna hipoteza nie przeszła, bo przewidzieliśmy zły
+okres fali. Przy tej okazji znaleźliśmy błąd w naszym skrypcie do audytu 1090 i poprawiliśmy jego wyniki.
+
 #### Drugie pole ustawia kształt orbity (audyt 1090)
 
 Orbitę trzymają dwa pola: ψ pilnuje jej wielkości, a χ kształtu. Sprawdziliśmy, czy z samej budowy tych pól wynika niewielkie
 przesunięcie kształtu orbity 3D₃/₂, od którego zależy brakujące 0,7 MHz w rozszczepieniu 3D. Pole ψ lekko skręca wydłużoną orbitę,
-a χ musi to skręcenie zrównoważyć — i robi to kosztem małej zmiany kształtu. Rachunek bez żadnych dopasowań dobrze oddaje wielkość
-orbity (do dziesięciomilionowych części dla n = 3) i to, jak kształt zależy od siły ψ. Sam kształt trafia jednak tylko z dokładnością
-około 10⁻⁴, a to za mało: dla linii daje −0,86 MHz zamiast −0,71 MHz, więc ustalonego z góry progu 0,10 MHz nie spełnia. W przebiegach
-kształt dodatkowo powoli faluje, czego rachunek nie pokazuje i czego przyczyny jeszcze nie znamy. Wynik jest więc negatywny, choć
-kierunek wygląda na właściwy.
+a χ musi to skręcenie zrównoważyć — kosztem małej zmiany kształtu. Rachunek bez żadnych dopasowań oddaje wielkość i kształt tej orbity,
+razem z falowaniem, i daje dla linii −0,72 MHz wobec −0,71 MHz z przebiegów. Brakujące 0,7 MHz jest więc skutkiem ustawień pól
+w prototypie, a nie błędem opisu struktury subtelnej. Dla stanu 2P₁/₂ kształt jeszcze się nie zgadza. (Sprostowanie: pierwsza wersja
+tego rachunku miała błąd w skrypcie i dawała wynik negatywny.)
 
 #### Skąd się bierze przesunięcie punktu blokady (audyt 1089)
 

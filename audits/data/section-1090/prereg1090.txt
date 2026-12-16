@@ -66,3 +66,18 @@ POST HOC (nie reguly).
      wszystkie trzy biegi padaja w tej samej chwili; nie sprawdzone biegiem.
 DECYZJA (wg preregu, l NIE).  Model chi niepelny.  Kierunek potwierdzony: L stanow eliptycznych ustala rownowaga momentow psi + chi, zaleznosc od k i J
   z modelu bez dopasowania; wklad do linii ma wlasciwy znak i 1,21 wartosci.  Nie wolno jeszcze twierdzic, ze caly niedobor 3D to artefakt blokady.
+
+UZUPELNIENIE 2 -- 2026-12-16 13:00:04 CET (SPROSTOWANIE: blad skryptu; model, dane, reguly i progi bez zmian)
+BLAD.  ana1090.py przekazywal kat orientacji om do kin1090 przez repr() liczby numpy ("np.float64(0.005)"), co program czytal jako 0: cala tablica
+  katow byla policzona dla om = 0.  Wykryty w 1091 (posthoc1091.py: bezposredni skan kata daje zaleznosc momentu chi).  Poprawka: repr(float(x)),
+  nic wiecej w rachunku.  Poprawka powstala po obejrzeniu wynikow; progi z preregu.  Wynik: out/ana1090_popr1091.txt (poprzedni, bledny: out/ana1090.txt).
+WERDYKTY POPRAWIONE (zastepuja UZUPELNIENIE 1).
+ H1090l (GLOWNA L) TAK (6/6): L - 2 obs / model k 0,5 +1,018 / +1,147e-4; k 1 -3,387 / -3,192e-4; k 2 -1,322 / -1,288e-3; korelacja L(cykl) 1,000 /
+   1,000 / 0,994, p-p 1,3 / 1,3, 1,2 / 1,2, 0,39 / 0,42e-4.
+ H1090b NIE (9/28): E3s 4/4 (roznice 7 - 9e-6), Z3 3/3 (<= 2,0e-5), E3t 0/3 tylko przez STOP (roznice 6 - 8e-6, korelacja 1,000); E2 2/6, E2q 0/12
+   (2P1/2: roznice 4,7e-5 / 1,3e-4 / 4,1e-4 dla q 10 / 30 / 100, jak poprzednio).
+ H1090j NIE formalnie (31/34, STOP 1071): |J_obs - J_pred| <= 2,8e-7 (n 3), <= 1,1e-6 (n 2).
+ H1090s TAK: wklad 3D3/2 do rozszczepienia obs -0,714, model -0,723 MHz (roznica 0,009; prog 0,10).
+NIEWAZNE z UZUPELNIENIA 1: "N_chi w modelu nie zalezy od kata orbity", POST HOC (b) "model siatkowy go nie daje", "model chi niepelny" dla n 3.
+DECYZJA (wg preregu, l TAK i s TAK).  Niedobor rozszczepienia 3D (-0,7 MHz) = punkt blokady obu pol, artefakt parametrow (GAM, W, DX, KAPPA / KAPR), nie
+  fizyka reguly SPHI + 1068.  b NIE: mechanizm w tej postaci dziala dla n 3; 2P1/2 poza progiem L (~ KAPR), przyczyna otwarta.

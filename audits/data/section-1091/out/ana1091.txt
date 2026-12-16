@@ -1,0 +1,23 @@
+=== 1073 (DX 0,4) ===
+  Z_P_Q_H_Z_n3_L3_q10_k05            P 0.0418 rad (395 cykli) R2 0.76 | drugi 0.0515 R2 0.19 | A 1.87e-05 p-p 7.42e-05 | L 20% 1.5004612 L 50% 1.5004538 | om 0.2239
+  Z_P_Q_H_Z_n3_L3_q10_k10            P 0.0426 rad (424 cykli) R2 0.81 | drugi 0.0525 R2 0.20 | A 1.96e-05 p-p 7.69e-05 | L 20% 1.5002751 L 50% 1.5002770 | om 0.2128
+  Z_P_Q_H_Z_n3_L3_q10_k20            P 0.0414 rad (459 cykli) R2 0.78 | drugi 0.0510 R2 0.26 | A 2.06e-05 p-p 8.57e-05 | L 20% 1.4999008 L 50% 1.4999114 | om 0.1906
+=== 1075 (DX 0,2) ===
+  Z_P_Q_H_Z_n3_L3_q10_k05_dx02       P 0.0210 rad (199 cykli) R2 0.58 | drugi 0.0722 R2 0.18 | A 2.30e-06 p-p 9.27e-06 | L 20% 1.5004573 L 50% 1.5004581 | om 0.2239
+  Z_P_Q_H_Z_n3_L3_q10_k10_dx02       P 0.0212 rad (211 cykli) R2 0.55 | drugi 0.0329 R2 0.19 | A 2.35e-06 p-p 9.40e-06 | L 20% 1.5002811 L 50% 1.5002819 | om 0.2128
+  Z_P_Q_H_Z_n3_L3_q10_k20_dx02       P 0.0214 rad (238 cykli) R2 0.45 | drugi 0.0319 R2 0.22 | A 2.48e-06 p-p 1.10e-05 | L 20% 1.4999183 L 50% 1.4999174 | om 0.1906
+=== pary ===
+  k05: P 0.0418 -> 0.0210 | A(0,2)/A(0,4) 0.123 | rho -0.064 | dL srednia -3.87e-06 | g N n N
+  k10: P 0.0426 -> 0.0212 | A(0,2)/A(0,4) 0.120 | rho -0.148 | dL srednia +5.97e-06 | g N n N
+  k20: P 0.0414 -> 0.0214 | A(0,2)/A(0,4) 0.120 | rho -0.087 | dL srednia +1.75e-05 | g N n N
+  rozrzut okresu DX 0,4: w kacie 0.030, w cyklach 0.151
+=== RAPORT 1087 3D3/2 F0 ===
+  H3_P_F_H_F0_n3_L4_q10_k05          P 0.0329 rad (793 cykli) R2 0.81 | drugi 0.0405 R2 0.55 | A 1.72e-05 p-p 7.80e-05 | L 20% 2.0001018 L 50% 2.0001578 | om 0.0878
+  H3_P_F_H_F0_n3_L4_q10_k10          P 0.0360 rad (1001 cykli) R2 0.92 | drugi 0.0292 R2 0.73 | A 1.66e-05 p-p 5.24e-05 | L 20% 1.9996613 L 50% 1.9996855 | om 0.0761
+  H3_P_F_H_F0_n3_L4_q10_k20          P 0.0254 rad (1014 cykli) R2 0.93 | drugi 0.0206 R2 0.71 | A 8.90e-06 p-p 3.19e-05 | L 20% 1.9986777 L 50% 1.9986705 | om 0.0529
+  L - 2 (k -> 0, liniowo): ostatnie 20 % +5.936e-04, druga polowa +6.652e-04; wplyw na wklad 3D3/2 ok. -0.116 MHz
+=== WERDYKTY ===
+H1091g (GLOWNA G): NIE
+H1091n: NIE
+H1091k: TAK
+H1091m: TAK

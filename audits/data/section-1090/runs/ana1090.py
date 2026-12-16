@@ -2,7 +2,7 @@
 import os, math, subprocess, tarfile, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 D = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(D, '..', '..'); SCR = os.environ['SCR']; KIN = os.environ['KIN']
-OUT = open(os.path.join(D, '..', 'out', 'ana1090.txt'), 'w')
+OUT = open(os.path.join(D, '..', 'out', 'ana1090_popr1091.txt'), 'w')
 def pr(s): print(s, flush=True); OUT.write(s + '\n'); OUT.flush()
 MP = 1836.15267343; mu = MP / (MP + 1); C = 137.0; G1, G2 = 5.5856946893, 2.00231930436
 kap2 = (G2 / 2 - 0.5) * MP / (MP + 1) + (G2 / 2) / (MP + 1)      # electron Thomas-BMT coefficient (two-body)
@@ -20,13 +20,13 @@ def load(p):
 def kin(J, L, p, h, om, n):
     T = 2 * math.pi * n ** 3 / mu; nc = int(math.ceil(10 / (h['GAM'] * T)))
     a = [J, L, p, mu, C, h['MS2'], kap2, h['W'], h['DX'], h['GAM'], h['TAUEX'], h['BOX'], h['H'], om, nc]
-    return np.array([float(x) for x in subprocess.run([KIN] + [repr(x) for x in a], capture_output=True, text=True, check=True).stdout.split()[:5]])
+    return np.array([float(x) for x in subprocess.run([KIN] + [repr(x) if isinstance(x, int) else repr(float(x)) for x in a], capture_output=True, text=True, check=True).stdout.split()[:5]])
 TAB = {}
 def table(n, L, h, om_min, om_max):
     key = (n, L, h['MS2'], h['W'], h['DX'], h['GAM'], h['TAUEX'], h['BOX'], h['H'])
     st = 0.005 if n == 3 else 0.01; oms = np.arange(-2 - int(math.ceil(-om_min / st)), int(math.ceil(om_max / st)) + 3) * st
     if key in TAB and TAB[key][0][-1] >= oms[-1] - 1e-9 and TAB[key][0][0] <= oms[0] + 1e-9: return TAB[key]
-    import pickle, hashlib; cf = os.path.join(SCR, 'tab' + hashlib.md5(repr((key, oms[0], oms[-1])).encode()).hexdigest() + '.pkl')
+    import pickle, hashlib; cf = os.path.join(SCR, 'tabp' + hashlib.md5(repr((key, oms[0], oms[-1])).encode()).hexdigest() + '.pkl')
     if os.path.exists(cf): TAB[key] = pickle.load(open(cf, 'rb')); return TAB[key]
     J0, p0 = n - 2e-4, 1 / (2 * C * C * L * L); dJ, dL, dp = 2e-4, 2e-4, 1e-5
     pts = [(o, x) for o in oms for x in ((J0, L, p0), (J0 + dJ, L, p0), (J0, L + dL, p0), (J0, L, p0 + dp))]

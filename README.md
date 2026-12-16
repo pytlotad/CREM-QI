@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd bierze się poprawka, którą braliśmy z teorii (audyt 1098)
+
+Nadwyżka magnetyzmu elektronu wchodziła do naszego prototypu przez wzór zapożyczony z teorii Diraca. Spróbowaliśmy go wyprowadzić.
+Pomysł jest prosty: elektron, którego magnes byłby dwa razy słabszy niż w zwykłej teorii, wcale nie odczuwałby ruchu po orbicie, więc
+atom musiałby wyglądać tak, jakby elektron w ogóle nie wirował. Ten warunek i zwykła proporcjonalność wystarczają, by dostać cały wzór.
+
+Dokładne obliczenie potwierdziło to dla ośmiu stanów, w których elektron omija środek atomu. W dwóch stanach, w których elektron dociera
+do samego protonu, warunek zawiódł. Reguła zapisana z góry obejmowała wszystkie dziesięć, więc uczciwy werdykt brzmi: jeszcze nie.
+Próba na samym prototypie też minęła się z progiem (4 MHz zamiast 2 MHz, przy przesunięciu 7296 MHz), bo we wzorze pominęliśmy to, że
+proton także się porusza. Dla prawdziwego elektronu ta pomyłka to tylko 0,014 MHz.
+
 #### Prognoza najpierw, wynik potem (audyt 1097)
 
 Nową regułę, w której oba pola obracają się razem z osią orbity, sprawdziliśmy na innym stanie atomu: 3D zamiast 2P. Prognoza była

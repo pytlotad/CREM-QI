@@ -6,7 +6,7 @@ import sys, os, math, numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 from mpmath import mp, mpf, sqrt as ms
-mp.dps = 30
+mp.dps = 30; R0F = float(os.environ.get('R0F', 25))
 def ES(n, x, C): al = 1 / mpf(C); return float(mpf(C) ** 2 * ((1 + al ** 2 / (mpf(n) - mpf(x) + ms(mpf(x) ** 2 - al ** 2)) ** 2) ** mpf(-.5) - 1))
 def level(n, K, C, a, e0, w):
     c = a / (2 * C * C); rm = n * n * 1.0; R = 12. * n * n + 25 * n
@@ -14,7 +14,7 @@ def level(n, K, C, a, e0, w):
     if a == 0:
         r0 = 1e-9; g = math.sqrt(K * K - 1 / C ** 2); y0 = [1., -1 / (C * (g - K))] if K < 0 else [1. / (C * (g + K)), 1.]
     else:
-        r0 = abs(c) / 25; q = 2 * c / r0 - 2 * K; y0 = [1., -1 / (C * q)] if c > 0 else [-(1 + 2 * C * C * r0) / (C * q), 1.]
+        r0 = abs(c) / R0F; q = 2 * c / r0 - 2 * K; y0 = [1., -1 / (C * q)] if c > 0 else [-(1 + 2 * C * C * r0) / (C * q), 1.]
     def mis(e):
         k = dict(method='DOP853', rtol=1e-13, atol=1e-300, args=(e,)); o = y0; x = math.log(r0); X = np.linspace(x, math.log(rm), 12)
         for p, q_ in zip(X[:-1], X[1:]): o = solve_ivp(f, (p, q_), o, **k).y[:, -1]; o = o / np.abs(o).max()
@@ -31,7 +31,7 @@ if __name__ == '__main__':
             u = 1 / C ** 2; D0 = ES(n, L, C); w = .02 * u
             if test: out.append((level(n, K, C, 0., D0, .4 * u) - D0) / u); continue
             law = s * 2 / (2 * n ** 3 * L * (L - s)); r = [level(n, K, C, 0., D0, w)]
-            for a in (.00115965, -.5): e0 = r[0] + a * law * u; r.append(level(n, K, C, a, e0, .45 * abs(a * law * u)))
+            for a in (.00115965, -.5): r.append(level(n, K, C, a, r[0], 4 * abs(a * law * u)))   # after the prereg: window centred on the a = 0 level, not on the law
             kg = ES(n, L - s, C); out.append(((r[1] - r[0]) / (.00115965 * u) / law, (r[2] - r[0]) / (-.5 * u) / law, (r[2] - kg) / u / abs(.5 * law)))
         lab = f'{n}{nm}{int(2 * j)}/2'
         if test: print(lab, 'a = 0, blad poziomu w jedn. alfa^2:', ' '.join(f'{x:+.1e}' for x in out)); continue

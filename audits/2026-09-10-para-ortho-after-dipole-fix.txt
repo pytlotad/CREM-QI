@@ -15554,3 +15554,7 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1097b. WYNIK 2P.  Odczyt surowy przy H 0,0025 do 0,02 MHz od prognozy; ruch atomu w D -0,318 -> -0,042 MHz (prognoza -0,043).
 1097c. RAPORT.  3D F0 1 079,888, F1 1 087,008, srednia 1 083,448 MHz (+1,0e-4 od Diraca + a_e; pomiaru nie znaleziono); 2P srednia 10 969,527, +0,482 od pomiaru 10 969,045(15).
 1097d. DECYZJA.  XROT 2 z tym odczytem w zestawie prototypu (n 2, n 3) zamiast PCOR + RCOR + XROT 1; dalej czynnik L / (L - MS2).
+1098. Wyprowadzenie czynnika L / (L - MS2): E_a = 2a [E_S(L) - E_S(L - MS2)] z liniowosci w g, atomu bez spinu przy g = 1 i geometrii przy g = 2 (audits/data/section-1098/derivation1098.txt).
+1098a. WYNIK.  Wg preregu a, c TAK; b (glowna) NIE: Dirac-Pauli przy g = 1 zgodny dla l >= 1 (8/8, do 5e-6), stany S nie; d (glowna) NIE: prototyp -4,1 / +2,1 MHz, prog 2; e NIE (blad progu).
+1098b. POST HOC.  S: dla g < 2 czynnik (g - 1) / (3 - g), dla g >= 2 prawo dokladne.  d: odrzut protonu, mu^2 zamiast mu (reszta 0,02 / 0,53 MHz); w linii 2P -0,014 MHz.
+1098c. DECYZJA.  Czynnik formalnie pozostaje importem; uzasadniony dla l >= 1, otwarty dla S.  Wartosc a_e: import.

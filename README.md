@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Mała poprawka do magnesu elektronu (audyt 1095)
+
+Elektron jest odrobinę silniejszym magnesem, niż wynika z prostej teorii: o 0,116 %. W naszym prototypie kształt orbity sam daje
+strukturę dla „prostego” elektronu, a ta nadwyżka nie docierała do energii. Dopisaliśmy ją do zegara, który wyznacza energię. Orbita
+zmieniła energię dokładnie o tyle, ile przewidział rachunek, a rozszczepienie 2P zbliżyło się do pomiaru z 23,5 MHz do 1,9 MHz
+(na 10 969 MHz). Dwie rzeczy pochodzą tu jednak spoza modelu: sama wielkość nadwyżki, wzięta z pomiaru, oraz dokładna postać wzoru,
+którą znaliśmy z teorii Diraca. Prostsza, klasyczna postać myli się o 8 MHz.
+
 #### Ten sam pomysł w stanie 2P (audyt 1094)
 
 Sprawdziliśmy obracające się pole na stanie 2P₁/₂, którego rachunek dotąd nie opisywał. Brakowało w nim jednej rzeczy: pole χ lekko

@@ -30,3 +30,21 @@ DECYZJA
   czynnika L / (L - MS2) z geometrii.   e TAK, p NIE: faza dziala, postac zla.   e NIE: faza w psi nie przenosi sie na energie -- raport.
 LIMITS  Jedno k i q; tylko 2P; H1095p nie jest slepym testem postaci (znana z teorii), tylko sprawdzeniem, ze prototyp ja niesie; stany S i poprawki QED poza zakresem.
 UJAWNIENIE  ana1095.py napisany przed preregiem i sprawdzony na danych 1094; po probie poprawiono regule p (brala a_e ze wzoru zamiast z biegow).
+
+UZUPELNIENIE 1 -- 2026-12-16 19:12:18 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 18:33:09, 8 biegow do 19:12:14 (0 FAIL, puste *.err); ana1095.py bez zmian od preregu.   ODSTEPSTWA.  Brak.
+WERDYKTY (wodor F = 0, F = 1; out/ana1095.txt).
+ H1095h TAK (8/8).
+ H1095e (GLOWNA E) TAK (8/8): zmiana EJs F0 / F1: AEPSI 1 2P1/2 -25,410 / -25,341 (prognoza -25,381), 2P3/2 +6,340 / +6,336 (+6,345);
+   AEPSI 2 2P1/2 -16,940 / -16,947 (-16,921), 2P3/2 +8,460 / +8,457 (+8,460) MHz.  Najwieksza roznica 0,040 MHz (prog 0,6).
+ H1095f TAK (8/8): |dL| <= 3,1e-8, |dD| <= 0,589 MHz (blisko progu 0,6; patrz POST HOC).
+ H1095p (GLOWNA P) TAK: AEPSI 2 srednia 10 970,904 MHz, +1,859 MHz (+1,70e-4) od pomiaru 10 969,045(15).
+ H1095q TAK: AEPSI 1 srednia 10 977,215 MHz, +8,170 MHz.
+RAPORT (AEPSI 2, k 0,5, XROT 1).  F0 10 929,205 MHz = 2,74304 cm = 45,19956 ueV; F1 11 012,603 MHz = 2,72227 cm = 45,54447 ueV; srednia 2,73261 cm =
+  45,37201 ueV.  AEPSI 0: -23,543 MHz.  Reszta +1,86 MHz = znane przesuniecie pol przy XROT 1 (1094: +1,81 wobec Diraca).
+POST HOC (nie regula).  J_tot drukowane z 9 cyframi po przecinku; po zablokowaniu wszystkie cykle maja te sama zaokraglona wartosc, wiec srednia nie usuwa
+  bledu: 1e-9 w J to mu / n^3 x 1e-9 = 0,82 MHz (n 2) i 0,24 MHz (n 3).  Stad dD 2P3/2 +0,589 / -0,235 / +0,24 MHz przy dE zgodnym do 0,01 MHz, i najpewniej
+  wiekszosc rozrzutu energii "0,1 - 0,3 MHz" w 1092 - 1094 (tam przypisanego biegowi).  Werdykty tamtych audytow bez zmian.
+DECYZJA (wg preregu, e, f, p, q TAK).  Brak 2P wobec pomiaru = a_e w zegarze psi.  AEPSI 2 do zestawu prototypu jako regula z importem: wartosc a_e z pomiaru,
+  czynnik L / (L - MS2) z postaci Diraca-Pauliego (hipoteza skonczonego przesuniecia dzialania, niewyprowadzona).
+UWAGA AUTORA (w trakcie biegow): czy electronGFactor nie powinno byc 2,0.  Odpowiedz: w silniku zostaje wartosc zmierzona; geometria daje 2, a_e jest importem.

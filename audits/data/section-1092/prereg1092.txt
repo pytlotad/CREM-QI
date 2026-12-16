@@ -35,3 +35,19 @@ Polecenie autora: szybsza kopia prototypu i caly test od nowa.  local1092.cpp = 
  (WDELAY 0; te same punkty siatki, wagi i chwila nadejscia).  Porownanie z czesciowymi biegami local1085 (69 cykli, kolowa i eliptyczna; out/cmp1092.txt):
  J, L, J_r identyczne w drukowanych cyfrach, EJs do 3e-13.  Wolne biegi z 13:18:37 zatrzymane po ok. 14 min (na polecenie autora), wyjscia odrzucone; z nich
  obejrzano tylko zgodnosc programow i pojedyncze wiersze z pierwszych 100 cykli (J, L w trakcie ustalania).  Teraz 8 biegow local1092, xargs -P 4.
+
+UZUPELNIENIE 1 -- 2026-12-16 15:11:24 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 13:32:42, 8 biegow do 15:10:55 (0 FAIL, puste *.err); ana1092.py bez zmian od preregu.
+ODSTEPSTWA.  Szybsza kopia programu (dopisek 13:32:20).  Innych brak.
+WERDYKTY (wodor F = 0, F = 1; out/ana1092.txt).
+ H1092h TAK: 8/8 bez STOP, blokada trzyma.
+ H1092d (GLOWNA D) TAK: odchylka k 0,5 / 1 / -> 0: F0 -0,909 / -0,781 / -1,037, F1 -0,962 / -0,749 / -1,175 MHz; prognoza -0,935 / -0,733 / -1,137.
+   Roznice F0 +0,026 / -0,048 / +0,100, F1 -0,027 / -0,016 / -0,038 MHz.
+ H1092l TAK 4/4: L - 2 bieg / prognoza +6,008 / +6,057e-4 (k 0,5), +4,727 / +4,807e-4 (k 1), F0 = F1.
+ H1092j TAK 8/8: |J_bieg - J_prognoza| <= 4,1e-8 (3D3/2), 1,2e-8 (3D5/2).
+ H1092f TAK 4/4: p-p L 1,0 - 1,2e-5 (prognoza 0,9 - 1,0e-5; 1087 1,2 - 1,3e-4).
+RAPORT.  Rozszczepienie k -> 0: F0 1 076,235 MHz = 27,8557 cm = 4,45095 ueV; F1 1 083,217 MHz = 27,6761 cm = 4,47982 ueV; srednia 1 079,726 MHz
+  (0,998977 Diraca; 1087 z tych samych k 0,999393).  Zmiana wobec 1087: k 0,5 -0,97 / -1,01, k 1 -1,54 / -1,51, k -> 0 -0,40 / -0,50 MHz.
+  Rozrzut energii F0 / F1 ok. +-0,05 MHz na k, wzmocniony do +-0,07 w k -> 0; to granica dokladnosci testu.
+DECYZJA (wg preregu, d i l TAK).  Niedobor 3D pochodzi z blokady psi + chi; czesc L nie znika przez GAM ani DX; potrzebna zmiana budowy pola chi.
+  Zdanie "artefakt parametrow (GAM, W, DX ...)" z 1090 poprawione w dokumentach.  Zrodlo (precesja) jest wnioskiem z modelu, nie osobnym biegiem.

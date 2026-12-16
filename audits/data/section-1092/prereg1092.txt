@@ -29,3 +29,9 @@ DECYZJA
 LIMITS  Jedno q i jedno W; GAM i DX zmienione razem, wiec bieg nie rozdziela ich wplywu (model: DX daje glownie falowanie).
 UJAWNIENIE  ana1092.py napisany przed preregiem i sprawdzony na danych 1087 (skladnia; daje liczby 1087 podane wyzej); wynikow biegow nie znam.
 BIEGI  xargs -P 3, ulimit -v 2500000; szacunek z 1075: ~2,5 - 3 h na bieg, ~8 - 9 h razem.
+
+DOPISEK PRZED BIEGAMI -- 2026-12-16 13:32:20 CET (reguly, progi i prognoza bez zmian)
+Polecenie autora: szybsza kopia prototypu i caly test od nowa.  local1092.cpp = local1085.cpp + zapis pola z rozkladem gaussa na czynniki x i y
+ (WDELAY 0; te same punkty siatki, wagi i chwila nadejscia).  Porownanie z czesciowymi biegami local1085 (69 cykli, kolowa i eliptyczna; out/cmp1092.txt):
+ J, L, J_r identyczne w drukowanych cyfrach, EJs do 3e-13.  Wolne biegi z 13:18:37 zatrzymane po ok. 14 min (na polecenie autora), wyjscia odrzucone; z nich
+ obejrzano tylko zgodnosc programow i pojedyncze wiersze z pierwszych 100 cykli (J, L w trakcie ustalania).  Teraz 8 biegow local1092, xargs -P 4.

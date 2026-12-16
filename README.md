@@ -12736,11 +12736,11 @@ ustawiał się jednak nie przy J = 3, tylko o 1,24·10⁻⁴ niżej, a stan n = 
 skutek pamięci pola, nie fizyki. Ślad dociera do pola z opóźnieniem i stopniowo zanika, więc przy cząstce leży ślad z poprzednich
 obiegów — przed nią młodszy, za nią starszy. Ta asymetria pcha cząstkę wzdłuż orbity, a blokada przesuwa fazę tak, żeby to pchnięcie
 znieść. Odtworzyliśmy pole w osobnym, prostym programie i policzyliśmy, gdzie pchnięcie znika: wynik zgadza się z przebiegami do
-dziewiątego miejsca po przecinku dla n = 3 i n = 2, także w przebiegach, których wcześniej nie oglądaliśmy (pozytonium n = 2,
-stany n = 1). Stan n = 2 wypada prawie zero przez przypadek: szerokość śladu W = 2 jest akurat równa promieniowi orbity podzielonemu
+ósmego miejsca po przecinku dla n = 3 i n = 2, także w pozytonium n = 2, którego wcześniej nie oglądaliśmy. Dla n = 1 sprawdzian jest
+słaby: przesunięcie jest tam tak małe (4·10⁻⁷), że różnica (3·10⁻⁷) jest niemal równie duża. Stan n = 2 wypada prawie zero przez przypadek: szerokość śladu W = 2 jest akurat równa promieniowi orbity podzielonemu
 przez n. Przesunięcie maleje z kwadratem szybkości zaniku pola, więc da się je usunąć dłuższą pamięcią pola. W rozszczepieniu 3D
-odpowiada jednak tylko za około 0,3 MHz; większa część pozostałej różnicy siedzi w drugim polu (χ), które ustawia kształt orbity —
-to następny krok.
+daje netto około +0,15 MHz, czyli w przeciwną stronę niż brakujące 0,7 MHz. Niedobór pochodzi z kształtu orbity stanu 3D₃/₂ (−0,96 MHz),
+który ustawia drugie pole (χ) — to następny krok. (Sprostowanie z 2026-12-16: wcześniej podaliśmy tu „około 0,3 MHz”.)
 
 #### Główny silnik nie ma błędu zaokrąglenia (audyt 1088)
 

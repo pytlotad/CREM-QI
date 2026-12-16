@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Prognoza najpierw, wynik potem (audyt 1097)
+
+Nową regułę, w której oba pola obracają się razem z osią orbity, sprawdziliśmy na innym stanie atomu: 3D zamiast 2P. Prognoza była
+zapisana i opublikowana przed obliczeniami. Wynik trafił w nią z dokładnością do 0,004 MHz przy rozszczepieniu 1083 MHz. To porównanie
+modelu z własną prognozą i z teorią Diraca, bo pomiaru akurat tego rozszczepienia nie znaleźliśmy.
+
+Osobno sprawdziliśmy wyjaśnienie błędu z poprzedniego audytu. Jeśli atom naprawdę „odpływał” przez zbyt duży krok czasu, to dwa razy
+mniejszy krok powinien błąd prawie usunąć. Usunął: z 0,32 do 0,04 MHz, dokładnie tyle, ile przewidzieliśmy. Linia 2P leży teraz 0,48 MHz
+od pomiaru (na 10 969 MHz), a nowa reguła zastępuje w prototypie trzy wcześniejsze poprawki.
+
 #### Dwa pola w jednym układzie i dryfujący atom (audyt 1096)
 
 Po poprzednim kroku zostało 1,9 MHz różnicy wobec pomiaru linii 2P (10 969 MHz). Oś eliptycznej orbity powoli się obraca, a jedno z dwóch

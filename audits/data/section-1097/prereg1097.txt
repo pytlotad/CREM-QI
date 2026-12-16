@@ -31,3 +31,22 @@ DECYZJA
 LIMITS  Brak dostepnego pomiaru 3D5/2 - 3D3/2 (szukano ponownie, nie znaleziono), wiec 3D porownane z Diraciem + a_e, nie z doswiadczeniem.  Import a_e i czynnika L / (L - MS2);
   w 3D faza a_e dodana wzorem, nie odczytana z biegu.  Jedno GAM, q, W, DX.  Pc z calego poprzedniego cyklu.  H 0,0025 tylko dla 2P1/2.
 UJAWNIENIE  ana1097.py napisany przed preregiem, sprawdzony na biegach TEND 5 000 (nieustalone; widziano L, J i odchylki w trakcie ustalania) i na archiwum 1096.
+
+UZUPELNIENIE 1 -- 2026-12-16 23:08:18 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 21:08:54, 12 biegow do 23:07:22 (0 FAIL, puste *.err); ana1097.py bez zmian od preregu.   ODSTEPSTWA.  Brak.
+WERDYKTY (wodor F = 0, F = 1; out/ana1097.txt).
+ H1097h TAK (12/12).   H1097l TAK (12/12): L n 3 do 1,6e-6 (prog 1,5e-5), n 2 do 4,1e-7 (3e-6); J do 1,8e-7 (1e-6).
+ H1097d (GLOWNA D) TAK: odchylka 3D k 0,5 / 1 / -> 0: F0 +0,290 / +0,472 / +0,109, F1 +0,290 / +0,470 / +0,109 MHz; prognoza +0,287 / +0,468 / +0,106.
+   Najwieksza roznica 0,004 MHz (progi 0,05 / 0,08).
+ H1097r (GLOWNA R) TAK: 2P przy H 0,0025, odczyt SUROWY F0 +0,555 / +0,612 / +0,497, F1 +0,561 / +0,619 / +0,502 (prognoza +0,549 / +0,603 / +0,495);
+   poprawiony F0 +0,512 / +0,570, F1 +0,519 / +0,577 wobec +0,522 / +0,584 i +0,526 / +0,583 przy H 0,005 (do 0,014; prog 0,03).
+ H1097s TAK (4/4): ruch atomu w D -0,0424 / -0,0423 MHz (prognoza -0,043; H 0,005: -0,318).
+RAPORT (GAM 5e-4, k -> 0).  3D: F0 1 079,888 MHz = 27,76145 cm = 4,46606 ueV; F1 1 087,008 MHz = 27,57960 cm = 4,49550 ueV; srednia 1 083,448 MHz =
+  27,67022 cm = 4,48078 ueV, +1,01e-4 od Diraca + a_e (1 083,339).
+  2P (poprawiony, H 0,0025): F0 10 927,938 MHz = 2,74336 cm = 45,19432 ueV; F1 11 011,115 MHz = 2,72263 cm = 45,53831 ueV; srednia 10 969,527 MHz =
+  2,73296 cm = 45,36632 ueV, +0,482 MHz (+4,39e-5) od pomiaru 10 969,045(15).
+UWAGI.  (1) Wartosc 3D k -> 0 slabo rozroznia reguly (XROT 1: prognoza +0,151; biegi nieustalone z proby tez dawaly +0,110); rozstrzyga k 0,5 / 1 i punkt L, J.
+ (2) Energia przy danym J, L to Sommerfeld, wiec regula d sprawdza glownie polozenie punktu blokady i brak bledow odczytu.
+ (3) Odchylki +0,11 (3D) i +0,48 MHz (2P) to wg modelu skonczone GAM; zanik z GAM sprawdzono tylko w 2P (1096), w 3D nie.
+DECYZJA (wg preregu, l, d, r TAK).  XROT 2 z ta regula odczytu wchodzi do zestawu prototypu dla n 2 i n 3 w miejsce PCOR + RCOR + XROT 1.  Przyczyna nadwyzki
+  energii z 1096 (ruch atomu z bledu kroku czasu) potwierdzona.  Werdykt 1096 d bez zmian (NIE).  Dalej: czynnik L / (L - MS2).

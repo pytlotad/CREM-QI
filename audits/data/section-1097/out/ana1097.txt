@@ -1,0 +1,39 @@
+=== H1097h, H1097l: punkt blokady (bieg / prognoza; J bez fazy protonu i a_e) ===
+  3D3 F0 k05: L -1.5384e-04 / -1.5229e-04 | J -5.8279e-05 / -5.8302e-05 T | ruch atomu w D -0.0001 MHz | ust. (1413 cykli)
+  3D5 F0 k05: L -3.2278e-05 / -3.2260e-05 | J -3.2267e-05 / -3.2260e-05 T | ruch atomu w D -0.0000 MHz | ust. (1412 cykli)
+  2P1 F0 k05: L -2.0892e-05 / -2.0568e-05 | J -4.6072e-06 / -4.4639e-06 T | ruch atomu w D -0.0424 MHz | ust. (2385 cykli)
+  3D3 F0 k10: L -2.6599e-04 / -2.6459e-04 | J -5.8279e-05 / -5.8305e-05 T | ruch atomu w D -0.0001 MHz | ust. (1413 cykli)
+  3D5 F0 k10: L -3.2278e-05 / -3.2260e-05 | J -3.2268e-05 / -3.2260e-05 T | ruch atomu w D +0.0000 MHz | ust. (1412 cykli)
+  2P1 F0 k10: L -2.4391e-05 / -2.4166e-05 | J -4.6395e-06 / -4.4666e-06 T | ruch atomu w D -0.0423 MHz | ust. (2385 cykli)
+  3D3 F1 k05: L -1.5386e-04 / -1.5229e-04 | J -5.8279e-05 / -5.8302e-05 T | ruch atomu w D -0.0001 MHz | ust. (1413 cykli)
+  3D5 F1 k05: L -3.2269e-05 / -3.2260e-05 | J -3.2268e-05 / -3.2260e-05 T | ruch atomu w D -0.0000 MHz | ust. (1412 cykli)
+  2P1 F1 k05: L -2.0972e-05 / -2.0568e-05 | J -4.6072e-06 / -4.4639e-06 T | ruch atomu w D -0.0424 MHz | ust. (2385 cykli)
+  3D3 F1 k10: L -2.6602e-04 / -2.6459e-04 | J -5.8279e-05 / -5.8305e-05 T | ruch atomu w D -0.0001 MHz | ust. (1413 cykli)
+  3D5 F1 k10: L -3.2269e-05 / -3.2260e-05 | J -3.2268e-05 / -3.2260e-05 T | ruch atomu w D +0.0000 MHz | ust. (1412 cykli)
+  2P1 F1 k10: L -2.4473e-05 / -2.4166e-05 | J -4.6395e-06 / -4.4666e-06 T | ruch atomu w D -0.0423 MHz | ust. (2385 cykli)
+=== H1097d (GLOWNA D): 3D5/2 - 3D3/2, odchylka od Diraca + a_e + protonu [MHz], k 0,5 / 1 / -> 0 ===
+  F0: +0.290 / +0.472 / +0.109 | prognoza +0.287 / +0.468 / +0.106 | roznica +0.003 / +0.003 / +0.003 T | surowy +0.290 / +0.472 / +0.109
+  F1: +0.290 / +0.470 / +0.109 | prognoza +0.287 / +0.468 / +0.106 | roznica +0.003 / +0.002 / +0.004 T | surowy +0.290 / +0.470 / +0.110
+    F0: 1079.888 MHz = 27.76145 cm = 4.46606 ueV
+    F1: 1087.008 MHz = 27.57960 cm = 4.49550 ueV
+    srednia F: 1083.448 MHz = 27.67022 cm = 4.48078 ueV
+    Dirac + a_e 1083.339 MHz; srednia F / (Dirac + a_e) - 1 = +1.01e-04
+=== H1097r (GLOWNA R): 2P3/2 - 2P1/2 przy H 0,0025 [MHz] ===
+  F0: SUROWY +0.555 / +0.612 / +0.497 | prognoza +0.549 / +0.603 / +0.495 | roznica +0.006 / +0.009 / +0.003 T || poprawiony H 0,0025 +0.512 / +0.570 / +0.455 | H 0,005 +0.522 / +0.584 / +0.460 T | surowy H 0,005 +0.840 / +0.902 / +0.778
+  F1: SUROWY +0.561 / +0.619 / +0.502 | prognoza +0.549 / +0.603 / +0.495 | roznica +0.012 / +0.017 / +0.008 T || poprawiony H 0,0025 +0.519 / +0.577 / +0.460 | H 0,005 +0.526 / +0.583 / +0.468 T | surowy H 0,005 +0.843 / +0.901 / +0.785
+  odczyt poprawiony, H 0,0025:
+    F0: 10927.938 MHz = 2.74336 cm = 45.19432 ueV
+    F1: 11011.115 MHz = 2.72263 cm = 45.53831 ueV
+    srednia F: 10969.527 MHz = 2.73296 cm = 45.36632 ueV
+    wobec pomiaru 10 969,045(15) MHz (Hagley, Pipkin 1994): +0.482 MHz (+4.39e-05)
+=== H1097s: ruch atomu w D 2P1/2 [MHz] przy H 0,0025 (prognoza -0,043 +- 0,020) i H 0,005 ===
+  F0 k05: -0.0424 T | -0.3177
+  F0 k10: -0.0423 T | -0.3176
+  F1 k05: -0.0424 T | -0.3176
+  F1 k10: -0.0423 T | -0.3178
+=== WERDYKTY ===
+H1097h: TAK
+H1097l: TAK
+H1097d: TAK
+H1097r: TAK
+H1097s: TAK

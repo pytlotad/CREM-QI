@@ -1,0 +1,6 @@
+Audit 1090 -- blokada chi: L stanow eliptycznych z rownowagi momentow psi + chi; model offline wobec archiwow.  Bez biegow CREM, bez zmian kodu.
+prereg1090.txt        prereg 2026-12-16 11:24:20 CET + UZUPELNIENIE 1 (12:20:48 CET)
+runs/kin1090.cpp      pola psi i chi na zadanej orbicie Keplera z precesja (g++ -O3 -march=native -ffast-math -std=c++17)
+runs/ana1090.py       reguly H1090l / b / j / s; SCR=<katalog roboczy> KIN=<program> python3 runs/ana1090.py; archiwa 1065, 1066, 1070, 1071, 1073, 1087
+runs/posthoc1090.py   test opoznienia skoku Maslova (runs/kin1090jd.cpp = kin1090.cpp + JD, program $SCR/kinjd)
+out/ana1090.txt       wynik (bieg 2); out/ana1090_bieg1.txt  bieg 1 przerwany (blad doboru biegow); out/posthoc1090.txt

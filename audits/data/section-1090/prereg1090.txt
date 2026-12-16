@@ -1,0 +1,68 @@
+AUDYT 1090 -- BLOKADA CHI: L STANOW ELIPTYCZNYCH Z ROWNOWAGI MOMENTOW PSI + CHI; MODEL OFFLINE OBU POL WOBEC ARCHIWOW
+(BEZ BIEGOW CREM, BEZ ZMIAN KODU SILNIKA I PROTOTYPOW).
+PREREG 2026-12-16 11:24:20 CET.  Polecenie autora: "Zrobmy blokade chi tym samym rachunkiem" (kandydat 1 z 1089).
+
+JUZ PRZED PREREGIEM (ujawnione)
+- 1089: J kolowych = opor pamieci pola psi (model do ~1e-8); eliptyczne z warunku "moc psi = 0" bez precesji i chi: E3 w tolerancji 10 %,
+  2P1/2 poza.  1087: 3D3/2 L - 2 = +5,9e-4 w granicy k -> 0; wklad do rozszczepienia 3D -0,96 MHz (caly niedobor).
+- Obejrzane przebiegi 1087 H3 F0 (k 0,5 / 1 / 2): L - 2 na koncu ok. +1 / -3..-4 / -13e-4, czyli L silnie zalezy od k i FALUJE (do 1e-4) razem
+  z katem precesji orbity (calkowity kat 0,05 - 0,09 rad); momenty Nps + Nch ~ 0 po ustaleniu (chi znosi moment psi); J ustalone.
+  Wniosek: +5,9e-4 to ekstrapolacja z L falujacego, nie ustalony punkt.  Przebiegow 1070, 1071, 1066, 1073, 1065 (L) teraz nie ogladano;
+  srednie z 1065 (L0, Lk) i dokumentacja tamtych audytow sa znane z repozytorium.
+- runs/kin1090.cpp napisany i sprawdzony na wynikach 1089 (nie cele): kolowa n 3 -1,2384e-4 (1089: -1,2378e-4), n 2 +3,120e-6 (+3,125e-6),
+  eliptyczna n 3 L 2 zero mocy psi bez precesji -2,237e-4 (-2,238e-4).  Jedna ocena przy J = 3 - 2,1e-4, L = 2, p = 0: moment psi na cykl
+  28,9 KAPPA (k 1: -5,8e-6, bieg -5,2e-6).  H 0,01 / 0,005 zmienia moment chi o 3 % (skoki fazy Maslova) -> uzywane H 0,005 jak w programie.
+
+MODEL (runs/kin1090.cpp + runs/ana1090.py)
+- Pola psi i chi jak local1065 na ZADANEJ orbicie Keplera (J, L) z precesja p; fazy: psi p.v + PCOR (cykl 2 pi J (1 + p)); chi p_r v_r
+  - p * faza psi (RCOR) + MS2 (theta' - Omega_2) (SPHI) - pi/2 na kazdym zwrocie (MAS); sila chi po CHIP i CHIR.  Wynik na cykl: praca psi W,
+  momenty N_psi, N_chi, obrot apsyd A (Gauss).
+- Rownania na cykl: dJ = KAPPA W J^3 / mu, dL = KAPPA N_psi + KAPR N_chi, d om = 2 pi p, p = 1 / (2 C^2 L^2) + (KAPPA A_psi + KAPR A_chi) / 2 pi.
+  W, N, A zlinearyzowane w (J, L, p) wokol (n - 2e-4, L_calk, p0), tablica po kacie orientacji om wzgledem siatki (krok 0,005 rad n 3, 0,01 rad n 2),
+  narastanie pola 1 - e^{-GAM T m}.  Start: J, L z pierwszego wydrukowanego cyklu biegu, om = 0.  Bez parametrow dopasowanych.
+- Pominiete: faza spinu protonu (~1e-8), relatywistyczny ksztalt orbity poza precesja, opoznienie pola wzgledem dryfu (pole ustalone w kazdym cyklu).
+
+DANE (srednie ostatnich 20 % cykli; L = kolumna L, J = J_tot; wodor F0 / F1 osobno, Z = bez spinu)
+  E3   1087 H3_* (n 3 L 2; q 10; k 0,5 / 1 / 2; 6)          E3s  1070 (k 0,125 / 0,25; 4)      E3t  1071 (TEND 1,44e6; 3)
+  E2   1065 H1_* (n 2 L 1; q 10; 6)                         E2q  1066 H1_* (q 30 / 100; 12)    Z3   1073 Z_* (n 3 L 3/2; 3)
+
+REGULY
+ H1090l (GLOWNA L)  E3: |L_obs - L_pred| <= max(5e-5, 0,05 |L_obs - 2|) w 6/6.  Przewidywanie: TAK.
+ H1090b  Pozostale zbiory (E3s, E3t, E2, E2q, Z3): ten sam prog w kazdym biegu.  Przewidywanie: niepewne (E2: perycentrum 0,54 < W).
+ H1090j  J: |J_obs - J_pred| <= 1e-5 we wszystkich biegach.  Przewidywanie: TAK dla n 3, niepewne dla n 2.
+ H1090s  Linia: wklad 3D3/2 do rozszczepienia (R_ref w punktach (J, L), k 0,5 / 1 / 2 liniowo do k = 0 jak 1087) z L_pred, J_pred rozni sie od
+   wkladu z L_obs, J_obs o <= 0,10 MHz.  Przewidywanie: TAK.
+ RAPORT: na bieg L_obs, L_pred, J_obs, J_pred, korelacja L(cykl) model / bieg w drugiej polowie; rozklad L: moment psi (~ KAPPA / KAPR), opor chi
+   (KAPPA = 0), falowanie siatki (amplituda po om); L przy KAPPA -> 0 usrednione po om; rozszczepienie 3D przy punktach calkowitych.
+
+DECYZJA
+- l TAK i s TAK: niedobor 3D (-0,7 MHz) = punkt blokady obu pol, artefakt parametrow (GAM, W, DX, KAPPA / KAPR), nie fizyka reguly SPHI + 1068.
+- l TAK, b NIE: mechanizm dziala dla n 3; zbiory poza progiem wymienic z przyczyna, bez poprawek modelu pod wynik.
+- l NIE: model chi niepelny -- raport roznic.
+LIMITS.  E3 F0 ogladane przed preregiem (k i rzad wielkosci L znane); liniowosc wokol jednego punktu; nie zmienia modelu ani linii silnika.
+UJAWNIENIE.  Po aktualizacji systemu do Fedory 45 (Python 3.15) brak bibliotek: numpy 2.5.5 zainstalowane w katalogu uzytkownika na polecenie
+  autora; mpmath tylko w srodowisku tymczasowym.
+
+UZUPELNIENIE 1 -- 2026-12-16 12:20:48 CET (po analizie; reguly wyzej bez zmian)
+CZASY.  runs/ana1090.py po preregu, przed wynikami; bieg 1 od 11:25 przerwany 11:47 przy zbiorze Z3 (out/ana1090_bieg1.txt); bieg 2 do 12:20:44
+  (out/ana1090.txt).  Biegow CREM brak.
+ODSTEPSTWA.  (1) Skrypt poprawiony po obejrzeniu wynikow biegu 1: bral tez biegi kolowe z 1066 / 1070 (poza preregiem) i tablica om nie siegala
+  ujemnej precesji (q 30 / 100).  Wyniki biegow eliptycznych w obu biegach identyczne w podanych cyfrach.  (2) scipy i mpmath zainstalowano po
+  preregu takze w katalogu uzytkownika (na polecenie autora).  (3) posthoc1090.py i kin1090jd.cpp napisane po wynikach.
+WERDYKTY (F0 = F1 w podanych cyfrach).
+ H1090l (GLOWNA L) NIE (4/6): L - 2 obs / model: k 0,5 +1,018 / +1,827e-4 (poza o 3,1e-5); k 1 -3,387 / -3,069e-4; k 2 -1,322 / -1,314e-3.
+ H1090b NIE (5/28): Z3 3/3 (+4,61 / +4,44, +2,75 / +2,78, -0,99 / -0,68e-4); E3s 0/4 (+4,86 / +5,49, +3,50 / +4,24e-4); E3t 0/3 tylko przez STOP
+   (roznice L 2,0 - 2,5e-5); E2 2/6 (roznice 4,4 - 6,4e-5); E2q 0/12 (q 30 1,3 - 1,5e-4, q 100 4,1 - 4,3e-4).
+ H1090j NIE formalnie: 31/34; trzy N to biegi 1071 ze STOP.  |J_obs - J_pred| <= 1,7e-7 (n 3), <= 1,6e-6 (n 2) we wszystkich 34.
+ H1090s NIE: wklad 3D3/2 do rozszczepienia (k -> 0) obs -0,714, model -0,864 MHz; roznica 0,150 > 0,10 MHz.
+RAPORT.  Rownowaga modelu bez psi (KAPPA 0): L - L_calk +6,64e-4 (3D3/2), +6,08e-4 (n 3 L 3/2), +2,5e-5 (2P1/2) = sam opor chi; moment psi dodaje
+  ok. -9,8e-4 na k (3D3/2).  N_chi w modelu nie zalezy od kata orbity (4 cyfry).  Falowanie L w biegach n 3 do 1,3e-4 (1071: 2,1e-4), w modelu nie.
+POST HOC (nie reguly).
+ (a) Opoznienie skoku Maslova do konca kroku: p-p L 2e-8..2e-7 wobec 4e-5..1,3e-4; hipoteza odrzucona.
+ (b) Falowanie niesie moment chi (NX, NL + NS stale); okres w kacie ok. 0,025 rad ~ DX / r_a, ale model siatkowy go nie daje.  Przyczyna nieznana.
+ (c) Roznica L w 2P1/2 przy k 0,5: 4,4e-5 / 1,3e-4 / 4,1e-4 dla q 10 / 30 / 100, czyli ~ KAPR: efekt drugiego rzedu w sile chi (przypuszczenie:
+     odksztalcenie orbity w obiegu, pominiete przy orbicie zadanej).
+ (d) NaN z 1071 (t ~ 7,08e5): program przechowuje pole razy e^{GAM t}; przy GAM 1e-3 to e^708 ~ 3e307, granica double (1,8e308).  Zgodne z tym, ze
+     wszystkie trzy biegi padaja w tej samej chwili; nie sprawdzone biegiem.
+DECYZJA (wg preregu, l NIE).  Model chi niepelny.  Kierunek potwierdzony: L stanow eliptycznych ustala rownowaga momentow psi + chi, zaleznosc od k i J
+  z modelu bez dopasowania; wklad do linii ma wlasciwy znak i 1,21 wartosci.  Nie wolno jeszcze twierdzic, ze caly niedobor 3D to artefakt blokady.

@@ -1,0 +1,30 @@
+PREREG 1093 -- 2026-12-16 15:41:59 CET
+POLE CHI OBRACAJACE SIE Z ORBITA (XROT 1): PROGNOZA MODELU ZAPISANA PRZED BIEGAMI; 3D WODORU, F = 0 / F = 1 (Ps nie dotyczy).
+(OFFLINE, local1093.cpp = ../section-1092/local1092.cpp + XROT; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy pole chi obracajace sie z orbita".
+
+JUZ PRZED PREREGIEM
+- 1092: niedobor rozszczepienia 3D k -> 0 F0 -1,037, F1 -1,175 MHz; L - 2 (3D3/2) +7,3e-4; w modelu z precesji p (p = 0: -0,4e-4).
+ZMIANA
+- Siatka chi obraca sie o kat THX: d THX = Pc / (1 + Pc) d theta; Pc = ZMIERZONY obrot perycentrum w poprzednim cyklu / 2 pi (ta sama wielkosc co w
+  PCOR / RCOR; bez wzoru na precesje).  chi zapisywane i czytane w obroconych wspolrzednych, gradient obracany z powrotem.  Pole psi, fazy, CHIP, CHIR bez zmian.
+- Sprawdzone przed preregiem: XROT 0 = local1092 co do znaku (3D3/2 i 3D5/2, TEND 5 000); kin1093 XROT 0 = kin1090.  3D5/2 (kolowa): zmierzona
+  precesja 0, J i L przy XROT 1 identyczne w drukowanych cyfrach (28 cykli), dlatego 3D5/2 brane z archiwum 1092, bez nowych biegow.
+BIEGI  4: 3D3/2 F0 / F1, k 0,5 / 1, linie 1092 + XROT=1; xargs -P 4, ulimit -v 2500000, ok. 55 min.
+PROGNOZA (out/pred1093.txt / .json; runs/pred1093.py + runs/kin1093.cpp; bez parametrow dopasowanych)
+  Przesuniecie blokady chi przy precesji 0 / p / 2p: -3,8 / -6,2 / -8,5e-5 (1092: -0,4 / +6,9 / +14,1e-4).
+  3D3/2: k 0,5 L - 2 -1,411e-4, J - 3 -6,48e-5; k 1 -2,185e-4, -6,44e-5; p-p L ~4e-7 (elipsa stoi na siatce chi).
+  Odchylka rozszczepienia od Diraca + protonu: k 0,5 +0,276; k 1 +0,401; k -> 0 +0,151 MHz (F0 = F1): F0 1 077,423, F1 1 084,543 MHz.
+REGULY (F0 i F1 osobno; ana1093.py)
+ H1093h  (porzadkowa) bez STOP, blokada trzyma (warunki 1069).  Przewidywanie: TAK.
+ H1093d  (GLOWNA D) |odchylka biegu - prognoza| <= 0,10 MHz przy k 0,5 i k 1 oraz <= 0,15 MHz przy k -> 0.  Przewidywanie: TAK.
+ H1093z  |odchylka k -> 0| <= 0,30 MHz w F0 i F1 (niedobor 3D usuniety do poziomu reszty psi i rozrzutu).  Przewidywanie: TAK.
+ H1093l  |L_bieg - L_prognoza| <= 3e-5 w 4/4.  Przewidywanie: TAK.
+ H1093j  |J_bieg - J_prognoza| <= 5e-6 w 4/4.  Przewidywanie: TAK.
+ H1093f  falowanie L (p-p, druga polowa) <= 3e-6 w 4/4 (1092: 1,0 - 1,2e-5).  Przewidywanie: TAK; niepewne (psi dalej na siatce nieruchomej).
+ RAPORT: zmiana wobec 1092; MHz, cm, ueV; kat precesji.
+DECYZJA
+- d, z, l TAK: przyczyna czesci L niedoboru = precesja wobec nieruchomego pola chi, potwierdzona biegiem; XROT 1 wchodzi do zestawu prototypu dla stanow
+  eliptycznych.  Dalej: reszta psi (moment psi na k) i 2P1/2.   l NIE: raport; XROT nie wchodzi.   z TAK, d NIE: poprawka dziala, reszta w energii -- raport.
+LIMITS  Jedno q, W, GAM i DX; Pc z calego poprzedniego cyklu (wiedza nielokalna, jak PCOR); to poprawka prototypu, nie wyprowadzenie z pola.
+UJAWNIENIE  ana1093.py napisany przed preregiem, sprawdzony na danych 1092 (skladnia).  Z biegow XROT 1 widziano 28 cykli sprawdzenia (L w trakcie
+  ustalania, ostatni wiersz 1,99998).

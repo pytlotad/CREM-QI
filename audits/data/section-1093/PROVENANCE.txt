@@ -1,0 +1,6 @@
+Audit 1093 -- pole chi obracajace sie z orbita (XROT 1); prognoza zapisana przed biegami.  Silnik bez zmian.
+prereg1093.txt     prereg 2026-12-16 15:41:59 CET
+local1093.cpp      = ../section-1092/local1092.cpp + XROT (XROT 0: wyjscie identyczne)
+runs/kin1093.cpp   = ../section-1090/runs/kin1090.cpp + argument XROT;  runs/pred1093.py -> out/pred1093.txt, out/pred1093.json (KIN = program)
+runs/jobs1093.py, runs/all.sh   4 biegi 3D3/2;  3D5/2 z ../section-1092/runs/runs1092.tar.xz
+ana1093.py         reguly; REF=<rozpakowane runs1092> python3 ana1093.py > out/ana1093.txt

@@ -1,6 +1,8 @@
 Audit 1094 -- 2P1/2 wodoru z obracanym polem chi; model blokady z orbita odksztalcana przez pola.  Silnik bez zmian.
-prereg1094.txt     prereg 2026-12-16 17:01:44 CET
+prereg1094.txt     prereg 2026-12-16 17:01:44 CET + UZUPELNIENIE 1 (18:27:12 CET)
 runs/orb1094.cpp   model (g++ -O3 -march=native -ffast-math -std=c++17);  runs/pred1094.py (KIN) -> out/pred1094.txt, out/pred1094.json
 out/postdykcja_A.txt   model wobec archiwow 1065 / 1066 (F0); kolumna D z Eev, do poziomu nieprzydatna
 runs/jobs1094.py, runs/all.sh   12 biegow, ../section-1093/local1093.cpp bez zmian
 ana1094.py         python3 ana1094.py > out/ana1094.txt (biegi w out/runs)
+runs/runs1094.tar.xz  wyjscia 12 biegow;  out/all1094.log  log
+runs/posthoc_orb1094.cpp, runs/posthoc1094.py   post hoc (RCOR 0, tylko model) -> out/posthoc1094.txt

@@ -28,3 +28,20 @@ DECYZJA
   - p J w zegarze chi przy obracanej siatce).   l / j TAK, d NIE: zle liczona czesc polowa poziomu.   l / j NIE: raport; model nie przenosi sie na nowy zestaw.
 LIMITS  MODE 1, plaszczyzna; inne odksztalcenia O(1/C^2) pominiete; brak a_e i QED.
 UJAWNIENIE  ana1094.py napisany przed preregiem; caly lancuch sprawdzony na 12 biegach TEND 1 500 (30 cykli, nieustalone; wyjscia skasowane).
+
+UZUPELNIENIE 1 -- 2026-12-16 18:27:12 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 17:02:21, 12 biegow do 17:59:31 (0 FAIL, puste *.err); ana1094.py bez zmian od preregu.   ODSTEPSTWA.  Brak.
+WERDYKTY (wodor F = 0, F = 1; out/ana1094.txt).
+ H1094h TAK (12/12).   H1094l TAK (12/12): A, B do 1,8e-7; C do 8,4e-7; D do 2,1e-8.   H1094j TAK (12/12): do 3,5e-7.
+ H1094d (GLOWNA D) TAK: odchylka bieg (F0 / F1) wobec prognozy: A k 0,5 +1,703 / +1,925 (+1,794); A k 1 +2,010 / +1,775 (+1,687); A k -> 0 +1,396 / +2,075
+   (+1,902); B -0,041 / +0,175 (+0,064) MHz.
+ H1094x TAK: XROT 1 - XROT 0 +1,744 / +1,750 MHz, prognoza +1,730.
+ H1094c NIE: C (q 100) -0,862 / -0,645 wobec +0,208 MHz (roznica -1,07 / -0,85; prog 0,5), choc L i J sie zgadzaja.
+ H1094m TAK: srednia 10 945,424 MHz = 1,000159 Diraca bez a_e.
+RAPORT.  Rozszczepienie k -> 0: F0 10 903,498 MHz = 2,74951 cm = 45,09324 ueV; F1 10 987,349 MHz = 2,72852 cm = 45,44003 ueV; srednia 2,73898 cm =
+  45,26664 ueV; wobec pomiaru 10 969,045(15) MHz -23,621 MHz (-2,153e-3); sam Dirac bez a_e -25,357 MHz.  Rozrzut energii na bieg ok. 0,1 - 0,3 MHz.
+POST HOC (model, bez biegow; out/posthoc1094.txt).  Bez czlonu RCOR (-p x faza psi) w zegarze chi przy XROT 1: 2P +0,913 / +0,825 MHz (k 0,5 / 1; k -> 0
+  ok. +1,00 zamiast +1,90), 3D (wklad 3D3/2) +0,272 / +0,403 zamiast +0,304 / +0,433.  Podejrzenie z DECYZJI tlumaczy wiec tylko ok. polowe odchylki 2P.
+  H1094c: przypuszczenie (niesprawdzone): pominiety czlon mieszany sila chi x poprawka relatywistyczna wzdluz odksztalconej orbity.
+DECYZJA (wg preregu, l, j, d TAK).  Model z odksztalcana orbita opisuje punkt blokady 2P1/2, takze przy q 100; poziom dobry przy q 10, przy q 100 blad ~1 MHz.
+  XROT 1 przenosi sie na n 2, ale pogarsza linie 2P o 1,75 MHz (1,6e-4), bo przy XROT 0 dwa przesuniecia sie znosily.

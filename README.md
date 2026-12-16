@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Ten sam pomysł w stanie 2P (audyt 1094)
+
+Sprawdziliśmy obracające się pole na stanie 2P₁/₂, którego rachunek dotąd nie opisywał. Brakowało w nim jednej rzeczy: pole χ lekko
+odkształca orbitę w trakcie obiegu. Po jej dodaniu kształt orbity zgadza się z przebiegami do jednej milionowej, także w nowych
+przebiegach z prognozą zapisaną z góry. Wynik ma też drugą stronę. Obracane pole, które naprawiło stan 3D, linię 2P pogarsza o 1,75 MHz
+z około 10 944 MHz — dokładnie tak, jak przewidywał rachunek. Wcześniej dwa błędy się tu znosiły. Przy dziesięć razy silniejszym polu
+rachunek myli się w energii o około 1 MHz. Do pomiaru (10 969 MHz) brakuje prototypowi 23,6 MHz, głównie dlatego, że nie zawiera
+on jeszcze małej poprawki do momentu magnetycznego elektronu.
+
 #### Pole, które obraca się razem z orbitą (audyt 1093)
 
 Elipsa elektronu powoli się obraca, a pole χ, które pilnuje jej kształtu, stało w miejscu i pamiętało dawne położenia. Pozwoliliśmy

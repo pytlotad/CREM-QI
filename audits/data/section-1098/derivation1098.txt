@@ -1,0 +1,22 @@
+WYPROWADZENIE CZYNNIKA L / (L - s)  (s = MS2 = +-1/2, L = calkowite dzialanie katowe orbity w prototypie, Lambda = L - s = dzialanie orbity bez spinu)
+
+Oznaczenia.  E_S(x) = poziom Sommerfelda orbity o dzialaniu katowym x przy danym n; w rzedzie alpha^2:  E_S(x) = wspolne(n) - mu / (2 n^3 C^2 x).   (1)
+
+PRZESLANKI (kazda juz jest w prototypie; zadna nie uzywa a_e ani Diraca-Pauliego)
+ P1. Thomas-BMT: sprzezenie spinu elektronu z orbita w polu kulombowskim jest w rzedzie alpha^2 proporcjonalne do (g - 1)  [g/2 z pola minus 1/2 Thomasa].
+     Poziom w rzedzie alpha^2 = srednia calego czlonu alpha^2 po NIEZABURZONEJ orbicie o tych samych liczbach (n, dzialania), wiec jest liniowy w g:
+        E(g) = A + (g - 1) B.                                                                                                                  (2)
+ P2. g = 1: sprzezenie znika, kierunek spinu stoi w przestrzeni, energia musi byc taka jak bez spinu.  Bez spinu blokada fazy z Maslovem 1/2 daje J_r polowkowe,
+     Lambda = n - J_r polowkowe (prototyp: stan Z, L 3/2 dla 2P):   E(1) = E_S(Lambda).                                                          (3)
+ P3. g = 2: spin obraca sie razem z osia elipsy; faza spinora +-pi znosi Maslova (1064, 1065): J_r calkowite, L = Lambda + s:   E(2) = E_S(L).   (4)
+WNIOSEK.  Z (2) - (4):  B = E_S(L) - E_S(Lambda),  a czesc anomalna (g - 2 = 2a) to
+        E_a = 2a [E_S(L) - E_S(L - s)] = 2a mu / (2 n^3 C^2) [1 / (L - s) - 1 / L] = a s mu / (n^3 C^2 L (L - s)).                              (5)
+   Regula klasyczna (AEPSI 1) to a s mu / (n^3 C^2 L^2), wiec czynnik f = L / (L - s).   c.b.d.o.
+SENS.  Anomalia powieksza o 2a CALE sprzezenie spinu z orbita, a to w prototypie jest roznica dwoch orbit (ze spinem i bez), nie pochodna w L.
+   Pochodna (regula klasyczna) to pierwszy wyraz rozwiniecia w s / L; przy s / L = 1/2 (2P1/2) myli sie o czynnik 2/3.
+   Rowny zapis: E_a = calka_0^s 2a Omega_ap(Lambda + sigma) d sigma, Omega_ap(x) = mu / (2 n^3 C^2 x^2) = tempo obrotu osi elipsy (dE_S/dx).
+STANY S (l = 0: Lambda 1/2, L 1, s +1/2) sa objete tym samym wzorem.
+GRANICE.  Rzad alpha^2 (wzglednie), jedno cialo w polu kulombowskim, orbita i spin w plaszczyznie.  P1 - P3 to fizyka (BMT, Maslov, faza spinora), nie rachunek z pol psi / chi:
+   w szczegolnosci Maslov 1/2 i spin s = 1/2 sa w prototypie wpisane.  Wartosc a_e pozostaje pomiarem.
+OSTRZEZENIE.  Sam klasyczny hamiltonian liniowy w spinie na orbicie o dzialaniu Lambda dalby s / Lambda^2 (czynnik (L / (L - s))^2), na orbicie L: s / L^2.  Zadna z tych
+   postaci nie spelnia P2 i P3 naraz.  Rozstrzyga wiec warunek g = 1 z (3), a nie wybor orbity.

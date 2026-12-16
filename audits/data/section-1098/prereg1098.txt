@@ -1,0 +1,22 @@
+PREREG 1098 -- 2026-12-16 23:16:34 CET
+WYPROWADZENIE CZYNNIKA L / (L - MS2) REGULY AEPSI 2 I DWA SPRAWDZIANY (wodor; prototyp F = 0 / F = 1; Ps nie dotyczy: regula jednocialowa).
+(OFFLINE, ../section-1096/local1096.cpp BEZ ZMIAN; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy wyprowadzenie czynnika L/(L - MS2)".
+
+RACHUNEK  derivation1098.txt: (P1) liniowosc w g (Thomas-BMT, rzad alpha^2), (P2) g = 1 = poziom bez spinu, Lambda = L - s, (P3) g = 2 = Sommerfeld z L.
+  Stad E_a = 2a [E_S(L) - E_S(L - s)] = a s mu / (n^3 C^2 L (L - s)), czyli f = L / (L - s).  a_e i rownanie Diraca-Pauliego nie sa uzyte.
+SPRAWDZIAN A (dp1098.py): poziomy rownania Diraca z czlonem Pauliego, numerycznie, bez rozwijania w a; C = 137, 274, 548; 10 stanow 2S - 4F.
+  H1098a  a = a_e: przesuniecie / (5) = 1 do 1e-3 (stany S do 1e-2) przy C 548.   Pierwszy rzad w a znam z teorii -- ta czesc nie jest slepa.
+  H1098b  (GLOWNA B) g = 1 (a = -1/2, 430 razy wieksza anomalia): przesuniecie / (5) = 1 do 1e-3 ORAZ poziom = poziom bez spinu (Klein-Gordon, Lambda) do 1e-3
+          przesuniecia (stany S do 1e-2), przy C 548.  Sprawdza P1 i P2 poza rachunkiem zaburzen.  Luzniejszy prog S: punkt przy protonie zalezny od alpha liniowo.
+SPRAWDZIAN B (9 biegow, runs/jobs1098.py): 2P1/2 i 2P3/2 z G2 = 1, AEPSI 2 i AEPSI 1, F0 / F1, oraz ten sam atom bez spinu (Z: MS1 = MS2 = 0, start L 3/2);
+  XROT 2, GAM 5e-4, k 0,5, DX 0,2.  Trzy rozne orbity: L 1 (e 0,87), L 2 (kolowa), L 3/2 (e 0,66).  Odczyt jak 1097; zmiana J czytana z biegu, nie ze wzoru.  Ok. 60 min.
+  H1098c  (porzadkowa) 9/9 ustalone; |L - 1|, |L - 2|, |L - 3/2| <= 3e-3.
+  H1098d  (GLOWNA D) f = L / (L - s): przy g = 1 poziomy 2P1/2 i 2P3/2 rowne poziomowi bez spinu do 2 MHz, F0 i F1 (przy g = 2 leza -7296 i +3648 MHz).
+  H1098e  f = 1 (klasycznie): poziomy przy g = 1 dalej niz 1 000 MHz od poziomu bez spinu (prognoza +3 647 / +912 MHz).
+  Przewidywania: wszystkie TAK.
+DECYZJA
+- b, d, e TAK: czynnik L / (L - s) przestaje byc importem -- wynika z P1 - P3; AEPSI 2 = jedyna postac zgodna z atomem bez spinu przy g = 1.  Importem zostaje a_e.
+- b NIE: P1 albo P2 falszywe poza zaburzeniami -- czynnik zostaje importem.   d NIE przy b TAK: rachunek dobry, prototyp go nie niesie -- raport.
+LIMITS  Sprawdzian B nie jest niezaleznym dowodem f: f jest wpisane w program, a bieg pokazuje, ze z nim trzy rozne orbity daja ten sam poziom.
+  P1 - P3 to przeslanki fizyczne obecne w prototypie, nie wynik z rownan pol.  Nic tu nie zmienia liczb 2P z 1095 - 1097.
+UJAWNIENIE  Solver sprawdzono tylko dla a = 0 (poziomy Diraca do 5e-10 alpha^2).  ana1098.py sprawdzony na biegach TEND 3 000 (nieustalone, skasowane).

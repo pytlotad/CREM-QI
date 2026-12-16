@@ -1,0 +1,7 @@
+Audit 1096 -- wiecej cyfr J i reszta 1,9 MHz w 2P: oba pola w ukladzie osi elipsy (XROT 2).  Silnik bez zmian.
+prereg1096.txt     prereg 2026-12-16 19:43:20 CET
+local1096.cpp      = ../section-1095/local1095.cpp + JDIG + XROT 2 (domyslnie i przy XROT 1 wyjscie identyczne)
+runs/pred1096.py   model RCOR 0 przy XROT 1 (KIN = ../section-1094/runs/posthoc_orb1094.cpp) -> out/pred1096.txt / .json
+runs/orb1096.cpp, runs/pred1096b.py   model XROT 2 -> out/pred1096b.txt / .json
+runs/jobs1096.py, runs/all.sh   14 biegow
+ana1096.py         python3 ana1096.py > out/ana1096.txt

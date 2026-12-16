@@ -1,0 +1,33 @@
+PREREG 1096 -- 2026-12-16 19:43:20 CET
+WIECEJ CYFR J I RESZTA ~1,9 MHz W 2P3/2 - 2P1/2: OBA POLA W UKLADZIE OSI ELIPSY, FAZY = DZIALANIE W TYM UKLADZIE (wodor F = 0 / F = 1; Ps nie dotyczy).
+(OFFLINE, local1096.cpp = ../section-1095/local1095.cpp + JDIG + XROT 2; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy wiecej cyfr J i reszte 1,9 MHz".
+
+JUZ PRZED PREREGIEM
+- 1095: srednia 10 970,904 MHz (k 0,5), +1,859 MHz od pomiaru 10 969,045(15) (Hagley, Pipkin 1994); reszta = przesuniecie pol przy XROT 1 (1094: k -> 0 model +1,90).
+- JDIG 1: J, A, L z 14 cyframi zamiast 9 (1e-9 w J = 0,82 MHz w D przy n 2; blad staly przy zablokowanej orbicie).
+WYPROWADZENIE
+- W ukladzie obracajacym sie z osia elipsy (theta' = theta / (1 + p)) orbita jest zamknieta; pole zyjace w tym ukladzie widzi dzialanie po zamknietej krzywej:
+  psi: calka p_r dr + L dtheta' = 2 pi (J_r + L) = 2 pi J;   chi: calka p_r dr = 2 pi J_r (+ faza spinu wzgledem promienia, niezalezna od ukladu).
+- Stad JEDNA regula zamiast dwoch poprawek: PCOR (+p p_r v_r w psi) i RCOR (-p x faza psi w chi) kompensowaly obrot orbity wzgledem NIERUCHOMEJ siatki;
+  przy siatce w ukladzie elipsy RCOR liczy obrot podwojnie i znika, a psi dostaje -p/(1+p) L theta'_dot zamiast PCOR.  XROT 2: siatki psi i chi w tym ukladzie.
+- Model (orbita odksztalcana polami):  samo RCOR 0 przy nieruchomej siatce psi (out/pred1096.txt): k -> 0 +0,795 / +1,003 / +1,495 MHz dla GAM 2,5e-4 / 5e-4 /
+  1e-3 i J - 2 -> ok. -1,6e-5, czyli nie znika z GAM.  Z psi w ukladzie elipsy J - 2 ~ GAM^2, L - 1 ~ GAM: obie odchylki gasna.
+PROGNOZA (out/pred1096b.txt / .json; F0 = F1; bez dopasowania)
+  GAM 5e-4: k 0,5 L - 1 -2,057e-5, J - 2 -4,46e-6, odchylka 2P od Diraca + a_e + protonu +0,549; k 1 -2,417e-5, -4,47e-6, +0,603; k -> 0 +0,495 MHz.
+  GAM 1e-3: k 0,5 -4,248e-5, -1,758e-5, +1,236; k 1 -5,049e-5, -1,758e-5, +1,319; k -> 0 +1,152 MHz.   Liniowo do GAM -> 0: -0,163 MHz.
+  3D (do pozniejszego sprawdzenia, bez biegow tutaj): GAM 5e-4 k 0,5 / 1 / -> 0 +0,287 / +0,468 / +0,106 MHz (XROT 1: +0,151).
+BIEGI  14 (runs/jobs1096.py): XROT 2, RCOR 0, AEPSI 2, JDIG 1, DX 0,2: GAM 5e-4 2P1/2 i 2P3/2 k 0,5 / 1 (8); GAM 1e-3 (KAPPA, KAPR x 4) 2P1/2 k 0,5 / 1, 2P3/2
+  k 0,5 (6); F0 i F1.  Ok. 80 min.
+REGULY (ana1096.py)
+ H1096h  (porzadkowa) 14/14 ustalone, bez STOP (warunki 1094).
+ H1096l  |L_bieg - L_prognoza| <= 3e-6 i |J_bieg - J_prognoza| <= 1e-6 (J bez fazy protonu i a_e) w 14/14.
+ H1096d  (GLOWNA D) odchylka 2P w 0,10 MHz od prognozy przy kazdym k i 0,20 MHz przy k -> 0, dla obu GAM, F0 i F1 (progi 5 razy ostrzejsze niz w 1094).
+ H1096g  po ekstrapolacji k -> 0 i GAM -> 0 (liniowo) |odchylka| <= 0,50 MHz w F0 i F1: reszta 1,9 MHz to skonczona pamiec pol, nie fizyka.
+ H1096p  srednia F0 / F1 przy GAM 5e-4, k -> 0 w 1,0 MHz od pomiaru 10 969,045(15) MHz.
+ Przewidywania: wszystkie TAK; najmniej pewna d (ostre progi).
+DECYZJA
+- l, d, g TAK: XROT 2 (jedna regula) zastepuje PCOR + RCOR + XROT 1 w zestawie prototypu; nastepnie sprawdzic 3D.   l TAK, d NIE: raport roznicy energii.
+  l NIE: wyprowadzenie albo wdrozenie zle -- XROT 2 nie wchodzi.
+LIMITS  Pc z calego poprzedniego cyklu (nielokalne); import a_e i czynnika L/(L - MS2) jak w 1095, dodawany do linii wzorem sprawdzonym tam do 0,04 MHz;
+  ekstrapolacja GAM -> 0 z dwoch punktow (czesc J ~ GAM^2, wiec liniowa przestrzeliwuje o ok. -0,16 MHz); DX 0,2, W 2, q 10.
+UJAWNIENIE  ana1096.py napisany przed preregiem, sprawdzony na biegach TEND 1 500 (nieustalone, skasowane).  Widziano tez 2P1/2 XROT 2 do t 3 000.

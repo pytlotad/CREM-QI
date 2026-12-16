@@ -28,3 +28,18 @@ DECYZJA
 LIMITS  Jedno q, W, GAM i DX; Pc z calego poprzedniego cyklu (wiedza nielokalna, jak PCOR); to poprawka prototypu, nie wyprowadzenie z pola.
 UJAWNIENIE  ana1093.py napisany przed preregiem, sprawdzony na danych 1092 (skladnia).  Z biegow XROT 1 widziano 28 cykli sprawdzenia (L w trakcie
   ustalania, ostatni wiersz 1,99998).
+
+UZUPELNIENIE 1 -- 2026-12-16 16:41:28 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 15:42:41, 4 biegi do 16:41:25 (0 FAIL, puste *.err); ana1093.py bez zmian od preregu.   ODSTEPSTWA.  Brak.
+WERDYKTY (wodor F = 0, F = 1; out/ana1093.txt).
+ H1093h TAK.
+ H1093d (GLOWNA D) TAK: odchylka k 0,5 / 1 / -> 0: F0 +0,220 / +0,399 / +0,041, F1 +0,230 / +0,439 / +0,021 MHz; prognoza +0,276 / +0,401 / +0,151.
+   Roznice F0 -0,056 / -0,002 / -0,110, F1 -0,046 / +0,038 / -0,129 MHz.
+ H1093z TAK: |odchylka k -> 0| 0,041 / 0,021 MHz (prog 0,30; 1092: -1,037 / -1,175).
+ H1093l TAK 4/4: L - 2 bieg / prognoza k 0,5 -1,457 / -1,411e-4, k 1 -2,262 / -2,185e-4 (F1 tak samo do 1e-7).
+ H1093j TAK 4/4: |J_bieg - J_prognoza| <= 4,0e-8.   H1093f TAK 4/4: p-p L 2,9 - 4,9e-7 (1092: 1,0 - 1,2e-5).
+RAPORT.  Rozszczepienie k -> 0: F0 1 077,313 MHz = 27,8278 cm = 4,45541 ueV; F1 1 084,413 MHz = 27,6456 cm = 4,48477 ueV; srednia 1 080,863 MHz =
+  1,000029 Diraca (1092: 0,998977; 1087: 0,999349).  F1 - F0 7,100 MHz (czesc protonowa 7,119).
+UWAGA.  Zgodnosc 3e-5 jest czesciowo przypadkowa: rozrzut energii w k -> 0 ok. 0,1 MHz (1e-4), model daje +0,151 MHz.  Uczciwa granica: ~1,5e-4.
+DECYZJA (wg preregu, d, z, l TAK).  Przyczyna czesci L niedoboru = precesja wobec nieruchomego pola chi, potwierdzona biegiem; XROT 1 wchodzi do zestawu
+  prototypu dla stanow eliptycznych.  Dalej: 2P1/2 i reszta psi (L zalezy od k).

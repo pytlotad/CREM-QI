@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pole, które obraca się razem z orbitą (audyt 1093)
+
+Elipsa elektronu powoli się obraca, a pole χ, które pilnuje jej kształtu, stało w miejscu i pamiętało dawne położenia. Pozwoliliśmy
+polu obracać się razem z elipsą — o kąt zmierzony w poprzednim obiegu, bez wpisywania gotowego wzoru. Znów najpierw zapisaliśmy
+prognozę, potem uruchomiliśmy przebiegi. Brakująca część rozszczepienia 3D, wcześniej około 1,1 MHz, spadła do 0,04 MHz (F = 0)
+i 0,02 MHz (F = 1). Tak dobra zgodność jest po części szczęśliwa, bo dokładność rachunku to około 0,15 MHz z 1081 MHz. Przyczyna jest
+jednak potwierdzona. To wciąż poprawka prototypu: program zna obrót z całego obiegu, a nie wyprowadza go z samego pola.
+
 #### Ślepy test: prognoza zapisana przed przebiegami (audyt 1092)
 
 Rachunek z audytu 1090 poprawialiśmy, znając już wyniki, więc trzeba go było sprawdzić uczciwie. Zmieniliśmy ustawienia pól (dwa razy

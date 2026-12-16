@@ -1,0 +1,30 @@
+PREREG 1094 -- 2026-12-16 17:01:44 CET
+STAN 2P1/2 WODORU Z OBRACANYM POLEM CHI (XROT 1) I MODEL BLOKADY Z ORBITA ODKSZTALCANA PRZEZ POLA; F = 0 / F = 1 (Ps nie dotyczy).
+(OFFLINE, ../section-1093/local1093.cpp BEZ ZMIAN; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy stan 2P1/2 z obracanym polem chi".
+
+JUZ PRZED PREREGIEM
+- 1090: model z zadana elipsa nie oddawal L 2P1/2 (roznice 4,7e-5 / 1,3e-4 / 4,1e-4 dla q 10 / 30 / 100, ~ KAPR).
+- runs/orb1094.cpp: ta sama para pol, ale orbita calkowana z silami obu pol (petla do zgodnosci); (J, L) z warunkow mocy psi = 0 i momentu = 0.
+  Na ZNANYCH biegach 1065 / 1066 (F0, 9 biegow, bez dopasowania; out/pred1094.txt czesc A, out/postdykcja_A.txt): L do 3,5e-6, J do 1,1e-6.  Czyli
+  przyczyna z 1090 (odksztalcenie orbity przez chi) wyjasnia takze liniowa w q zmiane J z 1066.  To postdykcja, nie test.
+- Poziomu w tych archiwach nie da sie tak sprawdzic: kolumna Eev (chwila zdarzenia) niesie ~ +2 720 MHz na 0,5 k; nowe biegi maja EJs.
+BIEGI  12 (runs/jobs1094.py; linie 1065 z zestawem 1092 / 1093: DX 0,2, GAM 5e-4, KAPPA / KAPR x 0,25, EAVG 1, CMD 1; TEND 1,2e5 = ok. 2 380 cykli):
+  A: 2P1/2 q 10 XROT 1 k 0,5 / 1;  B: 2P1/2 q 10 XROT 0 k 0,5;  C: 2P1/2 q 100 XROT 1 k 0,5;  D: 2P3/2 (kolowa) k 0,5 / 1; kazdy F0 i F1.  ~70 min.
+PROGNOZA (out/pred1094.txt czesc B / .json; F0 = F1; poziom = Sommerfeld (J, L) + czesc polowa D_def)
+  A k 0,5: L - 1 -6,77e-5, J - 2 -1,73e-5, odchylka rozszczepienia 2P3/2 - 2P1/2 od Diraca + protonu +1,794 MHz;  A k 1: -6,41e-5, -1,71e-5, +1,687 MHz
+  A k -> 0: +1,902 MHz.   B: +1,20e-5, -1,73e-5, +0,064 MHz.   C: -8,31e-5, +1,81e-5, +0,208 MHz (zadana elipsa: J - 2 ok. -2,2e-5).   D: J = L = 2 + 7,7e-7.
+  Czyli XROT 1, ktory usunal niedobor 3D, ma linie 2P POGORSZYC o ok. 1,7 MHz (1,6e-4): przy XROT 0 dwa przesuniecia sie tu znosza.
+REGULY (F0 i F1 osobno; ana1094.py)
+ H1094h  (porzadkowa) 12/12 bez STOP, ustalone (|dr| < 1e-6, |dL| <= 3e-5).
+ H1094l  |L_bieg - L_prognoza| <= 1e-5 w 12/12.       H1094j  |J_bieg - J_prognoza| <= 3e-6 w 12/12.
+ H1094d  (GLOWNA D) |odchylka biegu - prognoza| <= 0,5 MHz w A k 0,5, A k 1, B, oraz <= 1,0 MHz w A k -> 0.
+ H1094x  roznica XROT 1 - XROT 0 (k 0,5) w 0,5 MHz od prognozy +1,730 MHz.
+ H1094c  C (q 100): odchylka w 0,5 MHz od prognozy (czesc polowa poziomu +1,3 MHz).
+ H1094m  srednia F0 / F1 przy A k -> 0 w 3e-4 od Diraca bez a_e (10 943,688 MHz).
+ Przewidywania: wszystkie TAK; najmniej pewne d i c (czesc polowa poziomu niesprawdzona wczesniej).
+ RAPORT: MHz, cm, ueV; wobec pomiaru 2P3/2 - 2P1/2 10 969,045(15) MHz (Hagley, Pipkin 1994).  Prototyp nie ma a_e: sam Dirac lezy 25,4 MHz (2,31e-3) nizej.
+DECYZJA
+- l, j, d TAK: model z odksztalcana orbita opisuje takze 2P1/2; XROT 1 przenosi sie na n 2, ale odslania przesuniecie L ~ -6,5e-5 -> nastepny krok (faza RCOR
+  - p J w zegarze chi przy obracanej siatce).   l / j TAK, d NIE: zle liczona czesc polowa poziomu.   l / j NIE: raport; model nie przenosi sie na nowy zestaw.
+LIMITS  MODE 1, plaszczyzna; inne odksztalcenia O(1/C^2) pominiete; brak a_e i QED.
+UJAWNIENIE  ana1094.py napisany przed preregiem; caly lancuch sprawdzony na 12 biegach TEND 1 500 (30 cykli, nieustalone; wyjscia skasowane).

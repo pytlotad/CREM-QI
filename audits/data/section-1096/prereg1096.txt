@@ -31,3 +31,25 @@ DECYZJA
 LIMITS  Pc z calego poprzedniego cyklu (nielokalne); import a_e i czynnika L/(L - MS2) jak w 1095, dodawany do linii wzorem sprawdzonym tam do 0,04 MHz;
   ekstrapolacja GAM -> 0 z dwoch punktow (czesc J ~ GAM^2, wiec liniowa przestrzeliwuje o ok. -0,16 MHz); DX 0,2, W 2, q 10.
 UJAWNIENIE  ana1096.py napisany przed preregiem, sprawdzony na biegach TEND 1 500 (nieustalone, skasowane).  Widziano tez 2P1/2 XROT 2 do t 3 000.
+
+UZUPELNIENIE 1 -- 2026-12-16 21:00:11 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 19:44:02, 14 biegow do 20:54:59 (0 FAIL, puste *.err); ana1096.py bez zmian od preregu.   ODSTEPSTWA.  Brak.
+WERDYKTY (wodor F = 0, F = 1; out/ana1096.txt).
+ H1096h TAK (14/14).   H1096l TAK (14/14): L do 8,4e-7 (prog 3e-6), J do 7e-7 (prog 1e-6).
+ H1096d (GLOWNA D) NIE: bieg - prognoza +0,21 do +0,30 MHz (progi 0,10 / 0,20); w progu tylko F0 GAM 1e-3 k -> 0 (+0,195).
+   k -> 0: GAM 5e-4 F0 / F1 +0,778 / +0,785 (prognoza +0,495); GAM 1e-3 +1,347 / +1,358 (+1,152).
+ H1096g TAK: GAM -> 0 F0 +0,208, F1 +0,213 MHz (prog 0,50; prognoza -0,163).
+ H1096p TAK: srednia 10 969,851 MHz, +0,806 MHz od pomiaru 10 969,045(15).
+RAPORT (GAM 5e-4, k -> 0).  F0 10 928,261 MHz = 2,74328 cm = 45,19566 ueV; F1 11 011,441 MHz = 2,72255 cm = 45,53966 ueV; srednia 2,73288 cm = 45,36766 ueV.
+POST HOC (nie regula; out/posthoc_cm1096.txt).
+ (1) Roznica siedzi tylko w 2P1/2 i rosnie w czasie biegu przy stalym L (-0,32 MHz od t ~ 18 000 do 114 000), tak samo przy obu k, GAM i F; 2P3/2 stoi.
+ (2) W tym czasie rosnie ped calego atomu Py = p1 + p2 od ~0 do -3,4e-4 (srednia z konca).  Jego ruch wchodzi do EJs (+0,31 MHz) i do J (dJc; -0,63 MHz w D).
+ (3) Po odjeciu PRZYROSTU od startu dryf znika (do 0,03 MHz w 8/8), a odchylki wynosza: GAM 5e-4 k -> 0 F0 / F1 +0,460 / +0,468 (prognoza +0,495),
+     GAM 1e-3 +1,028 / +1,039 (+1,152), GAM -> 0 -0,108 / -0,103; srednia przy GAM 5e-4 10 969,533 MHz (+0,488 od pomiaru).
+     Pierwsza wersja odejmowala cale P i dawala roznice -0,16 do -0,26; odrzucona, bo czesc P oscyluje w kazdym obiegu juz na starcie (p1 + p2 bez pedu pola).
+     Z ta poprawka progi d bylyby spelnione poza F0 GAM 1e-3 k 0,5 (-0,107 przy progu 0,10).
+ (4) Przyczyna: KROK CZASU.  Orbita swobodna (bez pol psi, chi) daje ten sam wzrost: dPy/dt -3,16e-9 / -8,2e-10 / -2,1e-10 przy H 0,005 / 0,0025 / 0,00125,
+     czyli ~H^2; to nie pola i nie odrzut fizyczny.
+DECYZJA (wg preregu: l TAK, d NIE -> raport roznicy energii).  XROT 2 NIE wchodzi jeszcze do zestawu: punkt blokady jest potwierdzony, energia po poprawce
+  post hoc zgodna, ale wymaga slepego testu z regula odczytu zapisana z gory (przyrost srodka masy) albo z mniejszym krokiem.
+  Ten sam dryf maja elipsy w biegach 1092 - 1095 (H 0,005); ich werdykty bez zmian, wielkosc tam nieprzeliczona.

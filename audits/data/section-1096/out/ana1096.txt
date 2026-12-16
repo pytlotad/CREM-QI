@@ -1,0 +1,42 @@
+=== H1096h, H1096l: punkt blokady (bieg / prognoza; J bez fazy protonu i a_e) ===
+  G10 2P1/2 F0 k05: L -4.3152e-05 / -4.2484e-05 | J -1.8147e-05 / -1.7580e-05 T | ust.
+  G10 2P1/2 F0 k10: L -5.1238e-05 / -5.0486e-05 | J -1.8273e-05 / -1.7580e-05 T | ust.
+  G10 2P1/2 F1 k05: L -4.3235e-05 / -4.2484e-05 | J -1.8147e-05 / -1.7580e-05 T | ust.
+  G10 2P1/2 F1 k10: L -5.1317e-05 / -5.0486e-05 | J -1.8273e-05 / -1.7580e-05 T | ust.
+  G10 2P3/2 F0 k05: L +3.0377e-06 / +3.0397e-06 | J +3.0521e-06 / +3.0397e-06 T | ust.
+  G10 2P3/2 F1 k05: L +3.0580e-06 / +3.0397e-06 | J +3.0521e-06 / +3.0397e-06 T | ust.
+  G5 2P1/2 F0 k05: L -2.0631e-05 / -2.0568e-05 | J -4.6218e-06 / -4.4639e-06 T | ust.
+  G5 2P1/2 F0 k10: L -2.4213e-05 / -2.4166e-05 | J -4.7485e-06 / -4.4666e-06 T | ust.
+  G5 2P1/2 F1 k05: L -2.0711e-05 / -2.0568e-05 | J -4.6218e-06 / -4.4639e-06 T | ust.
+  G5 2P1/2 F1 k10: L -2.4294e-05 / -2.4166e-05 | J -4.7485e-06 / -4.4666e-06 T | ust.
+  G5 2P3/2 F0 k05: L +7.5832e-07 / +7.6812e-07 | J +7.7268e-07 / +7.6812e-07 T | ust.
+  G5 2P3/2 F0 k10: L +7.5826e-07 / +7.6812e-07 | J +7.7262e-07 / +7.6812e-07 T | ust.
+  G5 2P3/2 F1 k05: L +7.7857e-07 / +7.6812e-07 | J +7.7268e-07 / +7.6812e-07 T | ust.
+  G5 2P3/2 F1 k10: L +7.7851e-07 / +7.6812e-07 | J +7.7262e-07 / +7.6812e-07 T | ust.
+=== H1096d (GLOWNA D): odchylka 2P3/2 - 2P1/2 od Diraca + a_e + protonu [MHz] (bieg / prognoza); Dirac + a_e 10969.069 ===
+  F0 G5 k05: +0.840 / +0.549 | roznica +0.291 (prog 0.1) N
+  F0 G5 k10: +0.902 / +0.603 | roznica +0.299 (prog 0.1) N
+  F0 G5 k0: +0.778 / +0.495 | roznica +0.283 (prog 0.2) N
+  F0 G10 k05: +1.448 / +1.236 | roznica +0.212 (prog 0.1) N
+  F0 G10 k10: +1.549 / +1.319 | roznica +0.230 (prog 0.1) N
+  F0 G10 k0: +1.347 / +1.152 | roznica +0.195 (prog 0.2) T
+  F1 G5 k05: +0.843 / +0.549 | roznica +0.295 (prog 0.1) N
+  F1 G5 k10: +0.901 / +0.603 | roznica +0.299 (prog 0.1) N
+  F1 G5 k0: +0.785 / +0.495 | roznica +0.291 (prog 0.2) N
+  F1 G10 k05: +1.460 / +1.236 | roznica +0.224 (prog 0.1) N
+  F1 G10 k10: +1.562 / +1.319 | roznica +0.243 (prog 0.1) N
+  F1 G10 k0: +1.358 / +1.152 | roznica +0.206 (prog 0.2) N
+  F0: k -> 0, GAM -> 0 liniowo: +0.208 (prognoza -0.163) T
+  F1: k -> 0, GAM -> 0 liniowo: +0.213 (prognoza -0.163) T
+  GAM 5e-4, k -> 0 F0: 10928.261 MHz = 2.74328 cm = 45.19566 ueV
+  GAM 5e-4, k -> 0 F1: 11011.441 MHz = 2.72255 cm = 45.53966 ueV
+  GAM 5e-4, k -> 0 srednia F: 10969.851 MHz = 2.73288 cm = 45.36766 ueV | wobec pomiaru 10 969,045(15) MHz (Hagley, Pipkin 1994): +0.806 MHz (+7.35e-05)
+  GAM -> 0, k -> 0 F0: 10927.691 MHz = 2.74342 cm = 45.19330 ueV
+  GAM -> 0, k -> 0 F1: 11010.868 MHz = 2.72270 cm = 45.53729 ueV
+  GAM -> 0, k -> 0 srednia F: 10969.280 MHz = 2.73302 cm = 45.36530 ueV | wobec pomiaru 10 969,045(15) MHz (Hagley, Pipkin 1994): +0.235 MHz (+2.14e-05)
+=== WERDYKTY ===
+H1096h: TAK
+H1096l: TAK
+H1096d: NIE
+H1096g: TAK
+H1096p: TAK

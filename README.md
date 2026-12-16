@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dwa pola w jednym układzie i dryfujący atom (audyt 1096)
+
+Po poprzednim kroku zostało 1,9 MHz różnicy wobec pomiaru linii 2P (10 969 MHz). Oś eliptycznej orbity powoli się obraca, a jedno z dwóch
+pól nadal stało w miejscu; w drugim obrót liczył się dwa razy. Teraz oba pola obracają się razem z osią i jedna reguła zastępuje dwie
+poprawki. Orbita ustawiła się dokładnie tam, gdzie wskazywała zapisana wcześniej prognoza, a różnica wobec pomiaru zmalała do 0,8 MHz.
+
+Główny test jednak nie przeszedł: energia wyszła o 0,2–0,3 MHz za wysoka. Powód znaleźliśmy dopiero po biegach. Atom jako całość powoli
+nabierał prędkości, bo program liczy ruch w skończonych krokach czasu, i ta prędkość fałszowała odczyt. Po jej odjęciu zostaje 0,5 MHz,
+zgodnie z prognozą. To poprawka znaleziona po fakcie, więc musi jeszcze przejść osobny test z regułą zapisaną z góry.
+
 #### Mała poprawka do magnesu elektronu (audyt 1095)
 
 Elektron jest odrobinę silniejszym magnesem, niż wynika z prostej teorii: o 0,116 %. W naszym prototypie kształt orbity sam daje

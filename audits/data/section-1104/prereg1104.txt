@@ -21,3 +21,24 @@ DECYZJA
 - j, l, a, e TAK: postac P wpisana warunkowo w miejsce KAPPA ~ GAM^2.   j, l TAK i a NIE: sila dziala tylko blisko celu w L; postac P bez wpisu, opisac, co zatrzymuje L.
 - e NIE: linia z nowa sila nieustalona albo przesunieta -- rozroznic po przebiegu L w czasie (raport).   j albo l NIE: postac P w tej wersji odpada dla pelnej dynamiki.
 LIMITS  Jedno W, U0 w A - D poza oknem; przeniesienie na U0 2e-7 przez skalowanie czasu ~1 / U0 nie jest sprawdzone.  V_psi nie wliczone do linii (1103: ok. +0,011 MHz).  Stany S i 3D nie liczone.
+
+UZUPELNIENIE 1 -- 2026-12-17 10:53:05 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  Commit preregu 800a60fc przed biegami.  12 biegow 08:31:01 - 09:34:00 (1 h 03 min; zapowiedz 2 h 15 min byla za dluga).   ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1104.txt; srednie z ostatniej 1/5 biegu, F = 0 / F = 1)
+ H1104h TAK (12/12).
+ H1104j (GLOWNA J) TAK: najwieksze |J - 2| 4e-6 (prog 0,002), 8/8.
+ H1104l (GLOWNA L) TAK: L - 1 = B +0,0023 / +0,0027, C +0,0001 / -0,0001 (prog 0,003), 4/4; B z malym zapasem, nadal maleje.
+ H1104a NIE, zgodnie z przewidywaniem: A (J 2,02) L 0,9751 / 0,9745; D (J 1,98) L 1,0000 / 1,0000, wiec D spelnia prog, A nie.
+ H1104e (GLOWNA E) NIE: odchylka linii +1,299 / +1,317 MHz (5,4e-3 ueV; prog 0,25); srednia 10 970,363 MHz = 2,73275 cm = 45,36978 ueV, +1,318 MHz od 10 969,045(15).
+ H1104f TAK: najwieksza roznica L miedzy F = 0 i F = 1 0,0006 (A).
+RAPORT.  LINIA (post1104.py, 9 okien czasu; po fakcie): nieustalona, nie przesunieta.  Odchylka idzie za L - 1 z nachyleniem -21 563 / -21 691 MHz na jednostke L (struktura subtelna: -21 887), rozrzut 0,52 MHz;
+ wyraz wolny (L = 1) +0,061 / +0,067 MHz.  L - 1 krazy w zakresie +4e-4 ... -1,6e-4, a prog 0,25 MHz wymaga |L - 1| ok. 1e-5.  Ostatnie okno +0,13 MHz jest przypadkowo bliskie (faza wahania), nie wynikiem.
+POST HOC (runs/posthoc.sh, 4 biegi, 2P1/2, F = 0, U0 1e-5, TEND 100 000; regul nie zmieniaja).  Co zatrzymuje L w A (L - 1 w dziesiatej czesci biegu; A w tym czasie -0,0256):
+ X1 start (2; 0,975), to samo L bez przesuniecia w J: -0,0122 i dalej zbliza sie do 0 -> samo polozenie nie zatrzymuje.
+ X2 start A, GAM 1e-4 (dawne slady gasna): 0,0000 od ok. t 40 000 -> zatrzymuje historia pola.
+ X3 start A, bez sily chi: L staje na -0,0097 -> sila psi sama spycha L przy wychwycie J, a chi spycha dalej zamiast przywracac.
+ X4 start A, W 2: 0,0000 -> szerokie jadro nie ma tego klopotu.
+ Wniosek: przy waskim jadrze i pamieci 1 / (2 tau) pole chi zapamietuje slady z okresu wychwytu J i one hamuja powrot L.
+DECYZJA (wg preregu: j, l TAK, a NIE, e NIE).  Postac P bez wpisu, nadal kandydat.  Sprostowanie brzmienia decyzji "dziala tylko blisko celu w L": D i X1 pokazuja, ze granica nie jest odleglosc, lecz slady z wychwytu J.
+ Linia 2P z nowa sila w pelnej dynamice: nierozstrzygnieta (nieustalona), nie obalona.
+LIMITS  GAM 1e-4 w X2 jest ok. 13 000 razy wieksze niz 1 / (2 tau_2P); najmniejsze GAM, ktore wystarcza, i jego wplyw na linie nieznane.  Post hoc tylko F = 0, jedno U0.

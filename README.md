@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Elektron trafia na orbitę, ale pole pamięta drogę (audyt 1104)
+
+Nową siłę prowadzącą sprawdziliśmy wreszcie w pełnej symulacji, w której elektron naprawdę krąży, a nie na uproszczonej mapie.
+Orbita ma tu dwie cechy: rozmiar i kształt. Rozmiar trafia w cel za każdym razem, bez względu na to, skąd elektron startuje. Kształt
+trafia prawie zawsze. Wyjątek jest pouczający: gdy elektron zaczyna na nieco za dużej orbicie, w polu zostają ślady z czasu, kiedy
+jeszcze szukał właściwego rozmiaru. Pole pamięta je bardzo długo i te ślady trzymają kształt orbity trochę obok celu. W próbie, w której
+pole szybciej zapominało, kształt trafił w cel.
+
+Linii widmowej tym razem nie rozstrzygnęliśmy. Przy tak słabej sile, jakiej wymagają pomiary, orbita do końca symulacji lekko się
+kołysała i wynik chybił o 1,3 MHz na prawie 11 tysięcy. Dodatkowy rachunek wskazuje, że odpowiada za to samo kołysanie, a nie błąd siły.
+Siła pozostaje więc kandydatem.
+
 #### Kto płaci za prowadzenie elektronu? (audyt 1103)
 
 Nowa siła prowadząca miała kłopot: związana z nią energia powinna przesuwać linie widmowe. Policzyliśmy więc cały rachunek, razem z tym,

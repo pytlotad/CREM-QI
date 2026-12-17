@@ -15586,3 +15586,7 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1105a. WYNIK.  Wg preregu wszystkie TAK; glowna g TAK tylko dzieki GAM 1e-4 (L - 1 <= 2e-7, linia +0,0054 MHz, prog 0,015).  GAM 1e-5 i 3e-5: F = 1 wraca, F = 0 nie.
 1105b. POST HOC.  Przy GAM 1e-5 i 3e-5 wynik L zalezy od drobnych roznic startu; przy 1e-4 nie, a inne starty J (2,01 - 2,05) tez wracaja; J 1,95 jeszcze w drodze.
 1105c. DECYZJA.  Pamiec pola prowadzenia musi byc krotsza niz 2 tau; GAM_n = 1 / (2 tau_n) zostaje warunkowo dla szerokosci linii.  Postac P nadal kandydatem.
+1106. Pole chi bez skokow fazy w punktach zwrotnych (MAS 3: poslizg -(1/2) d theta' zamiast dwoch skokow -pi/2); 8 biegow 2P (audits/data/section-1106).
+1106a. WYNIK.  Wg preregu l (glowna) NIE 0/6: przy GAM 1 / (2 tau) L nie wraca do 1; k NIE o wlos (GAM 1e-4: -0,0032, prog 0,003); f NIE; h, j, e TAK; m (slepa) TAK: moment chi na L 0,10 momentu ze skokami.
+1106b. WNIOSEK.  Skoki daja ok. 90 % momentu ustawiajacego L; wrazliwosc na start pochodzi z dlugiej pamieci pola, nie ze skokow.
+1106c. DECYZJA.  Gladkie chi odrzucone; skoki zostaja razem z krotka pamiecia z 1105.  Postac P nadal kandydatem.

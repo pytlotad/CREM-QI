@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Szarpnięcie, które okazało się potrzebne (audyt 1106)
+
+Fala, która pilnuje kształtu orbity, ma dziwną cechę: w najbliższym i najdalszym punkcie orbity jej rytm nagle się przestawia.
+Podejrzewaliśmy, że te szarpnięcia psują prowadzenie elektronu. Rozłożyliśmy je więc równo na całe okrążenie. Fala stała się gładka,
+a w spoczynku pasowała do elektronu prawie trzysta razy lepiej.
+
+Tylko że przestała go prowadzić. Siła ustawiająca kształt orbity spadła dziesięć razy i żadna z sześciu symulacji nie trafiła w cel.
+Nasze podejrzenie było więc błędne: to właśnie szarpnięcia dają elektronowi wskazówkę, w którą stronę ma się poprawić. Zostają w modelu.
+Winne kłopotów jest raczej to, że pole zbyt długo pamięta stare ślady.
+
 #### Pole musi umieć zapominać (audyt 1105)
 
 Poprzednio okazało się, że stare ślady w polu potrafią przytrzymać orbitę obok celu. Sprawdziliśmy więc, jak szybko pole powinno

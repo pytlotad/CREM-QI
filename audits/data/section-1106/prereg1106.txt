@@ -24,3 +24,15 @@ DECYZJA
 - l NIE, m TAK: skoki nie sa wada, lecz zrodlem momentu prowadzacego L; chi gladkie odrzucone, skoki zostaja razem z krotka pamiecia (1105); moje przypuszczenie z 1105 obalone.
 - l NIE, m NIE: gladkie chi nie wystarcza, przyczyna gdzie indziej (opisac).   k TAK zmienia tylko opis: gladkie chi dziala przy krotkiej pamieci.
 LIMITS  Jeden sposob wygladzenia (kat); jedno W i U0 (50 razy nad oknem); moment m na orbicie zadanej w polu dlugo zapisywanym przy stalym L, nie w polu z biegu; stany S i 3D nie liczone.
+
+UZUPELNIENIE 1 -- 2026-12-17 13:26:07 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  Commit preregu b7cda99e przed biegami.  8 biegow 12:39:29 - 13:21:51.   ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1106.txt; L - 1 dla F = 0 / F = 1)
+ H1106h TAK (8/8).   H1106j TAK: najwieksze |J - 2| 2,6e-6.
+ H1106l (GLOWNA) NIE, 0/6, zgodnie z przewidywaniem: A -0,0178 / -0,0178;  B +0,0185 / +0,0197;  C +0,0081 / -0,0253.  Zadne L nie idzie juz do 1 (A i B stoja, C zmienia sie o 1e-4 na 20 000).
+ H1106k NIE, o wlos: GAM 1e-4: -0,00323 / -0,00323 przy progu 0,003; L rowno zbliza sie do 1 (ostatnia 1/10: -0,0029), ale ok. 5 razy wolniej niz ze skokami (1105: cel przed t 60 000).
+ H1106f NIE: pary A i G zgodne, B rozni sie o 0,0012, C o 0,033 (L po przeciwnych stronach celu).
+ H1106e TAK: blokada, linia +0,0083 MHz (3,4e-5 ueV), 1 - <cos> chi 3,2e-5.
+ H1106m (SLEPA) TAK: moment chi bez skokow = 0,100 - 0,107 momentu ze skokami (L 0,98 - 1,02, GAM 1e-4); przy GAM 1e-5 tak samo.  Znak w obu przypadkach sprowadza L do 1.
+WNIOSEK.  Skoki fazy daja ok. 90 % momentu, ktory ustawia L.  Nie sa przyczyna wrazliwosci na drobne roznice startu: ta zostaje bez nich (C).  Przyczyna jest dluga pamiec pola: przy GAM 1e-4 F = 0 i F = 1 sa zgodne w obu wersjach.
+DECYZJA (wg preregu: l NIE, m TAK).  Gladkie chi odrzucone, skoki (MAS 1) zostaja razem z krotka pamiecia pola prowadzenia (1105).  Przypuszczenie z raportu 1105 obalone.  Postac P nadal kandydat bez wpisu.

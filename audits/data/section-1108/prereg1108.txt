@@ -1,0 +1,24 @@
+PREREG 1108 -- 2026-12-17 15:23:51 CET
+ODPLYW L PRZY U0 2e-6 Ha (1107, bieg S2): CZY TO SILA PROWADZENIA, STARE SLADY, CZY RUCH SRODKA MASY (wodor 2P, F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE, local1107.cpp bez zmian; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy sprawdzian odplywu L przy U0 = 2e-6 Ha".
+JUZ PRZED PREREGIEM (ujawnione; biegi 1107 i 1105 oraz proby TEND 10 000)
+- Kolumna L jest liczona wzgledem poczatku ukladu, wiec zawiera moment pedu srodka masy Lcm = <X_cm x P>.  S2, ostatnia 1/10: L - 1 = +7,78e-5, Lcm = +7,92e-5;  S z 1105: +1,43e-4 i +1,46e-4.
+  Wzgledne x = L - Lcm - 1 nie odplywa: S2 -2,4e-6 / -2,5e-6, S -3,0e-6 / -3,1e-6, G10 (1105) -2,6e-6 / -2,7e-6 (srednie z ostatniej 1/5).  Suma L + Jr - J odplywa tak samo jak Lcm.
+- Ped calosci P narasta od zera.  Proby 2P, dP_y/dt (1e-9 j.a.): z prowadzeniem -3,06;  bez prowadzenia (KAPPA = KAPR = 0) -3,08;  bez LL -3,07;  bez SRET -3,08;  bez momentu protonu -3,08;  C 274 -1,51.
+  Krok H 0,005 / 0,0035 / 0,0025 / 0,00125: -3,08 / -1,53 / -0,80 / -0,21, czyli ~H^2: blad calkowania, w granicy H -> 0 ok. 0.  Zostaje dP_x/dt ok. -3,0e-10, niezalezne od H (zrodla nie badano).
+- Wniosek wstepny: odplyw z 1107 to ruch srodka masy w kolumnie L, a nie ruch orbity.  Ponizsze biegi maja to obalic albo potwierdzic.
+- Proba sucha TEND 2 500 wszystkich 6 biegow i ana1108.py: dziala; H1108k i o niczego tam nie mierza.
+BIEGI  6 (runs/jobs1108.py), BETA 8e-4, GAM 7,559e-9, W 0,25, U0 2e-6:
+ D  jak S2 (J 2,02, L 1), TEND 1 000 000;   N  start w celu (J 2, L 1), TEND 500 000;   M  jak N, krok H 0,0025, TEND 250 000.   Ok. 1 h 50 min.
+REGULY (ana1108.py)
+ H1108h  6/6 bez STOP.
+ H1108o  (GLOWNA) D i N, 4/4, ostatnia 1/10 biegu: Lcm >= 5e-5 oraz |x| <= 0,1 Lcm, czyli odplyw L to srodek masy.   Przewidywanie: TAK.
+ H1108n  start w celu daje ten sam odplyw: Lcm(N) / Lcm(D) w tym samym czasie (t 400 000 - 500 000) rowne 1 do 10 %.   TAK; obala stare slady jako zrodlo.
+ H1108r  wzgledne L stoi: |x| <= 5e-6 w kazdej z dwoch ostatnich 1/10 biegu D.   TAK (spodziewane ok. -2,5e-6).
+ H1108k  krok o polowe krotszy: Lcm(M) / Lcm(N) <= 0,25 w t 200 000 - 250 000.   TAK (sila ok. 0,27, Lcm ~ P^2, stad ok. 0,1).
+ H1108f  F = 0 i F = 1 daja to samo x do 2e-6 (ostatnia 1/10, wszystkie pary).   TAK.
+DECYZJA
+- o i r TAK: odplyw z 1107 nie jest wlasnoscia sily prowadzenia; od teraz L odczytywac jako L - Lcm, a reszte L przeliczac na linie dopiero po odjeciu Lcm.  Zastrzezenie 1107 (-1,39 MHz przy U0 2e-6) poprawic.
+- k TAK: zrodlem jest krok calkowania; k NIE: zrodlo fizyczne albo inny blad, szukac dalej.
+- r NIE: zostaje prawdziwy odplyw wzglednego L; sila P przy slabym U0 do ponownego zbadania, zanim wyprowadzac BETA.
+LIMITS  Jedno U0 (10 razy nad oknem 1103), jedno W i BETA; x ma wlasny blad odczytu rzedu 1e-6 (0,02 MHz), wiec progu linii 0,015 MHz ta proba nie sprawdza; stany S i 3D nie liczone.

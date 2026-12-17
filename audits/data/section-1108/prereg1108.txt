@@ -22,3 +22,17 @@ DECYZJA
 - k TAK: zrodlem jest krok calkowania; k NIE: zrodlo fizyczne albo inny blad, szukac dalej.
 - r NIE: zostaje prawdziwy odplyw wzglednego L; sila P przy slabym U0 do ponownego zbadania, zanim wyprowadzac BETA.
 LIMITS  Jedno U0 (10 razy nad oknem 1103), jedno W i BETA; x ma wlasny blad odczytu rzedu 1e-6 (0,02 MHz), wiec progu linii 0,015 MHz ta proba nie sprawdza; stany S i 3D nie liczone.
+UZUPELNIENIE 1 -- 2026-12-17 17:14:49 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  Commit preregu eba65166 przed biegami.  6 biegow 15:24:23 - 17:13:22.   ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1108.txt; F = 0 / F = 1), wszystkie zgodne z przewidywaniem
+ H1108h TAK (6/6).
+ H1108o (GLOWNA) TAK, 4/4: ostatnia 1/10, D: Lcm +6,436e-4, x -0,93e-6 / -1,01e-6;  N: Lcm +7,82e-5, x -1,10e-6 / -1,18e-6.
+ H1108n TAK: Lcm(N) / Lcm(D) = 0,986 / 0,986.
+ H1108r TAK: x w dwoch ostatnich 1/10 biegu D: -0,92e-6, -0,93e-6 / -1,00e-6, -1,01e-6; stoi od t ok. 600 000.
+ H1108k TAK: Lcm(M) / Lcm(N) = 0,124 / 0,124;  |P| 0,274 / 0,274 (spodziewane ok. 0,1 i 0,27).
+ H1108f TAK: roznice najwyzej 1e-7.
+RAPORT.  Punkt ustalony biegu D (x ok. -1,0e-6) lezy 4e-7 - 5e-7 od punktu modelu (1107: -5,3e-7 przy U0 2e-6); po przeliczeniu (-21 600 MHz na jednostke L) ok. 0,01 MHz.
+ To zgodnosc polozenia L, nie sprawdzenie calej linii: energia V_psi i odczyt energii z biegu nie byly tu liczone.
+DECYZJA (wg preregu: o, r, k TAK).  Odplyw z 1107 nie jest wlasnoscia sily prowadzenia ani skutkiem starych sladow: to ruch srodka masy z bledu calkowania (~H^2) w kolumnie L.
+ Od teraz L odczytywac jako L - Lcm.  Zastrzezenie 1107 poprawione (UZUPELNIENIE 2 tam).  Slad nadpisywany nadal kandydatem bez wpisu (BETA, W, U0 niewyprowadzone).
+ Otwarte, male: skladowa dP_x/dt ok. -3e-10 niezalezna od H.

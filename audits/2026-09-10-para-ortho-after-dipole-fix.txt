@@ -15594,3 +15594,7 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1107a. WYNIK.  Wg preregu wszystkie TAK; g (glowna) 6/6: |L - 1| <= 6,4e-5, linia z modelu +0,0134 MHz (prog 0,015); q TAK wbrew przewidywaniu (U0 1e-5).
 1107b. POST HOC.  Linii z biegow nie potwierdzono: reszta L odpowiada -1,39 +- 0,17 MHz przy U0 2e-6 (L nadal plynie), -0,13 i -0,33 (+- 0,33) MHz przy 3,33e-6.
 1107c. DECYZJA.  Slad nadpisywany moze zastapic druga pamiec czasowa z 1105; kandydat BETA 4e-4 - 9e-4, bez wpisu (BETA, W, U0 niewyprowadzone).
+1108. Odplyw L przy U0 2e-6 Ha (1107 S2): srodek masy czy sila prowadzenia; 6 biegow 2P (audits/data/section-1108).
+1108a. WYNIK.  Wg preregu wszystkie TAK; o (glowna) 4/4: odplyw L = Lcm = <X_cm x P> (+6,4e-4 przy t 1e6), wzgledne L - 1 stoi przy -0,93e-6 / -1,01e-6 (F = 0 / F = 1); start w celu tak samo; H / 2: Lcm 0,124.
+1108b. WNIOSEK.  Zrodlem jest blad calkowania (~H^2), nie sila ani stare slady.  Poprawka 1107b: -1,39 MHz bylo bledem odczytu; po odjeciu Lcm ok. +0,05 MHz.
+1108c. DECYZJA.  L odczytywac jako L - Lcm.  Slad nadpisywany nadal kandydatem, bez wpisu.

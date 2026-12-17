@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Płynął cały atom, nie orbita (audyt 1108)
+
+W poprzedniej próbie coś nas niepokoiło: przy słabej sile kształt orbity trafiał w cel, a potem jakby powoli od niego odpływał.
+Puściliśmy więc symulację dwa razy dłuższą i drugą, która od początku stała dokładnie w celu. Odpływ pojawił się w obu, taki sam.
+
+Okazało się, że orbita stoi w miejscu. To cały atom bardzo powoli rusza z miejsca, a nasz przyrząd doliczał ten ruch do orbity,
+trochę jak waga, która waży razem z towarem drżenie stołu. Sam ruch jest skutkiem zaokrągleń w rachunku: gdy liczymy dwa razy
+drobniejszymi krokami, odpływ maleje osiem razy. Po jego odjęciu orbita trzyma cel z dokładnością do jednej milionowej.
+
 #### Nowy ślad zaciera stary (audyt 1107)
 
 Pole, które prowadzi elektron, musi zapominać stare ślady, ale linia widmowa wymaga, żeby nic nie blakło zbyt szybko. Wypróbowaliśmy

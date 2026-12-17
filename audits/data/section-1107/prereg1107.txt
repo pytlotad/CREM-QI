@@ -40,3 +40,6 @@ RAPORT (out/post1107.txt, POST HOC)
     Proba z BETA 1e-3 oddalala sie do konca (-0,015); jej dalszego losu nie znamy.  W Q F = 0 i F = 1 dochodza w roznym czasie (w siodmej dziesiatej czesci -0,0005 / -0,0013), wiec czulosc na start przy tej sile zostaje.
 DECYZJA (wg preregu: g TAK).  Slad nadpisywany moze zastapic druga pamiec czasowa z 1105 jako warunek powrotu L; kandydat BETA ok. 4e-4 - 9e-4 przy slabej sile.  q TAK: w tych biegach nie widac, zeby potrzebna pamiec zalezala od U0.
  Bez wpisu: BETA, W, U0 niewyprowadzone, a linii z biegow nie potwierdzono (A, B).
+UZUPELNIENIE 2 -- 2026-12-17 17:14:49 CET (poprawka po audycie 1108; werdykty bez zmian)
+ Raport A i B byly bledne w odczycie: kolumna L zawiera moment pedu srodka masy (Lcm), ktory narasta z bledu calkowania.  Wzgledne L - Lcm - 1 w S2 (ostatnia 1/5): -2,4e-6 / -2,5e-6, czyli ok. +0,05 MHz zamiast -1,39 MHz.
+ L w S2 nie odplywa; w biegu dwa razy dluzszym (1108) stoi przy -1,0e-6.  S3, T3, Q: poprawka <= 1,3e-5, mniejsza od ich wahan.

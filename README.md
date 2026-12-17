@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Zacieranie śladów nie jest potrzebne (audyt 1110)
+
+Poprzednio zostało pytanie, czy atom potrzebuje mechanizmu zacierania starych śladów. Mieliśmy też prosty wzór na to, jak wahania orbity
+gasną bez zacierania, ale znaleźliśmy go dopiero po obejrzeniu wyników. Taki wzór łatwo dopasować do tego, co już się widziało. Dlatego
+zapisaliśmy najpierw, co powinno wyjść później, i dopiero wtedy puściliśmy symulacje dwa razy dłuższe.
+
+Wzór trafił z dokładnością do trzech procent. Orbita, uśredniona po wahaniach, stoi tam, gdzie powinna, z dokładnością lepszą niż jedna
+milionowa. Zacieranie śladów wykreślamy więc z modelu: to jedna liczba mniej, której pochodzenia musielibyśmy szukać. Zostały dwie
+takie liczby, szerokość śladu i siła, z jaką pole prowadzi elektron. Próby robiliśmy przy sile większej od tej, której wymaga linia
+widmowa, więc ten najsłabszy przypadek trzeba jeszcze sprawdzić.
+
 #### Stare ślady giną w tłumie nowych (audyt 1109)
 
 Dwa audyty temu pozwoliliśmy elektronowi zacierać stare ślady i orbita zaczęła wracać do celu. Chcieliśmy teraz zrozumieć, skąd

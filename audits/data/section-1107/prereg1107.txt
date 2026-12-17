@@ -45,3 +45,5 @@ UZUPELNIENIE 2 -- 2026-12-17 17:14:49 CET (poprawka po audycie 1108; werdykty be
  L w S2 nie odplywa; w biegu dwa razy dluzszym (1108) stoi przy -1,0e-6.  S3, T3, Q: poprawka <= 1,3e-5, mniejsza od ich wahan.
 UZUPELNIENIE 3 -- 2026-12-17 19:14:39 CET (poprawka wniosku po audycie 1109; werdykty bez zmian)
  W 1107 zabraklo kontroli BETA 0 przy slabej sile.  1109: przy U0 2e-6 L wraca takze bez nadpisywania; BETA 8e-4 tylko szybciej tlumi wahania.  Dla U0 3,33e-6 i 1e-5 przy BETA 0 kontroli w tym ukladzie nadal nie ma.
+UZUPELNIENIE 4 -- 2026-12-17 21:08:32 CET (po audycie 1110; werdykty bez zmian)
+ Kandydat BETA WYCOFANY: w slepej probie bez nadpisywania (U0 2e-6, t do 1e6) wahania gasna jak t^{-1/2}, a srednie L stoi w punkcie modelu do 0,010 MHz (prog 0,015).

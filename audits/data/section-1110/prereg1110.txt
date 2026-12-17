@@ -21,3 +21,19 @@ DECYZJA
 - p NIE, m TAK: wzor niepelny, ale BETA nadal niepotrzebne do polozenia L; BETA wycofac, wzoru nie uzywac do przedluzen.
 - m NIE: bez nadpisywania srednie L stoi obok punktu modelu; BETA zostaje kandydatem.
 LIMITS  U0 10 razy nad oknem 1103; dwa starty w J; sprawdzane jest polozenie L, nie cala linia; jedno W; stany S i 3D nie liczone.
+UZUPELNIENIE 1 -- 2026-12-17 21:08:32 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  Commit preregu 3d32e334 przed biegami.  4 biegi 19:19:37 - 21:06:53.   ODSTEPSTWA.  Brak.  Pierwsza polowa biegu Z_F0 powtarza 1109 bajt w bajt (innych nie porownywano).
+WERDYKTY (out/ana1110.txt)
+ H1110h TAK, 4/4.
+ H1110p (GLOWNA, SLEPA) TAK: Z 0,881 / 0,817 / 0,766 / 0,722 / 0,711;  Y 0,855 / 0,803 / 0,743 / 0,709 / 0,680;  wzor 0,872 / 0,809 / 0,759 / 0,717 / 0,698.  Najwieksze odchylenie 2,6 %.  F = 0 i F = 1 tak samo.
+ H1110m (GLOWNA, SLEPA) TAK, 4/4: srednie x, F = 0 / F = 1:  Z -3,5e-7 / -4,3e-7;  Y -3,1e-7 / -4,1e-7.  Od punktu modelu +4,3e-7 / +3,5e-7 i +4,8e-7 / +3,7e-7, czyli -0,0093 / -0,0076 i -0,0103 / -0,0081 MHz (prog 0,015).
+         Spodziewane bylo -0,9e-6; wyszlo po drugiej stronie punktu modelu.
+ H1110f TAK: roznica F = 1 - F = 0 to -0,8e-7 (Z) i -1,0e-7 (Y).
+POST HOC (out/post1110.txt)
+ A. Srednie z 250 - 500 tys., podane w preregu (-0,8 do -2,5e-6), byly jeszcze niepewne: z mocniejszym oknem (Hann^2) te same dane daja od -0,4e-6 do +0,4e-6.  Ich bliskosc do punktu modelu (300 - 500 tys.) byla przypadkiem.
+    Dla 500 - 1000 tys. Hann^2 daje -0,37e-6 (F = 0) i -0,45e-6 (F = 1), tak samo z Z i Y.
+ B. Roznica od modelu jest wiec prawdziwa, choc pod progiem: BETA 0: +0,41 / +0,33e-6 (-0,009 / -0,007 MHz);  BETA 8e-4 (bieg D z 1108, -0,93 / -1,01e-6 wobec -0,53e-6): -0,40 / -0,48e-6 (+0,009 / +0,010 MHz).
+    Model mowi, ze BETA 8e-4 podnosi x o 0,26e-6; w biegach obniza o 0,56e-6.  Zrodla nie znam; nie sa nim wahania (Z i Y wahaja sie roznie, a srednia maja te sama).
+    Model stanu ustalonego odtwarza polozenie L do ok. 5e-7 (0,010 MHz), nie lepiej.
+ C. Przedluzenie wzoru do czasu zycia 2P (6,6e7 j.a.): rozrzut J z ok. 1,2e-4 (t 1e6) do ok. 1,5e-5.  Nie sprawdzone biegiem.
+DECYZJA (wg preregu: p i m TAK).  BETA = 0; kandydat BETA z 1107 WYCOFANY.  Prowadzenie przy slabej sile nie potrzebuje dodatkowej pamieci; zostaje zanik GAM = 1/(2 tau).  Niewyprowadzone: W i U0.

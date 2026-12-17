@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pola z dłuższą pamięcią (audyt 1099)
+
+W naszym prototypie pola wokół atomu pamiętają ruch elektronu tylko przez pewien czas, a potem zapominają. Podejrzewaliśmy, że właśnie
+ta krótka pamięć odpowiada za ostatnie pół megaherca różnicy między modelem a pomiarem linii 2P (10 969 MHz). Wydłużyliśmy ją więc dwa
+razy, a spodziewany wynik opublikowaliśmy przed obliczeniami. Różnica spadła z 0,47 do 0,22 MHz, zgodnie z prognozą.
+
+Gdyby przedłużyć tę zależność do pamięci bez końca, różnica wyniosłaby około 0,03 MHz, czyli tyle, ile wynosi dokładność naszego odczytu.
+To jednak przedłużenie prostej, a nie obliczenie. Nie wiemy też jeszcze, dlaczego pola miałyby pamiętać tak długo: czas pamięci
+wybieramy sami. Z zewnątrz pochodzi także wielkość nadwyżki magnetyzmu elektronu.
+
 #### Skąd bierze się poprawka, którą braliśmy z teorii (audyt 1098)
 
 Nadwyżka magnetyzmu elektronu wchodziła do naszego prototypu przez wzór zapożyczony z teorii Diraca. Spróbowaliśmy go wyprowadzić.

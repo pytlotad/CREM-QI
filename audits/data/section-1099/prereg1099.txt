@@ -25,3 +25,22 @@ DECYZJA
 LIMITS  GAM to parametr pol bez wartosci wyprowadzonej; granica GAM -> 0 to ekstrapolacja.  Import a_e; czynnik L / (L - MS2) formalnie import (1098).
   a_e dodane wzorem (sprawdzonym w 1095 do 0,04 MHz).  Wyzsze poprawki QED poza zakresem.  Jedno q, W, DX.
 UJAWNIENIE  ana1099.py sprawdzony na biegach TEND 5 000 (nieustalone, skasowane) przed preregiem.
+
+UZUPELNIENIE 1 -- 2026-12-17 03:09:57 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  build 01:43:49, 6 biegow do 03:09:43 (0 FAIL, puste *.err); ana1099.py bez zmian od preregu.   ODSTEPSTWA.  Brak.
+WERDYKTY (wodor F = 0, F = 1; out/ana1099.txt).
+ H1099h TAK (6/6).   H1099l TAK (6/6): L do 1,8e-7 (prog 3e-6), J do 7,1e-8 (1e-6).
+ H1099d (GLOWNA D) TAK: odchylka k 0,5 / 1 / -> 0: F0 +0,229 / +0,260 / +0,197, F1 +0,253 / +0,285 / +0,220 MHz; prognoza +0,244 / +0,271 / +0,218.
+   Najwieksza roznica 0,016 (prog 0,06) i 0,021 MHz (prog 0,10).
+ H1099g (GLOWNA G) TAK: ubytek k -> 0 od GAM 5e-4 F0 0,256, F1 0,240 MHz; prognoza 0,276 +- 0,08.
+ H1099p TAK: srednia +0,219 MHz od pomiaru (GAM 5e-4: +0,466).
+RAPORT (GAM 2,5e-4, k -> 0, a_e z mu^2).  F0 10 927,666 MHz = 2,74343 cm = 45,19320 ueV; F1 11 010,861 MHz = 2,72270 cm = 45,53726 ueV;
+  srednia 10 969,264 MHz = 2,73302 cm = 45,36523 ueV, +0,219 MHz (+9,1e-4 ueV, +2,0e-5) od pomiaru 10 969,045(15) (Hagley, Pipkin 1994).
+  Ekstrapolacja liniowa GAM -> 0 z dwoch punktow (zapisana w ana1099.py jako raport, bez progu): 10 969,016 MHz, -0,029 od pomiaru, -0,039 od Diraca + a_e.
+UWAGI.  (1) Zmierzony ubytek jest o 7 % (F0) i 13 % (F1) mniejszy od prognozy; w progu, ale nie zero.
+ (2) F0 i F1 roznia sie o 0,023 MHz, model daje rownosc: to jest skala dokladnosci odczytu, wiec -0,029 MHz od pomiaru nie jest rozstrzygniete od zera.
+ (3) Energia przy danym J, L to Sommerfeld; reguly sprawdzaja glownie polozenie punktu blokady i jego zaleznosc od GAM.
+ (4) Ruch atomu w D -0,084 MHz (TEND 200 000) odjety regula 1097; surowo k -> 0 +0,281 / +0,303.
+ (5) Zgodnosc z linia opiera sie na a_e (import) i czynniku L / (L - MS2) (formalnie import).
+DECYZJA (wg preregu, d i g TAK).  Reszta wobec pomiaru = skonczona pamiec pol, malejaca wg modelu; 2P prototypu zamkniete na poziomie ~0,05 MHz (bramka), bez dalszych GAM.
+  GAM pozostaje parametrem bez wartosci wyprowadzonej.

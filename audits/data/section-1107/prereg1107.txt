@@ -1,0 +1,27 @@
+PREREG 1107 -- 2026-12-17 13:53:13 CET
+SLAD NADPISYWANY ZAMIAST GASNACEGO: CZY L WRACA DO 1 PRZY PAMIECI LICZONEJ W PRZEJSCIACH, A NIE W CZASIE (wodor 2P, F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE, local1107.cpp = local1104.cpp + BETA; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy slad nadpisywany zamiast gasnacego".
+KONSTRUKCJA
+ Zapis na drodze ds: d psi = K(x - r) (e^{i phi} - BETA psi) ds, tak samo chi.  Jedno przejscie srodkiem sladu usuwa 1 - e^{-BETA} dawnego sladu; pamiec ok. 1 / BETA przejsc.  Gdzie czastka nie przechodzi, slad zostaje.
+ Zanik w czasie zostaje GAM = 1 / (2 tau) = 7,559e-9 (1101), wiec szerokosc linii sie nie zmienia.  BETA jest nowa liczba bez wymiaru, niewyprowadzona.
+JUZ PRZED PREREGIEM (ujawnione)
+- BETA 0 = local1104 bajt w bajt (TEND 1500).
+- Stan ustalony (U0 2e-7, W 0,25, z V_psi): nadpisywanie przesuwa punkt blokady L jak ok. BETA^2.  Linia +0,0089 / +0,0099 / +0,0134 / +0,197 MHz przy BETA 0 / 4e-4 / 8e-4 / 5e-3; przy 1e-3 +0,0161 (nad progiem).
+  Okno linii: BETA <= ok. 9e-4, pamiec >= ok. 1 100 przejsc.  Regula e znana.
+- Proby TEND 50 000, F = 0, start J 2,02, U0 1e-5: BETA 5e-3 -> L - 1 = +0,0002 (wraca);  1e-3 -> -0,015 (odchodzi);  5e-2 -> -0,004 (powoli);  1 -> -0,020, J - 2 = 7e-3 (nie blokuje).
+  Przy U0 1e-5 okna nie ma: linia wymaga BETA <= 9e-4, powrot wiecej niz 1e-3.
+- 1105: przy U0 3,33e-6 i GAM 1e-5 (2 000 obiegow pamieci) L wracalo, przy U0 1e-5 nie zawsze.  Stad pomysl: slabsza sila dopuszcza dluzsza pamiec.  Przy BETA 8e-4 zadnego biegu dluzszego niz 2 500 nie bylo.
+BIEGI  8 (runs/jobs1107.py), BETA 8e-4, start L 1:  S2 (U0 2e-6, J 2,02, TEND 500 000), S3 (U0 3,33e-6, J 2,02, 300 000), T3 (U0 3,33e-6, J 2,03, 300 000), Q (U0 1e-5, J 2,02, 150 000).  Ok. 1 h 15 min.
+REGULY (ana1107.py); srednie z ostatniej 1/5 biegu; progi jak w 1104 - 1106
+ H1107h  8/8 bez STOP.
+ H1107j  |J - 2| <= 0,002, 8/8.   Przewidywanie: TAK.
+ H1107e  linia z V_psi w 0,015 MHz przy BETA 8e-4.   TAK (znane, +0,0134; maly zapas).
+ H1107g  (GLOWNA) e oraz |L - 1| <= 0,003 w S2, S3 i T3, 6/6.   Przewidywanie: raczej TAK, niepewne (jeden podobny bieg z 1105, jeden start).
+ H1107q  L wraca w Q (U0 1e-5), 2/2.   Przewidywanie: NIE.
+ H1107f  F = 0 i F = 1 daja to samo L do 0,001 w S2, S3, T3.   Przewidywanie: TAK, jezeli g TAK.
+DECYZJA
+- g TAK: slad nadpisywany zastepuje druga pamiec czasowa; kandydat: BETA ok. 4e-4 - 9e-4 przy slabej sile.  Bez wpisu: BETA, W, U0 niewyprowadzone.
+- g NIE, S2 TAK: granica lezy miedzy U0 2e-6 a 3,3e-6; opisac, zadnego wniosku o U0 2e-7 poza kierunkiem.
+- g NIE, S2 NIE: okno linii i okno powrotu L sie nie spotykaja w badanym zakresie; slad nadpisywany w tej postaci nie usuwa klopotu 1105.
+- q NIE razem z g TAK: potwierdza, ze potrzebna pamiec zalezy od U0.
+LIMITS  U0 biegow 10 - 50 razy nad oknem 1103 (2e-7); linia z modelu, nie z biegu; jedno W; dwa starty w J; stany S i 3D nie liczone.

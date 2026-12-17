@@ -15562,3 +15562,7 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1099a. WYNIK.  Wg preregu h, l, d (glowna), g (glowna), p TAK: odchylka k -> 0 F0 +0,197, F1 +0,220 MHz (prognoza +0,218); ubytek od GAM 5e-4 0,256 / 0,240 (prognoza 0,276 +- 0,08).
 1099b. RAPORT.  F0 10 927,666, F1 11 010,861, srednia 10 969,264 MHz, +0,219 od pomiaru 10 969,045(15) (GAM 5e-4: +0,466); ekstrapolacja GAM -> 0 -0,029 MHz, rozrzut F0 / F1 0,023.
 1099c. DECYZJA.  Reszta = skonczona pamiec pol; 2P prototypu zamkniete (~0,05 MHz), bez dalszych GAM.  Wartosc GAM niewyprowadzona.
+1100. Wyprowadzenie GAM: pole traci norme tylko przez promieniowanie -> GAM_n = 1 / (2 tau_n); 2P wodoru 7,56e-9 j.a. (audits/data/section-1100/derivation1100.txt).
+1100a. WYNIK.  Wg preregu o (glowna) NIE (odchylka 2P przy A/2 +0,84 MHz, prog 0,001), r (glowna) TAK (swiecenie resztkowe ~ GAM^2, A_res / A 3e-15), f, b, u TAK, t NIE (1,28 / 2,98 zamiast 2,0).
+1100b. POST HOC.  o: falszywy punkt obok waskiego rezonansu; po poprawce -0,003 MHz, w dokladnosci narzedzia.  Prognozy 2P 1096 - 1099 mialy podloge liczbowa 0,038 MHz; werdykty bez zmian.
+1100c. DECYZJA.  GAM_n = 1 / (2 tau_n) kandydatem, bez wpisu.  Umowa KAPPA ~ GAM^2 nie moze byc prawem (stan podstawowy: GAM 0, sila 0).

@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Jak długo pole powinno pamiętać? (audyt 1100)
+
+Czas pamięci pól dotąd wybieraliśmy sami. Tym razem spróbowaliśmy go wyprowadzić. Jeśli pole atomu słabnie tylko dlatego, że atom
+świeci, to musi pamiętać dokładnie tak długo, jak długo żyje dany stan. Dla stanu 2P to kilka miliardowych części sekundy, około
+33 000 razy dłużej niż w naszych obliczeniach. Wynika stąd od razu właściwa szerokość linii widmowej, około 100 MHz.
+
+Główny sprawdzian zapisany z góry jednak nie przeszedł. Przy tak długiej pamięci orbita ustawia się tak precyzyjnie, że program szukał jej
+w złym miejscu. Po poprawieniu wynik wygląda dobrze, ale poprawka powstała po fakcie, więc pomysł pozostaje kandydatem. Znaleźliśmy też
+słaby punkt: w stanie podstawowym, który nie świeci, pamięć byłaby nieskończona, a siła prowadząca elektron spadłaby do zera. Przepis na
+tę siłę trzeba więc wyprowadzić od nowa. Przy okazji wykryliśmy mały błąd (0,04 MHz) w naszych wcześniejszych prognozach linii 2P;
+żadnego wcześniejszego wniosku nie zmienia.
+
 #### Pola z dłuższą pamięcią (audyt 1099)
 
 W naszym prototypie pola wokół atomu pamiętają ruch elektronu tylko przez pewien czas, a potem zapominają. Podejrzewaliśmy, że właśnie

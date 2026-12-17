@@ -23,3 +23,22 @@ DECYZJA
 LIMITS  Z1 to przyjeta zasada, nie wynik rownania pola.  Stan podstawowy: GAM = 0 daje zerowa sile prowadzenia i nieograniczona norme pola (jak 784) -- otwarte.  o to w duzej mierze skutek
   liniowosci w GAM; nie jest niezaleznym testem wartosci A/2 (kazde GAM << 1e-5 daje to samo).  A z pomiaru (tau 1,600(4) ns, Bickel, Goodman 1966) albo z L7 (0,94 x).  Jedno q, W, DX.  783: w innym
   prototypie (mody konkurujace) szerokosc promienista dawala odwrocona kaskade; tu pole ma jedno zrodlo i konkurencji modow nie sprawdzono.
+
+UZUPELNIENIE 1 -- 2026-12-17 07:34:32 CET (po sprawdzianach; reguly wyzej bez zmian)
+CZASY.  Commit preregu 4aacf9be przed ana1100.py; rachunek 31 s.   ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1100.txt).
+ H1100f TAK: +0,03823 -> +0,00000 MHz przy polowie kroku.
+ H1100o (GLOWNA O) NIE: przy GAM = A/2 odchylka +0,84 MHz (prog 0,001); L - 1 = -3,8e-5, czyli orbita poza blokada chi.
+ H1100r (GLOWNA R) TAK: wykladnik 2,000 / 2,000; R = 0,367 (GAM T / pi)^2 na elipsie; A_res / A = 2,9e-15.
+ H1100t NIE: stosunki 1,28 / 2,98 / 1,28 / 2,98 (F0 k 0,5 / 1, F1 k 0,5 / 1); w progu 0/4.  Skalowanie 1 / GAM niepotwierdzone; GAM t_s 3,5 - 6,6.
+ H1100b TAK (6/6, kontrola).   H1100u TAK: N_max / N_RR = 0,0023 przy A/2 (74 przy 2,5e-4); najmniejsze GAM 3,4e-6 / k.
+POST HOC (nie zmienia werdyktow; runs/posthoc1100.py, posthoc1100b.py)
+ (1) H1100o: rezonans chi ma przy A/2 szerokosc L rzedu 1e-7, a szukanie startowalo obok niego i stanelo na falszywym punkcie.  Ze startem w dobrym miejscu blokada jest:
+     L - 1 = +3,1e-8 (zbiezne z krokiem H0), J - 2 = 0 do 1e-12.  Odchylka -0,003 MHz (k 0,5 / 1 / -> 0: -3,1 / -3,2 / -3,0e-3), nadal ponad prog 0,001.
+     Z tego -0,0007 to przesuniecie L; reszta miesci sie w tolerancji rozwiazania orbity (1e-11 w J ~ 0,008 MHz).  Prog 0,001 byl ostrzejszy niz dokladnosc narzedzia: blad preregu.
+ (2) Przesuniecie L rzedu klasycznego czlonu a_e w zegarze chi (szacunek 3,8e-8 wobec 3,1e-8); zgodnosc tylko co do rzedu.
+ (3) Podloga 0,038 MHz w dawnych prognozach 2P.  Bez niej: GAM 5e-4 +0,587 / +0,641 / +0,533, GAM 2,5e-4 +0,283 / +0,309 / +0,256 (k 0,5 / 1 / -> 0).
+     Biegi 1099 leza wiec 0,054 / 0,049 / 0,060 (F0) i 0,030 / 0,024 / 0,036 MHz (F1) ponizej modelu, nie 0,02.  Werdykty 1096, 1097, 1099 z poprawiona prognoza bylyby te same.
+     Ekstrapolacja modelu GAM -> 0 "-0,04 do -0,06 MHz" z 1099 byla w wiekszosci ta podloga.
+DECYZJA (wg preregu, o NIE).  GAM_n = 1 / (2 tau_n) NIE wchodzi do modelu jako wartosc wyprowadzona; zostaje kandydatem.  Do wpisu potrzebny ponowny sprawdzian z poprawionym narzedziem i progiem
+  nie ostrzejszym niz niepewnosc pomiaru (0,015 MHz).  Niezaleznie od tego: umowa KAPPA ~ GAM^2 nie moze byc prawem (sila prowadzenia znika w stanie podstawowym).

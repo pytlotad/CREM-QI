@@ -2,3 +2,4 @@ Audit 1100 -- wyprowadzenie GAM (tempo zaniku pola).  Offline, silnik bez zmian,
 derivation1100.txt rachunek;  prereg1100.txt  prereg 2026-12-17 07:31:29 CET
 runs/mkmem.py      buduje mem1100.cpp z ../section-1096/runs/orb1096.cpp;  g++ -O2 -march=native -o mem;  memh = ten sam kod z krokiem RK 0,00125 (sed "h = 0.0025" -> "h = 0.00125")
 ana1100.py         MEM=<mem> R97=<runs1097>/runs R99=<runs1099>/runs python3 -B ana1100.py > out/ana1100.txt
+runs/posthoc1100.py   MEM=<memh> -> out/posthoc1100.txt;  runs/posthoc1100b.py -> out/posthoc1100b.txt  (post hoc);  UZUPELNIENIE 1 dopisane 2026-12-17 07:34:32 CET

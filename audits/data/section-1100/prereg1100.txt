@@ -1,0 +1,25 @@
+PREREG 1100 -- 2026-12-17 07:31:29 CET
+WYPROWADZENIE TEMPA ZANIKU POLA GAM: GAM = A / 2 (POLOWA TEMPA PROMIENISTEGO STANU); CO TA WARTOSC DAJE W LINII 2P I W BLOKADZIE.
+(OFFLINE, bez biegow CREM, SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy wyprowadzenie GAM".  Rachunek: derivation1100.txt.  Wodor 2P; F = 0 i F = 1 maja w modelu te sama odchylke; Ps nie dotyczy.
+
+JUZ PRZED PREREGIEM (ujawnione)
+- runs/mkmem.py buduje mem1100.cpp: model 1096 z suma po wszystkich obiegach w postaci zamknietej (dokladna przy XROT 2).  Kontrola GAM 5e-4 k 0,5: J, L, D = 1096.
+- Znaleziona podloga: orbita BEZ sil pol ma w 2P1/2 D = +0,038 MHz zamiast 0 (3D3/2: 1e-6 MHz).  Wchodzila do prognoz 2P w 1096, 1097, 1099; 1098 nie dotyczy.
+- Skutek dla 1099, policzony w pamieci: prognoza bez podlogi ~ +0,28 / +0,31 / +0,256 MHz, biegi 0,02 - 0,06 ponizej.  Werdykty 1099 zostaja przy opublikowanej prognozie.
+- 876: R = (GAM T / pi)^2 na orbitach kolowych.  875: blokada peka przy c 10 (n 1, 2) i c 30 (n 1), trzyma przy c 30 (n 2) i c 137.  Wzor N_max / N_RR policzony recznie: 6/6 zgodnie.
+REGULY (ana1100.py)
+ H1100f  podloga D to blad kroku calkowania: przy polowie kroku co najmniej 8 razy mniejsza.  Przewidywanie: TAK (16 razy).
+ H1100o  (GLOWNA O) przy GAM = A/2 = 7,56e-9 odchylka 2P3/2 - 2P1/2 od Diraca + a_e + protonu (bez podlogi) <= 0,001 MHz dla k 0,5 / 1 / -> 0.
+         Przewidywanie: TAK, ok. 1e-5 MHz (liniowo w GAM).
+ H1100r  (GLOWNA R) swiecenie resztkowe elipsy 2P1/2 ~ GAM^2 (wykladnik 2,0 +- 0,1 w obu zakresach) i poprawka samouzgodnienia A_res / A <= 1e-6.  Przewidywanie: TAK.
+ H1100t  czas ustalania w archiwach ~ 1 / GAM: stosunek (2,5e-4 wobec 5e-4) 2,0 +- 0,5, 4/4.  Przewidywanie: TAK.
+ H1100b  wzor N_max / N_RR odtwarza 6/6 wynikow 875 (znane przed preregiem, wiec kontrola, nie prognoza).
+ H1100u  przy GAM = A/2 i umowie KAPPA ~ GAM^2 blokada NIE przezywa pelnego tlumienia czastki (N_max / N_RR < 1).  Przewidywanie: TAK (~1/400).
+DECYZJA
+- o, r TAK: GAM_n = 1 / (2 tau_n) wpisane jako wartosc wyprowadzona WARUNKOWO (z przeslanek Z1, Z2) dla stanow wzbudzonych; GAM w biegach (2,5e-4) to regulator liczbowy, a wynik fizyczny to granica malego GAM.
+- o NIE: GAM = A/2 sprzeczne z linia 2P albo model nie zbiega; bez wpisu.   r NIE: Z1 / Z2 nie zamykaja sie dla elips; bez wpisu.
+- u TAK: wartosc dziala tylko wtedy, gdy czastka nie promieniuje (Z2); z umowa KAPPA ~ GAM^2 nastepna do wyprowadzenia jest sila prowadzenia.
+- t TAK: pole ustala sie dluzej niz zyje stan; zapisac jako otwarty problem wychwytu.
+LIMITS  Z1 to przyjeta zasada, nie wynik rownania pola.  Stan podstawowy: GAM = 0 daje zerowa sile prowadzenia i nieograniczona norme pola (jak 784) -- otwarte.  o to w duzej mierze skutek
+  liniowosci w GAM; nie jest niezaleznym testem wartosci A/2 (kazde GAM << 1e-5 daje to samo).  A z pomiaru (tau 1,600(4) ns, Bickel, Goodman 1966) albo z L7 (0,94 x).  Jedno q, W, DX.  783: w innym
+  prototypie (mody konkurujace) szerokosc promienista dawala odwrocona kaskade; tu pole ma jedno zrodlo i konkurencji modow nie sprawdzono.

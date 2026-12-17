@@ -1,0 +1,20 @@
+AUDIT 1100 -- WYPROWADZENIE TEMPA ZANIKU POLA GAM (pole ~ e^{-GAM t}; energia i |psi|^2 ~ e^{-2 GAM t})
+
+PRZESLANKI
+ (Z1) Pole stanu traci norme tylko przez promieniowanie.  Nie ma innego kanalu.  (Zasada Weisskopfa-Wignera; przyjeta, nie wyprowadzona z pola.)
+ (Z2) Promieniuje gestosc |psi|^2, nie czastka (876, 877; w zestawie prototypu odpowiada temu SRET 1).
+RACHUNEK
+ 1. Norma zanika z tempem A = 1 / tau przejscia w dol, amplituda z polowa:  2 GAM = A + A_res,  GAM = A / 2 + A_res / 2.
+ 2. A_res = swiecenie samego stanu zablokowanego = R A_L, A_L = moc Larmora / (hbar omega), R = (GAM T / pi)^2 x O(1) (876: orbity kolowe).
+    Rownanie na GAM:  2 GAM = A + c GAM^2, c = A_L T^2 / pi^2.  Dwa pierwiastki: GAM = A / 2 (1 + c A / 4 + ...) i GAM ~ 2 / c.
+    Drugi jest niestabilny (powyzej niego zanik sam sie napedza) i lezy przy GAM T >> 1, poza zakresem wzoru na R.  Zostaje pierwszy.
+ 3. GAM NIE jest wiec stala pol, tylko wlasnoscia stanu: GAM_n = 1 / (2 tau_n).  Stan podstawowy: A = 0, GAM = 0 (pamiec bez konca).
+ 4. Szerokosc widmowa pola: |1 / (GAM + i d)|^2 ma FWHM 2 GAM, czyli Delta nu = GAM / pi = A / (2 pi) = naturalna szerokosc linii.
+WARTOSC DLA 2P WODORU
+ tau 1,600(4) ns (Bickel, Goodman 1966): A = 6,250e8 1/s, GAM = 3,125e8 1/s = 7,559e-9 j.a.  Z tempa modelu (L7, 979: 0,94 x 1,600 ns): 8,04e-9 j.a.
+ GAM zestawu prototypu (2,5e-4) jest 33 000 razy wieksze: odpowiada szerokosci linii 3,3 THz wobec 99,5 MHz.
+WARUNEK TRZYMANIA BLOKADY (orbita kolowa, pole w stanie ustalonym)
+ psi = g_n / (1 - q), q = e^{-GAM T - 2 pi i (J - n)}, g_n = e^{-(n W / a)^2 / 2}.  Najwiekszy moment sily: N_max = |KAPPA| n g_n / (2 GAM T).
+ Moment reakcji czastki: N_RR = (2/3) a_acc^2 / (C^3 omega).  Blokada przezywa pelne tlumienie czastki, gdy N_max > N_RR.
+ Przy umowie KAPPA = -0,2 k GAM^2 / mu jest N_max ~ GAM: dluzsza pamiec = slabsza blokada.  Dla GAM = 0 (stan podstawowy) sila znika,
+ a amplituda pola rosnie bez granic (jak w 784).  Umowa KAPPA ~ GAM^2 nie moze wiec byc prawem; jest nastepna wielkoscia do wyprowadzenia.

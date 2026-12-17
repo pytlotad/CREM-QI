@@ -1,0 +1,19 @@
+PREREG 1102 -- 2026-12-17 07:47:03 CET
+WYPROWADZENIE SILY PROWADZENIA: V = U0 cos(arg psi - phi) (postac P) ZAMIAST KAPPA grad Re[psi e^{-i phi}] Z KAPPA ~ GAM^2.
+(OFFLINE, bez biegow CREM, SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy wyprowadzenie sily prowadzenia, zaczynajac od powtorki sprawdzianu GAM" (powtorka: 1101, TAK).
+Rachunek: derivation1102.txt.  Wodor; spin wchodzi tylko przez faze, wiec F = 0 i F = 1 sa tu jednakowe.  Ps nie liczony.
+JUZ PRZED PREREGIEM (ujawnione)
+- Kontrola narzedzia: dawna sila odtwarza 1101 (GAM 1e-5: L - 1 = -3,724e-7).  Proby P i N przy U0 1e-9 / 1e-8 i GAM 1e-5: blokada jest; <cos> w P 0,943 (psi), 0,860 (chi).
+- Proba mapy przy U0 1e-3 (inny czas): wychwyt 1,00 (n 1, GAM 0) i 0,98 (n 2).
+- Z tych <cos> wynika juz, ze gdyby V liczyc do energii poziomu, U0 musialoby byc <= ok. 1e-11 Ha.  Regula v jest wiec w praktyce rozstrzygnieta przed preregiem; zapisana, zeby wynik byl jawny.
+REGULY (ana1102.py); U0 jednakowe dla psi i chi; GAM = 1 / (2 tau_2P) dla n 2, GAM = 0 dla n 1
+ H1102c  kontrola: dawna sila zapisana jako postac N z U0 = KAPPA <|psi|> daje te sama blokade (L do 1e-9, energia do 0,001 MHz).  Przewidywanie: TAK.
+ H1102g  (GLOWNA G) wychwyt: U0 1e-6 Ha, J startowe n +- 0,45, czas tau(2P) / 10: P lapie >= 95 % startow w n 1 (GAM 0) i n 2; dawna sila <= 5 %.  Przewidywanie: TAK.
+ H1102l  (GLOWNA L) linia 2P w odczycie mechanicznym (jak w 1096 - 1101): przy U0 1e-6 odchylka i jej zmiana od U0 1e-8 <= 0,015 MHz.  Przewidywanie: TAK (ok. 0,003).
+ H1102v  ta sama linia z V wliczonym do energii, U0 1e-6: <= 0,015 MHz.  Przewidywanie: NIE (ok. 1000 MHz).
+ H1102w  przy waskim jadrze W 0,25 suma (1 - <cos>) psi i chi <= 1e-3 (P sama gasi V).  Przewidywanie: NIE (skoki Maslova o pi / 2 przy zwrotach).
+DECYZJA
+- c, g, l TAK: postac P wpisana jako wyprowadzona WARUNKOWO (S1 - S3); U0 zostaje jedna nieznana stala z oknem; umowa KAPPA ~ GAM^2 wycofana.  Przeniesienie do programu prototypu: osobny audyt.
+- g NIE albo l NIE: postac P bez wpisu.
+- v NIE: albo V nie nalezy do energii poziomu (trzeba uzasadnic), albo potrzebna zmiana pola (w); zapisac jako otwarta sprzecznosc.  Bez tego P nie jest sila potencjalna z S2 w pelnym sensie.
+LIMITS  Mapa: orbita kolowa, jeden wymiar (J), bez chi, ruchu radialnego i promieniowania; startowe pole puste.  L i stany S nie sprawdzone.  Najnizsza harmoniczna V przyjeta.

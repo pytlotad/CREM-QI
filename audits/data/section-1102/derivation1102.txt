@@ -1,0 +1,18 @@
+AUDIT 1102 -- WYPROWADZENIE POSTACI SILY PROWADZENIA
+
+DOTAD  F = KAPPA grad Re[psi e^{-i phi}], KAPPA = -0,2 k GAM^2 / mu (umowa z L0).  Amplituda pola w blokadzie ~ 1 / (GAM T), wiec F ~ GAM:
+ przy GAM = 1 / (2 tau) sila jest znikoma, a w stanie podstawowym (GAM = 0) KAPPA = 0.
+PRZESLANKI
+ (S1) Pole jest liniowe i jego skala nie ma znaczenia: psi i c psi prowadza tak samo.  To wlasnosc prowadzenia p = hbar grad S (zalezy od fazy, nie od amplitudy).
+ (S2) Sila pochodzi z potencjalu V zaleznego od fazy wzglednej D = arg psi(r) - phi (phi: zegar czastki), okresowego w D.
+ (S3) Poziomy nie moga zalezec od U0: w blokadzie (D = 0) V musi byc jednakowe we wszystkich stanach.
+RACHUNEK
+ S1 + S2, najnizsza harmoniczna:   V = U0 cos(arg psi(r) - phi),   F = -grad V = U0 sin(D) grad S.       (postac P)
+ Znak plus, bo d omega / dJ < 0 odwraca znak dla libracji; tak samo dziala KAPPA < 0.  Dopuszczalna przez S1 + S2 jest tez postac N: V = U0 Re[psi e^{-i phi}] / <|psi|>_obieg.
+ S3 wybiera P: w N zostaje gradient amplitudy i poziom zalezy od ksztaltu |psi|.
+ Skutki P:  (1) KAPPA / |psi| zamiast KAPPA, wiec sila nie zalezy od GAM i istnieje przy GAM = 0.  (2) W blokadzie idealnej (D = 0) sila znika: orbita jest orbita Keplera / Sommerfelda.
+ (3) Wychwyt: po kilku obiegach D = -pi (J - n)(K + 1), wiec moment U0 n sin(D) sciaga J do n od pierwszego obiegu; pole nie musi sie ustalac przez 1 / GAM.  Tlumienie libracji daje narastanie
+     pola (faza psi przesuwa sie ku fazie czastki w tempie 1 / K na obieg).  Czas wychwytu rzedu 1 / (2 n U0).
+ (4) Zostaje jedna stala o wymiarze energii, U0.  S1 - S3 jej nie wyznaczaja.
+OKNO NA U0
+ dol: wychwyt w czasie zycia;  gora: linia 2P (0,015 MHz).  Gdy V liczy sie do energii poziomu, liczy sie U0 (1 - <cos D>), niezerowe na elipsie, gdzie galezie nachodza na siebie w szerokosci W.

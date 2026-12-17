@@ -21,3 +21,17 @@ DECYZJA
 - z TAK, s NIE: BETA 0 wystarcza do powrotu, ale nie do dokladnosci linii w tym czasie; BETA zostaje kandydatem.
 - z NIE: nadpisywanie jest potrzebne, BETA zostaje stala z zewnatrz (b mowi, czy granica dolna lezy ponizej 2e-4); wyprowadzenia nie ma.
 LIMITS  U0 10 razy nad oknem 1103; dwa starty w J; jedno W; stany S i 3D nie liczone; rachunek 1 - 2 zaklada sile postaci P.
+UZUPELNIENIE 1 -- 2026-12-17 19:14:39 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  Commit preregu 323d19fc przed biegami.  6 biegow 17:35:20 - 19:12:28.   ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1109.txt; x z ostatniej 1/5, F = 0 / F = 1)
+ H1109h TAK (6/6).   H1109j TAK: najwieksze |J - 2| 5,0e-6.
+ H1109z (GLOWNA) TAK, 4/4: Z +2,3e-6 / +3,0e-6;  Y +1,5e-5 / +2,5e-5.
+ H1109s (OSTRZEJSZA) NIE, 2/4: Z miesci sie (-7,6e-6, +1,23e-5 / -7,0e-6, +1,30e-5);  Y nie (-2,97e-5, +5,99e-5 / +3,1e-6, +4,69e-5).
+ H1109b TAK: -1,02e-5 / -1,04e-5.   H1109f TAK: 7e-7 (Z), 9,9e-6 (Y, tuz pod progiem 1e-5), 2e-7 (B).
+POST HOC (out/post1109.txt)
+ Nadpisywanie nie sprowadza L do celu, tylko tlumi wahania wokol niego.  Rozrzut J opisuje jeden wzor bez dopasowania, do ok. 4 % (BETA 0, 2e-4, 8e-4; takze bieg 1108 do t 1e6: 0,0192 wobec 0,0187):
+   A ~ (e^{BETA t / T} - 1)^{-1/2},   BETA 0: A ~ t^{-1/2}.   T - czas obiegu.
+ Sens: swiezy slad zastepuje stary w tempie m = (BETA / T) / (1 - e^{-BETA t / T}), a wahania gasna w tempie m / 2.  Dla BETA 0 jest m = 1 / t: rozcienczanie starych sladow nowymi.
+ Przedluzenie (bez sprawdzenia): przy BETA 0 wahania J z 1,5e-4 (t 4,75e5) maleja do ok. 1,2e-5 w czasie zycia 2P (6,6e7 j.a.), wiec jeszcze nie znikaja, ale ich srednia moze.
+DECYZJA (wg preregu: z TAK, s NIE).  BETA 0 wystarcza, zeby L wrocilo do celu; w czasie tych biegow nie wystarcza do dokladnosci linii.  BETA zostaje kandydatem, wyprowadzenia nie ma (derivation1109.txt).
+ Wniosek 1107 "slad nadpisywany przywraca L" poprawic: L przywraca slabsza sila, nadpisywanie tylko tlumi wahania.  Druga pamiec z 1105 byla potrzebna do powrotu przy sile 1e-5, nie przy 2e-6.

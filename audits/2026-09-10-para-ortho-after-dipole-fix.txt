@@ -15598,3 +15598,8 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1108a. WYNIK.  Wg preregu wszystkie TAK; o (glowna) 4/4: odplyw L = Lcm = <X_cm x P> (+6,4e-4 przy t 1e6), wzgledne L - 1 stoi przy -0,93e-6 / -1,01e-6 (F = 0 / F = 1); start w celu tak samo; H / 2: Lcm 0,124.
 1108b. WNIOSEK.  Zrodlem jest blad calkowania (~H^2), nie sila ani stare slady.  Poprawka 1107b: -1,39 MHz bylo bledem odczytu; po odjeciu Lcm ok. +0,05 MHz.
 1108c. DECYZJA.  L odczytywac jako L - Lcm.  Slad nadpisywany nadal kandydatem, bez wpisu.
+1109. Wyprowadzenie BETA (slad nadpisywany) i bieg bez nadpisywania przy U0 2e-6 Ha; 6 biegow 2P (audits/data/section-1109/derivation1109.txt).
+1109a. RACHUNEK.  Normalizacja, stan ustalony i zanik w czasie nie ustalaja BETA; linia daje tylko granice gorna.  Zostaje BETA 0 albo stala z zewnatrz.
+1109b. WYNIK.  Wg preregu z (glowna) TAK 4/4: L wraca takze przy BETA 0; s (ostrzejsza, 2e-5) NIE 2/4: start J 2,03 waha sie do 6,0e-5; h, j, b, f TAK.
+1109c. POST HOC.  Wahania J ~ (e^{BETA t / T} - 1)^{-1/2}, dla BETA 0 ~ t^{-1/2}; zgodnosc do ok. 4 % bez dopasowania.
+1109d. DECYZJA.  L przywraca slabsza sila, BETA tylko tlumi wahania (poprawka wniosku 1107); BETA zostaje kandydatem bez wyprowadzenia.

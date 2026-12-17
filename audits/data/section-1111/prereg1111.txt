@@ -1,0 +1,28 @@
+PREREG 1111 -- 2026-12-17 21:26:34 CET
+LINIA 2P3/2 - 2P1/2 WPROST Z BIEGU PRZY WLASCIWEJ SILE U0 2e-7 Ha, BETA 0 (wodor, F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE, local1107.cpp bez zmian; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy linie 2P wprost z biegu przy U0 = 2e-7 Ha".
+JUZ PRZED PREREGIEM (ujawnione)
+- 1104 (P12, P32, U0 2e-7, H 0,005, do t 200 000): linia nieustalona, +1,3 MHz; L krazylo wokol celu o +2,5e-4 ... -1,2e-4.
+- Energia ruchu srodka masy przy H 0,005 w 2P1/2: 0,63 MHz przy t 200 000 i rosnie; w 2P3/2 ~0.  Dlatego H 0,0025 i odczyt z odjeciem ruchu atomu (1097), L zawsze jako L - Lcm.
+- Wahania w 1104 szly ze startu: srednie J bylo na poczatku o 6,45e-4 za male.  Start poprawiony (J 2,0006454; L 1,0000011), proba do t 15 000: x = L - Lcm - 1 od -0,55e-6 do -1,1e-6, |J - 2| <= 6e-7.
+- Proba sucha calego ciagu do t 15 000 (polowki okna 4 500 - 15 000): odchylka linii N +0,022 / +0,029 MHz (F = 0 / F = 1) i rosnie z |x|.  Regula e jest wiec czesciowo znana.
+- Model stanu ustalonego (1103, 1109): linia mechaniczna -0,002 MHz, V_psi +0,011 MHz, L - 1 = -3e-9.
+- Blad w 1104: czlon a_e calej linii pomnozony o jedno mu za duzo; podane tam czestosci calkowite sa za niskie o 0,014 MHz; odchylki i werdykty bez zmian.  Tu odczyt jak w 1097.
+BIEGI  6 (runs/jobs1111.py), BETA 0, U0 2e-7, W 0,25, GAM 1 / (2 tau), H 0,0025:
+  N  2P1/2, start poprawiony, TEND 1 000 000.   K  2P1/2, start nominalny (J 2, L 1) jak w 1104, TEND 1 000 000.   P  2P3/2, start w celu, TEND 200 000.   Ok. 4 h 50 min.
+ODCZYT (ana1111.py)  Srednia wazona sin^4 w czasie: N, K 300 - 1000 tys., P 50 - 200 tys.  Odchylka = linia - (Dirac + a_e + proton), energia mechaniczna; z V_psi w raporcie.
+REGULY, F = 0 i F = 1
+ H1111h  6/6 bez STOP.
+ H1111j  |srednie J - 2| <= 1e-5, 6/6.   Przewidywanie: TAK.
+ H1111n  N: |x| <= 5e-6 przez cala druga polowe biegu.   TAK.
+ H1111l  (GLOWNA L) K: |srednie x| <= 1,2e-5 (0,25 MHz) i rozrzut x w 700 - 1000 tys. mniejszy niz w 100 - 400 tys.   TAK.
+ H1111e  (GLOWNA E) N: |odchylka| <= 0,05 MHz (2e-4 ueV).  Dokladnosc odczytu 0,01 - 0,02 MHz.   TAK.
+ H1111s  (OSTRZEJSZA) N: |odchylka| <= 0,015 MHz (niepewnosc pomiaru, Hagley i Pipkin 1994).   Niepewne; wychodzi, jezeli |srednie x| <= ok. 7e-7.
+ H1111k  K: |odchylka| <= 0,25 MHz.   TAK.
+ H1111f  F = 0 i F = 1 daja te sama odchylke do 0,02 MHz, N i K.   TAK.
+DECYZJA
+- l, e TAK: prowadzenie postaci P przy wlasciwej sile trzyma linie 2P w pelnej dynamice; warunkowy wpis postaci P (W 0,25, U0 2e-7, BETA 0) dla 2P z zastrzezeniem, ze W i U0 nie sa wyprowadzone.   s TAK: takze w niepewnosci pomiaru.
+- e TAK, l NIE: linia stoi tylko przy dobranym starcie; bez wpisu.
+- e NIE: prowadzenie w pelnej dynamice przesuwa linie, wbrew modelowi; szukac zrodla, zanim ruszy wyprowadzanie W i U0.
+- k NIE przy l TAK: usrednianie za krotkie (raport), nie rozstrzyga o linii.
+LIMITS  Wychwyt z daleka przy tej sile nie jest sprawdzany (K startuje 6e-4 w J od celu); V_psi niezmierzone w biegu; jedno W, jedno U0; stany S i 3D nie liczone; czas biegu to 1/66 czasu zycia 2P.

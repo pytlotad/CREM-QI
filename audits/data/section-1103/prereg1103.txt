@@ -19,3 +19,16 @@ DECYZJA
 - s NIE: dla stanow S potrzebne wezsze jadro; podac W z geometrii (0,1; 0,05) jako raport.   Postac P nadal bez wpisu (wg 1102); wpis wymaga osobnego sprawdzianu.
 LIMITS  T1 dotyczy wiezu phi' = p.r' i pola bez czestosci wlasnej; inny zegar albo tlumienie w domknietym ukladzie nie sa wykluczone.  Pierscien i mapa: jeden wymiar.  W nie jest wyprowadzone.
   Prog 1 MHz w s jest umowny; pomiar 1S-2S jest o wiele dokladniejszy.
+
+UZUPELNIENIE 1 -- 2026-12-17 08:14:32 CET (po sprawdzianach; reguly wyzej bez zmian)
+CZASY.  Commit preregu 84d340d1 przed ana1103.py (7 min 21 s).   ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1103.txt).
+ H1103z TAK: domkniety H0 + V stale do 9e-14 Ha, D ucieka 39,6 obrotu; otwarty D uwiezione (0,30), H0 + V zmienia sie o 2,6e-2 Ha.
+ H1103n (GLOWNA N) TAK: domkniety 0,020 / 0,020 (n 1 / n 2; J stoi w miejscu do 1e-12), otwarty 0,970 / 1,000.
+ H1103o (GLOWNA O) TAK: 2P przy W 0,25, U0 2e-7, GAM 7,56e-9: mech -0,0022 + V_psi +0,0112 = +0,0090 MHz (prog 0,015).
+ H1103s (SLEPA) TAK, wbrew przewidywaniu (NIE): 1S-2S +0,615 MHz (+2,5e-3 ueV, +2,5e-10 linii).
+RAPORT.  1 - <cos D_psi> na 1S: 5,2e-4 / 1,6e-5 / 9,7e-7 przy W 0,25 / 0,1 / 0,05 (przy waskim jadrze ~W^4).  Przesuniecie 1S-2S 0,615 / 0,018 / 0,0011 MHz.
+UWAGI.  (1) 0,615 MHz miesci sie w umownym progu, ale jest o rzedy wieksze od niepewnosci pomiaru 1S-2S; W 0,25 nie wystarcza wiec na dluzsza mete.
+ (2) Biegi prototypu maja W 2; blokada L i wychwyt w pelnej dynamice przy waskim jadrze niesprawdzone.   (3) Zapas w 2P maly: 0,009 z 0,015 MHz; U0 przy W 0,25 od ok. 2e-7 do ok. 3e-7 Ha.
+DECYZJA (wg preregu).  V w domknietym bilansie nalezy do energii poziomu, ale taki bilans znosi blokade: sila prowadzenia prototypu jest otwarta (wpisane jako ograniczenie modelu).
+ Sprzecznosc z 1102 znika dla 2P przy waskim jadrze nawet przy ostroznym liczeniu V_psi; V_chi = 0, bo sila chi nie ma mocy.  Postac P nadal kandydatem.

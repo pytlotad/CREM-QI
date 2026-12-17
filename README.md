@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Kto płaci za prowadzenie elektronu? (audyt 1103)
+
+Nowa siła prowadząca miała kłopot: związana z nią energia powinna przesuwać linie widmowe. Policzyliśmy więc cały rachunek, razem z tym,
+co elektron oddaje polu. Wynik jest ciekawy. Jeśli rachunek się domyka i nic nie dopływa z zewnątrz, siła przestaje wybierać orbity:
+elektron zostaje tam, gdzie był. Orbity wybiera tylko wtedy, gdy ktoś z zewnątrz dokłada lub odbiera energię. Nasz model nie mówi, kto
+to robi, i zapisaliśmy to jako jego ograniczenie.
+
+Druga wiadomość jest lepsza. Przesunięcie linii zależy od tego, jak „rozmyty” ślad zostawia elektron w polu. Przy śladzie osiem razy
+węższym niż dotąd linia 2P mieści się w granicy błędu pomiaru nawet wtedy, gdy tę energię ostrożnie doliczymy. Sprawdzian dla linii 1S–2S,
+którego wyniku nie znaliśmy, też przeszedł, choć z progiem umownym, dużo łagodniejszym niż dokładność pomiaru.
+
 #### Siła, która słucha rytmu, a nie głośności (audyty 1101–1102)
 
 Najpierw powtórzyliśmy sprawdzian czasu pamięci pola, tym razem z poprawionym programem i z dodatkowym stanem 3D, którego wyniku nie

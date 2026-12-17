@@ -1,0 +1,22 @@
+AUDIT 1103 -- ENERGIA V W BILANSIE POLA I CZASTKI
+
+UKLAD DOMKNIETY
+ Zegar phi jest calka dzialania: phi' = p.r'.  Jedyny sposob, by wszedl do zasady najmniejszego dzialania, to wiez z mnoznikiem I:
+   L = p.r' - H0(r, p) + I (phi' - p.r') - V(r, phi, psi) + L_pola,   V = U0 cos D,  D = S(r) - phi,  S = arg psi.
+ Pole ma czestosc wlasna 0, wiec bez V ma energie 0.
+ Rownania:  I' = -dV/dphi = -U0 sin D;   r' (1 - I) = dH0/dp;   d/dt[(1 - I) p] = -grad H0 - grad V = -grad H0 + U0 sin D grad S.
+ Energia (Noether, czas):   E = H0 + V.   V NALEZY do energii poziomu i nic jej nie kompensuje.   (Faza: I + N_pola = const.)
+ Ruch:  (1 - I) p' = -grad H0 + U0 sin D (grad S - p).                                                                     (*)
+ Sila wypadkowa jest proporcjonalna do niezgodnosci prowadzenia (grad S - p) i ZNIKA, gdy p = grad S.  Na pierscieniu S = n theta:
+   J' = U0 sin D (n - J) / (1 - I),   D' = (n - J) omega   ->   omega dJ = U0 sin D dD:  J - n = const - (U0 / omega) cos D.
+ J tylko faluje o ~U0 / omega, D rosnie bez konca: BLOKADY NIE MA.  Blokada i energia V wykluczaja sie w ukladzie domknietym.
+PROTOTYP (uklad otwarty)
+ Sila U0 sin D grad S bez czlonu -p (brak oddzialywania zwrotnego na zegar).  Wtedy
+   d(H0 + V) / dt = U0 sin D (p.r') = moc dostarczana przez zegar z zewnatrz.
+ W blokadzie srednia tej mocy jest 0, ale przy wychwycie nie.  Nie ma zachowanej energii, do ktorej V by nalezalo: V to funkcja sily, nie zmagazynowana energia.  Konto jest otwarte,
+ a nie wyrownane: model nie mowi, kto te moc dostarcza.
+POLE chi
+ Sila chi po CHIP jest prostopadla do predkosci: moc 0 w kazdej chwili.  Taka sila nie ma potencjalu i nie wnosi nic do energii (jak sila magnetyczna).  W 1102 V_chi bylo wiec doliczone niepotrzebnie.
+ Zostaje V_psi.  psi nie ma skokow Maslova, wiec 1 - <cos D_psi> szybko maleje z szerokoscia jadra W.
+WNIOSEK DO SPRAWDZENIA
+ Nawet przy ostroznym zalozeniu, ze V_psi liczy sie do energii, okno na U0 moze istniec przy waskim jadrze.

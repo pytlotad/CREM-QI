@@ -1,0 +1,21 @@
+PREREG 1103 -- 2026-12-17 08:06:50 CET
+ENERGIA V = U0 cos(arg psi - phi) W BILANSIE POLA I CZASTKI: CZY NALEZY DO POZIOMU.  (OFFLINE, bez biegow CREM, SILNIK NIETKNIETY).
+Polecenie autora: "Zrobmy rachunek energii V w bilansie pola i czastki".  Rachunek: derivation1103.txt.  Wodor; F = 0 i F = 1 jednakowe (spin tylko w fazie); Ps nie liczony.
+TEZY RACHUNKU
+ T1 uklad domkniety: E = H0 + V, V liczy sie, nic go nie kompensuje; ale sila wypadkowa ~ (grad S - p) i blokady nie ma.
+ T2 prototyp: uklad otwarty, moc zegara U0 sin D (p.v) idzie z zewnatrz; H0 + V nie jest zachowane, V nie jest energia zmagazynowana.
+ T3 sila chi po CHIP ma moc 0, wiec nie ma energii.
+JUZ PRZED PREREGIEM (ujawnione)
+- Proba pierscienia (5 obiegow) i mapy (U0 1e-3, krotko): domkniety zachowuje H0 + V do 8e-16 i nie lapie (0,02), otwarty lapie (0,98) i nie zachowuje.  Reguly z i n sa wiec prawie rozstrzygniete.
+- 1102: przy W 0,25 1 - <cos D_psi> = 8,5e-6 w 2P1/2, mech -0,0026 MHz przy U0 1e-7; stad prognoza o: ok. +0,008 MHz.  Stanow S (reguly s) nie liczono.
+REGULY (ana1103.py)
+ H1103z  (T1, T2; pierscien n 2, U0 1e-3, 400 obiegow) domkniety: H0 + V stale do 1e-9 Ha i D ucieka (> 5 obrotow); otwarty: D uwiezione (< 1 obrotu) i H0 + V zmienia sie > 1e-5 Ha.  TAK.
+ H1103n  (GLOWNA N) mapa z pamiecia pola, U0 2e-7, czas tau / 10, n 1 (GAM 0) i n 2: domkniety lapie <= 5 %, otwarty >= 95 %.  Przewidywanie: TAK.
+ H1103o  (GLOWNA O) okno przy ostroznym liczeniu: W 0,25, U0 2e-7, GAM 1 / (2 tau): |mech + V_psi| linii 2P <= 0,015 MHz.  Przewidywanie: TAK (ok. +0,008).
+ H1103s  (SLEPA) stany S: przesuniecie linii 1S-2S od V_psi przy tym samym U0 i W <= 1 MHz.  Przewidywanie: NIE (pericentrum 0,13 jest mniejsze od W).
+DECYZJA
+- z, n TAK: odpowiedz na pytanie: V w domknietym bilansie nalezy do energii, ale taki bilans znosi blokade; sila prowadzenia prototypu jest z definicji otwarta.  Zapisac jako ograniczenie modelu.
+- o TAK: sprzecznosc z 1102 znika dla 2P przy waskim jadrze nawet przy ostroznym liczeniu; warunek na W.  o NIE: zostaje.
+- s NIE: dla stanow S potrzebne wezsze jadro; podac W z geometrii (0,1; 0,05) jako raport.   Postac P nadal bez wpisu (wg 1102); wpis wymaga osobnego sprawdzianu.
+LIMITS  T1 dotyczy wiezu phi' = p.r' i pola bez czestosci wlasnej; inny zegar albo tlumienie w domknietym ukladzie nie sa wykluczone.  Pierscien i mapa: jeden wymiar.  W nie jest wyprowadzone.
+  Prog 1 MHz w s jest umowny; pomiar 1S-2S jest o wiele dokladniejszy.

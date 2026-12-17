@@ -12808,6 +12808,9 @@ do samego protonu, warunek zawiódł. Reguła zapisana z góry obejmowała wszys
 Próba na samym prototypie też minęła się z progiem (4 MHz zamiast 2 MHz, przy przesunięciu 7296 MHz), bo we wzorze pominęliśmy to, że
 proton także się porusza. Dla prawdziwego elektronu ta pomyłka to tylko 0,014 MHz.
 
+Autor modelu zdecydował potem, jak to nazywać. Tam, gdzie elektron omija środek atomu, wzór uznajemy za wyprowadzony. Tam, gdzie dociera
+do protonu, nadal jest pożyczony z teorii. Sama wielkość nadwyżki magnetyzmu pozostaje pożyczona wszędzie.
+
 #### Prognoza najpierw, wynik potem (audyt 1097)
 
 Nową regułę, w której oba pola obracają się razem z osią orbity, sprawdziliśmy na innym stanie atomu: 3D zamiast 2P. Prognoza była

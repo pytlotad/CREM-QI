@@ -12,3 +12,11 @@ REGULY
  H1101d  (GLOWNA, SLEPA) 3D: ten sam prog.  Przewidywanie: ponizej 0,001 MHz.
 DECYZJA  a, o, d TAK: GAM_n = 1 / (2 tau_n) wpisane jako wartosc wyprowadzona WARUNKOWO (zasada: pole zanika tylko przez promieniowanie).  o albo d NIE: zostaje kandydatem i nie wracam do tej drogi.
 LIMITS  Sprawdzian pokazuje zgodnosc, nie wyroznia 1 / (2 tau): kazde GAM <= ok. 1e-5 spelnia prog.  Wartosc opiera sie na zasadzie Z1 z 1100.
+
+UZUPELNIENIE 1 -- 2026-12-17 08:02:35 CET (po sprawdzianie; reguly wyzej bez zmian)
+CZASY.  Commit preregu 37ff5b21 przed rachunkiem (5 min 13 s).   ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1101.txt).  H1101a TAK (4/4).
+ H1101o (GLOWNA) TAK: 2P, GAM 7,56e-9, k 0,5 / 1 / -> 0: -2,99 / -3,04 / -2,95e-3 MHz.
+ H1101d (GLOWNA, SLEPA) TAK: 3D, GAM 7,82e-10: -1,1 / -0,6 / -1,6e-4 MHz.
+UWAGI.  Z -0,003 MHz w 2P ok. -0,0007 to przesuniecie L (+3,1e-8, rzedu klasycznego czlonu a_e w zegarze chi), reszta to podloga kroku.  Sprawdzian nie wyroznia 1 / (2 tau) sposrod malych GAM.
+DECYZJA (wg preregu).  GAM_n = 1 / (2 tau_n) wpisane jako wartosc wyprowadzona WARUNKOWO (zasada: pole zanika tylko przez promieniowanie).

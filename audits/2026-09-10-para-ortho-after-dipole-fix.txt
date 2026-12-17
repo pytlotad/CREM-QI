@@ -15566,3 +15566,10 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1100a. WYNIK.  Wg preregu o (glowna) NIE (odchylka 2P przy A/2 +0,84 MHz, prog 0,001), r (glowna) TAK (swiecenie resztkowe ~ GAM^2, A_res / A 3e-15), f, b, u TAK, t NIE (1,28 / 2,98 zamiast 2,0).
 1100b. POST HOC.  o: falszywy punkt obok waskiego rezonansu; po poprawce -0,003 MHz, w dokladnosci narzedzia.  Prognozy 2P 1096 - 1099 mialy podloge liczbowa 0,038 MHz; werdykty bez zmian.
 1100c. DECYZJA.  GAM_n = 1 / (2 tau_n) kandydatem, bez wpisu.  Umowa KAPPA ~ GAM^2 nie moze byc prawem (stan podstawowy: GAM 0, sila 0).
+1101. Powtorka sprawdzianu GAM_n = 1 / (2 tau_n), prog 0,015 MHz, 2P i slepo 3D (audits/data/section-1101/).
+1101a. WYNIK.  Wg preregu a, o (glowna), d (glowna, slepa) TAK: 2P -0,003 MHz, 3D -0,0002 MHz.
+1101b. DECYZJA.  GAM_n = 1 / (2 tau_n) wpisane jako wyprowadzone warunkowo; sprawdzian nie wyroznia tej wartosci sposrod malych GAM.
+1102. Postac sily prowadzenia: V = U0 cos(arg psi - phi) z niezaleznosci od skali pola (audits/data/section-1102/derivation1102.txt).
+1102a. WYNIK.  Wg preregu c, g (glowna) TAK: wychwyt 100 % w tau / 10 przy U0 1e-6 Ha, takze GAM 0 (dawna sila 2 %); l (glowna) NIE: linia 2P -0,018 MHz, prog 0,015; v, w NIE.
+1102b. POST HOC.  Okno U0 2e-7 - 8e-7 Ha tylko gdy V nie wchodzi do energii poziomu; z V U0 <= 1,2e-11 Ha i wychwytu nie ma.
+1102c. DECYZJA.  Postac P kandydatem, bez wpisu.  Otwarte: dlaczego V nie mialoby sie liczyc do energii.

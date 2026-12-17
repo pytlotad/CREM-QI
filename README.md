@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Siła, która słucha rytmu, a nie głośności (audyty 1101–1102)
+
+Najpierw powtórzyliśmy sprawdzian czasu pamięci pola, tym razem z poprawionym programem i z dodatkowym stanem 3D, którego wyniku nie
+znaliśmy. Przeszedł: pole, które pamięta tak długo, jak żyje dany stan, nie psuje linii widmowych. Ta wartość wchodzi do modelu z
+zastrzeżeniem, że opiera się na przyjętej zasadzie.
+
+Potem zajęliśmy się siłą, którą pole prowadzi elektron. Dotąd zależała od tego, jak silne jest pole. Nowa postać zależy tylko od tego,
+czy elektron jest z polem w rytmie. Na uproszczonym modelu działa świetnie: elektron trafia na właściwą orbitę z każdego miejsca startu,
+także w stanie podstawowym, gdzie dawny przepis zawodził. Główny sprawdzian na linii 2P jednak nie przeszedł, choć zabrakło niewiele
+(0,018 MHz przy progu 0,015). Jest też poważniejszy kłopot. Z taką siłą wiąże się energia, która powinna przesuwać linie o wiele bardziej,
+niż pozwalają pomiary. Dopóki nie wiemy, dlaczego miałaby się nie liczyć, nowa siła pozostaje kandydatem.
+
 #### Jak długo pole powinno pamiętać? (audyt 1100)
 
 Czas pamięci pól dotąd wybieraliśmy sami. Tym razem spróbowaliśmy go wyprowadzić. Jeśli pole atomu słabnie tylko dlatego, że atom

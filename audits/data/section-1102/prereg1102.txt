@@ -17,3 +17,19 @@ DECYZJA
 - g NIE albo l NIE: postac P bez wpisu.
 - v NIE: albo V nie nalezy do energii poziomu (trzeba uzasadnic), albo potrzebna zmiana pola (w); zapisac jako otwarta sprzecznosc.  Bez tego P nie jest sila potencjalna z S2 w pelnym sensie.
 LIMITS  Mapa: orbita kolowa, jeden wymiar (J), bez chi, ruchu radialnego i promieniowania; startowe pole puste.  L i stany S nie sprawdzone.  Najnizsza harmoniczna V przyjeta.
+
+UZUPELNIENIE 1 -- 2026-12-17 08:02:35 CET (po sprawdzianach; reguly wyzej bez zmian)
+CZASY.  Commit preregu c473bf48 przed ana1102.py (7 min 26 s).   ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1102.txt).
+ H1102c TAK.
+ H1102g (GLOWNA G) TAK: U0 1e-6, czas tau / 10: P lapie 1,000 (n 1, GAM 0) i 1,000 (n 2); dawna sila 0,020 / 0,020.
+ H1102l (GLOWNA L) NIE: przy GAM 1 / (2 tau) i U0 1e-6 szukanie nie zbieglo (mech -0,0179 MHz).  Punkt zablokowany przy GAM 1e-6 tez poza progiem: -0,0183 MHz (prog 0,015).
+ H1102v NIE: V wliczone do energii daje ok. +1 300 MHz (U0 1e-6, punkt zablokowany).   H1102w NIE (tez bez zbieznosci; por. post hoc).
+POST HOC (nie zmienia werdyktow; runs/posthoc1102.py)
+ (1) Punkty zablokowane P, W 2: mech -0,0032 / -0,0045 / -0,0075 / -0,0183 MHz przy U0 1e-8 / 1e-7 / 3e-7 / 1e-6 (dwa ostatnie przy GAM 1e-7 i 1e-6).  Prog 0,015 przy U0 ok. 8e-7.
+ (2) Mapa, czas tau / 10: pelny wychwyt od U0 2e-7 (n 1) i 1e-7 (n 2).  Okno w odczycie mechanicznym: ok. 2e-7 - 8e-7 Ha (5 - 22 ueV).
+ (3) Z V w energii: U0 <= 1,2e-11 Ha (W 2) lub 2,5e-10 (W 0,25), o 3 - 4 rzedy ponizej potrzebnego do wychwytu.  1 - <cos>: psi 5,7e-2 / 9e-5 / 8e-6, chi 0,140 / 0,019 / 0,009 przy W 2 / 0,5 / 0,25.
+     Przyczyna: chi, ktorego faza skacze o pi / 2 w punktach zwrotnych; zanika tylko ~W.
+ (4) Przy GAM 1 / (2 tau) i U0 >= 1e-7 (W 2) narzedzie nie znajduje blokady wiarygodnie; liczby z "BRAK" nie sa wynikiem.
+DECYZJA (wg preregu, l NIE).  Postac P BEZ WPISU; zostaje kandydatem z oknem na U0.  Otwarta sprzecznosc: potencjal V nie moze wchodzic do energii poziomu, a nie mamy uzasadnienia, dlaczego.
+  Umowa KAPPA ~ GAM^2 zostaje w biegach jako regulator razem z GAM 2,5e-4.

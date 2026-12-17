@@ -1,0 +1,26 @@
+PREREG 1106 -- 2026-12-17 12:38:57 CET
+POLE CHI BEZ SKOKOW FAZY W PUNKTACH ZWROTNYCH: CZY L WRACA DO 1 TAKZE PRZY PAMIECI POLA 1 / (2 tau) (wodor 2P, F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE, local1106.cpp = local1104.cpp + MAS 3; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy pole chi bez skokow fazy w punktach zwrotnych".
+KONSTRUKCJA
+ Dotad (MAS 1) zegar chi dostaje -pi/2 w perycentrum i w apocentrum.  MAS 3: ten sam calkowity poslizg -pi na obieg radialny rozlozony gladko, d phi_r = -(1/2) d theta', theta' = kat w ukladzie osi elipsy.
+ Warunek calkowity, wiec i poziomy, bez zmian.  W 2P1/2 (MS2 = -1/2) suma z faza spinora to -theta' na obieg.  Wartosc -pi (Maslov) pozostaje importem; 1017 mial poslizg jednostajny w czasie, przy starej sile i W 2.
+JUZ PRZED PREREGIEM (ujawnione)
+- MAS 1 w local1106 = local1104 bajt w bajt (TEND 1500).
+- Stan ustalony (model 1102, W 0,25, U0 2e-7, GAM 1 / (2 tau)): blokada L - 1 = +2,7e-8, linia z V_psi +0,0083 MHz (ze skokami +0,0090), 1 - <cos> chi 3,2e-5 (ze skokami 9,0e-3).  Regula e znana.
+- Proby TEND 50 000, F = 0, U0 1e-5, GAM 7,56e-9: A (J 2,02) L staje ok. 0,982; B (L 1,02) -> 1,018 i zwalnia; C (L 0,98) przeskakuje do 1,0087 i staje.  Ze skokami (1104) B i C szly do 1 szybciej.
+  2P3/2 kolowa: J 2, L 2 bez zmian.   Biegi na sucho TEND 2 500 (skasowane): skrypty dzialaja.  Momentu chi (regula m) nie liczono.
+BIEGI  8 (runs/jobs1106.py), W 0,25, U0 1e-5, TEND 200 000, ok. 50 min.  A (2,02; 1), B (2; 1,02), C (2; 0,98) przy GAM 7,559e-9; G: start A przy GAM 1e-4 (w 1105 ze skokami L wracalo do 2e-7).
+REGULY (ana1106.py); srednie z ostatniej 1/5 biegu; progi jak w 1104 / 1105
+ H1106h  8/8 bez STOP.
+ H1106j  |J - 2| <= 0,002, 8/8.   Przewidywanie: TAK.
+ H1106l  (GLOWNA) |L - 1| <= 0,003 w A, B, C przy GAM 1 / (2 tau), 6/6.   Przewidywanie: NIE (proby).
+ H1106k  to samo w G (GAM 1e-4), 2/2.   Przewidywanie: niepewne, raczej NIE.
+ H1106f  F = 0 i F = 1 daja to samo L do 0,001 w kazdej parze.   Przewidywanie: niepewne.
+ H1106e  stan ustalony: blokada, linia z V_psi w 0,015 MHz, 1 - <cos> chi <= 1e-4.   TAK (znane).
+ H1106m  (SLEPA) moment chi na L na zadanej orbicie (J 2; L 0,98, 0,99, 1,01, 1,02; GAM 1e-4) bez skokow <= 1/3 momentu ze skokami, 4/4.   Przewidywanie: TAK
+  (pole zapisane tylko wzdluz toru ma gladka faze wzdluz ruchu, a sila chi po CHIP dziala tylko w poprzek; gradient w poprzek daja glownie skoki).
+DECYZJA
+- l TAK: skoki byly przyczyna; chi gladkie zastepuje skoki, krotka pamiec z 1105 niepotrzebna.
+- l NIE, m TAK: skoki nie sa wada, lecz zrodlem momentu prowadzacego L; chi gladkie odrzucone, skoki zostaja razem z krotka pamiecia (1105); moje przypuszczenie z 1105 obalone.
+- l NIE, m NIE: gladkie chi nie wystarcza, przyczyna gdzie indziej (opisac).   k TAK zmienia tylko opis: gladkie chi dziala przy krotkiej pamieci.
+LIMITS  Jeden sposob wygladzenia (kat); jedno W i U0 (50 razy nad oknem); moment m na orbicie zadanej w polu dlugo zapisywanym przy stalym L, nie w polu z biegu; stany S i 3D nie liczone.

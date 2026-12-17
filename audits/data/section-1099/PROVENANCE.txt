@@ -1,0 +1,6 @@
+Audit 1099 -- 2P przy dwa razy dluzszej pamieci pol (GAM 2,5e-4).  Silnik bez zmian.
+prereg1099.txt     prereg 2026-12-17 01:43:35 CET
+program            ../section-1096/local1096.cpp bez zmian
+runs/pred1099.py   KIN=<skompilowany ../section-1096/runs/orb1096.cpp> -> out/pred1099.txt / .json
+runs/jobs1099.py, runs/all.sh   6 biegow
+ana1099.py         REF1=<runs1096>/runs REF2=<runs1097>/runs python3 ana1099.py > out/ana1099.txt

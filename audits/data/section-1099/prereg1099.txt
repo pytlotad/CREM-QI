@@ -1,0 +1,27 @@
+PREREG 1099 -- 2026-12-17 01:43:35 CET
+2P3/2 - 2P1/2 PRZY DWA RAZY DLUZSZEJ PAMIECI POL (GAM 2,5e-4): CZY RESZTA +0,48 MHz MALEJE WG MODELU (wodor F = 0 / F = 1; Ps nie dotyczy).
+(OFFLINE, ../section-1096/local1096.cpp BEZ ZMIAN; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy 2P z dluzsza pamiecia pol (GAM = 2,5e-4)".
+
+JUZ PRZED PREREGIEM
+- 1097: GAM 5e-4, k -> 0, odczyt poprawiony, H 0,0025: odchylka F0 +0,453, F1 +0,459 MHz; srednia +0,482 MHz od pomiaru 10 969,045(15) (Hagley, Pipkin 1994).
+- 1098: czesc anomalna idzie jak mu^2 (odrzut), nie mu.  Od teraz w liniach: Dirac + a_e = 10 969,055 (bylo 10 969,069); wartosc 1097 w tej konwencji 10 969,511 (+0,466).
+PROGNOZA (out/pred1099.txt; model 1096 bez zmian; F0 = F1; KAPPA, KAPR ~ GAM^2)
+  GAM 2,5e-4: 2P1/2 k 0,5 / 1: L - 1 -1,015e-5 / -1,176e-5, J - 2 -1,125e-6; 2P3/2 +1,95e-7.  Odchylka od Diraca + a_e + protonu k 0,5 / 1 / -> 0:
+    +0,244 / +0,271 / +0,218 MHz (GAM 5e-4: +0,549 / +0,603 / +0,495).  Srednia linii 10 969,273 MHz, +0,228 od pomiaru.
+  Tylko model: GAM 1,25e-4 k -> 0 +0,086; GAM -> 0 -0,04 do -0,06 MHz (trzy ekstrapolacje).
+  Znany uklad: w 1096 / 1097 odczyt poprawiony lezal 0,02 - 0,04 MHz PONIZEJ modelu; oczekuje tego samego znaku.
+BIEGI  6 (runs/jobs1099.py): 2P1/2 k 0,5 / 1, F0 / F1, H 0,0025 (4); 2P3/2 k 0,5, F0 / F1, H 0,005 (2; kolowy, od k nie zalezy -- 1096); TEND 200 000 (ustalanie ~1 / GAM);
+  XROT 2, RCOR 0, AEPSI 2, JDIG 1, DX 0,2.  Ok. 1 h 40 min.  Odczyt 1097 bez zmian.
+REGULY (ana1099.py); kazdy prog sprawdzony wobec wlasnej prognozy
+ H1099h  (porzadkowa) 6/6 ustalone (warunki 1097), bez STOP.
+ H1099l  |L - prognoza| <= 3e-6, |J - prognoza| <= 1e-6, 6/6.
+ H1099d  (GLOWNA D) odchylka w 0,06 MHz od prognozy przy k 0,5 i 1 i w 0,10 MHz przy k -> 0, F0 i F1.
+ H1099g  (GLOWNA G) ubytek odchylki k -> 0 miedzy GAM 5e-4 (1097) a 2,5e-4: 0,276 +- 0,08 MHz, F0 i F1.
+ H1099p  srednia F0 / F1 w 0,35 MHz od pomiaru i blizej niz przy GAM 5e-4 (prognoza +0,23 wobec +0,47).
+ Przewidywania: wszystkie TAK.
+DECYZJA
+- d, g TAK: reszta wobec pomiaru = skonczona pamiec pol, zanikajaca wg modelu; 2P prototypu zamkniete na poziomie ~0,05 MHz (bramka), bez dalszych GAM.
+- g NIE: reszta nie maleje wg modelu -- fizyka albo numeryka poza modelem; nie ekstrapolowac do GAM -> 0.   g TAK, d NIE: raport stalego przesuniecia.
+LIMITS  GAM to parametr pol bez wartosci wyprowadzonej; granica GAM -> 0 to ekstrapolacja.  Import a_e; czynnik L / (L - MS2) formalnie import (1098).
+  a_e dodane wzorem (sprawdzonym w 1095 do 0,04 MHz).  Wyzsze poprawki QED poza zakresem.  Jedno q, W, DX.
+UJAWNIENIE  ana1099.py sprawdzony na biegach TEND 5 000 (nieustalone, skasowane) przed preregiem.

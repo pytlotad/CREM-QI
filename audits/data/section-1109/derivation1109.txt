@@ -1,0 +1,18 @@
+AUDIT 1109 -- CZY BETA (SLAD NADPISYWANY, 1107) DA SIE WYPROWADZIC
+
+ZAPIS OGOLNY
+ d psi = K(x - r) (a e^{i phi} - BETA psi) ds.   Dwie stale: a (sila zapisu) i BETA (ulamek dawnego sladu usuwany w jednym przejsciu).
+1. NORMALIZACJA NIE USTALA BETA.
+ psi -> psi / a usuwa a, a BETA zostaje bez zmian.  Sila postaci P (1102) zalezy tylko od arg psi, wiec amplituda nasycenia a / BETA nie wystepuje w zadnym rownaniu ruchu.
+ Zaden warunek na wielkosc pola (norma na obieg, gestosc na pierscieniu, |psi| <= 1) nie daje wiec BETA: wybiera tylko jednostke psi.
+2. STAN USTALONY NIE USTALA BETA.
+ Gdy p = grad S na torze (blokada), e^{i phi} i psi maja na torze te sama faze, wiec czlon -BETA psi zmienia tylko |psi|.  Poziom i sila na torze nie zaleza od BETA.
+ BETA wchodzi dopiero przez skonczona szerokosc jadra (W > 0), jako blad ok. BETA^2 (1107).  Ten blad jest najmniejszy dla BETA = 0: linia daje tylko granice gorna, ok. 9e-4.
+3. ZANIK W CZASIE.
+ Warunek "jedno przejscie usuwa tyle, ile zanik w czasie przez obieg" daje BETA = GAM T = 3,8e-7 dla 2P.  To podwojenie zaniku, ktory juz jest; w biegach nieodroznialne od 0.
+4. WIELKOSCI BEZ WYMIARU, KTORE MODEL MA (alpha, alpha^2, <v^2>/c^2, W wobec toru): cand1109.py.  Zadna nie ma przeslanki, ktora by ja laczyla z usuwaniem sladu.  Trafienie w okno nie byloby wyprowadzeniem.
+WNIOSEK
+ Z rownan modelu BETA nie wynika.  Sa dwie mozliwosci: BETA = 0 (czlonu nie ma) albo nowa stala wprowadzona z zewnatrz.  Rozstrzyga pytanie, czy L wraca bez nadpisywania.
+CZEGO SPODZIEWAC SIE DLA BETA = 0
+ Slady z wychwytu J to ograniczona liczba przejsc N_c.  Nowych przejsc N przybywa bez konca, wiec udzial starych maleje jak N_c / N takze bez zapominania; pamiec ~1 / BETA nie jest do tego konieczna.
+ Warunek: wychwyt J ma byc czysty, zanim L ruszy.  Przy silnym U0 (1e-5) oba procesy nakladaja sie, przy slabym L biegnie rowno, z szybkoscia ~U0.

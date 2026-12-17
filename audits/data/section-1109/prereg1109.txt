@@ -1,0 +1,23 @@
+PREREG 1109 -- 2026-12-17 17:35:09 CET
+WYPROWADZENIE BETA (SLAD NADPISYWANY, 1107): CZY BETA JEST W OGOLE POTRZEBNE PRZY SLABEJ SILE (wodor 2P, F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE, local1107.cpp bez zmian; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy wyprowadzenie beta".
+RACHUNEK (derivation1109.txt)
+ Normalizacja pola, stan ustalony i zanik w czasie nie ustalaja BETA; linia daje tylko granice gorna (ok. 9e-4).  Zostaje: BETA = 0 albo stala z zewnatrz.  Rozstrzyga, czy L wraca przy BETA 0.
+JUZ PRZED PREREGIEM (ujawnione)
+- Linia 2P z modelu (U0 2e-7, z V_psi): BETA 0 +0,0089;  GAM T (3,8e-7) +0,0089;  alpha^2/4 i alpha^2 +0,0090;  W^2 / pole elipsy (2,5e-3) +0,055 MHz;  alpha i W / obwod: L poza bramka 1e-5.  Prog 0,015.
+- Proby TEND 40 000, F = 0, U0 2e-6: BETA 0 / 2e-4 / 8e-4 (J 2,02) ida prawie tak samo: x = -0,00663 / -0,00669 / -0,00682 na koncu;  BETA 0 z J 2,03: -0,0118, J zlapane.
+- Przy U0 1e-5 i BETA 0 (1104) L z J 2,02 stanelo przy 0,975 (bieg 200 000).  Przy U0 2e-6 bez nadpisywania zadnego dlugiego biegu nie bylo.  To brakujaca kontrola audytu 1107.
+- Proba sucha TEND 2 500 wszystkich biegow i ana1109.py: dziala.
+BIEGI  6 (runs/jobs1109.py), U0 2e-6, W 0,25, GAM 7,559e-9, start L 1, TEND 500 000:  Z (BETA 0, J 2,02), Y (BETA 0, J 2,03), B (BETA 2e-4, J 2,02).  Odniesienie: S2 z 1107 (BETA 8e-4).  Ok. 1 h 50 min.
+REGULY (ana1109.py); x = L - Lcm - 1 (odczyt wedlug 1108); srednie z ostatniej 1/5
+ H1109h  6/6 bez STOP.
+ H1109j  |J - 2| <= 0,002, 6/6.   Przewidywanie: TAK.
+ H1109z  (GLOWNA) BETA 0: |x| <= 0,003 w Z i Y, 4/4 (prog jak w 1107).   Przewidywanie: raczej TAK.
+ H1109s  (OSTRZEJSZA) BETA 0: |x| <= 2e-5 w kazdej z dwoch ostatnich 1/10, Z i Y, 4/4 (S2 z 1107: do 4e-6).   Przewidywanie: raczej TAK, niepewne dla Y.
+ H1109b  BETA 2e-4: |x| <= 0,003, 2/2.   TAK.
+ H1109f  F = 0 i F = 1 zgodne do 1e-5, 3 pary.   TAK.
+DECYZJA
+- z i s TAK: przy slabej sile BETA nie jest potrzebne; przyjac BETA = 0 (bez czlonu), kandydat BETA z 1107 wycofac; druga pamiec z 1105 byla potrzebna tylko przy sile 1e-5.
+- z TAK, s NIE: BETA 0 wystarcza do powrotu, ale nie do dokladnosci linii w tym czasie; BETA zostaje kandydatem.
+- z NIE: nadpisywanie jest potrzebne, BETA zostaje stala z zewnatrz (b mowi, czy granica dolna lezy ponizej 2e-4); wyprowadzenia nie ma.
+LIMITS  U0 10 razy nad oknem 1103; dwa starty w J; jedno W; stany S i 3D nie liczone; rachunek 1 - 2 zaklada sile postaci P.

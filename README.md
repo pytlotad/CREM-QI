@@ -12735,7 +12735,7 @@ W poprzedniej próbie coś nas niepokoiło: przy słabej sile kształt orbity tr
 Puściliśmy więc symulację dwa razy dłuższą i drugą, która od początku stała dokładnie w celu. Odpływ pojawił się w obu, taki sam.
 
 Okazało się, że orbita stoi w miejscu. To cały atom bardzo powoli rusza z miejsca, a nasz przyrząd doliczał ten ruch do orbity,
-trochę jak waga, która waży razem z towarem drżenie stołu. Sam ruch jest skutkiem zaokrągleń w rachunku: gdy liczymy dwa razy
+trochę jak waga, która waży razem z towarem drżenie stołu. Sam ruch jest skutkiem przybliżeń w rachunku: gdy liczymy dwa razy
 drobniejszymi krokami, odpływ maleje osiem razy. Po jego odjęciu orbita trzyma cel z dokładnością do jednej milionowej.
 
 #### Nowy ślad zaciera stary (audyt 1107)

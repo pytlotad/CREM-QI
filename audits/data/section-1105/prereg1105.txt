@@ -1,0 +1,23 @@
+PREREG 1105 -- 2026-12-17 10:59:14 CET
+PAMIEC POLA MIEDZY 1e-5 A 1e-4: CZY ISTNIEJE GAM, PRZY KTORYM L WRACA DO 1 PO WYCHWYCIE J, A LINIA 2P ZOSTAJE W NIEPEWNOSCI POMIARU (wodor 2P, F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE, local1104.cpp FORM 1 bez zmian; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy sprawdzian pamieci pola miedzy 1e-5 a 1e-4".
+JUZ PRZED PREREGIEM (ujawnione)
+- 1104: start J 2,02, GAM 7,56e-9: L staje na 0,975 (NIE).  1104 post hoc X2: GAM 1e-4, F = 0, TEND 100 000: L 1,0000 od ok. t 40 000.  Regula l jest wiec dla F = 0 prawie znana.
+- 1103: linia stanu ustalonego (W 0,25, U0 2e-7) przy GAM 1e-5 i mniejszym: +0,0090 MHz, prawie niezalezna od GAM.  Przy 2e-5 - 1e-4 nie liczona.
+- Proba na sucho (TEND 2 500, skasowana): skrypty dzialaja; L jeszcze spada, nic nie rozstrzyga.
+BIEGI  8 (runs/jobs1105.py), 2P1/2, start (J, L) = (2,02; 1), W 0,25, DX 0,05, H 0,005.
+  G1, G3, G10: U0 1e-5, GAM 1e-5 / 3e-5 / 1e-4, TEND 200 000.   S: U0 i GAM z G3 podzielone przez 3 (3,33e-6; 1e-5), TEND 600 000: sprawdzian skalowania.   Ok. 1 h 10 min.
+LINIA  W biegach sie nie ustala (1104), wiec liczona modelem stanu ustalonego 1102 / 1103 przy U0 2e-7: energia mechaniczna + V_psi, GAM 1e-5, 2e-5, 3e-5, 6e-5, 1e-4.
+REGULY (ana1105.py); srednie z ostatniej 1/5 biegu; L: |L - 1| <= 0,003 (prog 1104), F = 0 i F = 1
+ H1105h  8/8 bez STOP.
+ H1105j  |J - 2| <= 0,002, 8/8.   Przewidywanie: TAK.
+ H1105l  L wraca przy GAM 1e-4.   Przewidywanie: TAK.
+ H1105e  linia: blokada i |odchylka| <= 0,015 MHz (niepewnosc Hagleya i Pipkina 1994) przy GAM 1e-5, 3e-5 i 1e-4.   Przewidywanie: TAK (sila nie zalezy od amplitudy pola).
+ H1105g  (GLOWNA) istnieje GAM z {1e-5, 3e-5, 1e-4}, przy ktorym L wraca i linia spelnia prog.   Przewidywanie: TAK (3e-5 i 1e-4; przy 1e-5 niepewne, slady po 200 000 gasna tylko do e^-2).
+ H1105s  (skalowanie) L wraca w S.   Przewidywanie: TAK, jezeli o powrocie decyduje GAM / U0; libracja J ~ sqrt(U0) nie skaluje sie tak samo.
+DECYZJA
+- g TAK: waskie jadro i postac P daja sie pogodzic, gdy pole prowadzenia zapomina szybciej; podac najmniejsze GAM z siatki.  s TAK: potrzebne GAM maleje z U0; podac oszacowanie dla U0 2e-7 (GAM / U0 stale) jako ekstrapolacje, nie wynik.
+- g NIE: waskie jadro odpada z obecnym polem chi; nastepny krok to pole chi bez skokow fazy.
+- W kazdym przypadku GAM = 1 / (2 tau) (1101, wpisane warunkowo) nie jest tu potwierdzane: GAM z siatki jest 1 300 - 13 000 razy wieksze.  g TAK oznacza, ze warunkowy wpis nie moze obejmowac pamieci pola prowadzenia przy postaci P i W 0,25,
+  albo ze potrzebne sa dwie rozne pamieci (prowadzenie, szerokosc linii: GAM / pi przy 1e-5 = 1,3e5 MHz wobec 99,5 MHz).  Postac P bez wpisu niezaleznie od wyniku.
+LIMITS  Jeden start, jedno W, U0 biegow 17 - 50 razy nad oknem 1103; linia z modelu, nie z biegu; stany S i 3D nie liczone.  Odczyt linii i biegi maja rozne U0.

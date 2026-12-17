@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Nowy ślad zaciera stary (audyt 1107)
+
+Pole, które prowadzi elektron, musi zapominać stare ślady, ale linia widmowa wymaga, żeby nic nie blakło zbyt szybko. Wypróbowaliśmy
+więc inny sposób zapominania, znany z piaszczystej ścieżki: ślady nie znikają same, tylko zacierają je następne kroki. Za każdym
+przejściem elektron usuwa mniej niż jedną tysięczną tego, co zostało w tym miejscu. Tam, gdzie już nie chodzi, ślad zostaje.
+
+To zadziałało. We wszystkich ośmiu symulacjach orbita wróciła do właściwego kształtu, także w dwóch, w których spodziewaliśmy się porażki.
+Drugi, szybszy zegar przestaje być potrzebny. Są dwa zastrzeżenia. Nie wiemy jeszcze, skąd bierze się akurat taka siła zacierania:
+dobraliśmy ją. A zgodność z linią widmową pokazuje na razie tylko prostszy model; w pełnych symulacjach orbita trafia blisko celu,
+lecz jeszcze nie tak dokładnie, jak wymaga tego pomiar.
+
 #### Szarpnięcie, które okazało się potrzebne (audyt 1106)
 
 Fala, która pilnuje kształtu orbity, ma dziwną cechę: w najbliższym i najdalszym punkcie orbity jej rytm nagle się przestawia.

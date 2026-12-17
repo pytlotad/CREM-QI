@@ -21,3 +21,24 @@ DECYZJA
 - W kazdym przypadku GAM = 1 / (2 tau) (1101, wpisane warunkowo) nie jest tu potwierdzane: GAM z siatki jest 1 300 - 13 000 razy wieksze.  g TAK oznacza, ze warunkowy wpis nie moze obejmowac pamieci pola prowadzenia przy postaci P i W 0,25,
   albo ze potrzebne sa dwie rozne pamieci (prowadzenie, szerokosc linii: GAM / pi przy 1e-5 = 1,3e5 MHz wobec 99,5 MHz).  Postac P bez wpisu niezaleznie od wyniku.
 LIMITS  Jeden start, jedno W, U0 biegow 17 - 50 razy nad oknem 1103; linia z modelu, nie z biegu; stany S i 3D nie liczone.  Odczyt linii i biegi maja rozne U0.
+
+UZUPELNIENIE 1 -- 2026-12-17 12:21:31 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  Commit preregu 972cd0b5 przed biegami.  8 biegow 10:59:46 - 12:02:54; post hoc potem.   ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1105.txt)
+ H1105h TAK (8/8).   H1105j TAK: najwieksze |J - 2| 6e-6.
+ H1105l TAK: GAM 1e-4: L - 1 = -1,4e-7 / -2,2e-7 (F = 0 / F = 1).
+ H1105e TAK: linia (model, U0 2e-7, z V_psi) +0,0090 / +0,0091 / +0,0054 MHz przy GAM 1e-5 / 3e-5 / 1e-4 (3,7e-5 / 3,8e-5 / 2,2e-5 ueV; prog 0,015); raport: 2e-5 +0,0091, 6e-5 +0,0088.
+ H1105g (GLOWNA) TAK, ale tylko dzieki GAM 1e-4.  Przewidywanie mowilo 3e-5 i 1e-4: 3e-5 NIE.
+  GAM 1e-5: F = 0 L - 1 = -0,0301 (stoi), F = 1 +0,0001.   GAM 3e-5: F = 0 -0,50 (L spada do 0,35 i sie waha), F = 1 -0,0018 (w progu, powrot dopiero przy t ok. 190 000).
+ H1105s TAK: U0 3,33e-6, GAM 1e-5: L - 1 = +0,00012 / +0,00012.
+RAPORT (post1105.py, po fakcie)
+ (1) F = 0 i F = 1 startuja prawie jednakowo.  G1: roznica L 8e-8 do t 3 000, 1,2e-2 do t 10 000.  G3: 8e-5 do t 80 000, potem 0,6.  G10: <= 1,5e-6 w calym biegu.  Przy dluzszej pamieci wynik L zalezy wiec od drobnych roznic, przy 1e-4 nie.
+ (2) G3, F = 0: L spada od t ok. 110 000 przy J = 2 do 2e-4; sila chi moze wiec odciagac L od celu, nie tylko zatrzymywac.
+ (3) SKALOWANIE: S i G3 maja to samo GAM / U0 = 3, a S wraca gladko, G3 nie.  Samo GAM / U0 nie rozstrzyga; regula s TAK nie potwierdza prawa skalowania.
+POST HOC (runs/posthoc.sh, 8 biegow, GAM 1e-4, U0 1e-5, TEND 80 000; L - 1 z ostatniej 1/5, F = 0 = F = 1 w podanych cyfrach)
+ J startowe 2,01: -1,0e-5;  2,03: +2,7e-4;  2,05: -6,9e-4;  1,95: +3,7e-3, jeszcze maleje rownomiernie (prog 0,003 przekroczony, bieg za krotki).   Zadne L nie stanelo.
+DECYZJA (wg preregu, g TAK i s TAK)
+ Waskie jadro i postac P daja sie pogodzic, gdy pole prowadzenia zapomina szybciej: najmniejsze GAM z siatki 1e-4 przy U0 1e-5 (pamiec 1e4 j.a., ok. 200 obiegow).
+ Ekstrapolacja do U0 2e-7 przy GAM / U0 = 10: GAM ok. 2e-6 (ok. 260 razy wiecej niz 1 / (2 tau_2P)), niesprawdzona i oslabiona punktem (3).
+ GAM = 1 / (2 tau) (1101) zostaje wpisane warunkowo dla szerokosci linii, ale nie obejmuje pamieci pola prowadzenia przy postaci P i W 0,25.  Postac P bez wpisu, kandydat.
+LIMITS  Jak w preregu.  Przyczyna wrazliwosci (np. skoki fazy chi w punktach zwrotnych, miejsca o malym |pola|) niezbadana.

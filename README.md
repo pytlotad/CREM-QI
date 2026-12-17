@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pole musi umieć zapominać (audyt 1105)
+
+Poprzednio okazało się, że stare ślady w polu potrafią przytrzymać orbitę obok celu. Sprawdziliśmy więc, jak szybko pole powinno
+zapominać. Wypróbowaliśmy trzy tempa. Przy najszybszym, gdy ślad blednie po około dwustu okrążeniach, orbita trafia w cel za każdym
+razem, gdy symulacja trwa dość długo, a linia widmowa zgadza się z pomiarem. Przy wolniejszych wynik przypomina rzut monetą: dwa prawie
+identyczne starty kończą się zupełnie inaczej, a raz orbita odpłynęła bardzo daleko od celu.
+
+To rodzi nowe pytanie. Szerokość linii widmowej wymaga, żeby stan atomu żył znacznie dłużej, niż trwa taka pamięć. Wygląda więc na to,
+że model potrzebuje dwóch zegarów: krótkiego dla śladu, który prowadzi elektron, i długiego dla świecenia. Skąd miałby się wziąć ten
+krótki, jeszcze nie wiemy.
+
 #### Elektron trafia na orbitę, ale pole pamięta drogę (audyt 1104)
 
 Nową siłę prowadzącą sprawdziliśmy wreszcie w pełnej symulacji, w której elektron naprawdę krąży, a nie na uproszczonej mapie.

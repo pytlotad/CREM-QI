@@ -1,0 +1,14 @@
+PREREG 1101 -- 2026-12-17 07:38:46 CET
+POWTORKA SPRAWDZIANU GAM_n = 1 / (2 tau_n): 2P (tau 1,600 ns) I, PIERWSZY RAZ, 3D (tau 15,47 ns).  OFFLINE, bez biegow CREM, SILNIK NIETKNIETY.
+Polecenie autora: "Zrobmy wyprowadzenie sily prowadzenia, zaczynajac od powtorki sprawdzianu GAM".  To jest pierwszy krok; sila prowadzenia: 1102.
+JUZ PRZED PREREGIEM (ujawnione)
+- 1100: H1100o NIE; post hoc 2P przy A/2 -0,003 MHz.  Czesc 2P tego audytu NIE jest wiec slepa.  3D przy wlasnym GAM nigdy nie liczone; policzone tylko GAM 1e-5 (proba narzedzia: 2P +6,0 / +7,2e-3, 3D +3,1 / +4,8e-4 MHz).
+- Sprostowanie do 1100: reszta -0,0024 MHz to pozostala podloga kroku RK (0,038 / 16), nie tolerancja rozwiazania orbity (przy tolerancji 1e-13 zostaje).
+NARZEDZIE  mem1101.cpp (runs/mk1101.py): krok RK 0,00125, tolerancja orbity 1e-13, H0 0,00125; dochodzenie GAM 1e-5 -> 1e-6 -> 1e-7 (-> 1e-8 w 3D) -> 1 / (2 tau).  Umowa KAPPA ~ GAM^2 bez zmian.
+  tau 3D z dokladnego tempa E1 wodoru (odniesienie dla temp E1); A 2p z tego samego rachunku 6,265e8 1/s wobec pomiaru 6,250(16)e8.  F = 0 i F = 1 w modelu jednakowe.
+REGULY
+ H1101a  blokada istnieje: |L - Lq| <= 1e-6, |J - n| <= 1e-8, ostatni krok dL <= 1 % GAM; 4/4.
+ H1101o  (GLOWNA) 2P: |odchylka od Diraca + a_e| <= 0,015 MHz (niepewnosc pomiaru Hagley, Pipkin 1994) dla k 0,5 / 1 / -> 0.   Przewidywanie -0,003.
+ H1101d  (GLOWNA, SLEPA) 3D: ten sam prog.  Przewidywanie: ponizej 0,001 MHz.
+DECYZJA  a, o, d TAK: GAM_n = 1 / (2 tau_n) wpisane jako wartosc wyprowadzona WARUNKOWO (zasada: pole zanika tylko przez promieniowanie).  o albo d NIE: zostaje kandydatem i nie wracam do tej drogi.
+LIMITS  Sprawdzian pokazuje zgodnosc, nie wyroznia 1 / (2 tau): kazde GAM <= ok. 1e-5 spelnia prog.  Wartosc opiera sie na zasadzie Z1 z 1100.

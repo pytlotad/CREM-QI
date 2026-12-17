@@ -1,0 +1,23 @@
+PREREG 1110 -- 2026-12-17 19:19:09 CET
+SLEPA PROBA WZORU PRZY BETA = 0: CZY WAHANIA MALEJA JAK t^{-1/2} I CZY SREDNIE L DOCHODZI DO PUNKTU MODELU (wodor 2P, F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE, local1107.cpp bez zmian; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy slepa probe wzoru przy beta = 0".
+WZOR (1109, znaleziony po biegach do t 500 000)
+ Bez nadpisywania swiezy slad wypiera stary w tempie 1 / t, a wahania J gasna w polowie tego tempa: rozrzut J ~ t^{-1/2}.  Zadnej stalej do dopasowania.
+JUZ PRZED PREREGIEM (ujawnione)
+- Biegi Z i Y z 1109 do t 500 000.  Nowe biegi sa deterministyczne, wiec ich pierwsza polowa tylko to powtorzy; SLEPA jest druga polowa (500 000 - 1 000 000).
+- Srednia x = L - Lcm - 1 wazona oknem Hanna (gasi wahania), t 250 000 - 500 000, F = 0 / F = 1:  Z -0,83e-6 / -0,95e-6;  Y -2,4e-6 / -2,5e-6;  300 000 - 500 000: -0,81 / -0,89 i -0,92 / -0,89.
+  Bieg D z 1108 (BETA 8e-4), 500 000 - 1 000 000: -0,93e-6.  Regula s z 1109 (NIE) mierzyla wiec wahania, a nie srednie polozenie.
+- Punkt modelu dla BETA 0 przy U0 2e-6: x = -7,83e-7 (1109, out/cand1109.txt).
+- Proba sucha TEND 5 000 wszystkich biegow i ana1110.py: dziala (werdykty tam bez znaczenia).
+BIEGI  4 (runs/jobs1110.py), BETA 0, U0 2e-6, W 0,25, GAM 7,559e-9, start L 1, TEND 1 000 000:  Z (J 2,02), Y (J 2,03).  Ok. 1 h 50 min.
+REGULY (ana1110.py)
+ H1110h  4/4 bez STOP.
+ H1110p  (GLOWNA, SLEPA) rozrzut J w oknach 600 - 650, 700 - 750, 800 - 850, 900 - 950, 950 - 1000 tys. wobec okna 450 - 500 tys. zgodny z t^{-1/2} (0,872 / 0,809 / 0,759 / 0,717 / 0,698) do 5 %, wszystkie biegi.   Przewidywanie: TAK.
+         Gasniecie wykladnicze z tempem z konca 1109 (0,933 na okno) daloby w ostatnim oknie 0,50, brak gasniecia 1.
+ H1110m  (GLOWNA, SLEPA) srednie x (Hann, 500 000 - 1 000 000) rowne punktowi modelu do 7e-7 (0,015 MHz w linii), 4/4.   Przewidywanie: TAK, spodziewane ok. -0,9e-6.
+ H1110f  F = 0 i F = 1 daja to samo srednie x do 2e-7.   TAK.
+DECYZJA
+- p i m TAK: BETA = 0; kandydat BETA z 1107 wycofany, prowadzenie przy slabej sile nie potrzebuje zadnej dodatkowej pamieci.  Zostaja niewyprowadzone W i U0.
+- p NIE, m TAK: wzor niepelny, ale BETA nadal niepotrzebne do polozenia L; BETA wycofac, wzoru nie uzywac do przedluzen.
+- m NIE: bez nadpisywania srednie L stoi obok punktu modelu; BETA zostaje kandydatem.
+LIMITS  U0 10 razy nad oknem 1103; dwa starty w J; sprawdzane jest polozenie L, nie cala linia; jedno W; stany S i 3D nie liczone.

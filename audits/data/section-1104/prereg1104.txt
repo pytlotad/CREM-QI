@@ -1,0 +1,23 @@
+PREREG 1104 -- 2026-12-17 08:30:47 CET
+NOWA SILA PROWADZENIA (POSTAC P, 1102) Z WASKIM JADREM W PROGRAMIE PROTOTYPU: CZY LAPIE J I L W PELNEJ DYNAMICE (wodor 2P, F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE, local1104.cpp = local1096.cpp + FORM; SILNIK NIETKNIETY).  Polecenie autora: "Zrobmy nowa sile z waskim jadrem w programie prototypu".
+JUZ PRZED PREREGIEM (ujawnione)
+- FORM 0 daje wyjscie identyczne z local1096 bajt w bajt (TEND 1500).
+- Model offline (stan ustalony): moment chi przy W 0,25 jest ok. 9 razy mniejszy niz przy W 2 (0,03 wobec 0,3 w jednostkach U0); znak sprowadza L do 1 w obu przypadkach.
+- Proby TEND 60 000, F = 0, U0 1e-5, W 0,25: start L 1,02 -> 1,0095; L 0,98 -> 0,9928; J 2,000 w obu.  Start J 2,02, L 1: J -> 2,000 (libracja ~0,002), ale L spada do 0,974 i od t 17 000 stoi.
+  Proba W 2, L 1,02: L -> 1,0000 w 55 000.
+- Biegi TEND 2 500 ze skryptem analizy (skasowane z wynikow): dzialaja; linia nieustalona (+9,9 MHz).
+BIEGI  12 (runs/jobs1104.py), TEND 200 000, W 0,25, DX 0,05, H 0,005, GAM 1 / (2 tau_2P) = 7,559e-9 (pole w calym biegu mlode), U0 jednakowe dla psi i chi.
+  A - D (2P1/2, U0 1e-5 = 50 razy nad oknem 1102 / 1103, zeby wychwyt zmiescil sie w biegu): start (J, L) = (2,02; 1), (2; 1,02), (2; 0,98), (1,98; 1).
+  P12, P32 (U0 2e-7, wartosc z okna): start w celu; linia.   Ok. 2 h 15 min.
+REGULY (ana1104.py); srednie z ostatniej 1/5 biegu
+ H1104h  12/12 bez STOP.
+ H1104j  (GLOWNA J) |J - 2| <= 0,002 w A - D, 8/8.   Przewidywanie: TAK.
+ H1104l  (GLOWNA L) |L - 1| <= 0,003 w B i C (start przesuniety tylko w L), 4/4.   Przewidywanie: TAK.
+ H1104a  |L - 1| <= 0,003 takze w A i D (start przesuniety w J), 4/4.   Przewidywanie: NIE (proba).
+ H1104e  (GLOWNA E) linia 2P przy U0 2e-7, energia mechaniczna, odczyt 1097: |odchylka od Diraca + a_e + protonu| <= 0,25 MHz, F = 0 i F = 1.   Przewidywanie: niepewne; blokada L po 200 000 moze byc nieustalona.
+ H1104f  F = 0 i F = 1 daja ten sam L do 0,001 w A - D.   Przewidywanie: TAK.
+DECYZJA
+- j, l, a, e TAK: postac P wpisana warunkowo w miejsce KAPPA ~ GAM^2.   j, l TAK i a NIE: sila dziala tylko blisko celu w L; postac P bez wpisu, opisac, co zatrzymuje L.
+- e NIE: linia z nowa sila nieustalona albo przesunieta -- rozroznic po przebiegu L w czasie (raport).   j albo l NIE: postac P w tej wersji odpada dla pelnej dynamiki.
+LIMITS  Jedno W, U0 w A - D poza oknem; przeniesienie na U0 2e-7 przez skalowanie czasu ~1 / U0 nie jest sprawdzone.  V_psi nie wliczone do linii (1103: ok. +0,011 MHz).  Stany S i 3D nie liczone.

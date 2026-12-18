@@ -1,0 +1,22 @@
+PREREG 1141 -- 2026-12-18 19:29:12 CET
+Rozbior reszty 1S - 2S wodoru w silniku.  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z 1140).  Bez biegow, kod bez zmian.
+
+UJAWNIONE PRZED PREREGIEM
+ - Rekomendacja z 1134 - 1140 opierala sie na wierszu [W] "1S - 2S wodoru" w Model.md ("od 810: reszta -3,16 MHz"), ktory jest
+   NIEAKTUALNY: audyt 1013 (import alpha (Z alpha)^6 + B50) zmienil reszte na -0,0039 MHz, a zestawienie 1046 (out/ana1046.txt)
+   podaje silnik 2 466 061 413,1831998825 MHz wobec 2 466 061 413,187035(10) (Parthey i in., PRL 107, 203001 (2011)):
+   -0,0038352 MHz = -1,56e-12 (klasa P, poza chi2).  Ostatnia komorka wiersza ("+7,88 MHz ze stalych silnika, R_inf c +3,2e-9")
+   opisuje stan sprzed 724 (od 724 stale CODATA 2022; Model.md 724: R_inf c silnika -0,007 MHz od CODATA 2022).
+ - Formula silnika (ana1013.py 118): 1S - 2S = 0,75 binding + F_2S - F_1S, binding = energia wiazania Bohra z masa zredukowana.
+ - Pomysl rozbioru (przed preregiem): reszta ~ 0,75 x (R_inf c silnika - CODATA) x mu/m_e + reszta QED / promien protonu.
+
+REGULY
+ P1  Wiersz [W] 1S - 2S nieaktualny wzgledem 1013 / 1046.  Przewidywanie: TAK (widziane) -- poprawic wiersz.
+ P2  (GLOWNA) Wklad stalych: d_R = 0,75 (mu/m_e) (R_inf c silnika - R_inf c CODATA 2022), R_inf c silnika = alpha^2 m_e c^2 / (2 h) ze
+     stalych modules/physical_constants.hpp (alpha = k e^2/(hbar c)), R_inf c CODATA 2022 ze strony NIST (agent web-fetch, z
+     niepewnoscia u).  TAK, jesli |reszta - d_R| <= 0,75 (mu/m_e) u_Rc (czyli reszta bez stalych miesci sie w niepewnosci R_inf
+     przeniesionej na 1S - 2S).  Przewidywanie: niepewne (szacunek d_R ok. -5 kHz).
+ P3  (raport) Co zostaje po d_R i czy to w skali niepewnosci teorii / stalych.
+DECYZJA (z gory)
+ P2 TAK -> reszta 1S - 2S silnika to zaokraglenie stalych w granicy niepewnosci R_inf; nic do gonienia; wiersz [W] poprawiony;
+   zamknac.   P2 NIE -> opisac reszte po stalych i wskazac kandydata (promien protonu w imporcie 1013 -- CODATA 2010).

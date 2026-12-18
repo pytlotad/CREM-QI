@@ -1,0 +1,18 @@
+PREREG 1143 -- 2026-12-18 19:37:24 CET
+Stany S przy g < 2: czy przyczyna odstepstwa od prawa (5) jest punktowy proton.  Polecenie autora: "Zrobmy to" -- kandydat 2 z 1098.
+Rachunek (rownanie Diraca-Coulomba-Pauliego, solver dp1098.py + proton jako jednorodna kula promienia R; dp1143.py).  Bez biegow CREM.
+
+PRZED PREREGIEM: 1098 post hoc (s1098.txt): w 2S i 3S przesuniecie / prawo = 1 dla a > 0, a dla a < 0 = (1 + 2a)/(1 - 2a) = (g - 1)/(3 - g),
+  niezaleznie od C; przypuszczenie: obszar r ~ |c| = |a| / (2 C^2) przy punktowym protonie (czlon Pauliego ~ a / r^2 silniejszy niz Coulomb 1/r).
+  dp1143.py napisany przed preregiem, nieuruchomiony.
+REGULY (C 137, n = 2; przesuniecie liczone wzgledem poziomu a = 0 przy tym samym R)
+ H1143k  (kontrola solvera) przy R <= 1e-8 (R << |c|) stosunki 2S rowne punktowym z dp1098 do 1e-3 (a +0,1 -> 1; a -0,1 -> 0,667; a -0,5 -> 0).
+         Przewidywanie: TAK.
+ H1143r  (GLOWNA) przy R >= 10 |c(a)| prawo (5) wraca dla a < 0: |przesuniecie / prawo - 1| <= 1e-2 dla a -0,1 i -0,5 przy R 1e-4 i 1e-3
+         (|c| = 2,7e-6 / 1,3e-5).  Przewidywanie: TAK.
+ H1143m  przejscie monotoniczne w R miedzy wartoscia punktowa a 1 (a -0,5).  Przewidywanie: TAK.
+ H1143p  2P1/2 (a -0,5) nie zalezy od R: |stosunek(R) - stosunek(punkt)| <= 1e-3 dla wszystkich R.  Przewidywanie: TAK.
+DECYZJA (z gory)
+ H1143r TAK -> przyczyna = osobliwosc punktowego protonu; dla protonu skonczonego (R_p ok. 1,6e-5 a.u. >> |c(a_e)| = 3,1e-8) prawo (5) jest
+   dokladne w stanach S przy kazdym g; czynnik L / (L - s) w stanach S przestaje wymagac osobnego statusu importu -- zmiana statusu
+   to decyzja autora (pytanie).   H1143r NIE -> przyczyna inna; opisac.

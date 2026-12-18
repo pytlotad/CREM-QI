@@ -24,3 +24,18 @@ REGULY (wspolczynnik c_n = (f_n - 1)/(Za)^2 przy Za -> 0, oraz f_n przy Za = alp
 DECYZJA (z gory)
  Jest kandydat z R2 TAK -> Breit "wyprowadzony w prototypie"; przeniesienie do silnika (wspolczynnik n_QR) -- osobny audyt do decyzji autora.
  Zaden -> Breit idzie do importu (krok a z 1145) jako czlon teorii.
+
+UZUPELNIENIE 1 -- 2026-12-18 20:33:37 CET
+CZASY: prereg 2026-12-18 20:31:48; ana1146.py i out1146.txt po commicie preregu (trzy uruchomienia: dwa przerwane bledami tolerancji scipy
+  -- epsrel 1e-14 -> 1e-13, rtol brentq 4e-16 -> 1e-15; wynik Diraca widziany juz w pierwszym).
+ODSTEPSTWA: ostrzezenia numpy/scipy o przepelnieniu przy calkowaniu do srodka (start e^{-lam rmax}); niedopasowanie F
+  w punkcie zszycia <= 2,5e-9, kontrola R1 spelniona -- bez wplywu.  Wspolczynniki z dopasowania 1 + c x^2 + d x^4
+  na x = 0,002 ... 0,01 (dokladnosc ok. 2e-6).
+WERDYKTY
+ R1 TAK: 1S Dirac numerycznie = wzor Tab. XII do 3,7e-11 (x = alpha, 0,1, 0,3); lim I(2S)/I(1S) = 0,1250000002; c_1 = 1,5000, c_2 = 2,1250.
+ R2 NIE dla wszystkich: A (<gamma V'>, L = |kappa| hbar) c_1 = 1,5000 TAK, c_2 = 2,6250 (+23,5 %); B (<gamma><V'>) c_1 TAK,
+    c_2 = 1,8750 (-11,8 %); C (Langer) c_1 = 10,50, c_2 = 10,87.  Prognoza "C NIE" trafna; A i B 2S bez prognozy.
+ R3: Breit 1S +79,883 ppm = +113,34 kHz; 2S (x8) +113,168 ppm = +160,57 kHz; czesc Breita w D21 = +47,23 kHz wobec
+    48,923 kHz z pomiarow.  1S z samym Breitem: +193,1 kHz (dopiero radiacyjne a(Za) sprowadzaja w dol).
+DECYZJA: wg preregu -- zaden kandydat; Breit idzie do importu (krok a z 1145) jako czlon teorii Diraca
+  (1S: wzor Tab. XII; 2S: liczba z rozwiazania Diraca, c_2 = 2,125).

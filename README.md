@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Poprawki relatywistycznej do linii 21 cm nie da się wziąć z orbity (audyt 1146)
+
+Największy pojedynczy brakujący człon w nadsubtelnej wodoru to poprawka relatywistyczna (Breita). Sprawdziliśmy, czy
+model mógłby ją wyprowadzić sam: elektron na relatywistycznej orbicie klasycznej jest szybszy i cięższy blisko protonu,
+więc gęstość przy jądrze rośnie. Dla stanu 1S, gdzie orbita jest kołowa, wychodzi dokładnie właściwy wynik. Dla 2S,
+gdzie orbita jest eliptyczna, żadna z trzech zapisanych z góry reguł nie trafia: błąd wynosi od 12 do 24 procent
+poprawki. Poprawkę bierzemy więc z równania Diraca, które policzyliśmy numerycznie. Przy okazji wyszło coś przydatnego:
+ta jedna poprawka tłumaczy 47 z 49 kHz różnicy między stanem 2S a 1S, której model dotąd nie miał wcale.
+
 #### Nadsubtelna wodoru: wiemy już dokładnie, czego brakuje (audyt 1145)
 
 Linia 21 cm wodoru w modelu wychodzi o około 80 kHz za wysoka, czyli o 56 milionowych części. Sprawdziliśmy, skąd ta różnica.

@@ -1,0 +1,23 @@
+R1  Dirac: max niedopasowanie F w punkcie zszycia 2.5e-09
+    lim I(2S)/I(1S) = 0.1250000002 (oczekiwane 0,125)
+    1S x=0.007297: Dirac 1.000079883092  Eides Tab.XII 1.000079883058  wzgl. 3.4e-11
+    1S x=0.100000: Dirac 1.015215478165  Eides Tab.XII 1.015215478128  wzgl. 3.7e-11
+    1S x=0.300000: Dirac 1.154653347280  Eides Tab.XII 1.154653347243  wzgl. 3.2e-11
+    c_1 Dirac 1.500002 (Tab.XII 1,5), c_2 Dirac 2.124955
+R2  orbity klasyczne (energia z dzialania vs wzor Sommerfelda -- kontrola):
+    A n=1 x=0,05: E 0.998749217771909  Sommerfeld 0.998749217771909
+    A n=2 x=0,05: E 0.999687255538428  Sommerfeld 0.999687255538428
+    C n=1 x=0,05: E 0.998746073110333  Sommerfeld 0.998746073110333
+    C n=2 x=0,05: E 0.999686862456485  Sommerfeld 0.999686862456485
+    A 1S: c = 1.500002 (Dirac 1.500002, wzgl. +3.63e-07)  f(alpha)-1 = 79.8823 ppm (Dirac 79.8831 ppm)
+    A 2S: c = 2.625000 (Dirac 2.124955, wzgl. +2.35e-01)  f(alpha)-1 = 139.7993 ppm (Dirac 113.1678 ppm)
+    B 1S: c = 1.500002 (Dirac 1.500002, wzgl. +3.63e-07)  f(alpha)-1 = 79.8823 ppm (Dirac 79.8831 ppm)
+    B 2S: c = 1.875000 (Dirac 2.124955, wzgl. -1.18e-01)  f(alpha)-1 = 99.8539 ppm (Dirac 113.1678 ppm)
+    C 1S: c = 10.499998 (Dirac 1.500002, wzgl. +6.00e+00)  f(alpha)-1 = 559.3715 ppm (Dirac 79.8831 ppm)
+    C 2S: c = 10.874999 (Dirac 2.124955, wzgl. +4.12e+00)  f(alpha)-1 = 579.3581 ppm (Dirac 113.1678 ppm)
+    kandydat A: NIE
+    kandydat B: NIE
+    kandydat C: NIE
+R3  Breit 1S +113.341 kHz (+79.883 ppm), 2S (x8) +160.567 kHz (+113.168 ppm)
+    czesc Breita w D21 = E_F (f2 - f1) = +47.226 kHz wobec D21 z pomiarow 48,923 kHz
+    1S: silnik +79,75 kHz; z Breitem +193.09 kHz (dopiero radiacyjne a(Za) -96,22 ppm sprowadzaja w dol)

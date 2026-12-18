@@ -1,0 +1,19 @@
+PREREG 1150 -- 2026-12-18 23:37:16 CET
+Dokument zakresu: rewizja decyzji 328 (cale promieniowanie silnika odchodzi fotonami; strata mierzonej orbity w hazardzie)
+  na rzecz ciaglej reakcji promienistej z prowadzeniem faza pola (prototyp 1104-1134).  Bez biegow, kod bez zmian.
+Polecenie autora: wybor "Rewizja decyzji 328" (AskUserQuestion po nieaktualnej rekomendacji z 1149 -- 1134 juz zamknal przeniesienie).
+PRZED PREREGIEM: crem_collapse.hpp 6150-6200 (komentarz 328: kredyt ciagly dzielil promieniowanie na P/(skip+1) drenazu i
+  P skip/(skip+1) fotonow, podzial zalezny od s_max; 327c: 1,22 / 0,62 / 0,31 ps przy s_max 0,30 / 0,15 / 0,075);
+  Model.md 480-492 (hazard lambda = S(e) P_E1/E_ref z mocy orbity, foton przy hazardzie 1); scope1134.txt (F1 nie ma czego
+  zastapic w silniku; "zmienic to mogloby tylko odwrocenie decyzji 328"); 1101 (GAM_n = 1/(2 tau_n) wyprowadzone warunkowo,
+  wartosc opiera sie na zasadzie, nie na dopasowaniu); 1132 (bieg prototypu do t 5e4, 1111 do 1e6 j.a. = 1/66 tau(2P)).
+REGULY (kryterium 987 jak w 1134 + warunek 328)
+ Q1 Czy ciagla reakcja + prowadzenie zastepuje import silnika (tempo fotonow #4, wybor torusa, start #6)?  Przewidywanie: NIE --
+    prowadzenie kompensuje drenaz (stan stacjonarny), wiec czas fotonu dalej z hazardu; GAM = 1/(2 tau) bierze tau z importu.
+ Q2 Czy jest postac bez zaleznosci od s_max (warunek 328)?  Przewidywanie: TAK w zasadzie (drenaz kompensowany w calosci), ale
+    tylko przy prowadzeniu w kazdym kroku -- koszt Q3.
+ Q3 Koszt: siatka pola 2D na stan w silniku wobec skal czasu eksperymentow (ps - 142 ns).  Przewidywanie: poza zasiegiem
+    (prototyp: 1e6 j.a. = 1/66 tau(2P)).
+ Q4 (raport) Co musialoby byc wyprowadzone najpierw: emisja (czas fotonu) z pola bez tau z importu.
+DECYZJA (z gory): Q1 NIE lub Q3 poza zasiegiem -> 328 zostaje; zapisac warunek, przy ktorym rewizja mialaby sens (Q4).
+ Q1 TAK i Q3 w zasiegu -> plan przelacznika opt-in w silniku do decyzji autora.

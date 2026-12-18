@@ -20,3 +20,14 @@ REGULY
 DECYZJA (z gory)
  P2 TAK -> reszta 1S - 2S silnika to zaokraglenie stalych w granicy niepewnosci R_inf; nic do gonienia; wiersz [W] poprawiony;
    zamknac.   P2 NIE -> opisac reszte po stalych i wskazac kandydata (promien protonu w imporcie 1013 -- CODATA 2010).
+UZUPELNIENIE 1 -- 2026-12-18 19:30:00 CET (po ana1141.py, out1141.txt)
+CZASY  rachunek po preregu 2026-12-18 19:29:12; R_inf c CODATA 2022 z NIST (Value?rydchz: 3,289 841 960 2500(36) e15 Hz, wzgl. 1,1e-12; agent web-fetch).
+ODSTEPSTWA  brak.  Ujawnione po fakcie: walidacja (maxwell_validation.hpp 6516) pilnuje tylko 1S - 2S Ps; wiersz wodoru oznaczony [W]
+  nie ma odpowiednika w agreementTableValues -- dlatego nieaktualna liczba nie zostala wylapana.
+WERDYKTY
+ P1  TAK  wiersz [W] 1S - 2S wodoru nieaktualny od 1013 (-3,16 MHz zamiast -0,0038352 MHz); ostatnia komorka sprzed 724.
+ P2  TAK  R_inf c silnika (alpha, m_e, h, c) = CODATA - 0,005780 MHz (-1,76e-12); d_R = -0,0043328 MHz; reszta bez stalych
+          +0,0004976 MHz = +2,0e-13 = 0,18 niepewnosci R_inf przeniesionej (0,0026985 MHz).
+ P3  (raport) to +50 sigma samego pomiaru (10 Hz), ale ponizej niepewnosci R_inf, z ktorej CODATA i tak wyznacza R_inf z 1S - 2S.
+DECYZJA  wg preregu: reszta 1S - 2S silnika = zaokraglenie stalych w granicy niepewnosci R_inf; nic do gonienia; wiersz [W] poprawiony;
+  zamkniete.

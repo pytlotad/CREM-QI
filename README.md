@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Przejście 1S–2S wodoru zgadza się aż do niepewności stałych (audyt 1141)
+
+Chcieliśmy rozebrać rozbieżność silnika dla najdokładniej zmierzonego przejścia w atomie wodoru. Okazało się, że tabela w
+dokumentacji była nieaktualna: od dawnego uzupełnienia poprawek elektrodynamiki kwantowej rozbieżność nie wynosi 3 MHz, tylko
+około 4 kHz, czyli dwie części na bilion. Większość tej reszty bierze się z tego, że silnik liczy stałą Rydberga z innych
+stałych podstawowych, a nie przyjmuje jej gotowej wartości. To, co zostaje, jest pięć razy mniejsze od niepewności samej stałej
+Rydberga. Nie ma tu więc czego poprawiać. Poprawiliśmy wiersz tabeli i odnotowaliśmy, że automatyczna kontrola go nie pilnowała.
+
 #### Własna reguła dla pozytonium nie działa (audyt 1140)
 
 Skoro literatura nie podaje reguły dla dwóch poruszających się cząstek, postawiliśmy własną: każdy spin dokłada fazę równą

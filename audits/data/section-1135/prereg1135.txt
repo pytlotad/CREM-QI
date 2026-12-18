@@ -1,0 +1,25 @@
+PREREG 1135 -- 2026-12-18 18:53:15 CET
+Wynik 1125 (warunek spojnosci zegara chi) jako proba wyprowadzenia importu k = L + sigma (DIRK, 1058).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z 1134). Bez biegow, kod bez zmian.
+
+UJAWNIONE PRZED PREREGIEM
+ - Przeczytane: Model.md wiersze bilansu "2P3/2 - 2P1/2 wodoru" i "Darwin stanow S" (oba: import, od 1058 regula k = L + sigma,
+   audyty 956-958, 1057, 1058 / 946, 947, 988), wiersze importow "<1/r3> stanow P" (#18) i "Darwin stanow S" (#17/#21),
+   akapity 1064, 1065, 1068, 1087, 1125, 1126.
+ - Widziane: SPHI (faza spinora MS2(dtheta - Omega2) w zegarze chi, 1064-1065) daje juz w prototypie orbity L = k
+   (2P3/2 = J_r 0, L 2; 2P1/2 = 2S1/2 = J_r 1, L 1) i strukture subtelna Diraca bez DIRK i DARW (1065/1068 n = 2,
+   1087 n = 3 do 7e-4); wiersze bilansu i importow tego nie wymieniaja.  Kandydat 1 z 1134 ("dopisac 1125 jako probe")
+   byl wiec po czesci juz zrobiony (1064-1087); 1125 dodaje rozklad dpr = n - L - 1/2 + m_s i przypadek S (1126, 1128, 1129).
+
+REGULY (sprawdzane rachunkiem ulamkow, n <= 6, wszystkie l < n, m_s = +-1/2)
+ P1  Warunek 1125 "n - L - 1/2 + m_s calkowite przy L = l + 1/2 + m_s" daje L = j + 1/2 = |kappa| Diraca
+     (j = l + m_s, dla l = 0 tylko m_s = +1/2; m_s = -1/2 przy l = 0 daje L = 0 -- wykluczone, jak w 1057).
+     Przewidywanie: TAK dla wszystkich par (n, l, m_s).
+ P2  Sommerfeld E(n, L = |kappa|) = Dirac E(n, j) do 40 cyfr (mpmath) dla tych samych par.  Przewidywanie: TAK.
+ P3  Dokumentacja: wiersze bilansu 2P3/2 - 2P1/2 i Darwin S oraz wiersze importow #18 i #17/#21 nie wymieniaja
+     SPHI ani 1125-1129.  Przewidywanie: TAK (widziane przed preregiem -- regula potwierdza, nie testuje).
+DECYZJA (z gory)
+ Jesli P1 i P2 TAK: dopisac do tych wierszy "proba wyprowadzenia w prototypie: SPHI (1064-1065, 1087) + warunek
+ spojnosci 1125 (1126-1129)", status w silniku bez zmian (import 17 / 21), status w prototypie warunkowy -- wybor
+ SPHI wobec CHISP 0 jest otwarty (1132-1133, wpisy sie wykluczaja).  Zmiana statusu = decyzja autora, nie tu.
+ Jesli P1 lub P2 NIE: opisac rozbieznosc, bez dopisku.

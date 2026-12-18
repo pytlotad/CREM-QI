@@ -1,0 +1,39 @@
+PREREG 1153 2026-12-18 23:54:25 -- L7: zejscie z czystego stanu 2p bez zarodka; prog DELTA zastapiony wlasnym rzutem 1s kopii samopola (program local1153 = local979 + SELFP)
+
+POLECENIE AUTORA: "Zrobmy to: Proba w L7 bez tej pracy: zejscie z czystego stanu bez zarodka przy sprzezeniu typu samopola czy pol psi/chi" (kandydat 2 z 1151).
+
+WIEDZA PRZED PREREGIEM (jawnie).
+ - 1152: u Baruta-Dowlinga dynamika znormalizowana to logistyka d|C1|^2/dt = 2A(1-|C1|^2)|C1|^2; czysty stan wzbudzony jest punktem stalym.
+ - L7 (971-985): prawo mocy RR 6 P = FACC w A_dyn p1 p2, p1 = max(1 - p2, DELTA); p2 z energii.  DELTA (1e-3) jest progiem wpisanym recznie --
+   to jedyne miejsce, w ktorym czysty stan "rusza".  985: zejscie nadaza za logistyka z faza progu t_x(delta) = [-ln(1-d)/d + ln((1-d)/d)]/r
+   do 2,5 % (r = FACC A_dyn).
+ - Przeczytany kod local979: "zarodki" 1s (zrzuty kopii 1s z 978, 8 orientacji, +/-) NIE wchodza do prowadzenia ani do ruchu -- sa tylko baza,
+   na ktorej mierzy sie |d12|^2 = |Z|^2/(n1 n2) w oknie [TSEED, TSEED+ADW]; ta miara nie zalezy od wielkosci zarodka (970).  W L7 nie ma wiec
+   zarodka dynamicznego; "zarodkiem" dynamiki jest DELTA.
+ - Z 985 (wiersze ADYN, HALF, przy DELTA 1e-2): A_dyn = 1,6011e-8 (H F=0 = F=1), 8,044e-9 (p-Ps = o-Ps); r = 3e5 A_dyn = 4,80e-3 / 2,41e-3.
+ - Samoreakcja LL (samopole czastki) w 875: przy c = 137 orbity zablokowane n = 1, 2 przetrwaly 6000 obiegow (wodor F=0, F=1, p-Ps, o-Ps);
+   w biegach L7 LL dziala ze zwrotem SRET 1 SAVG 1 (moc netto zero).  Nie powtarzam -- zejscie przez samoreakcje czastki z czystego stanu
+   jest juz rozstrzygniete przecza (blokada trzyma).
+ - Pola psi/chi: w L7 nie ma zrzutow pola prowadzacego F ani chi w stanie 1s; ramie psi/chi niewykonalne bez nowego zrzutu -- poza zakresem.
+ - Wartosci eps (ponizej) NIE byly widziane: program local1153 skompilowany, zaden bieg nie wystartowal.
+
+KONSTRUKCJA (bez zarodka, bez DELTA).  W tym samym oknie i na tych samych probkach co d12sq program liczy wlasny rzut kopii czystej orbity 2p
+na ksztalt 1s: eps = < |sum a1 conj(c2)|^2 / (n1 n2) > (srednia po 8 orientacjach i probkach).  To "zawartosc 1s" samopola orbity 2p --
+w QM <1s|2p> = 0, tu kopie klasyczne nie musza byc ortogonalne.  SELFP 1: p1 = max(1 - p2, eps); poza tym bieg jak 985 (980: TSEED 1000,
+ADW 200, TDRAG 1200, FACC 3e5, OMACT 1, RADW 1, RADSUB 2).  TEND 12000 (wodor) / 20000 (Ps) = TDRAG + ok. 40/r.
+Kanaly osobno: wodor F=0, F=1, p-Ps, o-Ps (4 biegi) + kontrola: SELFP 0 wobec local979 (wodor F=0, TEND 1300) -- wydruk bajtowo rowny.
+
+HIPOTEZY I REGULY.
+ H1153k (kontrola): SELFP 0 = local979 bajtowo.  Inaczej audyt niewazny.
+ H1153e (pomiar): eps > 1e-12 w kazdym kanale (czysty stan ma wlasny niezerowy rzut 1s).  NIE: eps <= 1e-12 -> punkt staly jak Barut 54a,
+   zejscie bez progu niemozliwe w L7.
+ H1153d (dynamika, tylko gdy H1153e TAK): zejscie do blokady n = 1 w czasie biegu, a czas do p2 = 1/2 (HALF - TDRAG) = t_x(eps)/r w [0,95; 1,05]
+   (ta sama postac co 985, eps zamiast DELTA).
+ GLOWNA H1153g: zejscie z czystego stanu z tempem pola od t = 0, tj. poczatkowe tempo wykladnicze r*eps >= 0,5 r (eps >= 0,5) w kazdym kanale
+   -- wtedy samopole zastepuje "+1" prozni i czas zycia 2p mozna mierzyc bez progu.  Oczekuje NIE (eps << 1).
+   Jesli NIE przy H1153e TAK: zejscie istnieje, ale opoznione o ~ln(1/eps)/r; opoznienie = wlasnosc konstrukcji kopii, nie pomiar.
+ Czas zycia 2p: tylko z r (jak 985), nie z eps; porownanie z pomiarem 1,600 ns (Bickel, Goodman, Phys. Rev. 148, 1 (1966)) bez zmian.
+
+DECYZJA (z gory): H1153g TAK -> kandydat: L7 bez DELTA jako konstrukcja domyslna, nastepnie przeglad 328 (zejscie od t = 0 z pola).
+ H1153g NIE -> DELTA (lub rownowazny "+1") pozostaje wejsciem; 328 i hazard zostaja; Q4 z 1150 zamkniete takze w L7.
+ Niewaznosc (H1153k NIE lub brak END) -> naprawa i powtorka, bez interpretacji.

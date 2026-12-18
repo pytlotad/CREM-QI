@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Wobec pomiarów wodoru i pozytonium nie zostało nic do gonienia (audyt 1154)
+
+Po zamknięciu wątku zaniku przejrzeliśmy cały bilans. Trzy pomiary, od których silnik odbiega o więcej niż dwa
+odchylenia, były już wcześniej rozpatrzone. Nadsubtelna pozytonium Rittera kłóci się z nowszym pomiarem Ishidy, a z nim
+silnik się zgadza. Przejście ν₀ Gurunga odbiega od teorii QED bardziej niż od silnika, który stoi przy tej teorii. Czas
+życia 3p wodoru u Bickela różni się od pomiaru Ethertona, z którym silnik jest zgodny. Wszystkie otwarte wątki zamknęliśmy
+bramkami. Zostaje jeden niezbadany układ, muonium (antymion z elektronem). Silnik go liczy, ale z pomiarem porównaliśmy
+dotąd tylko jedną jego linię. To będzie następny sprawdzian.
+
 #### Czysty stan 2p w prototypie schodzi bez zarodka, ale startuje kilkadziesiąt razy za wolno (audyt 1153)
 
 Sprawdziliśmy, czy w prototypie z polem lokalnym atom w czystym stanie 2p zacznie świecić bez żadnej pomocy z

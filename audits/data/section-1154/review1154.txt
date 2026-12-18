@@ -1,0 +1,29 @@
+REVIEW 1154 2026-12-19 00:14:02 -- przeglad bilansu po zamknieciu sciezki zaniku (1150-1153); bez biegow, kod bez zmian
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z 1153: zamknac sciezke zaniku i 328, wrocic do bilansu, wybrac nastepny cel).
+Charakter: przeglad po fakcie (wszystkie zrodla czytane przed zapisem) -- bez regul preregu, tylko kryteria wyboru.
+
+KRYTERIA (memory: check-balance-before-candidates, gate-then-move-on).
+ K1: wiersz chi^2 silnika wobec pomiaru (ana1046, najnowsze zestawienie) z |z| > 2, nie rozpatrzony w pozniejszym audycie.
+ K2: tor badawczy z niespelniona bramka i niewyprobowana droga.
+ K3: obserwabla z cytowanym pomiarem, ktorej silnik nigdy nie porownal.
+
+1. K1 -- zestawienie 1046 (out/ana1046.txt, odswiezone w 1148): chi^2 63,09 / 21; |z| > 2:
+   HFS1S_Ps Ritter 1984 +5,17 -- pomiary Ritter / Ishida 2014 niezgodne 2,33 sigma (R5 pominiety), silnik -0,62 sigma od Ishidy;
+   nu0 Ps Gurung 2020 -4,28 -- 1052: pomiar - teoria QED = 4,50 sigma, silnik - teoria +0,16 MHz; nic do gonienia;
+   tau_3p H Bickel 1966 -2,38 -- 1047: Etherton 1970 -0,78 sigma, silnik = QM do 2,5e-4; nic do gonienia.
+   Klasa P (1S-2S H, HFS 1S / 2S H): po 1148 max 4,56e-6 (brak polaryzowalnosci protonu) < bramka 1e-4.
+   WYNIK K1: brak wiersza do gonienia.
+2. K2 -- tory zamkniete bramka: prowadzenie faza pola 1104-1134 (wpisy warunkowe 1116, 1133; nie do silnika wg 987 / 1134);
+   faza spinu 1135-1140 (zamkniete w 1140); nadsubtelna S wodoru 1141-1149 (import #26, 1148); zanik 1150-1153 (328 zostaje).
+   Otwarte, lecz bez nowej drogi: W i U0 prowadzenia (2 liczby; 1117-1123 probowaly bilansu mocy i syntezy Cap(W) -- W wybrane
+   minimum progu 1S, U0 = 2 x prog, konwencja); od 1153 W wyznacza takze eps.  Wynik w prototypie, silnika nie zmieni (1134).
+3. K3 -- muonium (mu+ e-): silnik je obsluguje (particle_species: muon / antimuon; importy 21, 22 dla wodoru i muonium),
+   porownanie z pomiarem tylko raz: 659 (2P3/2 - 2P1/2 10 921,36 MHz wobec 10 918,2(7,4), 0,43 sigma; przed 1013-1148).
+   Nigdy w chi^2: nadsubtelna 1S muonium, 1S-2S muonium, Lamb 2S-2P1/2 muonium (Ohayon i in., PRL 128, 011802 (2022),
+   1047,2(2,5) MHz -- liczba z 659).  Importy #25 (Lamb) i #26 (teoria HFS) sa tylko dla pary z protonem -> w muonium silnik
+   ich nie ma; oczekiwane duze reszty tam, gdzie import jest wodorowy.  Wartosci pomiarow HFS 1S i 1S-2S do sprawdzenia
+   w zrodlach pierwotnych w audycie (nie podaje z pamieci).
+   WYNIK K3: jedyny nowy cel spelniajacy "porownuj z pomiarem".
+
+DECYZJA: rekomendacja -- muonium w zestawieniu chi^2 (sonda na HEAD, bez zmiany silnika): HFS 1S, 1S-2S, Lamb, 2P3/2-2P1/2;
+ osobno kanaly F = 0 i F = 1 (jak wodor); rozdzielic czesci klasyczne (Sommerfeld + odrzut, E_F(1 + a_e), 2P) od brakujacych importow.

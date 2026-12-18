@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Sprawdzian w ciemno przy n = 3: prawie, ale nie do końca (audyt 1129)
+
+Sprawdziliśmy wniosek z audytu 1128 w ciemno na pięciu stanach trzeciej powłoki, których wcześniej nie liczyliśmy. Przed symulacją
+zapisaliśmy, że każdy poziom odbiegnie od teorii Diraca tylko o poprawkę na odrzut protonu, czyli 0,29 MHz. Wszystkie pięć stanów utrzymało
+się w prowadzeniu. Dwa trafiły znakomicie, z dokładnością do 0,015 MHz. Trzy pozostałe odbiegają dodatkowo o 0,17–0,38 MHz, więcej niż
+dopuszczalne 0,2 MHz. Test formalnie nie przeszedł.
+
+Te odchyłki są jednak tysiące razy mniejsze niż poprawka, którą pełny model bierze dziś z zewnątrz dla stanów S (ok. 6500 MHz przy n = 3).
+Główny wniosek, że orbity z całkowitym L dają poprawne poziomy bez tej poprawki, zostaje. Nie trzyma tylko precyzja ułamka megaherca.
+Najpierw sprawdzimy, czy reszta nie wynika ze sposobu odczytu, bo symulacje startowały bez dostrojenia.
+
 #### Poziom stanu podstawowego z orbity kołowej (audyt 1128)
 
 Odczytaliśmy poziom energii stanu podstawowego w wariancie z orbitą kołową. Przewidywaliśmy, że będzie zgodny z teorią Diraca

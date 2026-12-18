@@ -1,0 +1,27 @@
+PREREG 1123 -- 2026-12-18 14:19:52 CET
+SYNTEZA Cap(W) DLA 1S I 2S (I 2P1/2) I WARUNEK NA JEDNO PROWADZENIE (U0, W) DLA WSZYSTKICH STANOW (wodor; synteza nie zalezy od spinu, wiec
+F = 0 i F = 1 maja ten sam wynik -- podany osobno w raporcie; Ps nie dotyczy).  OFFLINE: synth1122.py bez zmian, bez CREM, SILNIK NIETKNIETY.
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z raportu 1122).
+METODA  run1123.sh: python3 -B ../section-1122/synth1122.py 0.0625 0.125 0.25 0.5 1.0 z env N, L:
+  1S (N 1, L 0,5, e 0,8660), 2S (N 2, L 0,5, e 0,9682), 2P1/2 (N 2, L 1, e 0,8660).  2P3/2 (L 2) kolowa: N_def = 0, nie potrzebuje chi.
+  ana1123.py: U*chi(W, s) = N_def(s) / Cap_syn(W, s), N_def = alpha^3 e^2 / (n L^4): 1S 4,67e-6, 2S 2,92e-6, 2P1/2 1,459e-7 Ha (1119).
+  Prog psi (1117, Z1): U*(1S) 1,141e-5, 2S 6,09e-6, 2P1/2 1,78e-7 Ha.  JEDNO PROWADZENIE: jedna amplituda U0 dla psi i chi (jak w 1104, KAPPA = KAPR)
+  i jedno W; najmniejsza amplituda dopuszczona mocą: U0 = U*(1S) = 1,141e-5 Ha.
+JUZ PRZED PREREGIEM (ujawnione)  Cap_syn 2P1/2 0,0078 / 0,0289 / 0,0944 (W 0,125 / 0,25 / 0,5, 1122); zanizenie syntezy wobec biegow 10 - 24 %.
+  Synteza dla 1S i 2S NIE byla liczona (zadnego biegu na sucho).  Szacunek z glowy: 2S przy W 0,25 potrzebuje ok. 2,92e-6 / 0,03 = 1e-4 Ha, czyli
+  znacznie wiecej niz U*(1S) -- stad siatka W do 1,0.
+REGULY
+ H1123w  (GLOWNA) Istnieje W z siatki, przy ktorym U0 = 1,141e-5 Ha * Cap_syn(W, s) >= N_def(s) dla 1S, 2S i 2P1/2 (czynnik 1, bez zapasu).
+         Przewidywanie: TAK, W_min = 0,5 albo 1,0 (pewnosc niska; rozstrzyga 2S).
+ H1123a  1S i 2S: apocentrum +-45 st. niesie >= 0,9 momentu chi przy kazdym W <= 0,5.   Przewidywanie: TAK (srednia).
+ H1123r  Cap_syn(1S, 0,25) / Cap_syn(2P1/2, 0,25) w 1 - 6 (mniejsza orbita, jadro obejmuje wiekszy kawal apocentrum).   Przewidywanie: TAK (niska).
+ H1123q  Cap_syn(2S, 0,25) / Cap_syn(2P1/2, 0,25) w 0,5 - 2 (ta sama wielka polos, wieksze e).   Przewidywanie: TAK (niska).
+ RAPORT  tabela Cap_syn(W, s), U*chi(W, s), wykladniki; W_min przy czynniku 1 i przy zapasie 2 (jak w biegach); W_min po poprawce na zanizenie
+         syntezy (Cap / 0,76 .. Cap / 0,90); r_peri i r_apo stanow wobec W.
+DECYZJA
+- w TAK, W_min <= 0,25: jedno prowadzenie przy W 0,25 i U0 ok. 2 U*(1S); nastepny krok slepy bieg 1S w prototypie.
+- w TAK, W_min > 0,25: W wyznaczone od dolu przez 2S; nastepny krok: linia 2P (wpis 1116 byl przy W 0,25) przy W_min i slepy bieg 1S / 2S.
+- w NIE: jedna amplituda nie wystarcza do W 1 -- albo trzecia liczba (osobne U0chi), albo W > 1; decyzja autora.
+- Wpis 1116 bez zmian w kazdym przypadku (sama synteza).
+LIMITS  Synteza: orbita Keplera bez wahan i precesji, jednolite opoznienie, czlon spinu ~ 1/r^3 (przyjety), bez siatki DX; zaniza o 10 - 24 % (1122).
+  Warunek tylko od dolu na W; gornej granicy (rozdzielczosc orbity 1S, linia 2P) ta synteza nie daje.

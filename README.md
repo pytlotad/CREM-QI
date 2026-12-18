@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czysty stan 2p w prototypie schodzi bez zarodka, ale startuje kilkadziesiąt razy za wolno (audyt 1153)
+
+Sprawdziliśmy, czy w prototypie z polem lokalnym atom w czystym stanie 2p zacznie świecić bez żadnej pomocy z
+zewnątrz. Najpierw okazało się, że „zarodki” stanu 1s, których używaliśmy, w ogóle nie wpływały na ruch — służyły
+tylko jako miarka. Jedyną pomocą był ręcznie ustawiony mały próg obsadzenia stanu dolnego. Zastąpiliśmy go wielkością,
+którą daje samo pole orbity 2p: jego klasyczna kopia trochę przypomina kształtem stan 1s, w około 1,9 % (tyle samo dla
+wodoru F = 0 i F = 1, dla p-Ps i o-Ps). To wystarcza, żeby atom zszedł do stanu podstawowego sam, we wszystkich kanałach,
+w czasie zgodnym z rachunkiem do 5 %. Ale startuje 54 razy wolniej, niż powinien, i rozkręca się dopiero po około czterech
+czasach życia. Prawdziwy atom świeci wykładniczo od chwili wzbudzenia, więc ten mechanizm nie zastępuje zwykłego zaniku.
+Zasada wypłaty promieniowania fotonami z tempem z orbity i wykładniczym kształtem zostaje.
+
 #### Wykładniczy zanik u Baruta i Dowlinga jest założony, nie wyprowadzony (audyt 1152)
 
 Autor dostarczył pełny tekst pracy, na której opierała się nadzieja z poprzedniego audytu. Wynik jest rozczarowujący, ale

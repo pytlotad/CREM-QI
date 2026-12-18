@@ -37,3 +37,17 @@ HIPOTEZY I REGULY.
 DECYZJA (z gory): H1153g TAK -> kandydat: L7 bez DELTA jako konstrukcja domyslna, nastepnie przeglad 328 (zejscie od t = 0 z pola).
  H1153g NIE -> DELTA (lub rownowazny "+1") pozostaje wejsciem; 328 i hazard zostaja; Q4 z 1150 zamkniete takze w L7.
  Niewaznosc (H1153k NIE lub brak END) -> naprawa i powtorka, bez interpretacji.
+
+UZUPELNIENIE 1 (2026-12-19 00:08:04)
+CZASY: prereg 2026-12-18 23:54:25 (commit e920dc22 przed biegami); biegi 23:55:08 - 00:07:42 (6 biegow, out/runs1153.log); analiza ana1153.py -> out/ana1153.txt.
+ODSTEPSTWA: brak w regulach.  Ramie psi/chi nie wykonane (jak zapowiedziano: brak zrzutow 1s pola prowadzacego); zaleznosci eps od szerokosci
+  jadra kopii (RADWC, W) nie badano -- zrzuty 1s z 978 maja jedno jadro.
+WYNIKI: kontrola SELFP 0 = local979 bajtowo (CONTROL SAME).
+  eps: wodor F=0 1,8499e-2, F=1 1,8499e-2; p-Ps 1,8697e-2, o-Ps 1,8708e-2.
+  A_dyn jak 985 (1,6011e-8 / 8,044e-9).  Zejscie do blokady n = 1 we wszystkich kanalach (J 1,00006 / 1,00006 / 1,00024 / 1,00032, L 0,5000-0,5003).
+  (HALF - TDRAG) r / t_x(eps): 0,9532 (F=0), 0,9533 (F=1), 0,9555 (p-Ps), 0,9555 (o-Ps).
+WERDYKTY: H1153k TAK.  H1153e TAK (eps ~ 1,85e-2 > 1e-12 w kazdym kanale).  H1153d TAK (0,953-0,956 w [0,95; 1,05], blisko dolnej
+  granicy -- jak 985 przy DELTA 1e-1: p2 z wiersza cyklu mierzone za pozno).  GLOWNA H1153g NIE: eps = 0,0185 << 0,5; poczatkowe tempo
+  z czystego stanu = 0,0185 A, opoznienie zejscia ~ ln(1/eps)/r = 4,0/r (ok. 4 tau).
+DECYZJA (wg preregu): DELTA (lub "+1" prozni) pozostaje wejsciem; samopole kopii daje prog z konstrukcji (eps zamiast recznego DELTA),
+  ale nie start od t = 0 z tempem A; 328 i hazard zostaja; Q4 z 1150 zamkniete takze w L7.

@@ -23,3 +23,16 @@ DECYZJA (z gory)
  spojnosci 1125 (1126-1129)", status w silniku bez zmian (import 17 / 21), status w prototypie warunkowy -- wybor
  SPHI wobec CHISP 0 jest otwarty (1132-1133, wpisy sie wykluczaja).  Zmiana statusu = decyzja autora, nie tu.
  Jesli P1 lub P2 NIE: opisac rozbieznosc, bez dopisku.
+UZUPELNIENIE 1 -- 2026-12-18 18:53:49 CET (po ana1135.py, out1135.txt)
+CZASY  rachunek 18:53 (sekundy).
+ODSTEPSTWA  brak.  Ujawnione: P2 jest z konstrukcji dokladne (ta sama postac wzoru z L = |kappa|), wiec sprawdza tylko
+  odwzorowanie z P1; wartosc ma P1.
+WERDYKTY
+ P1  TAK  36/36 par (n <= 6): dpr calkowite i L = l + 1/2 + m_s = j + 1/2 = |kappa|, L >= 1; 6 par (l 0, m_s -1/2) daje
+          L = 0 -- wykluczone (j = -1/2), jak w 1057.
+ P2  TAK  max |E_Sommerfeld(L) - E_Dirac(|kappa|)| = 0 przy 50 cyfrach.
+ P3  TAK  (widziane przed preregiem) wiersze bilansu i importow nie wymienialy SPHI ani 1125-1129.
+POST HOC  dpr = n - |kappa| = radialna liczba kwantowa Diraca: zegar chi na obieg liczy dokladnie n_r Diraca.
+  Skala: 2P3/2 - 2P1/2 z tej postaci przy C = 137, m = 1 (bez protonu, odrzutu, a_e): 10 955,404 MHz.
+DECYZJA  wg preregu: dopisek "proba wyprowadzenia w prototypie" do wierszy bilansu (2P3/2 - 2P1/2, Darwin S) i importow
+  (#18, #17/#21); status w silniku bez zmian (import 17 / 21), w prototypie warunkowy (SPHI wobec CHISP 0 otwarte, 1133).

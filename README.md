@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd się bierze reguła Diraca w prototypie — uporządkowanie (audyt 1135)
+
+Część struktury subtelnej wodoru bierzemy w pełnym modelu z gotowego wzoru (reguła k = L + σ). W prototypie ta sama reguła
+wynika z ruchu: spin elektronu dokłada do zegara fali drugiego pola pół obrotu w jedną albo drugą stronę, a zegar musi się
+domykać na każdym obiegu. Sprawdziliśmy rachunkiem dla wszystkich stanów do n = 6, że to domykanie wybiera dokładnie te
+orbity, które odpowiadają poziomom Diraca, a zegar na obieg liczy radialną liczbę kwantową Diraca. Tabele modelu tego nie
+odnotowywały, więc je uzupełniliśmy. W pełnym modelu nic się nie zmienia, a w prototypie wynik jest warunkowy, bo działa też
+wariant bez spinu w tym zegarze i nie mamy zasady, która wybiera jeden z nich.
+
 #### Prowadzenie zostaje w prototypie; seria zamknięta (audyt 1134)
 
 Na koniec sprawdziliśmy, czy prowadzenie fazą pola warto przenieść do pełnego modelu. Odpowiedź brzmi: nie. W prototypie

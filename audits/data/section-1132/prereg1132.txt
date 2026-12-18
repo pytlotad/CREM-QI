@@ -1,0 +1,23 @@
+PREREG 1132 -- 2026-12-18 17:18:55 CET
+WARIANT (a): PROWADZENIE NA ORBITACH LANGERA Z ZEGAREM CHI BEZ CZLONU SPINU (wodor; F = 0 i F = 1 osobno; poziomy jako srednia kanalow; Ps nie dotyczy).
+OFFLINE: local1132.cpp = local1107 + przelacznik CHISP (domyslnie 1 = bez zmian; CHISP 0 usuwa czlon MS2 (dtheta/dt - Omega_2) tylko z zegara chi,
+faza psi bez zmian); SILNIK NIETKNIETY.  Polecenie autora: "Zgodnie z rekomendacja" (wariant (a) z 1131, test w prototypie).
+BIEGI (runs/jobs1132.py; z zadania N 1124: W 0,4, KAPPA = KAPR = -2,499e-5 Ha, SRET 0, H 0,0025, do t 5e4; start nominalny):
+  CHISP 0: L1S 1S L 1/2 (e 0,866), L2S 2S L 1/2 (e 0,968), L2PM 2P L 3/2 MS2 -1/2, L2PP 2P L 3/2 MS2 +1/2 (e 0,661).  Kontrola K2PM: L2PM z CHISP 1.
+  (Kontrola 1S Langera z CHISP 1 juz istnieje: 1124 S1 -- dryf, zly znak chi.)  runs/test1132.sh: regula r.
+RACHUNEK (z 1125)  zegar chi na obieg: CHISP 1 n - L - 1/2 + MS2, CHISP 0 n - L - 1/2 = n_r: L1S 0, L2S 1, L2P 0 (calkowite); K2PM 2 - 1,5 - 0,5 - 0,5 = -1/2.
+  Progi przy U0 2,499e-5: psi 1S L 1/2 1,141e-5 (2,19 x); chi 1S N_def / Cap_syn(1S, 0,4) = 4,67e-6 / 0,373 = 1,25e-5 (2 x; synteza 1123 / 1124 zakladala
+  spojnosc, ktora tu ma byc spelniona); 2S 3,3e-6; 2P L 3/2 N_def 1,7e-8.
+JUZ PRZED PREREGIEM (ujawnione)  Zaden bieg CHISP 0.  Generator zadan wypisany (podstawienia sprawdzone), test r jeszcze nie uruchomiony.
+REGULY (ana1132.py; trzymanie |x(40 - 50) - x(20 - 30)| <= 3e-4; dpr mod 1 sprowadzone do (-1/2, 1/2], srednia t > 1e4)
+ H1132r  (techniczna) local1132 bez CHISP = local1107 bajt w bajt (krotki bieg).   Przewidywanie: TAK.
+ H1132h  (GLOWNA, SLEPA) 8 biegow CHISP 0: bez STOP, L trzyma, |dpr mod 1| <= 0,05, F = 0 i F = 1.   Przewidywanie: TAK (srednia; 1S najtrudniejszy).
+ H1132k  kontrola K2PM (CHISP 1): |dpr mod 1| w 0,45 - 0,5.   Przewidywanie: TAK.
+ RAPORT  dpr, x, opoznienie chi, momenty; poziom 2P Langera wobec Sommerfelda(L 3/2) + PR + odrzut (sam raport -- silnik bierze poziom przy k z importu 21).
+DECYZJA
+- r, h, k TAK: prowadzenie dziala na orbitach Langera z zegarem bez spinu -- zgodne z geometria silnika (K1 - K7 z 1131 nietkniete); nastepny krok:
+  linia 2P i stany n = 3 w wariancie (a), potem plan przeniesienia prowadzenia do silnika (decyzja autora).  Wynik (b) zostaje jako warunkowe
+  wyprowadzenie importow 17 / 21.
+- h NIE przy k TAK: zegar spojny nie wystarcza -- wariant (a) upada; zostaja (b) albo (c).
+- Wpis 1116 bez zmian.
+LIMITS  Biegi 5e4, start nominalny; jedno ustawienie prowadzenia.

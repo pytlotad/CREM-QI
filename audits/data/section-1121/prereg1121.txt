@@ -1,0 +1,23 @@
+PREREG 1121 -- 2026-12-18 13:55:09 CET
+MAPA MOMENTU SILY CHI WZDLUZ ORBITY (2P1/2, Z1 + Z2, SRET 0; W 0,25 i 0,5; wodor F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE; local1121.cpp = local1107.cpp + wydruk mapy MAPB / MAPT0; SILNIK NIETKNIETY).  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z raportu 1120).
+PROGRAM  local1121: dla t >= MAPT0 momenty (r x F)_z chi i psi (srednie RK) i czas zbierane w MAPB przedzialach kata r w ukladzie osi elipsy (perycentrum 0);
+  na koncu linie "# 1121 MAP".  Kontrola: MAPB 0 -> wynik identyczny bajt w bajt z local1107 (TEND 2 000, job W0250_F0 z 1120); MAPB 72 -> identyczny poza liniami MAP.
+JUZ PRZED PREREGIEM (ujawnione)
+- 1106: bez skokow Maslowa moment chi to 0,100 - 0,107 momentu ze skokami.  1120: Cap ~ W^1,6 - 1,9.
+- Rachunek z 1120 zakladal strefe perycentrum.  PROBA SUCHA (t 500 - 3 000, przed ustaleniem blokady; MAPB 72, potem 720) pokazala odwrotnie:
+  moment chi prawie w calosci w apocentrum +-45 st. (udzial 1,005 / 1,006), perycentrum ok. 0; szerokosc strefy 80 % wokol apocentrum 4,0 st. (W 0,25)
+  i 6,5 st. (W 0,5).  Dlatego regule glowna ustawiono na apocentrum, a mape zageszczono do 720 przedzialow (0,5 st.; W / r_apo = 1,9 st. przy W 0,25).
+  Suma mapy / suma kolumn Nch w probie suchej 1,13 / 1,11 (krotkie okno, moment rosnie, czesciowe cykle na brzegach).
+- Slepe pozostaje: czy obraz trzyma sie w blokadzie (t 1e4 - 3e4) i jak skaluje sie szerokosc strefy w blokadzie.
+BIEGI  4 (runs/jobs1121.py): joby W0250 i W0500 z 1120 (U0_chi 8,66e-6 / 4,33e-6 Ha), MAPB 720, MAPT0 1e4, TEND 3e4, F = 0 i F = 1.
+REGULY (ana1121.py)
+ H1121h  4/4 bez STOP i wiersze cykli identyczne z biegami 1120 (te same joby).
+ H1121c  suma mapy = suma kolumn Nch (cykle po 1e4) do 2 %.   Przewidywanie: TAK (stan ustalony).
+ H1121a  (GLOWNA) apocentrum +-45 st. niesie >= 60 % momentu chi, W 0,25 i 0,5.   Przewidywanie: TAK.
+ H1121w  szerokosc strefy 80 % wokol apocentrum rosnie z W: th80(0,5) / th80(0,25) >= 1,3.   Przewidywanie: TAK (pewnosc srednia).
+ RAPORT  udzialy w sektorach 30 st. (chi i psi), czas w sektorach.
+DECYZJA
+- a TAK: moment chi pochodzi ze strefy apocentrum (skok Maslowa przy p_r = 0, galezie toru styczne); model Cap(W) budowac na geometrii apocentrum.
+- a NIE: obraz z proby suchej byl przejsciowy; model budowac na mapie w blokadzie.
+LIMITS  Jeden stan (2P1/2), dwa W, krotkie okno (2e4).

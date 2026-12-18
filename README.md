@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Orbitę obraca jeden punkt: apocentrum (audyt 1121)
+
+Dopisaliśmy do programu mapę, która pokazuje, w którym miejscu orbity działa druga część pola, ta obracająca orbitę.
+Spodziewaliśmy się perycentrum, czyli punktu najbliżej jądra. Wyszło inaczej: cały moment powstaje w wąskiej strefie wokół
+apocentrum, najdalszego punktu orbity. Strefa zajmuje kilka stopni i rośnie prawie proporcjonalnie do szerokości śladu W.
+
+W apocentrum elektron na chwilę przestaje się oddalać i zaczyna wracać. Dwie gałęzie orbity, odlotowa i powrotna, są tam
+do siebie styczne, a faza pola robi skok. Pole zapisane wokół tego miejsca miesza obie gałęzie, i stąd bierze się siła.
+To wyjaśnia, dlaczego siła rośnie mniej więcej jak kwadrat W: szersza jest strefa i mocniejsza siła w niej.
+
 #### Szersze pole obraca mocniej, niż myśleliśmy (audyt 1120)
 
 Druga część pola, ta, która obraca orbitę, działa tym mocniej, im szerszy jest ślad zostawiany przez elektron (szerokość W).

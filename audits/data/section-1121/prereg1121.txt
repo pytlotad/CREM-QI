@@ -21,3 +21,16 @@ DECYZJA
 - a TAK: moment chi pochodzi ze strefy apocentrum (skok Maslowa przy p_r = 0, galezie toru styczne); model Cap(W) budowac na geometrii apocentrum.
 - a NIE: obraz z proby suchej byl przejsciowy; model budowac na mapie w blokadzie.
 LIMITS  Jeden stan (2P1/2), dwa W, krotkie okno (2e4).
+UZUPELNIENIE 1 -- 2026-12-18 14:05:20 CET (po biegach i analizie; out/ana1121.txt)
+CZASY  start 13:55:39, koniec 14:04:57; *.err puste; archiwum runs/runs1121.tar.xz.
+ODSTEPSTWA  brak.
+WERDYKTY  (F = 0 / F = 1 identyczne)
+ H1121h  TAK  4/4; wiersze cykli identyczne z 1120.
+ H1121c  TAK  suma mapy / suma Nch 1,0050 (W 0,25), 1,0085 (W 0,5).
+ H1121a  TAK  (glowna) apocentrum +-45 st.: 1,007 / 1,010 momentu chi; perycentrum +-45 st. -0,004 / -0,002.
+ H1121w  TAK  th80 wokol apocentrum 4,0 st. -> 7,0 st. (stosunek 1,75).
+RAPORT  chi w sektorach 30 st. od perycentrum: ok. 0 w pieciu, +1,004 / +1,005 w ostatnim (150 - 180 st.).  psi rozklada sie jak czas (0,778 wobec 0,776).
+POST HOC  r_apo = 7,464; W / r_apo = 1,92 / 3,84 st.; th80 = 2,08 / 1,82 x W / r_apo -- szerokosc strefy rosnie prawie jak W (W^0,81).
+  Przy Cap ~ W^1,6 - 1,9 (1120) sila w strefie rosnie tez ok. jak W: Cap ~ (szerokosc ~ W) x (poprzeczny gradient fazy ~ W).
+DECYZJA  Moment chi pochodzi w calosci ze strefy apocentrum (skok Maslowa przy p_r = 0, galezie toru styczne), o szerokosci ok. 2 W / r_apo.
+  Model Cap(W) budowac na geometrii apocentrum: dwie styczne galezie z faza rozna o skok -pi/2, rozmyte jadrem W.  Wpis 1116 bez zmian.

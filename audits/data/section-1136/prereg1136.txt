@@ -1,0 +1,29 @@
+PREREG 1136 -- 2026-12-18 19:01:28 CET
+Zasada wyboru miedzy SPHI (faza spinora elektronu w zegarze chi) a CHISP 0 (bez niej).  Przeglad: kod, archiwa 1125 / 1132, 1064.
+Polecenie autora: "Zrobmy to: Zasada wyboru miedzy SPHI a CHISP 0".  Bez biegow, kod bez zmian.
+
+UJAWNIONE PRZED PREREGIEM
+ - Kod local1132.cpp (linie 362-364, 507): przy SPHI 1 zegar psi traci ciagly czlon elektronu (zostaje -MS1 om1 protonu), a faza
+   spinora elektronu dsph = MS2 (theta' - Omega2) idzie do chi tylko przy CHISP 1.  Biegi 1132 (naglowki w runs1132.tar.xz:
+   "# 1065 SPHI 1", "# 1132 CHISP 0") mialy wiec faze spinu elektronu w ZADNYM zegarze.  Komentarz w naglowku local1132.cpp
+   ("SPHI 1 keeps it in the psi phase") i opis 1132 w Model.md ("faza psi bez zmian") sugeruja inaczej -- to blad opisu z 1132.
+ - Wynik 1132: 2P Langera ten sam poziom dla obu kierunkow spinu (-0,15 MHz) -- zgodne z brakiem fazy spinu.
+ - 1064: Keppeler (PRL 89, 210405 (2002)): oint p dx = 2 pi hbar (n_j + mu_j/4 + m_s alpha_j / 2 pi), dla Keplera alpha_r = alpha_L = 2 pi
+   (bez wyprowadzenia w PRL; mozliwa niespojnosc czynnika 2 w wersji HTML, nierozstrzygnieta); model: spin elektronu obraca sie
+   wzgledem promienia o 2 pi na okres (rho_e 1,002), proton nie (rho_p 0,003).
+ - 1125: czlon spinu w chi na obieg zmierzony -0,50000 / +0,50000.
+
+KRYTERIA
+ Z1  Zasada I (ruch liczy kazda faze, ktora wytwarza): w ktorym zegarze jest faza spinu elektronu w wariantach
+     (SPHI 1, CHISP 1), (SPHI 1, CHISP 0), (SPHI 0).  Przewidywanie: CHISP 0 przy SPHI 1 -- w zadnym; wariant lamie zasade I.  TAK = lamie.
+ Z2  Keppeler z wlasna dynamika spinu modelu: faza m_s alpha_r na cyklu radialnym z alpha_r / 2 pi = czlon spinu w chi na obieg / m_s
+     (archiwum 1125, oba kierunki).  TAK, jesli |alpha_r/2pi - 1| < 1e-3 -- wtedy faza nalezy do zegara radialnego (SPHI), a CHISP 0
+     odpowiada alpha_r = 0, sprzecznemu z wlasnym BMT modelu.  Przewidywanie: TAK.
+ Z3  (raport) Czy istnieje wariant na orbitach Langera spelniajacy Z1: SPHI 0 (ciagly czlon elektronu w psi, schemat 957 / 1058);
+     czy byl prowadzony polem (archiwa).  Bez werdyktu.
+DECYZJA (z gory)
+ Z1 i Z2 TAK -> zasada wybiera SPHI: CHISP 0 w postaci 1132 to utrata fazy, nie rownowazny wariant; wpis 1133 w obecnym brzmieniu
+   do decyzji autora (wycofac / przeformulowac jako "orbity Langera bez fazy spinu elektronu"); opis 1132 poprawiony.
+   Nadal postulat: wybor ramy (1064) i alpha_r z PRL bez wyprowadzenia.
+ Z1 TAK, Z2 NIE -> CHISP 0 odrzucone przez Z1, SPHI nieuzasadnione; otwarte.
+ Z1 NIE -> wybor otwarty, raport.

@@ -1,0 +1,19 @@
+PREREG 1142 -- 2026-12-18 19:36:17 CET
+Poprawka mu -> mu^2 w czesci anomalnej (wzor (5) z 1098 i AE() programu analizy) i powtorzenie proby g = 1 przy nowej prognozie zapisanej z gory.
+Polecenie autora: "Zrobmy to" -- kandydaci 1 i 2 z 1098 (ten audyt: kandydat 1; kandydat 2, stany S przy g < 2, osobno w 1143).
+
+POPRAWKA (z post hoc 1098, posthoc1098.py): Thomas-BMT przy skonczonej masie protonu daje czesc anomalna ~ mu^2 (957, c2), wiec
+  (5)  E_a = 2a mu [E_S(L) - E_S(L - s)] / ... = a s mu^2 / (n^3 C^2 L (L - s));  w programie AE2 = mu x AE (ana1142.py, pred1142.py).
+  Przeslanka P2 (g = 1 -> poziom = bez spinu) jest dokladna tylko dla nieskonczonej masy protonu; przy mu < 1 zostaje roznica odrzutu.
+UJAWNIONE: prognoza ustalona po obejrzeniu biegow 1098 (k 0,5: -4,146 / -4,153 i +2,121 / +2,123 MHz); te liczby nie sa testem.  Nowe biegi:
+  k 1,0 (inne sprzezenie pol), reszta ustawien jak 1098; odniesienie g = 2,0023 z archiwum 1096 (G5 k10).
+BIEGI  5: g1a2 2P1/2 (A) i 2P3/2 (D), F0 / F1, G2 = 1, AEPSI 2; Z bez spinu L 3/2; local1096 bez zmian (runs/jobs1142.py, runs/all.sh).  Ok. 50 min.
+PROGNOZA (pred1142.txt): poziom g = 1 minus bez spinu: 2P1/2 -4,273 MHz, 2P3/2 +2,048 MHz (z mu, jak w 1098: -0,302 / +0,062).
+REGULY (F0 i F1 osobno)
+ H1142c  biegi ustalone, |L - L0| <= 3e-3 (jak 1098).  Przewidywanie: TAK.
+ H1142p  (GLOWNA) |bieg - prognoza z mu^2| <= 0,5 MHz dla 2P1/2 i 2P3/2, F0 i F1.  Przewidywanie: TAK.
+ H1142f  (raport, prog 1098) |bieg| <= 2 MHz.  Przewidywanie: NIE (roznica odrzutu 4,3 / 2,0 MHz).
+DECYZJA (z gory)
+ H1142p TAK -> wzor (5) z mu^2 przyjety; P2 zapisana jako dokladna w granicy nieskonczonej masy protonu; liczby linii z a_e: -0,014 MHz (2P),
+   -0,001 MHz (3D) wzgledem 1095 - 1097 -- dopisane, bez zmiany werdyktow tamtych audytow.
+ H1142p NIE -> odrzut nie tlumaczy reszty; opisac.

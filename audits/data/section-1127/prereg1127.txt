@@ -18,3 +18,18 @@ DECYZJA
 - p NIE: prototyp nie odtwarza nadsubtelnej nawet w 2P -- porownanie 2S nic nie rozstrzyga; naprawic odczyt / czlon spinu protonu.
 - Wpis 1116 bez zmian.
 LIMITS  Biegi 5e4 (szum D ok. 0,1 MHz); wynik prototypu bez QED (poprawki do nadsubtelnej rzedu alpha / pi pominiete).
+UZUPELNIENIE 1 -- 2026-12-18 16:19:24 CET (po analizie; out/ana1127.txt)
+CZASY  analiza 16:19 na rozpakowanych runs1111 / runs1124 / runs1126.
+ODSTEPSTWA  naglowek preregu najpierw wpisany z glowy (16:20:52) zamiast z wywolania date (16:18:49); poprawiony osobnym commitem przed analiza
+  (drugi raz w tej sesji, po 1125).
+WERDYKTY
+ H1127p  NIE  (glowna) HFS(2P1/2) w prototypie -66,545 MHz (1111) i -66,544 MHz (1124) = -0,2752 ueV = 450,5 cm wobec 59,22(14) MHz: zly znak, -212 %.
+ H1127s  NIE  (glowna) HFS(2S, wariant b) +66,543 MHz = +0,2752 ueV wobec 177,557 MHz (-62,5 %).
+RAPORT  HFS(2S) - HFS(2P1/2) = +133,09 MHz (pomiary 118,34 MHz).
+POST HOC  We wszystkich biegach D = stala + 133,09 MHz x MS1 (spin protonu wzdluz orbity), niezaleznie od MS2 i od prowadzenia (1111 i 1124
+  identyczne do 1e-3 MHz): roznica kanalow F to w prototypie tylko czlon spinu protonu wzgledem orbity, nie sprzezenie spin elektronu - spin protonu.
+  Prototyp nie ma wiec nadsubtelnej, a 'F = 0 / F = 1' w biegach to dwa kierunki spinu protonu.  Stad +-66,5 MHz w 1126 (2S ma oba spiny odwrocone
+  wzgledem 2P1/2) -- nie jest to koszt wariantu (b); po usrednieniu po MS1 2S - 2P1/2 = -0,05 MHz (degeneracja Diraca).
+DECYZJA  Wg preregu (p NIE): prototyp nie odtwarza nadsubtelnej nawet w 2P, wiec porownanie 2S nic nie rozstrzyga.  Nadsubtelnej w prototypie nie
+  naprawiac (silnik ma ja z importu); poziomy porownywac po usrednieniu po MS1 (srodek).  Nastepny krok: odczyt poziomu n = 1 i 1S - 2S (srodek)
+  w wariancie (b) wobec Partheya.  Wpis 1116 bez zmian (linia 2P liczona jako srednia kanalow -- czlon MS1 sie znosi).

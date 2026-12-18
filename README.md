@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Prototyp nie zna struktury nadsubtelnej (audyt 1127)
+
+Sprawdziliśmy, czy rozjazd 66,5 MHz z audytu 1126 to błąd nowego wariantu, czy prawdziwa struktura nadsubtelna stanu 2S. Porównaliśmy
+rozszczepienie między dwoma stanami spinu protonu z pomiarami: dla 2P₁/₂ zmierzono 59,22 MHz, dla 2S 177,557 MHz. Prototyp daje −66,5 MHz
+dla 2P₁/₂ (zły znak) i +66,5 MHz dla 2S. Oba porównania wyszły NIE.
+
+Przyczyna okazała się prosta. W prototypie różnica między dwoma stanami spinu protonu zależy tylko od tego, czy spin protonu jest zgodny z ruchem
+orbity. Nie zależy od spinu elektronu. Prototyp w ogóle nie zawiera więc oddziaływania spinu elektronu ze spinem protonu, czyli struktury
+nadsubtelnej. Pełny silnik ma ją jako import. Rozjazd z audytu 1126 nie jest zatem kosztem nowego wariantu. Po uśrednieniu po spinie protonu
+2S i 2P₁/₂ mają ten sam poziom (różnica 0,05 MHz). Dalej porównujemy więc w prototypie tylko średnie.
+
 #### Stan podstawowy jako orbita kołowa: prowadzenie działa (audyt 1126)
 
 Sprawdziliśmy w ciemno wariant, w którym stany S dostają orbitę z całkowitym L, tak jak 2P. Stan podstawowy jest wtedy orbitą kołową.

@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Prowadzenie działa na dotychczasowych orbitach (audyt 1132)
+
+Sprawdziliśmy w ciemno drogę, która nie wymaga zmiany orbit w pełnym modelu. Zostawiliśmy orbity, których model używa od dawna,
+a z zegaru, którym elektron zapisuje fazę drugiej części pola, usunęliśmy tylko wkład spinu. Stan podstawowy, 2S i 2P utrzymały się
+przy tym samym ustawieniu prowadzenia co w audycie 1124. Zegar wraca dokładnie w to samo miejsce po każdym obiegu, tak jak przewidział
+rachunek. Siła potrzebna dla stanu podstawowego zgadza się z naszym rachunkiem z audytów 1122–1124 z dokładnością do 2 %.
+
+Wąskie gardło stanu podstawowego z audytu 1124 brało się więc z zegara, a nie z siły. Prowadzenie da się teraz pogodzić ze wszystkim,
+co pełny model liczy z kształtu orbit. Struktury subtelnej to nie wyjaśnia: poziomy przy różnych kierunkach spinu model nadal bierze
+z zewnątrz. Następny krok to plan przeniesienia prowadzenia do pełnego modelu.
+
 #### Co w pełnym modelu zależy od dotychczasowych orbit (audyt 1131)
 
 Przejrzeliśmy kod pełnego modelu i sprawdziliśmy, co by się stało, gdyby przejść na orbity z prototypu (L całkowite). Zyskalibyśmy

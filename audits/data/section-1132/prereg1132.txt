@@ -21,3 +21,20 @@ DECYZJA
 - h NIE przy k TAK: zegar spojny nie wystarcza -- wariant (a) upada; zostaja (b) albo (c).
 - Wpis 1116 bez zmian.
 LIMITS  Biegi 5e4, start nominalny; jedno ustawienie prowadzenia.
+UZUPELNIENIE 1 -- 2026-12-18 18:04:24 CET (po biegach; out/ana1132.txt)
+CZASY  test r przed biegami (IDENTYCZNE, 97 linii); biegi 17:20:29 - 18:04:11; *.err puste; archiwum runs/runs1132.tar.xz.
+ODSTEPSTWA  brak.
+WERDYKTY (F = 0 / F = 1)
+ H1132r  TAK  local1132 bez CHISP = local1107 bajt w bajt.
+ H1132h  TAK  (glowna, slepa) wszystkie 8 biegow CHISP 0 trzyma, dpr = n_r dokladnie: 1S -0,0000 (x +1,2e-4 -> +9,6e-6; sin chi 0,698; momenty psi +7,68e-6,
+         chi -6,66e-6, promien. -1,04e-6); 2S +0,9999 (x -2,4e-4 ... -5,4e-5; sin chi 0,146); 2P L 3/2 obie orientacje -0,0000 (sin chi 0,092).
+ H1132k  NIE  kontrola K2PM (CHISP 1): <dpr> -0,469 / -0,465 (pol obrotu), ale miara "dpr mod 1" usredniona daje -0,11 / -0,12 -- przy L dryfujacym
+         (x +0,02 -> -0,14, nie trzyma) dpr rozrzuca sie wokol +-1/2 i zawija; regula zle postawiona dla biegu bez blokady.
+RAPORT  Cap 1S z biegu 6,66e-6 / (2,499e-5 x 0,698) = 0,382 wobec syntezy 0,373 (+2 %).  Poziomy (srednia kanalow, wobec Sommerfelda przy L orbity +
+  PR + odrzut): 2S Langera -11,5 MHz, 2P Langera -0,15 MHz (oba spiny identycznie -- poziom przy k silnik bierze z importu 21).  Kontrola -971 MHz (dryf).
+POST HOC  Z CHISP 0 i orbita 1S Langera spelnia warunek synteza 1123 / 1124 (spojnosc): Cap zgodny do 2 %.  Kontrola potwierdza (dryf L 0,14), ze
+  z czlonem spinu orbita Langera 2P nie jest prowadzona -- mimo NIE w regule k.
+DECYZJA  Wg preregu (r, h TAK; k NIE z powodu miary): prowadzenie dziala na orbitach Langera z zegarem chi bez czlonu spinu, zgodnie z geometria silnika.
+  Linii 2P prototyp w (a) nie rozroznia (oba spiny na tej samej orbicie L 3/2, ten sam poziom) -- poziom przy k zostaje z importu 21.
+  Nastepny krok: plan przeniesienia prowadzenia do silnika (decyzja autora), ew. n = 3 w (a).  Wynik (b) zostaje jako warunkowe
+  wyprowadzenie importow 17 / 21.  Wpis 1116 bez zmian.

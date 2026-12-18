@@ -24,3 +24,16 @@ REGULY
  K4 (raport) kontrola Langera G; Ps -- bez nowego rachunku (1140: czesc calkowita fazy sie znosi).
 DECYZJA (z gory): K1 i K2 TAK -> kandydat do zastapienia importu 22 w prototypie (osobny audyt z biegami);
  inaczej -- dwie fazy spinu przy klasycznym usrednianiu nie daja nadsubtelnej P; import 22 zostaje.
+
+UZUPELNIENIE 1 -- 2026-12-18 23:33:24 CET
+CZASY: prereg 2026-12-18 23:32:28; ana1149.py i out1149.txt po commicie preregu (jedno uruchomienie).
+ODSTEPSTWA: rachunek w glowie z preregu dla kontroli Langera 2P3/2 (1,67) pomijal czynnik (j + 1/2) po stronie QM; liczba
+  ze skryptu 0,833.  Pozostale liczby w glowie zgodne (1,69 / 0,53 / 0,67).
+WERDYKTY
+ K1 NIE: 2P1/2 na orbicie Keppelera L = 1: <r^-3> = 1/8 (3 x QM 1/24), |N| = 3/2 -> 99,847 MHz, R = 1,6875.
+ K2 NIE: 2P3/2 na orbicie Keppelera L = 2 (kolowa): <r^-3> = 1/64, |N| = 3/2 -> 12,481 MHz wobec QM 23,667 MHz, R = 0,5273.
+ K3: 2P1/2 99,847 MHz = 300,25 cm = 0,41293 ueV wobec Lundeen 1975 59,22(14) MHz: +40,63 MHz (+290 sigma);
+    kanaly F = 1 +24,962 / F = 0 -74,885 MHz (silnik +14,792 / -44,377).  2P3/2: F = 2 +4,680, F = 1 -7,801 MHz; pomiaru brak.
+ K4: kontrola Langera L = 3/2: R = 0,667 (2P1/2), 0,833 (2P3/2) -- klasyczne usrednianie przy jednej orbicie nie daje
+    czynnika QM l(l+1)(j+1/2)/(j(j+1)) na zadnej z orbit; silnik ma go z regul Borna (import 22).  Ps: bez nowego rachunku (1140).
+DECYZJA: wg preregu -- dwie fazy spinu przy klasycznym usrednianiu nie daja nadsubtelnej P; import 22 zostaje.

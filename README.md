@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Druga faza spinu na torusie nie daje struktury nadsubtelnej stanów P (audyt 1149)
+
+Sprawdziliśmy pomysł autora: skoro prototyp sam dochodzi do orbit i poziomów przewidzianych przez warunek Keppelera dla
+spinu elektronu, może ten sam warunek z drugą fazą — od spinu protonu — da też strukturę nadsubtelną stanów P. Spin
+protonu obraca się w polu krążącego elektronu i jego momentu magnetycznego, a obrót na jeden obieg wyznacza rozszczepienie.
+Liczba wychodzi jednak źle: dla 2P1/2 o 69 procent za duża, dla 2P3/2 o 47 procent za mała. Na orbitach, jakie ma silnik,
+też nie trafia (o 33 i 17 procent za mało). Klasyczne uśrednienie na jednej orbicie nie odtwarza kwantowego czynnika z
+momentów pędu, który silnik bierze z reguł Borna. Nadsubtelna stanów P zostaje więc w modelu importem.
+
 #### Linia 21 cm wodoru w modelu zgodna z teorią do kilku milionowych (audyt 1148)
 
 Wpisaliśmy do silnika znane poprawki do linii nadsubtelnej wodoru, zebrane w poprzednich trzech audytach: relatywistyczną,

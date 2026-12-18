@@ -1,0 +1,26 @@
+PREREG 1149 -- 2026-12-18 23:32:28 CET
+Warunek Keppelera z dwiema fazami spinu (elektron + proton) dla wodoru: nadsubtelna stanow l >= 1 z fazy spinu protonu na
+  orbitach L = |kappa| hbar, porownana z silnikiem (import 22 na orbitach Langera) i z pomiarem.  Rachunek offline (python),
+  kod bez zmian.  Polecenie autora: rozszerzyc reguly Keppelera (warunek torusa z faza spinu) na dwa ciala z dwoma momentami,
+  porownujac prototyp z silnikiem w ramach importu 21, na podstawie wyprowadzonej postaci pol psi/chi.
+PRZED PREREGIEM (ujawnienie): 1127 -- prototyp nie ma sprzezenia spin e - spin p (D = stala + 133,09 MHz x m_s(p), tylko I.L);
+  1138 -- <r^-3> Borna przy L = |kappa| daje 2P1/2 236,7 MHz; 1139/1140 -- brak zrodla dla dwoch cial, Ps: czesc calkowita
+  fazy sie znosi.  Wyszukiwanie: brak pomiaru HFS 2P3/2 wodoru (23,65 MHz w literaturze to teoria) -- 2P3/2 tylko wobec QM/silnika.
+  Rachunek w glowie (do sprawdzenia): R(2P1/2) ok. 1,69, R(2P3/2) ok. 0,53; kontrola Langera ok. 0,67 / 1,67.
+DEFINICJE
+ Faza spinu protonu na cykl radialny alpha_p = <omega_p> T_r; warunek n_r + m_e alpha_e/2pi + m_p alpha_p/2pi daje
+  dE = m_p hbar <omega_p>; rozszczepienie m_p = +-1/2 (F = j +- 1/2) = hbar |<omega_p>|.
+ omega_p z pola przy protonie: orbitalne + dipol spinu elektronu, H = a I.[L - S + 3 rhat (S.rhat)]/r^3 (g_e = 2; a_e i odrzut
+  pominiete, rzad 1e-3), srednia po czasie na orbicie Keplera; spin elektronu prostopadly do plaszczyzny orbity (warunek
+  Keppelera: rzut m_s hbar na L, |S| = hbar/2), wiec (S.rhat) = 0 i N = L - S.
+ Orbity: K -- Keppeler L = |kappa| hbar (2P1/2: L = 1, S antyrownolegle; 2P3/2: L = 2, S rownolegle), n = 2;
+  kontrola G -- Langer L = 3/2 hbar (jak silnik) z tym samym usrednianiem klasycznym.
+ QM (= silnik, import 22): E(F = j + 1/2) - E(F = j - 1/2) = a <r^-3>_QM l(l+1)(j+1/2)/(j(j+1)), <r^-3>_2p = 1/(24 a_B^3).
+ R = klasyczne / QM.  Skala a z HFS 2P1/2 silnika 59,1687139 MHz (ana1046, V43).
+REGULY
+ K1 (GLOWNA) |R(2P1/2) - 1| <= 0,05 na orbicie Keppelera.  Przewidywanie: NIE.
+ K2 (GLOWNA) |R(2P3/2) - 1| <= 0,05 na orbicie Keppelera.  Przewidywanie: NIE.
+ K3 (raport) 2P1/2 wobec Lundeen, Jessop, Pipkin 1975 (59,22(14) MHz); kanaly F = 0 i F = 1 osobno (E_F1 = +dE/4, E_F0 = -3dE/4).
+ K4 (raport) kontrola Langera G; Ps -- bez nowego rachunku (1140: czesc calkowita fazy sie znosi).
+DECYZJA (z gory): K1 i K2 TAK -> kandydat do zastapienia importu 22 w prototypie (osobny audyt z biegami);
+ inaczej -- dwie fazy spinu przy klasycznym usrednianiu nie daja nadsubtelnej P; import 22 zostaje.

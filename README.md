@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dwie siły, dwa rachunki (audyt 1119)
+
+Pole prowadzące elektron ma dwie części. Pierwsza pcha go wzdłuż ruchu i dokłada energię. Druga działa w poprzek ruchu: energii nie
+zmienia, ale może obracać orbitę, czyli zmieniać jej moment pędu. Policzyliśmy, ile momentu pędu pierwsza część oddaje za dużo
+(dla stanu 2P to α³·3/8 na jednostkę czasu), i założyliśmy, że druga część dokładnie to zabiera.
+
+Wyszło. Przy drugiej sile dwa razy mocniejszej od progu orbita przestaje się zaokrąglać, a trzy momenty (dwóch sił i promieniowania)
+sumują się do zera z dokładnością do 1 %. Faza drugiej części ustawia się z opóźnieniem 0,503, a rachunek przewidział 0,5. Przy sile o połowę
+za słabej orbita zaokrągla się tak, jakby drugiej części nie było. Pole może więc zastąpić oba osobne zwroty z programu, energii i momentu.
+Jedna liczba w progu drugiej siły pochodzi jednak z pomiaru, a nie z rachunku, i zależy od szerokości W.
+
 #### Energia się zgadza, moment pędu nie (audyt 1118)
 
 Sprawdziliśmy, czy energia samej siły prowadzącej dolicza się do poziomu atomu. Nie dolicza się: zmiana tej siły o połowę zmienia

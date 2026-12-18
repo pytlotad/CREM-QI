@@ -1,0 +1,19 @@
+PREREG 1120 -- 2026-12-18 13:23:47 CET
+Cap(W): MOMENT SILY CHI NA JEDNOSTKE U0_chi PRZY TRZECH SZEROKOSCIACH JADRA (wodor 2P1/2, Z1 + Z2, SRET 0; F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE, local1107.cpp bez zmian; SILNIK NIETKNIETY).  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z raportu 1119).
+RACHUNEK  derivation1120.txt: Cap ~ W (impuls momentu ze strefy skoku Maslowa dlugosci W).
+JUZ PRZED PREREGIEM (ujawnione)  Cap(0,25) = 0,0337 / 0,0312 / 0,0286 z 1119.  Proba sucha (TEND 2 000; prawdziwa dynamika pierwszych 2 000 j.a.):
+  x ok. -6e-5 we wszystkich W, sin thch ok. 0,02 (za wczesnie na Cap); wartosci Cap z proby suchej bez znaczenia.
+BIEGI  6 (runs/jobs1120.py): C200 z 1119 (2P1/2, SRET 0, psi 2,25 U*), W = 0,125 / 0,25 / 0,5 (DX 0,05 bez zmian), U0_chi = 2 N_def / Cap_pred(W)
+  (1,73e-5 / 8,66e-6 / 4,33e-6 Ha), F = 0 i F = 1, do t 50 000.  Przy Cap ~ W sin D_chi = 0,5 we wszystkich.
+REGULY (ana1120.py; Cap = |<Nch/T>| / (U0_chi |<sin thch>|), t > 1e4)
+ H1120h  6/6 bez STOP.
+ H1120l  (GLOWNA) L trzyma przy kazdym W: |x(40 - 50 tys.)| <= 5e-4 i |x(40 - 50) - x(20 - 30)| <= 3e-4.   Przewidywanie: TAK.
+ H1120p  (GLOWNA) wykladnik Cap ~ W^p z trzech W: 0,6 <= p <= 1,4.   Przewidywanie: TAK (pewnosc srednia).
+ H1120s  |<sin thch>| w 0,3 - 0,7 przy kazdym W (Cap w granicach ok. +-40 % od przewidywania).   Przewidywanie: TAK.
+ RAPORT  Cap(W), momenty, <cps> (spojnosc psi) przy kazdym W.
+DECYZJA
+- l, p TAK: Cap = k W, warunek na iloczyn U0_chi W; nastepnie 1S (najostrzejszy) i proba wyprowadzenia k.
+- p NIE: Cap nie skaluje sie jak W -- zmierzony wykladnik zastepuje rachunek; model strefy skoku do poprawy.
+- l NIE przy jakims W: chi nie trzyma L przy tym W (np. W 0,125 za blisko DX 0,05) -- podac zakres W.
+LIMITS  Jeden stan, DX 0,05 (W 0,125 to 2,5 kroku siatki), krotkie biegi; Cap z jednego U0_chi na W.

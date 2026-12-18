@@ -1,0 +1,7 @@
+AUDIT 1120 -- PRZEWIDYWANIE Cap(W) (MOMENT SILY CHI NA JEDNOSTKE U0_chi PRZY sin D_chi = 1)
+- Moment chi daja w ok. 90 % skoki Maslowa (-pi/2) w punktach zwrotnych (1106: bez skokow 0,100 - 0,107 momentu).
+- W strefie dlugosci ok. W wokol skoku pole ma faze pomieszana z obu stron skoku; poprzeczny gradient fazy w tej strefie bierze sie z krzywizny toru
+  (kappa) i jest rzedu (pi/2) kappa -- nie zalezy od W.  Sila U0 |grad arg chi|_perp jest wiec niezalezna od W, a czas przejscia przez strefe ~ W / v.
+- Impuls momentu na skok ~ U0 kappa (pi/2) r W / v  ->  Cap ~ W (wykladnik 1).  Gladka czesc (ok. 10 %) -- zaleznosc nieznana.
+- Przewidywanie: Cap(0,125) = 0,0169, Cap(0,25) = 0,0337 (1119), Cap(0,5) = 0,0674.
+SKUTEK  Prog U*_chi = alpha^3 e^2 / (n L^4) / Cap(W); przy Cap = k W: U0_chi W >= alpha^3 e^2 / (n L^4 k) -- warunek na iloczyn U0_chi W (dla 1S najostrzejszy).

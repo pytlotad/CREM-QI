@@ -1,0 +1,20 @@
+PREREG 1127 -- 2026-12-18 16:20:52 CET
+NADSUBTELNA (F = 1 - F = 0) 2P1/2 I 2S W WARIANCIE (b) WOBEC POMIAROW (wodor; Ps nie dotyczy).  Sama analiza zarchiwizowanych biegow 1111 / 1124 / 1126,
+bez nowych biegow; SILNIK NIETKNIETY.  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z 1126).
+POMIARY (cytowane, znalezione wyszukiwaniem przed preregiem):
+  2P1/2: 59,22(14) MHz -- Lundeen, Jessop, Pipkin, Phys. Rev. Lett. 34, 377 (1975).
+  2S1/2: 177 556 834,3(6,7) Hz -- Kolachevsky i in., Phys. Rev. Lett. 102, 213002 (2009); takze 177 556 838,87(85) Hz, Phys. Rev. Lett. 130, 203001 (2023).
+METODA (ana1127.py)  HFS = D(F = 1) - D(F = 0), odczyt D z 1112, okno 2e4 - 5e4.  2P1/2: bieg N 1111 (W 0,25, U0 2e-7, SRET 1) i N 1124 (W 0,4,
+  U0 2,5e-5, SRET 0); 2S: bieg S2P 1126 (L 1, MS2 +1/2).  F = 0: spiny przeciwne, F = 1: zgodne (jak w zadaniach).
+JUZ PRZED PREREGIEM (ujawnione)  Z 1126: D(S2P) - D(N) = -66,595 (F0) / +66,492 (F1) MHz, wiec HFS(2S) - HFS(2P1/2) = +133,09 MHz jest juz znane
+  (z pomiarow 118,34 MHz, +12,5 %).  Nowa jest tylko wartosc bezwzgledna HFS(2P1/2) w prototypie -- jej nie odczytywalem.
+REGULY
+ H1127p  (GLOWNA) HFS(2P1/2) w obu biegach w +-10 % od 59,22 MHz.   Przewidywanie: TAK (niska).
+ H1127s  (GLOWNA) HFS(2S, wariant b) w +-5 % od 177,557 MHz.   Przewidywanie: NIE (przy p TAK wychodzi ok. 192 MHz, +8 %).
+ RAPORT  HFS w MHz / cm / ueV i odchylki.
+DECYZJA
+- p TAK, s TAK: wariant (b) daje nadsubtelna 2S i 2P1/2 zgodne z pomiarami; nastepny krok: odczyt poziomu n = 1 (1S - 2S, nadsubtelna 1S).
+- p TAK, s NIE: 2S jako L 1 ma zla nadsubtelna (orbita L 1 zamiast Langera) -- koszt wariantu (b) zmierzony; zestawic z (a).
+- p NIE: prototyp nie odtwarza nadsubtelnej nawet w 2P -- porownanie 2S nic nie rozstrzyga; naprawic odczyt / czlon spinu protonu.
+- Wpis 1116 bez zmian.
+LIMITS  Biegi 5e4 (szum D ok. 0,1 MHz); wynik prototypu bez QED (poprawki do nadsubtelnej rzedu alpha / pi pominiete).

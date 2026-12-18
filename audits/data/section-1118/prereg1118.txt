@@ -18,3 +18,18 @@ DECYZJA
 - v NIE: V przesuwa poziom; Z1 wymaga U0 >= ok. 7e-3 Ha dla linii 2P i W <= ok. 0,02.
 - r NIE przy v TAK: Z1 przesuwa poziom przez znieksztalcenie orbity -- zmierzyc zaleznosc od U0 (nastepny audyt).
 LIMITS  Jeden stan, jedno W, krotkie okno (3e4); N i A225 roznia sie tez U0.
+UZUPELNIENIE 1 -- 2026-12-18 12:55:01 CET (po analizie; out/ana1118.txt, out/post1118.txt)
+CZASY  analiza 12:54 - 12:55; bez biegow.
+ODSTEPSTWA  brak.
+WERDYKTY  (F = 0 / F = 1)
+ H1118v  NIE  D(A225) - D(N) = +104,36 / +105,00 MHz (prog 27,5; z V byloby -274,5).  Znak przeciwny niz z V, a w oknie dryf ok. +33 MHz na 1e4.
+ H1118s  TAK  D(A125) - D(A225) = -4,63 / -4,64 MHz (z V -311,0): poziom nie idzie za V.
+ H1118r  NIE  (jak przewidziano).
+POST HOC (post1118.py)  Przesuniecie to dryf L: x = L - Lcm - 1 rosnie w A225 i A125 do +6,3e-3 / +6,1e-3 przy t 5e4 (N: -1e-6), a D idzie za x
+  z nachyleniem +21 100 MHz na jednostke L (struktura subtelna 2P1/2, 1104: 21 600).  Przyczyna (rachunek po fakcie, bez dopasowania): sila psi wzdluz
+  grad S = p daje oprocz mocy moment U0 sin D L = U* L = 1,78e-7, a promieniowanie zabiera (2/3) alpha^3 L <r^-3> = 3,24e-8; netto dL/dt = +1,46e-7
+  wobec zmierzonego +1,39e-7 (A225) / +1,58e-7 (A125).  Na orbicie kolowej oba momenty sa rowne; na eliptycznej Z1 zaokragla orbite.
+  SRET 1 z SAVG oddawal i moc, i moment (N_LL), wiec Z1 zastepuje tylko polowe jego pracy.  W 1S nadwyzka momentu 4,7e-6 na j.a.
+DECYZJA  Sladu V w poziomie nie ma (s TAK; przesuniecie ma przeciwny znak i nie zalezy od U0), ale Z1 w obecnej postaci lamie bilans momentu w stanach
+  eliptycznych: blokada L (chi) przy U0 2 - 4e-7 nie utrzymuje L.  Z1 trzeba uzupelnic o domkniecie momentu (sila chi albo skladowa psi) -- nastepny krok.
+  Wpis 1116 (SRET 1) bez zmian.

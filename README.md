@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Energia się zgadza, moment pędu nie (audyt 1118)
+
+Sprawdziliśmy, czy energia samej siły prowadzącej dolicza się do poziomu atomu. Nie dolicza się: zmiana tej siły o połowę zmienia
+poziom tylko o 4,6 MHz, a gdyby się doliczała, zmiana wyniosłaby 311 MHz. Wyszło jednak coś innego. Gdy siła prowadząca pokrywa
+energię wypromieniowaną, orbita powoli się zaokrągla, a poziom przesuwa się o około 100 MHz i dalej rośnie.
+
+Przyczynę dało się policzyć. Siła prowadząca pcha elektron wzdłuż jego pędu, więc oddając energię, oddaje też moment pędu. Na orbicie
+kołowej to dokładnie tyle, ile zabiera promieniowanie. Na wydłużonej elipsie stanu 2P oddaje go mniej więcej pięć razy za dużo.
+Rachunek bez dopasowania daje tempo zaokrąglania zgodne z symulacją do 5–14 %. Wcześniej program oddawał elektronowi osobno energię i moment;
+nowe założenie zastępuje na razie tylko pierwsze.
+
 #### Skąd siła prowadząca bierze energię (audyt 1117)
 
 Krążący elektron promieniuje, czyli stale traci trochę energii. Dotąd program po prostu mu ją oddawał, osobnym przełącznikiem.

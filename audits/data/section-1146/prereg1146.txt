@@ -1,0 +1,26 @@
+PREREG 1146 -- 2026-12-18 20:31:48 CET
+Proba wyprowadzenia poprawki Breita do nadsubtelnej stanow S (1S: +79,88 ppm E_F; Eides i in. 2001 Tab. XII:
+  1/(g(2g-1)) - 1, g = sqrt(1-(Za)^2)) z klasycznej orbity relatywistycznej, zamiast importu.  Prototyp offline (python), kod silnika bez zmian.
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 2 z 1145).
+
+PRZED PREREGIEM (ujawnienie): rachunek w glowie dla orbity kolowej L = hbar (1S przy L = |kappa| hbar, n_r = 0):
+  v = alpha c, r = a0/gamma_L, regula QR z masa relatywistyczna |psi(0)|^2 = (gamma m/(2 pi hbar^2)) <dV/dr> daje gamma_L^3
+  = 1 + (3/2) a^2 + (15/8) a^4; Dirac 1 + (3/2) a^2 + (17/8) a^4.  Wiodacy wspolczynnik 1S jest wiec juz znany -- test rozstrzyga 2S.
+DEFINICJE
+ Orbita: klasyczna relatywistyczna Coulomba (Sommerfeld), E = gamma m c^2 - k/r, L = gamma m r^2 phidot, jadro nieskonczenie ciezkie.
+ Kwantowanie: radialne dzialanie oraz L ustalone ponizej; energia z dzialania liczona numerycznie.  Srednie po czasie.
+ Kandydaci (wspolczynnik wzgledem tej samej reguly nierelatywistycznej przy tych samych liczbach kwantowych):
+  A: L = |kappa| hbar, dzialanie radialne n_r h (n_r = n - |kappa|);  f = <gamma dV/dr>_t / <dV/dr>_t,nr
+  B: jak A, f = <gamma>_t <dV/dr>_t / <dV/dr>_t,nr
+  C: Langer L = (l + 1/2) hbar, dzialanie (n_r + 1/2) h;  f jak w A
+ Odniesienie: Dirac-Coulomb nS1/2 (kappa = -1), calka nadsubtelna int G F / r^2 dr z normalizacja int (G^2 + F^2) dr = 1,
+  liczona numerycznie (rownania radialne Diraca, energia dokladna), skalowana do granicy nierelatywistycznej.
+  Kontrola numeryki: 1S zgodne z wzorem Tab. XII do 1e-9 wzglednie; lim I(2S)/I(1S) = 1/8.
+REGULY (wspolczynnik c_n = (f_n - 1)/(Za)^2 przy Za -> 0, oraz f_n przy Za = alpha)
+ R1 (kontrola) numeryka Diraca jak wyzej.  Przewidywanie: TAK.
+ R2 (GLOWNA) kandydat przechodzi, jesli c_1 i c_2 zgadzaja sie z Diracem do 1 %.  Przewidywanie: A TAK dla 1S (widziane),
+    2S bez prognozy; B: 1S TAK, 2S bez prognozy; C: NIE.
+ R3 (raport) czesc Breita w D21 = E_F (f_2 - f_1) wobec D21 = 48,923 kHz z pomiarow (1145); reszta 1S po dodaniu Breita.
+DECYZJA (z gory)
+ Jest kandydat z R2 TAK -> Breit "wyprowadzony w prototypie"; przeniesienie do silnika (wspolczynnik n_QR) -- osobny audyt do decyzji autora.
+ Zaden -> Breit idzie do importu (krok a z 1145) jako czlon teorii.

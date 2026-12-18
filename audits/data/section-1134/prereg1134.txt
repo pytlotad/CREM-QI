@@ -1,0 +1,15 @@
+PREREG 1134 -- 2026-12-18 18:49:06 CET
+ZAKRES PRZENIESIENIA PROWADZENIA FAZA POLA (WPIS 1133; DLA PORZADKU TEZ 1116) DO SILNIKA.  Bez biegow, bez zmian kodu; dokument scope1134.txt.
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z 1133).
+KRYTERIUM (987, bez zmian)  Przeniesc tylko to, co: (1) zastepuje import silnika, (2) daje zgodnosc z pomiarem nie gorsza od silnika o wiecej niz rzad,
+  (3) nie zostawia otwartego wyboru, (4) ma odpowiednik w silniku.  Dla kazdej funkcji prowadzenia w prototypie: co robi, czy silnik tego potrzebuje,
+  jaki import by zastapila.
+PRZEWIDYWANIA
+ P1  Funkcja glowna 1133 (utrzymanie orbity wbrew ciaglemu promieniowaniu: psi daje moc, chi zabiera nadwyzke momentu) nie ma potrzeby w silniku,
+     bo silnik nie promieniuje w sposob ciagly (hazard wylacznie fotonowy od 328).   Przewidywanie: TAK.
+ P2  Prowadzenie nie wybiera torusa (czas powrotu 1/(2 GAM) ok. 6,6e7 >> bieg, 1114), wiec nie zastepuje importu wyboru torusa (zatrzask fali).
+     Przewidywanie: TAK.
+ P3  Wg kryterium 987 ani 1133, ani 1116 nie przechodzi do silnika (1116: zastapilby tylko import 21 dla linii 2P, ale konflikt K1 - K7 z 1131).
+     Przewidywanie: TAK.
+DECYZJA  P1 - P3 TAK: prowadzenie zostaje wynikiem prototypu (jak L8 w 988); seria prowadzenia zamknieta; wpisy 1116 / 1133 bez zmian (warunkowe,
+  poza silnikiem).  Inaczej: lista krokow przeniesienia do decyzji autora.

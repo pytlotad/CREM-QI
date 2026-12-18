@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd te pół obrotu: spin przesuwa zegar o pół obrotu (audyt 1125)
+
+Rozłożyliśmy przesunięcie zegara na obieg na części, korzystając z już zapisanych symulacji. Ruch w promieniu daje n − L obrotów.
+Dwa punkty zwrotne zabierają razem pół obrotu. Spin elektronu dodaje dokładnie plus albo minus pół obrotu, zależnie od kierunku.
+Suma zgadza się z symulacjami do jednej dziesięciotysięcznej, we wszystkich dziesięciu biegach i w obu stanach spinu.
+
+Zegar wraca więc w to samo miejsce tylko wtedy, gdy L jest liczbą całkowitą. Stany 2P to spełniają (L = 1 i L = 2). Stany S z L = ½,
+jakich dotąd używaliśmy, nie spełniają tego przy żadnym kierunku spinu. Ta sama reguła, która opisuje 2P, przypisałaby stanowi
+podstawowemu orbitę kołową z L = 1 (przy spinie zgodnym z ruchem orbity), tak jak w starym modelu Sommerfelda. Wybór, co z tym zrobić,
+należy do autora.
+
 #### Stany S nie dają się prowadzić: zegar gubi pół obrotu na obieg (audyt 1124)
 
 Sprawdziliśmy w symulacji ustawienie, które z rachunku miało utrzymać naraz stan podstawowy, 2S i 2P. Siłę i szerokość śladu wybraliśmy

@@ -26,3 +26,20 @@ DECYZJA
 - j NIE: Jr nie jest n - L -- szukac, skad pol obrotu.
 - Wpis 1116 bez zmian.
 LIMITS  Analiza jednego zestawu biegow (5e4 j.a.); 1S i 2S bez blokady (orbity dryfuja), wiec n_E i L zmienne w oknach -- sprawdzenie wiersz po wierszu.
+UZUPELNIENIE 1 -- 2026-12-18 15:47:07 CET (po analizie; out/ana1125.txt)
+CZASY  analiza 15:47 na rozpakowanym runs1124.tar.xz.
+ODSTEPSTWA  naglowek preregu najpierw wpisany z glowy (15:52:57) zamiast z wywolania date (15:46:48); poprawiony osobnym commitem przed analiza.
+WERDYKTY (F = 0 / F = 1 osobno; wszystkie 10 biegow)
+ H1125t  TAK  nT = 2 w 100 % obiegow (2P3/2 kolowa: 99,8 %).
+ H1125i  TAK  mediana |eps| 4e-6 (2P3/2) ... 9e-5 (pozostale): czlon spinu = MS2 (1 + dth/2pi) - eps; <czlon spinu> -0,50000 / +0,50000 (MS2 -1/2 / +1/2).
+ H1125j  TAK  (glowna) mediana |Jr - (n_E - L)| 3e-6 ... 2e-5, w 2S F0 3,2e-3 (bez blokady, L i n zmienne); n_E 0,99994 (1S), 1,99999 (2P1/2), 2,00000 (2P3/2).
+ H1125c  TAK  dpr mod 1 (t < 1000): 1S 0,496 / 0,495, 2S 0,484, 2P1/2 0,999 (= 0), 2P3/2 0,042 wobec 0,5 / 0,5 / 0 / 0.
+RAPORT  dpr = n - L - 1/2 + MS2 do 1e-4 we wszystkich biegach; 1S: <Jr> 0,377 = 1 - <L> (0,623), dpr = -L (orbita sie zaokragla, n_E staly).
+  Warunek spojnosci: L - MS2 = n - 1/2 - k  =>  L calkowite (MS2 = +-1/2).  1S, 2S Langera (L 1/2): pol obrotu przy obu kierunkach spinu; 1S przy L 1
+  (kolowa), 2P1/2 (L 1), 2P3/2 (L 2): spojne.  Bez czlonu spinu spojne bylyby L polowkowe -- odwrotnie.
+POST HOC  Czlon spinu MS2 dtheta/dt daje dokladnie MS2 obrotu na obieg (nie zalezy od orbity), wiec dla zegara chi spin dziala jak przesuniecie L o MS2:
+  zegar jest spojny, gdy L - MS2 jest polowkowe -- to warunek Langera nalozony na L - MS2 (dlugosc l + 1/2 = L - MS2 w 2P1/2: 1 + 1/2; w 2P3/2: 2 - 1/2).
+  Dla S (l = 0) wymaga to L - MS2 = 1/2, czyli L = 0 lub 1 -- orbita 1S z L = 1/2 tego nie spelnia.
+  Ta sama regula co w 2P (L = l + 1/2 + MS2) daje 1S: L 1 przy MS2 +1/2 (kolowa), L 0 przy MS2 -1/2 (niemozliwe); biegi 1124 mialy MS2 -1/2.
+DECYZJA  j, i TAK: warunek spojnosci zegara chi = L calkowite przy czlonie spinu; stany S z L = 1/2 sa w obecnym zegarze niespojne z koniecznosci.
+  Decyzja autora: (a) zegar chi bez czlonu spinu dla S, (b) orbita S z L calkowitym (1S kolowa L 1), (c) prowadzenie tylko dla 2P.  Wpis 1116 bez zmian.

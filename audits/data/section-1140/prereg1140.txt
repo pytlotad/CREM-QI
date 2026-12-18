@@ -1,0 +1,27 @@
+PREREG 1140 -- 2026-12-18 19:25:59 CET
+Wlasna hipoteza dla pozytonium: faza spinu kazdej czastki m_si alpha_r^(i) na cyklu radialnym, z obrotem spinu z BMT modelu (rho 1064).
+Polecenie autora: "Zrobmy to: Wlasna hipoteza dla pozytonium".  Rachunek, bez biegow, kod bez zmian.
+
+HIPOTEZA H (postawiona tu, bez zrodla -- 1139)
+  Kat obrotu spinu i wzgledem promienia na okres radialny: alpha_r^(i) = 2 pi + delta - s_i, delta = precesja peryhelium Sommerfelda
+  2 pi (L / sqrt(L^2 - alpha^2) - 1), s_i = obrot spinu i w laboratorium na okres (BMT modelu; s_i = rho_i delta).  Warunek katowy:
+  L = l + 1/2 + sum_i m_si alpha_r^(i) / 2 pi.  Wodor: proton s ~ 0 jest zrodlem (1137), elektron rho 1,002 -> L = l + 1/2 + m_s (Dirac).
+
+PRZED PREREGIEM (ujawnione)
+ - 1064 out: Ps n 2, L 3/2: delta = 7,435424e-5 rad, s_e = s_p = 5,585065e-5 rad (rho 0,751143).
+ - Model.md wiersz importu 21: Sommerfeld k = j + 1/2 tylko dla par "niebedacych czastka - antyczastka" (Ps wylaczone).
+ - Rachunek w glowie przed preregiem: czesc calkowita sie znosi; reszta daje c ~ 1,2 GHz na jednostke rzutu spinu (pierwszy rachunek
+   w glowie dal 2,4 GHz -- blad czynnika 2 w m alpha^4, poprawiony przed zapisem); stosunek do pomiaru ok. 0,2.
+ - 964 / 965: prototyp z ciaglym czlonem BMT w psi -- spin-orbita 3P2 +4 102 MHz z 9/8 (bez 9/8: 4 102 / (9/8) = 3 646 MHz).
+
+REGULY
+ P1  Czesc calkowita: sum_i m_si 2 pi dla dwoch spinow 1/2 = 0 lub +-2 pi = 0 mod 2 pi -> brak przesuniecia k = L + sigma w Ps; orbity Ps
+     zostaja przy L = l + 1/2 (Langer).  Przewidywanie: TAK (arytmetyka); zgodne z wylaczeniem Ps z importu 21.
+ P2  (GLOWNA) Reszta: dL_i = m_si (delta - s_i) / 2 pi, dE = (mu / n^3) sum_i dL_i (Ha, mu = 1/2, n = 2) -> c = dE na jednostke sum m_s.
+     Rozpietosc 2^3P_2 - 2^3P_0 z H: (a) rzuty M_S = +1 / -1 (spiny wzdluz L, 964): 2c; (b) model wektorowy |S| = 1, cos 1/2 / -1 (965): 1,5c.
+     Pomiar: nu0 - nu2 = 18 501,02 (Gurung i in. 2020) - 8 627,94 (Sheldon i in. 2023) MHz.  R = przewidywanie / pomiar.
+     TAK, jesli 0,5 <= R <= 2 w (a) lub (b).  Przewidywanie: NIE.
+ P3  (raport) c wobec spin-orbity 3P2 prototypu z ciaglym BMT w psi (3 646 MHz bez 9/8).
+DECYZJA (z gory)
+ P2 NIE -> H odrzucona jako zrodlo spin-orbity Ps; spin Ps zostaje ciagly w psi (964 / 965); regula fazy spinu tylko dla spinu zwiazanego
+   z rozeta (rho ~ 1); watek zamkniety.   P2 TAK -> kandydat do biegow prototypu (osobny audyt).

@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Etap 2P zamknięty (audyt 1116)
+
+Linia 2P odczytana wprost z ruchu atomu prowadzonego przez pole zgadza się z przewidywaniem modelu tak dokładnie, jak pozwala
+przyrząd (0,01–0,02 MHz). Autor zdecydował, że siła prowadząca, czyli tak zwana postać P, wchodzi do modelu warunkowo i tylko dla stanów 2P.
+Warunki są jawne. Dwie stałe tej siły, szerokość i natężenie, są dobrane, a nie wyprowadzone, i liczymy je jako dwie wpisane liczby.
+Atom musi wystartować blisko właściwego stanu, bo prowadzenie jest za słabe, żeby go tam przyciągnąć w czasie symulacji.
+Stanów S i 3D jeszcze tak nie liczyliśmy, a główny program symulacji się nie zmienił.
+
 #### Szum, który nie jest winny (audyt 1115)
 
 W 1114 odczyt poziomu z każdego obiegu szumiał tym mocniej, im dłużej trwała symulacja. Rozłożyliśmy ten odczyt na części:

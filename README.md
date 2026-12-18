@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd reszta przy n = 3: nie ze sposobu odczytu (audyt 1130)
+
+Sprawdziliśmy, czy niewielkie rozbieżności z audytu 1129 nie biorą się ze sposobu odczytu poziomu. Zmiana odczytu nic nie zmieniła, nawet
+o tysięczną część megaherca. Okazało się natomiast, że przy n = 3 i obecnej długości symulacji sam odczyt waha się o 0,1–0,2 MHz, bo orbita
+powoli dryfuje. Dokładne trafienie dwóch stanów w audycie 1129 mogło więc być po części szczęściem, a próg 0,2 MHz leżał na granicy
+tych wahań. Dwa stany z orbitą o L = 1 odbiegają jednak stale o ok. 0,3 MHz, więcej niż wynoszą wahania. Następnym krokiem są dłuższe
+symulacje z dostrojonym startem, bez dryfu orbity.
+
 #### Sprawdzian w ciemno przy n = 3: prawie, ale nie do końca (audyt 1129)
 
 Sprawdziliśmy wniosek z audytu 1128 w ciemno na pięciu stanach trzeciej powłoki, których wcześniej nie liczyliśmy. Przed symulacją

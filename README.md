@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dwa warianty prowadzenia zapisane osobno (audyt 1133)
+
+Wyniki ostatnich audytów zapisaliśmy w opisie modelu jako dwa osobne, warunkowe wpisy, bo nie da się ich połączyć. Pierwszy (z audytu 1116)
+daje z samej dynamiki strukturę subtelną poziomu 2P, ale wymaga innych orbit niż te, których używa pełny model. Drugi (nowy) prowadzi stan
+podstawowy, 2S i 2P na orbitach pełnego modelu, ale struktury subtelnej nie daje: tę model nadal bierze z zewnątrz. Każdy z wariantów
+potrzebuje dwóch liczb, szerokości śladu i siły prowadzenia. W drugim obie liczby wyznaczyliśmy rachunkiem, a nie z dopasowania.
+O tym, który z nich ewentualnie trafi do pełnego modelu, zdecydujemy po przeglądzie, co by to zmieniło.
+
 #### Prowadzenie działa na dotychczasowych orbitach (audyt 1132)
 
 Sprawdziliśmy w ciemno drogę, która nie wymaga zmiany orbit w pełnym modelu. Zostawiliśmy orbity, których model używa od dawna,

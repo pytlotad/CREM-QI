@@ -1,0 +1,25 @@
+AUDIT 1117 -- WYPROWADZENIE U0 (I CO WIADOMO O W) Z DOMKNIECIA BILANSU MOCY
+
+PUNKT WYJSCIA (1103, T2)  Prototyp ma sile prowadzenia F = U0 sin D grad S (D = arg psi - phi) bez czlonu zwrotnego, wiec dostarcza moc
+  U0 sin D (p.v) z zewnatrz: "konto otwarte, model nie mowi, kto te moc dostarcza".  Rownoczesnie prototyp oddaje czastce cala moc
+  wypromieniowana przez reakcje wlasna (LL 1, SRET 1, SAVG 1): to drugie, osobne konto, wpisane decyzja (powrot mocy).
+PRZESLANKA Z1  Te dwa konta sa jednym: prowadzenie dostarcza dokladnie moc wypromieniowana.  Wtedy SRET = 0 (nic nie jest oddawane
+  z zewnatrz), a stan stacjonarny to blokada, w ktorej srednio  U0 <sin D (p.v)> = <P_LL>.  Faza D nie jest juz 0, tylko staje na
+  opoznieniu, ktore niesie te moc (jak wahadlo na pochylonej tarce).
+WYNIK 1 (prog)  Blokada istnieje tylko gdy U0 >= U*(stan) = <P_LL> / <p.v>.  Kepler:  P = (2/3) alpha^3 |a|^2,
+  <r^-4>_t = (1 + e^2/2) / (a^4 (1 - e^2)^(5/2)),  <p.v> = mu / n^2,  1 - e^2 = (L/n)^2:
+    U*(n, L) = (2/3) alpha^3 (1 + e^2/2) / (n L^5)   [Ha; alpha = 1/C].
+  2P1/2 (n 2, L 1): 1,782e-7 Ha;  z diagnostyki prototypu (1111 N, Wrr na obieg / Tc * n^2 / mu): 1,7798e-7 (F = 0 i F = 1), zgodne do 0,15 %.
+  2P3/2 4,05e-9 (prototyp 4,0445e-9);  3D3/2 3,45e-9;  3D5/2 3,6e-10;  2S (L 1/2) 6,09e-6;  1S (L 1/2) 1,141e-5 Ha.
+WYNIK 2 (jedno U0 dla wszystkich stanow)  U0 >= max U* = U*(1S) = (2/3)(1 + 3/8) 32 alpha^3 = 29,3 alpha^3 Ha = 1,14e-5 Ha (31 ueV).
+  Uzywane dotad U0 = 2e-7 Ha trzyma 2P1/2 tylko dzieki SRET; bez SRET nie trzymaloby 1S ani 2S.
+WYNIK 3 (wychwyt ze startu bez opoznienia)  Usrednione po obiegu: J' = (g/k)(U0 sin D - U*), D' = omega (n - J), g = mu/n^2, k = mu/n^3.
+  To wahadlo na pochylonej tarce, bez tlumienia.  Ze startu D = 0, D' = 0 uwiezienie tylko gdy s = U*/U0 spelnia s (pi - asin s) <= 1 + sqrt(1 - s^2),
+  czyli U0 >= 1,380 U*.  Ponizej czastka sie zeslizguje i J spada jak bez prowadzenia (-3,56e-7 na j.a. w 2P1/2).
+  Przy U0 = 2,25 U*: srodek D0 = asin(0,444) = 0,461, wahania J do -1,14e-3, okres ok. 21 000 j.a.; w modelu wahadla <sin D> po t 1e4 ok. 0,42.
+CZEGO TO NIE DAJE
+- Wartosci U0: tylko dolna granice.  U0 = U*(1S) dokladnie to blokada brzegowa (D = pi/2 w 1S), a wychwyt wymaga 1,38 x wiecej.
+- W: Z1 nie zawiera W.  Znane ograniczenia sa tylko z gory (blad linii z rozmycia ~ U0 W^4, 1103).  Jesli V = U0 cos D liczy sie do energii,
+  opoznienie D zalezy od stanu i przesuwa poziomy o ok. -U*^2/(2 U0): linia 2P o ok. +9 MHz przy U0 = U*(1S); ponizej 0,015 MHz dopiero
+  przy U0 >= ok. 7e-3 Ha, a wtedy rozmycie wymaga W <= ok. 0,02.  Czy V nalezy do energii poziomu -- otwarte (1103).
+- Stany S w prototypie (L 1/2, skok Darwina) nie sprawdzane w tym audycie.

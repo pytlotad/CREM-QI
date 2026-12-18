@@ -1,0 +1,25 @@
+PREREG 1117 -- 2026-12-18 12:28:13 CET
+WYPROWADZENIE U0 (I W) Z DOMKNIECIA BILANSU MOCY: PROWADZENIE DOSTARCZA MOC WYPROMIENIOWANA, SRET = 0 (wodor 2P1/2, F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE, local1107.cpp bez zmian; SILNIK NIETKNIETY).  Polecenie autora: "Wyprowadzmy W i U0" (kandydat 2 z raportu 1116).
+RACHUNEK  derivation1117.txt (przed biegami): przeslanka Z1, prog U*(n, L) = (2/3) alpha^3 (1 + e^2/2) / (n L^5), jedno U0 >= U*(1S) = 1,14e-5 Ha,
+  wahadlo na pochylonej tarce (uwiezienie ze startu D = 0 tylko przy U0 >= 1,380 U*).  W: Z1 go nie zawiera (tylko granice z gory).
+JUZ PRZED PREREGIEM (ujawnione)
+- U* 2P1/2 z diagnostyki 1111 N (Wrr / Tc * n^2 / mu): 1,7798e-7 Ha (F = 0 i F = 1); wzor 1,7825e-7.  2P3/2 4,0445e-9.
+- Zbieznosc liczb: okno U0 2 - 3e-7 z 1103 lezy przy U*(2P1/2), a U0 wychwytu 1e-5 z 1104 przy U*(1S); oba wybrane wczesniej z innych kryteriow.
+- Proba sucha (TEND 3 000, prawdziwa dynamika pierwszych 3 000 j.a.): we wszystkich trzech U0 J spada o ok. -7e-4 (zgodnie z wahadlem: na poczatku D = 0
+  i prowadzenie nic nie daje), moc prowadzenia 4 - 11 % promieniowania.  O dalszym przebiegu nic nie mowi.
+BIEGI  6 (runs/jobs1117.py): joby N z 1111 (2P1/2, start poprawiony, H 0,0025, W 0,25, GAM 1/(2 tau), BETA 0), ale SRET 0 (bez oddawania mocy),
+  U0 = 0,8 / 1,25 / 2,25 U* (B080, A125, A225), F = 0 i F = 1, do t 50 000.  Ok. 45 min.
+PRZEWIDYWANIA Z WAHADLA (bez dopasowania)  J_end - Jref: B080 -0,016, A125 -0,013 (zeslizg), A225 min -1,1e-3 i bez trendu; <sin D> (t > 1e4) A225 ok. 0,42.
+REGULY (ana1117.py; J = J_tot + Lcm p; Jref = cykle 2 - 21; J_end = ostatnie 10 % cykli)
+ H1117h  6/6 bez STOP.
+ H1117b  (GLOWNA) ponizej progu (0,8 U*): J_end - Jref < -5e-3, F = 0 i F = 1.   Przewidywanie: TAK.
+ H1117c  miedzy progiem a progiem wychwytu (1,25 U*): zeslizg, J_end - Jref < -5e-3.   Przewidywanie: TAK (wahadlo; pewnosc srednia).
+ H1117a  (GLOWNA) 2,25 U*: blokada trzyma: J_end - Jref > -3e-3 i min > -3e-3.   Przewidywanie: TAK.
+ H1117w  2,25 U*: moc prowadzenia / moc promieniowania (t > 1e4) w 0,85 - 1,15.   Przewidywanie: TAK.
+ H1117d  2,25 U*: | |<sin thps>| - U*/U0 | <= 0,1 (opoznienie niesie moc).   Przewidywanie: TAK (pewnosc srednia: D zmienia sie wzdluz elipsy).
+DECYZJA
+- b, a TAK (i w): przeslanka Z1 dziala w dynamice; SRET mozna zastapic prowadzeniem; U0 ma wyprowadzona dolna granice 29,3 alpha^3 Ha (1S);
+  wartosci U0 i W nadal nie wyprowadzone (W tylko granice z gory); nastepny krok: czy V nalezy do energii poziomu (to rozstrzyga, czy U0 musi byc duze, a W male).
+- b NIE lub a NIE: prog z bilansu mocy nie opisuje dynamiki; U0 i W zostaja importami jak w 1116.
+LIMITS  Jeden stan (2P1/2), jedno W; stany S (najwazniejszy prog) nie liczone; bieg krotki (ok. 2,4 okresu wahan).

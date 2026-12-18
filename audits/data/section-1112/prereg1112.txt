@@ -1,0 +1,31 @@
+PREREG 1112 -- 2026-12-18 04:23:49 CET
+CZLON ENERGII ZALEZNY OD L WZGLEDEM POCZATKU UKLADU (1111) I KONTROLA Z PRZESUNIETYM STARTEM ATOMU (wodor 2P, F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE; local1112.cpp = local1107.cpp + OFFX, OFFY; SILNIK NIETKNIETY).  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z kontrola 2 z raportu 1111).
+JUZ PRZED PREREGIEM (ujawnione)
+- Czytanie kodu: EJs zalezy tylko od predkosci i r; siatka pol jest we wspolrzednych wzglednych r = x2 - x1.  Od polozen lab. zaleza tylko L (= Sum x x p) i Lcm,
+  a x = L - Lcm jest tozsamosciowo cyklowa srednia r x p_wzgl.
+- local1112 z OFFX = OFFY = 0 daje wyjscie identyczne bajt w bajt z local1107 (TEND 3 000).  Pierwsza wersja przesuwala tylko stan startowy, bez historii sprzed t = 0
+  (orbita Keplera wokol poczatku ukladu): atom dostawal P_x -2,3e-3; poprawione (historia tez przesunieta).
+- Proba OFFX 2 (TEND 3 000) i proba sucha calego ciagu (TEND 2 000): ruch identyczny do zaokraglen (<= 7e-13), x identyczne, a J_tot zmienia sie o -p dLcm,
+  p = (|dtheta| - 2 pi) / 2 pi = 2,662e-5 (= ok. alpha^2 / 2).  Zrodlo: wzor odczytu J = Ac / 2 pi - Lc p, gdzie Lc jest srednim L LAB. (z Lcm), a nie L orbity.
+  Skutek w D: -(mu / n^3) p Lcm = +21 900 MHz razy Lcm w 2P1/2, czyli dryf z 1111.  Poprawka odczytu: J_orb = J_tot + Lcm p (kolumny juz sa w wyjsciu).
+- Silnik nie ma tego wzoru (grep).  Lc lab. wchodzi w ruch prototypu tylko przez progi stanu S (|Lc| < LTH) i zaokraglenia l: dla 2P bez znaczenia.
+- 1097: blad w 2P1/2 7,6e-4 MHz (biegi krotkie).  1104: Lcm do 3e-6, czyli do ok. 0,07 MHz.
+- 1111 post hoc (odjecie 21 600 Lcm): N +0,009 / +0,016, K +0,010 / +0,018 MHz.  Regula e jest wiec prawie znana; nowy odczyt rozni sie od tamtego odjecia
+  (p z biegu cykl po cyklu zamiast stalego nachylenia, J zamiast L).
+BIEGI  6 (runs/jobs1112.py), bieg N z 1111 (2P1/2, BETA 0, U0 2e-7, H 0,0025, start poprawiony) do TEND 20 000:  O (bez przesuniecia), X (+2, 0), M (-2, 0), Y (0, +2); F = 1: O, Y.  Ok. 10 min.
+REGULY (ana1112.py; A11 = rozpakowane biegi 1111, A04 = biegi 1104)
+ H1112h  6/6 bez STOP.
+ H1112d  przesuniecie nie zmienia ruchu: t, rmin, rmax, EJs, Px, Py, Phi1 i x zgodne do 1e-10, 4/4.   TAK.
+ H1112j  (GLOWNA) J_tot zmienia sie dokladnie o -p dLcm: reszta <= 1e-11 (0,008 MHz w D), 4/4.   TAK.
+ H1112e  (GLOWNA) linia 2P z biegow N 1111 z odczytem J_orb: |odchylka| <= 0,05 MHz i polowki okna rozne o <= 0,02 MHz (dryf znika), F = 0 i F = 1.   TAK.
+ H1112s  (OSTRZEJSZA) N: |odchylka| <= 0,015 MHz.   Niepewne (F = 1 w post hoc 1111 +0,016).
+ H1112k  K (start z 1104): |odchylka| <= 0,25 MHz.   TAK.
+ H1112f  F = 0 i F = 1 zgodne do 0,02 MHz, N i K.   TAK.
+ RAPORT  1104 P12 / P32 dawnym i nowym odczytem (wyraz wolny prostej linia(x)).
+DECYZJA
+- d, j TAK: blad odczytu prototypu potwierdzony; od 1112 J zawsze jako J_tot + Lcm p (pamiec, Model.md).  Biegi 1104 i 1111 czytac na nowo (raport).
+- e TAK: linia 2P z pelnej dynamiki przy U0 2e-7 zgadza sie z modelem; postac P mozna wpisac warunkowo dla 2P, jezeli s TAK, w niepewnosci pomiaru; jezeli s NIE, z zastrzezeniem dokladnosci.
+  Wpis wymaga jeszcze zgody autora (niewyprowadzone W, U0).
+- e NIE: dryf ma jeszcze inne zrodlo; szukac dalej.
+LIMITS  Biegi przesuniecia krotkie; odczyt 1111 nie jest slepy; V_psi niezmierzone w biegu; jedno W, U0; stany S i 3D nie liczone.

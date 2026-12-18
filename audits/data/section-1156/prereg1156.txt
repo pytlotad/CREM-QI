@@ -19,3 +19,20 @@ DECYZJA (z gory): H1156l i H1156t TAK -> W = a0/(2 mu) "wyprowadzone warunkowo" 
  kolejny slepy sprawdzian w torze 1116 (2P przy W 0,5) przed zmiana wpisow 1116 / 1133.
  H1156l NIE -> W = a0/(2 mu) nie utrzymuje orbit przy niezmienionej sile; kandydat tylko dla kopii, W zostaje importem.
  H1156t NIE przy H1156l TAK -> kandydat odrzucony dla L7 (tau zalezy od pola prowadzacego, nie tylko od kopii); W zostaje importem.
+
+UZUPELNIENIE 1 (2026-12-19 00:43:14)
+CZASY: prereg 2026-12-19 00:22:34 (commit 51bf27bf przed biegami); faza 1 00:22:50-00:29:40, faza 2 00:29:41-00:42:48 (out/runs1156.log); ana1156.py -> out/ana1156.txt.
+ODSTEPSTWA: blad w preregu H1156s -- "QM 4" to stosunek M = |d12|^2 Ps / wodor z 977-979, nie tau; dla tau QM daje 3,19 / 1,596 = 2,0
+  (d^2 x 4, omega^3 / 8).  Werdykt wg litery NIE, po poprawce zgodny; regula nie wchodzi do decyzji.
+WYNIKI:
+  1s (8000 j.a.): J - 1 = 1,9e-5 (F=0), 1,9e-5 (F=1), 5,9e-6 (p-Ps), 8,7e-5 (o-Ps).
+  2p: J przed TDRAG 1,99991 (F=0, F=1), 1,99998 (p-Ps, o-Ps); po zejsciu J 1,00004 / 1,00004 / 1,00001 / 1,00009.
+  A_dyn 1,5492e-8 (F=0 = F=1), 7,717e-9 (p-Ps), 7,716e-9 (o-Ps); tau_stat 2p wodoru 1,5614 / 1,5613 ns = 0,976 x 1,600 ns;
+  Ps 3,1342 / 3,1350 ns = 0,983 x 3,19 ns (QM); Ps / H 2,007 / 2,008 (QM 2,0).
+  eps 3,836e-2 (F=0 = F=1), 3,833e-2 (p-Ps), 3,835e-2 (o-Ps) -- 2,07 x wartosci przy W = 2 (1153).
+  zejscie: (HALF - TDRAG) r / t_x(eps) 0,949 (wodor), 0,947 (Ps).
+  Porownanie: przy W = 2 tau 0,94 (979); kopia RADWC 0,5 przy polu W = 2 -- 0,98 (977); pole prowadzace zmienia tau o ok. 0,4 %,
+  wiec tau jest tu w praktyce przewidziane przez 977 -- slepe naprawde sa blokady i eps.
+WERDYKTY: H1156l TAK, H1156t TAK (glowna), H1156s NIE wg litery (regula bledna, po poprawce 2,007 wobec 2,0), H1156d TAK.
+DECYZJA (wg preregu): W = a0/(2 mu) wyprowadzone warunkowo w L7 (wspolne pole prowadzace i kopia); nastepny slepy sprawdzian w torze 1116
+  (2P przy W 0,5) przed zmiana wpisow 1116 / 1133.

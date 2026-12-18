@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Szerokość jądra z połowy promienia Bohra przeszła ślepy bieg (audyt 1156)
+
+Szerokość jądra a₀/(2μ), wskazaną w poprzednim audycie, wstawiliśmy do prototypu z polem promieniującym. Zmieniliśmy ją
+zarówno w polu, które prowadzi elektron, jak i w kopii, z której liczymy promieniowanie. Takiego ustawienia nigdy wcześniej
+nie liczyliśmy. Orbity n = 1 i n = 2 trzymają się tak samo dobrze jak przy dawnej, dobranej szerokości: we wszystkich
+czterech kanałach, wodorze F = 0 i F = 1, p-Ps i o-Ps. Czas życia 2p wodoru wyszedł 1,561 ns, czyli 0,976 pomiaru
+(wcześniej 0,94), a pozytonium 0,983 wartości kwantowej. Uczciwie trzeba dodać, że czas życia zależy prawie wyłącznie od
+kopii, którą przy tej szerokości już mierzyliśmy. Naprawdę nowe było to, że orbity trzymają. W prototypie z promieniowaniem
+szerokość jądra przestaje więc być dobraną liczbą. W torze struktury subtelnej 2P sprawdzimy ją osobno.
+
 #### Jedna szerokość jądra pasuje do wszystkich torów prototypu (audyt 1155)
 
 Pole lokalne prototypu zapisuje ślad cząstki rozmyty na pewną szerokość W. Dotąd każdy tor miał własną, dobraną wartość:

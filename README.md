@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Co w pełnym modelu zależy od dotychczasowych orbit (audyt 1131)
+
+Przejrzeliśmy kod pełnego modelu i sprawdziliśmy, co by się stało, gdyby przejść na orbity z prototypu (L całkowite). Zyskalibyśmy
+wyprowadzenie dwóch poprawek do poziomów energii, które model dziś bierze z zewnątrz. Stracilibyśmy jednak siedem rzeczy, które model liczy
+dziś z kształtu dotychczasowych orbit i które zgadzają się z doświadczeniem. Najważniejsza to stan podstawowy: na orbicie kołowej elektron
+nigdy nie zbliża się do jądra. Rozpad pozytonium i część struktury nadsubtelnej wymagają tymczasem właśnie takiego zbliżenia.
+
+Przy okazji okazało się, że prowadzenie dałoby się pogodzić z dotychczasowymi orbitami. Zegar trzeba by tylko liczyć bez wkładu spinu,
+bo wtedy wraca w to samo miejsce dla wszystkich stanów. Wybór między tymi drogami należy do autora.
+
 #### Skąd reszta przy n = 3: nie ze sposobu odczytu (audyt 1130)
 
 Sprawdziliśmy, czy niewielkie rozbieżności z audytu 1129 nie biorą się ze sposobu odczytu poziomu. Zmiana odczytu nic nie zmieniła, nawet

@@ -1,0 +1,39 @@
+AUDIT 1131 -- PRZEGLAD: ZALEZNOSC SILNIKA OD ORBITY LANGERA A WARIANT (b)  (2026-12-18; bez biegow, kod bez zmian)
+Wariant (b) z prototypu (1124 - 1130): orbita ma L = l + 1/2 + m_s, czyli L = k = j + 1/2 (Sommerfeld / Dirac |kappa|).  Wtedy zegar chi jest spojny
+(1125: dpr = n - L - 1/2 + m_s), stany S, P, D sa prowadzone jednym ustawieniem (1124, 1126, 1129), a poziom = Sommerfeld(k = L) + odrzut
+(1S -0,05 MHz, n = 2 +0,02 / +0,07 MHz, n = 3 L 2 +0,01 MHz, L 1 -0,3 MHz, L 3 -0,17 MHz; 1128 - 1130).
+Silnik: orbita Langera L_l = (l + 1/2) hbar dla wszystkich stanow; energia poziomu brana przy k = j + 1/2 przez importy.
+
+Z -- wariant (b) daje to samo z dynamiki (import do zastapienia)
+ Z1  import 21: przypisanie k = round|L_l + s| (Sommerfeld k = j + 1/2) dla l >= 1 -- modules/crem_collapse.hpp (sommerfeldLevelAngularMomentum,
+     sommerfeldLevelFineStructureEnergy, ok. 1400 - 1540).  W (b) orbita ma L = k sama; prototyp: linia 2P3/2 - 2P1/2 (1114; przy prowadzeniu
+     z 1124 -0,72 MHz), n = 3 L 2 +0,01 MHz.
+ Z2  import 17: stany S = Langer + kontakt = F(k = 1) (od 1057 / 1058 skok -pi/C^2 w perycentrum, regula k = L + sigma) -- ten sam plik, komentarz
+     przy imporcie 21.  W (b) 1S jest orbita kolowa L 1, poziom Sommerfelda k 1 bez kontaktu; prototyp 1128: -0,05 MHz po odrzucie (n = 3: -0,38).
+K -- konflikt: wielkosc z geometrii orbity Langera, ktora przy L = k zmienia wartosc
+ K1  gestosc kontaktowa n_QR stanow S: przygotowanie Langera (crem_interactions.cpp ok. 6779, audyty 353 / 355 / 358 / 361: kaskada konczy na n = 1,
+     L = hbar/2, gdzie n_QR = |psi_1s(0)|^2), anihilacja Ps (modules/contact_annihilation.hpp, eksperyment 6), kontakt wodoru.  Orbita kolowa
+     1S nie zbliza sie do jadra (configuration_panel.hpp ok. 346: okrag 2e-6 wobec Langera) -- p-Ps / o-Ps i nadsubtelna S straca kontakt.
+ K2  <r^-3> Borna przy L_l (modules/secular_spin_orbit.hpp ok. 884 - 893, 977, 1167; crem_collapse.hpp 855, 1032): przy L Langera dokladnie QM
+     1 / (n^3 l (l + 1/2)(l + 1)); przy L = k inne (np. 2P1/2 L 1 zamiast 3/2).  Wchodzi w sekularne spin - orbita i stale nadsubtelne.
+ K3  stale nadsubtelne na pare (I, J) przy L_l (secular_spin_orbit.hpp ok. 1016 - 1061, 1140 - 1141) -- jak K2.
+ K4  tempa E1 / moc Larmora usredniona po orbicie (crem_collapse.hpp larmorOrbitAveragedPower(a, e), ok. 1830): zalezy od mimosrodu, a ten
+     przy L = k jest inny niz przy L_l.
+ K5  reguly fotonowe zachowujace siatke Langera (multipole_photons.hpp ok. 195; crem_interactions.cpp ok. 3143 turnToTarget((l + 0.5) hbar)).
+ K6  atraktor Langera i blokada fali (crem_collapse.hpp ok. 5148, 6903; audyty 453, 455, 646 - 647): dynamika ciagnie L do szczebli L_l;
+     w (b) szczeble musialyby byc przy k.
+ K7  tablica wychwytu EBK (modules/capture_ebk_table.hpp; Airy + Langer, 1003 - 1008) i fala EBK w crem_trajectory.hpp (ok. 909, 1093: L^2 = (l + 1/2)^2).
+N -- neutralne
+ N1  import Lamba wodoru (hydrogenLambShift przy L_l, niezalezny od j, QED) -- zostaje.
+ N2  import alpha (Z alpha)^6 (hydrogenAlpha6JSplit po (l, k)) -- zostaje.
+ N3  opcja CREM_SPIN_CONE_TENSOR=langer -- opcjonalna, poza domyslna sciezka.
+BILANS  Z: 2 importy poziomu (17, 21).  K: 7 miejsc, w tym trzy niosace wyniki zgodne z pomiarem (kontakt / anihilacja Ps i nadsubtelna S,
+  <r^-3>, tempa E1).  N: 3.  Wariant (b) jako zmiana orbit w silniku nie jest lokalny: zabiera dwa importy, ale psuje kontakt stanow S
+  (orbita kolowa 1S) i wielkosci liczone dzis dokladnie przy L Langera.
+OBSERWACJA (z 1125)  Warunek spojnosci zegara to L - m_s = l + 1/2: dlugosc Langera pojawia sie jako L - m_s.  Przy orbitach Langera (L = l + 1/2
+  dla wszystkich stanow) zegar chi bez czlonu spinu bylby spojny dla wszystkich stanow naraz (n - L - 1/2 calkowite) -- to wariant (a), zgodny
+  z geometria silnika, ale poziom przy k nadal z importow 17 / 21.
+WYBOR (autora)
+ (a) prowadzenie na orbitach Langera z zegarem chi bez czlonu spinu -- zgodne z K1 - K7, importy 17 / 21 zostaja; do sprawdzenia w prototypie.
+ (b) orbity L = k w silniku -- zastapione 17 / 21, ale K1 - K7 do przeliczenia, a K1 (kontakt S) bez znanego zastepstwa.
+ (c) zostawic: wynik prototypu (b) zapisany jako wyprowadzenie warunkowe importow 17 / 21 (orbita L = k = jedyna spojna przy zegarze ze spinem).

@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pełny model zostaje przy swoich orbitach, ale zyskuje uzasadnienie (audyt 1138)
+
+Sprawdziliśmy, czy pełny model powinien przejść na orbity, które prototyp wybiera razem ze spinem. Odpowiedź brzmi: nie.
+Siedem miejsc pełnego modelu liczy z kształtu orbity rzeczy zgodne dziś z pomiarami. Wśród nich jest to, jak często elektron
+i pozyton stykają się w pozytonium, i jak silnie spin jądra czuje elektron w stanie 2P. Na orbitach prototypu orbita stanu
+podstawowego robi się okrągła i omija jądro: pozytonium przestałoby anihilować, a jedno z rozszczepień wyszłoby cztery razy
+za duże. Dostaliśmy za to coś cennego. Praca Keppelera tłumaczy, dlaczego dotychczasowa reguła modelu działa: orbita niesie
+„przestrzenną” część fali, a spin dokłada do poziomu energii pół jednostki momentu. Reguła, która była dotąd wpisana z
+zewnątrz, ma teraz zasadę, choć jej status w tabelach się nie zmienia.
+
 #### Źródło potwierdza wariant ze spinem w zegarze (audyt 1137)
 
 Przeczytaliśmy pełną pracę Keppelera z 2003 roku. Wcześniej znaliśmy tylko jego krótką notkę, w której kluczowa liczba była

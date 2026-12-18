@@ -1,0 +1,38 @@
+SCOPE 1138 -- przejscie silnika na warunki Keppelera (orbita L = |kappa| = j + 1/2) zamiast Langera L_l = l + 1/2 z importami 17 / 21
+(bez biegow, kod bez zmian; miejsca K1 - K7 z review1131.txt czytane w kodzie)
+
+P1  KLASYFIKACJA (kod)
+ K1  kontakt S: secular_spin_orbit.hpp 869-878 quiggaRosnerContactDensity = hbar / (2 pi a_B^3 n^3 L) dla L < hbar, 0 dla L >= hbar;
+     uzywany przez anihilacje (contact_annihilation.hpp 12-13, audyt 361) i Fermiego kontakt nadsubtelny (360, 378).  Zalezy od L
+     niesionej orbity -> G.
+ K2  <r^-3>: secular_spin_orbit.hpp 879-895 bornInverseCubeRadius(a, L) = (mu k)^(3/2) / (a^(3/2) L (L^2 - hbar^2/4)) -- srednia
+     po orbicie (roznica Borna); wywolania crem_collapse.hpp 855, 1032 przy (l + 0,5) hbar, gdzie l = lround(L/hbar - 0,5) z niesionej L.
+     Wzor geometryczny w L -> G (R tylko, jesli liczyc go przy L - m_s zamiast przy niesionej L, czyli na drugiej orbicie).
+ K3  stale nadsubtelne par (I, J): ten sam r3 (crem_collapse.hpp 850-860) -> G jak K2.
+ K4  larmorOrbitAveragedPower(a, e) (crem_collapse.hpp 1830): moc zalezna od mimosrodu -> G (w produkcji diagnostyka i hazard
+     pomijanych orbit, 6279 - 6411).
+ K5  reguly fotonowe na siatce Langera (multipole_photons.hpp ok. 195; crem_interactions.cpp turnToTarget((l + 0.5) hbar)) -> G
+     (cel obrotu jest wartoscia L orbity).
+ K6  atraktor Langera / zatrzask fali (crem_collapse.hpp ok. 5148, 6903) -> G (szczeble L).
+ K7  fala EBK (crem_trajectory.hpp ok. 909, 1093: L^2 = (l + 1/2)^2) i tablica wychwytu EBK -> G (czlon odsrodkowy fali z L).
+ Przewidywanie preregu (K2, K3, K5, K7 -> R) chybione: wszystkie siedem to wielkosci geometrii orbity przy niesionej L.
+ Mozliwosc R istnieje dla wszystkich naraz tylko przez liczenie srednich przy L - m_s = l + 1/2 (po 1137: kat spinora zdjety
+ z fazy skalarnej) -- to znaczy niesc orbite Langera do srednich i orbite |kappa| do poziomu, czyli dzisiejszy silnik
+ (Langer + poziom przy k = L_l + m_s z importu 21) w innym zapisie.
+
+P2  SKALA ZMIAN DLA G PRZY L_l -> |kappa| (wzory z kodu; obecne odchylenia z tabeli silnika Model.md)
+ K1  1S: L 1/2 -> 1.  Wg kodu n_QR = 0 (L >= hbar): brak kontaktu -- p-Ps nie anihiluje, nadsubtelna 1s Ps i wodoru traca czesc
+     kontaktowa.  Nawet przy wzorze przedluzonym 1/L: n_QR x 1/2 -> nadsubtelna 1s Ps (rzad wiodacy proporcjonalny do n_QR)
+     ok. 101,7 GHz wobec 203,3942 GHz: odchylenie -0,50 wobec obecnego -6e-5 (8 000 x gorzej).
+ K2/K3  2P1/2: L 3/2 -> 1: r3 ~ 1 / (L (L^2 - 1/4)) = 1/3 -> 4/3, x 4; 2P3/2: L 3/2 -> 2: 1/3 -> 2/15, x 0,4.
+     Nadsubtelna 2P1/2 (proporcjonalna do r3): 59,169 -> ok. 236,7 MHz = 0,9789 ueV wobec 59,22(14) MHz (Lundeen, Jessop, Pipkin 1975):
+     odchylenie +3,0 wobec obecnego -8,6e-4 (ok. 3 500 x gorzej).
+ K4 - K7  nie liczone (rozstrzygaja juz K1 i K2).
+ 987(2) zlamane (K1, K2).
+
+P3  987: (1) zastepuje importy 17, 21 -- tak, ale tylko z K1 - K7 liczonymi przy |kappa|, co lamie (2); wariant R (srednie przy L - m_s)
+     nie usuwa importu, tylko przenosi przesuniecie k - L_l = m_s z poziomu do srednich (tozsamosc jak 988); (3) wybor, ktora orbita
+     do ktorej wielkosci -- otwarty.  Przeniesienie NIE przechodzi.
+WNIOSEK  Warunki Keppelera daja w silniku zasade dla importow 17 / 21 (k = L_l + m_s = (9.6) z L - m_s = l + 1/2 jako dzialaniem
+  katowym fazy skalarnej), nie zmiane orbit: orbity Langera niosa wielkosci fali skalarnej (kontakt, <r^-3>, tempa E1), a spinor
+  dodaje m_s do dzialania katowego poziomu.

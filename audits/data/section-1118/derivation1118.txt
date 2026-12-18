@@ -1,0 +1,15 @@
+AUDIT 1118 -- CZY ENERGIA PROWADZENIA V = U0 cos D NALEZY DO POZIOMU (PRZY Z1, SRET 0)
+
+CO JEST POZIOMEM W PROTOTYPIE
+- Poziom mechaniczny D (1097/1112) liczy energie czastki H0 wzgledem Bohr(J); E = Bohr(J) niezaleznie od L jest wyprowadzone (954).
+- Foton przy zejsciu niesie energie, ktora traci czastka (882 - 884): E_foton = H0(gora) - H0(dol) + praca prowadzenia w czasie zejscia.
+- Sila prowadzenia jest otwarta (1103, T2): V nie jest energia zmagazynowana w czastce.  W blokadzie J = n (zegar), wiec H0 nie zalezy od D.
+WNIOSEK DO SPRAWDZENIA (T)
+- Przy Z1 opoznienie D_n = asin(U*_n / U0) zalezy od stanu, ale poziom mechaniczny D go nie widzi: |dD| << U0 (1 - cos D) (274,5 MHz przy 2,25 U*,
+  585,5 MHz przy 1,25 U*, 2P1/2).  Wtedy V nie nalezy do poziomu, a przesuniecie -U*^2/(2 U0) z 1117 nie powstaje.
+- Konsekwencja dla W: czlon rozmycia V_psi (1103, ~U0 W^4, +0,0112 MHz w 2P przy U0 2e-7) tez nie nalezy do poziomu; W nie ogranicza linii przez V,
+  tylko przez mechanike.  Z1 z U0 >= 1,14e-5 Ha nie jest wtedy sprzeczne z linia 2P przez V.
+- Otwarte: praca prowadzenia w czasie samego zejscia (przy zeslizgu 1117 B080 ok. 15 % mocy promieniowania) -- moze zmienic energie fotonu;
+  sprawdzenie wymaga zejscia 2 -> 1 z Z1 (stan 1S, U0 >= 1,14e-5).
+DRUGI SKUTEK (bez przewidywania z rachunku)  Przy SRET 0 sila reakcji i prowadzenia (ok. 3e-6 sily Coulomba) moze znieksztalcac orbite i przesuwac D
+  o czesc MHz; to rozstrzyga, czy Z1 zgadza sie z linia 2P (prog 0,015 MHz).

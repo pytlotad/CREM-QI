@@ -1,0 +1,20 @@
+PREREG 1118 -- 2026-12-18 12:53:48 CET
+CZY ENERGIA PROWADZENIA V = U0 cos D NALEZY DO POZIOMU?  POZIOM MECHANICZNY 2P1/2 PRZY OPOZNIENIU FAZY (Z1, SRET 0).  ANALIZA ARCHIWOW, BEZ BIEGOW
+(wodor 2P1/2, F = 0 / F = 1 osobno; Ps nie dotyczy).  (OFFLINE; SILNIK NIETKNIETY).  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z raportu 1117).
+RACHUNEK  derivation1118.txt (przed analiza).
+DANE  ../section-1117/runs/runs1117.tar.xz (A225: U0 2,25 U*, opoznienie sin D 0,453; A125: 1,25 U*, sin D 0,850; SRET 0) i
+  ../section-1111/runs/runs1111.tar.xz (N: SRET 1, U0 2e-7, opoznienie ok. 0).  Okno 2e4 - 5e4 (po wychwycie w A125), wagi sin^4.
+JUZ PRZED PREREGIEM (ujawnione)  Z 1117 znane tylko J, moc i sin thps; poziomu D z biegow 1117 nie liczono.  N (1111) w oknach 100 tys. od 3e5 znane (1114),
+  w oknie 2e4 - 5e4 nie.  Proba sucha: ana1118.py na N podstawionym za A225 / A125 (roznice 0, dziala).
+  Zastrzezenie: N ma U0 2e-7, A225 4e-7 -- rozne U0 przy SRET 1 / 0; roznica U0 sama moze przesuwac D (nieznane).
+REGULY (ana1118.py)
+ H1118v  (GLOWNA) |D(A225) - D(N)| <= 10 % z U0 (1 - cos D) = 27,5 MHz, F = 0 i F = 1.   Przewidywanie: TAK (V nie nalezy do poziomu).
+ H1118s  |D(A125) - D(A225)| <= 10 % z roznicy V (311,0 MHz) = 31,1 MHz.   Przewidywanie: TAK.
+ H1118r  |D(A225) - D(N)| <= 0,015 MHz (czy Z1 zgadza sie z linia 2P).   Przewidywanie: NIE (pewnosc niska; sily ok. 3e-6 Coulomba moga znieksztalcac orbite).
+ RAPORT  D z bledem z trzech podokien; roznice w MHz i ueV.
+DECYZJA
+- v, s TAK: V nie nalezy do poziomu mechanicznego; przesuniecie -U*^2/(2 U0) nie powstaje; czlon rozmycia V_psi tez nie; W nie jest ograniczone przez V.
+  Otwarte zostaje: praca prowadzenia w czasie zejscia (zejscie 2 -> 1 z Z1).
+- v NIE: V przesuwa poziom; Z1 wymaga U0 >= ok. 7e-3 Ha dla linii 2P i W <= ok. 0,02.
+- r NIE przy v TAK: Z1 przesuwa poziom przez znieksztalcenie orbity -- zmierzyc zaleznosc od U0 (nastepny audyt).
+LIMITS  Jeden stan, jedno W, krotkie okno (3e4); N i A225 roznia sie tez U0.

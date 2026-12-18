@@ -1,0 +1,24 @@
+AUDIT 1134 -- ZAKRES PRZENIESIENIA PROWADZENIA FAZA POLA DO SILNIKA  (2026-12-18; bez biegow, kod bez zmian)
+Kryterium 987: (1) zastepuje import silnika, (2) zgodnosc z pomiarem nie gorsza o wiecej niz rzad, (3) bez otwartego wyboru, (4) odpowiednik w silniku.
+
+FUNKCJE PROWADZENIA W PROTOTYPIE (wpis 1133) I ICH POTRZEBA W SILNIKU
+ F1  Utrzymanie orbity wbrew ciaglemu promieniowaniu: psi dostarcza moc Larmora (Z1, 1117), chi zabiera nadwyzke momentu (Z2, 1119).
+     Silnik: cale promieniowanie wychodzi fotonami; strata mierzonej orbity idzie do hazardu fotonowego, orbita miedzy fotonami nie traci energii
+     (crem_collapse.hpp ok. 6165 - 6178, audyty 327 - 328; CREM_CONTINUOUS_ORBIT_CREDIT=1 przywraca dawny kredyt ciagly).  Silnik nie ma wiec
+     problemu, ktory F1 rozwiazuje -- nic do zastapienia.  (1) NIE.
+ F2  Wybor torusa (sciaganie L i J_r na szczebel): prototyp tego nie robi -- czas powrotu 1/(2 GAM) ok. 6,6e7 >> bieg, start musi lezec w celu (1114).
+     Silnik: import "wybor torusa" robi zatrzask fali (412 - 413, 453, domyslny od 647; foton go nie zastepuje, 756), import 6 (start Langera) wybierany
+     atraktorem.  Prowadzenie nie zastepuje tego importu.  (1) NIE.
+ F3  Poziomy i linie: 1133 nie daje linii (poziom przy k z importu 21).  1116 daje linie 2P z dynamiki (orbity L = k), ale przy orbitach L = k konflikt
+     z 7 miejscami silnika (1131: kontakt S / anihilacja Ps, <r^-3>, stale nadsubtelne, E1, reguly fotonowe, atraktor, wychwyt EBK).  Zgodnosc linii
+     2P w 1116 (+0,042 MHz od Hagley i Pipkin 1994) -- silnik ma te linie z importu 21; zamiana jednego importu na konflikt w siedmiu miejscach.
+     Dla 1133 (1) NIE; dla 1116 (1) czesciowo, (4) konflikt.
+ OTWARTE WYBORY  1133: zapas 2 (konwencja), GAM = 1/(2 tau) (wyprowadzony warunkowo, 1101), usuniecie czlonu spinu tylko z zegara chi (CHISP 0 --
+     wymuszone spojnoscia na orbitach Langera, 1125, ale bez wyprowadzenia z zasady).  (3) NIE w pelni.
+ DOKLADA  2 liczby (W, U0), dwa pola (psi, chi) na siatce 2D, sily CHIP / CHIR, zegar chi.
+
+WYNIK  Wg kryterium 987 ani 1133, ani 1116 nie przechodzi do silnika.  Prowadzenie faza pola zostaje wynikiem prototypu, jak L8 w 988:
+  pokazuje, ze klasyczne pole zapisywane przez ruch moze utrzymac orbity Langera wszystkich badanych stanow wbrew ciaglemu promieniowaniu
+  (1132), i ze przy orbitach L = k daje strukture subtelna 2P (1116) oraz poziomy Diraca z odrzutem bez importu Darwina (1128 - 1130) --
+  ale silnik, w ktorym promieniowanie odchodzi tylko fotonami, tej funkcji nie potrzebuje.
+CO MOGLOBY TO ZMIENIC  Silnik z ciagla reakcja promienista (bez hazardu fotonowego) -- wtedy F1 bylby potrzebny; to jednak odwrocenie decyzji 328.

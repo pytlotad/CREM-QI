@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Prowadzenie zostaje w prototypie; seria zamknięta (audyt 1134)
+
+Na koniec sprawdziliśmy, czy prowadzenie fazą pola warto przenieść do pełnego modelu. Odpowiedź brzmi: nie. W prototypie
+prowadzenie robi przede wszystkim jedno: nie pozwala orbicie stopniowo tracić energii na promieniowanie. Pełny model takiego problemu nie ma.
+U nas elektron oddaje energię wyłącznie skokami, wysyłając fotony, a między nimi orbita stoi w miejscu. Prowadzenie nie wybiera też orbity
+po zaburzeniu, bo powrót trwałby dużo dłużej niż cały bieg. Tę rolę w pełnym modelu pełni inny mechanizm. Zostaje więc wynikiem prototypu.
+
+Ten wynik coś jednak mówi. Pole zapisywane przez sam ruch elektronu potrafi utrzymać orbity wszystkich badanych stanów. Na odpowiednich
+orbitach daje też strukturę subtelną i poziomy energii zgodne z teorią Diraca, bez poprawek branych z zewnątrz. Do tego tematu wrócimy,
+gdyby model kiedyś przeszedł na ciągłe promieniowanie orbity.
+
 #### Dwa warianty prowadzenia zapisane osobno (audyt 1133)
 
 Wyniki ostatnich audytów zapisaliśmy w opisie modelu jako dwa osobne, warunkowe wpisy, bo nie da się ich połączyć. Pierwszy (z audytu 1116)

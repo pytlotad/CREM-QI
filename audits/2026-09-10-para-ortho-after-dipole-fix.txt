@@ -15619,3 +15619,7 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1113a. WYNIK.  Wg preregu d (glowna) TAK: +0,0094 / +0,0175 -> +0,0096 / +0,0157 MHz (zmiana +0,0002 / -0,0018); g, f, h TAK.  Ekstrapolacja H -> 0 +0,0097 / +0,0151.
 1113b. POST HOC.  Odchylka rosnie w czasie biegu; rozrzut okien ok. 0,01 MHz wiekszy niz efekt kroku.
 1113c. DECYZJA.  Reszta nie jest bledem calkowania; H 0,0025 wystarcza dla 2P.  Nastepny podejrzany: siatka pola (DX 0,05), przyblizenia modelu stanu ustalonego.
+1114. Rozrzut okien linii 2P: P (2P3/2 z 1111 do 1e6) i Q (2P3/2 ze startu J 2,0006454); 4 biegi (audits/data/section-1114/prereg1114.txt).
+1114a. WYNIK.  Wg preregu h TAK; q (glowna) NIE: QN - PN -2,02 MHz, Q nie wraca do celu (x -6,9e-4); p NIE: poziom P stoi do 3e5, potem okna 100 tys. do 0,03; s, t NIE (s, t nie slepe).
+1114b. POST HOC.  Bez Q: +0,0047 / +0,0314 +- 0,006 / 0,004 MHz; srednia F +0,042 od pomiaru jak 1112, F1 - F0 0,027 zamiast 0,007.  Szum odczytu D na cykl rosnie z t: 0,04 -> 0,13 MHz (P).
+1114c. DECYZJA.  Linia 2P z biegu ma blad odczytu 0,01 - 0,02 MHz; nie podawac dokladniej.  Nastepny krok: zrodlo szumu odczytu rosnacego z t, przed siatka DX.

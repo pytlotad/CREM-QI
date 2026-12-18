@@ -12729,6 +12729,20 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Przyrząd ma swoją granicę (audyt 1114)
+
+Chcieliśmy wiedzieć, dlaczego wynik linii 2P zmienia się o około 0,01 MHz zależnie od tego, który fragment symulacji weźmiemy.
+Puściliśmy drugi poziom, 2P₃/₂, pięć razy dłużej niż dotąd, a obok niego ten sam poziom z trochę innego startu.
+
+Oba sprawdziany wypadły inaczej, niż przewidywaliśmy. Atom z innego startu nie wrócił do właściwego stanu. Siła, która go tam prowadzi,
+działa tak słabo, że potrzebowałaby czasu kilkadziesiąt razy dłuższego niż cała symulacja. To nie była więc druga wersja tego samego
+atomu, tylko inny stan; to był błąd w planie próby. Długi bieg pokazał coś ważniejszego: odczyt poziomu z każdego obiegu elektronu
+szumi tym mocniej, im dłużej trwa symulacja (po milionie jednostek czasu trzy razy mocniej niż na początku).
+
+Wniosek jest prosty: linię 2P odczytaną wprost z ruchu atomu znamy dziś z dokładnością około 0,01–0,02 MHz. To tyle, ile wynosi
+niepewność pomiaru. Średnia po spinach zgadza się z wcześniejszym wynikiem, ale różnica między dwoma ustawieniami spinów zależy
+od wybranego fragmentu biegu. Zanim zaczniemy szukać drobniejszych efektów, trzeba znaleźć źródło tego szumu.
+
 #### Mniejszy krok niczego nie zmienia (audyt 1113)
 
 Po poprawieniu odczytu w 1112 linia 2P z pełnej symulacji odchylała się od przewidywania o kilkanaście do dwudziestu kilohertzów.

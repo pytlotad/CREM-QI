@@ -935,6 +935,27 @@ inline double qedHyperfineShiftPerDensity() {
     const double bohr=pairBohrRadius(activePair);
     return shift*pi*bohr*bohr*bohr;
 }
+// HYDROGEN S-STATE HYPERFINE THEORY (audit 1148; default, CREM_NO_H_HFS_QED=1 restores 1147).  The model's contact is
+// E_F (1 + a_e) with the reduced mass (audit 1145: 1 420 485.45 kHz from the engine constants vs E_F = 1 418 840.11 kHz of
+// Eides, Grotch, Shelyuto, Phys. Rep. 342, 63 (2001), eq. 271).  The factor brings it to the theory without proton
+// polarizability: 1S = 1 420 399.3 kHz (ibid. Table XIX: Breit and radiative nonrecoil terms beyond a_e -33.43 kHz, Zemach
+// -60.2, recoil +8.19, small -0.73); n = 2 adds D21 = 8 E(2S) - E(1S) = 48.953 kHz (Karshenboim, Ivanov, Phys. Lett. B 524,
+// 259 (2002), Table II; its Breit part (Z alpha)^2 E_F 5/8 agrees with the Dirac solution of audit 1146).  n >= 3 keeps the
+// n = 2 factor: no source for D31 was read (approximation, sub-kHz on E_F/n^3).  Electron-proton masses only (H and anti-H),
+// like hydrogenLambShift.  The factor scales the contact for both F, whose <s1.s2>_F weights average to zero: the F centroid
+// and every line without F splitting stay unchanged.  Audits 1145 - 1148.
+inline double hydrogenHyperfineTheoryFactor(double semiMajorAxis) {
+    static const bool off=std::getenv("CREM_NO_H_HFS_QED")!=nullptr;
+    if(off||particleAntiparticlePair()||!(semiMajorAxis>0.0)) return 1.0;
+    const double me=std::min(firstMass,secondMass), mp=std::max(firstMass,secondMass);
+    if(std::abs(me-electronMass)>1.0e-6*electronMass
+       ||std::abs(mp-1.67262192595e-27)>1.0e-6*mp) return 1.0;
+    const int n=std::max(1,static_cast<int>(std::lround(
+        std::sqrt(semiMajorAxis/pairBohrRadius(activePair)))));
+    constexpr double fermiKHz=1418840.11, theory1sKHz=1420399.3, d21KHz=48.953;
+    const double ratio=(theory1sKHz+(n>=2?d21KHz:0.0))/fermiKHz;
+    return ratio/(0.5*electronGFactor);
+}
 inline double spinCouplingEnergy(double semiMajorAxis,double eccentricity,
         Vec3 axis,Vec3 periapsis,const Vec3& firstMoment,
         const Vec3& secondMoment,double orbitalAngularMomentum) {
@@ -965,7 +986,8 @@ inline double spinCouplingEnergy(double semiMajorAxis,double eccentricity,
         if(scale>0.0) {
             const int F=sign*dot(firstMoment,secondMoment)/scale<-0.5?0:1;
             return -(2.0/3.0)*mu0*sign*scale*bornSpinDotProduct(F)
-                *quiggaRosnerContactDensity(semiMajorAxis,orbitalAngularMomentum);
+                *quiggaRosnerContactDensity(semiMajorAxis,orbitalAngularMomentum)
+                *hydrogenHyperfineTheoryFactor(semiMajorAxis);   // audit 1148
         }
     }
     // Singlet of a pair with a channel: the contact energy with Born's

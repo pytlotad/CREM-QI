@@ -14,8 +14,8 @@ zrodla liczb silnika:
   1S-2S_H     2466061413           section-1013/out/ana1013.txt (S bez zmian 1027-1030)
   3D52-3S12   4013.220665          section-1030/out/p1030_after.txt F_3D5/2 - F_3S
   HFS2P12_H   59.1687139           section-1043/out/validation.txt
-  HFS1S_H     1420.4855            section-955/out/ana955.txt
-  HFS2S_H     177.5606875          z kodu: HFS1S/8 (quiggaRosnerContactDensity n^-3, brak QED HFS wodoru)
+  HFS1S_H     1420.399281          sonda p1148 (audyt 1148: kontakt x czynnik teorii Eides 2001 Tab. XIX)
+  HFS2S_H     177.5560292          sonda p1148 (audyt 1148: (E1S + D21 Karshenboim-Ivanov 2002)/8)
   tau_2p_H    1.59572              ../../Model.md
   tau_3p_H    5.27013              ../../Model.md
   gJ_H        -17.7075147          section-1043/out/validation.txt
@@ -45,8 +45,8 @@ gJ_H        H g (F0=F1)  -17.7075147018       -17.709(0.013) +0.0014853 ppm  z  
 muH         H g (sr. F)  0.0250450000         0.0272082(0.01) -0.0021632 ppm  z    -0.22  -7.95e-02  Winkler et al., PRA 5, 83 (1972) (CODATA D41) / wolne: Fan 2023, Schneider 2017
 muD         D g (sr. F)  -0.0281504987        -0.0342038(0.011) +0.0060533 ppm  z    +0.53  -1.77e-01  MIT-84 (CODATA 2022 D42) / wolne: Neronov-Seregin 2012 + sigma_dp
 1S-2S_H     H (F-srodek) 2466061413.1831998825 2466061413(1e-05) -0.0038352 MHz = -0.00002 ueV  z  -383.52  -1.56e-12  Parthey et al., PRL 107, 203001 (2011)  [klasa P]
-HFS1S_H     H F1-F0      1420.4855000000      1420.405752(1e-09) +0.0797482 MHz = +0.00033 ueV  z +79748232.00  +5.61e-05  Hellwig et al. 1970  [klasa P]
-HFS2S_H     H F1-F0      177.5606875000       177.5568343(6.7e-06) +0.0038532 MHz = +0.00002 ueV  z  +575.10  +2.17e-05  Kolachevsky et al. 2009  [klasa P]
+HFS1S_H     H F1-F0      1420.3992808510      1420.405752(1e-09) -0.00647092 MHz = -0.00003 ueV  z -6470917.00  -4.56e-06  Hellwig et al. 1970  [klasa P]
+HFS2S_H     H F1-F0      177.5560292310       177.5568343(6.7e-06) -0.000805069 MHz = -0.00000 ueV  z  -120.16  -4.53e-06  Kolachevsky et al. 2009  [klasa P]
 
 linie w trzech jednostkach (silnik):
   nu0         18498.410800 MHz = 1.62064e+07 nm = 7.650328e-05 eV
@@ -59,8 +59,8 @@ linie w trzech jednostkach (silnik):
   2P32-2P12   10969.044756 MHz = 2.73308e+07 nm = 4.536432e-05 eV
   3D52-3S12   4013.220665 MHz = 7.47012e+07 nm = 1.659735e-05 eV
   HFS2P12_H   59.168714 MHz = 5.06674e+09 nm = 2.447021e-07 eV
-  HFS1S_H     1420.485500 MHz = 2.11049e+08 nm = 5.874656e-06 eV
-  HFS2S_H     177.560688 MHz = 1.68839e+09 nm = 7.343320e-07 eV
+  HFS1S_H     1420.399281 MHz = 2.11062e+08 nm = 5.874299e-06 eV
+  HFS2S_H     177.556029 MHz = 1.68844e+09 nm = 7.343127e-07 eV
   1S-2S_oPs   1233607220.9639 MHz = 243.0209980 nm = 5.101789533 eV
   1S-2S_H     2466061413.1832 MHz = 121.5673123 nm = 10.198810523 eV
 
@@ -101,8 +101,8 @@ ranking |z| (glowne):
      -0.02  2P32-2P12   H (F-srodek) Hagley, Pipkin 1994; Lundeen, Pipkin, PRL 46, 232 (1981)
 klasa P:
   1S-2S_H     reszta -0.0038352 MHz = -0.0000 ueV, wzgl. -1.56e-12, z -384
-  HFS1S_H     reszta +0.0797482 MHz = +0.0003 ueV, wzgl. +5.61e-05, z +7.97e+07
-  HFS2S_H     reszta +0.0038532 MHz = +0.0000 ueV, wzgl. +2.17e-05, z +575
+  HFS1S_H     reszta -0.00647092 MHz = -0.0000 ueV, wzgl. -4.56e-06, z -6.47e+06
+  HFS2S_H     reszta -0.000805069 MHz = -0.0000 ueV, wzgl. -4.53e-06, z -120
 
 zgodnosc wzajemna podwojnych pomiarow:
   nu0         Gurung et al. vs Hagena et al.: +0.32 sigma
@@ -115,7 +115,7 @@ chi^2 wodoru (7 wierszy 1026): 9.80 / 7 (1026: 56,87)
 H1046a chi^2/N < 2: NIE (63.09 / 21 = 3.00)
 H1046b brak |z| > 5 w glownych: NIE (max 5.17)
 H1046c najwiekszy |z| (R5) to Ps: TAK (nu0, Ps o, z -4.28)
-H1046d klasa P wzgl. < 1e-4: TAK (max 5.61e-05)
+H1046d klasa P wzgl. < 1e-4: TAK (max 4.56e-06)
 H1046e chi^2 wodoru (7 wierszy) < 15: TAK (9.80)
 H1046n nowe wiersze |z| < 2 w kazdym kanale: TAK
 NASTEPNY CEL (R5): nu0 (Ps o), reszta -2.6092 MHz = z -4.28 wobec Gurung et al., PRL 125, 073002 (2020)

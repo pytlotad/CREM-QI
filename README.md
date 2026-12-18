@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Linia 21 cm wodoru w modelu zgodna z teorią do kilku milionowych (audyt 1148)
+
+Wpisaliśmy do silnika znane poprawki do linii nadsubtelnej wodoru, zebrane w poprzednich trzech audytach: relatywistyczną,
+kwantowo-elektrodynamiczne, rozmiar i odrzut protonu dla stanu 1S oraz zmierzoną teoretycznie różnicę między 2S a 1S.
+Linia 21 cm ma teraz w modelu 1 420 399,28 kHz zamiast 1 420 485,45 kHz, czyli odbiega od pomiaru o 6,5 kHz (4,6 milionowych)
+zamiast 80 kHz. W stanie 2S różnica spadła z 3,9 do 0,8 kHz, z tą samą względną wielkością — obie reszty to polaryzowalność
+protonu, której teoria z tego przeglądu nie liczy. Poprawka nie przesuwa środka poziomów, więc najdokładniejsza linia 1S–2S
+się nie zmienia. Wszystkie dotychczasowe biegi kontrolne wyszły bajt w bajt takie same, walidacja przeszła, a przełącznik
+`CREM_NO_H_HFS_QED=1` przywraca poprzedni stan. To import z literatury, nie wynik dynamiki modelu.
+
 #### Różnica między nadsubtelną 2S i 1S: teoria i pomiar zgodne, model gotowy do importu (audyt 1147)
 
 Przeczytaliśmy pracę Karshenboima i Iwanowa z 2002 roku, która liczy dokładnie tę kombinację linii nadsubtelnych 2S i 1S,

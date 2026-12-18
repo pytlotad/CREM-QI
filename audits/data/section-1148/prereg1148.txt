@@ -16,3 +16,22 @@ HIPOTEZY
  Ograniczenie pamieci ulimit -v 4000000, kontrola OOM (journalctl).
 DECYZJA: H1148s i H1148r TAK -> zmiana zostaje domyslna; ana1046 HFS1S_H/HFS2S_H przepisane na nowe wartosci;
  inaczej przelacznik odwrocony (opt-in) i opis.
+
+UZUPELNIENIE 1 -- 2026-12-18 23:29:50 CET
+CZASY: prereg 2026-12-18 20:40:29; zmiana kodu po commicie preregu, sonda p1148 do 20:41:34 (mtime); regresja rownolegla 20:42-21:47 (odrzucona, ponizej); walidacja
+  (val.sh, uruchomiona na prosbe autora) zakonczona 21:00:49 (mtime); regresja sekwencyjna 21:48-23:29.
+ODSTEPSTWA: (1) pierwszy bieg sondy bez gSingletChannelEligible = true nie trafil w galaz F (HFS 710,2 MHz = klasyczny kontakt
+  antyrownolegly); flaga ustawiona jak w walidacji, wynik ponizej.  (2) Pierwsza regresja z xargs -P 3 (plus walidacja rownolegle)
+  dala DIFF takze w Ps i w new_off: budzet zegarowy 90 s na zdarzenie przy 4 watkach na bieg -- cenzura zalezna od obciazenia
+  (jak 722 w 721); przerwana (TaskStop), log out/reg1148_parallel.log; powtorzona sekwencyjnie (-P 1) jak 1037.
+  (3) Walidacja nie mogla byc uruchomiona przez agenta (hook prywatnosci): skrypt runs/val.sh, uruchomiony po prosbie autora.
+  (4) Walidacja porownana z 1043 (najnowsza zapisana): zmieniaja sie tylko linie 2p -> 1s wodoru.
+WERDYKTY
+ H1148s TAK: 1S F1-F0 1420399,280851 kHz, 2S 177556,029231 kHz, 3S 52609,19 kHz; srodek ciezkosci F 0 (<= 2e-12 kHz);
+   z CREM_NO_H_HFS_QED=1: 1420485,451877 / 177560,681485 kHz (= 1147).  Czynnik 0,999939336918 (n = 1), 0,999973799079 (n >= 2).
+   Wobec pomiaru: 1S -6,471 kHz = -4,56e-6 (Hellwig 1970), 2S -0,805 kHz = -4,53e-6 (Kolachevsky 2009) (ana1046 przeliczone).
+ H1148r TAK: old (8704b17e) vs new i new_off -- 12/12 SAME bajtowo (takze 5H: energia F stanu S nie wchodzi do eksperymentu 5).
+ H1148v TAK: PASS 72/72, EXIT 0; wiersze [W] bez zmian; linie 2p -> 1s: 2P1/2 +8,91e-11 eV (dolny F = 1 obnizony o 21,54 kHz),
+   2P3/2 -2,673e-10 eV (dolny F = 0 podniesiony o 64,63 kHz) -- dokladnie zmiana energii F stanu 1S; w limicie 5e-10.
+ Brak OOM (journalctl).
+DECYZJA: wg preregu -- zmiana zostaje domyslna; ana1046 HFS1S_H / HFS2S_H przepisane (klasa P: max wzgl. 5,61e-5 -> 4,56e-6).

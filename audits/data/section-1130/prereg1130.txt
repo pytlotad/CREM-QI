@@ -1,0 +1,18 @@
+PREREG 1130 -- 2026-12-18 17:07:30 CET
+ZRODLO RESZTY n = 3 (1129) W ODCZYCIE: BAZA POPRAWKI SRODKA MASY I OKNA (wodor; srednia kanalow F; Ps nie dotyczy).  Sama analiza biegow 1124 / 1126 /
+1129, bez nowych biegow; SILNIK NIETKNIETY.  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z 1129).
+METODA (ana1130.py)  Odczyt z 1128 / 1129; poprawka srodka masy cm = (dE - <dE>_baza) - (mu / n^3) (dJ - <dJ>_baza), dE = EJa - EJi, dJ = dJc.
+  Dotad baza = obiegi 2 - 21 (przy n = 3 to ok. 3400 j.a., w czasie ustalania startu nominalnego).  Nowa baza = obiegi z t w 1e4 - 2e4.
+  Reszta = srednia kanalow D - Sommerfeld(k = L) - PR - odrzut, okno 2e4 - 5e4; dodatkowo okna 1 - 3e4 i 3 - 5e4 (nowa baza).
+JUZ PRZED PREREGIEM (ujawnione)  Reszty 1129 przy starej bazie: -0,379 / -0,314 / +0,011 / +0,015 / -0,167 MHz.  Kolumn dE, dJ ani innych baz nie ogladalem.
+REGULY
+ H1130b  (GLOWNA) przy nowej bazie |reszta| <= 0,1 MHz dla wszystkich 5 stanow n = 3.   Przewidywanie: NIE (niska; zgaduje, ze baza tlumaczy czesc).
+ H1130s  stany L 2 (3P3/2, 3D3/2) zmieniaja sie o <= 0,02 MHz.   Przewidywanie: TAK.
+ H1130c  kontrola: 2P1/2 (1124 N), 1S L 1 i 2S L 1 (1126) zmieniaja sie o <= 0,05 MHz.   Przewidywanie: TAK.
+ RAPORT  reszty przy obu bazach, okna 1 - 3e4 / 3 - 5e4.
+DECYZJA
+- b, s, c TAK: reszta 1129 to artefakt bazy odczytu; poprawic baze (obiegi po ustaleniu) i powtorzyc slepy test na NOWYM zestawie stanow (np. n = 4).
+- b NIE: baza nie tlumaczy reszty (calej) -- nastepny krok: biegi n = 3 ze strojonym startem.
+- c NIE: nowa baza psuje odczyty, ktore trzymaly -- baza nie jest wolnym wyborem; wrocic do starej.
+- Wpis 1116 bez zmian.
+LIMITS  Tylko dwie bazy i dwa okna; jedna dlugosc biegu.

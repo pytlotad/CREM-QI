@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy klasyczne pole może samo wyznaczyć chwilę emisji fotonu? Odpowiedź leży za paywallem (audyt 1151)
+
+Szukaliśmy w literaturze teorii, w której pole elektromagnetyczne nie jest kwantowane, a wzbudzony atom i tak świeci tak
+jak w przyrodzie: z prawdopodobieństwem malejącym wykładniczo od pierwszej chwili. Przy okazji poprawiliśmy poprzedni
+audyt: nasz prototyp pola lokalnego już wyznacza tempo świecenia stanu 2p z samego pola, z dokładnością około 10 procent,
+ale jego zanik zaczyna się z opóźnieniem, a nie od razu. Najbliższa odpowiedź to praca Baruta i Dowlinga z 1990 roku:
+twierdzą, że opóźnienie znane z wcześniejszych teorii to błąd rachunku i że poprawnie wychodzi zwykły zanik wykładniczy.
+Mamy jednak tylko streszczenie, bo pełny tekst jest płatny. Zanim pójdziemy dalej, trzeba go przeczytać.
+
 #### Ciągłe promieniowanie zamiast fotonów nic by nie dało — na razie (audyt 1150)
 
 W silniku elektron traci energię tylko skokami, przez fotony; między fotonami orbita jej nie traci. Zapytaliśmy, czy

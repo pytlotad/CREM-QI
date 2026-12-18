@@ -15623,3 +15623,7 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1114a. WYNIK.  Wg preregu h TAK; q (glowna) NIE: QN - PN -2,02 MHz, Q nie wraca do celu (x -6,9e-4); p NIE: poziom P stoi do 3e5, potem okna 100 tys. do 0,03; s, t NIE (s, t nie slepe).
 1114b. POST HOC.  Bez Q: +0,0047 / +0,0314 +- 0,006 / 0,004 MHz; srednia F +0,042 od pomiaru jak 1112, F1 - F0 0,027 zamiast 0,007.  Szum odczytu D na cykl rosnie z t: 0,04 -> 0,13 MHz (P).
 1114c. DECYZJA.  Linia 2P z biegu ma blad odczytu 0,01 - 0,02 MHz; nie podawac dokladniej.  Nastepny krok: zrodlo szumu odczytu rosnacego z t, przed siatka DX.
+1115. Zrodlo szumu odczytu D: rozklad D = EJs + mu/2J^2 + faza + c.m. na archiwach 1114 P i 1111 N, bez biegow (audits/data/section-1115/prereg1115.txt).
+1115a. WYNIK.  Wg preregu h TAK; g (glowna) NIE: EJs i mu/2J^2 z czasem maleja, udzialy ujemne (wzor zle postawiony); n NIE.
+1115b. POST HOC.  Korelacja roznic EJs i mu/2J^2 w P -0,99 -> -0,53; czesc niezalezna J 3e-11 -> 1,3e-10 na cykl (rzad ulp(t)); w N 1,8e-10 stale.  Daje ok. 0,004 MHz na okno 100 tys.
+1115c. DECYZJA.  Szum na cykl nie ogranicza linii; ogranicza wolna skladowa poziomu P po 3e5 (zrodlo nieznane).  Granica 0,01 - 0,02 MHz zostaje.

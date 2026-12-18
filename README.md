@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Szum, który nie jest winny (audyt 1115)
+
+W 1114 odczyt poziomu z każdego obiegu szumiał tym mocniej, im dłużej trwała symulacja. Rozłożyliśmy ten odczyt na części:
+energię orbity, jej działanie (J) i dwie małe poprawki. Poprawki nie szumią wcale. Energia i działanie szumią mocno, ale na początku
+biegu niemal idealnie razem, więc w odczycie poziomu się znoszą. To prawdziwe drganie orbity, które z czasem gaśnie.
+
+Z czasem zostaje to, co w obu częściach jest niezależne, i ta część rośnie. W działaniu to jedna dziesięciomiliardowa na obieg, mniej
+więcej tyle, ile wynosi dokładność zapisu czasu w komputerze przy tak długiej symulacji. Taki szum uśrednia się jednak prawie całkowicie.
+Na wynik linii wpływa około dziesięć razy słabiej niż wolne wędrowanie poziomu, które widzieliśmy w 1114. To ono ogranicza
+dokładność linii z symulacji, a jego źródła wciąż nie znamy.
+
 #### Przyrząd ma swoją granicę (audyt 1114)
 
 Chcieliśmy wiedzieć, dlaczego wynik linii 2P zmienia się o około 0,01 MHz zależnie od tego, który fragment symulacji weźmiemy.

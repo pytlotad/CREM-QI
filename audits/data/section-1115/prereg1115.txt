@@ -19,3 +19,19 @@ DECYZJA
 - g TAK: poprawic odczyt tego skladnika w prototypie (np. sumowanie kompensowane, czas cyklu liczony wzgledem poczatku cyklu) i sprawdzic na krotkim biegu.
 - g NIE (szum rozlozony): szum z kasowania miedzy skladnikami (sprawdzic korelacje); szukac wspolnej przyczyny (czas t, granice cyklu).
 LIMITS  Tylko H 0,0025, U0 2e-7; tylko 2P; korelacja nie dowodzi przyczyny w kodzie.
+UZUPELNIENIE 1 -- 2026-12-18 12:17:31 CET (po analizie; out/ana1115.txt, out/post1115.txt)
+CZASY  analiza 12:16 - 12:17; bez biegow.
+ODSTEPSTWA  brak.  (numpy ostrzega o dzieleniu przy korelacjach skladnika c, ktory ma zerowy rozrzut w P: nan w raporcie, bez wplywu na reguly.)
+WERDYKTY  (F = 0 / F = 1)
+ H1115h  TAK  |a + b + c + d - D| <= 1,6e-7 MHz.
+ H1115g  NIE  a i b ze wzrostem t MALEJA (P: a 0,23 -> 0,09, b 0,23 -> 0,18 MHz), udzialy ujemne (-2,2 / -1,2 i -2,5 / -1,5); c, d ok. 0.
+         Wzor na udzial byl zle postawiony: szum D rosnie, bo a i b przestaja sie kasowac, nie dlatego, ze ktorys rosnie.
+ H1115n  NIE  (dominujacy wg wzoru: c / d, liczby bez znaczenia).
+RAPORT  korelacja roznic a, b (650 - 1000 tys.): P -0,53 / -0,54, N -0,84 / -0,85.
+POST HOC (post1115.py)  W P korelacja a - b slabnie: -0,99 (50 - 175 tys.) -> -0,92 -> -0,72 -> -0,53 (650 - 1000).  Wspolna, kasujaca sie czesc to fizyczne
+  wahanie orbity (energia i J razem), gasnie.  Czesc niezalezna rosnie: EJs 0,036 -> 0,080, J 0,036 -> 0,152 MHz, czyli J 3,1e-11 -> 1,3e-10 na cykl;
+  ulp(t) przy t 1e5 / 1e6 to 1,5e-11 / 1,2e-10 (podobny rzad, rosnie z t, ale nie proporcjonalnie na koncu).  W N czesc niezalezna stoi przy 0,19 - 0,22 MHz
+  (1,7 - 1,9e-10 w J) od poczatku.  Bialy szum 0,15 MHz na cykl daje ok. 0,004 MHz na okno 100 tys. - mniej niz skoki okien P z 1114 (do 0,03);
+  std roznic D (0,15) < 1,41 std D (0,19), wiec D ma tez wolna skladowa: to ona, nie szum na cykl, ogranicza linie z biegu.
+DECYZJA  Szum na cykl nie jest glownym ograniczeniem linii 2P.  Hipoteza (nie sprawdzona): niezalezny szum J i EJs z rozdzielczosci czasu t
+  (sprawdzian: krotki bieg z zegarem startujacym od 1e6).  Wolne wedrowanie poziomu P po 3e5 - zrodlo nieznane.  Granica 0,01 - 0,02 MHz z 1114 zostaje.

@@ -1,0 +1,13 @@
+PREREG 1131 -- 2026-12-18 17:14:24 CET
+PRZEGLAD: CO W SILNIKU ZALEZY OD ORBITY LANGERA (L = l + 1/2) I CO ZMIENILBY WARIANT (b) (ORBITY L = l + 1/2 + m_s = k).  Bez biegow, bez zmian kodu;
+dokument review1131.txt.  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 3 z 1130).  Wodor; Ps tam, gdzie silnik dzieli kod (kontakt).
+KRYTERIUM (z gory)  Kazde miejsce w silniku (crem_interactions.cpp, modules/*.hpp), w ktorym wchodzi L = (l + 1/2) hbar albo k = j + 1/2, klasyfikuje jako:
+  Z -- wariant (b) daje to samo z dynamiki (import do zastapienia; dowod w prototypie 1124 - 1130);
+  K -- konflikt: wielkosc liczona z geometrii orbity Langera, ktora przy orbicie L = k zmienia wartosc (trzeba przeliczyc / sprawdzic);
+  N -- neutralne (nie zalezy od wyboru orbity lub jest importem QED liczonym osobno).
+  Zrodlo listy: grep 'Langer', '(l+0.5)', 'l+0.5' w kodzie + komentarze z numerami audytow.
+PRZEWIDYWANIA
+ P1  Z obejmuje import 21 (k = j + 1/2 dla l >= 1) i import 17 (S: Langer + kontakt = F(k = 1)).   Przewidywanie: TAK.
+ P2  K niepuste i obejmuje gestosc kontaktowa stanow S (anihilacja Ps, kontakt wodoru), <r^-3> przy L Langera i tempa E1.   Przewidywanie: TAK.
+ P3  Wariant (b) jako calosc nie jest lokalna zmiana silnika (K >= 3 miejsca).   Przewidywanie: TAK.
+DECYZJA  Dokument zakresu; wybor (zmiana silnika, wariant (a), zostawic) nalezy do autora.  Wpis 1116 bez zmian.

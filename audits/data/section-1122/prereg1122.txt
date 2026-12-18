@@ -1,0 +1,20 @@
+PREREG 1122 -- 2026-12-18 14:09:15 CET
+Cap(W) Z SYNTETYCZNEGO POLA CHI NA DOKLADNEJ ORBICIE KEPLERA (BEZ DOPASOWANIA) I SLEPY BIEG PRZY W 0,125 (wodor 2P1/2, Z1 + Z2; F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE; synth1122.py bez CREM; biegi local1107.cpp bez zmian; SILNIK NIETKNIETY).  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z raportu 1121).
+METODA  synth1122.py (naglowek): pole chi zapisane jak w local1107 (jadro Gaussa W, waga |v| dt / (sqrt(2 pi) W), faza phi_r = calka p_r v_r + czlon spinu ~ 1/r^3
+  znormalizowany do sumy 0 na obieg (spojnosc, dpr ok. 0 w 1120), skoki -pi/2 w punktach zwrotnych), bez siatki; sila FORM 1 z jednolitym opoznieniem D0,
+  CHIP, CHIR; Cap = |<N>| / |sin thch| przy sin thch = 0,5 (galaz N < 0).  Przyblizenia: orbita Keplera bez wahan, jednolite opoznienie, czlon spinu ~ 1/r^3,
+  bez siatki DX (Catmull-Rom) i bez zaniku GAM / FIFO (w stanie ustalonym bez znaczenia).
+JUZ PRZED PREREGIEM (ujawnione)  Zmierzone Cap 0,0337 (W 0,25, 1119 / 1120) i 0,1048 (W 0,5, 1120); W 0,125 w 1120 w zeslizgu (bez pomiaru).
+  Mapa 1121: apocentrum +-45 st. 1,007 / 1,010, th80 4,0 / 7,0 st.  Test techniczny synth1122: orbita kolowa (L 2) -> moment 1e-34 (zero).
+REGULY
+ H1122c  (GLOWNA) Cap_syn(0,25) i Cap_syn(0,5) w +-25 % od 0,0337 i 0,1048.   Przewidywanie: TAK (pewnosc niska-srednia).
+ H1122z  synteza: apocentrum +-45 st. >= 0,9 momentu i th80 w +-30 % od 4,0 / 7,0 st.   Przewidywanie: TAK.
+ H1122b  (GLOWNA, SLEPA) 2 biegi W 0,125 (job W0250 z 1120, W 0,125), U0_chi = 2 x 1,459e-7 / Cap_syn(0,125) (ustawione z wyniku syntezy przed biegami):
+         L trzyma (|x(40 - 50 tys.)| <= 5e-4 i |x(40 - 50) - x(20 - 30)| <= 3e-4) i |<sin thch>| w 0,3 - 0,7, F = 0 i F = 1.   Przewidywanie: TAK.
+ RAPORT  Cap_syn(0,125 / 0,25 / 0,5), wykladnik, Cap z biegu W 0,125.
+DECYZJA
+- c, b TAK: Cap(W) wyprowadzony z reguly zapisu pola (bez dopasowania); nastepny krok: synteza dla 1S i 2S (progi chi), warunek na (U0, W).
+- c NIE, b TAK: synteza trafia skalowanie, nie wartosc -- szukac brakujacego czynnika.
+- b NIE: synteza nie przewiduje progu -- model do poprawy.
+LIMITS  Jeden stan; przyblizenia metody jak wyzej.

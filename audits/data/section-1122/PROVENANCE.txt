@@ -1,0 +1,2 @@
+Audit 1122 -- Cap(W) z syntetycznego pola chi (synth1122.py, bez CREM) i slepy bieg W 0,125 (local1107 bez zmian).
+python3 -B synth1122.py 0.125 0.25 0.5 > out/synth1122.txt;  CAPS=<Cap_syn(0,125)> runs/all.sh;  RUNS=<out/runs> CAPS=<...> python3 -B ana1122.py > out/ana1122.txt

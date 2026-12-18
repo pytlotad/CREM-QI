@@ -1,0 +1,21 @@
+PREREG 1138 -- 2026-12-18 19:13:35 CET
+Dokument zakresu: czy silnik przechodzi na warunki Keppelera (orbity L = |kappa| = j + 1/2) zamiast orbit Langera z importami 17 / 21.
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z 1137).  Bez biegow, kod bez zmian.
+
+PRZED PREREGIEM: review1131.txt (Z1 - Z2: importy 17, 21; K1 - K7: miejsca liczone przy L Langera; N1 - N3); kryterium 987
+  (1 zastepuje import, 2 zgodnosc z pomiarem nie gorsza o wiecej niz rzad, 3 bez otwartego wyboru, 4 odpowiednik w silniku); 1137.
+  Kodu silnika w miejscach K1 - K7 w tej sesji nie czytano.
+
+REGULY
+ P1  Kazde z K1 - K7 klasyfikowane z kodu (plik:linia): R = wielkosc kluczowana przez l (l odtwarzalne z L i m_s: l = L - 1/2 - m_s),
+     zmiana orbit wymaga tylko przekluczowania, wynik bez zmian; G = wielkosc liczona z geometrii orbity (mimosrod, r_min, L^2),
+     ktora przy L = |kappa| zmienia wartosc.  Przewidywanie: K2, K3, K5, K7 -> R; K1, K4, K6 -> G.  Raport.
+ P2  Dla kazdego G: oszacowanie zmiany mierzonej wielkosci przy L_l -> |kappa| ze wzorow usrednionych po orbicie Keplera
+     (stan n = 2; 1S dla K1) i porownanie z obecnym odchyleniem od pomiaru (z tabeli silnika Model.md).
+     Kryterium 987(2) zlamane, jesli nowe odchylenie > 10 x obecne.
+ P3  (GLOWNA) Przeniesienie przechodzi 987, jesli: Z1, Z2 zastapione (tak z 1131), P2 bez zlamania, brak otwartego wyboru.
+     Przewidywanie: NIE (K1 lub K4 lamie 987(2)).
+DECYZJA (z gory)
+ P3 NIE -> orbity L = |kappa| zostaja w prototypie; importy 17 / 21 dostaja w tabeli importow zrodlo zasady (Keppeler 2003, 1137)
+   zamiast "QM / Dirac", status importu bez zmian; seria zamknieta.
+ P3 TAK -> plan zmiany kodu silnika do decyzji autora (osobny audyt).

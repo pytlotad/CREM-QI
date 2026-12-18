@@ -1,0 +1,26 @@
+PREREG 1124 -- 2026-12-18 14:45:38 CET
+JEDNO PROWADZENIE (W*, U0) DLA 1S, 2S, 2P1/2 I 2P3/2: GESTSZA SYNTEZA W I SLEPE BIEGI (wodor; F = 0 i F = 1 osobno; Ps nie dotyczy).
+OFFLINE: synth1123.py i local1107.cpp bez zmian; SILNIK NIETKNIETY.  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z 1123 wraz z linia 2P).
+ETAP 1 (synth1124.sh)  synteza 1S, 2S, 2P1/2 przy W = 0,35 ... 0,70 co 0,05; sel1124.py: W* = W z siatki minimalizujace max_s U*chi(W, s), U*chi = N_def / Cap_syn;
+  U0 = 2 x ten max (jedna amplituda dla psi i chi, KAPPA = KAPR = -U0, zapas 2 jak w 1119 / 1122).  Wynik etapu 1 wypchniety PRZED biegami.
+ETAP 2 (runs/all.sh, jobs1124.py; 10 biegow do t 5e4, SRET 0 = Z1 + Z2, H 0,0025):
+  S1: 1S (N0 1, E0 0,866, start nominalny), spiny jak 2P1/2 w 1119 (F0 0,5 / -0,5; F1 -0,5 / -0,5) -- wybor ujawniony.  S1K: kontrola 1S bez chi (KAPR 0).
+  S2: 2S (N0 2, E0 0,968).  N: 2P1/2 jak 1119 C200 (start strojony z 1111 N).  P: 2P3/2 jak 1111 P (SRET 1 -> 0).
+  Porownanie poziomow z biegami 1111 (N, P; SRET 1, U0 2e-7, W 0,25 -- ustawienie wpisu 1116) w oknie 2e4 - 5e4.
+JUZ PRZED PREREGIEM (ujawnione)  1123: Cap_syn na siatce co 2x; min progu chi 1S 1,37e-5 Ha przy W 0,5 (sasiednie 1,93e-5 przy 0,25, 5,59e-5 przy 1,0).
+  1S i 2S nigdy nie byly prowadzone w prototypie; 1119: 2P1/2 przy Z1 + Z2 (W 0,25) poziom -2,3 MHz od biegu SRET 1.  Generator zadan sprawdzony na
+  zmyslonym W* (0,999), bez biegow.
+REGULY (ana1124.py; trzymanie: |x(40 - 50 tys.) - x(20 - 30 tys.)| <= 3e-4)
+ H1124s  W* w 0,4 - 0,6.   Przewidywanie: TAK.
+ H1124h  (GLOWNA, SLEPA) 1S przy (W*, U0): bez STOP, L trzyma i |<sin thch>| w 0,2 - 0,8, F = 0 i F = 1.   Przewidywanie: TAK (srednia).
+ H1124k  kontrola 1S bez chi: |x(40 - 50) - x(10 - 20)| >= 1e-2 (N_def 4,7e-6 na j.a. daje ok. 0,1 w 2e4).   Przewidywanie: TAK.
+ H1124z  2S przy (W*, U0): bez STOP, L trzyma.   Przewidywanie: TAK.
+ H1124p  2P1/2 przy (W*, U0): L trzyma, |D - D(1111 N)| <= 10 MHz.   Przewidywanie: TAK (niska; U0 ok. 100 x wieksze niz w 1116).
+ H1124l  (GLOWNA) zmiana linii 2P3/2 - 2P1/2 wobec pary 1111 w tym samym oknie: |dl| <= 10 MHz, F = 0 i F = 1.   Przewidywanie: TAK (niska).
+ RAPORT  Cap z biegow, opoznienia, poziomy, linia w MHz / cm / ueV.
+DECYZJA
+- h i l TAK: jedno prowadzenie (W*, U0) trzyma stany i nie psuje linii w 10 MHz; nastepny krok: dlugie biegi linii 2P przy (W*, U0) (dokladnosc 1114).
+- h TAK, l NIE: orbity trzymaja, linia sie przesuwa -- konflikt jednego prowadzenia z linia; do decyzji: osobne U0chi albo zrodlo przesuniecia.
+- h NIE (przy k TAK): synteza nie przewiduje 1S -- propozycja z 1123 upada.  k NIE: 1S w prototypie nie dryfuje bez chi -- regula h bez znaczenia.
+- Wpis 1116 bez zmian (biegi krotkie).
+LIMITS  Biegi 5e4 (szum linii kilka MHz); start 1S i 2S nominalny; odczyt poziomu D tylko dla n = 2 (1S / 2S bez poziomu); 2P3/2 bez chi-progu (kolowa).

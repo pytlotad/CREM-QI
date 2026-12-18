@@ -1,0 +1,31 @@
+SCOPE 1145 -- import QED nadsubtelnej wodoru (dokument zakresu, bez zmian kodu)
+Zrodlo: Eides, Grotch, Shelyuto, Phys. Rep. 342, 63 (2001), hep-ph/0002158 v2 (PDF, tekst z pdftotext):
+  eq.(271) E_F; Tab. XII-XV (nierekoilowe); Tab. XIX (wodor); eq.(406)-(409).  Liczby: out1145.txt.
+
+1. CO SILNIK MA.  A = (2/3) g_e g_p mu_B mu_N |psi(0)|^2 z masa zredukowana = E_F (1 + a_e):
+   g_e = 2,00231930436092 (physical_constants.hpp:38, a_e mierzone), g_p = 5,5856946893 (particle_species.hpp:63),
+   |psi(0)|^2 z n_QR (secular_spin_orbit.hpp:866-876).  E_F ze stalych silnika 1418840,09 kHz (Eides 1418840,11),
+   E_F (1 + a_e) = 1420485,45 kHz = wartosc silnika 1420485,5 (ana1046).  P1 TAK.
+2. CZEGO BRAKUJE (ppm E_F; kHz w H).
+   B1 nierekoilowe QED poza a_e: -23,56 ppm = -33,43 kHz.  Wiodace: Breit +79,88 (relatywistyczny, (3/2)(Za)^2),
+      a(Za) linia elektronu -136,16, a(Za) polaryzacja +39,94, a(Za)^2 log -9,61, nielog +2,12, reszta +0,27.
+      Breit = poprawka Diraca do gestosci w zerze -- kandydat do wyprowadzenia w silniku zamiast importu (orbita
+      relatywistyczna); radiacyjne a(Za)... = petle QED (jak 1013): import.
+   B2 struktura protonu: Zemach -42,43 ppm = -60,2(1,6) kHz (promien Zemacha z czynnikow ksztaltu; Eides bierze
+      r_p = 0,891(18) fm, dopasowanie dipolowe); poprawki do Zemacha -0,67 ppm.
+   B3 odrzut: +5,22 +0,46 +0,09 ppm = +8,2 kHz (proton jako czastka z czynnikami ksztaltu; nie z (m/M) dla
+      punktu -- Eides str. 181: wzory mionium daja zly wynik).
+   B4 drobne: VP mionowa/hadronowa, slabe: +0,16 ppm.
+   Suma B1-B4 -60,73 ppm = -86,17 kHz -> teoria bez polaryzowalnosci 1420399,30 kHz (Eides 1420399,3(1,6)).
+3. WYNIK.  Silnik - pomiar = +79,75 kHz (+56,2 ppm).  Po imporcie B1-B4: -6,45 kHz = -4,55 ppm (Eides (409):
+   -4,5(1,1) ppm).  Prog 1 ppm nie spelniony: P2 NIE.  Brakuje polaryzowalnosci protonu (Eides: nieznana,
+   tylko ograniczenie (362)) i dokladniejszego promienia Zemacha (niepewnosc 1,1 ppm = 1,6 kHz).
+4. 2S.  Silnik 2S = 1S/8 (n^-3 z n_QR), wiec D21 = 8E(2S) - E(1S) = 0; z pomiarow (Kolachevsky 2009, Hellwig 1970)
+   D21 = 48,923 kHz.  Tab. XIX nie podaje 2S/D21; czlony zalezne od n (Breit 2S, a(Za)^2 ...) bez zrodla w tej sesji.
+5. WEJSCIA (P4).  Mierzone: g_p (jest), a_e (jest), alpha (jest).  Teoria QED (tylko alpha): B1, B4 -- jak blok 1013.
+   Model + pomiar: B2/B3 (czynniki ksztaltu protonu z rozpraszania e-p; wybor dopasowania i r_p jest otwarty --
+   Eides str. 215 "to a certain extent subjective"); polaryzowalnosc: teoria + funkcje struktury, w zrodle brak.
+6. PLAN (do decyzji autora).  Krok a: import B1 + B4 (czysta QED, -23,4 ppm, przelacznik CREM_NO_H_HFS_QED);
+   reszta 1S +32,8 ppm (Zemach/odrzut).  Krok b: B2 + B3 z cytowanym r_Z -- wybor zrodla r_Z i polaryzowalnosci
+   wymaga nowszego przegladu teorii HFS wodoru (Eides 2001 sprzed nowych pomiarow r_p; nie czytany w tej sesji).
+   Krok c: 2S/D21 ze zrodla (Karshenboim i Ivanov 2002) -- osobny odczyt.

@@ -1,0 +1,35 @@
+alpha^-1 silnika = 137.035999177  a_e = 0.00115965218  kappa = 1.792847345
+P1  E_F (stale silnika) = 1418840.09 kHz ; Eides (407) 1418840.11(3)(1)
+    E_F(1+a_e) = 1420485.45 kHz ; silnik (ana1046) 1420485.5 kHz -> roznica -0.05 kHz
+P2a rozklad niedopasu nierekoilowego (wiodace wiersze tablic, ppm E_F):
+    Breit (XII)                                     +79.88 ppm =  +113.34 kHz w H
+    a(Za) linia elektronu ln2-13/4 (XIV)           -136.16 ppm =  -193.18 kHz w H
+    a(Za) polaryzacja 3/4 (XIV)                     +39.94 ppm =   +56.67 kHz w H
+    a^2(Za) polaryzacja 1- i 2-petlowa (XIV)         +0.36 ppm =    +0.51 kHz w H
+    a(Za)^2 log linia elektronu (XV)                 -9.61 ppm =   -13.63 kHz w H
+    a(Za)^2 nielog linia elektronu (XV)              +2.12 ppm =    +3.01 kHz w H
+    a(Za)^2 polaryzacja log + nielog (XV)            +0.30 ppm =    +0.42 kHz w H
+    suma wiodacych -23.17 ppm; reszta (pozostale wiersze XIV-XV, iloczyny z a_e) -0.39 ppm
+P2  czlony brakujace w silniku (wzgledem E_F Eidesa, kHz, ppm E_F):
+    niedopas nierekoilowy (Breit + radiacyjne poza a_e) = Tab.XII-XV - E_F(1+a_e)   -33.431    -23.56 ppm
+    Zemach -2(Za)m<r>(2) = -42.4(1.1)e-6                                         -60.200    -42.43 ppm
+    odrzut (Za)(m/M) 5.22e-6                                                      +7.410     +5.22 ppm
+    odrzut (Za)^2(m/M) Bodwin-Yennie 0.4585e-6                                    +0.650     +0.46 ppm
+    log (Za)^2 m^2 rp^2                                                           -0.002     -0.00 ppm
+    log (Za)^3 m/Lambda                                                           -0.016     -0.01 ppm
+    elektron a(Za)m/Lambda                                                        +0.170     +0.12 ppm
+    foton a(Za)m/Lambda                                                           -1.100     -0.78 ppm
+    elektron a(Za)m/M                                                             +0.160     +0.11 ppm
+    foton a(Za)m/M                                                                -0.030     -0.02 ppm
+    VP mionowa                                                                    +0.100     +0.07 ppm
+    VP hadronowa                                                                  +0.040     +0.03 ppm
+    slabe                                                                         +0.080     +0.06 ppm
+    suma brakujacych -86.17 kHz = -60.73 ppm
+    teoria bez polaryzowalnosci = 1420399.30 kHz (Eides: 1420399.3(1.6))
+    pomiar (406) 1420405.7517667(9) kHz = 21.1061 cm = 5.8743 ueV
+    silnik - pomiar      = +0.0797 MHz = +3.296e-04 ueV  (+56.17 ppm)
+    po imporcie - pomiar = -0.0064 MHz = -2.667e-05 ueV  (-4.55 ppm; Eides (409): -4.5(1.1) ppm)
+    prog P2: |po imporcie - pomiar| <= 1 ppm (1.42 kHz) -> NIE
+P3  2S: silnik 177560.6815 kHz, pomiar 177556.8343(0.0067) kHz -> +0.0038 MHz = +1.591e-05 ueV
+    D21 = 8E(2S)-E(1S): pomiar 48.923 kHz, silnik 0 (2S = 1S/8 z konstrukcji)
+    Tablica XIX Eidesa nie podaje 2S ani D21 -> czlony 2S bez zrodla w tej sesji

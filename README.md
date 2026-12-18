@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Nadsubtelna wodoru: wiemy już dokładnie, czego brakuje (audyt 1145)
+
+Linia 21 cm wodoru w modelu wychodzi o około 80 kHz za wysoka, czyli o 56 milionowych części. Sprawdziliśmy, skąd ta różnica.
+Model liczy tę linię najprostszym wzorem Fermiego z zmierzonymi momentami magnetycznymi elektronu i protonu, i robi to
+poprawnie: zgadza się z tym samym wzorem w przeglądzie teorii (Eides, Grotch, Shelyuto, 2001) do 0,02 kHz. Różnica
+z pomiarem to suma znanych poprawek, których model nie ma: relatywistycznej, kwantowo-elektrodynamicznych, rozmiaru
+protonu i jego odrzutu. Po ich dodaniu reszta spada do około 6 kHz, czyli 4,5 milionowych części, i to jest stan samej
+teorii: brakuje jeszcze polaryzowalności protonu, której ten przegląd nie liczy. Dla stanu 2S model po prostu dzieli
+wartość 1S przez 8, a pomiary pokazują, że to nie wystarcza o około 49 kHz w ośmiokrotności. Zapisaliśmy plan importu
+w trzech krokach; który z nich robić, decyduje autor.
+
 #### Liczby a_e nie wyprowadzimy — i nikt dotąd tego nie zrobił klasycznie (audyt 1144)
 
 Zapytaliśmy, czy model mógłby sam wyprowadzić wartość anomalnego momentu magnetycznego elektronu. W fizyce tę liczbę liczy

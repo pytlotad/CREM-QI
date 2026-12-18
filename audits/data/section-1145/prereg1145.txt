@@ -15,3 +15,18 @@ REGULY
 DECYZJA (z gory)
  P2 TAK -> plan importu (blok jak 1013, przelacznik CREM_NO_H_HFS_QED) do decyzji autora, osobny audyt ze zmiana kodu i regresja.
  P2 NIE -> opisac, czego brakuje w zrodle lub w silniku.
+
+UZUPELNIENIE 1 -- 2026-12-18 20:26:45 CET
+CZASY: prereg 2026-12-18 20:23:15; zrodlo (PDF Eidesa przez agenta web-fetch, tekst lokalnie pdftotext), ana1145.py, scope1145.txt po commicie preregu.
+ODSTEPSTWA: (1) agent nie przeczytal HTML (obciety przed czescia HFS); PDF wyciagniety lokalnie z pliku pobranego przez agenta.
+  (2) Czlony nierekoilowe w tablicach XII-XV podane w kHz dla mionium; dla wodoru przeliczone jako ulamek E_F(Mu) (Eides str. 181:
+  te same poprawki nierekoilowe); suma wiodacych -23,17 ppm vs -23,56 ppm z (408) -- reszta -0,39 ppm z niewypisanych wierszy.
+  (3) Rachunek w glowie z preregu (-56 ppm) zgadza sie co do znaku i rzedu; Breit+radiacyjne+struktura = -60,7 ppm, nie -56.
+WERDYKTY
+ P1 TAK: E_F ze stalych silnika 1418840,09 kHz (Eides 1418840,11); E_F(1+a_e) = 1420485,45 kHz = silnik 1420485,5 (0,05 kHz).
+ P2 NIE: brakujace czlony -86,17 kHz (-60,73 ppm): nierekoilowe QED -33,43, Zemach -60,2, odrzut +8,19, reszta -0,73.
+    Po imporcie -6,45 kHz = -4,55 ppm (Eides (409) -4,5(1,1)); prog 1 ppm nie spelniony.  Brak: polaryzowalnosc protonu.
+ P3 (raport): silnik 2S - Kolachevsky = +3,85 kHz; D21 pomiar 48,923 kHz, silnik 0 z konstrukcji; zrodlo nie podaje 2S.
+ P4 (raport): QED (B1, B4) tylko z alpha; Zemach i odrzut z czynnikow ksztaltu protonu (wybor dopasowania otwarty);
+    polaryzowalnosc -- w zrodle brak.
+DECYZJA: zgodnie z regula P2 NIE -- opisane braki (scope1145.txt p. 3-6).  Plan importu krokami a/b/c do decyzji autora.

@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Stan podstawowy jako orbita kołowa: prowadzenie działa (audyt 1126)
+
+Sprawdziliśmy w ciemno wariant, w którym stany S dostają orbitę z całkowitym L, tak jak 2P. Stan podstawowy jest wtedy orbitą kołową.
+Przy tym samym ustawieniu prowadzenia co w audycie 1124 stan podstawowy trzyma się bardzo dobrze. Zegar wraca dokładnie w to samo miejsce,
+a pierwsza część pola dokładnie pokrywa straty na promieniowanie. Druga część pola nie jest wcale potrzebna. Tak samo trzyma się stan 2S
+z tą samą orbitą co 2P₁/₂.
+
+Jest jedno zastrzeżenie. Przewidywaliśmy, że 2S i 2P₁/₂ będą miały praktycznie ten sam poziom, a różnią się o 66,5 MHz, z przeciwnym znakiem
+w dwóch stanach spinu protonu. Średnio różnica znika (0,05 MHz), więc część zależna od orbity zgadza się z teorią Diraca. Rozjazd siedzi w części
+zależnej od spinu protonu. Następnym krokiem jest porównanie tej części z pomiarami.
+
 #### Skąd te pół obrotu: spin przesuwa zegar o pół obrotu (audyt 1125)
 
 Rozłożyliśmy przesunięcie zegara na obieg na części, korzystając z już zapisanych symulacji. Ruch w promieniu daje n − L obrotów.

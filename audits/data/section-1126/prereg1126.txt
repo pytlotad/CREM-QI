@@ -22,3 +22,18 @@ DECYZJA
 - z NIE: wariant (b) upada dynamicznie; zostaja (a) albo (c).
 - Wpis 1116 bez zmian.
 LIMITS  Biegi 5e4; poziom 1S nieczytany; jedno ustawienie prowadzenia.
+UZUPELNIENIE 1 -- 2026-12-18 16:15:18 CET (po biegach; out/ana1126.txt)
+CZASY  biegi 15:50:50 - 16:14:55; *.err puste; archiwum runs/runs1126.tar.xz.
+ODSTEPSTWA  brak.
+WERDYKTY (F = 0 / F = 1)
+ H1126z  TAK  (glowna, slepa) 1S L 1, MS2 +1/2: x -2,3e-6 -> -2,5e-7 / -1,7e-7 (trzyma); dpr 0,0000; moment psi +2,59e-7 = promieniowanie -2,59e-7; chi 2e-14 (niepotrzebne).
+ H1126m  TAK  1S L 1, MS2 -1/2: to samo (dpr -1,0000, x -2,6e-7 / -3,4e-7).
+ H1126s  TAK  2S jako L 1, MS2 +1/2: x jak 2P1/2 (od -6e-5 do +2,8e-4), dpr +1,0000, opoznienie chi 0,080.
+ H1126d  NIE  D(S2P) - D(N): -66,595 MHz (F = 0) = -0,2754 ueV = 450,17 cm; +66,492 MHz (F = 1) = +0,2750 ueV = 450,87 cm.
+RAPORT  Skala: Lamb 2S1/2 - 2P1/2 zmierzony 1057,8298(32) MHz (Bezginov i in. 2019) -- prototyp nie ma QED, roznica nie jest Lambem.
+POST HOC  Roznica ma przeciwny znak w F = 0 i F = 1, a srednia kanalow -0,05 MHz: czesc orbitalna (struktura subtelna) jest zdegenerowana jak u Diraca,
+  a +-66,5 MHz siedzi w czlonie zaleznym od spinu protonu (nadsubtelnym) -- odwrocenie obu spinow wzgledem orbity zmienia ten czlon.  Srodek wazony
+  (1 F = 0 + 3 F = 1) / 4: +33,2 MHz.  Regula d byla per kanal, wiec NIE stoi.  1S przy L 1 nie potrzebuje chi (orbita kolowa, N_def = 0).
+DECYZJA  Wg preregu (z, s TAK, d NIE): dynamika wariantu (b) dziala -- 1S i 2S z L calkowitym trzymaja przy jednym prowadzeniu, zegar spojny;
+  ale 2S jako L 1 z MS2 +1/2 rozni sie od 2P1/2 o +-66,5 MHz w kanalach (nadsubtelne), nie o zero.  Nastepny krok: nadsubtelna 2S / 2P1/2 przy (b)
+  wobec pomiarow (identyfikacja stanow), potem odczyt poziomu n = 1.  Wpis 1116 bez zmian.

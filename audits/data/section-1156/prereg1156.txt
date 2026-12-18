@@ -1,0 +1,21 @@
+PREREG 1156 2026-12-19 00:22:34 -- slepy sprawdzian W = hbar/(2 mu alpha c) = a0/(2 mu) w L7: blokady, tau 2p, eps (program ../section-1153/local1153.cpp bez zmian)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 z 1155).
+WIEDZA PRZED PREREGIEM: 1155 -- C1 wybrany przy znanych danych (kopia RADWC 0,5 przy polu prowadzacym W = 2: tau 0,98; minimum progu 1S
+ w torze 1133).  Ustawienie tego audytu -- pole prowadzace L7 przy W = a0/(2 mu) -- nigdy nie bylo liczone; zadnego biegu, nawet probnego,
+ przed preregiem.  W L7 znane przy W = 2: blokady n = 1, 2 trzymaja (971-985), tau 2p 0,94 (979), eps 1,85e-2 (1153).
+USTAWIENIE: linie 978 (1s, q100s2) i 1153 (2p, SELFP 1) bez zmian poza: W = 0,5 a0 (wodor) / 1,0 (Ps) = a0/(2 mu); DX = W/5 (regula 975);
+ RADWC = W (q = 1, kopia = pole prowadzace); RADSUB 2.  KAPPA, KAPR, GAM, C = 137, FACC 3e5, TSEED 1000, ADW 200, TDRAG 1200 bez zmian
+ (jawnie: sila prowadzenia przy innym W nie jest przeskalowana).  Faza 1: 1s TEND 8000, zrzuty 4000 / 8000; faza 2: 2p z tymi zrzutami,
+ TEND 12000 (H) / 20000 (Ps).  Kanaly osobno: wodor F=0, F=1, p-Ps, o-Ps (8 biegow).
+ tau_stat = 2,4188843e-17 s / A_dyn (jak 979; przy W = 2 daje 1,511 ns -- sprawdzone na A_dyn z 1153).
+HIPOTEZY I REGULY:
+ H1156l (blokady): 1s -- J koncowe w 1e-3 od 1; 2p -- J w ostatnim wierszu przed TDRAG w 1e-3 od 2 i J koncowe w 1e-3 od 1; kazdy kanal.
+ H1156t (GLOWNA): tau_stat 2p wodoru w [0,90; 1,10] x 1,600 ns (Bickel, Goodman, Phys. Rev. 148, 1 (1966)), F=0 i F=1.
+ H1156s: tau_stat Ps / wodor w [3,9; 4,1] (QM 4; Ps tylko wobec QM 3,19 ns, brak pomiaru 2P Ps).
+ H1156d: zejscie z progiem eps -- (HALF - TDRAG) r / t_x(eps) w [0,93; 1,07] (1153: 0,953-0,956).
+ Raport bez reguly: eps (prognozy brak), p-Ps / o-Ps i F=0 / F=1 osobno.
+DECYZJA (z gory): H1156l i H1156t TAK -> W = a0/(2 mu) "wyprowadzone warunkowo" w L7 (wspolne pole prowadzace i kopia), L7 przechodzi na nie;
+ kolejny slepy sprawdzian w torze 1116 (2P przy W 0,5) przed zmiana wpisow 1116 / 1133.
+ H1156l NIE -> W = a0/(2 mu) nie utrzymuje orbit przy niezmienionej sile; kandydat tylko dla kopii, W zostaje importem.
+ H1156t NIE przy H1156l TAK -> kandydat odrzucony dla L7 (tau zalezy od pola prowadzacego, nie tylko od kopii); W zostaje importem.

@@ -16,3 +16,18 @@ DECYZJA (z gory)
  H1143r TAK -> przyczyna = osobliwosc punktowego protonu; dla protonu skonczonego (R_p ok. 1,6e-5 a.u. >> |c(a_e)| = 3,1e-8) prawo (5) jest
    dokladne w stanach S przy kazdym g; czynnik L / (L - s) w stanach S przestaje wymagac osobnego statusu importu -- zmiana statusu
    to decyzja autora (pytanie).   H1143r NIE -> przyczyna inna; opisac.
+UZUPELNIENIE 1 -- 2026-12-18 19:43:03 CET (po dp1143.py, out/dp1143.txt)
+CZASY  rachunek po preregu 2026-12-18 19:37:24, jeden przebieg.
+ODSTEPSTWA  ostrzezenia przepelnienia scipy przy R 1e-8 (proby brentq poza oknem); liczby przy R 1e-8 rowne punktowym -- ujawnione.
+WERDYKTY (C 137, 2S1/2; stosunek przesuniecie / prawo (5))
+ H1143k  TAK  R 1e-8: a +0,1 0,99999, a -0,1 0,66663, a -0,5 -0,00024 = punkt.  Po fakcie: a -0,001 przy R 1e-8 daje juz 1,00012 (punkt 0,99612),
+              bo |c(-0,001)| = 2,7e-8, czyli R = 0,37 |c| -- regula zakladala R << |c| dla wszystkich a; zgodne z H1143r.
+ H1143r  TAK  (GLOWNA) R 1e-4: a -0,1 1,00000, a -0,5 1,00036; R 1e-3: 0,99812, 0,99838 (prog 1e-2).
+ H1143m  NIE  przejscie dla a -0,5: -0,00024 (R <= 1e-6 = 0,075 |c|) -> +1,00084 (R 1e-5 = 0,75 |c|) -> 1,00036 -> 0,99838: skok przy R ~ |c|,
+              potem spadek o 2e-3 przy R 1e-3 (ten sam spadek przy a +0,1: 0,99799 -- poprawka rozmiaru jadra rzedu R, nie efekt Pauliego).
+              Regula nie przewidziala dryfu rozmiaru jadra; werdykt zostaje NIE.
+ H1143p  TAK  2P1/2 a -0,5: 1,000071 przy kazdym R.
+WNIOSEK  Odstepstwo stanow S przy g < 2 to osobliwosc punktowego protonu: czlon Pauliego c/r^2 przy c < 0 zmienia zachowanie rozwiazania
+  w obszarze r < |c|; proton o promieniu R >~ |c| przywraca prawo (5) dla obu znakow a.  Dla prawdziwego protonu (R_p ok. 1,6e-5 a.u.)
+  i prawdziwego elektronu (|c| = 3,1e-8) R_p / |c| ~ 500.
+DECYZJA  wg preregu: przyczyna potwierdzona; status czynnika L / (L - s) w stanach S -- pytanie do autora.

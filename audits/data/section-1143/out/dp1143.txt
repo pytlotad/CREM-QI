@@ -1,0 +1,15 @@
+R 0e+00  (R / |c(a=-0,5)| = 0.00e+00)  2S1/2 przesuniecie/prawo  a +0,1: 0.99999  a -0,001: 0.99612  a -0,1: 0.66663  a -0,5: -0.00024 | 2P1/2 a -0,5: 1.000071 (punkt 1.000071)
+/home/teddy/.local/lib/python3.15/site-packages/scipy/integrate/_ivp/rk.py:63: RuntimeWarning: overflow encountered in dot
+  dy = np.dot(K[:s].T, a[:s]) * h
+/home/teddy/.local/lib/python3.15/site-packages/scipy/integrate/_ivp/rk.py:63: RuntimeWarning: invalid value encountered in dot
+  dy = np.dot(K[:s].T, a[:s]) * h
+/home/teddy/Projekty/CREM-QI/audits/data/section-1143/dp1143.py:17: RuntimeWarning: invalid value encountered in scalar add
+  return [(-K + t) * y[0] + r * (e + 2 * C * C - V) / C * y[1], (K - t) * y[1] - r * (e - V) / C * y[0]]
+/home/teddy/Projekty/CREM-QI/audits/data/section-1143/dp1143.py:17: RuntimeWarning: invalid value encountered in scalar subtract
+  return [(-K + t) * y[0] + r * (e + 2 * C * C - V) / C * y[1], (K - t) * y[1] - r * (e - V) / C * y[0]]
+R 1e-08  (R / |c(a=-0,5)| = 7.51e-04)  2S1/2 przesuniecie/prawo  a +0,1: 0.99999  a -0,001: 1.00012  a -0,1: 0.66663  a -0,5: -0.00024 | 2P1/2 a -0,5: 1.000071 (punkt 1.000071)
+R 1e-07  (R / |c(a=-0,5)| = 7.51e-03)  2S1/2 przesuniecie/prawo  a +0,1: 0.99999  a -0,001: 1.00011  a -0,1: 0.66663  a -0,5: -0.00024 | 2P1/2 a -0,5: 1.000071 (punkt 1.000071)
+R 1e-06  (R / |c(a=-0,5)| = 7.51e-02)  2S1/2 przesuniecie/prawo  a +0,1: 0.99999  a -0,001: 1.00011  a -0,1: 1.00054  a -0,5: -0.00024 | 2P1/2 a -0,5: 1.000071 (punkt 1.000071)
+R 1e-05  (R / |c(a=-0,5)| = 7.51e-01)  2S1/2 przesuniecie/prawo  a +0,1: 0.99998  a -0,001: 1.00009  a -0,1: 1.00021  a -0,5: +1.00084 | 2P1/2 a -0,5: 1.000071 (punkt 1.000071)
+R 1e-04  (R / |c(a=-0,5)| = 7.51e+00)  2S1/2 przesuniecie/prawo  a +0,1: 0.99982  a -0,001: 0.99991  a -0,1: 1.00000  a -0,5: +1.00036 | 2P1/2 a -0,5: 1.000071 (punkt 1.000071)
+R 1e-03  (R / |c(a=-0,5)| = 7.51e+01)  2S1/2 przesuniecie/prawo  a +0,1: 0.99799  a -0,001: 0.99805  a -0,1: 0.99812  a -0,5: +0.99838 | 2P1/2 a -0,5: 1.000071 (punkt 1.000071)

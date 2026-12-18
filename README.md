@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Reguła momentu anomalnego elektronu domknięta (audyty 1142 i 1143)
+
+Wróciliśmy do dwóch luk z wyprowadzenia reguły, którą prototyp opisuje anomalny moment magnetyczny elektronu. Pierwsza była
+drobna: we wzorze brakowało jednego czynnika związanego z ruchem protonu. Po poprawce zapisaliśmy prognozę z góry i puściliśmy
+nowe biegi, a wynik zgodził się z nią do około 0,1 MHz. Druga luka była ciekawsza: w stanach S reguła zawodziła dla
+hipotetycznego elektronu o czynniku g mniejszym niż 2. Pokazaliśmy, że winny jest punktowy proton: tuż przy nim człon
+magnetyczny staje się silniejszy niż przyciąganie elektryczne. Wystarczy dać protonowi choćby bardzo mały rozmiar, a reguła
+działa we wszystkich stanach. Prawdziwy proton jest około 500 razy większy od tego progu, więc autor uznał regułę za
+wyprowadzoną dla wszystkich stanów. Sama wartość momentu anomalnego nadal pochodzi z pomiaru.
+
 #### Przejście 1S–2S wodoru zgadza się aż do niepewności stałych (audyt 1141)
 
 Chcieliśmy rozebrać rozbieżność silnika dla najdokładniej zmierzonego przejścia w atomie wodoru. Okazało się, że tabela w

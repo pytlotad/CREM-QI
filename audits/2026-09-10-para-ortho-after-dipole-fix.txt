@@ -15718,6 +15718,12 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1140a. WYNIK.  P1 TAK (czesc calkowita 0 mod 2 pi -- Ps bez k = L + sigma); P2 NIE (c 1 211,05 MHz; 2^3P2 - 2^3P0 R 0,245 / 0,184 wobec 9 873,08 MHz).
 1141. Rozbior reszty 1S - 2S wodoru (section-1141/ana1141.py; bez biegow).
 1141a. WYNIK.  P1 TAK (wiersz [W] nieaktualny od 1013: -0,0038352 MHz, nie -3,16; walidacja nie ma wiersza wodoru); P2 TAK (stale -0,0043328 MHz; reszta +0,0004976 MHz = 0,18 u(R_inf)).
+1143. Stany S przy g < 2: proton skonczony w Dirac-Coulomb-Pauli (section-1143/dp1143.py; bez biegow CREM).
+1143a. WYNIK.  H1143k TAK, H1143r TAK (R >= 10|c|: 2S 1,00000 / 1,00036), H1143m NIE (skok przy R ~ |c| + dryf rozmiaru jadra), H1143p TAK.
+1143b. DECYZJA (autor).  Czynnik L / (L - MS2) wyprowadzony we wszystkich stanach (proton skonczony); a_e import.
+1142. Poprawka mu -> mu^2 i proba g = 1 przy k 1,0 (section-1142; 5 biegow).
+1142a. WYNIK.  H1142c TAK, H1142p TAK (2P1/2 -4,174 / -4,113, 2P3/2 +2,142 / +2,153 MHz wobec -4,273 / +2,048), H1142f NIE (przewidziane).
+1142b. DECYZJA.  Wzor (5) z mu^2; linie z a_e -0,014 MHz (2P), -0,001 MHz (3D).
 1141b. DECYZJA.  Nic do gonienia; wiersz poprawiony.
 1140b. DECYZJA.  Hipoteza odrzucona; spin Ps ciagly w psi (964 / 965); watek spinu 1135 - 1140 zamkniety.
 1139b. DECYZJA.  Regula otwarta; SPHI tylko wodor w granicy nieruchomego protonu; Ps i odrzut poza regula.

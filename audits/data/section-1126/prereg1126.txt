@@ -1,0 +1,24 @@
+PREREG 1126 -- 2026-12-18 15:50:08 CET
+STANY S Z L CALKOWITYM (REGULA L = l + 1/2 + m_s Z 2P): SLEPE BIEGI 1S (L 1, kolowa) I 2S (L 1) PRZY PROWADZENIU Z 1124 (wodor; F = 0 i F = 1 osobno;
+Ps nie dotyczy).  OFFLINE: local1107.cpp bez zmian, SILNIK NIETKNIETY.  Polecenie autora: "Zgodnie z rekomendacja" (wariant (b) z 1125, test w prototypie).
+BIEGI (runs/jobs1126.py; z zadania N 1124: W 0,4, KAPPA = KAPR = -2,499e-5 Ha, SRET 0, H 0,0025, do t 5e4):
+  C1P: 1S jako orbita kolowa L 1 (N0 1, E0 0), spin elektronu MS2 +1/2 (F0 MS1 -1/2, F1 MS1 +1/2 -- jak 2P3/2).
+  C1M: ta sama orbita, MS2 -1/2 (F0 MS1 +1/2, F1 MS1 -1/2 -- jak 2P1/2).
+  S2P: 2S jako L 1 (orbita i strojony start 2P1/2 z N), MS2 +1/2.  Odniesienie poziomu: bieg N 1124 (2P1/2, MS2 -1/2) w oknie 2e4 - 5e4.
+RACHUNEK (z 1125)  dpr = n - L - 1/2 + MS2: C1P 0, C1M -1, S2P +1 -- wszystkie calkowite (spojne).  Orbita kolowa: N_def = 0, chi nie jest potrzebne;
+  prog psi 1S przy L 1: (2/3) alpha^3 = 2,6e-7 Ha, U0 = 2,499e-5 to ok. 96 x prog.  Sommerfeld z k = 1 daje dokladnie poziom Diraca 1S1/2 (tozsamosc).
+JUZ PRZED PREREGIEM (ujawnione)  Nic z tych biegow.  Generator zadan wypisany (sprawdzone podstawienia), bez biegow.  Silnik: S przez L Langera
+  i regule k = L + sigma (1057 / 1058) -- prototyp nie ma tej reguly.  Odczyt D (1112) jest tylko dla n = 2, wiec poziomu 1S tu nie licze.
+REGULY (ana1126.py; trzymanie |x(40 - 50 tys.) - x(20 - 30 tys.)| <= 3e-4; dpr sprowadzone do (-1/2, 1/2], srednia t > 1e4)
+ H1126z  (GLOWNA, SLEPA) C1P: bez STOP, L trzyma, |dpr| <= 0,05, F = 0 i F = 1.   Przewidywanie: TAK (srednia).
+ H1126m  C1M: to samo.   Przewidywanie: TAK (przy L calkowitym kierunek spinu nie psuje spojnosci).
+ H1126s  S2P: to samo.   Przewidywanie: TAK.
+ H1126d  |D(S2P) - D(N 1124)| <= 10 MHz (degeneracja Diraca 2S1/2 = 2P1/2 zachowana; Lamb w silniku z importu).   Przewidywanie: NIE (niska) --
+         ta sama orbita z odwrotnym spinem zmienia znak sprzezenia spin - orbita, wiec spodziewam sie rozszczepienia rzedu struktury subtelnej.
+ RAPORT  dpr, momenty, x; D(S2P) - D(N) w MHz / cm / ueV (skala: Lamb 1057,8298(32) MHz, Bezginov i in. 2019).
+DECYZJA
+- z, s TAK i d TAK: regula L = l + 1/2 + m_s prowadzi 1S i 2S i zachowuje degeneracje 2S / 2P1/2; nastepny krok: odczyt poziomu dla n = 1 i 1S - 2S.
+- z, s TAK i d NIE: dynamika (b) dziala, ale 2S jako L 1 z MS2 +1/2 nie jest poziomem 2S1/2 -- wariant (b) wymaga innej identyfikacji stanow; zestawic z (a).
+- z NIE: wariant (b) upada dynamicznie; zostaja (a) albo (c).
+- Wpis 1116 bez zmian.
+LIMITS  Biegi 5e4; poziom 1S nieczytany; jedno ustawienie prowadzenia.

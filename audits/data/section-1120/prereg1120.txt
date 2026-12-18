@@ -17,3 +17,18 @@ DECYZJA
 - p NIE: Cap nie skaluje sie jak W -- zmierzony wykladnik zastepuje rachunek; model strefy skoku do poprawy.
 - l NIE przy jakims W: chi nie trzyma L przy tym W (np. W 0,125 za blisko DX 0,05) -- podac zakres W.
 LIMITS  Jeden stan, DX 0,05 (W 0,125 to 2,5 kroku siatki), krotkie biegi; Cap z jednego U0_chi na W.
+UZUPELNIENIE 1 -- 2026-12-18 13:47:03 CET (po biegach i analizie; out/ana1120.txt)
+CZASY  start 13:24:19, koniec 13:46:39; *.err puste; archiwum runs/runs1120.tar.xz.
+ODSTEPSTWA  brak.
+WERDYKTY  (F = 0 / F = 1 identyczne)
+ H1120h  TAK  6/6.
+ H1120l  NIE  (glowna) W 0,125: L dryfuje (x do +3,0e-3, moment chi -6,9e-8 wobec potrzebnych 1,54e-7); W 0,25 i 0,5 trzymaja (|x| <= 3,2e-4 / 2,6e-4).
+ H1120p  NIE  (glowna) p = 1,911 (prog 0,6 - 1,4).  Cap 0,0074 / 0,0337 / 0,1048 wobec przewidywanych 0,0169 / 0,0337 / 0,0674.
+ H1120s  TAK  <sin thch> 0,535 / 0,531 / 0,321.
+POST HOC  Przy W 0,125 bieg jest w zeslizgu, wiec jego Cap (0,0074) nie jest pomiarem blokady.  Z dwoch trzymajacych W (0,25 i 0,5): p = 1,64.
+  Przy Cap ~ W^2 prog dla W 0,125 wynosi 1,73e-5 Ha -- dokladnie uzyte U0_chi (blokada brzegowa, jak 1 U*_chi w 1119), co tlumaczy dryf.
+  W 0,5: potrzebne sin D_chi = (1,894e-7 - 3,24e-8) / (4,33e-6 * 0,1048) = 0,346 wobec zmierzonego 0,321.  k = Cap / W^2: 0,539 (W 0,25), 0,419 (W 0,5).
+  Model strefy skoku z derivation1120 jest bledny: poprzeczny gradient fazy rosnie z W (nie jest staly); przyczyna nieustalona.
+DECYZJA  Cap(W) rosnie jak W^1,6 - 1,9 (blisko W^2), nie jak W.  Prog sily chi: U0_chi >= alpha^3 e^2 / (n L^4) / Cap(W), Cap zmierzony; warunek na pare
+  (U0_chi, W) w przyblizeniu U0_chi W^2 >= const (2P1/2: ok. 2,7 - 3,5e-7).  Model strefy skoku do poprawy przed przeniesieniem na 1S (inna geometria).
+  Wpis 1116 bez zmian.

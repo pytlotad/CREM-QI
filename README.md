@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Szersze pole obraca mocniej, niż myśleliśmy (audyt 1120)
+
+Druga część pola, ta, która obraca orbitę, działa tym mocniej, im szerszy jest ślad zostawiany przez elektron (szerokość W).
+Przewidywałem, że jej siła rośnie proporcjonalnie do W. Wyszło prawie jak kwadrat W: przy dwa razy szerszym śladzie siła
+jest mniej więcej trzy i pół raza większa. Przy najwęższym śladzie siła trafiła dokładnie w próg i orbita zaczęła się zaokrąglać.
+
+To ważne dla W: próg drugiej siły zależy od iloczynu jej natężenia i kwadratu szerokości śladu. Mój obrazek tego, skąd siła się bierze,
+okazał się jednak błędny, więc przed sprawdzeniem stanu podstawowego trzeba go poprawić.
+
 #### Dwie siły, dwa rachunki (audyt 1119)
 
 Pole prowadzące elektron ma dwie części. Pierwsza pcha go wzdłuż ruchu i dokłada energię. Druga działa w poprzek ruchu: energii nie

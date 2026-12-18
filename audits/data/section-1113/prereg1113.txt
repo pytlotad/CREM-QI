@@ -1,0 +1,19 @@
+PREREG 1113 -- 2026-12-18 04:58:42 CET
+RESZTA LINII 2P Z PELNEJ DYNAMIKI (+0,014 / +0,021 MHz, 1112): CZY TO BLAD CALKOWANIA?  BIEGI Z POLOWA KROKU (wodor 2P, F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE, local1107.cpp bez zmian; SILNIK NIETKNIETY).  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 2 z raportu 1112).
+JUZ PRZED PREREGIEM (ujawnione)
+- Odczyt 1112 (J_orb = J_tot + Lcm p) na biegach 1111 (H 0,0025) w oknie 50 - 300 tys. (2P3/2: 50 - 200 tys.): +0,0094 / +0,0175 MHz (F = 0 / F = 1); okna 50 - 175 / 175 - 300: +0,014 / +0,019 i +0,022 / +0,027.
+  Srednie x +1,9e-7 / +1,0e-7 (to -0,004 / -0,002 MHz).  Okno 300 - 1000 tys. (1112): +0,014 / +0,021.
+- 1097: przejscie H 0,005 -> 0,0025 zmienilo poprawiony odczyt 2P o ok. 0,01 MHz; przy bledzie ~H^2 nastepna polowa kroku daje ok. 0,0025.
+- Model stanu ustalonego: -0,002 MHz mechanicznie.  Proba sucha (TEND 6 000) i ana1113.py dzialaja (werdykty bez znaczenia).
+BIEGI  4 (runs/jobs1113.py): N (2P1/2, start poprawiony) i P (2P3/2) z 1111, H 0,00125; N do 300 000, P do 200 000.  BETA 0, U0 2e-7, W 0,25.  Ok. 2 h 20 min.
+REGULY (ana1113.py; to samo okno i odczyt dla obu krokow)
+ H1113h  4/4 bez STOP.
+ H1113d  (GLOWNA) polowa kroku zmienia odchylke o <= 0,005 MHz, F = 0 i F = 1.   Przewidywanie: TAK.
+ H1113g  F = 1 przy H 0,00125 nadal ponad 0,015 MHz.   Przewidywanie: TAK.
+ H1113f  roznica F = 1 - F = 0 zmienia sie o <= 0,003 MHz.   TAK.
+ RAPORT  ekstrapolacja H -> 0 (H^2 i H^4).
+DECYZJA
+- d TAK: reszta nie jest bledem calkowania; nastepny podejrzany: siatka pola (DX 0,05) i przyblizenia modelu stanu ustalonego.  g TAK: F = 1 zostaje poza niepewnoscia pomiaru.
+- d NIE: reszta zalezy od kroku; podac wartosc ekstrapolowana H -> 0 jako wynik linii (z zastrzezeniem rzedu bledu).
+LIMITS  Okno krotsze niz w 1112 (do 300 tys.); jedno W, U0; stany S i 3D nie liczone.

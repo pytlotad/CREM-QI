@@ -1,0 +1,21 @@
+PREREG 1115 -- 2026-12-18 12:16:12 CET
+ZRODLO SZUMU ODCZYTU POZIOMU D ROSNACEGO Z t (1114: P 0,04 -> 0,13 MHz na cykl).  ANALIZA ARCHIWOW, BEZ NOWYCH BIEGOW (wodor 2P, F = 0 / F = 1 osobno).
+(OFFLINE; SILNIK NIETKNIETY; local1107.cpp bez zmian).  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z raportu 1114).
+DANE  ../section-1114/runs/runs1114.tar.xz (P_F0, P_F1: 2P3/2 do 1e6) i ../section-1111/runs/runs1111.tar.xz (N_F0, N_F1: 2P1/2 do 1e6), H 0,0025.
+JUZ PRZED PREREGIEM (ujawnione)
+- 1114: std roznic D cykl do cyklu w P 0,058 / 0,121 / 0,152 MHz (50 - 300, 300 - 650, 650 - 1000 tys.), N 0,19 - 0,22; liczby tylko dla calego D.
+- Czytanie kodu (local1107.cpp): J_tot drukowane z 14 miejscami, EJs / EJa / EJi %.12e (1e-13 w EJ = 7e-4 MHz), dJc %.9e, Phi1 %e (7 cyfr).
+- Proba sucha z DRY=1 (tylko ksztalty, bez liczb): a + b + c + d = D w 4 biegach, okna niepuste.  Pierwsza wersja przerwala sie dzieleniem przez 0:
+  ktorys skladnik P_F0 ma w oknie 50 - 300 tys. zerowy rozrzut roznic (ktory - nie wypisano).  Dodano obsluge (wzrost od zera = inf).
+ROZKLAD  D = a + b + c + d:  a = HA EJs;  b = HA mu / (2 J^2), J = J_tot + Lcm p;  c = HA (mu/8) m1 Phi1 / 2 pi;  d = -HA cm (poprawka srodka masy).
+  Szum = std roznic cykl do cyklu.  Wzrost = var(650 - 1000 tys.) - var(50 - 300 tys.); udzial skladnika = jego wzrost / wzrost D.
+REGULY (ana1115.py)
+ H1115h  |a + b + c + d - D| <= 1e-6 MHz w 4 biegach.
+ H1115g  (GLOWNA) w P_F0 i P_F1 ten sam jeden skladnik niesie >= 80 % wzrostu wariancji i jego szum rosnie co najmniej 2 razy.
+         Przewidywanie: TAK, skladnik b (J: czesc dzialania z koncow cyklu przy duzym t); pewnosc mala.
+ H1115n  w N_F0 i N_F1 dominuje ten sam skladnik co w P.   Przewidywanie: TAK.
+ RAPORT  szum kazdego skladnika w 3 oknach, udzialy, korelacje roznic skladnikow (650 - 1000 tys.).
+DECYZJA
+- g TAK: poprawic odczyt tego skladnika w prototypie (np. sumowanie kompensowane, czas cyklu liczony wzgledem poczatku cyklu) i sprawdzic na krotkim biegu.
+- g NIE (szum rozlozony): szum z kasowania miedzy skladnikami (sprawdzic korelacje); szukac wspolnej przyczyny (czas t, granice cyklu).
+LIMITS  Tylko H 0,0025, U0 2e-7; tylko 2P; korelacja nie dowodzi przyczyny w kodzie.

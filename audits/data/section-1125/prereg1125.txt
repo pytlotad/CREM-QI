@@ -1,0 +1,28 @@
+PREREG 1125 -- 2026-12-18 15:52:57 CET
+ROZKLAD PRZYROSTU ZEGARA CHI NA OBIEG (dpr) I WARUNEK SPOJNOSCI DLA L = 1/2 (wodor; F = 0 i F = 1 osobno; Ps nie dotyczy).
+OFFLINE: sama analiza zarchiwizowanych biegow 1124 (runs1124.tar.xz, 10 biegow); bez nowych biegow; SILNIK NIETKNIETY.
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z 1124).
+RACHUNEK (z kodu local1107.cpp, przed liczeniem)  Zegar chi: d phi_r / dt = (p.r^)(v.r^) (RCLK 1) + MS2 (dtheta/dt - Omega_2) (SPHI 1, MS2 = spin
+  elektronu), skok -pi/2 w kazdym punkcie zwrotnym (MAS 1).  Na obieg (w obrotach): dpr = Jr - nT / 4 + MS2 (1 + dth / 2 pi) - eps, gdzie Jr = calka p_r dr / 2 pi
+  (kolumna Jr), nT = liczba punktow zwrotnych (kolumna nT), dth = kolumna dtheta-2pi, eps = calka Omega_2 / 2 pi (rzedu alpha^2).
+  Bohr - Sommerfeld dla orbity Keplera: Jr = n - L.  Stad dpr = n - L - 1/2 + MS2 (+ male), a spojnosc (dpr calkowite) wymaga L - MS2 = n - 1/2 - k,
+  czyli przy MS2 = +-1/2: L CALKOWITE.  Orbity Langera L = 1/2 (1S, 2S) daja pol obrotu na obieg niezaleznie od n i od kierunku spinu.
+  Konsekwencja: przy L calkowitym (np. 2P1/2 L 1, 2P3/2 L 2) zegar spojny; przy L polowkowym spojny bylby tylko zegar bez czlonu spinu.
+JUZ PRZED PREREGIEM (ujawnione)  1124 POST HOC: dpr 2P ok. 0, 1S rowny -L w kazdym oknie (-0,50 -> -0,70), 2S +0,48 ... +0,37 (okna bez blokady).
+  Formula powyzej byla dopasowana do tych liczb w glowie (1S: 1 - L - 1/2 - 1/2 = -L).  Nowe sa: sprawdzenie skladnikow osobno (Jr, nT, czlon spinu)
+  wiersz po wierszu i n z energii.
+REGULY (ana1125.py; wszystkie 10 biegow 1124, F = 0 i F = 1 osobno; wiersze t > 100)
+ H1125t  nT = 2 w >= 99 % obiegow.   Przewidywanie: TAK.
+ H1125i  (techniczna) mediana |dpr - Jr + nT/4 - MS2 (1 + dth/2pi)| <= 1e-3.   Przewidywanie: TAK.
+ H1125j  (GLOWNA) mediana |Jr - (n_E - L)| <= 0,01, n_E = sqrt(-mu / (2 E)) z kolumny E (definicja E nie sprawdzana przed preregiem -- jesli 2P1/2 daje
+         |n_E - 2| > 0,01, to regula j jest techniczna porazka, nie fizyczna).   Przewidywanie: TAK.
+ H1125c  frac(n - L - 1/2 + MS2) z wartosci startowych (n 1 / 2, L 0,5 / 1 / 2) przewiduje dpr mod 1 w pierwszych 1000 j.a. w +-0,05:
+         1S, 2S: 0,5; 2P1/2, 2P3/2: 0.   Przewidywanie: TAK.
+ RAPORT  srednie Jr, n_E, L, czlon spinu, eps, dpr na bieg; tabela warunku spojnosci dla stanow wodoru przy L Langera i L calkowitym.
+DECYZJA
+- j, i TAK: warunek spojnosci zegara chi = L calkowite (przy czlonie spinu); stany S z L = 1/2 sa w obecnym zegarze niespojne z koniecznosci.
+  Nastepny krok -- decyzja autora miedzy: (a) zegar chi bez czlonu spinu dla S (spojny przy L polowkowym, ale wtedy 2P niespojne -- dwa zegary),
+  (b) orbita 1S / 2S z L calkowitym (1S kolowa L 1, jak Sommerfeld / Dirac |kappa| = 1), (c) prowadzenie tylko dla 2P.
+- j NIE: Jr nie jest n - L -- szukac, skad pol obrotu.
+- Wpis 1116 bez zmian.
+LIMITS  Analiza jednego zestawu biegow (5e4 j.a.); 1S i 2S bez blokady (orbity dryfuja), wiec n_E i L zmienne w oknach -- sprawdzenie wiersz po wierszu.

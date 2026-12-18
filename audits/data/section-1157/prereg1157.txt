@@ -1,0 +1,21 @@
+PREREG 1157 2026-12-19 00:48:47 -- slepy bieg toru 1116 (2P wodoru, orbity L = k, postac P) przy W = a0/(2 mu) = 0,5 a0 (local1107 bez zmian)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 z 1156).
+WIEDZA PRZED PREREGIEM: 1155 (C1 = a0/(2 mu) jedyny w oknach; O3 = 2P1/2 trzyma od W 0,25 -- 1120, przy W 0,5 i innej amplitudzie U0chi);
+ 1156 (L7 przy W = a0/(2 mu): blokady trzymaja, tau 0,976).  Tor 1116 przy W 0,5 i U0 2e-7 Ha nigdy nie liczony; zadnego biegu przed preregiem.
+ Odniesienie (W 0,25, out/ana1114.txt, okno 300 tys. - 1e6, sin^4, odczyt 1112): linia PN -- reszta wobec Dirac + a_e + proton
+ +0,0040 MHz (F = 0), +0,0303 MHz (F = 1); std okien 100 tys. 0,0149 / 0,0099 MHz; srednie x poziomu P -3e-8 / -1e-8.
+ (Wpis 1116 cytuje +0,0047 / +0,0314 -- inna kombinacja okien; uzywam liczb z ana1114 jako odniesienia; ujawnione.)
+USTAWIENIE: linie N (1111: 2P1/2, start J 2,0006454, L 1,0000011 -- strojony przy W 0,25) i P (1114: 2P3/2, J 2, L 2), F = 0 i F = 1,
+ jedyna zmiana W 0,25 -> 0,5 i DX 0,05 -> 0,1 (DX = W/5 jak w 1107); U0 2e-7 Ha (psi i chi), GAM 7,559e-9, H 0,0025, TEND 1e6.  4 biegi.
+HIPOTEZY I REGULY (ana1157.py = odczyt ana1114 na nowych biegach):
+ H1157h (trzymanie): 4/4 bez STOP; srednie x = L - Lcm - L0 w oknie 300 tys. - 1e6: |x| <= 1e-4 dla N i P, F = 0 i F = 1.
+ H1157l (GLOWNA): |linia PN(W 0,5) - linia PN(W 0,25)| <= 0,02 MHz w oknie 300 tys. - 1e6, F = 0 i F = 1 (przeslanka 1102 S3: poziomy nie
+   zaleza od prowadzenia).
+ H1157s: std 7 okien 100 tys. linii PN <= 0,03 MHz (2 x gorszy z W 0,25).
+ Raport: linia F = 0, F = 1 i srednia F w MHz, cm, ueV wobec 10 969,045(15) MHz (Hagley, Pipkin, PRL 72, 1172 (1994)); reszta takze w ueV.
+DECYZJA (z gory):
+ H1157h i H1157l TAK -> W = a0/(2 mu) wyprowadzone warunkowo takze w torze 1116; wpis 1116: W przestaje byc liczba (zostaje U0); 1133 przy
+   W 0,5 bez osobnego biegu nie zmieniany (tor od 1136 nie wybierany).
+ H1157h NIE -> W 0,5 nie trzyma 2P przy U0 2e-7: regula W tylko dla L7, 1116 bez zmian.
+ H1157l NIE przy H1157h TAK -> poziom zalezy od W: przeslanka S3 naruszona -- osobny wpis, 1116 bez zmian.

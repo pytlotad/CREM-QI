@@ -1,0 +1,30 @@
+PREREG 1114 -- 2026-12-18 08:40:55 CET
+ROZRZUT OKIEN LINII 2P Z PELNEJ DYNAMIKI: TREND CZY WAHANIA?  DLUGIE BIEGI 2P3/2 I DRUGI START (wodor 2P, F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE, local1107.cpp bez zmian; SILNIK NIETKNIETY).  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 2 z raportu 1113).
+JUZ PRZED PREREGIEM (ujawnione)
+- 1113: polowa kroku zmienia reszte o +0,0002 / -0,0018 MHz; okna 50 - 175 / 175 - 300 tys. roznia sie o ok. 0,01 MHz.
+- 1112: N (1111, 2P1/2 start poprawiony) w oknie 300 - 1000 tys. +0,0144 / +0,0212, polowy +0,016 / +0,012 i +0,025 / +0,020;
+  K (start nominalny) +0,0157 / +0,0233.  We wszystkich liniach 2P3/2 bral P (1111) tylko z okna 50 - 200 tys.
+- PROBA SUCHA (TEND 6 000, SC 0,006) laczyla skrocone nowe biegi z PRAWDZIWYMI biegami N, K z 1111 (nieskalowanymi), wiec pokazala
+  prawdziwe szeregi okien 100 tys. N i K:  N F0 -13647.7659 -.7726 -.7679 -.7705 -.7771 -.7666 -.7775;  N F1 -13714.3151 -.3216 -.3145
+  -.3143 -.3198 -.3142 -.3141 MHz;  K waha sie w oknach 100 tys. o ok. +-1 MHz (srednia dluga zgodna z N, 1112).  Poziom P (1111) do
+  t 6 000 stoi do 0,0005 MHz.  Zatem reguly s i t (rozrzut i polowy linii PN) NIE SA SLEPE: z proby suchej std 0,0048 / 0,0032,
+  polowy -0,0036 / -0,0042 (P prawie stale).  Slepe sa: p (poziom P w 300 tys. - 1e6) i q (drugi start Q).
+- Proba sucha: Q (start J 2,0006454) na poczatku odplywa o ok. 0,2 MHz na 6 000 / 7; P(1114) = P(1111) linia w linie (0,0).
+BIEGI  4 (runs/jobs1114.py), H 0,0025, BETA 0, U0 2e-7, W 0,25, do TEND 1 000 000:  P_F0, P_F1: 2P3/2 jak P z 1111 (J 2, L 2), dluzej;
+  Q_F0, Q_F1: 2P3/2 ze startu J 2,0006454, L 2 (E0 0,0254; to przesuniecie J jak N wzgledem K).  Ok. 3 h 30 min.
+REGULY (ana1114.py; RUNS i A11 jawnie; okno dlugie 300 tys. - 1e6, wagi sin^4; linia = D(2P3/2) - D(2P1/2) w TYM SAMYM oknie)
+ H1114h  4/4 bez STOP i P(1114) = P(1111) do t 2e5 (max |dD| <= 1e-9 MHz).
+ H1114q  (GLOWNA) drugi start 2P3/2: |linia QN - linia PN| <= 0,005 MHz, F = 0 i F = 1.   Przewidywanie: TAK (przez analogie z K - N: 0,0013 / 0,0021; niepewne).
+ H1114p  poziom 2P3/2 z P stoi: std 7 okien 100 tys. <= 0,002 i roznica polow <= 0,002 MHz, F = 0 i F = 1.   Przewidywanie: TAK.
+ H1114s  (nie slepa) std 7 okien 100 tys. linii PN <= 0,005 MHz.   Oczekiwane TAK.
+ H1114t  (nie slepa) polowy 300 - 650 / 650 - 1000 tys. linii PN roznia sie o <= 0,005 MHz.   Oczekiwane TAK.
+ RAPORT  wynik = srednia PN, PK, QN, QK w oknie dlugim; blad = std okien PN / sqrt 7; F = 0, F = 1, srednia F wobec 10 969,045(15) MHz
+  (Hagley, Pipkin 1994); MHz, cm, ueV.
+DECYZJA
+- q, p TAK: rozrzut okien to wahania 2P1/2 (wolno gasnace oscylacje z startu), nie trend ani zaleznosc od startu; linia 2P z biegu podawana
+  z oknem 300 tys. - 1e6 i bledem z rozrzutu okien.  Jesli F = 1 wyjdzie ponad 0,015 o wiecej niz 2 bledy: realna reszta modelu do wyjasnienia
+  (nastepny: siatka pola DX).
+- q NIE: wynik zalezy od startu 2P3/2 -> dluzsze biegi albo usrednianie po startach; linii nie podawac dokladniej niz roznica QN - PN.
+- p NIE: poziom 2P3/2 dryfuje po 2e5 -> wszystkie linie 1111 - 1113 (P z 50 - 200 tys.) do poprawy.
+LIMITS  Jedno W, U0, DX; jeden drugi start; stany S i 3D nie liczone.

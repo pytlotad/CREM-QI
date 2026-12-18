@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Liczby a_e nie wyprowadzimy — i nikt dotąd tego nie zrobił klasycznie (audyt 1144)
+
+Zapytaliśmy, czy model mógłby sam wyprowadzić wartość anomalnego momentu magnetycznego elektronu. W fizyce tę liczbę liczy
+się z elektrodynamiki kwantowej, w której pole elektromagnetyczne też jest kwantowe. Przejrzeliśmy próby zrobienia tego
+klasycznie albo półklasycznie. Jedyny prosty wzór dostaje właściwą liczbę dopiero wtedy, gdy ręcznie wybierze się rozmiar
+elektronu. Próby z klasycznym „szumem próżni” dają co najwyżej właściwy rząd wielkości, a samo znaczenie znaku tej poprawki
+uchodzi za niewyjaśnione nawet wśród specjalistów. Nie ma więc gotowego mechanizmu, który moglibyśmy sprawdzić w modelu. Ta
+liczba zostaje w modelu wartością zmierzoną, tak jak masa elektronu.
+
 #### Reguła momentu anomalnego elektronu domknięta (audyty 1142 i 1143)
 
 Wróciliśmy do dwóch luk z wyprowadzenia reguły, którą prototyp opisuje anomalny moment magnetyczny elektronu. Pierwsza była

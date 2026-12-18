@@ -1,0 +1,21 @@
+PREREG 1128 -- 2026-12-18 16:22:39 CET
+POZIOM n = 1 W WARIANCIE (b): ODCZYT POZIOMU 1S (ORBITA KOLOWA L 1) I SRODEK 1S - 2S (wodor; srednia kanalow F, bo prototyp nie ma nadsubtelnej (1127);
+Ps nie dotyczy).  Sama analiza biegow 1124 / 1126, bez nowych biegow; SILNIK NIETKNIETY.  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z 1127).
+METODA (ana1128.py)  Odczyt D z 1112 uogolniony na n: k = mu / n^3 (czestosc orbitalna w czlonie fazy protonu i w poprawce srodka masy), czlon protonu
+  PR(n, L, m1) z 1097.  Odchylka = D - [E_Sommerfeld(J_r, L) + mu / 2n^2] - PR, gdzie E_Sommerfeld z k = L (= poziom Diraca, gdy k = |kappa|), jak w liniach
+  1097 - 1114; czlon a_e (AE) dodawany analitycznie poza D (jak w 1114) -- tu nie wchodzi.  Srednia F = 0 i F = 1, okno 2e4 - 5e4.
+  1S (b): J_r 0, L 1 -> Sommerfeld k 1 = Dirac 1S1/2.  2S (b): J_r 1, L 1 = Dirac 2S1/2 = 2P1/2.
+JUZ PRZED PREREGIEM (ujawnione)  Z 1126 / 1127: srednia kanalow D(2S, b) - D(2P1/2) = -0,05 MHz, wiec regula s wynika z reguly k.  Odczytu dla n = 1
+  nie liczylem.  Silnik: 1S jako orbita Langera L 1/2 + import Darwina stanow S (1S 175 085 MHz, Model.md), 1S - 2S 4 - 5e-9 od Partheya.
+  Parthey i in. (2011): 1S - 2S 2 466 061 413 187 035(10) Hz (cytowane w Model.md).
+REGULY
+ H1128k  (kontrola odczytu) 2P1/2 (1124 N): |odchylka| <= 1 MHz.   Przewidywanie: TAK.
+ H1128g  (GLOWNA) 1S w wariancie (b) (1126 C1P, MS2 +1/2): |odchylka| <= 10 MHz (skala: import Darwina 175 085 MHz).   Przewidywanie: TAK (niska-srednia).
+ H1128s  2S w wariancie (b) (1126 S2P): |odchylka| <= 10 MHz.   Przewidywanie: TAK.
+ RAPORT  C1M (MS2 -1/2) obok; wklad 1S - 2S ponad Diraca w MHz / ueV i wzgledem Partheya (prototyp bez QED: Lamb 1S i 2S nie wchodzi).
+DECYZJA
+- g, s TAK: orbita kolowa L 1 daje poziom Diraca 1S1/2 bez importu Darwina -- wariant (b) zastepuje import 17 / 21 (Darwin S) wyborem orbity;
+  nastepny krok: przeglad, co w silniku zalezy od orbity Langera stanow S (decyzja autora przed jakakolwiek zmiana).
+- g NIE: 1S w (b) nie ma poziomu Diraca -- wariant (b) tylko dynamiczny; zestawic z (a).
+- Wpis 1116 bez zmian.
+LIMITS  Biegi 5e4; bez QED; odczyt n = 1 nowy (kontrola tylko przez k na n = 2).

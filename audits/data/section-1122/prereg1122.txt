@@ -18,3 +18,15 @@ DECYZJA
 - c NIE, b TAK: synteza trafia skalowanie, nie wartosc -- szukac brakujacego czynnika.
 - b NIE: synteza nie przewiduje progu -- model do poprawy.
 LIMITS  Jeden stan; przyblizenia metody jak wyzej.
+UZUPELNIENIE 1 -- 2026-12-18 14:17:07 CET (po syntezie i biegach; out/synth1122.txt, out/ana1122.txt)
+CZASY  synteza 14:09 - 14:10 (wypchnieta przed biegami, ce80f95b); biegi 14:11:08 - 14:16:55; *.err puste; archiwum runs/runs1122.tar.xz.
+ODSTEPSTWA  brak.  CAPS = 0,0078 (Cap_syn(0,125) z 4 cyframi wydruku), U0_chi = 3,741e-5 Ha.
+WERDYKTY
+ H1122c  TAK  (glowna) Cap_syn 0,0289 / 0,0944 wobec 0,0337 / 0,1048: -14 % / -10 %.
+ H1122z  TAK  synteza: apocentrum +-45 st. 1,009 / 1,007; th80 3,51 / 6,24 st. wobec 4,0 / 7,0 (-12 % / -11 %).
+ H1122b  TAK  (glowna, slepa) W 0,125: x w oknach 1e4 -9,6e-5 / -3,0e-4 / +5,5e-5 / +2,0e-4 / -1,3e-4; <sin thch> 0,409; F = 0 = F = 1.
+RAPORT  Cap_syn 0,0078 / 0,0289 / 0,0944 (W 0,125 / 0,25 / 0,5), wykladnik 1,89 / 1,71; Cap z biegu W 0,125: 0,0102.
+POST HOC  Synteza zaniza Cap o 24 / 14 / 10 % (W 0,125 / 0,25 / 0,5) -- rosnie przy malym W, wiec prawdopodobnie siatka DX 0,05 (Catmull-Rom) albo
+  wahania orbity w biegu; zmierzony wykladnik z trzech biegow w blokadzie 1,68.  Synteza tlumaczy tez zeslizg z 1120 (W 0,125 przy 0,93 progu syntezy).
+DECYZJA  Cap(W) wyprowadzony z reguly zapisu pola chi do 10 - 24 % (bez dopasowania); moment z geometrii apocentrum.  Nastepny krok: synteza dla 1S i 2S
+  (progi chi przy L 1/2), warunek na (U0, W) dla jednego prowadzenia wszystkich stanow.  Wpis 1116 bez zmian.

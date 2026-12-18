@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Siłę obracającą orbitę da się policzyć (audyt 1122)
+
+Policzyliśmy siłę, z jaką druga część pola obraca orbitę, bez symulacji: tylko z reguły, według której elektron zapisuje pole,
+i z kształtu idealnej orbity. Rachunek trafił w wartości zmierzone wcześniej w symulacjach z dokładnością do 10–14 %. Potem zrobiliśmy próbę
+w ciemno: dla najwęższego śladu, którego jeszcze nie mierzyliśmy, ustawiliśmy siłę według rachunku i puściliśmy symulację.
+Orbita utrzymała właściwy kształt.
+
+Rachunek wyjaśnia też porażkę z audytu 1120: tamta siła była o 7 % słabsza od progu, który teraz umiemy policzyć. Jedna z dwóch
+liczb, których model nie umiał wyprowadzić, dała się więc sprowadzić do reguły zapisu pola. Teraz można ją policzyć dla stanu podstawowego.
+
 #### Orbitę obraca jeden punkt: apocentrum (audyt 1121)
 
 Dopisaliśmy do programu mapę, która pokazuje, w którym miejscu orbity działa druga część pola, ta obracająca orbitę.

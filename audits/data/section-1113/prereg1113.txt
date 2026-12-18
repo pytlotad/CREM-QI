@@ -17,3 +17,20 @@ DECYZJA
 - d TAK: reszta nie jest bledem calkowania; nastepny podejrzany: siatka pola (DX 0,05) i przyblizenia modelu stanu ustalonego.  g TAK: F = 1 zostaje poza niepewnoscia pomiaru.
 - d NIE: reszta zalezy od kroku; podac wartosc ekstrapolowana H -> 0 jako wynik linii (z zastrzezeniem rzedu bledu).
 LIMITS  Okno krotsze niz w 1112 (do 300 tys.); jedno W, U0; stany S i 3D nie liczone.
+UZUPELNIENIE 1 -- 2026-12-18 06:52:00 CET (po biegach i analizie; out/ana1113.txt)
+CZASY  start 04:59:13, P 06:18, N 06:51; *.err puste; archiwum runs/runs1113.tar.xz.
+ODSTEPSTWA  ana1113.py wykonuje prefiks ana1112.py, ktory nadpisuje domyslny RUNS sciezka section-1112/out/runs; pierwsze wywolanie
+  bez RUNS przerwalo sie (brak pliku), drugie z jawnym RUNS=section-1113/out/runs.  Kod bez zmian, reguly i okna bez zmian.
+WERDYKTY  (odchylka od Dirac + a_e + proton, okno 50 - 300 tys.; F = 0 / F = 1)
+ H 0,0025 (1111)  +0,0094 / +0,0175 MHz;  H 0,00125  +0,0096 / +0,0157 MHz.
+ H1113h  TAK (4/4).
+ H1113d  TAK  zmiana +0,0002 / -0,0018 MHz (prog 0,005).
+ H1113g  TAK  F = 1 +0,0157 > 0,015 (o wlos).
+ H1113f  TAK  zmiana F1 - F0 -0,0020 (prog 0,003).
+RAPORT  ekstrapolacja H -> 0: H^2 +0,0097 / +0,0151, H^4 +0,0096 / +0,0156 MHz.  Poziomy D zmienione o <= 0,0015 MHz.
+  Linia srednia F (H 0,00125): 10 969,082 MHz = 2,73307 cm = 45,36448 ueV.
+POST HOC  W obu krokach odchylka rosnie w czasie: okna 50 - 175 / 175 - 300 tys. przy H 0,00125 +0,009 / +0,018 i +0,017 / +0,025
+  (przy 0,0025 +0,014 / +0,019 i +0,022 / +0,027); w 1112 okno 300 - 1000 tys. +0,014 / +0,021.  Zmiennosc miedzy oknami (~0,01 MHz)
+  jest wieksza niz efekt kroku; to rozrzut odczytu z okna, nie blad calkowania.
+DECYZJA  Reszta nie jest bledem calkowania (H 0,0025 wystarcza dla 2P).  Niepewnosc linii 2P z biegu wyznacza rozrzut okien (~0,01 MHz),
+  a nie krok.  Nastepny podejrzany: siatka pola (DX 0,05) i przyblizenia modelu stanu ustalonego; wpis postaci P dla 2P - decyzja autora.

@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Mniejszy krok niczego nie zmienia (audyt 1113)
+
+Po poprawieniu odczytu w 1112 linia 2P z pełnej symulacji odchylała się od przewidywania o kilkanaście do dwudziestu kilohertzów.
+Najprostsze podejrzenie: symulacja liczy ruch w krokach czasu i za każdym razem trochę się myli. Sprawdziliśmy to wprost.
+Te same atomy puściliśmy jeszcze raz z dwa razy mniejszym krokiem.
+
+Wynik prawie się nie zmienił: dla jednego ustawienia spinów o 0,0002 MHz, dla drugiego o 0,0018 MHz. Sama reszta jest około pięć
+razy większa, więc nie bierze się z kroku. Większy rozrzut dają różne fragmenty tego samego biegu: wynik z wcześniejszej i późniejszej
+połowy różni się o mniej więcej 0,01 MHz. Tyle mniej więcej wynosi dziś dokładność odczytu linii z ruchu atomu. Dalej trzeba
+sprawdzić inne przybliżenia: siatkę, na której liczone jest pole, i uproszczenia w modelu, z którym porównujemy.
+
 #### To był błąd przyrządu, nie atomu (audyt 1112)
 
 Szukaliśmy miejsca, w którym energia atomu zależy od tego, gdzie atom stoi. Prosty sprawdzian: ten sam atom puściliśmy dwa bohry

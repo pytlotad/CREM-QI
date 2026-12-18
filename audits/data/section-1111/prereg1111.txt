@@ -26,3 +26,22 @@ DECYZJA
 - e NIE: prowadzenie w pelnej dynamice przesuwa linie, wbrew modelowi; szukac zrodla, zanim ruszy wyprowadzanie W i U0.
 - k NIE przy l TAK: usrednianie za krotkie (raport), nie rozstrzyga o linii.
 LIMITS  Wychwyt z daleka przy tej sile nie jest sprawdzany (K startuje 6e-4 w J od celu); V_psi niezmierzone w biegu; jedno W, jedno U0; stany S i 3D nie liczone; czas biegu to 1/66 czasu zycia 2P.
+UZUPELNIENIE 1 -- 2026-12-18 01:30:05 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  Commit preregu 09637595 przed biegami.  6 biegow 21:27:08 - 01:27:06.   ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1111.txt; F = 0 / F = 1)
+ H1111h TAK (6/6).   H1111j TAK (|J - 2| <= 6e-8).   H1111n TAK: N |x| <= 3,4e-7 / 4,2e-7 w drugiej polowie; srednie x -3,7e-8 / -1,2e-7.
+ H1111l (GLOWNA L) TAK: K srednie x -1,1e-7 / -1,9e-7; rozrzut x 7,2e-5 (100 - 400 tys.) -> 3,4e-5 (700 - 1000 tys.).  L wraca do celu takze ze startu z 1104.
+ H1111e (GLOWNA E) NIE: N odchylka -0,437 / -0,431 MHz (-1,8e-3 ueV); polowki okna -0,16 / -0,80: poziom 2P1/2 dryfuje.
+ H1111s NIE.   H1111k NIE: K -0,436 / -0,429 MHz.   H1111f TAK (0,007 / 0,008).
+ Linia z odczytu: 10 968,635 MHz = 2,73318 cm = 45,36263 ueV (srednia F), -0,410 MHz od 10 969,045(15).
+POST HOC (out/post1111.txt)
+ A. Poziom 2P1/2 (po odjeciu 21 600 x) rosnie w N i K tak samo, o 1,1 MHz do t 1e6; 2P3/2 stoi (do 0,01 MHz).  Przyrost to 21 600 - 22 000 MHz razy Lcm (N, od czwartej dziesiatej czesci; K tak samo, z szumem),
+    czyli nachylenie struktury subtelnej (21 887) razy moment pedu ruchu srodka masy.  Energia odczytu widzi wiec cale L (razem z Lcm), choc wzgledne L stoi w celu.
+    Ani P2/2M, ani poprawka ruchu atomu z 1097 tego nie opisuja (P2/2M nasyca sie, dryf nie).  Ktory czlon bierze L wzgledem poczatku ukladu, nie wiadomo (podejrzany: czlony z x1, x2 w ukladzie lab.).
+ B. Gdy Lcm jest male: linia N w oknach 20 - 120 / 50 - 250 / 100 - 300 tys. +0,030 / +0,003 / +0,001 (F = 0) i +0,038 / +0,012 / +0,009 MHz (F = 1).
+ C. Po odjeciu 21 600 Lcm (nachylenie z 1104, bez dopasowania), 300 - 1000 tys.: N +0,009 / +0,016 MHz, K +0,010 / +0,018 MHz.  Model stanu ustalonego: mechanicznie -0,002 (z V_psi +0,009).
+    Z tym odjeciem linia z biegu zgadza sie z modelem do ok. 0,02 MHz, a z pomiarem: Dirac + a_e + proton daje 10 969,069 MHz (+0,024 od pomiaru), z odchylka biegu +0,033 do +0,042 MHz.
+ D. Ruch srodka masy pochodzi z bledu calkowania (1108); Lcm rosnie jak ok. t^3.  Przy H 0,0025 do t 1e6 Lcm 5e-5.
+DECYZJA (wg preregu: e NIE).  Postac P bez wpisu.  Prowadzenie trzyma L w celu (l, n TAK), ale linia z biegu ma dryf, ktory idzie za Lcm, a nie za prowadzeniem.
+ Nastepny krok: znalezc czlon energii, ktory zalezy od L wzgledem poczatku ukladu (blad odczytu albo prototypu), zanim linia z biegu moze cokolwiek potwierdzic.
+ Sprostowanie 1104: czlon a_e calej linii mial jedno mu za duzo; czestosci calkowite 1104 za niskie o 0,014 MHz (odchylki i werdykty bez zmian).

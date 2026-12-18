@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Linia widmowa pływa razem z całym atomem (audyt 1111)
+
+Pierwszy raz odczytaliśmy linię widmową 2P wprost z symulacji, w której pole prowadzi elektron z właściwą, bardzo małą siłą. Orbita
+zachowała się dobrze. Wróciła do celu także wtedy, gdy wystartowała obok niego, i potem trzymała go z dokładnością do jednej
+dziesięciomilionowej. Sama linia wyszła jednak o 0,43 MHz za nisko, a niepewność pomiaru to 0,015 MHz. Ten próg przekroczyliśmy wyraźnie.
+
+Po biegach przyjrzeliśmy się, skąd to bierze. Linia nie stoi, tylko powoli odpływa, coraz szybciej. Odpływa dokładnie tak, jak rośnie
+obrót całego atomu wokół początku układu, ruch, który poznaliśmy dwa audyty temu jako drobny skutek przybliżeń rachunku. Orbita
+go nie czuje, a odczyt energii czuje. Kiedy ten udział odejmiemy, linia zgadza się z przewidywaniem do 0,02 MHz. Odjęcie wymyśliliśmy
+jednak po obejrzeniu wyników, więc to jeszcze nie jest wynik. Najpierw trzeba znaleźć w programie miejsce, w którym energia zależy od
+tego, gdzie stoi atom, choć nie powinna.
+
 #### Zacieranie śladów nie jest potrzebne (audyt 1110)
 
 Poprzednio zostało pytanie, czy atom potrzebuje mechanizmu zacierania starych śladów. Mieliśmy też prosty wzór na to, jak wahania orbity

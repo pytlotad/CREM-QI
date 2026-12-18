@@ -1,0 +1,19 @@
+REVIEW 1136 -- zasada wyboru SPHI / CHISP 0 (przeglad kodu local1132.cpp i archiwow 1125, 1132, 1104-1124)
+
+Z1  Gdzie jest faza spinu elektronu (local1132.cpp linie 354-364, 507):
+    SPHI 0                : psi  dphi -= MS1 om1 + MS2 om2      (ciagly czlon Thomasa-BMT obu czastek; schemat 957 / 1058)
+    SPHI 1, CHISP 1       : psi  dphi -= MS1 om1 ; chi  += MS2 (theta' - Omega2)   (faza spinora wzgledem promienia, 1065)
+    SPHI 1, CHISP 0       : psi  dphi -= MS1 om1 ; chi  bez czlonu spinu
+    AEPSI 2 (wszystkie biegi prowadzenia od 1104): psi dostaje tylko czesc anomalna om2 - om2(g = 2), rzad a_e.
+    Naglowki runs1132.tar.xz: "# 1095 AEPSI 2", "# 1065 SPHI 1", "# 1132 CHISP 0".
+    => w biegach 1132 glowna (g = 2) faza spinu elektronu nie jest liczona przez zaden zegar; zostaje tylko czesc anomalna w psi.
+    Zgodne z 1132: 2P Langera ma ten sam poziom dla obu kierunkow spinu (-0,15 MHz).  Komentarz naglowka local1132.cpp
+    ("SPHI 1 keeps it in the psi phase") i zdanie Model.md 1132 ("faza psi bez zmian") sa bledem opisu (psi bez zmian wzgledem
+    CHISP 1, ale przy SPHI 1 nie ma w nim fazy elektronu).  Kod archiwalny nie poprawiany; sprostowanie w dokumentach.
+Z2  Archiwum 1125 (out/ana1125.txt), czlon spinu w chi na obieg / m_s = alpha_r / 2 pi:
+    S1, S1K, N, P (F = 0 i F = 1): 1,00000; S2 (F = 0 i F = 1): 0,99992.  Maks. |alpha_r/2pi - 1| = 8e-5 < 1e-3.
+    Faza m_s alpha_r z alpha_r = 2 pi na cyklu radialnym (Keppeler) jest w modelu wynikiem wlasnej precesji BMT (spin z rozeta,
+    1064 rho_e 1,002); CHISP 0 odpowiada alpha_r = 0.
+Z3  Biegi prowadzenia 1104-1134: linia bazowa jobs1104.py ma SPHI=1 i AEPSI=2, dziedziczona przez wszystkie serie; wariantu
+    SPHI 0 (faza elektronu w psi) na orbitach Langera z prowadzeniem nie uruchomiono.  Bez prowadzenia: 957 / 1058 (Langer,
+    SPHI 0) trzymaja orbity, ale linia 2P wymaga importu 9/8 albo DIRK (956: 0,885 / 0,890 pomiaru bez importu).

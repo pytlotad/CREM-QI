@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Który wariant zegara jest właściwy — zasada rozstrzyga (audyt 1136)
+
+W prototypie mieliśmy dwa działające warianty prowadzenia elektronu i żadnej zasady, która wybiera jeden z nich. Przy
+przeglądzie kodu znaleźliśmy własny błąd opisu: w wariancie „bez członu spinu” spin elektronu nie dokładał swojej fazy do
+żadnego zegara, choć opis sugerował, że zostaje w drugim. Wariant łamał więc podstawową zasadę modelu, że ruch liczy każdą
+fazę, którą sam wytwarza. Drugi argument pochodzi z samej dynamiki: spin elektronu obraca się względem promienia dokładnie
+o pełny obrót na obieg, a taka faza według znanej reguły kwantowania układów ze spinem (Keppeler 2002) należy do zegara
+radialnego. Oba argumenty wskazują wariant ze spinem w zegarze, czyli ten, który daje poziomy Diraca. Wariant bez spinu
+zostaje w tabelach pod prawdziwą nazwą. Pełny model się nie zmienia.
+
 #### Skąd się bierze reguła Diraca w prototypie — uporządkowanie (audyt 1135)
 
 Część struktury subtelnej wodoru bierzemy w pełnym modelu z gotowego wzoru (reguła k = L + σ). W prototypie ta sama reguła

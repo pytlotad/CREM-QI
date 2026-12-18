@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### To był błąd przyrządu, nie atomu (audyt 1112)
+
+Szukaliśmy miejsca, w którym energia atomu zależy od tego, gdzie atom stoi. Prosty sprawdzian: ten sam atom puściliśmy dwa bohry
+dalej od początku układu. Ruch wyszedł identyczny co do ostatnich cyfr, ale jedna z odczytanych liczb, działanie orbity, się zmieniła.
+To rozstrzygnęło sprawę. W odczycie była drobna poprawka na powolny obrót orbity, a liczono ją z momentu pędu mierzonego względem
+początku układu, razem z ruchem całego atomu. Powinna używać samego momentu pędu orbity.
+
+Po poprawieniu odczytu linia przestała odpływać. Przy właściwej, bardzo małej sile prowadzenia linia 2P z pełnej symulacji odchyla
+się od przewidywania o 0,014 MHz dla jednego ustawienia spinów i 0,021 MHz dla drugiego. Pierwsza wartość mieści się w niepewności
+pomiaru (0,015 MHz), druga trochę ją przekracza. To pierwszy raz, gdy linia odczytana wprost z ruchu atomu z prowadzeniem trafia
+tak blisko. Czy nowa siła wchodzi do modelu, zdecyduje autor: wciąż nie wiemy, skąd biorą się jej dwie stałe.
+
 #### Linia widmowa pływa razem z całym atomem (audyt 1111)
 
 Pierwszy raz odczytaliśmy linię widmową 2P wprost z symulacji, w której pole prowadzi elektron z właściwą, bardzo małą siłą. Orbita

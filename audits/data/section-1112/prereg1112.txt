@@ -29,3 +29,18 @@ DECYZJA
   Wpis wymaga jeszcze zgody autora (niewyprowadzone W, U0).
 - e NIE: dryf ma jeszcze inne zrodlo; szukac dalej.
 LIMITS  Biegi przesuniecia krotkie; odczyt 1111 nie jest slepy; V_psi niezmierzone w biegu; jedno W, U0; stany S i 3D nie liczone.
+UZUPELNIENIE 1 -- 2026-12-18 04:33:10 CET (po biegach; reguly wyzej bez zmian)
+CZASY.  Commit preregu 543d3113 przed biegami.  6 biegow do 04:32:51.   ODSTEPSTWA.  Brak.
+WERDYKTY (out/ana1112.txt)
+ H1112h TAK.   H1112d TAK: ruch zgodny do 1,7e-11, x do 9e-13.
+ H1112j (GLOWNA) TAK: dJ_tot / dLcm = -2,6623e-5 (X), -2,6625e-5 (M), -p = -2,6623e-5; reszta po poprawce <= 9e-12.
+ H1112e (GLOWNA) TAK: 1111 N nowym odczytem +0,0144 / +0,0212 MHz (F = 0 / F = 1; +6,0e-5 / +8,7e-5 ueV); polowki +0,0156 / +0,0118 i +0,0248 / +0,0201 (dryf -0,64 MHz znika).
+ H1112s NIE: F = 0 0,0144 miesci sie, F = 1 0,0212 nie (prog 0,015).
+ H1112k TAK: K +0,0157 / +0,0233 MHz.   H1112f TAK: roznice 0,007 / 0,008.
+ Linia (srednia F, N): 10 969,087 MHz = 2,73306 cm = 45,36470 ueV, +0,042 MHz od 10 969,045(15) (Hagley, Pipkin 1994); z V_psi +0,053.
+RAPORT 1104 nowym odczytem: wyraz wolny linia(x) +0,059 / +0,068 MHz (dawniej tym skryptem +0,039 / +0,048; w 1104 podano +0,061 / +0,067 inna metoda).
+POST HOC.  Bieg wobec modelu stanu ustalonego (mech -0,002): +0,016 / +0,023 MHz; F = 1 - F = 0 = +0,007 w N i K.  Zrodla tej reszty nie badano.
+ Suma Dirac + a_e + proton sama jest +0,024 MHz od pomiaru; reszta biegu dodaje +0,018 (srednia F).
+DECYZJA (wg preregu: d, j, e TAK, s NIE).  Blad odczytu prototypu potwierdzony; od 1112 J zawsze jako J_orb = J_tot + Lcm p.
+ Linia 2P z pelnej dynamiki przy U0 2e-7 Ha zgadza sie z modelem do ok. 0,02 MHz; w niepewnosci pomiaru tylko F = 0.  Postac P: wpis warunkowy dla 2P mozliwy z zastrzezeniem dokladnosci,
+ ale wymaga zgody autora (W, U0 niewyprowadzone); do tego czasu bez wpisu.  Wniosek 1111 (dryf linii) poprawiony: to byl blad odczytu, nie fizyka.

@@ -15611,3 +15611,7 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1111a. WYNIK.  Wg preregu l (glowna) TAK: L wraca do celu takze ze startu z 1104; e (glowna) NIE: odchylka -0,437 / -0,431 MHz; s, k NIE; h, j, n, f TAK.
 1111b. POST HOC.  Poziom 2P1/2 dryfuje o 21 600 - 22 000 MHz razy Lcm (ruch srodka masy z bledu calkowania); po odjeciu +0,009 ... +0,018 MHz, zgodnie z modelem do 0,02.
 1111c. DECYZJA.  Postac P bez wpisu.  Znalezc czlon energii zalezny od L wzgledem poczatku ukladu.  Sprostowanie 1104: czestosci calkowite za niskie o 0,014 MHz (a_e z jednym mu za duzo).
+1112. Czlon zalezny od L wzgledem poczatku ukladu i kontrola z przesunietym startem; local1112 (OFFX, OFFY), 6 biegow (audits/data/section-1112/prereg1112.txt).
+1112a. PRZYCZYNA.  Odczyt prototypu J = Ac / 2 pi - Lc p bral L lab. (z Lcm); p = obrot perycentrum na cykl (ok. alpha^2 / 2).  Silnik tego wzoru nie ma.
+1112b. WYNIK.  Wg preregu d, j (glowna) TAK: przesuniecie atomu nie zmienia ruchu, J_tot zmienia sie o -p dLcm; e (glowna) TAK: 1111 N nowym odczytem +0,0144 / +0,0212 MHz bez dryfu; s NIE (F = 1); k, f TAK.
+1112c. DECYZJA.  Od 1112 J_orb = J_tot + Lcm p.  Dryf z 1111 byl bledem odczytu.  Postac P: wpis warunkowy dla 2P mozliwy, bez wpisu do decyzji autora.

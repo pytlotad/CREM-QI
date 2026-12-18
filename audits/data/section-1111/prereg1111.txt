@@ -45,3 +45,5 @@ POST HOC (out/post1111.txt)
 DECYZJA (wg preregu: e NIE).  Postac P bez wpisu.  Prowadzenie trzyma L w celu (l, n TAK), ale linia z biegu ma dryf, ktory idzie za Lcm, a nie za prowadzeniem.
  Nastepny krok: znalezc czlon energii, ktory zalezy od L wzgledem poczatku ukladu (blad odczytu albo prototypu), zanim linia z biegu moze cokolwiek potwierdzic.
  Sprostowanie 1104: czlon a_e calej linii mial jedno mu za duzo; czestosci calkowite 1104 za niskie o 0,014 MHz (odchylki i werdykty bez zmian).
+UZUPELNIENIE 2 -- 2026-12-18 04:33:10 CET (poprawka po audycie 1112; werdykty bez zmian)
+ Dryf poziomu 2P1/2 byl bledem odczytu: J = Ac / 2 pi - Lc p bral L lab. (z Lcm).  Odczytem J_orb = J_tot + Lcm p: N +0,0144 / +0,0212, K +0,0157 / +0,0233 MHz, bez dryfu.

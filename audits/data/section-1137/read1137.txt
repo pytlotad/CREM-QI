@@ -1,0 +1,20 @@
+READ 1137 -- Keppeler, Ann. Phys. (NY) 304 (2003) 40-71, arXiv:quant-ph/0212082v1 (HTML, odczyt agentem web-fetch, tekst doslowny);
+PRL 89, 210405 (2002), arXiv:quant-ph/0207095 (PDF sprawdzony lokalnie pdftotext, eq. 19).
+(5.1)  d_j = exp(-(i/2) alpha_j sigma.n); alpha_j = kat obrotu klasycznego wektora spinu wokol osi n przy transporcie po C_j, mod 4 pi.
+(5.2)  (1/hbar) oint P.dX - (pi/2) mu_j -+ alpha_j/2 = 2 pi n_j ;  (5.3) oint P.dX = 2 pi hbar (n_j + mu_j/4 + m_s alpha_j / 2 pi), m_s = +-1/2.
+(3.2)  rama: "we have fixed a frame of reference in which the potentials are static".
+(7.17), (7.18)  alpha_M = alpha_L = 2 pi dla kazdego ukladu sferycznie symetrycznego.
+(7.25)  alpha_r = | oint_radial B dt - 2 pi (omega_L / omega_r) L/|L| |  -- obrot spinu (precesja B) minus obrot orbity na cykl radialny.
+(9.7)-(9.12)  Kepler relatywistyczny: alpha_r = | e_z (1/gamma - 2 pi) - e_z / gamma | = 2 pi ("This remarkable result").
+(9.6)  L = hbar (l + 1/2 + m_s);  (9.13) I_r = hbar (n_r + 1/2 + m_s);  (9.14) = widmo Diraca ("identical ... exact solution of the Dirac equation").
+PRL (16) = (5.3); PRL (19) drukuje I_r = hbar(n_r + 1/2 +- alpha_r/2pi), L = hbar(l + 1/2 +- alpha_L/2pi) -- przy alpha = 2 pi daje
+  polcalkowite I_r, L, sprzeczne z (16) i z tekstem PRL ("same values as Sommerfeld"): blad druku czynnika 2; Ann. Phys. (9.6), (9.13)
+  maja postac zgodna z (5.3).
+POROWNANIE z prototypem (SPHI, 1065 / 1125):
+  - chi (cykl radialny) dostaje MS2 (theta' - Omega2): obrot promienia minus precesja spinu = struktura (7.25) (znak w module);
+    1125: na obieg m_s x 1,0000 = m_s alpha_r / 2 pi z alpha_r = 2 pi.
+  - warunek 1125 L - m_s = l + 1/2 = (9.6);  J_r = n - L calkowite = (9.13) (n_r + 1/2 + m_s calkowite).
+  - cykl sumaryczny (psi, J = I_r + L): faza spinu m_s (alpha_r + alpha_L) = m_s 4 pi = +-2 pi = 0 mod 2 pi -- usuniecie czlonu
+    elektronu z psi w SPHI jest z tym zgodne.
+  - rama (3.2): potencjaly statyczne = spoczynek protonu; regula dotyczy czastki w polu (elektron), nie zrodla -- to jest odpowiedz
+    na postulat wyboru ramy z 1064 w granicy nieruchomego protonu (odrzut, Ps -- poza artykulem).

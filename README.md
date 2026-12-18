@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Źródło potwierdza wariant ze spinem w zegarze (audyt 1137)
+
+Przeczytaliśmy pełną pracę Keppelera z 2003 roku. Wcześniej znaliśmy tylko jego krótką notkę, w której kluczowa liczba była
+podana bez wyprowadzenia, a jeden wzór miał błąd druku. W pełnej pracy autor wylicza dla atomu wodoru, że spin elektronu
+obraca się względem orbity o pełny obrót na każdy obieg radialny. Pokazuje też, że faza spinu wchodzi do obu warunków
+kwantowania, kątowego i radialnego, i że razem dają one dokładnie poziomy Diraca. To te same warunki, które nasz prototyp
+spełnia sam z siebie w wariancie ze spinem w zegarze. Praca rozstrzyga też, względem czego liczyć obrót: względem układu,
+w którym proton stoi, więc reguła dotyczy elektronu, a nie protonu. Wcześniej był to nasz postulat. Nie obejmuje ruchu protonu
+ani pozytonium, a pełny model się nie zmienia.
+
 #### Który wariant zegara jest właściwy — zasada rozstrzyga (audyt 1136)
 
 W prototypie mieliśmy dwa działające warianty prowadzenia elektronu i żadnej zasady, która wybiera jeden z nich. Przy

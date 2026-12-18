@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Wykładniczy zanik u Baruta i Dowlinga jest założony, nie wyprowadzony (audyt 1152)
+
+Autor dostarczył pełny tekst pracy, na której opierała się nadzieja z poprzedniego audytu. Wynik jest rozczarowujący, ale
+jasny. Gdy autorzy liczą ewolucję atomu uczciwie, z zachowaniem całkowitego prawdopodobieństwa, dostają dokładnie ten sam
+opóźniony, logistyczny zanik co nasz prototyp, a atom w czystym stanie wzbudzonym w ogóle nie zaczyna świecić. Zwykły zanik
+wykładniczy dostają dopiero wtedy, gdy z góry przyjmą, że stan wzbudzony ma energię z częścią urojoną. To jest dokładnie
+to, co robi nasz silnik: tempo świecenia bierze z promieniowania orbity, a kształt wykładniczy przyjmuje. Obecna zasada
+wypłaty promieniowania fotonami zostaje.
+
 #### Czy klasyczne pole może samo wyznaczyć chwilę emisji fotonu? Odpowiedź leży za paywallem (audyt 1151)
 
 Szukaliśmy w literaturze teorii, w której pole elektromagnetyczne nie jest kwantowane, a wzbudzony atom i tak świeci tak

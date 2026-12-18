@@ -1,0 +1,19 @@
+READ 1152 -- Barut, Dowling, PRA 41, 2284 (1990), pelny tekst (PDF od autora)  (2026-12-18; bez biegow)
+
+1. KONSTRUKCJA "POPRAWNA" (sekcja IV).  Zamiast rozwiniecia w superpozycje (26)/(27) autorzy biora rozwiniecie Fouriera (29)
+   psi(x, t) = sum_n psi_n(x) exp(-i E_n t), "in which we assume that the time behavior is known, and of the form exp(-iE_n t)";
+   w pierwszej iteracji psi_n -> psi_n^0 i E_n = E_n^0 + dE_n.  Energia z akcji samopola (36)-(38) jest zespolona: dE_n - i A_n,
+   czesc urojona = residuum calki konturowej (35); A_1 = 0 (39a), A_2 = A (39b).  Rownanie (40): "If we could prepare the
+   two-level system in level two at time t = 0, Eq. (29) would become psi = psi_2 exp(-i(E_2^0 + dE_2)t - At)" -- to jest
+   pojedynczy mod o zespolonej energii (stan kwazistacjonarny), nie rozwiazanie zagadnienia poczatkowego: norma |psi|^2 maleje
+   (warunek (28) nie obowiazuje), stan podstawowy nie jest obsadzany.  Do (39b): "a factor of 2 should now be included in the
+   definition (39b) of A to account for the two polarization degrees of freedom of the photon" -- czynnik dodany w tekscie.
+2. DYNAMIKA ZNORMALIZOWANA (sekcja V, "assuming superposition").  psi = C_1 psi_1 + C_2 psi_2 z |C_1|^2 + |C_2|^2 = 1 (41)
+   daje (54a) d|C_1|^2/dt = 2A(1 - |C_1|^2)|C_1|^2 i logistyki (56) X = 1/(K e^{-2At} + 1), Y = 1/(L e^{2At} + 1).  Autorzy:
+   "the solutions (56) decay with the correct time constant A ... asymptotically ... The decay, however, is not correct for
+   short times."  Z (54a): przy |C_1|^2 = 0 pochodna jest zero -- stan czysto wzbudzony nie zanika (punkt staly).
+3. NEOKLASYCZNA Z ROZWINIECIEM FOURIERA (sekcja VI, (65)-(72)): stan wzbudzony exp(-At), ale podstawowy exp(+At) --
+   "a clearly nonphysical exponential growth" (72a); w samopolu podstawowy stabilny, bo brak bieguna (A_1 = 0).
+4. TEZA AUTOROW: chirp (logistyka) to artefakt superpozycji w rownaniu nieliniowym.  Tekst nie pokazuje jednak rozwiazania
+   rownania nieliniowego z warunkiem poczatkowym, ktore zachowuje ladunek i daje wykladnicze przejscie 2 -> 1; zastepuje
+   superpozycje ansatzem o znanej postaci czasowej exp(-iE_n t) z zespolonym E_n.

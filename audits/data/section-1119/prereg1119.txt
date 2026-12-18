@@ -1,0 +1,21 @@
+PREREG 1119 -- 2026-12-18 13:00:30 CET
+DOMKNIECIE BILANSU MOMENTU SILA CHI (Z2) PRZY Z1 (SRET 0): PROG U0_chi DLA 2P1/2 (wodor, F = 0 / F = 1 osobno; Ps nie dotyczy).
+(OFFLINE, local1107.cpp bez zmian; SILNIK NIETKNIETY).  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z raportu 1118).
+RACHUNEK  derivation1119.txt: N_def = alpha^3 e^2 / (n L^4) (2P1/2 1,459e-7; 1S 4,67e-6); prog U*_chi = N_def / Cap; Cap NIE wyprowadzony.
+JUZ PRZED PREREGIEM (ujawnione)
+- Cap = 0,0319 policzony z kolumn Nch, thch biegu 1117 A225 (okno 1e4 - 2e4; w innych oknach sin thch 0,06 - 0,34, wiec szacunek niepewny, ok. x2).
+- W 1117 (U0_chi = U0_psi) dryf L zgadzal sie z N_def bez udzialu chi: chi przy 2 - 4e-7 Ha praktycznie nic nie dawal.
+- Proba sucha (TEND 3 000, prawdziwa dynamika pierwszych 3 000 j.a.): x spada do ok. -6e-5 we wszystkich trzech; D - D(N) ok. -12 MHz na poczatku.
+BIEGI  6 (runs/jobs1119.py): joby A225 z 1117 (2P1/2, SRET 0, U0_psi 4,0045e-7 Ha), U0_chi = 0,5 / 1 / 2 x 4,57e-6 Ha (C050, C100, C200), F = 0 i F = 1, do t 50 000.
+REGULY (ana1119.py; x = L - Lcm - 1 w oknach 1e4, wagi sin^4)
+ H1119h  6/6 bez STOP.
+ H1119l  (GLOWNA) 2 U*_chi: L trzyma: |x(40 - 50 tys.)| <= 5e-4 i |x(40 - 50) - x(20 - 30)| <= 3e-4 (bez chi dryf ok. 3e-3 na 2e4).   Przewidywanie: TAK.
+ H1119k  (GLOWNA) 0,5 U*_chi: L dryfuje: x(40 - 50) - x(10 - 20) >= 1e-3.   Przewidywanie: TAK (pewnosc srednia: Cap niepewny x2).
+ H1119t  2 U*_chi: | |<sin thch>| - 0,5 | <= 0,2.   Przewidywanie: TAK (pewnosc niska).
+ H1119e  2 U*_chi: |D(2 - 5e4) - D(N)| <= 10 MHz.   Przewidywanie: TAK (pewnosc niska).
+ RAPORT  C100 (prog), momenty psi / chi / promieniowania na jednostke czasu.
+DECYZJA
+- l, k TAK: Z1 + Z2 zastepuja SRET w 2P1/2; nastepnie wyprowadzic Cap(W) i sprawdzic 1S (najwyzszy prog) -- warunek na pare (U0, W).
+- l NIE: chi nie domyka momentu przy 2 U*_chi -- Cap przeszacowany albo chi nie umie trzymac L przy SRET 0; Z1 + Z2 nie wchodza.
+- k NIE przy l TAK: prog nizszy niz szacunek; zmierzyc Cap dokladniej.
+LIMITS  Jeden stan, jedno W; Cap z jednego okna jednego biegu; bieg krotki.

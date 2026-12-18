@@ -1,0 +1,11 @@
+AUDIT 1119 -- DOMKNIECIE BILANSU MOMENTU SILA CHI (Z2)
+
+STAN PO 1118  Przy Z1 (sila psi wzdluz p dostarcza moc wypromieniowana, SRET 0) psi daje tez moment U* L, a promieniowanie zabiera (2/3) alpha^3 L <r^-3>.
+NADWYZKA MOMENTU  <r^-3>_t = 1 / (n^3 L^3),  U*(n, L) = (2/3) alpha^3 (1 + e^2/2) / (n L^5):
+   N_def = U* L - (2/3) alpha^3 L <r^-3> = (2/3) alpha^3 / (n L^4) [(1 + e^2/2) - (1 - e^2)] = alpha^3 e^2 / (n L^4).
+   2P1/2 (e^2 3/4): 1,459e-7;  1S (L 1/2): 12 alpha^3 = 4,67e-6;  2S (e^2 15/16, n 2, L 1/2): 7,5 alpha^3 = 2,92e-6;  orbita kolowa 0.
+PRZESLANKA Z2  Sila chi (po CHIP prostopadla do predkosci: bez mocy, tylko moment) zabiera dokladnie N_def; jej faza staje na opoznieniu sin D_chi = U*_chi / U0_chi.
+   Prog: U0_chi >= U*_chi = N_def / Cap, Cap = sredni moment chi na jednostke U0_chi przy sin D_chi = 1.
+CAP  Nie wyprowadzony: moment chi pochodzi z poprzecznej struktury pola (szerokosc W) i ze skokow Maslowa (ok. 90 %, 1106).  Szacunek z 1117 A225
+   (t 1e4 - 2e4): |Nch / T| / (U0_chi |<sin thch>|) = 1,116e-8 / (4,0045e-7 * 0,874) = 0,0319  ->  U*_chi(2P1/2) = 4,57e-6 Ha.
+   Cap zalezy od W, wiec warunek Z2 dla wszystkich stanow jest warunkiem na pare (U0_chi, W) -- droga do W.

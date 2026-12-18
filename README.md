@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dla dwóch poruszających się cząstek reguły nie ma (audyt 1139)
+
+Reguła Keppelera, na której opiera się teraz spin w prototypie, dotyczy elektronu krążącego wokół nieruchomego protonu. W
+pozytonium obie cząstki są lekkie i obie się poruszają, więc nie ma układu, w którym „źródło stoi”. Szukaliśmy w literaturze
+uogólnienia na taki przypadek i go nie znaleźliśmy. Prace o kwantowaniu ze spinem dotyczą jednej cząstki w zadanym polu, a
+prace o pozytonium ze spinem używają zupełnie innych, czysto kwantowych metod. Ta reguła zostaje więc w modelu otwarta:
+prototyp stosuje ją tylko do wodoru, a pozytonium i ruch protonu są poza nią.
+
 #### Pełny model zostaje przy swoich orbitach, ale zyskuje uzasadnienie (audyt 1138)
 
 Sprawdziliśmy, czy pełny model powinien przejść na orbity, które prototyp wybiera razem ze spinem. Odpowiedź brzmi: nie.

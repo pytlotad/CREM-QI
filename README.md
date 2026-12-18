@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Własna reguła dla pozytonium nie działa (audyt 1140)
+
+Skoro literatura nie podaje reguły dla dwóch poruszających się cząstek, postawiliśmy własną: każdy spin dokłada fazę równą
+swojemu obrotowi względem orbity, tak jak elektron w wodorze. Jedna część wyniku jest ciekawa. W pozytonium dwa pół-obroty
+spinów zawsze sumują się do całego obrotu albo do zera, więc znika przesunięcie, które w wodorze daje poziomy Diraca. To
+tłumaczy, dlaczego pełny model od dawna nie stosuje tej reguły do pozytonium. Druga część wypadła źle: reszta, która zostaje,
+daje rozszczepienie poziomów 2P pozytonium cztery do pięciu razy mniejsze niż w pomiarze. Odrzucamy więc tę hipotezę. Spin w
+pozytonium zostaje opisany tak jak wcześniej, a wątek spinu zamykamy.
+
 #### Dla dwóch poruszających się cząstek reguły nie ma (audyt 1139)
 
 Reguła Keppelera, na której opiera się teraz spin w prototypie, dotyczy elektronu krążącego wokół nieruchomego protonu. W

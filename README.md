@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Jedna szerokość jądra pasuje do wszystkich torów prototypu (audyt 1155)
+
+Pole lokalne prototypu zapisuje ślad cząstki rozmyty na pewną szerokość W. Dotąd każdy tor miał własną, dobraną wartość:
+dwa promienie Bohra przy liczeniu czasu życia, ćwierć i 0,4 promienia przy utrzymywaniu orbit. Wypisaliśmy pięć reguł,
+które dają W z samych wielkości atomu, i sprawdziliśmy je wobec tego, co już zmierzyliśmy. Pasuje tylko jedna: połowa
+promienia Bohra, czyli najmniejszy pakiet fali, którego rozrzut pędu równa się pędowi elektronu w stanie podstawowym.
+Przy niej kopia pola daje czas życia 2p 0,98 pomiaru, a utrzymanie stanu 1S wymaga najmniejszej siły. Dla pozytonium
+reguła daje dwa razy szersze jądro, tak jak powinna. Zastrzegamy jednak, że tę wartość znaliśmy już z danych, więc to na
+razie zgodność, nie przewidywanie. Uznamy ją dopiero po ślepym biegu w ustawieniu, którego jeszcze nie liczyliśmy.
+
 #### Wobec pomiarów wodoru i pozytonium nie zostało nic do gonienia (audyt 1154)
 
 Po zamknięciu wątku zaniku przejrzeliśmy cały bilans. Trzy pomiary, od których silnik odbiega o więcej niż dwa

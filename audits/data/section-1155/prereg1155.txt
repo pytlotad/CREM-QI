@@ -39,3 +39,17 @@ DECYZJA (z gory):
    w ktorym wartosc kandydata nigdy nie byla mierzona (np. 2P toru 1116 przy W kandydata: trzymanie i linia; L7 z polem prowadzacym
    rownym jadru kopii przy W kandydata: tau 2p i eps 1153).  Do tego czasu W zostaje importem (2 liczby).
  H1155u NIE (zaden albo wiecej niz jeden) -> W zostaje importem; brak sciezki wyprowadzenia z tych kandydatow.
+
+UZUPELNIENIE 1 (2026-12-19 00:20:11)
+CZASY: prereg 2026-12-19 00:19:34 (commit 9314cd06 przed ana1155.py); ana1155.py -> out1155.txt (jedno uruchomienie z linia uwagi o wzorze ogolnym
+  var_QM - var_kl, niesprawdzonym -- linia usunieta przed zapisem, wyniki regul bez zmian).
+ODSTEPSTWA: brak.
+WYNIKI: okno O2 (prog chi 1S < U0 1133, log-log) W w [0,207; 0,672]; O1 punkty 0,5 i 2,0; O3 W >= 0,25.
+  C1 hbar/(2 p1) = 0,5: O1 TAK (0,98), O2 TAK (prog 1,37e-5 -- minimum D2), O3 TAK.
+  C2 sqrt(var_QM - var_kl): 1s 0,718, 2p(L=3/2) 1,505, 2p(L=1) 1,118 -- O1 NIE, O2 NIE (2,86e-5).
+  C3 hbar/p = n: 1 / 2 -- O1 NIE (1s), O2 NIE.  C4 dr_QM 0,866 / 2,236 -- NIE.  C5 a0/mu = 1 -- O1 NIE (0,81), O2 NIE.
+  Obecne wartosci torow: 1116 (0,25) i 1133 (0,4) w O2 i O3, nie w O1; L7 (2,0) w O1, nie w O2.
+WERDYKTY: H1155u TAK (tylko C1), H1155c TAK.
+DECYZJA (wg preregu): C1 = hbar/(2 mu alpha c) = a0/(2 mu) jest jedynym spojnym kandydatem, ale wybranym przy znanych danych -- nie
+  wyprowadzony.  W zostaje importem do slepego sprawdzianu w ustawieniu niemierzonym: L7 z polem prowadzacym W = a0/(2 mu) i kopia q = 1
+  (tau 2p, eps, blokady n = 1, 2) oraz 2P toru 1116 przy W 0,5 (trzymanie, linia).

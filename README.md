@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Różnica między nadsubtelną 2S i 1S: teoria i pomiar zgodne, model gotowy do importu (audyt 1147)
+
+Przeczytaliśmy pracę Karshenboima i Iwanowa z 2002 roku, która liczy dokładnie tę kombinację linii nadsubtelnych 2S i 1S,
+w której niepewny wkład rozmiaru protonu prawie się znosi. Ich teoria daje 48,953 kHz, a z pomiarów wychodzi 48,923 kHz,
+czyli zgodność w granicach błędu. Ich główny człon to ta sama poprawka relatywistyczna, którą sami policzyliśmy w
+poprzednim audycie z równania Diraca, z identycznym współczynnikiem. Mamy więc spójny zestaw liczb, żeby jednym krokiem
+poprawić w modelu oba stany. O tym kroku decyduje autor.
+
 #### Poprawki relatywistycznej do linii 21 cm nie da się wziąć z orbity (audyt 1146)
 
 Największy pojedynczy brakujący człon w nadsubtelnej wodoru to poprawka relatywistyczna (Breita). Sprawdziliśmy, czy

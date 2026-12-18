@@ -11,3 +11,20 @@ REGULY
  Q4 (raport) Lista czlonow D21 do importu: ktore zaleza tylko od alpha (QED), ktore od struktury protonu (oczekiwane: male w D21).
 DECYZJA (z gory): Q1-Q3 TAK -> audyt importu (1S z Eidesa + D21 z tego zrodla, przelacznik, regresja) do decyzji autora.
  Q2 NIE -> najpierw wyjasnic roznice.
+
+UZUPELNIENIE 1 -- 2026-12-18 20:37:05 CET
+CZASY: prereg 2026-12-18 20:35:46; odczyt (agent web-fetch: ar5iv hep-ph/0109128, abs arXiv; PDF nieczytany), ana1147.py po odczycie.
+ODSTEPSTWA: zrodlo czytane w renderingu ar5iv (konwersja TeX), nie w PDF; rownanie (5) przeliczone niezaleznie = 48,937 kHz
+  jak w Tab. II, co sprawdza transkrypcje.  Zrodlo nie podaje E_F w kHz -- uzyto E_F Eidesa (407).  Zrodlo porownuje
+  ze starszymi pomiarami 2S (Rothery-Hessels 2000, Heberle 1956); Q3 liczone wobec Kolachevsky 2009 (jak 1145).
+  Niespojnosc definicji zeta w zrodle (tekst vs podpis Tab. II) -- wplyw <= 1e-4 kHz.
+WERDYKTY
+ Q1 TAK: rozpisana teoria D21(H) = 48,953(3) kHz (Tab. II): rownanie (5) 48,937 + rzad 4 QED 0,018(3) + jadro -0,002.
+ Q2 TAK: Breit (Za)^2 E_F 5/8 = 47,222 kHz; 1146 (pelny Dirac) 47,226 -- roznica 0,004 kHz; 5/8 = c_2 - c_1 z 1146 dokladnie.
+    Kontrola po fakcie: czlon (177/128)(Za)^4 E_F z rownania (12) = 0,0056 kHz; numeryka Diraca 1146 daje wspolczynnik
+    (Za)^4 w D21 1,3755 / 1,3885 przy Za = 0,02 / 0,05 (177/128 = 1,3828), a przy Za = alpha 0,92 -- blad normalizacji
+    1146 ok. 1e-9 E_F = 0,0017 kHz (granica dopasowania L_n); bez wplywu na progi 1146 i 1147.
+ Q3 TAK: pomiar 8 x 177556,8343(67) - 1420405,751768 = 48,923(54) kHz; teoria - pomiar = +0,030 kHz = +0,57 sigma.
+ Q4: QED tylko z alpha: Breit 47,222, a(Za)^2 -0,058 + 1,936, rzad 4 0,018; odrzut -0,163 (m/M i mu_p -- mierzone);
+    struktura jadra -0,002 (w D21 prawie znosi sie; dlatego D21 jest testem QED).
+DECYZJA: wg preregu -- audyt importu (1S z Eidesa: E_F(1+a_e) -> Tab. XIX; 2S = (E(1S) + D21_teor)/8) do decyzji autora.

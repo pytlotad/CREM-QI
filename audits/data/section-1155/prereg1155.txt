@@ -1,0 +1,41 @@
+PREREG 1155 2026-12-19 00:19:34 -- wyprowadzenie szerokosci jadra W pola lokalnego: kandydaci z wielkosci modelu wobec okien z danych (offline, bez biegow)
+
+POLECENIE AUTORA: "Zrobmy 2" (kandydat 2 z 1154: wyprowadzenie W w prototypie; od W zaleza wpisy 1116 i 1133 oraz eps z 1153).
+
+STAN (wiedza przed preregiem, jawnie; wszystkie liczby z Model.md):
+ W ma dzis trzy wartosci w trzech torach: L7 (971-985, 1153) W = 2 a0/mu (pole prowadzace i kopia, q = 1); wpis 1116 (2P, orbity L = k,
+ wybrany zasada od 1136) W = 0,25 a0; wpis 1133 (1S, 2S, 2P na orbitach Langera) W = 0,4 a0.  Zadna nie wyprowadzona (kryterium 991: import).
+ Dane w funkcji W (widziane):
+  D1 (L7 kopia, 977-979, drobna siatka; wodor = Ps w jednostkach a0/mu do 3 cyfr): tau 2p / 1,600 ns (Bickel, Goodman 1966) przy
+     RADWC = 0,25 / 0,5 / 1,0 / 1,5 / 2,0 a0/mu: 2,53 / 0,98 / 0,81 / 1,19 / 0,94 (pole prowadzace W = 2).  Krzywa niemonotoniczna.
+  D2 (1123, synteza, wodor): prog chi 1S przy W = 0,0625 / 0,125 / 0,25 / 0,5 / 1,0: 1,64e-4 / 5,04e-5 / 1,93e-5 / 1,37e-5 / 5,59e-5 Ha;
+     wpis 1133 ma U0 = 2,499e-5 Ha (= 2 x minimum, konwencja).
+  D3 (1120, 2P1/2, 1116-podobne): W 0,125 -- L odplywa (prog); 0,25 i 0,5 trzymaja.
+ Zauwazone przed preregiem: wartosc 0,5 a0/mu lezy w punkcie D1 0,98 i w minimum D2 -- kandydat C1 nizej jest wiec wybrany ze znajomoscia
+ danych; ta czesc jest sprawdzianem spojnosci, nie przewidywaniem.
+
+KANDYDACI (reguly w jednostkach a0/mu, wiec takie same dla wodoru F=0, F=1 i Ps p-Ps, o-Ps):
+ C1  W = hbar / (2 p1), p1 = mu alpha c (pakiet minimalnej nieoznaczonosci przy Delta p rownym pedowi stanu podstawowego;
+     rownowaznie dlugosc e-krotna gestosci |psi_1s|^2) = 0,5 a0/mu -- uniwersalna.
+ C2  W^2 = var_QM(r) - var_kl(r) stanu (brakujacy rozrzut radialny orbity Langera wobec |psi|^2; zalezne od stanu).
+ C3  W = lokalna zredukowana dlugosc de Broglie'a hbar / p = n a0/mu na orbicie kolowej (zalezne od n).
+ C4  W = Delta r_QM stanu (rozrzut radialny |psi|^2; zalezne od stanu).
+ C5  W = a0/mu (jedyna skala dlugosci bez czynnika).
+
+OKNA (z danych):
+ O1 (kopia, przejscie 2p -> 1s jednym jadrem): kandydat w +-10 % od punktu D1 z tau / pomiar w [0,90; 1,10] (punkty 0,5 i 2,0);
+    bez interpolacji (krzywa niemonotoniczna).  Kandydat zalezny od stanu: obie wartosci (1s i 2p) musza trafic w O1.
+ O2 (1133): prog chi 1S z interpolacji log-log D2 < 2,499e-5 Ha.
+ O3 (1116): W >= 0,25 (D3); gornej granicy brak w danych.
+
+HIPOTEZY I REGULY:
+ H1155u (glowna): dokladnie jeden kandydat lezy w O1, O2 i O3 jednoczesnie.
+ H1155c: tym kandydatem jest C1 (oczekiwane, patrz uwaga o wiedzy).
+ Rachunek: ana1155.py (momenty radialne QM: <r> = (3n^2 - l(l+1))/2, <r^2> = n^2 (5n^2 + 1 - 3l(l+1))/2; orbita Keplera a = n^2,
+   e^2 = 1 - L^2/n^2: <r> = a(1 + e^2/2), <r^2> = a^2 (1 + 3e^2/2); Langer L = l + 1/2, orbity 1116 L = k).
+
+DECYZJA (z gory):
+ H1155u TAK -> kandydat NIE jest jeszcze wyprowadzony (wybrany przy znanych danych); nastepny krok = slepy sprawdzian w ustawieniu,
+   w ktorym wartosc kandydata nigdy nie byla mierzona (np. 2P toru 1116 przy W kandydata: trzymanie i linia; L7 z polem prowadzacym
+   rownym jadru kopii przy W kandydata: tau 2p i eps 1153).  Do tego czasu W zostaje importem (2 liczby).
+ H1155u NIE (zaden albo wiecej niz jeden) -> W zostaje importem; brak sciezki wyprowadzenia z tych kandydatow.

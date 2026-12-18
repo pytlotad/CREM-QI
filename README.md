@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Ciągłe promieniowanie zamiast fotonów nic by nie dało — na razie (audyt 1150)
+
+W silniku elektron traci energię tylko skokami, przez fotony; między fotonami orbita jej nie traci. Zapytaliśmy, czy
+warto to zmienić na ciągłe promieniowanie, które prototyp umie zrównoważyć polem zapisanym przez ruch. Wniosek: jeśli
+pole równoważy promieniowanie w całości, wynik jest dokładnie taki sam jak dziś, tylko tysiące razy droższy; jeśli
+częściowo, wraca zależność wyniku od dobranego parametru, którą kiedyś usunęliśmy; a bez równoważenia atom zapada się w
+pikosekundy. Zmiana miałaby sens dopiero wtedy, gdy samo pole wyznaczy, kiedy pada foton, bez wpisywania znanego czasu
+życia. Prototyp jeszcze tego nie umie, więc obecna zasada zostaje.
+
 #### Druga faza spinu na torusie nie daje struktury nadsubtelnej stanów P (audyt 1149)
 
 Sprawdziliśmy pomysł autora: skoro prototyp sam dochodzi do orbit i poziomów przewidzianych przez warunek Keppelera dla

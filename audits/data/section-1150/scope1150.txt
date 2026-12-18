@@ -1,0 +1,32 @@
+SCOPE 1150 -- REWIZJA DECYZJI 328 (ciagla reakcja promienista z prowadzeniem faza pola)  (2026-12-18; bez biegow, kod bez zmian)
+
+CO ROBI 328.  Silnik liczy moc E1 orbity klasycznie (sily opoznione, P_E1(a, e), S(e)), ale wyplaca ja wylacznie fotonami:
+  hazard lambda = S(e) P_E1/E_ref, foton przy hazardzie 1; strata mierzonej orbity tez idzie do hazardu.  Przed 328 strata orbity
+  byla kredytowana ciagle: promieniowanie dzielilo sie na P/(skip+1) drenazu i P skip/(skip+1) fotonow, a podzial zalezal od s_max
+  (327c: zamkniecie kanalu 1,22 / 0,62 / 0,31 ps przy s_max 0,30 / 0,15 / 0,075 -- czas proporcjonalny do parametru numerycznego).
+  328 nie jest wiec wyborem fizycznym miedzy "ciagle" a "fotony", tylko usunieciem podzialu zaleznego od kroku.
+
+TRZY MOZLIWE REWIZJE
+ R-a  Drenaz ciagly bez kompensacji (pelna moc Larmora z orbity): klasyczny kolaps w ps (to stan sprzed 328 w skrajnosci);
+      fotony nie mialyby skad brac energii -- sprzeczne z modelem fotonow (#1-#4).  Odpada.
+ R-b  Drenaz ciagly w pelni kompensowany prowadzeniem (prototyp 1132: psi dostarcza moc, chi zabiera nadwyzke momentu):
+      netto orbita miedzy fotonami nie traci energii -- dokladnie to, co silnik ma od 328 (orbita stala, energia tylko fotonami).
+      Rewizja odtwarza 328 obserwacyjnie, a czas fotonu dalej pochodzi z hazardu (prowadzenie trzyma stan, nie emituje).
+ R-c  Kompensacja czesciowa: wraca podzial drenaz / fotony, ktory 328 usunal -- zalezny od wyboru (tu: od U0, W zamiast s_max).
+
+Q1 (zastepuje import?)  NIE.  R-b nie zastepuje tempa fotonow (#4: hazard z P_E1 i reguly E1), wyboru torusa (zatrzask; prowadzenie
+  go nie robi, 1114) ani startu (#6).  Jedyny kandydat: emisja z wygaszania modu pola, ale GAM_n = 1/(2 tau_n) bierze tau z importu
+  (1101: "wartosc opiera sie na zasadzie, nie na dopasowaniu"; kazde GAM < 1e-5 spelnia prog linii) -- kolo.
+Q2 (bez zaleznosci od s_max?)  TAK tylko dla R-b (kompensacja pelna, netto zero miedzy fotonami); R-c przenosi zaleznosc na (U0, W).
+Q3 (koszt)  Poza zasiegiem: bieg prototypu 1111 (2P, do t 1e6 j.a. = 1/66 tau(2P)) trwal ok. 4 h na stan (6 biegow 21:27-01:27);
+  czas zycia 2P wymagalby ok. 66 x, o-Ps (142 ns) ok. 5800 x, a eksperymenty silnika licza 16-200 trajektorii na bieg.
+  Rzad 1e3-1e6 x ponad mozliwosci przy siatce 2D na stan.
+Q4 (co najpierw)  Emisja z pola bez tau z importu: czas fotonu (lub tempo zaniku modu) wyprowadzony z dynamiki pola + zrodla,
+  np. reakcja Abrahama-Lorentza na dipol pola w prototypie modow 2D (782: skala DIP 1 zdefiniowana tak, by tempo (0,1) -> (0,0)
+  bylo Fermiego -- kalibracja, nie wyprowadzenie; kaskady brak, stany wzbudzone nie promieniuja; 784 ze stala norma pola:
+  zejscie z tempem Fermiego, ale logistyczne z opoznieniem ok. 16 czasow zycia (wada polklasyczna Crispa-Jaynesa) i wybor
+  torusa znika).  Wymagane: emisja wykladnicza od t = 0, skala sprzezenia bez kalibracji tempem, wybor torusa zachowany.
+  Dopiero wtedy R-b zastepowalaby hazard (#4) i mialaby sens w silniku.
+
+DECYZJA  328 zostaje.  Rewizja ma sens tylko po wyprowadzeniu czasu emisji z pola bez tau z importu (Q4); bez tego R-b jest
+  obserwacyjnie tozsama z 328 przy koszcie 1e3-1e6 x, a R-c przywraca zaleznosc od parametru.

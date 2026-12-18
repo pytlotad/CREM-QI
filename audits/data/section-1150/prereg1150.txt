@@ -17,3 +17,16 @@ REGULY (kryterium 987 jak w 1134 + warunek 328)
  Q4 (raport) Co musialoby byc wyprowadzone najpierw: emisja (czas fotonu) z pola bez tau z importu.
 DECYZJA (z gory): Q1 NIE lub Q3 poza zasiegiem -> 328 zostaje; zapisac warunek, przy ktorym rewizja mialaby sens (Q4).
  Q1 TAK i Q3 w zasiegu -> plan przelacznika opt-in w silniku do decyzji autora.
+
+UZUPELNIENIE 1 -- 2026-12-18 23:38:02 CET
+CZASY: prereg 2026-12-18 23:37:16; scope1150.txt po commicie preregu (dodatkowo czytane: Model.md wiersze 782-784, czasy biegow 1111/1132).
+ODSTEPSTWA: pierwsza wersja Q4 w scope pisala o 782-785 skrotowo ("tez kolo"); przed commitem uscislona z wierszy 782/784
+  (skala DIP 1 kalibrowana tempem Fermiego; zejscie logistyczne, wybor torusa znika).
+WERDYKTY
+ Q1 NIE: rewizja z pelna kompensacja (R-b) nie zastepuje tempa fotonow (#4), wyboru torusa ani startu (#6); GAM = 1/(2 tau)
+    bierze tau z importu.
+ Q2 TAK tylko dla R-b, ktora jest obserwacyjnie tozsama z 328 (orbita miedzy fotonami bez straty); R-c przenosi zaleznosc
+    od s_max na (U0, W); R-a (drenaz bez kompensacji) = kolaps w ps.
+ Q3 poza zasiegiem: ok. 4 h na stan na 1e6 j.a. (1111) = 1/66 tau(2P); o-Ps ok. 5800 x; rzad 1e3-1e6 x.
+ Q4: najpierw emisja z pola bez tau z importu (wykladnicza od t = 0, bez kalibracji DIP, z wyborem torusa).
+DECYZJA: wg preregu -- 328 zostaje; warunek rewizji zapisany (Q4).

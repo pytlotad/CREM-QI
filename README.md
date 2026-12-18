@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Poziom stanu podstawowego z orbity kołowej (audyt 1128)
+
+Odczytaliśmy poziom energii stanu podstawowego w wariancie z orbitą kołową. Przewidywaliśmy, że będzie zgodny z teorią Diraca
+z dokładnością do 10 MHz. Odbiega o 23,9 MHz, więc formalnie test wyszedł NIE. Po rachunku okazało się jednak, że cała różnica to znana poprawka
+na ruch protonu (odrzut). Ma ona prosty wzór i wynosi tu 23,8 MHz. Nasz sposób odczytu jej nie uwzględniał, bo przy porównywaniu dwóch
+poziomów z tym samym n po prostu się znosiła. Po jej odjęciu zostaje 0,05 MHz.
+
+Jeśli to się potwierdzi, orbita kołowa sama daje poprawny poziom stanu podstawowego. Pełny model osiąga to dziś dzięki osobnej poprawce
+wziętej z zewnątrz (import Darwina, ok. 175 000 MHz). Wniosek wyciągnęliśmy jednak po fakcie, więc najpierw trzeba go sprawdzić w ciemno
+na nowych stanach.
+
 #### Prototyp nie zna struktury nadsubtelnej (audyt 1127)
 
 Sprawdziliśmy, czy rozjazd 66,5 MHz z audytu 1126 to błąd nowego wariantu, czy prawdziwa struktura nadsubtelna stanu 2S. Porównaliśmy

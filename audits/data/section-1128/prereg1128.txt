@@ -19,3 +19,19 @@ DECYZJA
 - g NIE: 1S w (b) nie ma poziomu Diraca -- wariant (b) tylko dynamiczny; zestawic z (a).
 - Wpis 1116 bez zmian.
 LIMITS  Biegi 5e4; bez QED; odczyt n = 1 nowy (kontrola tylko przez k na n = 2).
+UZUPELNIENIE 1 -- 2026-12-18 16:23:33 CET (po analizie; out/ana1128.txt)
+CZASY  analiza 16:23 na rozpakowanych runs1124 / runs1126.
+ODSTEPSTWA  brak.
+WERDYKTY (srednia kanalow F)
+ H1128k  NIE  2P1/2 (1124 N): odchylka -1,420 MHz = -0,0059 ueV (prog 1 MHz).
+ H1128g  NIE  (glowna) 1S (b), MS2 +1/2: -23,867 MHz = -0,0987 ueV (prog 10 MHz; skala importu Darwina 175 085 MHz).
+ H1128s  TAK  2S (b): -1,471 MHz.
+RAPORT  1S (b), MS2 -1/2: -23,881 MHz.  Wklad 1S - 2S ponad Sommerfelda: +22,397 MHz = +0,0926 ueV = 9,1e-9 Partheya.
+POST HOC  Odchylki to czlon odrzutu Barkera - Glovera -mu^2 alpha^2 / (8 M n^4) Ha (wartosc z wzoru, bez dopasowania; przy C 137 przeskalowany jak HA):
+  -23,814 MHz (n 1), -1,488 MHz (n 2).  Reszta po nim: 1S -0,053 / -0,067 MHz (MS2 +1/2 / -1/2), 2P1/2 +0,068, 2S (b) +0,017 MHz; wklad 1S - 2S
+  +0,071 MHz = 2,9e-11 Partheya.  Odczyt D (1112) nie mial tego czlonu w bazie -- w liniach 2P znosil sie (ten sam n).  Orbita kolowa L 1 daje wiec
+  poziom 1S Diraca z odrzutem do 0,05 MHz, bez importu Darwina.  Wniosek po fakcie -- do slepego sprawdzenia.
+DECYZJA  Wg preregu (g NIE): 1S w (b) nie trafil w baze bez odrzutu.  Po fakcie cala odchylka to odrzut; nastepny krok: slepe sprawdzenie bazy
+  Sommerfeld + odrzut na nowych biegach (poziomy n = 2 z 1111 / 1124 sa juz przewidywalne z widzianych roznic, wiec nie slepe; np. n = 3,
+  odrzut -0,294 MHz) przed wnioskiem o imporcie Darwina.
+  Wpis 1116 bez zmian.

@@ -1,0 +1,18 @@
+PREREG 1148 -- 2026-12-18 20:40:29 CET
+Import teorii nadsubtelnej stanow S wodoru do silnika (zmiana domyslna; przelacznik CREM_NO_H_HFS_QED=1 przywraca 1147).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z 1147).  Drzewo przed zmiana: 965b4b48.
+ZMIANA: crem_collapse.hpp, spinCouplingEnergy, galaz F stanu S wodoru (sFRule, 739/740): kontakt x Q_n, gdzie
+  Q_1 = R1/(g_e/2), Q_n>=2 = (R1 + D21/E_F)/(g_e/2);  R1 = 1420399,3/1418840,11 (Eides i in. 2001, Tab. XIX: teoria bez
+  polaryzowalnosci / E_F), D21/E_F = 48,953/1418840,11 (Karshenboim, Ivanov 2002, Tab. II).  g_e/2 = 1 + a_e silnika (kontakt
+  silnika = E_F(1 + a_e), 1145 P1).  Bramka par: masy elektronu i protonu (jak hydrogenLambShift, 1013) -- H i anty-H.
+  n >= 3: Q_2 (przyblizenie, zrodla dla n >= 3 brak; jawnie w komentarzu).  Srodek ciezkosci F bez zmian (czynnik mnozy
+  kontakt z <s1.s2>_F = -3/+1 o sredniej wazonej 0), wiec linie bez rozszczepienia F i 1S-2S Parthey bez zmian.
+HIPOTEZY
+ H1148s (sonda p1148, wg p1013): 1S F1-F0 = 1420399,28 kHz (+-0,05), 2S = 177556,03 kHz (+-0,02); z przelacznikiem
+   1420485,45 / 177560,68 (1147).  Wobec pomiaru: 1S -6,47 kHz (Hellwig 1970), 2S -0,80 kHz (Kolachevsky 2009).
+ H1148r (regresja, reg.sh wg 1037: old 965b4b48 / new / new_off, biegi 1, 2, L2, 5Ps, 5H, 6): new_off = old bajtowo
+   we wszystkich 6; new = old w Ps (1, 2, L2, 5Ps, 6); 5H: bez prognozy (energia F wchodzi do ksiegowania).
+ H1148v (walidacja, skrypt autora): PASS jak w 1037, bez zmiany wierszy [W] (wiersze HFS wodoru nie sa w walidacji -- 1141).
+ Ograniczenie pamieci ulimit -v 4000000, kontrola OOM (journalctl).
+DECYZJA: H1148s i H1148r TAK -> zmiana zostaje domyslna; ana1046 HFS1S_H/HFS2S_H przepisane na nowe wartosci;
+ inaczej przelacznik odwrocony (opt-in) i opis.

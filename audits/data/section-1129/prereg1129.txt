@@ -1,0 +1,21 @@
+PREREG 1129 -- 2026-12-18 16:25:58 CET
+SLEPY TEST BAZY "SOMMERFELD + ODRZUT" PRZY n = 3 W WARIANCIE (b) (wodor; srednia kanalow F -- prototyp nie ma nadsubtelnej (1127); Ps nie dotyczy).
+OFFLINE: local1107.cpp bez zmian; SILNIK NIETKNIETY.  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z 1128).
+BIEGI (runs/jobs1129.py; z zadania N 1124: W 0,4, KAPPA = KAPR = -2,499e-5 Ha, SRET 0, H 0,0025, do t 5e4; start nominalny N0 3, E0 = sqrt(1 - (L/3)^2)):
+  regula L = l + 1/2 + m_s:  3S1/2 L 1 m_s +1/2;  3P1/2 L 1 m_s -1/2;  3P3/2 L 2 m_s +1/2;  3D3/2 L 2 m_s -1/2;  3D5/2 L 3 (kolowa) m_s +1/2.  F = 0 i F = 1.
+ANALIZA (ana1129.py)  odczyt z 1128 (k = mu / n^3, PR(n, L, m1)); odchylka = D - [Sommerfeld(J_r = 3 - L, L) + mu / 18] - PR; srednia kanalow;
+  przewidywanie: odchylka = odrzut -mu^2 alpha^2 / (8 M n^4) = -0,294 MHz (przy C 137 przeskalowany jak HA) dla kazdego stanu.
+JUZ PRZED PREREGIEM (ujawnione)  1128: odrzut tlumaczy odchylki przy n = 1 i n = 2 (reszta -0,05 / +0,07 / +0,02 MHz) -- wniosek po fakcie, stad ten test.
+  Zadnego biegu n = 3 w prototypie.  Generator zadan wypisany (podstawienia sprawdzone), bez biegow.
+REGULY
+ H1129h  wszystkie 10 biegow bez STOP, L trzyma (|x(40 - 50) - x(20 - 30)| <= 3e-4) i zegar chi spojny (|dpr mod 1| <= 0,05).   Przewidywanie: TAK.
+ H1129r  (GLOWNA, SLEPA) dla kazdego z 5 stanow |srednia kanalow - odrzut(3)| <= 0,2 MHz (odchylka zero bez odrzutu dalaby +0,294 -- NIE).
+         Przewidywanie: TAK (srednia).
+ RAPORT  odchylki per kanal i stan, MHz i ueV; x, dpr.
+DECYZJA
+- r TAK: baza "Sommerfeld (k = L) + odrzut" potwierdzona slepo przy n = 3; wariant (b) daje poziomy Diraca z odrzutem dla S, P, D bez importu Darwina;
+  nastepny krok: przeglad, co w silniku zalezy od orbity Langera stanow S (decyzja autora przed jakakolwiek zmiana).
+- r NIE (h TAK): wniosek 1128 o odrzucie nie trzyma -- szukac brakujacego czlonu.
+- h NIE: prowadzenie nie trzyma n = 3 -- najpierw dynamika.
+- Wpis 1116 bez zmian.
+LIMITS  Biegi 5e4 (ok. 290 obiegow n = 3); start nominalny; bez QED.

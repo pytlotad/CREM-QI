@@ -12732,10 +12732,10 @@ z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności).
 #### Szersze pole obraca mocniej, niż myśleliśmy (audyt 1120)
 
 Druga część pola, ta, która obraca orbitę, działa tym mocniej, im szerszy jest ślad zostawiany przez elektron (szerokość W).
-Przewidywałem, że jej siła rośnie proporcjonalnie do W. Wyszło prawie jak kwadrat W: przy dwa razy szerszym śladzie siła
+Przewidywaliśmy, że jej siła rośnie proporcjonalnie do W. Wyszło prawie jak kwadrat W: przy dwa razy szerszym śladzie siła
 jest mniej więcej trzy i pół raza większa. Przy najwęższym śladzie siła trafiła dokładnie w próg i orbita zaczęła się zaokrąglać.
 
-To ważne dla W: próg drugiej siły zależy od iloczynu jej natężenia i kwadratu szerokości śladu. Mój obrazek tego, skąd siła się bierze,
+To ważne dla W: próg drugiej siły zależy od iloczynu jej natężenia i kwadratu szerokości śladu. Nasz obrazek tego, skąd siła się bierze,
 okazał się jednak błędny, więc przed sprawdzeniem stanu podstawowego trzeba go poprawić.
 
 #### Dwie siły, dwa rachunki (audyt 1119)

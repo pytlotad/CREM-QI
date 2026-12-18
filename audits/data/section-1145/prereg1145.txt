@@ -1,0 +1,17 @@
+PREREG 1145 -- 2026-12-18 20:23:15 CET
+Dokument zakresu: import QED dla nadsubtelnej wodoru w silniku (HFS 1S +0,0797 MHz = +5,6e-5 od Hellwig i in. 1970; HFS 2S = HFS 1S / 8).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 z 1144).  Bez biegow, kod bez zmian.
+
+PRZED PREREGIEM: 1046 (ana1046.py 53-54: silnik 1420,4855 MHz "cel modelu"; 2S = 1S / 8, "brak QED HFS wodoru"); 955 (prototyp HFC);
+  1013 (wzor importu bloku QED: tabele z CODATA, przelacznik wylaczajacy).  Rachunek w glowie (do sprawdzenia): 1420,4855 to energia Fermiego
+  z masa zredukowana razy (1 + a_e); brakujace czlony (Breit, radiacyjne, odrzut, rozmiar protonu) maja dac lacznie ok. -56 ppm.
+  Zrodla teorii w tej sesji nieczytane.
+REGULY
+ P1  Wartosc silnika = E_F (1 + a_e) z masa zredukowana (stale silnika) do 1 kHz.  Przewidywanie: TAK.  Kod: miejsce liczenia A w silniku.
+ P2  (GLOWNA) Suma czlonow brakujacych w silniku, wzietych ze zrodla przegladowego (z cytatem), zamyka roznice silnik - pomiar 1S do 1 ppm
+     (1,4 kHz).  Przewidywanie: TAK.
+ P3  (raport) Te same czlony dla 2S (lub D21 = 8 E(2S) - E(1S)) wobec Kolachevsky i in. 2009.
+ P4  (raport) Kryterium importu: liczby wejsciowe (np. promien Zemacha protonu, polaryzowalnosc) -- pomiary czy teoria; otwarte wybory.
+DECYZJA (z gory)
+ P2 TAK -> plan importu (blok jak 1013, przelacznik CREM_NO_H_HFS_QED) do decyzji autora, osobny audyt ze zmiana kodu i regresja.
+ P2 NIE -> opisac, czego brakuje w zrodle lub w silniku.

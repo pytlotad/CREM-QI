@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Jedno prowadzenie dla wszystkich stanów: najtrudniejszy jest stan podstawowy (audyt 1123)
+
+Tym samym rachunkiem co w audycie 1122 policzyliśmy siłę obracającą orbitę dla stanów 1S i 2S. Sprawdziliśmy, czy jedno ustawienie prowadzenia
+(jedna siła i jedna szerokość śladu) utrzyma naraz 1S, 2S i 2P. Przewidywaliśmy, że wystarczy siła równa minimum potrzebnemu do zasilania 1S.
+Nie wystarcza: przy żadnej szerokości śladu stan 1S nie jest utrzymany. Pomyliliśmy się też co do skali: dla 1S siła jest 8 razy większa niż dla 2P,
+dla 2S aż 19 razy.
+
+Wąskim gardłem okazał się stan podstawowy. Jego orbita jest mała, więc siła rośnie z szerokością śladu tylko do pewnego momentu, a potem spada.
+Najkorzystniej jest przy szerokości ok. pół promienia Bohra. Potrzeba tam siły o 20 % większej niż minimum dla zasilania. Takie podniesienie nie
+wymaga nowej liczby, bo zasilanie wyznaczało tylko dolną granicę. Wychodzi więc, że jedno prowadzenie może obsłużyć wszystkie trzy stany, a stan
+podstawowy zawęża szerokość śladu z obu stron. Ten wniosek wyciągnęliśmy dopiero po rachunku, więc trzeba go jeszcze sprawdzić w ciemno.
+
 #### Siłę obracającą orbitę da się policzyć (audyt 1122)
 
 Policzyliśmy siłę, z jaką druga część pola obraca orbitę, bez symulacji: tylko z reguły, według której elektron zapisuje pole,

@@ -25,3 +25,24 @@ DECYZJA
 - Wpis 1116 bez zmian w kazdym przypadku (sama synteza).
 LIMITS  Synteza: orbita Keplera bez wahan i precesji, jednolite opoznienie, czlon spinu ~ 1/r^3 (przyjety), bez siatki DX; zaniza o 10 - 24 % (1122).
   Warunek tylko od dolu na W; gornej granicy (rozdzielczosc orbity 1S, linia 2P) ta synteza nie daje.
+UZUPELNIENIE 1 -- 2026-12-18 14:42:18 CET (po syntezie; out/synth_*.txt, out/ana1123.txt)
+CZASY  pierwsze uruchomienie 14:20:40: 1S policzone, 2S zabite przez OOM (lista sasiadow wszystkich punktow naraz przy duzym W, bez ulimit -- moj blad;
+  OOM zamknal tez proces VS Code).  Drugie uruchomienie 14:38:20 - 14:42:03 z synth1123.py i ulimit -v 2500000.
+ODSTEPSTWA  synth1123.py = synth1122.py z zapytaniem o sasiadow punkt po punkcie (rachunek bez zmian; 1S z obu wersji identyczne co do znaku);
+  wynik 1S (Cap 0,24 przy W 0,25) widzialem przed drugim uruchomieniem -- nic w regulach nie zmienione.
+WERDYKTY
+ H1123w  NIE  (glowna) przy U0 = U*(1S) = 1,141e-5 zadne W z siatki nie wystarcza: 1S potrzebuje U*chi 1,64e-4 / 5,04e-5 / 1,93e-5 / 1,37e-5 / 5,59e-5
+         (W 0,0625 / 0,125 / 0,25 / 0,5 / 1,0); 2S 4,23e-5 / 1,33e-5 / 5,28e-6 / 2,84e-6 / 3,71e-6; 2P1/2 7,29e-5 / 1,87e-5 / 5,04e-6 / 1,54e-6 / 5,98e-7.
+         Po poprawce Cap / 0,76 warunek spelniony przy W 0,5 (zapas 2: nigdzie).
+ H1123a  TAK  apocentrum +-45 st. 1S 1,003 - 1,019, 2S 0,999 - 1,000 (W <= 0,5).
+ H1123r  NIE  Cap(1S, 0,25) / Cap(2P1/2, 0,25) = 8,35 (przewidywane 1 - 6).
+ H1123q  NIE  Cap(2S, 0,25) / Cap(2P1/2, 0,25) = 19,1 (przewidywane 0,5 - 2).
+RAPORT  Cap_syn 1S 0,0285 / 0,0925 / 0,241 / 0,341 / 0,0835; 2S 0,0689 / 0,218 / 0,552 / 1,027 / 0,786; 2P1/2 0,0020 / 0,0078 / 0,0289 / 0,0944 / 0,244.
+  Wykladniki 1S 1,70 / 1,38 / 0,50 / -2,03; 2S 1,66 / 1,34 / 0,90 / -0,39; 2P1/2 1,96 / 1,89 / 1,71 / 1,37.  r_peri / r_apo: 1S 0,134 / 1,87, 2S 0,127 / 7,88,
+  2P1/2 0,536 / 7,47.
+POST HOC  1S jest waskim gardlem: Cap(1S) ma maksimum miedzy W 0,25 a 1 (jadro porownywalne z orbita 1S), wiec prog chi 1S ma minimum ok. 1,37e-5 Ha
+  przy W ok. 0,5 = 1,20 U*(1S).  Poniewaz U0 z bilansu mocy to tylko dolna granica (1117), jedna amplituda U0 >= ok. 1,4e-5 Ha przy W w poblizu 0,5
+  trzyma wszystkie trzy stany (2S i 2P1/2 maja wtedy zapas 5x i 9x) -- to nie jest trzecia liczba.  Brzegi okna W nieustalone (siatka x2).
+  Cap 2S >> 2P1/2 przy tej samej polosi: wieksze e (0,968), predkosc w apocentrum mniejsza.  Regula w byla postawiona za ostro (U0 dokladnie U*(1S)).
+DECYZJA  Wg preregu (w NIE) -- decyzja autora.  Propozycja: jedno prowadzenie z W blisko 0,5 i U0 ok. 2 x 1,37e-5 Ha zamiast trzeciej liczby;
+  najpierw okno W dla 1S na gestszej siatce, potem slepy bieg 1S w prototypie.  Wpis 1116 bez zmian.

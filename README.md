@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd siła prowadząca bierze energię (audyt 1117)
+
+Krążący elektron promieniuje, czyli stale traci trochę energii. Dotąd program po prostu mu ją oddawał, osobnym przełącznikiem.
+Siła prowadząca miała zaś drugie, osobne konto: dokładała energii, a nie było wiadomo skąd. Założyliśmy, że to jedno i to samo:
+siła prowadząca dostarcza dokładnie tyle energii, ile atom wypromieniowuje. Z tego założenia wynika, jak mocna musi być ta siła.
+Najwięcej wymaga stan podstawowy 1S: co najmniej około 29 razy α³ hartree, czyli 31 mikroelektronowoltów.
+
+Sprawdziliśmy to na stanie 2P z wyłączonym oddawaniem energii. Przy sile o 20 % słabszej od progu orbita się rozpada, a przy sile
+ponad dwa razy mocniejszej trzyma się i dostarcza dokładnie tyle energii, ile ucieka (104 %). Faza ustawia się z opóźnieniem, które
+rachunek przewidział z dokładnością do 0,01. Mamy więc dolną granicę jednej z dwóch stałych. Jej dokładnej wartości ani szerokości W
+jeszcze nie wyprowadziliśmy.
+
 #### Etap 2P zamknięty (audyt 1116)
 
 Linia 2P odczytana wprost z ruchu atomu prowadzonego przez pole zgadza się z przewidywaniem modelu tak dokładnie, jak pozwala

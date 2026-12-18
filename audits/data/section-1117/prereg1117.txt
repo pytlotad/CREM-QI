@@ -23,3 +23,20 @@ DECYZJA
   wartosci U0 i W nadal nie wyprowadzone (W tylko granice z gory); nastepny krok: czy V nalezy do energii poziomu (to rozstrzyga, czy U0 musi byc duze, a W male).
 - b NIE lub a NIE: prog z bilansu mocy nie opisuje dynamiki; U0 i W zostaja importami jak w 1116.
 LIMITS  Jeden stan (2P1/2), jedno W; stany S (najwazniejszy prog) nie liczone; bieg krotki (ok. 2,4 okresu wahan).
+UZUPELNIENIE 1 -- 2026-12-18 12:47:14 CET (po biegach i analizie; out/ana1117.txt, out/post1117.txt)
+CZASY  start 12:28:45, koniec 12:46:46; *.err puste; archiwum runs/runs1117.tar.xz.
+ODSTEPSTWA  brak.
+WERDYKTY  (F = 0 / F = 1 identyczne do 1e-7)
+ H1117h  TAK  6/6.
+ H1117b  TAK  (glowna) 0,8 U*: J_end - Jref -1,360e-2 (wahadlo -0,016).
+ H1117c  NIE  1,25 U*: blokada zlapana, J_end - Jref -5,2e-4; moc 1,084, <sin> 0,850 (U*/U0 0,800).
+ H1117a  TAK  (glowna) 2,25 U*: J_end - Jref -1,21e-4, min -1,19e-3 (wahadlo -1,14e-3).
+ H1117w  TAK  2,25 U*: moc prowadzenia / promieniowania 1,040.
+ H1117d  TAK  2,25 U*: <sin thps> 0,453 wobec U*/U0 0,444.
+POST HOC (post1117.py)  Rozpietosc J w oknach 10 tys.: A125 1,9e-3 -> 0,4e-3, A225 1,4e-3 -> 0,75e-3: wahania gasna, a wahadlo z rachunku tlumienia nie ma.
+  To tlumienie (z pamieci pola, jak t^-1/2 w 1110) pozwala zlapac blokade ponizej 1,38 U*; prog wychwytu z rachunku jest za ostry, prog istnienia (U*) trafiony.
+  B080: J spada coraz szybciej (-1,3e-3 / -2,9e-3 / -6,2e-3 / -9,4e-3 / -1,28e-2), sredni spadek w ostatnich oknach -3,3e-7 na j.a. (wolny -3,56e-7).
+DECYZJA  Przeslanka Z1 dziala w dynamice 2P1/2: prowadzenie przejmuje cala moc wypromieniowana (SRET 0), blokada istnieje dokladnie od U* i niesie moc
+  opoznieniem fazy.  U0 ma wyprowadzona (warunkowo, przy Z1) dolna granice U*(1S) = 29,3 alpha^3 Ha = 1,14e-5 Ha; wartosci U0 i W nadal nie wyprowadzone.
+  Z1 nie wchodzi do wpisu 1116 (tam SRET 1, U0 2e-7 < U*(1S)); przejscie na Z1 wymaga U0 >= 1,14e-5 i wtedy mniejszego W (rozmycie ~ U0 W^4) albo
+  rozstrzygniecia, ze V nie nalezy do energii poziomu.  Nastepny krok: czy V nalezy do energii poziomu; stany S z Z1 (najwyzszy prog).

@@ -15631,3 +15631,7 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1116a. WPIS.  Bilans prototypu pola lokalnego (Model.md): V = U0 cos(arg psi - phi), W 0,25, U0 2e-7 Ha, GAM = 1/(2 tau), BETA 0 -- warunkowe dla 2P; importy +2 liczby (W, U0), razem 12.
 1116b. ZASTRZEZENIA.  W, U0 niewyprowadzone; start musi lezec w celu (powrot 6,6e7 >> bieg); stany S, 3D nie liczone; linia 2P z biegu z bledem 0,01 - 0,02 MHz.
 1116c. RESZTKI.  Wolna skladowa poziomu 2P3/2 po 3e5, szum J ~ ulp(t), siatka DX -- dla pozniejszych etapow.
+1117. Wyprowadzenie U0 z domkniecia bilansu mocy (prowadzenie dostarcza moc wypromieniowana, SRET 0); 6 biegow 2P1/2 (audits/data/section-1117/prereg1117.txt).
+1117a. RACHUNEK.  U*(n, L) = (2/3) alpha^3 (1 + e^2/2) / (n L^5) Ha; 2P1/2 1,78e-7 (prototyp do 0,15 %); jedno U0 >= U*(1S) = 29,3 alpha^3 = 1,14e-5 Ha.
+1117b. WYNIK.  Wg preregu b, a (glowne) TAK: 0,8 U* peka (J -0,0136), 2,25 U* trzyma (-1,2e-4); w TAK (moc 1,040); d TAK (sin D 0,453 / 0,444); c NIE: 1,25 U* tez trzyma (tlumienie, ktorego rachunek nie ma).
+1117c. DECYZJA.  Z1 dziala w dynamice 2P1/2; dolna granica U0 wyprowadzona warunkowo; wartosci U0, W niewyprowadzone; wpis 1116 bez zmian.  Nastepny: czy V nalezy do energii poziomu; stany S z Z1.

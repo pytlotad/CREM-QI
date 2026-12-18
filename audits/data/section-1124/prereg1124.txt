@@ -24,3 +24,20 @@ DECYZJA
 - h NIE (przy k TAK): synteza nie przewiduje 1S -- propozycja z 1123 upada.  k NIE: 1S w prototypie nie dryfuje bez chi -- regula h bez znaczenia.
 - Wpis 1116 bez zmian (biegi krotkie).
 LIMITS  Biegi 5e4 (szum linii kilka MHz); start 1S i 2S nominalny; odczyt poziomu D tylko dla n = 2 (1S / 2S bez poziomu); 2P3/2 bez chi-progu (kolowa).
+UZUPELNIENIE 1 -- 2026-12-18 15:41:41 CET (po biegach; out/ana1124.txt, out/post1124.txt)
+CZASY  etap 1 14:46:44 - 14:54:20 (wypchniety 93f76312 przed biegami); biegi 14:54:40 - 15:40:34; *.err puste; archiwum runs/runs1124.tar.xz.
+ODSTEPSTWA  brak.  Wybor: W* 0,4, U0 2,499e-5 Ha (2,19 U*(1S)); okno W 0,35 - 0,55; min progu chi 1S 1,249e-5 (W 0,4).
+WERDYKTY (F = 0 / F = 1)
+ H1124s  TAK  W* 0,4.
+ H1124h  NIE  (glowna, slepa) 1S: x w oknach 1e4 +0,033 / +0,085 / +0,130 / +0,167 / +0,200 (F0; F1 to samo); <sin thch> -0,345 / -0,344; moment chi
+         +2,10e-6 (zly znak -- popycha L w gore razem z psi); L dryfuje szybciej niz w kontroli.
+ H1124k  TAK  kontrola bez chi: x +0,029 ... +0,138 (zmiana 0,069 od 10 - 20 tys.).
+ H1124z  NIE  2S: x skacze w 0,004 - 0,039 (F0) i +0,034 ... -0,129 (F1); <sin thch> -0,03 / -0,06 (brak blokady chi).
+ H1124p  TAK  2P1/2: x od -5e-5 do +2,8e-4, trzyma; poziom - N(1111) +0,105 / +0,107 MHz; <sin thch> 0,079 (synteza 0,089); Cap z biegu 0,0730 (synteza 0,0657).
+ H1124l  TAK  (glowna) zmiana linii 2P3/2 - 2P1/2 -0,720 / -0,721 MHz = -0,0030 ueV (2P3/2 -0,61, 2P1/2 +0,11 MHz).
+POST HOC (post1124.py)  Przyrost zegara chi na obieg dpr (/2 pi): 2P1/2 ok. 0 (od -8e-4 do 3e-7), 1S -0,50 -> -0,70 (rowny -L w kazdym oknie), 2S +0,48 ... +0,37.
+  W stanach S faza zegara chi przesuwa sie o ok. pol obrotu na obieg, wiec pole zapisane w kolejnych obiegach sie znosi: blokady chi nie ma, a synteza
+  (zalozenie spojnosci, dpr ok. 0) do stanow S sie nie stosuje.  Psi w 1S: sin 0,52 -> 0,08, moment psi 8,8e-6 -> 1,5e-6, ciagle > promieniowanie.
+DECYZJA  Wg preregu (h NIE, k TAK): propozycja jednego prowadzenia z 1123 upada.  Przyczyna (po fakcie): zegar prototypu daje spojnosc tylko dla
+  calkowitego przyrostu fazy na obieg (2P, L 1), a stany S z L = 1/2 maja pol obrotu.  Jedno prowadzenie nie psuje linii 2P (-0,72 MHz).
+  Nastepny krok: warunek spojnosci zegara chi dla L = 1/2 (rachunek: skad pol obrotu -- Maslov, czlon spinu, L Langera).  Wpis 1116 bez zmian.

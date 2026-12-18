@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Stany S nie dają się prowadzić: zegar gubi pół obrotu na obieg (audyt 1124)
+
+Sprawdziliśmy w symulacji ustawienie, które z rachunku miało utrzymać naraz stan podstawowy, 2S i 2P. Siłę i szerokość śladu wybraliśmy
+z dokładniejszego rachunku, zanim puściliśmy symulacje. Stan 2P trzyma się dobrze. Mimo stukrotnie większej siły linia 2P przesuwa się tylko o 0,7 MHz.
+Stan podstawowy i 2S nie trzymają. W stanie podstawowym druga część pola pcha orbitę w złą stronę, a w 2S nie łapie żadnego rytmu.
+
+Po fakcie znaleźliśmy przyczynę. W stanach S zegar, którym elektron zapisuje fazę pola, przesuwa się na każdym obiegu o mniej więcej pół obrotu.
+W 2P wraca dokładnie do tego samego miejsca. Ślad zapisany w kolejnych obiegach stanu S się więc znosi i nie ma czego się trzymać. Nasz rachunek z
+audytów 1122–1123 zakładał, że ślad się sumuje, więc do stanów S się nie stosuje. Prowadzenie w obecnej postaci działa dla 2P, ale nie dla stanów S.
+Następne pytanie: skąd bierze się te pół obrotu.
+
 #### Jedno prowadzenie dla wszystkich stanów: najtrudniejszy jest stan podstawowy (audyt 1123)
 
 Tym samym rachunkiem co w audycie 1122 policzyliśmy siłę obracającą orbitę dla stanów 1S i 2S. Sprawdziliśmy, czy jedno ustawienie prowadzenia

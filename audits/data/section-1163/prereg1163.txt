@@ -1,0 +1,26 @@
+PREREG 1163 2026-12-19 19:09:29 -- dolna granica okna U0 w torze 1116 (linia 2P wodoru): U0 = 1e-8 Ha i U0 = 0 (bez prowadzenia)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (po 1162: najpierw walidacja 1161 -- czeka na skrypt autora -- potem kandydat 3,
+ dolna granica okna U0).  Drzewo: 877f913e.
+STAN PRZED: 1158 -- linia 2P nie zalezy od U0 w [1e-7; 1e-6] Ha (W 0,5): reszta PN A (1e-7) +0,0096 / +0,0228, B (1e-6) +0,0220 /
+ +0,0283, 1157 (2e-7) +0,0158 / +0,0224 MHz (F = 0 / F = 1); U0 jest warunkiem okna, nie liczba wyniku.  1117: przy SRET 0 blokada
+ 2P1/2 peka ponizej ok. U* = 1,78e-7 Ha; tor 1116 ma SRET 1 (zwrot mocy), wiec ta granica go nie wiaze.  Dolnej granicy przy SRET 1
+ nikt nie liczyl; biegu toru 1116 przy U0 = 0 nie bylo (900: biegi bez prowadzenia byly, ale bez spinu i bez DIAG/linii).
+USTAWIENIE: linie 1157 (N: 2P1/2 start z 1111; P: 2P3/2 start z 1114; F = 0 i F = 1; GAM 7,559e-9, H 0,0025, SRET 1, TEND 1e6),
+ zmiany: KAPPA = KAPR = -U0 z  C: U0 = 1e-8 Ha (dekada pod oknem),  Z: U0 = 0;  W, DX z WAUTO 1 (local1159; decyzja 1159:
+ W = 0,50027, DX = W/5) zamiast wpisanych 0,5 / 0,1.  Odstepstwo od porownywalnosci z 1157 jawne: przy 2 x W linia zmienila sie
+ o <= 0,012 MHz (1157), wiec 0,05 % W daje rzad 1e-5 MHz -- pomijalne wobec reguly 0,02 MHz.  8 biegow, 4 naraz (ok. 7 h),
+ runs/all.sh, runs/jobs1163.py.
+HIPOTEZY I REGULY (ana1163.py = odczyt ana1158 na nowych biegach; okno 300 tys. - 1e6, sin^4, odczyt 1112; odniesienie 1157):
+ H1163h (trzymanie): bez STOP; srednie x = L - Lcm - L0 w oknie |x| <= 1e-4 dla N i P, F = 0 i F = 1 -- osobno C i Z.
+ H1163l (GLOWNA): |reszta PN - reszta 1157| <= 0,02 MHz, F = 0 i F = 1 -- osobno C i Z.
+ H1163s: std 7 okien 100 tys. linii PN <= 0,03 MHz -- osobno C i Z.
+ Przewidywanie: C: h, l, s TAK.  Z: niepewne -- bez prowadzenia nic nie trzyma fazy psi przy orbicie; spodziewam sie h TAK
+  (SRET zwraca moc, orbita trwa), l niepewne.
+ Raport: linia F = 0, F = 1, srednia F w MHz, cm, ueV wobec 10 969,045(15) MHz (Hagley, Pipkin, PRL 72, 1172 (1994)).
+DECYZJA (z gory):
+ C i Z TAK (h, l) -> linia 2P toru 1116 nie potrzebuje prowadzenia: warunek okna U0 zastapiony przez U0 w [0; 1e-6] Ha, czyli pole
+   prowadzace (FORM 1) nie wchodzi do linii 2P; raport, ktore wielkosci toru zaleza od U0.  Bilans liczb bez zmian (10; 12 z 1133).
+ C TAK, Z NIE -> okno [1e-8; 1e-6] Ha; dolna granica miedzy 0 a 1e-8 (raport, jak pada Z).
+ C NIE -> dolna granica miedzy 1e-8 a 1e-7; okno [1e-7; 1e-6] bez zmian.
+ l NIE przy h TAK -> linia zalezy od U0 ponizej 1e-7: raport roznicy; okno konczy sie na 1e-7.

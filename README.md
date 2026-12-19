@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Mion: część klasyczna trafia, brakuje tylko poprawek kwantowych (audyt 1160)
+
+Mion to atom z dodatnim mionem zamiast protonu. Silnik umie go liczyć, ale nigdy nie porównaliśmy go z pomiarami w pełnym
+zestawieniu. Zrobiliśmy to dla trzech zmierzonych linii. Rozszczepienie nadsubtelne stanu podstawowego silnik daje równe
+4464,20 MHz, a pomiar 4463,30 MHz: różnica 0,02 %. Przejście 1S–2S wychodzi o 7,05 GHz za wysoko, ale od samej części
+Diraca z odrzutem różni się tylko o 0,3 MHz. Przesunięcie Lamba silnik daje 17 MHz zamiast 1047 MHz. Wszystkie trzy
+różnice mają jedno źródło. Poprawki elektrodynamiki kwantowej, które silnik bierze z teorii dla wodoru, są przypięte do pary
+proton–elektron i w mionie się nie włączają. Klasyczna część modelu jest dla mionu tak samo dokładna jak dla wodoru.
+Czy rozszerzyć te poprawki na mion, zdecyduje autor w osobnym kroku.
+
 #### Szerokość jądra liczy teraz sam program (audyt 1159)
 
 Szerokość jądra wpisywaliśmy dotąd ręcznie w skryptach, dla wodoru jako okrągłe 0,5 promienia Bohra. Ze wzoru wychodzi

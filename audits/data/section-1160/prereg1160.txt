@@ -26,3 +26,23 @@ DECYZJA (z gory):
  H1160k TAK -> wiersze muonium do zestawienia (Model.md: osobna tabela "muonium", bez wliczania do chi^2 wodoru/Ps); reszty z >> 2
    przypisane brakujacym importom (#25, #26 z bramka pary) -- raport, jaki import zamknalby reszte (rozszerzenie bramki = osobny audyt,
    decyzja autora).  H1160k NIE -> sonda bledna, bez wierszy.
+
+UZUPELNIENIE 1 (2026-12-19 14:45:42)
+CZASY: prereg 2026-12-19 14:44:16 (commit e06a39be przed budowa i biegiem sondy); sonda i analiza po commicie.
+ODSTEPSTWA: (1) w preregu poprawiony przed commitem znak przewidywania H1160s (+7 GHz).  (2) ana1160 dopisuje dlugosc fali 1S-2S w nm
+ (cm nieczytelne).  (3) Teorie (Cortinovis 2023, Janka-Ohayon-Crivelli, arXiv 2603.04026) tylko do rozkladu reszt, nie do z.
+WYNIKI (out/ana1160.txt; silnik HEAD, para antimuon,electron, m_mu/m_e 206,768282702):
+ H1160k TAK: sonda dla wodoru = p1030_after i p1148 (1S HFS 1420399,280851 kHz).
+ HFS 1S: U(F=1) +1116,050685 MHz (+4,615615 ueV), U(F=0) -3348,152056 MHz (-13,846844 ueV); F1-F0 4464,202741 MHz = 6,715476 cm
+   = 18,462459 ueV wobec 4463,302765(53e-6) (Liu 1999): +0,899976 MHz = +3,72e-3 ueV = +201,6 ppm, z +16 981 (brak #26 i odrzutu QED).
+ 1S-2S srodek F: 2 455 535 991,6145 MHz wobec 2 455 528 941,0(9,8) (Meyer 2000): +7050,61 MHz = +29,16 ueV, z +719,5;
+   kanaly F1 2 455 535 015,0701, F0 2 455 538 921,2475 MHz; silnik - czlon Diraca teorii (2 455 535 991,3(1,4)) +0,31 MHz:
+   silnik = Dirac z odrzutem, brakuje calego wkladu QED (-7056,06 MHz teorii; silnik - teoria +7056,21).
+ Lamb 2S1/2-2P1/2: 16,767933 MHz (= 0,069347 ueV) wobec 1047,2(2,5) (Ohayon 2022): -1030,43 MHz = -4,26 ueV, z -412,2;
+   wobec 1045,5(6,8) (Janka 2022): z -151,3.  Brak wobec teorii 1047,498: 1030,73 MHz.
+ 2P3/2-2P1/2 (raport): 10 922,098642 MHz = 2,744825 cm = 45,170171 ueV (659: 10 921,36).
+WERDYKTY: H1160k TAK; H1160h z +16 981 (przewidywanie |z| >> 2 TAK; wielkosc 0,02 %, nie 0,1 %); H1160s z +719,5 (TAK, +7,05 GHz);
+ H1160l z -412 (TAK; silnik daje 16,8 MHz z czesci klasycznej, nie 0).
+DECYZJA (wg preregu): muonium jako osobna tabela w Model.md (poza chi^2 wodoru i Ps).  Reszty to w calosci brakujace importy z bramka
+ pary proton-elektron: #25 (Lamb, poziomy S i P) zamknalby 1S-2S (QED -7056 MHz) i Lamb (1030,7 MHz); #26 (teoria HFS) z czescia
+ odrzutu mionowego zamknalby HFS (-0,90 MHz).  Rozszerzenie bramek na muonium = osobny audyt, decyzja autora.

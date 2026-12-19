@@ -1,0 +1,28 @@
+PREREG 1160 2026-12-19 14:44:16 -- muonium (mu+ e-) w zestawieniu z pomiarami: silnik na HEAD, sonda poziomow (bez zmiany silnika)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 z 1159; cel K3 z review1154).
+WIEDZA PRZED PREREGIEM: 659 (jedno porownanie muonium: 2P3/2 - 2P1/2 10 921,36 MHz, sprzed 1013-1148).  Importy #25 (Lamb, 1013/1027)
+ i #26 (teoria HFS S, 1148) maja bramke pary proton-elektron -> w muonium ich nie ma (review1154).  Silnik: antimuon m 1,883531627e-28 kg,
+ g 2,00233184123 (modules/particle_species.hpp).  Liczb silnika dla muonium po 1013 nie liczono.
+POMIARY (sprawdzone w zrodlach przed preregiem, wyszukiwanie):
+ M1 HFS 1S (F = 1 - F = 0): 4 463 302 765(53) Hz -- W. Liu i in., PRL 82, 711 (1999).
+ M2 1S - 2S: 2 455 528 941,0(9,8) MHz -- V. Meyer i in., PRL 84, 1136 (2000); porownywany ze srodkiem nadsubtelnej (teoria autorow
+   "bez struktury nadsubtelnej" 2 455 528 935,4(1,4)); traktuje jako srodek F, jak Parthey w wodorze (ujawnione: zalozenie).
+ M3 Lamb 2S1/2 - 2P1/2: 1047,2(2,5) MHz -- B. Ohayon i in., PRL 128, 011802 (2022); drugi: 1045,5(6,8) MHz -- G. Janka i in.,
+   Nat. Commun. 13, 7273 (2022) (z przejscia 2S F=0 -> 2P1/2 F=1).
+ 2P3/2 - 2P1/2: bezposredniego pomiaru nie znalazlem -- tylko raport silnika (bez wiersza chi^2).
+SONDA: p1160.cpp = p1030 (poziomy: F_nS, F_nP, U_nS_F1, binding) + p1148 (kontakt F = 1 / F = 0 galezi sFRule, gSingletChannelEligible)
+ dla pary "antimuon,electron"; kontrola: ta sama sonda dla "proton,electron" musi odtworzyc p1030_after (F_1S, F_2S, F_2P1/2, F_2P3/2,
+ binding) i p1148 (1S HFS 1420399,280851 kHz) do 1e-6 MHz.  Odczyt jak ana1013: 1S-2S = 0,75 binding + F_2S - F_1S; Lamb = F_2S - F_2P1/2.
+HIPOTEZY I REGULY:
+ H1160k (kontrola wodoru): TAK, jesli odtwarza liczby wyzej.
+ H1160h (HFS 1S): z = (silnik - M1)/sigma; raport; przewidywanie: |reszta| ~ 0,1 % (brak #26: tylko kontakt E_F(1 + a_e) z odrzutem
+   klasycznym), czyli rzad MHz, z >> 2.
+ H1160s (1S-2S): raport z; przewidywanie |z| >> 2: w wodorze poziomy S niosa import #25 (Lamb 1S ok. 8,2 GHz, 2S ok. 1,0 GHz),
+   w muonium go nie ma, wiec silnik powinien odbiegac o rzad +(8,2 - 1,0) GHz x (mu_Mu/mu_H) ~ +7 GHz (bez Lamba 1S lezy nizej).
+ H1160l (Lamb): przewidywanie: silnik bez #25 daje Lamb rzedu 0 (tylko czesc klasyczna), |z| >> 2.
+ Kanaly: HFS raportowany jako U(F=1) i U(F=0) osobno; poziomy 1S, 2S takze dla F = 0 i F = 1 (srodek + U).
+DECYZJA (z gory):
+ H1160k TAK -> wiersze muonium do zestawienia (Model.md: osobna tabela "muonium", bez wliczania do chi^2 wodoru/Ps); reszty z >> 2
+   przypisane brakujacym importom (#25, #26 z bramka pary) -- raport, jaki import zamknalby reszte (rozszerzenie bramki = osobny audyt,
+   decyzja autora).  H1160k NIE -> sonda bledna, bez wierszy.

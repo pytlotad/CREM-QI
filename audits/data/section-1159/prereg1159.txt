@@ -1,0 +1,23 @@
+PREREG 1159 2026-12-19 14:17:05 -- szerokosc jadra W liczona w programie z mas pary (WAUTO; local1159 = local1107 +, local1159L = local1153 +)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 z 1158: W = a0/(2 mu) liczone w programie, nie wpisywane w skryptach).
+POWOD: W 1156-1158 W wpisywane recznie (jobs1156: W0/4; 1157-1158: W=0.5); dla wodoru a0/(2 mu) = 0,50027 (0,05 % roznicy).
+ Autor: wzor ma uwzgledniac rozne pary czastek.
+SPROSTOWANIE (ujawnione): w odpowiedzi autorowi podalem "W = C/(2 mu |Z1 Z2|) w jednostkach atomowych" -- blad: w j.a. (hbar = m_e = e = 1,
+ c = C = 1/alpha) p1 = mu |Z1 Z2| alpha c = mu |Z1 Z2|, wiec W = 1/(2 mu |Z1 Z2|) a0; C nie wchodzi.  Prototyp ma ladunki jednostkowe
+ (Z1 Z2 = 1), wiec W = 1/(2 mu) = 0,5 (M1 + M2)/(M1 M2); Z nie jest zaimplementowane (para z |Z1 Z2| != 1 wymaga osobnej zmiany).
+ZMIANA (tylko przelacznik, domyslnie wylaczony):
+ WAUTO 1: W = 0,5 (M1 + M2)/(M1 M2), DX = W/5 (regula 975), w local1159L takze jadro kopii RADWC = W (jak 1156); przy WAUTO 1 zmienne
+ W, DX, RADWC musza byc nieustawione (inaczej kod 9); wydruk "# 1159 WAUTO 1 MU .. W .. DX ..".  WAUTO nieustawione: kod bez zmian.
+TESTY (runs/tests1159.py, krotkie biegi; brak dlugich biegow):
+ H1159k (kontrola): WAUTO nieustawione -> wyjscie local1159 bajtowo = local1107 (linia 1157 N_F0, TEND 2000); local1159L = local1153
+   (linie 1156 faza 1: wodor F = 0 i p-Ps, TEND 300, zrzuty 150, 300): stdout i zrzuty identyczne.
+ H1159v (wartosc): WAUTO 1 drukuje W = 1/(2 mu) i DX = W/5 do 1e-12 wzgl. dla H (M1 1836,15267343), D (3670,48296788), Mu (206,7682830),
+   Ps (1): oczekiwane 0,500272..., 0,500136..., 0,502418..., 1.
+ H1159e (rownowaznosc): WAUTO 1 = jawne W, DX (i RADWC) rowne wydrukowanym (%.17g): stdout bez linii "# 1159" i zrzuty identyczne
+   (local1159 linia N_F0; local1159L wodor F = 0 i p-Ps).
+ H1159x: WAUTO 1 z jawnym W (local1159) albo RADWC (local1159L) -> kod 9.
+DECYZJA (z gory):
+ wszystkie TAK -> od 1159 nowe biegi obu torow (L7 i 1116) ustawiaja W przez WAUTO 1; Model.md: W "liczone w programie z mas pary";
+   biegi 1156-1158 przy W 0,5 nie powtarzane (0,05 %, ujawnione w 1158).
+ k albo e NIE -> blad w lacie: poprawic i powtorzyc testy przed uzyciem.

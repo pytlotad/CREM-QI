@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Szerokość jądra liczy teraz sam program (audyt 1159)
+
+Szerokość jądra wpisywaliśmy dotąd ręcznie w skryptach, dla wodoru jako okrągłe 0,5 promienia Bohra. Ze wzoru wychodzi
+0,50027. Teraz program liczy ją sam z mas obu cząstek: połowa promienia Bohra podzielona przez masę zredukowaną pary.
+Dla wodoru to 0,50027, dla deuteru 0,50014, dla mionu 0,50242, dla pozytonium dokładnie 1. Sprawdziliśmy trzy rzeczy.
+Bez nowego przełącznika programy dają co do bajtu to samo co przedtem. Z przełącznikiem dają dokładnie to samo, co przy
+ręcznym wpisaniu tej samej liczby. Ręczne wpisanie szerokości obok przełącznika program odrzuca. Nie ma więc już miejsca
+na pomyłkę w skrypcie. Program zakłada ładunki jednostkowe, więc pary takie jak He⁺ wymagają osobnej zmiany.
+
 #### Siła prowadzenia też nie zmienia linii 2P (audyt 1158)
 
 Po szerokości jądra zostawała w torze struktury subtelnej jedna dobrana liczba: siła prowadzenia U₀. Najpierw sprawdziliśmy,

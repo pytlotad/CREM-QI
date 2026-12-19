@@ -21,3 +21,16 @@ DECYZJA (z gory):
  wszystkie TAK -> od 1159 nowe biegi obu torow (L7 i 1116) ustawiaja W przez WAUTO 1; Model.md: W "liczone w programie z mas pary";
    biegi 1156-1158 przy W 0,5 nie powtarzane (0,05 %, ujawnione w 1158).
  k albo e NIE -> blad w lacie: poprawic i powtorzyc testy przed uzyciem.
+
+UZUPELNIENIE 1 (2026-12-19 14:20:31)
+CZASY: prereg 2026-12-19 14:17:05 (commit 9c3dc8ea przed testami; programy przed preregiem tylko skompilowane); testy 14:17:47 - 14:20:18.
+ODSTEPSTWA: przed preregiem poprawiona lata local1159L (komentarz polknal sprawdzenie RADWC z 976; poprawione przed commitem preregu).
+WYNIKI (out/tests1159.txt):
+ K: local1159 = local1107 bajtowo (N_F0, TEND 2000); local1159L = local1153 (wodor F = 0 i p-Ps: stdout i 2 zrzuty identyczne).
+ V: H mu 0,99945567942476277, W 0,50027230851074378, DX 0,10005446170214875; D W 0,5001362218553731; Mu W 0,50241816584606447;
+   Ps W 1, DX 0,2 -- zgodne z 1/(2 mu) do 1e-12.
+ E: WAUTO 1 = jawne W, DX (RADWC) z wydruku: N_F0 identyczne; L7 wodor F = 0 i p-Ps: stdout i zrzuty identyczne.
+ X: WAUTO z jawnym W (local1159) i z RADWC (local1159L) -> kod 9.
+WERDYKTY: H1159k TAK; H1159v TAK; H1159e TAK; H1159x TAK.
+DECYZJA (wg preregu): od 1159 nowe biegi obu torow ustawiaja W przez WAUTO 1 (local1159, local1159L); W liczone w programie z mas
+ pary (ladunki jednostkowe; Z niezaimplementowane).  Biegi 1156-1158 przy W 0,5 nie powtarzane.

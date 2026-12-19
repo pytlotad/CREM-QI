@@ -1,0 +1,14 @@
+PREREG 1162 2026-12-19 18:33:14 -- muonium 2S1/2-2P3/2 wobec pomiaru Mu-MASS (bez biegow, kod bez zmian)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 2 z odpowiedzi po 1161: wiersz 2S1/2-2P3/2 muonium w tabeli).  Drzewo: cd8b4a8e.
+POMIAR: 2S1/2-2P3/2 = 9871,0 +- 7,0 MHz (Blumer i in., Mu-MASS, "Microwave Spectroscopy of the Muonium 2S1/2-2P3/2 Fine Structure
+ Interval", arXiv 2509.04674 v3 (2025); bez referencji czasopisma przy odczycie).  Praca nie mowi wprost, czy to srodek nadsubtelnej;
+ z opisu (populacje F, rys. 1) przyjmuje srodek F (ujawnione).  Teoria QED 9874,367(1) MHz -- tylko rozklad.
+ Pochodna 2P3/2-2P1/2 10918,2(7,4) MHz z tej pracy nie jest niezalezna (zawiera Lamb) -- tylko raport, poza werdyktem.
+WIEDZA WCZESNIEJSZA (ujawniona): w odpowiedzi po 1161 policzylem z out/p1161_Mu.txt silnik 9874,4436 MHz, reszte +3,44 MHz (z +0,49).
+DANE: ../section-1161/out/p1161_Mu.txt (sonda p1160 na drzewie 1161, para antimuon,electron); E = F_2P3/2 - F_2S (srodki F).
+ Sonda nie drukuje nadsubtelnej 2P, wiec kanaly F dla tej linii nie sa dostepne -- podany tylko srodek (ujawnione); kanaly 2S
+ (U_2S_F1, U_2S_F0) w raporcie.
+HIPOTEZA H1162m: |z| <= 2 wobec 9871,0(7,0).
+DECYZJA: TAK -> wiersz w tabeli muonium (Model.md), README, Artykul.  NIE -> raport; reszta rozlozona na Lamb (import #25) i strukture
+ subtelna (silnik bez importu).

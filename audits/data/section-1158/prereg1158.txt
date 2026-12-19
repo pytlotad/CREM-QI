@@ -1,0 +1,28 @@
+PREREG 1158 2026-12-19 07:22:18 -- czy linia 2P toru 1116 zalezy od amplitudy prowadzenia U0 (W = a0/(2 mu), local1107 bez zmian)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 z 1157: U0 w torze 1116 -- wyprowadzenie albo slepy test skali).
+PRZEGLAD PRZED PREREGIEM (bez biegow):
+ - 1117: bilans mocy daje tylko dolna granice U0 >= U* przy SRET 0 (2P1/2 1,78e-7 Ha, 1S 1,14e-5 Ha).  Tor 1116 ma SRET 1: moc
+   wypromieniowana wraca do czastki osobnym kontem, wiec U* nie wiaze U0 w tym torze (1117: "U0 2e-7 trzyma 2P1/2 tylko dzieki SRET").
+ - 1103: okno U0 "od ok. 2e-7 do ok. 3e-7 Ha" przy W 0,25 bylo liczone przy ostroznym zalozeniu, ze V_psi nalezy do poziomu;
+   1118 pokazal, ze poziom nie idzie za V (-4,6 MHz wobec -311 z V).  Gorna granica z 1103 traci wiec podstawe; innej reguly nie ma.
+ - Wniosek: w torze 1116 zadna znana regula nie wyznacza wartosci U0.  Wyprowadzenia nie proponuje; zamiast tego test, czy U0
+   w ogole wchodzi do wyniku (linii 2P).  Jesli nie -- U0 jest cecha prototypu (warunek okna), a nie liczba wyniku.
+WIEDZA PRZED PREREGIEM: 1157 (W 0,5, U0 2e-7): reszta PN +0,0158 / +0,0224 MHz (F = 0 / F = 1), std okien 0,0119 / 0,0113.
+ 1107 (U0 1e-5, W 0,25, BETA 8e-4) L trzyma; 1108-1110 (U0 2e-6, W 0,25) L trzyma, linia z modelu stanu ustalonego do 0,010 MHz;
+ 1104 / 1111 (U0 2e-7).  Pelnej linii PN z biegu przy U0 != 2e-7 nigdy nie liczono; przy W 0,5 zadnego biegu z innym U0.
+USTAWIENIE: dokladnie linie 1157 (N: 2P1/2 start z 1111; P: 2P3/2 start z 1114; F = 0 i F = 1; W 0,5, DX 0,1, GAM 7,559e-9,
+ H 0,0025, SRET 1, TEND 1e6), jedyna zmiana U0 (psi i chi razem, KAPPA = KAPR = -U0):  A: U0 = 1e-7 Ha (1/2),  B: U0 = 1e-6 Ha (5x).
+ 8 biegow, 4 naraz (ok. 7 h).
+HIPOTEZY I REGULY (ana1158.py = odczyt ana1157 na nowych biegach; okno 300 tys. - 1e6, sin^4, odczyt 1112):
+ H1158h (trzymanie): 8/8 bez STOP; srednie x = L - Lcm - L0 w oknie: |x| <= 1e-4 dla N i P, F = 0 i F = 1, w A i w B.
+ H1158l (GLOWNA): |reszta PN(U0) - reszta PN(1157, U0 2e-7)| <= 0,02 MHz dla A i dla B, F = 0 i F = 1.
+ H1158s: std 7 okien 100 tys. linii PN <= 0,03 MHz w A i w B.
+ Przewidywanie: h TAK; l TAK (niepewne dla B: przesuniecie mechaniczne z 1103 rosnie z U0, -0,0022 MHz przy 2e-7 i W 0,25).
+ Raport: linia F = 0, F = 1 i srednia F w MHz, cm, ueV wobec 10 969,045(15) MHz (Hagley, Pipkin, PRL 72, 1172 (1994)); roznice tez w ueV.
+DECYZJA (z gory):
+ h i l TAK w A i B -> linia 2P nie zalezy od U0 w zakresie [1e-7; 1e-6] Ha (dekada): we wpisie 1116 U0 przestaje byc liczba wyniku,
+   zostaje warunek okna U0 w [1e-7; 1e-6] Ha (jak warunek zarodka); bilans 10 liczb (z wpisem 1133: 12, bez zmian).
+ TAK tylko w jednym z A, B -> okno zawezone po tej stronie; U0 2e-7 zostaje liczba; raport granicy.
+ h NIE w A (U0 1e-7) -> dolna granica U0 w torze 1116 miedzy 1e-7 a 2e-7 (raport), U0 zostaje liczba.
+ l NIE przy h TAK -> linia zalezy od U0: U0 zostaje liczba, raport nachylenia d(linia)/d(U0).

@@ -12,3 +12,13 @@ DANE: ../section-1161/out/p1161_Mu.txt (sonda p1160 na drzewie 1161, para antimu
 HIPOTEZA H1162m: |z| <= 2 wobec 9871,0(7,0).
 DECYZJA: TAK -> wiersz w tabeli muonium (Model.md), README, Artykul.  NIE -> raport; reszta rozlozona na Lamb (import #25) i strukture
  subtelna (silnik bez importu).
+
+UZUPELNIENIE 1 (2026-12-19 18:33:38)
+CZASY: prereg d42ed844 (2026-12-19 18:33:14); ana1162.py -> out/ana1162.txt (bez biegow).
+ODSTEPSTWA: (1) w odpowiedzi po 1161 podalem dlugosc fali 3,036019 cm; poprawnie 3,036044 cm (blad rachunku w glowie, liczby MHz bez
+ zmian).  (2) Opis "struktura subtelna bez importu" poprawiony przed zapisem wyniku: import #25 (alpha6 j) zmienia ja o -0,011 MHz.
+WYNIKI: 2S1/2-2P3/2 (srodek F) 9874,443593 MHz = 3,036044 cm = 40,837417 ueV; pomiar 9871,0(7,0): reszta +3,4436 MHz = +1,42e-2 ueV,
+ z +0,49; silnik - teoria 9874,367 = +0,077 MHz.  Rozklad: 2P3/2-2P1/2 10922,0875 - Lamb 1047,6439.  Raport: 2P3/2-2P1/2 wobec
+ pochodnej 10918,2(7,4): z +0,53 (nie niezalezna).  Kanaly 2S: U F1 +139,5063, U F0 -418,5190 MHz; 2P bez nadsubtelnej w sondzie.
+WERDYKT: H1162m TAK.
+DECYZJA: wg preregu wiersz w tabeli muonium; mion ma trzy linie n = 2 zgodne z pomiarem w 1 sigma (1S-2S, Lamb, 2S-2P3/2).

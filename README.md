@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Mion: trzecia linia zgodna z pomiarem (audyt 1162)
+
+W 2025 roku zmierzono w mionie przejście 2S₁/₂–2P₃/₂ i dostano 9871,0 ± 7,0 MHz. Z liczb silnika wychodzi 9874,44 MHz,
+czyli różnica mieści się w połowie niepewności pomiaru. Ta linia jest ciekawa, bo jej główną część, strukturę subtelną
+2P, silnik liczy sam, bez poprawek z teorii. Mion ma teraz trzy linie n = 2 zgodne z pomiarami.
+Chcieliśmy też sprawdzić prototyp dla jonu He⁺, ale dla niego nie ma pomiaru tej wielkości, którą prototyp liczy.
+Ten krok zamknęliśmy.
+
 #### Mion dostał poprawki kwantowe i zgadza się z pomiarami (audyt 1161)
 
 W audycie 1160 mion różnił się od pomiarów, bo poprawki elektrodynamiki kwantowej poziomów były włączone tylko dla pary

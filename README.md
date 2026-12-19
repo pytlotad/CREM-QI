@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Siła prowadzenia też nie zmienia linii 2P (audyt 1158)
+
+Po szerokości jądra zostawała w torze struktury subtelnej jedna dobrana liczba: siła prowadzenia U₀. Najpierw sprawdziliśmy,
+czy coś ją wyznacza. Nic: bilans mocy wiąże ją tylko wtedy, gdy prowadzenie samo pokrywa promieniowanie, a w tym torze moc
+wraca do elektronu osobną drogą. Zapytaliśmy więc, czy U₀ w ogóle wpływa na wynik. Policzyliśmy linię 2P₃/₂ − 2P₁/₂ przy sile
+dwa razy mniejszej i pięć razy większej niż dotąd. Orbity trzymają w obu stanach nadsubtelnych, F = 0 i F = 1. Linia zmienia
+się najwyżej o 0,006 MHz, mniej niż jej własne wahania między oknami czasu. Średnia z obu stanów wynosi 10 969,085 MHz przy
+sile mniejszej i 10 969,094 MHz przy większej, 0,04–0,05 MHz powyżej pomiaru Hagleya i Pipkina. Siła prowadzenia jest więc
+tylko warunkiem — ma leżeć w szerokim oknie — a nie liczbą, od której zależy wynik. Tor struktury subtelnej nie ma już
+żadnej dobranej liczby. Przy okazji wyszło, że szerokość jądra wpisujemy ręcznie (0,5 zamiast 0,50027 dla wodoru);
+różnica jest pomijalna, ale program powinien liczyć ją sam z mas pary.
+
 #### Ta sama szerokość jądra trzyma tor struktury subtelnej (audyt 1157)
 
 Szerokość jądra a₀/(2μ) sprawdziliśmy teraz w drugim torze prototypu: w tym, z którego liczymy linię 2P₃/₂ − 2P₁/₂

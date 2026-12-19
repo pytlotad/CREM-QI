@@ -26,3 +26,23 @@ DECYZJA (z gory):
  TAK tylko w jednym z A, B -> okno zawezone po tej stronie; U0 2e-7 zostaje liczba; raport granicy.
  h NIE w A (U0 1e-7) -> dolna granica U0 w torze 1116 miedzy 1e-7 a 2e-7 (raport), U0 zostaje liczba.
  l NIE przy h TAK -> linia zalezy od U0: U0 zostaje liczba, raport nachylenia d(linia)/d(U0).
+
+UZUPELNIENIE 1 (2026-12-19 14:11:52)
+CZASY: prereg 2026-12-19 07:22:18 (commit 66517dd1 przed biegami); biegi 07:22:30 - 14:11:17 (8 x local1107 do 1e6, *.err puste, bez STOP).
+ODSTEPSTWA: (1) ana1158.py napisany po preregu, sprawdzony w czasie biegow na biegach 1157 podstawionych za A i B: roznica 0,0000 MHz;
+ nowe biegi nie byly wtedy czytane.  (2) Ujawnione po pytaniu autora: W wpisane 0,5, a a0/(2 mu) dla wodoru = 0,50027 (mu 0,999456);
+ roznica 0,05 % (tak samo w 1156 i 1157); przy 2 x W linia zmienila sie o <= 0,012 MHz, wiec pomijalne.  W nie jest liczone w programie
+ z M1, M2 -- wpisywane w skryptach.
+WYNIKI (W 0,5; okno 300 tys. - 1e6; sin^4; odczyt 1112; odniesienie 1157, U0 2e-7: +0,0158 / +0,0224):
+ A (U0 1e-7): F = 0 x P -2,6e-8 N -3,8e-8; reszta PN +0,0096 MHz (roznica -0,0062 = -2,6e-5 ueV); std okien 0,0106;
+   linia 10927,4926 MHz = 2,74347 cm = 45,19248 ueV.
+   F = 1 x P -5,5e-9 N -1,19e-7; reszta PN +0,0228 MHz (roznica +0,0004 = +1,8e-6 ueV); std 0,0104; linia 11010,6782 MHz = 2,72274 cm = 45,53651 ueV.
+   srednia F 10969,0854 MHz = 2,73307 cm = 45,36449 ueV; +0,0404 MHz od 10 969,045(15).
+ B (U0 1e-6): F = 0 x P -1,27e-7 N -3,85e-7; reszta PN +0,0220 MHz (roznica +0,0062 = +2,6e-5 ueV); std 0,0089;
+   linia 10927,5050 MHz = 2,74347 cm = 45,19253 ueV.
+   F = 1 x P -1,07e-7 N -4,66e-7; reszta PN +0,0283 MHz (roznica +0,0059 = +2,4e-5 ueV); std 0,0094; linia 11010,6836 MHz = 2,72274 cm = 45,53653 ueV.
+   srednia F 10969,0943 MHz = 2,73306 cm = 45,36453 ueV; +0,0493 MHz od 10 969,045(15).
+ Po fakcie: B lezy w obu kanalach ok. +0,006 MHz wyzej niz 1157 (nachylenie <= ok. 0,007 MHz na 8e-7 Ha), w szumie okien (std ok. 0,01).
+WERDYKTY: H1158h TAK (8/8, |x| <= 4,7e-7); H1158l TAK (|roznice| <= 0,0062 <= 0,02); H1158s TAK (std <= 0,0106).
+DECYZJA (wg preregu): linia 2P toru 1116 nie zalezy od U0 w [1e-7; 1e-6] Ha: we wpisie 1116 U0 przestaje byc liczba wyniku, zostaje
+ warunek okna U0 w [1e-7; 1e-6] Ha; bilans 10 liczb (z wpisem 1133: 12).  Archiwum biegow: runs/runs1158.tar.xz.

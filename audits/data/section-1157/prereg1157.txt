@@ -19,3 +19,19 @@ DECYZJA (z gory):
    W 0,5 bez osobnego biegu nie zmieniany (tor od 1136 nie wybierany).
  H1157h NIE -> W 0,5 nie trzyma 2P przy U0 2e-7: regula W tylko dla L7, 1116 bez zmian.
  H1157l NIE przy H1157h TAK -> poziom zalezy od W: przeslanka S3 naruszona -- osobny wpis, 1116 bez zmian.
+
+UZUPELNIENIE 1 (2026-12-19 04:15:56)
+CZASY: prereg 2026-12-19 00:48:47 (commit ecab25e2 przed biegami); biegi 00:49:01 - 04:15:32 (4 x local1107 do 1e6, bez bledow, *.err puste);
+ analiza ana1157.py po biegach.
+ODSTEPSTWA: ana1157.py napisany po preregu i w czasie biegow sprawdzony na starych biegach W 0,25 (runs1111 N, runs1114 P):
+ odtworzyl F = 1 +0,0303 MHz, std 0,0099, srednia F 10969,0863 MHz -- zgodnie z ana1114; nowe biegi nie byly wtedy czytane.
+WYNIKI (W 0,5; okno 300 tys. - 1e6; sin^4; odczyt 1112):
+ F = 0: srednie x P -2,4e-8, N -7,4e-8; reszta PN +0,0158 MHz (W 0,25: +0,0040; roznica +0,0118 MHz = +4,9e-5 ueV);
+   std 7 okien 0,0119; linia 10927,4988 MHz = 2,74347 cm = 45,19250 ueV.
+ F = 1: srednie x P -5,0e-9, N -1,55e-7; reszta PN +0,0224 MHz (W 0,25: +0,0303; roznica -0,0079 MHz = -3,3e-5 ueV);
+   std 7 okien 0,0113; linia 11010,6777 MHz = 2,72274 cm = 45,53650 ueV.
+ srednia F: 10969,0883 MHz = 2,73307 cm = 45,36450 ueV; od 10 969,045(15) (Hagley, Pipkin): +0,0433 MHz (2,9 sigma; przy W 0,25 +0,0413).
+WERDYKTY: H1157h TAK (4/4, |x| <= 1,6e-7); H1157l TAK (|roznica| 0,0118 / 0,0079 <= 0,02); H1157s TAK (0,0119 / 0,0113 <= 0,03).
+DECYZJA (wg preregu): W = a0/(2 mu) wyprowadzone warunkowo takze w torze 1116 -- W przestaje byc liczba (zostaje U0 2e-7 Ha);
+ poziom 2P nie zalezy od W w granicach szumu okien (przeslanka S3 potwierdzona przy 2 x W); 1133 bez zmian.
+ Archiwum biegow: runs/runs1157.tar.xz.

@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Ta sama szerokość jądra trzyma tor struktury subtelnej (audyt 1157)
+
+Szerokość jądra a₀/(2μ) sprawdziliśmy teraz w drugim torze prototypu: w tym, z którego liczymy linię 2P₃/₂ − 2P₁/₂
+wodoru z pełnej dynamiki. Zmieniliśmy tylko szerokość, z dobranej wcześniej 0,25 a₀ na 0,5 a₀, a siłę prowadzenia
+zostawiliśmy taką, jaka była. Wynik zapisaliśmy z góry: orbity mają trzymać, a linia nie może się przesunąć o więcej niż
+0,02 MHz. Orbity trzymają w obu stanach nadsubtelnych, F = 0 i F = 1. Linia przesunęła się o +0,012 MHz dla F = 0 i o
+−0,008 MHz dla F = 1, czyli mniej niż jej własne wahania między oknami czasu (0,012 MHz). Średnia z obu stanów wynosi
+10 969,088 MHz (2,73307 cm, 45,36450 µeV), o 0,043 MHz więcej niż pomiar Hagleya i Pipkina. Ta różnica była już przy
+dawnej szerokości. Szerokość jądra nie jest więc w tym torze dobraną liczbą: wynika ze skali stanu podstawowego. Do
+dobrania zostaje tylko siła prowadzenia.
+
 #### Szerokość jądra z połowy promienia Bohra przeszła ślepy bieg (audyt 1156)
 
 Szerokość jądra a₀/(2μ), wskazaną w poprzednim audycie, wstawiliśmy do prototypu z polem promieniującym. Zmieniliśmy ją

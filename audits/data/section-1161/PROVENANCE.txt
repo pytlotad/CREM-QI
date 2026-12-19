@@ -1,0 +1,7 @@
+Audit 1161 -- provenance.
+prereg1161.txt committed (801721dd) before the engine change was built or the probe/regression were run.
+Engine change: modules/crem_collapse.hpp (qedNucleusGate; import #25 for proton or muon; CREM_NO_MU_LAMB=1 restores 1160).
+Probe: ../section-1160/p1160.cpp built against the changed tree -> out/p1161_Mu.txt, out/p1161_Mu_off.txt (CREM_NO_MU_LAMB=1), out/p1161_H.txt.
+ana1161.py -> out/ana1161.txt (H1161s TAK).  runs/reg.sh (sequential; old 801721dd tree via git archive, new, new_off) -> out/reg1161.log,
+out/regression1161.txt (12/12 SAME, H1161r TAK).  runs/val.sh -- for the author to run (H1161v pending).
+UZUPELNIENIE 1 in prereg1161.txt.

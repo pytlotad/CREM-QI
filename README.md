@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Mion dostał poprawki kwantowe i zgadza się z pomiarami (audyt 1161)
+
+W audycie 1160 mion różnił się od pomiarów, bo poprawki elektrodynamiki kwantowej poziomów były włączone tylko dla pary
+proton–elektron. Teraz włączamy je także wtedy, gdy jądrem jest mion. Wzory są ogólne w masach. Mion traktujemy jako
+punkt, więc pomijamy człony rozmiaru i polaryzowalności protonu. Przejście 1S–2S wychodzi 2 455 528 935,6 MHz,
+a pomiar to 2 455 528 941,0(9,8) MHz. Przesunięcie Lamba wychodzi 1047,64 MHz, a pomiar to 1047,2(2,5) MHz. Obie liczby
+mieszczą się w niepewności pomiaru. Wodór i wszystkie biegi regresji wyszły bajtowo takie same jak przed zmianą.
+Rozszczepienia nadsubtelnego mionu nie ruszamy. Stosunek mas mionu i elektronu wyznacza się właśnie z tego pomiaru,
+więc teoria wzięta z tą masą odtworzyłaby pomiar z konstrukcji. O tym zdecyduje autor osobno.
+
 #### Mion: część klasyczna trafia, brakuje tylko poprawek kwantowych (audyt 1160)
 
 Mion to atom z dodatnim mionem zamiast protonu. Silnik umie go liczyć, ale nigdy nie porównaliśmy go z pomiarami w pełnym

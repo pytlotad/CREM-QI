@@ -18,3 +18,22 @@ HIPOTEZY
  H1161v (walidacja, skrypt autora): PASS, linie bez zmian wobec 1148.
 DECYZJA: H1161s i H1161r TAK -> zmiana domyslna; tabela muonium w Model.md: Lamb i 1S-2S z importem; import #25 z bramka "proton
  albo mion".  H1161s NIE przy r TAK -> raport, przelacznik odwrocony (opt-in).  H1161r NIE -> blad bramki, poprawic.
+
+UZUPELNIENIE 1 (2026-12-19 17:53:15)
+CZASY: prereg 801721dd (2026-12-19 16:11:09); sonda p1160 na drzewie ze zmiana (out/p1161_*.txt), ana1161.py -> out/ana1161.txt; regresja runs/reg.sh
+ sekwencyjnie 16:13-17:52 (out/reg1161.log, out/regression1161.txt).
+ODSTEPSTWA: (1) #26 poza zakresem (kolo z m_mu/m_e, jak w preregu).  (2) Walidacja (H1161v) nie uruchomiona przeze mnie -- hak
+ prywatnosci; runs/val.sh czeka na autora.  (3) ana1161.py = ana1160.py z dopisanym rozkladem wobec teorii (silnik - teoria) i werdyktem
+ H1161s; liczby pomiarow bez zmian.
+WYNIKI (para antimuon,electron, out/ana1161.txt):
+ kontrole: p1161_H = p1160_H bajtowo; p1161_Mu_off (CREM_NO_MU_LAMB=1) = p1160_Mu bajtowo.
+ HFS 1S: 4464,202741 MHz (bez zmian).
+ 1S-2S (srodek F): 2455528935,571904 MHz = 122,088750 nm (dwufotonowo 244,177500 nm) = 10,155251695 eV; pomiar 2455528941,0(9,8):
+   reszta -5,428 MHz = -2,24e-2 ueV, z -0,55; kanaly F1 2455527959,027555, F0 2455531865,204953 MHz; silnik - teoria 2455528935,4 = +0,17 MHz.
+ Lamb 2S1/2-2P1/2: 1047,643934 MHz = 28,615873 cm = 4,332707 ueV; Ohayon 1047,2(2,5): +0,4439 MHz (z +0,18); Janka 1045,5(6,8): +2,144 MHz
+   (z +0,32); silnik - teoria 1047,498 = +0,146 MHz.
+ 2P3/2-2P1/2 (bez pomiaru): 10922,087527 MHz = 2,744827 cm = 45,170125 ueV (1160: 10922,0986).
+ regresja: old vs new i old vs new_off SAME w 1, 2, L2, 5Ps, 5H, 6 (12/12).
+WERDYKTY: H1161s TAK.  H1161r TAK.  H1161v -- czeka na autora (runs/val.sh).
+DECYZJA: wg preregu zmiana domyslna; import #25 z bramka "proton albo mion" (qedNucleusGate; dla mionu bez rozmiaru i polaryzowalnosci
+ jadra); CREM_NO_MU_LAMB=1 przywraca 1160.  #26 dla muonium -- osobna decyzja autora (kolo).

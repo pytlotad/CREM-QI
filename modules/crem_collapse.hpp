@@ -1245,7 +1245,7 @@ inline double positroniumLambShift(double semiMajorAxis,
 }
 // HYDROGEN LAMB SHIFT (audit 721, import 25 under principle IV, family of
 // import 11; default, CREM_NO_H_LAMB=1 removes it, CREM_LO_QED=1 too).  Only
-// an electron (positron) bound to a proton (antiproton).  CODATA 2006 theory
+// an electron (positron) bound to a proton (antiproton); since 1161 also to an antimuon (muon), see qedNucleusGate.  CODATA 2006 theory
 // of hydrogen levels (Mohr, Taylor, Newell, RMP 80, 633 (2008)), Z = 1,
 // x = m_r/m_e, r = m_e/m_p, Lr = ln[(m_e/m_r) a^-2], in units of m_e c^2:
 //   SE  (a/pi) a^4/n^3 x^3 [(4/3) Lr d + (10/9) d - (4/3) ln k0
@@ -1276,7 +1276,19 @@ inline double positroniumLambShift(double semiMajorAxis,
 // linear in n between them, end values beyond.  l >= 1: j2 = 0 -> (2j + 1)-weighted j average (hydrogenLambShift knows no j);
 // j2 = 2j -> that j (audit 1027: the split is added by sommerfeldLevelFineStructureEnergy at rule Q's k = j + 1/2; 2P1/2 +0.006937,
 // 2P3/2 -0.003468 MHz from the average; CREM_H_LAMB6_J_AVG=1 restores 1013).  Offline check: audits/data/section-1013/ana1013.py.
-inline double hydrogenQedAlpha6(int n,int l,double lnk0,double x,double r,double Lr,int jTwice=0) {
+// QED NUCLEUS GATE (audit 1161; default, CREM_NO_MU_LAMB=1 restores 1160).  Import 25 (and its alpha (Z alpha)^6 part, j split,
+// leading-order anomalous part) for an electron (positron) bound to a proton (antiproton) or, since 1161, to an antimuon (muon):
+// the CODATA formulas are general in the masses (x = m_r/m_e, r = m_e/M, Salpeter with M); a muon is point-like, so the nuclear-size
+// terms (R_p, C_eta, C_theta) and the proton polarizability are dropped (pointNucleus).  No muonium-specific higher recoil terms.
+inline bool qedNucleusGate(double me,double mh,bool& pointNucleus) {
+    static const bool noMu=std::getenv("CREM_NO_MU_LAMB")!=nullptr;
+    pointNucleus=false;
+    if(std::abs(me-electronMass)>1.0e-6*electronMass) return false;
+    if(std::abs(mh-1.67262192595e-27)<=1.0e-6*mh) return true;
+    if(!noMu&&std::abs(mh-1.883531627e-28)<=1.0e-6*mh) { pointNucleus=true; return true; }
+    return false;
+}
+inline double hydrogenQedAlpha6(int n,int l,double lnk0,double x,double r,double Lr,int jTwice=0,bool pointNucleus=false) {
     static const bool off=std::getenv("CREM_NO_H_LAMB6")!=nullptr;
     if(off) return 0.0;
     const double a=fineStructureConstant, x3=x*x*x, n3=static_cast<double>(n)*n*n, d=l==0?1.0:0.0;
@@ -1331,9 +1343,9 @@ inline double hydrogenQedAlpha6(int n,int l,double lnk0,double x,double r,double
         const double D72=l==0?-11.0/(60.0*pi):0.0;
         const double rec=r*std::pow(a,6)/n3*(D60+D72*a*Lr*Lr);
         const double Rp=0.84087e-15, lamC=hbar/(electronMass*c);
-        const double ens=(2.0/3.0)*x3*a*a/n3*std::pow(a*Rp/lamC,2);
+        const double ens=pointNucleus?0.0:(2.0/3.0)*x3*a*a/n3*std::pow(a*Rp/lamC,2);   // 1161: point muon
         double ns=0.0;
-        if(l==0) {
+        if(l==0&&!pointNucleus) {
             const double rho=x*(Rp/lamC)*a;
             ns=ens*(-1.7*rho-(std::log(rho/n)+psi+gam-(5.0*n+9.0)*(n-1.0)/(4.0*n*n)-0.47)*a*a)
                +(4.0*ln2-23.0/4.0)*a*a*ens+0.75*a*a*ens;
@@ -1341,7 +1353,7 @@ inline double hydrogenQedAlpha6(int n,int l,double lnk0,double x,double r,double
         const double sen=4.0*a*std::pow(a,4)/(3.0*pi*n3)*x3*r*r*(std::log(1.0/(r*x*a*a))*d-lnk0);
         const double mmu=206.7682830;
         const double muvp=(a/pi)*std::pow(a,4)/n3*(-4.0/15.0)*d/(mmu*mmu)*x3*1.671;
-        const double pol=-0.070e3/n3*d*(2.0*pi*hbar)/(electronMass*c*c);
+        const double pol=pointNucleus?0.0:-0.070e3/n3*d*(2.0*pi*hbar)/(electronMass*c*c);   // 1161
         return se+vp+two+three+rec+ns+sen+muvp+pol;
     };
     if(l==0) return one(1);
@@ -1354,8 +1366,7 @@ inline double hydrogenAlpha6JSplit(double semiMajorAxis,int l,double kHbar) {
     static const bool avg=std::getenv("CREM_H_LAMB6_J_AVG")!=nullptr||std::getenv("CREM_NO_H_LAMB")!=nullptr;
     if(avg||l<1||!qedHigherOrder()||particleAntiparticlePair()||!(semiMajorAxis>0.0)) return 0.0;
     const double me=std::min(firstMass,secondMass), mp=std::max(firstMass,secondMass);
-    if(std::abs(me-electronMass)>1.0e-6*electronMass
-       ||std::abs(mp-1.67262192595e-27)>1.0e-6*mp) return 0.0;
+    bool pointNucleus=false; if(!qedNucleusGate(me,mp,pointNucleus)) return 0.0;   // 1161
     const int n=std::max(1,static_cast<int>(std::lround(
         std::sqrt(semiMajorAxis/pairBohrRadius(activePair)))));
     if(l>n-1) return 0.0;
@@ -1365,7 +1376,7 @@ inline double hydrogenAlpha6JSplit(double semiMajorAxis,int l,double kHbar) {
     const double lnk0=betheLogarithmTable[betheLogarithmIndex(nt,std::min(l,nt-1))];
     const double a=fineStructureConstant;
     const double mr=me*mp/(me+mp), x=mr/me, r=me/mp, Lr=std::log(1.0/(x*a*a));
-    return electronMass*c*c*(hydrogenQedAlpha6(n,l,lnk0,x,r,Lr,2*k-1)-hydrogenQedAlpha6(n,l,lnk0,x,r,Lr));
+    return electronMass*c*c*(hydrogenQedAlpha6(n,l,lnk0,x,r,Lr,2*k-1,pointNucleus)-hydrogenQedAlpha6(n,l,lnk0,x,r,Lr,0,pointNucleus));
 }
 inline double hydrogenLambShift(double semiMajorAxis,
                                 double orbitalAngularMomentum) {
@@ -1373,8 +1384,7 @@ inline double hydrogenLambShift(double semiMajorAxis,
     if(off||!qedHigherOrder()||particleAntiparticlePair()
        ||!(semiMajorAxis>0.0)||!(orbitalAngularMomentum>0.0)) return 0.0;
     const double me=std::min(firstMass,secondMass), mp=std::max(firstMass,secondMass);
-    if(std::abs(me-electronMass)>1.0e-6*electronMass
-       ||std::abs(mp-1.67262192595e-27)>1.0e-6*mp) return 0.0;
+    bool pointNucleus=false; if(!qedNucleusGate(me,mp,pointNucleus)) return 0.0;   // 1161
     const int n=std::max(1,static_cast<int>(std::lround(
         std::sqrt(semiMajorAxis/pairBohrRadius(activePair)))));
     const bool sBand=orbitalAngularMomentum<hbar*(1.0-1.0e-9);
@@ -1407,9 +1417,9 @@ inline double hydrogenLambShift(double semiMajorAxis,
     const double radiativeRecoil=x3*r*a6/(pi*pi*n3)*(6.0*zeta3-2.0*pi*pi*ln2
         +35.0*pi*pi/36.0-448.0/27.0+(2.0/3.0)*pi*a*La*La)*d;
     const double protonRadius=0.84087e-15, lambdaC=hbar/(electronMass*c);
-    const double size=(2.0/3.0)*x3*a*a/n3*std::pow(a*protonRadius/lambdaC,2)*d;
+    const double size=pointNucleus?0.0:(2.0/3.0)*x3*a*a/n3*std::pow(a*protonRadius/lambdaC,2)*d;   // 1161: point muon
     return mc2*(se+vp+twoLoop+salpeter+radiativeRecoil+size
-        +hydrogenQedAlpha6(n,l,lnk0,x,r,Lr));   // audit 1013
+        +hydrogenQedAlpha6(n,l,lnk0,x,r,Lr,0,pointNucleus));   // audit 1013, 1161
 }
 inline double levelFineStructureEnergy(double semiMajorAxis,
                                        double orbitalAngularMomentum) {
@@ -1498,14 +1508,13 @@ inline bool precessionSpinOrbitEnergy(double semiMajorAxis,int l,double kHbar,do
 // RMP 84, 1527, eqs. 36-37; Jentschura-Mohr numerics), so it holds the magnetic a_e (Z alpha)^6 order; the exact
 // Sommerfeld difference times (|g| - 2) counted it again (1028: 2P1/2 -0.70 kHz).  Then the anomalous part is A40's
 // magnetic term with (m_r/m)^2 and the measured a_e: (|g| - 2) x lead, lead = -x m c^2 alpha^4/(2 n^3) (1/k - 1/(l + 1/2)).
-// False (keep the exact Sommerfeld difference) for other pairs (muonium) and with the import off.
+// False (keep the exact Sommerfeld difference) for other pairs and with the import off; since 1161 muonium is gated in (qedNucleusGate).
 inline bool hydrogenAnomalousLeadingOnly(double semiMajorAxis,int l,double kHbar,double& lead) {
     static const bool off=std::getenv("CREM_H_ANOM_EXACT")!=nullptr||std::getenv("CREM_NO_H_LAMB")!=nullptr
         ||std::getenv("CREM_NO_H_LAMB6")!=nullptr;
     if(off||l<1||!qedHigherOrder()||particleAntiparticlePair()||!(semiMajorAxis>0.0)) return false;
     const double me=std::min(firstMass,secondMass), mp=std::max(firstMass,secondMass);
-    if(std::abs(me-electronMass)>1.0e-6*electronMass
-       ||std::abs(mp-1.67262192595e-27)>1.0e-6*mp) return false;
+    bool pointNucleus=false; if(!qedNucleusGate(me,mp,pointNucleus)) return false;   // 1161
     const int n=std::max(1,static_cast<int>(std::lround(
         std::sqrt(semiMajorAxis/pairBohrRadius(activePair)))));
     if(l>n-1) return false;

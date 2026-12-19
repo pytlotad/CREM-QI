@@ -1,0 +1,20 @@
+PREREG 1161 2026-12-19 16:11:09 -- import #25 (QED poziomow, Lamb) rozszerzony na muonium (zmiana domyslna; CREM_NO_MU_LAMB=1 przywraca 1160)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 z 1160: rozszerzyc bramki #25 i #26 na muonium).  Drzewo przed zmiana: 0144423d.
+ZAKRES: w tym audycie tylko #25.  #26 (teoria HFS) NIE: stosunek m_mu/m_e w CODATA pochodzi glownie z HFS muonium, wiec import teorii
+ HFS przy tej masie odtwarza pomiar z konstrukcji (kolo); osobna decyzja autora (ujawnione).
+ZMIANA (crem_collapse.hpp): bramka "elektron + proton" w hydrogenLambShift, hydrogenQedAlpha6 (przez wywolujacych), hydrogenAlpha6JSplit
+ i hydrogenAnomalousLeadingOnly przyjmuje takze ciezsza czastke o masie mionu (antimuon / muon, 1,883531627e-28 kg).  Wzory CODATA
+ (Mohr, Taylor, Newell 2008 / 2012) sa ogolne w masach (x = m_r/m_e, r = m_e/M, Salpeter z M); dla mionu (punktowy) zerowane czlony
+ struktury jadra: rozmiar (R_p) w #25 i jego wyzsze rzedy (C_eta, C_theta) w alpha^6 oraz polaryzowalnosc protonu; zostaja: SE, VP,
+ dwie i trzy petle, odrzut (Salpeter, D60, D72), odrzut radiacyjny, samo-energia jadra (z r), VP mionowa + hadronowa.
+ Nie dodaje czlonow specyficznych dla muonium (np. wyzszych rzedow odrzutu (m_e/m_mu)^2 poza wzorami) -- przyblizenie jawne.
+HIPOTEZY
+ H1161s (sonda p1160 bez zmian, para antimuon,electron): Lamb 2S1/2-2P1/2 i 1S-2S z |z| <= 2 wobec Ohayon 2022 (1047,2(2,5)) i
+   Meyer 2000 (2 455 528 941,0(9,8)); przewidywanie: Lamb ok. 1047,5, 1S-2S ok. 2 455 528 935.  Z CREM_NO_MU_LAMB=1 liczby 1160.
+   HFS 1S bez zmian (4464,202741).  Wodor (proton,electron): bajtowo jak 1160 (out/p1160_H.txt).
+ H1161r (regresja, reg.sh jak 1148, sekwencyjnie: old 0144423d / new / new_off; biegi 1, 2, L2, 5Ps, 5H, 6): new = old i new_off = old
+   bajtowo we wszystkich 6 (zaden bieg regresji nie ma muonium).
+ H1161v (walidacja, skrypt autora): PASS, linie bez zmian wobec 1148.
+DECYZJA: H1161s i H1161r TAK -> zmiana domyslna; tabela muonium w Model.md: Lamb i 1S-2S z importem; import #25 z bramka "proton
+ albo mion".  H1161s NIE przy r TAK -> raport, przelacznik odwrocony (opt-in).  H1161r NIE -> blad bramki, poprawic.

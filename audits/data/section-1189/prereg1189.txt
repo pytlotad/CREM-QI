@@ -28,3 +28,21 @@ DECYZJA (z gory): g TAK -> SRET 1 + XRET 0 daje "wodor trwaly, Ps nie" z fizyki 
  (decyzja autora, 896).  Czasy p-Ps / o-Ps zostaja w zasadzie IV.  H NIE przy HK0 TAK -> czlon wzajemny lamie wodor (wbrew 1/919).
  H NIE przy HK0 NIE -> U0 za male dla blokady wodoru w ogole; okno nizej nie istnieje w tej postaci.  k NIE dla KF -> Ps ze spinem
  nie trzyma w torze 1116; PF bez wniosku.  s NIE -> spadek zalezy od spinu: raport (niespodziewane).
+
+UZUPELNIENIE 1 (2026-12-21 00:11:35)
+CZASY: dym TEND 2000 23:27 (8/8 END, rc 0; naglowek XRET zgodny z planem); biegi pelne 23:27:53-00:11:18 (8/8 END t 1e5).
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1189.txt; J_end - Jref, min, dJ/dt):
+ HF0 wodor F = 0, XRET 0: +1,4e-6, min -9,4e-6, +9,9e-11 /j.a. (przejsciowy spadek do -8,7e-6, powrot).
+ HF1 wodor F = 1, XRET 0: +1,3e-6, min -9,4e-6, +9,8e-11.
+ HK0 wodor F = 0, XRET 1: +5,2e-7, min -4,1e-8, +3,6e-12.
+ P0  Ps bez spinu, XRET 0: -7,797e-3, min -8,24e-3, -8,360e-8 /j.a. (okna monotonicznie w dol).
+ PF0 p-Ps, XRET 0: -7,800e-3, -8,364e-8.   PF1 o-Ps, XRET 0: -7,802e-3, -8,363e-8.   p / o tempo 1,0001.
+ KF0 p-Ps, XRET 1, U0 2e-7: -1,9e-4, min -2,7e-4.   KF1 o-Ps: -2,1e-4, min -3,0e-4.
+ Ekstrapolacja do J = 1 przy stalym tempie: 1,196e7 j.a. = 0,289 ns w kazdym kanale Ps.
+WERDYKTY: h, k, H, P, s TAK; g TAK.
+PO FAKCIE: tempo Ps / swobodne -n U*_mut (U*_mut = 0,51 U* z 1188, -9,1e-8): 0,92 przy U0 = 0,2 progu.  Czlon wzajemny w wodorze
+ widoczny tylko jako chwilowe ugiecie J o 1e-5 (HF wobec HK0).
+DECYZJA: SRET 1 + XRET 0 daje "wodor trwaly, Ps nie" z fizyki pary przy wspolnym U0 (okno ok. 230x), bez nowej liczby -- kandydat na
+ wariant bazowy (decyzja autora, 896).  p-Ps i o-Ps spadaja identycznie (1,0001): stosunku czasow zycia 1135 ten mechanizm nie daje;
+ czasy p-Ps / o-Ps zostaja w zasadzie IV.  Ps ze spinem trzyma w torze 1116 w przelacznikach bazowych (KF0 / KF1).

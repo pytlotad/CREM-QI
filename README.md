@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Wodór trwały, pozytonium nie — przy jednym prowadzeniu (audyt 1189)
+
+Szukaliśmy ustawienia, w którym ten sam mechanizm utrzymuje wodór, a pozytonium pozwala spaść. Wystarczy zwracać
+samoreakcję każdej cząstki, a pole wzajemne obu ładunków zostawić opóźnione. Wtedy wodór prawie nic nie traci, bo proton
+jest ciężki i prawie nie promieniuje, a pozytonium traci tyle, co samoreakcja, bo oba jego ładunki są lekkie. Przy jednym
+i tym samym prowadzeniu, na tej samej orbicie, wodór trzymał (zmiana poniżej stutysięcznej) w obu stanach spinu, a
+pozytonium spadało: bez spinu, p-Ps i o-Ps dokładnie tak samo (stosunek temp 1,0001). Tak więc różnicę trwałości obu
+atomów daje fizyka pary, bez nowej liczby. Różnicy między p-Ps (125 ps) a o-Ps (142 ns) to nie daje — ta pochodzi z
+anihilacji w punkcie kontaktu. Pierwszy raz w tym torze biegło też pozytonium ze spinem; w zwykłych ustawieniach trzyma.
+
 #### Pozytonium z pełnym promieniowaniem pary (audyt 1188)
 
 W audytach 1186–1187 pisaliśmy, że prototypowi brakuje członu wzajemnego promieniowania obu cząstek. To było nieścisłe:

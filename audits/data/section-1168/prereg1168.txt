@@ -26,3 +26,18 @@ WIEDZA PRZED PREREGIEM: 1167 (H i Mu), w tym obserwacje po fakcie, ktore tu test
 DECYZJA (z gory): p TAK -> "dynamika odtwarza czlon odrzutu poziomu" wchodzi do Model.md jako wlasnosc wyprowadzona (slepo,
  trzy masy); p NIE -> obserwacja 1167 odrzucona.  n "pot"/"lin" i f TAK -> reszta 2P1/2 ma prawo skalowania (kandydat do
  wyprowadzenia); n "zadne" lub f NIE -> reszta 2P1/2 bez prawa, raport.  STOP w etapie A -> raport, bez etapu B.
+
+UZUPELNIENIE 1 (2026-12-20 16:07:56)
+CZASY: etap A 11:14-11:20 (9bfac593); etap B start 11:21:01, XP_F0 13:26:31, XN_F0 13:43:47, XP_F1 15:33:18, XN_F1 16:07:30.
+ODSTEPSTWA: brak.  Etap A: XP nominalny |J-2| 2e-7 / 4e-7; XN: 2.0006454 +3.1e-5 / +3.1e-5 (NIE), 2.0005446 -3.5e-6 / -4.1e-6 (TAK),
+ 2.0004438 -4.7e-5 / -4.8e-5 (NIE) -> N0* = 2.0005446 (ekstrapolacja liniowa w 1 - mu), bez interpolacji.
+WYNIKI (okno 300 tys. - 1e6; r' = r - BG; BG P -51.5891, N -51.5905 MHz):
+ F0: r'_P +0.0039 (std okien 0.0048), r'_N -0.4668 (std 0.0203); linia 10238.6582 MHz, reszta +0.4721.
+ F1: r'_P +0.0004 (std 0.0025), r'_N -0.5670 (std 0.0246); linia 11282.0751 MHz, reszta +0.5688.
+ srednia F: r'_P +0.0022, r'_N -0.5169; roznica F1-F0 r'_N -0.1002 (przewidywanie -0.0992).  |x| <= 2.0e-6.
+WERDYKTY: H1168h TAK; H1168s TAK; H1168p TAK (glowna 1); H1168n "pot" (glowna 2; -0.5169 wobec -0.500, granica "lin" -0.531,
+ rozroznienie slabe: 0.014 MHz od granicy przy std okien 0.02); H1168f TAK.
+DECYZJA (wg reguly): dynamika toru 1116 odtwarza czlon odrzutu poziomu Barkera-Glovera slepo przy trzeciej masie (H, Mu, X:
+ 2P3/2 po odjeciu BG -0.0007 / -0.0017 / +0.0022 MHz) -- do Model.md jako wlasnosc wyprowadzona.  Reszta 2P1/2 ma prawo
+ skalowania: srednia F jak potega (1 - mu)^0.90, czesc zalezna od F proporcjonalna do rozszczepienia F modelu.
+ Raport po fakcie: czesc F reszty 2P1/2 / rozszczepienie F poziomu N modelu (2 |pr_N|): H -1.22e-4, Mu -1.19e-4, X -1.20e-4.

@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Odrzut jądra z dynamiki przy trzech masach (audyt 1168)
+
+Sprawdziliśmy na ślepo to, co w audycie 1167 zobaczyliśmy po fakcie. Policzyliśmy atom z wymyślonym jądrem o masie
+50 elektronów. Najpierw zapisaliśmy przewidywanie: po odjęciu znanego członu odrzutu poziom 2P₃/₂ zgodzi się z
+rachunkiem do 0,005 MHz. Zgodził się do 0,002 MHz, podobnie jak w wodorze i mionium. Nasza dynamika sama daje więc
+odrzut jądra przy trzech różnych masach. Mała reszta linii siedzi w poziomie 2P₁/₂ i rośnie, gdy jądro jest lżejsze,
+według przewidzianego prawa. Jej część zależna od spinu to stały ułamek rozszczepienia nadsubtelnego.
+Skąd się bierze, jeszcze nie wiemy.
+
 #### Gdzie siedzi przesunięcie linii 2P (audyt 1167)
 
 Bez nowych biegów rozłożyliśmy linię 2P na jej dwa poziomy, osobno dla wodoru i mionu. Reguła zapisana z góry nie

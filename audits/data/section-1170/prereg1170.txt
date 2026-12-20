@@ -33,3 +33,30 @@ DECYZJA (z gory): A TAK i q TAK -> w Model.md: lokalny wariant w przestrzeni fiz
  (masa zredukowana w H, istnienie Ps n 1); wierna postac w przestrzeni fizycznej (B) wymaga fazy pary i parametrow zaleznych od
  masy partnera -> psi/chi sa obiektami przestrzeni konfiguracyjnej (albo nielokalnymi polami).  C: biegi tylko jesli autor
  zechce (H i Ps Langera).  A NIE -> biegi wariantu A.
+
+UZUPELNIENIE 1 (2026-12-20 19:21:15)
+CZASY: pierwsze uruchomienie pred1170.py ok. 19:20 (po commicie preregu 19:19:59) przerwane bledem formatu (TypeError w linii wydruku 1S-2S H, przed jakimkolwiek
+ wydrukiem wyniku A); poprawka tylko tekstu formatu (usuniete pole "nm-rownowaznie"), drugie uruchomienie zakonczone 19:20:46 rc 0.
+ODSTEPSTWA: 1. poprawka formatu jak wyzej (rachunek bez zmian).  2. Kolumna drugiego W w geometrii C dla H to W_K M1/M = 0,5000
+ (W_K 0,5003), dla Ps W_K/2 = 0,5 -- jak w skrypcie z preregu.
+WYNIKI (out/pred1170.txt):
+ q: max |J_i/J - M_j/M|, |J_r,i/J_r - M_j/M|, |J - n| = 6,7e-13 (12 stanow); B wzgledem K: 2,3e-15.
+ A, H: elektron niesie 0,999455679 dzialania pary; blokada J_e = n -> J = n * 1,000544617; 1S-2S (rzad alfa^0) przesuniete o
+   -2 683 900 MHz (-1,088e-3 wzgl.; -1,110e4 ueV; 121,568446 -> 121,700898 nm; 10,198715 -> 10,187616 eV) = 2,24e5 x
+   zgodnosc silnika z pomiarem Parthey (12 MHz).  Proton: 5,44e-4 dzialania, blokada J_p >= 1 wymaga J >= 1837.
+ A, Ps: J_i = J/2 -> J = 2 n_i; stan n 1 nie istnieje; najnizsze przejscie J 2 -> 4: 308 422 684 MHz (972,018 nm, 1,2755 eV)
+   = 1/4 przejscia 1S-2S (1 233 690 735 MHz rzedu alfa^0, 243,0045 nm, 5,1021 eV; pomiar Fee 1993 1 233 607 216,4 MHz).
+   chi: H J_r = (n_r + 1/2) * 1,000544617; Ps J_r = 2 n_r + 1.
+ B: identycznosc z K przy W_i = (M_j/M) W, kappa_i = (M_j/M) kappa, faza pary (zawiera p_j.v_j partnera).
+ C, geometria (max waga jadra / ulamek czasu w W): H 1116: 1S 0,136 / 0; 2P1/2 0,568 / 0; 2P3/2 1,3e-14 / 0.
+   H 1133: 1S 0,965 / 0,079; 2S 0,970 / 0,009; 2P 0,026 / 0.  Ps: tory kolowe pokrywaja sie (1 / 1), eliptyczne 1 / 0,03-0,28.
+   Slad protonu: plama promienia <= 8,6e-3 W_K w srodku masy, faza 2 pi * (5,4-10,9)e-4 na obieg.
+ Kanaly: rzad alfa^0 bez spinu -- wszystko jednakowe dla F = 0 / F = 1 (H) i p-Ps / o-Ps.
+WERDYKTY: H1170q TAK; H1170A TAK (H: 2,24e5 >= 100; Ps: J = 1 niedozwolone); H1170B tozsamosc potwierdzona (B = K z faza pary);
+ H1170C TAK dla Ps 1116 (1S kolowe: tylko J parzyste); H i Ps Langera -- nierozstrzygniete (raport).
+POST HOC (nie reguly): w C orbita kolowa 2P3/2 wodoru (r 4) nie czyta sladu protonu wcale (waga 1,3e-14) -- tam blokada C jest
+ niemozliwa; czytanie w H jest tylko w perycentrum orbit eliptycznych (do 8 % czasu), z polem centralnym o prawie stalej fazie.
+DECYZJA (wg preregu): A wykluczony pomiarem (masa zredukowana w H 1S-2S, istnienie Ps n 1).  Jedyna wierna postac w przestrzeni
+ fizycznej (B) wymaga fazy pary i W, kappa zaleznych od masy partnera -- nielokalna.  W Model.md: pola psi/chi sa obiektami
+ przestrzeni konfiguracyjnej ruchu wzglednego (albo polami nielokalnymi); lokalna alternatywa w przestrzeni fizycznej wykluczona
+ dla A i dla C w Ps 1116; C w H / Ps Langera -- biegi tylko na zyczenie autora.

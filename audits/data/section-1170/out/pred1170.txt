@@ -1,0 +1,56 @@
+# 1170 pred: K = pole w przestrzeni r = x2 - x1 (stan obecny); A/B/C = pola w przestrzeni fizycznej (srodek masy)
+== H1170q(1): podzial dzialania pary miedzy czastki (kwadratura po orbicie Keplera, NU 20000)
+H   1116 1S     n 1 L 1.0: J 1.000000000000  J1/J 0.000544320575 (M2/M 0.000544320575)  J2/J 0.999455679425  Jr 0.000000  Jr2/Jr -
+H   1116 2P1/2  n 2 L 1.0: J 2.000000000000  J1/J 0.000544320575 (M2/M 0.000544320575)  J2/J 0.999455679425  Jr 1.000000  Jr2/Jr 0.999455679425
+H   1116 2P3/2  n 2 L 2.0: J 1.999999999999  J1/J 0.000544320575 (M2/M 0.000544320575)  J2/J 0.999455679425  Jr 0.000000  Jr2/Jr -
+H   1133 1S     n 1 L 0.5: J 1.000000000000  J1/J 0.000544320575 (M2/M 0.000544320575)  J2/J 0.999455679425  Jr 0.500000  Jr2/Jr 0.999455679425
+H   1133 2S     n 2 L 0.5: J 2.000000000000  J1/J 0.000544320575 (M2/M 0.000544320575)  J2/J 0.999455679425  Jr 1.500000  Jr2/Jr 0.999455679425
+H   1133 2P     n 2 L 1.5: J 2.000000000000  J1/J 0.000544320575 (M2/M 0.000544320575)  J2/J 0.999455679425  Jr 0.500000  Jr2/Jr 0.999455679425
+Ps  1116 1S     n 1 L 1.0: J 1.000000000000  J1/J 0.500000000000 (M2/M 0.500000000000)  J2/J 0.500000000000  Jr 0.000000  Jr2/Jr -
+Ps  1116 2P1/2  n 2 L 1.0: J 2.000000000000  J1/J 0.500000000000 (M2/M 0.500000000000)  J2/J 0.500000000000  Jr 1.000000  Jr2/Jr 0.500000000000
+Ps  1116 2P3/2  n 2 L 2.0: J 1.999999999999  J1/J 0.500000000000 (M2/M 0.500000000000)  J2/J 0.500000000000  Jr 0.000000  Jr2/Jr -
+Ps  1133 1S     n 1 L 0.5: J 1.000000000000  J1/J 0.500000000000 (M2/M 0.500000000000)  J2/J 0.500000000000  Jr 0.500000  Jr2/Jr 0.500000000000
+Ps  1133 2S     n 2 L 0.5: J 2.000000000000  J1/J 0.500000000000 (M2/M 0.500000000000)  J2/J 0.500000000000  Jr 1.500000  Jr2/Jr 0.500000000000
+Ps  1133 2P     n 2 L 1.5: J 2.000000000000  J1/J 0.500000000000 (M2/M 0.500000000000)  J2/J 0.500000000000  Jr 0.500000  Jr2/Jr 0.500000000000
+max odchylka |J_i/J - M_j/M|, |J - n|: 6.73e-13
+
+== Wariant A (kazda czastka: wlasna faza p_i.v_i, czyta wlasny slad; cel 2 pi n_i)
+H: elektron J_e = 0.999455679425 J -> blokada J_e = n daje J = n (1 + m_e/M_p) = n * 1.000544617021 (odchylka 5.446e-04 > tolerancja blokady 2,4e-5)
+H: proton J_p = 5.443206e-04 J -> J_p = n_p >= 1 wymaga J >= 1837.2: proton nie blokuje sie w zadnym stanie n <= 3
+H: 1S-2S (rzad alfa^0): K 2466038423.687068 MHz, A 2463354523.430310 MHz, przesuniecie A - K -2.683900e+06 MHz, wzgl. -1.088e-03, = -1.1100e+04 ueV
+   pomiar 1S-2S wodoru: 2 466 061 413 187,035(10) kHz (Parthey i in., PRL 107, 203001 (2011)); silnik od pomiaru 4-5e-9 = ok. 12 MHz
+   |A - K| / 12 MHz = 2.237e+05
+   dlugosc fali 1S-2S: K 121.568446 nm, A 121.700898 nm; energia K 10.198715 eV, A 10.187616 eV
+Ps: kazda czastka J_i = J/2 -> J = 2 n_i: dozwolone J = 2, 4, 6, ... ; stan n = 1 (J = 1) nie istnieje
+Ps: 1S-2S K 1233690735.0941 MHz (243.0045 nm, 5.102135 eV); w A najnizsze przejscie J 2 -> 4: 308422683.7735 MHz (972.0182 nm, 1.275534 eV), stosunek 0.2500
+   pomiar 1S-2S Ps: 1 233 607 216,4(3,2) MHz (Fee i in., PRL 70, 1397 (1993); wartosc z pamieci, niezweryfikowana online)
+chi (A): J_r,i = (M_j/M) J_r; Langer J_r,e = n_r + 1/2 -> H: J_r = (n_r + 1/2) * 1.000544617021; Ps: J_r = 2 n_r + 1 (nieparzyste)
+kanaly: rzad alfa^0, bez spinu -> F = 0 i F = 1 (H), p-Ps i o-Ps identycznie
+
+== Wariant B (kazda czastka: faza PARY, czyta wlasny slad) -- tozsamosc z K
+B = K przy W_i = (M_j/M) W, kappa_i = (M_j/M) kappa, faza pary: max odchylka sily wzgl. 2.27e-15 (H i Ps, 200 sladow, 20 punktow, obie czastki)
+   faza pary w punkcie czastki i zawiera p_j.v_j partnera -> nielokalna; W_i, kappa_i zaleza od masy partnera
+
+== Wariant C (wlasna faza, czyta partner): geometria torow
+H   1116 1S     e 0.000: W 0.5003: max wagi 1.359e-01, czas w W 0.000; W 0.5000: max wagi 1.356e-01, czas w W 0.000
+H   1116 2P1/2  e 0.866: W 0.5003: max wagi 5.683e-01, czas w W 0.000; W 0.5000: max wagi 5.680e-01, czas w W 0.000
+H   1116 2P3/2  e 0.000: W 0.5003: max wagi 1.358e-14, czas w W 0.000; W 0.5000: max wagi 1.311e-14, czas w W 0.000
+H   1133 1S     e 0.866: W 0.5003: max wagi 9.653e-01, czas w W 0.079; W 0.5000: max wagi 9.653e-01, czas w W 0.079
+H   1133 2S     e 0.968: W 0.5003: max wagi 9.704e-01, czas w W 0.009; W 0.5000: max wagi 9.703e-01, czas w W 0.009
+H   1133 2P     e 0.661: W 0.5003: max wagi 2.614e-02, czas w W 0.000; W 0.5000: max wagi 2.603e-02, czas w W 0.000
+Ps  1116 1S     e 0.000: W 1.0000: max wagi 1.000e+00, czas w W 1.000; W 0.5000: max wagi 1.000e+00, czas w W 1.000
+Ps  1116 2P1/2  e 0.866: W 1.0000: max wagi 1.000e+00, czas w W 0.064; W 0.5000: max wagi 1.000e+00, czas w W 0.031
+Ps  1116 2P3/2  e 0.000: W 1.0000: max wagi 1.000e+00, czas w W 1.000; W 0.5000: max wagi 1.000e+00, czas w W 1.000
+Ps  1133 1S     e 0.866: W 1.0000: max wagi 1.000e+00, czas w W 0.282; W 0.5000: max wagi 1.000e+00, czas w W 0.120
+Ps  1133 2S     e 0.968: W 1.0000: max wagi 1.000e+00, czas w W 0.028; W 0.5000: max wagi 1.000e+00, czas w W 0.013
+Ps  1133 2P     e 0.661: W 1.0000: max wagi 1.000e+00, czas w W 0.110; W 0.5000: max wagi 1.000e+00, czas w W 0.054
+H 1116 1S    : promien toru protonu <= 5.446e-04 bohr = 1.089e-03 W_K; faza protonu na obieg elektronu 2 pi * 5.443e-04
+H 1116 2P1/2 : promien toru protonu <= 4.065e-03 bohr = 8.126e-03 W_K; faza protonu na obieg elektronu 2 pi * 1.089e-03
+H 1116 2P3/2 : promien toru protonu <= 2.178e-03 bohr = 4.355e-03 W_K; faza protonu na obieg elektronu 2 pi * 1.089e-03
+H 1133 1S    : promien toru protonu <= 1.016e-03 bohr = 2.031e-03 W_K; faza protonu na obieg elektronu 2 pi * 5.443e-04
+H 1133 2S    : promien toru protonu <= 4.288e-03 bohr = 8.571e-03 W_K; faza protonu na obieg elektronu 2 pi * 1.089e-03
+H 1133 2P    : promien toru protonu <= 3.619e-03 bohr = 7.235e-03 W_K; faza protonu na obieg elektronu 2 pi * 1.089e-03
+H: slad protonu to plama w srodku masy (szerokosc W), faza prawie stala -> elektron czyta pole centralne bez pamieci wlasnej drogi; brak warunku na J (hipoteza, do biegow)
+Ps kolowe (e = 0): tory pokrywaja sie; pozyton mija punkt elektronu po T/2 + mT; wlasna faza rosnie o pi J na obieg (J_i = J/2):
+   roznica faz delta + pi J (1/2 + m); zgodnosc dla wszystkich m wymaga pi J = 2 pi k -> J parzyste; 1S kolowe (J 1) wykluczone, 2P3/2 (J 2) mozliwe
+Ps eliptyczne: tor pozytonu = odbicie elipsy elektronu przez ognisko; wspolne tylko punkty przeciecia (czas w W jak wyzej)

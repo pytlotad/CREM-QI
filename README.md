@@ -12729,6 +12729,19 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Gdzie żyją pola prowadzące: przestrzeń separacji, nie laboratorium (audyt 1170)
+
+Pola ψ i χ w prototypie zapisuje i czyta ruch względny pary, w przestrzeni wektora r = x₂ − x₁. Sprawdziliśmy bez
+biegów, czy mogłyby żyć w zwykłej przestrzeni, tak jak fala pod kroplą Coudera. Gdy każda cząstka zapisuje ślad
+z własną fazą, działanie pary dzieli się między cząstki w proporcji mas. W wodorze elektron niesie prawie całość,
+ale nie całość: linia 1S–2S przesunęłaby się o 2,7 miliona MHz, a pomiar zgadza się z modelem do około 12 MHz.
+W pozytonium każda cząstka niesie połowę, więc stan podstawowy n = 1 w ogóle by nie istniał. Wersja, w której
+każda cząstka zapisuje fazę całej pary, działa dokładnie jak obecny prototyp, ale wtedy pole przy jednej cząstce
+musi znać pęd drugiej, czyli nie jest lokalne. Wniosek: pola prowadzące są obiektami przestrzeni konfiguracyjnej,
+podobnie jak funkcja falowa dwóch ciał. Wariant, w którym ślad czyta partner, wykluczyliśmy tylko dla kołowego
+stanu podstawowego pozytonium; dla wodoru rachunek niczego nie rozstrzyga. Bez spinu wnioski są takie same dla
+F = 0 i F = 1 oraz dla p-Ps i o-Ps.
+
 #### Pozytonium bez spinu: odrzut przy równych masach (audyt 1169)
 
 Dotąd relatywistykę dwóch ciał w prototypie sprawdzaliśmy głównie dla wodoru, gdzie jądro jest prawie nieruchome.

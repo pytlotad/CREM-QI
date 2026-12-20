@@ -57,7 +57,7 @@ dK = 0.5 * mu * (1 - 1 / 4.0); dA = 0.5 * mu * (1 / JA1 ** 2 - 1 / JA2 ** 2)
 shA = (dA - dK) * HA
 P('H: elektron J_e = %.12f J -> blokada J_e = n daje J = n (1 + m_e/M_p) = n * %.12f (odchylka %.3e > tolerancja blokady 2,4e-5)' % (fe, 1 / fe, 1 / fe - 1))
 P('H: proton J_p = %.6e J -> J_p = n_p >= 1 wymaga J >= %.1f: proton nie blokuje sie w zadnym stanie n <= 3' % (fp, 1 / fp))
-P('H: 1S-2S (rzad alfa^0): K %.6f MHz, A %.6f MHz, przesuniecie A - K %+.6e MHz = %+.6e nm-rownowaznie wzgl. %.3e, = %+.4e ueV' % (dK * HA, dA * HA, shA, (dA - dK) / dK, shA * 4.135667696e-3))
+P('H: 1S-2S (rzad alfa^0): K %.6f MHz, A %.6f MHz, przesuniecie A - K %+.6e MHz, wzgl. %.3e, = %+.4e ueV' % (dK * HA, dA * HA, shA, (dA - dK) / dK, shA * 4.135667696e-3))
 P('   pomiar 1S-2S wodoru: 2 466 061 413 187,035(10) kHz (Parthey i in., PRL 107, 203001 (2011)); silnik od pomiaru 4-5e-9 = ok. 12 MHz')
 P('   |A - K| / 12 MHz = %.3e' % (abs(shA) / 12.0))
 nm_K = 299792458.0 / (dK * HA * 1e6) * 1e9; nm_A = 299792458.0 / (dA * HA * 1e6) * 1e9

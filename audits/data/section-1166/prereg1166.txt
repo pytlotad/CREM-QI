@@ -17,3 +17,16 @@ WIEDZA PRZED PREREGIEM: 1164 (P stoi; N nominalny wahal sie), 1165 (proby).  Prz
 DECYZJA (z gory): jak 1164 -- h, s TAK i m "model" / "silnik" -> W = a0/(2 mu) daje linie 2P takze dla mionu (wpis 1116:
  "sprawdzone dla H i Mu"); "silnik" -> dynamika odtwarza czlon odrzutu (nowy wiersz bilansu); "model" -> czlon odrzutu poza torem.
  s NIE lub "zadne" -> raport, bez wniosku o W; tor 1116 dla mionu zamkniety jako nierozstrzygniety (gate-then-move-on).
+
+UZUPELNIENIE 1 (2026-12-20 11:03:52)
+CZASY: build 08:43:05; MN_F1 done 11:02:49; MN_F0 done 11:03:27 (oba END t 1e6, bez STOP, *.err puste).  MP_F0/MP_F1 z 1164 bez zmian.
+ODSTEPSTWA: brak.
+WYNIKI (okno 300 tys. - 1e6, odczyt 1112):
+ F0: linia 10791.3933 MHz, reszta PN wobec modelu +0.1257 MHz, std okien 0.0141 MHz; |x| N 2.97e-7, P 1.57e-7.
+ F1: linia 11053.3246 MHz, reszta PN +0.1530 MHz, std okien 0.0120 MHz; |x| N 5.53e-7, P 9.25e-8.
+ srednia F 10922.3590 MHz: bieg - model +0.1394, bieg - silnik +0.2604 MHz.  1164 (start nominalny): 10922.3587.
+ raport: wobec pochodnej Mu-MASS 10918.2(7.4) MHz: +4.159 MHz, z +0.56.
+WERDYKTY: H1166h TAK; H1166s TAK; H1166m "zadne".  Przewidywanie m "model" nie sprawdzilo sie.
+DECYZJA: wg reguly -- bez wniosku o W; tor 1116 dla mionu zamkniety jako nierozstrzygniety.  Start N0* usunal wahania
+ (std 0.5 -> 0.013 MHz), srednia nie zmienila sie (+0.0003 MHz): przesuniecie +0.14 MHz wobec modelu jest systematyczne,
+ ok. 7x wieksze niz w wodorze (+0.02), i ma znak przeciwny do czlonu odrzutu silnika (-0.121).  Zrodlo nieustalone.

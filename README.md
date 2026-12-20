@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Mion ze stabilnym startem: przesunięcie zostaje (audyt 1166)
+
+Puściliśmy długie biegi stanu 2P₁/₂ mionu z poprawionego startu. Wahania poziomu znikły prawie całkowicie, ale średnia
+linia się nie zmieniła. Leży o 0,14 MHz nad przewidywaniem naszego odczytu i o 0,26 MHz nad silnikiem, więc nie trafia
+w żadne z nich. W wodorze ten sam tor odbiega tylko o 0,02 MHz. Pomiar Mu-MASS jest dużo mniej dokładny i zgadza się z
+każdą z tych liczb. Zgodnie z regułą zapisaną z góry zamykamy tor dla mionu jako nierozstrzygnięty. Skąd bierze się
+przesunięcie, nie wiemy.
+
 #### Start mionu: próg ustawiony zbyt ostro (audyt 1165)
 
 Krótkimi biegami szukaliśmy startu stanu 2P₁/₂ mionu, przy którym średni moment pędu od razu leży w celu. Znaleźliśmy

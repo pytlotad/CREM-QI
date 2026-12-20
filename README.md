@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Tabele pomiarów w artykule odpowiadają obecnemu silnikowi (audyt 1183)
+
+Sprawdziliśmy każdy wiersz tabel zgodności z pomiarami wobec ostatniego pełnego zestawienia silnika. Dwa miejsca były
+nieaktualne: linia 21 cm wodoru pochodziła sprzed zmiany 1148 (dziś 1420,399 MHz, 4,6 części na milion poniżej
+pomiaru, co odpowiada pominiętej polaryzowalności protonu), a przy nadsubtelnej 2P₁/₂ brakowało znaku odchylenia.
+Dodaliśmy dwa wiersze, które były w zestawieniu, ale nie w tabeli: nadsubtelną 2s wodoru i odstęp 2P₃/₂ − 2S₁/₂.
+Zdanie o łącznym χ² kończyło się na starszym stanie; dziś wynosi ono 63,1 na 21 pomiarów, z czego wodór i deuter
+dają 10,1 na 10, a niemal całą resztę dwa pomiary pozytonium, które nie zgadzają się z innymi pomiarami lub z teorią.
+
 #### Streszczenie i wnioski artykułu zgodne z bilansem (audyt 1182)
 
 Porównaliśmy streszczenie i wnioski artykułu z tabelami pomiarów i z nowym bilansem importów. Cztery liczby były

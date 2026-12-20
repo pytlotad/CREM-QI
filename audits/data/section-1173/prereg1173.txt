@@ -1,0 +1,25 @@
+PREREG 1173 2026-12-20 19:36:54 -- podsumowanie toru 1116 (1104-1172) w bilansie prototypu; bez biegow, kod bez zmian
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 2 po 1172: zamkniecie watku toru 1116).  Drzewo 6f8ec908.
+CEL: jeden przeglad (review1173.txt): co tor 1116 dal modelowi -- kazdy element ze statusem z zamknietej listy (wyprowadzone /
+ warunkowe / import / konwencja / prawo do wyprowadzenia / otwarte / wykluczone) i numerami audytow; budzet linii 2P wodoru wobec
+ pomiaru i silnika; poprawa nieaktualnych komorek Model.md dotyczacych toru; decyzja o zamknieciu.
+ZRODLA: Model.md (tabela "Bilans prototypu pola lokalnego", tabela importow 1019, wiersze audytow 1104-1172, akapity), prereg i
+ wyniki 1157-1172.  Pomiar: 2P3/2 - 2P1/2 = 10 969,045(15) MHz (Hagley, Pipkin, PRL 72, 1172 (1994)); silnik 10 969,0448 MHz (1030).
+REGULY:
+ R1 (spojnosc): wypisac kazda komorke Model.md o torze 1116 sprzeczna z nowszym audytem; poprawic w tym audycie.  Przewidywanie:
+   co najmniej "okno U0 toru 1116 [1e-7; 1e-6] Ha (1158)" w zdaniu "Razem" (od 1163 [1e-8; 1e-6]) i kolumna audytow wiersza
+   prowadzenia (konczy sie na 1157).
+ R2 (budzet linii, raport): linia toru (srednia F, 1163 C) - pomiar = (linia - model odczytu) + (model odczytu - silnik) +
+   (silnik - pomiar); skladnik pierwszy z 1163 C, drugi z 1114/1157 ("+0,024 to Dirac z a_e i protonem" wobec pomiaru), trzeci z 1030.
+   Sprawdzenie arytmetyki do 0,002 MHz.
+ R3 (klasyfikacja): kazdy element toru ma status z listy i co najmniej jeden numer audytu.
+ R4 (bramka, GLOWNA): tor 1116 zamkniety, jesli (i) reszta dynamiki linii wodoru (linia - model odczytu, srednia F) <= 2 x
+   niepewnosc pomiaru (0,030 MHz), (ii) R3 bez luk, (iii) nie ma otwartego testu, ktory moglby zmienic znak lub rzad wyniku w
+   wodorze.  Inaczej -- tor zostaje otwarty z lista.
+WIEDZA PRZED PREREGIEM: liczby 1157-1172 znane (reszta dynamiki linii H ok. +0,019 / +0,020 MHz srednia F; 1163 C +0,0160 /
+ +0,0232).  Prog 2 x 0,015 ustalony przy znanej reszcie -- ujawnione; przy progu 1 x (0,015) bramka by nie przeszla.
+PRZEWIDYWANIE: R1 2-3 komorki; R2 zgodne; R4 TAK (tor zamkniety: linia H z dynamiki w 2,9 sigma od pomiaru, z czego ok. 0,024 MHz
+ to brak QED 2P w modelu odczytu, a nie dynamika).
+DECYZJA (z gory): R4 TAK -> w Model.md wiersz "tor 1116 zamkniety (1104-1173)" z lista; dalsze tematy (reszta 2P1/2, rozrzut bez
+ spinu, wariant C, Ps ze spinem) jako otwarte bez scigania.  R4 NIE -> lista otwartych testow do decyzji autora.

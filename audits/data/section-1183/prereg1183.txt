@@ -1,0 +1,18 @@
+PREREG 1183 2026-12-20 21:14:42 -- tabele 4.1-4.2 Artykul.md i zdanie o chi^2 wobec obecnego silnika; bez biegow, kod bez zmian
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1182).  Drzewo 211c93ca.
+ZRODLO WARTOSCI SILNIKA: audits/data/section-1046/out/ana1046.txt (przeliczone w 1148, commit 36eef366).  Zmiany kodu silnika po
+ 1046 (git log plikow .hpp/.cpp poza audits/): 1050 (bit w bit), 1148 (rozszczepienie F stanow S wodoru), 1161 (mion) --
+ zadna nie zmienia wierszy glownego chi^2 (srodki F, 2P, tempa, g, Ps).
+WIEDZA PRZED PREREGIEM (ujawniona): (a) wiersz 4.2 "HFS 1s 1,420485 GHz, +5,6e-5" -- stan sprzed 1148 (silnik 1 420 399,281
+ kHz, -4,56e-6); (b) zdanie o chi^2 w 4.2 konczy sie na 1030 (109,8 / 18 i nastepnie 82,9) -- brak wyniku 1046 (63,09 / 21);
+ (c) wiersz "HFS 2P1/2 ... 0,37 sigma" bez znaku (ana1046: -0,37); (d) "w rzedzie wiodacym +0,62 %" (HFS Ps) sprawdzone: rzad
+ wiodacy silnika ze zmierzonym g (427: 204,66 GHz) -- zgodne, bez zmiany; (e) w tabelach brak wierszy chi^2: 2P3/2 - 2S1/2
+ (+0,87 sigma, Hagley-Pipkin 1994), HFS 2S wodoru (-4,53e-6, Kolachevsky i in. 2009), 3D5/2 - 3S1/2 (Clark i in. 1979 --
+ pelnego odnosnika brak w ana1046; wiersz nie dodawany).
+REGULY:
+ R1: kazdy wiersz 4.1-4.2 z odpowiednikiem w ana1046: wartosc i sigma zgodne (do zaokraglenia); niezgodne -> poprawione.
+ R2: zdanie o chi^2 uzupelnione wynikiem 1046 z podzialem kanalami (p-Ps, o-Ps, o - p, H srodek F, H F1 - F0, tempa, g).
+ R3: wiersze HFS 2S i 2P3/2 - 2S1/2 dodane (linie w trzech jednostkach).
+ Przewidywanie: R1 -- (a) i (c), poza tym zgodne.
+DECYZJA (z gory): poprawki R1-R3 w Artykul.md; Model.md wiersz i akapit; README; dziennik.

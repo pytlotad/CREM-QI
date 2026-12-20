@@ -1,4 +1,5 @@
 Audit 1187 -- prog samoreakcji U*_sr dla Ps (n 2 L 1 bez spinu, local1159 WAUTO 1, SRET 0, U0 = 0,5 / 0,8 / 1,25 U*_sr).
-prereg1187.txt       prereg
+prereg1187.txt       prereg (e22c72a8) + UZUPELNIENIE 1
 runs/jobs1187.py     linie zadan (z linii B080 jobs1186.py, KAPPA = KAPR zmienione, TEND 2e5); runs/all.sh kompiluje ../section-1159/local1159.cpp, xargs -P 3
 ana1187.py           odczyt jak ana1186; RUNS=<dir> python3 -B ana1187.py
+out/ana1187.txt      wynik; out/runs1187.log log biegow; runs/runs1187.tar.xz wyjscia biegow (S050, S080, S125)

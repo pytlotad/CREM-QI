@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pozytonium pod progiem prowadzenia: orbita spada (audyt 1187)
+
+Po audycie 1186 znaliśmy już właściwy próg prototypu dla pozytonium (1,2 µeV na orbicie n = 2, L = 1), ale żaden bieg
+nie zszedł pod niego. Teraz zeszliśmy: przy połowie i 0,8 progu orbita zjeżdża stale w dół, mniej więcej tak szybko, jak
+bez żadnego prowadzenia (79–86 %, w wodorze 76 %). Przy 1,25 progu trzyma, a faza prowadzenia ustawia się dokładnie tak,
+jak przewiduje bilans mocy (0,804 wobec 0,800). p-Ps i o-Ps to tu ten sam bieg, bo próg nie zależy od spinu. Próg
+prototypu dla pozytonium jest więc sprawdzony w biegu; to, że jest czterokrotnie niższy niż w wodorze, a nie
+dwukrotnie, wynika z brakującego w prototypie członu wzajemnego promieniowania obu cząstek.
+
 #### Próg prowadzenia dla pozytonium w biegu prototypu (audyt 1186)
 
 Sprawdziliśmy próg z audytu 1185 w biegu. Pozytonium bez spinu (p-Ps i o-Ps są tu tym samym biegiem) krąży po orbicie

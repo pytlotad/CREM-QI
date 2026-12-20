@@ -23,3 +23,15 @@ PRZEWIDYWANIE: wszystkie TAK.
 DECYZJA (z gory): g TAK -> prog prototypu dla Ps = U*_sr potwierdzony dynamicznie (Ps/H = 0,25 przez brak czlonu wzajemnego);
  bramka progu zamknieta.  b NIE przy a TAK -> blokada trzyma ponizej U*_sr: bilans mocy prototypu nie jest progiem; raport.
  a NIE -> U*_sr za niski; raport.
+
+UZUPELNIENIE 1 (2026-12-20 22:43:08)
+CZASY: dym TEND 2000 22:05 (3/3 END, rc 0); biegi pelne 22:06:08-22:42:56 (3/3 END t 2e5, 8e7 krokow).
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1187.txt):
+ S050 0,5 U*_sr  = 2,226e-8 Ha: J_end - Jref -1,526e-2, min -1,61e-2; moc 0,070; <sin> 0,140; okna 4e4 monotoniczne w dol.
+ S080 0,8 U*_sr  = 3,562e-8 Ha: -1,413e-2, min -1,49e-2; moc 0,139; <sin> 0,173; okna 4e4 monotoniczne w dol.
+ S125 1,25 U*_sr = 5,566e-8 Ha: +4,5e-5, min -1,39e-3; moc 1,024; <sin> 0,804 (U*_sr/U0 0,800).
+ Zeslizg wobec swobodnego -n U*_sr t = -1,78e-2: S050 0,86, S080 0,79 (wodor 1117 B080: 0,76).
+WERDYKTY: h, b, p, a, w, d TAK; g TAK.
+DECYZJA: prog prototypu dla Ps = U*_sr = U*/2 potwierdzony dynamicznie (pekniecie miedzy 0,8 a 1,25 U*_sr; w 1186 trzymalo od
+ 1,6 U*_sr).  Ps/H = 0,25 przez brak czlonu wzajemnego (899, 1185 R3).  Bramka progu zamknieta.

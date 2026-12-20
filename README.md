@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Bilans końcowy: co w modelu jest wyprowadzone, a co wpisane (audyt 1181)
+
+Zebraliśmy w jednym zestawieniu wszystko, co model bierze z zewnątrz, z powodem i z audytami, które sprawdziły drogę
+klasyczną. Silnik ma siedem osobnych importów: foton jako kwant pola, regułę Borna przy powstaniu pary, gęstość
+w punkcie zderzenia i cztery bloki liczb elektrodynamiki kwantowej. Prototyp pola lokalnego wpisuje dziewięć
+liczb (dziesiątą, czynnik 2/3, okazała się klasyczna), trzy reguły, kształt stanu i postać prowadzenia. Dla żadnej
+pozycji nie została otwarta droga klasyczna. Przy okazji poprawiliśmy trzy miejsca, które po ostatnich audytach
+były nieaktualne. Zestawienie trafiło do artykułu jako nowy punkt 5.4, z rozbiciem na wodór F = 0 i F = 1 oraz
+pozytonium p-Ps i o-Ps.
+
 #### Czy źródło może samo przejąć połówkę z fali (audyt 1180)
 
 Połówkę w działaniu radialnym daje równanie fali modelu. Pytanie brzmi, czy cząstka może ją przejąć z pola na tyle

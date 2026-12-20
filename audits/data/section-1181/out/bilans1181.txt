@@ -1,0 +1,41 @@
+BILANS 1181 -- importy silnika i prototypu po 1177-1180 (kanaly: H F=0 / F=1, Ps p-Ps / o-Ps)
+Wejscia mierzone (alpha, masy, mu, g) nie sa importami.  Status: W wyprowadzone, Wa warunkowe, I import.
+
+A. SILNIK -- importy w dzialaniu (7)
+ #   import                                  zasada  dlaczego nie z dynamiki                                         audyty zamykajace         kanaly
+ 1   foton = kwant hbar modu, chwila bez      I/III   odstep hbar = kwantowanie pola; zanik wykladniczy klasycznie    787, 1150-1153            wszystkie jednakowo
+     pamieci                                          to ansatz (Barut-Dowling)
+ 5   wybor stanu przy powstaniu (Born;        III     2P Ps w polu chaotyczny -- brak torusow EBK (602); prototyp:    602, 1054                 udzial F=0/F=1, p-Ps/o-Ps 1:3
+     #6 Langer, #7, #15, #23)                         zwyciezca 4/24 wobec Born 24/24
+ 10  gestosc kontaktu |psi(0)|^2 (QR)         IV      twierdzenie QM; granica l->0 reguly B z liczba 1/(2 pi) (593);  593, 622, 1138            anihilacja p-Ps/o-Ps; anomalna
+                                                      orbity L = |kappa|: gestosc 0 dla L >= hbar (1138)                                        czesc HFS S (F, p/o); wirt. anihil. o-Ps
+ 11  QED anihilacji i HFS                     IV      rzad wiodacy przeformulowany: pi(r1+r2)^2 c, r1+r2 = e^2/(mu c^2) 1050, 1144, 1174, 1175  tempa p-Ps i o-Ps osobno; HFS Ps
+                                                      (1050, 1174, 1175); poprawki alpha, alpha^2 -- QED (1144)
+ 24  Lamb Ps (m alpha^5)                      IV      QED                                                             1144, 1146, 1149          p-Ps = o-Ps (bez spinu)
+ 25  Lamb H / mion                            IV      QED                                                             1144, 1146, 1149          F=0 = F=1 (bez rozszczepienia F)
+ 26  teoria HFS stanow S wodoru               IV      QED + struktura protonu                                         1145, 1148, 1149          H: oba F, srodek bez zmian
+ Zadna z 7 pozycji nie ma otwartej drogi klasycznej (1177 R3 po 1178-1180).
+
+B. PROTOTYP -- tabela 1019 (12 wierszy) w najmniejszej postaci
+ wiersz                     liczby       status  dlaczego wpisane                                                 audyty                   kanaly
+ cel blokady J (2 pi n)     0 (regula)   I       zasada I; zegar lagranzjanu daje blokady 2k/3                    871-872                  wszystkie jednakowo
+ cel blokady L (pi)         1            I       liczba z rownania fali modelu (748); pole lokalne nie niesie     748, 1017, 1018, 1178,   wszystkie jednakowo (bez spinu)
+                                                 czesci ulamkowej (1178); przeniesienie do zrodla <= 1e-3 rad      1180
+                                                 nie osiagniete (1018: 0,004; 1180 galeziowo: 0,0011, rozrzut 0,0017)
+ <1/r^3> (9/8)              1            I / Wa  QM; warunkowo z orbit L = |kappa| (SPHI + spojnosc chi)          956, 1065, 1125, 1135    H 2P F=0/F=1; Ps n=2
+ Darwin S (pi/C^2)          1            I / Wa  wynik Darwina; warunkowo S jako L = |kappa| = 1                  946, 988, 1126-1129      stany S, oba F, p-Ps = o-Ps
+ kontakt nadsubtelny        2 (+1/4,-3/4) I      dlugosc spinu (<S1.S2>); 2/3 klasyczne (1179)                     955, 1179                F=1 +1/4, F=0 -3/4; o-Ps +1/4, p-Ps -3/4
+ SPS                        0 (regula)   I       QM l = 0 (bez fazy Thomasa-BMT w S)                              955, 1019                stany S, oba kanaly spinu
+ wirtualna anihilacja       1 (2)        I       QED (#16 w #11)                                                  427, 1019                tylko o-Ps
+ kat modelu wektorowego     3            I       QM; rzuty na normalna daja tylko J = 2                           964, 965                 tylko o-Ps n = 2
+ regula Delta l             0 (regula)   I       jawna symetria stanu s; bez niej 2s/2p 2,41                     981-984                  wszystkie jednakowo
+ ksztalt stanu              funkcja      I       zasada II; przekrycie z modem 0,69/0,17/0,61                    990                      wszystkie jednakowo
+ postac P, wpis 1116        0            Wa      decyzja autora dla 2P (orbity L = k); U0 -- okno [1e-8; 1e-6] Ha 1116, 1158, 1163, 1173   H 2P F=0/F=1; Ps bez spinu (1169)
+ postac P, wpis 1133        2 (W, U0)    Wa      wyklucza sie z 1116 na tej samej orbicie; lamie zasade I (1136) 1133, 1136               H 1S, 2S, 2P
+ Razem: 9 liczb (11 przy 1133 zamiast 1116), 3 reguly, 1 funkcja, 1 postac.  W 1019: 10 liczb (2/3 klasyczne od 1179).
+
+C. WYPROWADZONE (bez wpisu) -- dla porownania (Model.md, bilans 991 i nowsze)
+ silnik: wybor kanalu E1 (596-598), Breit-Pauli rzedu 1/c^2 regulami Q i B (590), polowa Thomasa (570, 993), Delta l i l' <= n'-1.
+ prototyp: przyciaganie blokad J i L, E = Bohr(J) (4,6e-6), Sommerfeld (0,2 %; Ps bez spinu 1169), BMT (6,6e-4), ciemnosc
+  stanu, czestosc i bilans 2 -> 1 (1e-5, 2e-5), odrzut Barkera-Glovera (1074, 1169), przestrzen konfiguracyjna pol (1170),
+  2/3 kontaktu (1179).

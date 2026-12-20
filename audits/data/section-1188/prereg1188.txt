@@ -25,3 +25,18 @@ PRZEWIDYWANIE: wszystkie TAK.
 DECYZJA (z gory): g TAK -> z czlonem wzajemnym bez zwrotu prog prototypu dla Ps = U* pary (Ps/H = 0,5 jak fizycznie); roznica
  0,25 / 0,5 to wybor zwrotu XRET, nie brak w prototypie -- wiersze 1186/1187 dostaja to wyjasnienie.  b NIE -> czlon wzajemny nie
  dodaje sie do bilansu prowadzenia; raport.  z NIE -> blokada WAUTO nie istnieje przy XRET 0; reszta bez wniosku.
+
+UZUPELNIENIE 1 (2026-12-20 23:08:11)
+CZASY: dym TEND 2000 22:48 (3/3 END, rc 0, brak naglowka "# 895 XRET" -> XRET 0 dziala); biegi pelne 22:49:00-23:07:53 (3/3 END t 1e5).
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1188.txt):
+ X080 0,8 U*  = 7,124e-8 Ha: J_end - Jref -1,349e-2, min -1,42e-2, okna monotoniczne w dol; moc / LL 0,374; <sin> 0,233.
+ X125 1,25 U* = 1,113e-7 Ha: -7,0e-4, min -1,84e-3; moc / LL 2,052; <sin> 0,806 (U*/U0 0,800).
+ X225 2,25 U* = 2,004e-7 Ha: -3,0e-4, min -1,33e-3; moc / LL 2,076; <sin> 0,452 (U*/U0 0,444).
+ FEM (srednie na obieg, t > 1e4): WX = 0 we wszystkich (w 1186: +5,54e-7); WL -5,48e-7 do -5,58e-7.
+WERDYKTY: h, b, a, z, w, d TAK; g TAK.
+PO FAKCIE: <sin> U0 / U* = 1,008 (X125) i 1,017 (X225): prog 1,01-1,02 U*, moc / LL 2,05-2,08 -- czlon wzajemny rozprasza tu
+ o 5-8 % wiecej niz samoreakcja, a nie 2-10 % mniej jak wzor w 895 (przewidywanie 0,95-0,98 U* chybione w kierunku; regula w
+ i d z zapasem).  Zeslizg X080 / swobodny -n U* t = 0,76 -- jak wodor 1117 B080 (-1,360e-2 wobec -1,349e-2 tutaj).
+DECYZJA: z czlonem wzajemnym bez zwrotu prog prototypu dla Ps = U* pary (Ps/H = 0,5, jak 1185); 0,25 z 1186/1187 to skutek zwrotu
+ XRET 1 w linii bazowej, nie brak w prototypie.  Wybor wariantu bazowego (XRET 1 czy 0) pozostaje decyzja autora (896).

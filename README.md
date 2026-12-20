@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pozytonium z pełnym promieniowaniem pary (audyt 1188)
+
+W audytach 1186–1187 pisaliśmy, że prototypowi brakuje członu wzajemnego promieniowania obu cząstek. To było nieścisłe:
+prototyp go liczy, ale w linii bazowej od razu go oddaje, bo pole wzajemne jest tam czasowo symetryczne (połowa opóźniona,
+połowa przyspieszona). Wyłączyliśmy ten zwrot i powtórzyliśmy test. Teraz pozytonium traci pełną moc pary: prowadzenie
+musi dostarczać około dwa razy tyle co sama samoreakcja, a orbita pęka przy 0,8 progu z 1185 i trzyma przy 1,25. Zjazd
+pod progiem jest prawie dokładnie taki jak w wodorze. Próg pozytonium to więc połowa progu wodoru, tak jak wynika
+z rachunku. Który wariant pola wzajemnego ma być bazowy, zostaje decyzją autora. p-Ps i o-Ps to tu ten sam bieg.
+
 #### Pozytonium pod progiem prowadzenia: orbita spada (audyt 1187)
 
 Po audycie 1186 znaliśmy już właściwy próg prototypu dla pozytonium (1,2 µeV na orbicie n = 2, L = 1), ale żaden bieg

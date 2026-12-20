@@ -27,3 +27,19 @@ PRZEWIDYWANIE: h, k, b, a, w, d TAK; c TAK (jak wodor); g TAK.
 DECYZJA (z gory): g TAK -> prog U* ~ mu potwierdzony dynamicznie dla Ps (polowa progu wodoru); wiersz 1185 dostaje test.
  k NIE -> blokada tej orbity Ps nie istnieje nawet ze zwrotem mocy; reszta bez wniosku.  b lub a NIE (przy k TAK) -> prog z
  bilansu mocy nie opisuje Ps; raport.
+
+UZUPELNIENIE 1 (2026-12-20 22:02:18)
+CZASY: dym TEND 2000 21:39 (4/4 END, rc 0, bez odczytu J); biegi pelne 21:39:54-22:01:33 (4/4 END t 1e5, 4e7 krokow).
+ODSTEPSTWA: brak w biegach.  Ujawnienie: prog w REGULACH policzylem z mocy dipola pary (1185 R1).  1185 R3 podal juz, ze prototyp
+ ma tylko samoreakcje kazdej czastki, a dla Ps to 0,5 mocy dipola (czlon wzajemny = samoreakcja, 899) -- U*_sr(Ps; 2, 1) =
+ 4,45264e-8 Ha.  Tego nie uzylem; biegi lezaly wiec przy 1,6 / 2,5 / 4,5 U*_sr, wszystkie nad progiem prototypu.
+WYNIKI (out/ana1186.txt):
+ K    SRET 1: J_end - Jref -2,05e-4, min -2,87e-4 (orbita Ps n 2 L 1 bez spinu trzyma).
+ B080 0,8 U*  = 7,124e-8: -4,85e-4, min -1,22e-3; moc 0,994; <sin> 0,616.
+ A125 1,25 U* = 1,113e-7: -7,4e-5,  min -9,8e-4;  moc 1,072; <sin> 0,425.
+ A225 2,25 U* = 2,004e-7: -2,93e-4, min -7,5e-4;  moc 1,022; <sin> 0,225.
+ Post hoc: <sin> U0 = 4,39e-8 / 4,73e-8 / 4,51e-8 Ha (U*_sr 4,453e-8: -1,4 % / +6,3 % / +1,2 %).
+WERDYKTY: h TAK, k TAK, b NIE, a TAK, c TAK, w TAK, d NIE (0,225 wobec 0,444; wobec U*_sr/U0 = 0,222: zgodne post hoc).  g NIE.
+DECYZJA: prog dipola pary dla Ps NIE jest progiem prototypu: blokada trzyma przy 0,8 U*.  Post hoc bilans mocy wskazuje prog
+ samoreakcji U*_sr = U*/2 (Ps 2P: 4,45e-8 Ha = 1,21 ueV; Ps/H = mu^2 (1/m1^2 + 1/m2^2) mu = 0,25).  Pekniecia ponizej progu nie
+ sprawdzono (zaden bieg pod U*_sr).  Nastepny krok, jesli autor zechce: nowy prereg z U0 = 0,8 i 1,25 U*_sr.

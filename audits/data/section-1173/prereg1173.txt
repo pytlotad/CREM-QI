@@ -23,3 +23,13 @@ PRZEWIDYWANIE: R1 2-3 komorki; R2 zgodne; R4 TAK (tor zamkniety: linia H z dynam
  to brak QED 2P w modelu odczytu, a nie dynamika).
 DECYZJA (z gory): R4 TAK -> w Model.md wiersz "tor 1116 zamkniety (1104-1173)" z lista; dalsze tematy (reszta 2P1/2, rozrzut bez
  spinu, wariant C, Ps ze spinem) jako otwarte bez scigania.  R4 NIE -> lista otwartych testow do decyzji autora.
+
+UZUPELNIENIE 1 (2026-12-20 19:37:45)
+CZASY: prereg commit 47745cc1; przeglad out/review1173.txt napisany po nim.  ODSTEPSTWA: brak.
+WYNIKI: R1 -- 3 komorki (zdanie "Razem": okno U0 1158 -> 1163; wiersz prowadzenia: audyty i liczba 1163; wiersz odrzutu: wynik 1172).
+ R2 -- linia 10 969,0888 MHz (2,733066 cm, 45,364506 ueV) - pomiar = +0,0438 MHz (+1,81e-4 ueV, 2,9 sigma) = dynamika +0,0196
+ (F = 0 +0,0160, F = 1 +0,0232) + model odczytu bez QED 2P +0,0244 + silnik -0,0002; arytmetyka zgodna.
+ R3 -- 4 wyprowadzone, 5 warunkowych, 1 warunek okna, importy wspolne, 1 prawo, 5 otwartych, 3 wykluczone; bez luk.
+WERDYKTY: R1 3 komorki (przewidywanie 2-3 trafione); R2 zgodne; R3 TAK; R4 TAK (0,0196 <= 0,030; prog ustalony przy znanej
+ reszcie, ujawnione w preregu).
+DECYZJA (wg preregu): tor 1116 zamkniety (1104-1173); tematy otwarte bez scigania.

@@ -1,0 +1,56 @@
+REVIEW 1173 -- tor 1116 (prowadzenie faza pola, linia 2P z pelnej dynamiki), audyty 1104-1172
+
+R1 SPOJNOSC (komorki Model.md sprzeczne z nowszym audytem):
+ 1. Zdanie "Razem 10 liczb ...": "okno U0 toru 1116 [1e-7; 1e-6] Ha (1158)" -- od 1163 okno [1e-8; 1e-6] Ha (przy U0 = 0 poziomy
+    dryfuja).  Poprawione.
+ 2. Wiersz bilansu "prowadzenie faza pola, linia 2P z pelnej dynamiki": kolumna audytow "1104-1115, 1116, 1157" -- brak 1158,
+    1159, 1163-1172; liczba linii z 1157 (+0,043 MHz), a najnowsza z 1163 C (+0,044 MHz).  Poprawione (dopisane audyty i 1163).
+ 3. Wiersz bilansu "odrzut poziomu (Barker-Glover)": reszta 2P1/2 opisana jako prawo (1 - mu)^0,90 bez wyniku 1172 (to nie
+    przesuniecie torusa, 6-13 %).  Dopisane.
+ Razem 3 komorki (przewidywanie 2-3).
+
+R2 BUDZET LINII 2P3/2 - 2P1/2 WODORU (srednia F; MHz, w nawiasie ueV):
+ linia toru 1116 (1163 C, U0 1e-8)        10 969,0888 MHz = 2,733066 cm = 45,364506 ueV
+ pomiar (Hagley, Pipkin 1994)            10 969,045(15)
+ linia - pomiar                          +0,0438 (+1,81e-4)  = 2,9 sigma
+  = linia - model odczytu (dynamika)     +0,0196 (+8,1e-5)   (1163 C: F = 0 +0,0160, F = 1 +0,0232)
+  + model odczytu - silnik               +0,0244 (+1,01e-4)  (Dirac + a_e + proton bez QED poziomow 2P; silnik ma import #25)
+  + silnik - pomiar                      -0,0002             (1030: 10 969,0448, -0,02 sigma)
+ suma +0,0438 = linia - pomiar (arytmetyka do 1e-4).  Dynamika: +0,0191 z 1167 = r_P - r_N (2P3/2 -0,0007, 2P1/2 -0,0197 po BG);
+ caly wklad dynamiki to reszta poziomu 2P1/2.
+ Mion (1166): srednia F 10 922,3590 MHz, model odczytu +0,139, silnik (1162: 10 922,0875) +0,27 MHz; bezposredniego pomiaru
+  2P3/2 - 2P1/2 mionu brak (Mu-MASS mierzy 2S - 2P3/2, 1162).  Ps: tylko bez spinu (1169), linii brak.
+
+R3 KLASYFIKACJA (status; audyty):
+ wyprowadzone:
+  - czlon odrzutu poziomu Barkera-Glovera z dynamiki dwoch cial, niezalezny od L (1074, 1128, 1129, 1167, 1168 slepo M1 50, 1169)
+  - relatywistyka dwoch cial przy rownych masach, Ps bez spinu, do 0,002 MHz z 342 MHz (1169)
+  - pola psi/chi w przestrzeni konfiguracyjnej ruchu wzglednego; wersja lokalna w przestrzeni fizycznej wykluczona (1170)
+  - rola pol: psi oddaje moc, chi zabiera nadwyzke momentu ze strefy apocentrum (1117-1122; dla wpisu 1133, w 1116 przez SRET)
+ warunkowe:
+  - postac P: V = U0 cos(arg psi - phi) (decyzja autora 1116)
+  - W = a0/(2 mu) (1155-1157 slepo; 1159 liczone z mas)
+  - GAM = 1/(2 tau) (1101)
+  - orbity L = k z zegarem chi ze spinem; spojnosc zegara -> L = |kappa| (1125, 1135); wyklucza sie z wpisem 1133 (1133, 1136)
+  - start na celu: czas powrotu 1/(2 GAM) ~ 6,6e7 >> bieg (1114); start 2P1/2 strojony (1111, 1165, 1168)
+ warunek okna (nie liczba):
+  - U0 w [1e-8; 1e-6] Ha, linia od niego nie zalezy; U0 = 0 -> dryf (1158, 1163)
+ import (wspolne z calym prototypem): cel 2 pi n (S3), poslizg pi (1017), a_e (1144), g jader
+ prawo do wyprowadzenia:
+  - reszta 2P1/2 -0,020 / -0,141 / -0,517 MHz (H / mion / M1 50, srednia F), ~(1 - mu)^0,90; czesc F -1,2e-4 rozszczepienia F
+    (1167, 1168); nie przesuniecie torusa (1172: 6-13 %); bilans sil nie wskazuje przyczyny (1172)
+ otwarte (bez scigania):
+  - QED poziomow 2P w modelu odczytu (+0,024 MHz linii; silnik ma import #25)
+  - rozrzut bez spinu: wolne zmiany J niosa polowe energii Bohra (1171)
+  - wariant C w H i Ps Langera (1170)
+  - test przyczynowy reszty 2P1/2 (XRET 0 zrywal J w 914)
+  - Ps ze spinem w torze 1116: brak wielkosci mierzonej (L6 962-966 zamkniety, 1140)
+ wykluczone:
+  - prowadzenie jako wybor torusa / zamiennik zatrzasku fali (1114, 1134)
+  - przeniesienie prowadzenia do silnika (1134)
+  - pola w przestrzeni fizycznej z wlasna faza czastki (1170)
+ Kazdy element ma status i audyt: R3 bez luk.
+
+R4 BRAMKA: (i) reszta dynamiki linii wodoru +0,0196 MHz <= 0,030 (2 x 0,015) TAK; (ii) R3 bez luk TAK; (iii) otwarte testy dotycza
+ efektow <= 0,02 MHz w wodorze (reszta 2P1/2) albo stanow niefizycznych (bez spinu) -- zaden nie zmieni znaku ani rzedu linii TAK.
+ -> R4 TAK: tor 1116 zamkniety.

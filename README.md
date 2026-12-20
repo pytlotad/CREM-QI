@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Zamknięcie toru linii 2P z pełnej dynamiki (audyt 1173)
+
+Od audytu 1104 liczyliśmy linię 2P₃/₂ − 2P₁/₂ wodoru wprost z ruchu dwóch naładowanych ciał, z polami prowadzącymi
+utrzymującymi dozwolone orbity. Podsumowaliśmy ten tor. Linia wychodzi 10 969,0888 MHz (2,733066 cm, 45,3645 µeV),
+o 0,044 MHz więcej niż pomiar 10 969,045(15) MHz. Około 0,024 MHz tej różnicy to poprawki elektrodynamiki kwantowej
+poziomów 2P, których nie ma prosty wzór, do którego porównujemy dynamikę, a które ma silnik. Pozostałe 0,020 MHz
+to jedyny wkład samej dynamiki: mała reszta poziomu 2P₁/₂, która rośnie, gdy jądro jest lżejsze. Z toru wynikło,
+że odrzut jądra i relatywistyka dwóch ciał (także przy równych masach, w pozytonium) wychodzą z ruchu bez wpisywania,
+a pola prowadzące żyją w przestrzeni odległości między cząstkami, nie w zwykłej przestrzeni. Warunkowe zostają postać
+prowadzenia, szerokość śladu i wybór orbit. Poprawiliśmy też trzy nieaktualne wpisy w opisie modelu. Tor zamykamy.
+
 #### Reszta poziomu 2P₁/₂: ani przesunięcie orbity, ani jeden wskazany składnik (audyt 1172)
 
 Na eliptycznej orbicie 2P₁/₂ zostaje mała reszta poziomu, która rośnie, gdy jądro jest lżejsze: −0,02 MHz w wodorze,

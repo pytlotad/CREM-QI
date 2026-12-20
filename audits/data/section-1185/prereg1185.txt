@@ -1,0 +1,21 @@
+PREREG 1185 2026-12-20 21:33:59 -- prog blokady U* (1117) dla Ps wobec H i czas klasycznej spirali; bez biegow CREM
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po pytaniu, czy prog U* wyjasnia stabilnosc H i niestabilnosc Ps).
+ Drzewo dc525dbb.
+WIEDZA PRZED PREREGIEM (ujawniona): (1) w odpowiedzi podalem z glowy U* ~ mu, U*(Ps 1S) ~ 0,57e-5 Ha i czas spirali Ps ok. 31 ps;
+ (2) wzor 1117 "U* = (2/3) alpha^3 (1 + e^2/2)/(n L^5) Ha" pomija mu (H: mu ~ 1); z wyprowadzenia 1117 (<P> z |a| = 1/(mu r^2),
+ <p.v> = mu/n^2) wychodzi czynnik mu; (3) wszystkie biegi Ps w prototypie (899 i pozniejsze, w tym 1169: SRET 1, U0 2e-7) szly ze
+ zwrotem mocy -- progu U* dla Ps nikt nie sprawdzal dynamicznie; archiwow z Z1 dla Ps brak; (4) 899: w Ps moc samoreakcji rowna
+ mocy czlonu wzajemnego (w H 919 razy wieksza) -- prog liczony z sama samoreakcja bylby dla Ps jeszcze o polowe nizszy.
+METODA: ana1185.py (mpmath 30 cyfr): R1 U* z kwadratury <r^-4> wobec wzoru z mu; H wobec liczb 1117; R2 stosunek Ps/H; R3 udzial
+ samoreakcji w mocy dipola pary; R4 czas spirali kolowej t = C^3 n^6/(4 mu) (sprawdzony calka) wobec tau p-Ps i o-Ps.
+ Stany: 1S i 2S Langera (L 1/2), 2P1/2 (L 1), 2P3/2 (L 2), 1S jako L = |kappa| = 1.
+REGULY:
+ H1185f: kwadratura = wzor (1e-20); H = liczby 1117 do 2e-3.
+ H1185m: U*(Ps)/U*(H) = mu_Ps/mu_H (do 1e-20) na wszystkich stanach.
+ H1185s: t_spirali(Ps 1s)/tau(o-Ps) < 0,01 (spirala nie odtwarza o-Ps; ten sam czas w obu kanalach spinu).
+ H1185g (GLOWNA): m i s TAK -> prog U* nie tlumaczy niestabilnosci Ps.
+KANALY: U* i spirala nie zaleza od spinu (1117: F = 0 i F = 1 do 1e-7); p-Ps / o-Ps porownane z pomiarami osobno.
+PRZEWIDYWANIE: wszystkie TAK; U*(Ps 1S) ok. 5,7e-6 Ha; spirala Ps 1s ok. 3,1e-11 s.
+DECYZJA (z gory): g TAK -> zapis: prog U* to klasyczny odpowiednik zasady I (atom nie promieniuje), wspolny dla H i Ps, w Ps
+ nizszy; niestabilnosc Ps i p/o w zasadzie IV; wzor 1117 dostaje czynnik mu w Model.md.  g NIE -> raport.

@@ -1,0 +1,4 @@
+Audit 1190 -- test 1189 na 1S jako orbicie kolowej L = 1 (1125-1126): wodor F = 0 / F = 1 wobec Ps (bez spinu, p-Ps, o-Ps), SRET 1 + XRET 0, U0 = 0,05 U*_H(1S), local1159.
+prereg1190.txt       prereg
+runs/jobs1190.py     linie zadan (1126 C1P_F0 / C1P_F1, 1186 K z N0 1 E0 0; przelaczniki SRET, XRET, KAPPA, KAPR, spin); runs/all.sh kompiluje ../section-1159/local1159.cpp, xargs -P 4
+ana1190.py           = ana1189 z progiem P -3e-3 i skala czasu do J = 0; RUNS=<dir> python3 -B ana1190.py

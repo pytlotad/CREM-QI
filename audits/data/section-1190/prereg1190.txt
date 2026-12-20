@@ -1,0 +1,30 @@
+PREREG 1190 2026-12-21 00:16:40 -- test 1189 na stanie 1S jako orbicie kolowej L = 1: wodor (F = 0 / F = 1) wobec Ps (bez spinu, p-Ps, o-Ps), SRET 1 + XRET 0
+
+POLECENIE AUTORA: wybor "Poprawka + 1S Ps" (pytanie po 1189).  Drzewo 2a170860.
+POPRAWKA (ujawniona): po 1189 rekomendowalem "wodor 1S: spojnosc zegara chi dla L = 1/2" i pisalem, ze 1S wodoru nie ma blokady.
+ Blad: 1125 wyprowadzil warunek L - m_s = l + 1/2 (1S = orbita kolowa L = 1 przy m_s +1/2), 1126 pokazal, ze 1S jako L = 1 trzyma
+ przy SRET 0 (glowna TAK).  Prereg 1186 powolywal sie na 1124 ("1S nie trzyma") -- prawda tylko dla L = 1/2.  W tym samym commicie
+ poprawiony opis 1186 w Model.md.
+UKLAD: local1159 bez zmian, n 1, L 1 (N0 1, E0 0), TEND 1e5, xargs -P 4 (8 biegow).  U0 = 0,05 U*_H(1S) = 1,2946e-8 Ha,
+ U*_H = (2/3) alpha^3 mu_H = 2,58922e-7 Ha (1126: moment psi = moment promieniowania 2,59e-7).  Progi przy SRET 1 + XRET 0 (z 1185 R3 i
+ 1188): wodor ok. 2,8e-10 Ha (U0 ok. 46x nad), Ps ok. 6,7e-8 Ha (U0 ok. 0,19).  1163: okno U0 [1e-8; 1e-6] Ha -- U0 przy dolnej krawedzi.
+ HF0, HF1  wodor 1S jako L = 1, m_s elektronu +1/2: linie C1P_F0 / C1P_F1 z 1126 (W 0,4), SRET 0 -> 1, XRET 1 -> 0, U0 jak wyzej.
+ HK0       kontrola: HF0 z XRET 1.
+ P0        Ps bez spinu: linia K z 1186 z N0 1, E0 0; XRET 0, U0 jak wyzej.
+ PF0, PF1  Ps ze spinem, MS jak C1P (F = 0: -0,5 / +0,5, p-Ps; F = 1: +0,5 / +0,5, o-Ps); XRET 0, U0 jak wyzej.
+ KF0, KF1  kontrole Ps ze spinem w przelacznikach bazowych (SRET 1, XRET 1, U0 2e-7).
+UJAWNIENIA: 1126 biegl w local1107 przy W 0,4 i U0 2,5e-5 (SRET 0); tu U0 ok. 2000x mniejsze -- HK0 sprawdza, czy blokada 1S trzyma przy
+ tak malym U0.  Ps 1S jako L = 1 w torze 1116 nigdy nie biegl (ani bez spinu, ani ze spinem; 1140: dla Ps brak przesuniecia
+ k = L + sigma) -- stad KF0 / KF1.  Oczekiwany spadek Ps: swobodny -n U*_mut = -6,7e-8 / j.a., ok. 0,92 tego (1189) -> ok. -6e-3 na
+ 1e5 (stad prog P -3e-3, nie -5e-3 jak w 1189).  Czas "do J = 0 przy stalym tempie" to skala, nie bieg do centrum.
+REGULY (ana1190.py = ana1189 z progiem P -3e-3):
+ H1190h: 8/8 END, bez STOP.
+ H1190k: KF0, KF1, HK0 trzymaja: J_end - Jref > -3e-3 i min > -3e-3.
+ H1190H (GLOWNA): HF0 i HF1 trzymaja (jak k).
+ H1190P (GLOWNA): P0, PF0, PF1: J_end - Jref < -3e-3.
+ H1190s: |dJ/dt(PF0) / dJ/dt(PF1) - 1| <= 0,05.
+ H1190g = H i P.
+KANALY: wodor F = 0 / F = 1, Ps p-Ps / o-Ps (i bez spinu) osobno.
+PRZEWIDYWANIE: wszystkie TAK (jak 1189).  s TAK -> stosunku czasow zycia o-Ps / p-Ps (pomiar 1135) ten mechanizm nie daje.
+DECYZJA (z gory): g TAK -> "wodor trwaly, Ps nie" przy SRET 1 + XRET 0 takze w stanie podstawowym; seria zamknieta.  H NIE przy HK0
+ NIE -> U0 za male dla blokady 1S; raport, bez wniosku o czlonie wzajemnym.  k NIE dla KF -> Ps 1S ze spinem nie trzyma w torze 1116.

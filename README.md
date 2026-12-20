@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Odległość kontaktu w anihilacji to dwuciałowy promień klasyczny (audyt 1175)
+
+W regule anihilacji para znika, gdy cząstki zbliżą się na sumę swoich promieni klasycznych. Sprawdziliśmy, że ta
+suma jest dokładnie odległością, przy której energia przyciągania elektrycznego pary równa się energii spoczynkowej
+masy zredukowanej μc². Wynika to z prostej tożsamości 1/μ = 1/m₁ + 1/m₂ i zachodzi dla dowolnych mas, gdy ładunki
+są równe. Para puszczona z dużej odległości ma przy tej odległości energię ruchu dokładnie μc². Dla elektronu
+i pozytonu to 5,64 fm. Obie postacie różnią się tylko dla par o różnych ładunkach, a takie nie anihilują, więc to
+nowy opis tej samej reguły, a nie nowe przewidywanie.
+
 #### Skąd prędkość światła w regule anihilacji pozytonium (audyt 1174)
 
 Czas życia pozytonium liczymy z reguły: elektron i pozyton znikają, gdy zbliżą się na sumę swoich promieni

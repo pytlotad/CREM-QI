@@ -17,3 +17,14 @@ WIEDZA PRZED PREREGIEM: w glowie: 1/mu = 1/m1 + 1/m2, wiec tozsamosc dla dowolny
  warunkiem pary.  ana1175.py napisany przed preregiem, nieuruchomiony.  Przewidywanie: i TAK, p "przeformulowanie".
 DECYZJA (z gory): "przeformulowanie" -> w Model.md (wiersz 1050) dopisac rownowazna postac kontaktu |V(d)| = mu c^2 (dwucialowy
  promien klasyczny) bez zmiany statusu; liczba 4 pi bez zmian.  "roznica" -> kandydat do pomiaru.
+
+UZUPELNIENIE 1 (2026-12-20 19:47:19)
+CZASY: prereg commit 777d2a0d; ana1175.py jedno uruchomienie, koniec 19:46:47.
+ODSTEPSTWA: przed commitem preregu sympy okazal sie niedostepny -- sprawdzenie symboliczne zastapione losowaniem mas w mpmath
+ (1000 par, 40 cyfr); opis METODY poprawiony przed commitem (oraz jeden znak spoza ASCII).
+WYNIKI: max |d_sum/d_V - 1| = 4,6e-41 przy Z1 = Z2 (dowolne masy 1e-3..1e4); przy Z1 != Z2 do 4,0.  Spadek z spoczynku: gamma 1,25,
+ energia kinetyczna pary przy kontakcie = mu c^2 dokladnie.  Pary: e+e- 5,635881 fm (mu c^2 0,255499 MeV), mu+mu- 0,027257 fm
+ (52,829 MeV), p pbar 0,003069 fm (469,136 MeV); obie postacie rowne do 2e-16 takze dla par bez anihilacji (Mu, H).
+WERDYKTY: H1175i TAK; H1175p "przeformulowanie, bez nowego przewidywania" (jak przewidziano).
+DECYZJA (wg preregu): w Model.md (wiersz 1050) rownowazna postac kontaktu: |V(d)| = mu c^2, czyli dwucialowy promien klasyczny;
+ rownowaznie: para spadajaca z spoczynku ma przy kontakcie energie kinetyczna mu c^2.  Status i liczba 4 pi bez zmian.

@@ -1,0 +1,25 @@
+PREREG 1176 2026-12-20 19:49:46 -- test przyczynowy reszty 2P1/2: para M1 = 50 bez XRET (XRET 0), F = 0 i F = 1
+
+POLECENIE AUTORA: "Zrobmy 3" (kandydat 3 po 1175).  Drzewo d9bc578f.
+TLO: 1168: 2P1/2 przy M1 50 ma reszte r'_N -0,4668 (std okien 0,0203) / -0,5670 (0,0246) MHz (F = 0 / F = 1), srednia -0,5169;
+ 1172: nie przesuniecie torusa (6 %); po odjeciu par kasujacych sie zostaja XRET i magnetyczna czesc LW.  914: XRET 0 zrywal J
+ (inne ustawienie: stany L = 1/2, bez prowadzenia 1116).
+UKLAD: linie 1168 XN_F0 / XN_F1 (local1159 WAUTO 1, M1 50, G1 g mionu, GAM 7,414820e-9, postac P, U0 2e-7, SRET 1, LL 1) z jedna
+ zmiana XRET=1 -> XRET=0 (runs/jobs1176.py).  2P3/2 nie liczone (reszta P ok. 0).
+ETAP A: proby do t 15 000 (runs/probe.sh): N0 = 2,0005446 (N0* z 1168) oraz 2,0006454 i 2,0004438 (jak 1168), F = 0 i F = 1;
+ probe1176.py: srednie J_orb - 2, max |x|.  Brama startu: |srednie J - 2| <= 1e-5 i max |x| <= 1e-4 i bez STOP, w obu kanalach
+ F przy tym samym N0; z kilku -- N0 o najmniejszym sredniej |J - 2| z F0 i F1.  Zaden -> etap B nie startuje, wynik: XRET 0 nie
+ trzyma startu 2P1/2 (jak 914), raport.
+ETAP B: runs/runB.sh N0: XN_F0, XN_F1 do 1e6 (xargs -P 2), ana1176.py (odczyt jak ana1168; okno 3e5-1e6, 7 okien).
+REGULY:
+ H1176a: brama startu (etap A).
+ H1176h: oba biegi bez STOP, |srednie x| <= 1e-4 w oknie 3e5-1e6.
+ H1176x (GLOWNA, klasyfikacja; srednia F): "XRET niesie reszte", jesli |r'_N(XRET 0)| <= 0,3 |r'_N(1168)|; "XRET bez wplywu",
+   jesli |roznica| <= 3 x blad roznicy (z std 7 okien obu biegow i obu F); inaczej "czesciowo".
+ Raport: czesc zalezna od F (r'_N F1 - F0) wobec 1168 (-0,1002); MHz i ueV.
+KANALY: F = 0 i F = 1 osobno; regula na sredniej F.
+WIEDZA PRZED PREREGIEM: 1168, 1172, 914.  Skrypty napisane przed preregiem; zadnego biegu z XRET 0 w torze 1116.
+PRZEWIDYWANIE (zgadywanie): a TAK przy jednym z N0 (start moze wymagac innego N0); x "czesciowo".
+DECYZJA (z gory): "XRET niesie reszte" -> reszta 2P1/2 to efekt czasowo-symetrycznych pol rzedu 1/c^3 przy odrzucie (do opisu w
+ bilansie; nastepny krok: analityka czlonu XRET na orbicie L 1); "bez wplywu" -> XRET wykluczony, zostaje B (LW magnetyczne);
+ "czesciowo" -> raport udzialu; a NIE -> raport, bez dalszych prob.

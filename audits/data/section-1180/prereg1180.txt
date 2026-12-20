@@ -1,0 +1,33 @@
+PREREG 1180 2026-12-20 20:26:17 -- odczyt galeziowy pola pamieci: czy zrodlo przejmuje poslizg Maslowa pi do 1e-3 takze na torusie z wezlem
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po ponownym przegladzie poslizgu pi).  Drzewo fd5d0664.
+TLO: 748: rownanie pola modelu daje J_r = n_r + 1/2 (4e-8).  744/1018: zrodlo czyta arg psi_mem(x_p) pelnego modu (fala stojaca);
+ bramka 1018 (|d| <= 1e-3 i rozrzut <= 1e-3 na torusach (0,1), (0,2), (1,1)) NIE; najlepiej kappa T 10, Gamma T 0,01: max|d|
+ 0,00397.  1178: pole lokalne nie niesie czesci ulamkowej -- tylko pole z dynamika.
+SPROSTOWANIE WCZESNIEJSZEJ ODPOWIEDZI (ujawnione przed preregiem, po przeczytaniu out/ana1018_G.txt): napisalem, ze torusy bez
+ wezla (n_r = 0) spelniaja bramke "z zapasem".  To nieprawda: (0,1) nie spelnia jej w zadnym punkcie siatki 1018 (kappa T 30,
+ Gamma T 0,01: d -0,00129; przy kappa T >= 100 d < 1e-3, ale rozrzut 0,002-0,004); (0,2) spelnia przy kappa T 100, Gamma T 0,01
+ (d -0,00008, rozrzut 0,00054).  Najlepszy punkt (kappa T 10) ogranicza wspolne d ~ 3,9 Gamma T/kappa T na wszystkich trzech
+ torusach (t11 tez -0,00388), nie wezel; wezel (t11) psuje sie dopiero przy kappa T >= 30 (zatrzask +0,36...0,40).  Teza o
+ wezle dotyczy wiec tylko tego, ze nie da sie podniesc kappa.
+HIPOTEZA: wezel radialny to interferencja galezi wchodzacej i wychodzacej; czastka jest na jednej galezi (znak p_r).  Odczyt
+ skladowej biegnacej z wlasnym p_r nie ma wezlow, a Maslow pojawia sie tylko w punktach zwrotnych (1121).
+ZMIANA KODU: lock1180.cpp = lock744 + przelacznik BRANCH (domyslnie 0 = lock744 bit w bit).  BRANCH 1: zrodlo czyta
+ psi_b = (psi - i v_r d_r psi / (v_r^2 + delta^2)) / 2, delta = |dV_eff/dr|^(1/3) (skala pedu Airy'ego punktu zwrotnego,
+ V_eff = -1/r + (L^2 + 2 beta)/(2 r^2), L czastki); WKB: psi_b -> A e^{iS} na galezi v_r; przy punkcie zwrotnym -> psi/2.
+ delta wybrana z zasady (skala Airy'ego), bez strojenia; jedyny wariant.
+BIEGI (22, offline, silnik bez zmian; torusy, kroki, okresy, tau, eps = 0 jak 1018): K: BRANCH 0, kappa T 30, Gamma T 0,01, t11
+ (= archiwum 1018 bajtowo); B: BRANCH 1, kappa T 10/30/100 x Gamma T 0,01/0,003 x 3 torusy (18); F: BRANCH 0, kappa T 30,
+ Gamma T 0,003 x 3 torusy (odniesienie przy nowym Gamma).  Rownolegle 3, nice 5, ulimit 2,5 GB na proces.
+ANALIZA: ana1180.py (d i rozrzut jak ana1018).
+REGULY:
+ H1180k: K bajt w bajt = 1018 G_k30_g0.01_t11.
+ H1180n: BRANCH 1, t11 przy kappa T 30 i 100 (obie Gamma): |d| <= 0,05 (brak zatrzasku wezla).
+ H1180g (GLOWNA): BRANCH 1 -- punkt (kappa T, Gamma T) z |d| <= 1e-3 i rozrzutem <= 1e-3 na wszystkich trzech torusach.
+KANALY: ruch wzgledny bez spinu -- wodor (bez spinu, F = 0, F = 1) i p-Ps / o-Ps jednakowo (dL = d/2pi, 1017).
+PRZEWIDYWANIE: k TAK; n TAK (60 %); g NIE (60 %) -- rozrzut (0,1) przy duzym kappa (1018: 0,002-0,004) moze zostac, bo nie
+ pochodzi z wezla.
+DECYZJA (z gory): g TAK -> przeniesienie poslizgu z pola falowego dziala na wszystkich torusach; w tabeli 1019 #6: "liczba
+ wyprowadzona w warstwie falowej (748), przeniesienie dynamiczne z odczytem galeziowym (1180)"; nastepny krok: przeniesienie do
+ prototypu (decyzja autora).  n TAK, g NIE -> wezel usuniety, ograniczenie gdzie indziej (raport, bez dalszego strojenia).
+ n NIE -> hipoteza galeziowa odrzucona; #6 zostaje z opisem "liczba z warstwy falowej (748), przeniesienie wpisane".

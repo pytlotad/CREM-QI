@@ -1,0 +1,24 @@
+PREREG 1184 2026-12-20 21:28:19 -- waga kontaktu na przejscie przez perycentrum (2 mu^2) z klasycznej dynamiki pary; bez biegow CREM
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po pytaniu o gestosc kontaktu na orbitach trzymajacych L).  Drzewo 1694cf17.
+TLO: 593 -- gestosc kontaktu silnika = Quigg-Rosner (mu/2pi)<dV/dr> na orbicie Langera; 1138 -- na orbitach L = |kappa| (1S: L = 1)
+ gestosc wraca tylko przy sredniej liczonej w L - m_s = l + 1/2 (tozsamosc z dzisiejszym silnikiem); 955/1179 -- prototyp liczy
+ kontakt skokiem fazy na kazde przejscie przez perycentrum z waga 2 mu^2 (wspolczynnik z wyniku Fermiego -- import wg 991),
+ niezaleznie od L.  Grep Model.md (czas przebywania, waga przejscia, Fermi-Segre): brak wczesniejszej proby.
+WIEDZA PRZED PREREGIEM (ujawniona; rachunek w glowie): na orbicie Keplera r^2 dtheta/dt = L/mu, wiec int dt/r^2 = 2 pi mu/L na okres
+ radialny i waga QR na przejscie = mu^2/L; 2 mu^2 prototypu = ta sama formula przy L = 1/2.  Spodziewam sie, ze "inna miara
+ kontaktu" z mojej odpowiedzi jest ta sama tozsamoscia co 1138.  Takze: klasyczna gestosc zespolu powloki rosnie jak r^-1/2
+ przy r -> 0 (brak skonczonej granicy).
+METODA: ana1184.py (mpmath, 30 cyfr): C1 QR na orbicie (kwadratura); C2 czas przebywania w kuli R = r* (alpha/2) i r_e (alpha^2)
+ na okres / objetosc kuli + promien, przy ktorym C2 = QM; C3 zespol mikrokanoniczny powloki n (promien r_c zgodnosci); C4 QR przy
+ L - m_s.  Orbity: (n, L) = (1, 1/2), (1, 1), (2, 1/2), (2, 1); uklady H (mu z m_p) i Ps (mu = 1/2).  Odniesienie: |psi_ns(0)|^2
+ = mu^3/(pi n^3) (wynik QM scisly; skutki obserwowalne porownane z pomiarami: Hellwig 1970, Ritter 1984, Al-Ramadhan-Gidley 1994,
+ Vallery i in. 2003).
+REGULY:
+ H1184i: waga prototypu 2 mu^2 = (mu/2pi) int dt/r^2 przy L = 1/2 (do 1e-20) w H i Ps, n = 1, 2.
+ H1184g (GLOWNA): kandydat orbitalny bez wspolczynnika z wyniku (C1, C2 r*, C2 r_e) daje gestosc / QM = 1 do 1e-3 na
+  wszystkich czterech orbitach w H i Ps.  C3 (zespol, r_c dobrane) i C4 (tozsamosc) poza bramka -- raport.
+KANALY: gestosc nie zalezy od spinu: H F = 0 / F = 1 i p-Ps / o-Ps te same; skutki (HFS, czasy zycia) podane kanalami.
+PRZEWIDYWANIE: i TAK; g NIE (C1: 1/2 na L = 1; C2: 0 dla R < r_p, a r*, r_e < r_p na wszystkich orbitach).
+DECYZJA (z gory): g NIE -> droga "waga przejscia" zamknieta: waga prototypu to QR przy L Langera (ta sama tozsamosc co 1138);
+ dopisek w wierszach 1138, #10 i tabeli 1019 (kontakt).  g TAK -> raport i kandydat na test w prototypie.

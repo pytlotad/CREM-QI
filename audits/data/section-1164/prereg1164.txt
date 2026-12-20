@@ -1,0 +1,34 @@
+PREREG 1164 2026-12-20 04:36:34 -- tor 1116 (linia 2P z pelnej dynamiki) dla muonium: W = a0/(2 mu) z WAUTO przy innej masie zredukowanej
+
+POLECENIE AUTORA: "Zrobmy 1" (kandydat 1 z 1163: tor 1116 dla mionu -- pierwszy test wyprowadzonego W przy innym mu).  Drzewo f1a27d79.
+PROGRAM: ../section-1159/local1159.cpp bez zmian, WAUTO 1 (W = 0,502418, DX = W/5 z mas pary).
+USTAWIENIE: linie 1157 (U0 2e-7 Ha psi i chi, H 0,0025, SRET 1, TEND 1e6, F = 0 i F = 1 jak w wodorze: znaki MS1, MS2), zmiany:
+ M1 = 206,768282702 (m_mu/m_e), G1 = 2,00233184123 (g antymionu, dodatni jak g protonu dla ladunku +);
+ GAM = 7,559e-9 * mu_Mu / mu_H = 7,526715e-9 (regula GAM = 1/(2 tau), tempo E1 ~ mu; czas tlumienia >> 1e6, wplyw pomijalny);
+ N (2P1/2): start nominalny J 2, L 1 (jak K w 1111) zamiast wodorowego startu poprawionego (J 2,0006454) -- poprawka byla zmierzona
+  dla wodoru; w 1111 N i K daly linie zgodne do 0,002 MHz (N +0,009 / +0,016, K +0,010 / +0,018); P (2P3/2): start J 2, L 2.
+ 4 biegi naraz (ok. 3,5 h), runs/all.sh, runs/jobs1164.py.
+WIEDZA PRZED PREREGIEM (ujawniona, policzona bez biegow):
+ model odczytu (ana1097/1112: Dirac z mu przy C = 137 przeskalowany do alfa, + a_e, + czlon jadra PR z M1, G1) dla muonium:
+  F = 0 10791,2677, F = 1 11053,1716, srednia F 10922,2196 MHz (wodor: 10927,4830 / 11010,6553 / 10969,0692).
+ silnik bez importu QED (1160): 2P3/2 - 2P1/2 = 10922,0986 MHz; z importem #25 (1161): 10922,0875.  Silnik - model = -0,121 MHz
+  (srednia F) -- w modelu odczytu brakuje czlonu odrzutu, ktory silnik ma (w wodorze ok. 9 x mniejszy).
+ pomiar: tylko pochodna 2P3/2 - 2P1/2 = 10918,2(7,4) MHz (Blumer i in., Mu-MASS, arXiv 2509.04674 (2025)), nie niezalezna od Lamba.
+ wodor (1157, W 0,5): reszta PN wobec modelu +0,0158 / +0,0224 MHz, std okien ok. 0,012.
+HIPOTEZY I REGULY (ana1164.py = odczyt ana1158/1163 z mu, M1, G1 mionu; okno 300 tys. - 1e6, sin^4; F = 0 i F = 1 osobno):
+ H1164h (trzymanie): bez STOP; |x| = |L - Lcm - L0| <= 1e-4 w oknie dla N i P, F = 0 i F = 1.
+ H1164s: std 7 okien 100 tys. linii PN <= 0,03 MHz, F = 0 i F = 1.
+ H1164m (GLOWNA, rozroznienie): srednia F linii z biegu (L_run) wobec modelu (10922,2196) i silnika (10922,0986):
+   "model"  jesli |L_run - model| <= 0,05 i |L_run - silnik| > 0,05;
+   "silnik" jesli |L_run - silnik| <= 0,05 i |L_run - model| > 0,05;
+   "zadne"  w pozostalych przypadkach.
+   Dodatkowo kanaly: |reszta PN (bieg - model)| per F raportowane.
+ Przewidywanie: h, s TAK; m niepewne -- w wodorze bieg lezal +0,02 nad modelem (silnik - model w wodorze ok. -0,013 przy skalowaniu
+  m/M), wiec dynamika nie pokazala tam czlonu odrzutu; spodziewam sie "model".
+ Raport: linie F = 0, F = 1, srednia F w MHz, cm, ueV; wobec pochodnej Mu-MASS 10918,2(7,4) (z, tylko raport).
+DECYZJA (z gory):
+ h, s TAK i m "model" lub "silnik" -> W = a0/(2 mu) trzyma orbity 2P i daje linie takze przy mu mionu: wyprowadzenie W w torze 1116
+   przestaje byc wodorowe (wpis 1116: "sprawdzone dla H i Mu"); "silnik" -- dodatkowo dynamika odtwarza czlon odrzutu, ktorego
+   odczyt nie ma (nowy wiersz bilansu); "model" -- czlon odrzutu poza torem 1116 (jak w wodorze), raport.
+ h NIE -> W z WAUTO nie trzyma orbit mionu: wyprowadzenie W zostaje wodorowe; raport.
+ s NIE lub m "zadne" przy h TAK -> raport, linia mionu bez wniosku o W.

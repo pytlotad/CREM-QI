@@ -1,0 +1,21 @@
+PREREG 1167 2026-12-20 11:07:32 -- rozklad przesuniecia linii 2P (tor 1116) na poziomy N i P: wodor (1157) wobec muonium (1164/1166); bez biegow
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 z 1166, czesc bez biegow).  Drzewo f7190423.
+DANE (archiwa, bez nowych biegow): wodor = runs/N_F0,N_F1,P_F0,P_F1 z ../section-1157/runs/runs1157.tar.xz (W 0,5, U0 2e-7,
+ local1107; to te same linie, z ktorych 1164 zrobil linie muonium); muonium = MN_F0,MN_F1 z ../section-1166/runs/runs1166.tar.xz
+ (start N0*) i MP_F0,MP_F1 z ../section-1164/runs/runs1164.tar.xz.  Rozpakowane do out/h i out/m, po analizie usuniete.
+ODCZYT (ana1167.py, odczyt 1112 jak ana1166, okno 300 tys. - 1e6, wagi sin^4): reszta poziomu
+ r_P = D_P - HA (ES(0,2) + mu/8) - pr_P,  r_N = D_N - HA (ES(1,1) + mu/8) - pr_N  (MHz), z mu, M1, G1 pary;
+ z definicji r_P - r_N = reszta linii L z ana1166 (bieg - model bez czlonu a_e, ktory jest wspolny dla modelu i biegu).
+ Srednia F: rbar_g = (r_g(F0) + r_g(F1)) / 2.  Nadwyzka mionu e_g = rbar_g(Mu) - rbar_g(H); Delta = e_P - e_N.
+REGULY:
+ H1167d: |(r_P - r_N) - L| <= 1e-6 MHz dla obu par i F; L wodoru = 1157 (+0.0158 / +0.0224) i muonium = 1166 (+0.1257 /
+   +0.1530) z dokladnoscia 1e-4 MHz (sprawdzenie odczytu).
+ H1167g (GLOWNA): gdzie siedzi nadwyzka: "P" jesli |e_P| >= 2 |e_N|; "N" jesli |e_N| >= 2 |e_P|; inaczej "oba".
+RAPORT (bez reguly, bo wyznaczony przez znane liczby): stosunek L mion / wodor (srednia F i roznica F1 - F0) wobec
+ (1 - mu) Mu / (1 - mu) H i wobec stosunku rozszczepienia F w modelu (pr) Mu / H; okna 100 tys. r_g dla kazdej pary i F.
+WIEDZA PRZED PREREGIEM: znane reszty linii (H +0.0158/+0.0224, Mu +0.1257/+0.1530), stosunek srednich ok. 7,3, roznic F ok. 4;
+ widzialem poziomy D mionu w oknach (ana1166), ale nie porownywalem ich z modelem poziomu; reszt poziomow wodoru nie widzialem.
+ Przewidywanie: brak (poziomy moga niesc duze wspolne stale, wtedy "oba").
+DECYZJA (z gory): "P" lub "N" -> nastepny krok: bieg tylko tego poziomu z fikcyjna masa jadra (np. M1 = 50) jako test
+ skalowania (osobny prereg); "oba" -> raport, rozklad nie rozdziela; tor mionu pozostaje zamkniety, przejscie do bilansu.

@@ -1,0 +1,5 @@
+Audyt 1172 -- reszta 2P1/2 w torze 1116 wobec przesuniecia L i bilansu sil (FEM 921) przy trzech masach; bez nowych biegow
+Prereg: prereg1172.txt (commit 9c9152c7; UZUPELNIENIE 1).
+Dane (rozpakowane do out/h, out/m, out/x i po analizie usuniete): section-1157/runs/runs1157.tar.xz (N_F*, P_F*),
+ section-1166/runs/runs1166.tar.xz (MN_F*), section-1164/runs/runs1164.tar.xz (MP_F*), section-1168/runs/runs1168.tar.xz (XN_F*, XP_F*).
+Analiza: python3 -B ana1172.py -> out/ana1172.txt (odczyt 1112 przez exec ana1112).

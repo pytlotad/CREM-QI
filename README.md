@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Reszta poziomu 2P₁/₂: ani przesunięcie orbity, ani jeden wskazany składnik (audyt 1172)
+
+Na eliptycznej orbicie 2P₁/₂ zostaje mała reszta poziomu, która rośnie, gdy jądro jest lżejsze: −0,02 MHz w wodorze,
+−0,14 MHz w mionium i −0,52 MHz przy jądrze 50 m_e. Sprawdziliśmy na zapisanych biegach dwie możliwości. Pierwsza:
+orbita trzyma się odrobinę obok zamierzonego momentu pędu. To daje tylko 6–13 % reszty. Druga: któraś siła na cykl
+(promieniowanie, pola opóźnione, pola prowadzące) zależy od masy tak samo jak reszta. Takich składników jest
+jedenaście, bo przy trzech masach wszystko, co zależy od masy, rośnie liniowo. Część z nich kasuje się parami.
+Zostają dwie podejrzane siły opóźnione, ale korelacja na trzech punktach nie rozstrzygnie. Potrzebny byłby bieg
+z wyłączonym składnikiem.
+
 #### Dlaczego poziom wodoru bez spinu skacze bardziej (audyt 1171)
 
 W audycie 1169 poziom wodoru bez spinu zmieniał się między oknami czasu o około 0,12 MHz, a ze spinem tylko o 0,003 MHz.

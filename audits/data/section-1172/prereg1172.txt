@@ -22,3 +22,23 @@ PRZEWIDYWANIE: k TAK; x NIE (5-20 %); s -- zgadywanie: kandydaci wsrod L (LL jad
 DECYZJA (z gory): x TAK -> reszta 2P1/2 to przesuniecie trzymanego torusa (odczyt do poprawy wyprowadzonym dE/dL x); x NIE i s z
  kandydatem -> nastepny audyt: mechanizm kandydata (jak jego moment/praca przenosi sie na poziom); x NIE i s brak -> reszta nie z sil
  niezachowawczych: szukac w dynamice zachowawczej (1/c^4 dwoch cial, spin-orbita z odrzutem).
+
+UZUPELNIENIE 1 (2026-12-20 19:34:18)
+CZASY: prereg commit 9c9152c7; ana1172.py jedno uruchomienie, koniec 19:33:48; bez odstepstw w kodzie (przed preregiem usunieta
+ jedna nieuzywana linia-zaslepka "BG = ... * 0", przed commitem).
+WYNIKI (out/ana1172.txt; okno 3e5-1e6):
+ Kontrola r' (MHz): H F0 P +0,0001 N -0,0157; F1 P -0,0014 N -0,0238; Mu F0 P -0,0030 N -0,1283; F1 P -0,0005 N -0,1532;
+  X F0 P +0,0039 N -0,4668; F1 P +0,0004 N -0,5670 (Mu odczyt 1167 do 4e-4).
+ Przesuniecie L (dE/dL|J: N ok. 2,19e4, P ok. 5,4e3 MHz na jednostke L): dE/dL x na N (srednia F) H -0,0025, Mu -0,0093, X -0,0319 MHz
+  = 12,7 / 6,6 / 6,2 % reszty (H F0 -0,0016, F1 -0,0034; Mu -0,0065 / -0,0121; X -0,0208 / -0,0430 MHz; X F1 -1,8e-4 ueV).
+ Bilans sil na N (srednia F): zwrot SRET kasuje LL dokladnie (W_S = -W_L, N_S = -N_L); moment psi i chi prawie sie kasuja
+  (X: N_p -9,69e-9, N_c +9,11e-9); skladniki zalezne od masy liniowo w (1 - mu) (nieliniowosc <= 1,7e-9): N_X, W_X, N_L/W_L
+  (= -S), N_p, W_p, I_B, I_p, I_o (o tylko druk); E i B bez progu.
+WERDYKTY: H1172k TAK; H1172x NIE (6-13 %, jak przewidziano); H1172s: 11 kandydatow (N_X, N_L, N_S, N_p, W_X, W_L, W_S, W_p, I_B,
+ I_p, I_o) -- regula nie dyskryminuje: na trzech masach wszystko, co zalezy od masy, jest liniowe w (1 - mu) i silniejsze na orbicie
+ eliptycznej.  Przewidywanie "L i X wsrod kandydatow" trafione, ale bez wartosci rozstrzygajacej.
+POST HOC: po odjeciu par, ktore sie kasuja (L z S; psi z chi), fizycznie niezachowawcze i zalezne od masy zostaja XRET (X) i
+ magnetyczna czesc LW (B, tylko impuls radialny); kolumna o (spin-orbita) jest tylko drukiem i nie dziala na ruch, choc jej impuls
+ radialny zalezy od F.  Korelacja na trzech punktach nie wskaze przyczyny -- potrzebny test przyczynowy (wylaczenie skladnika).
+DECYZJA (wg preregu: x NIE, s z kandydatami): nastepny krok -- mechanizm, ale lista jest za dluga dla analizy; zamiast niej
+ proponowany test przyczynowy: bieg XN przy M1 50 z XRET 0 (F = 0 i F = 1), porownanie r'_N z 1168.  Bez biegow w tym audycie.

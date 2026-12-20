@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Streszczenie i wnioski artykułu zgodne z bilansem (audyt 1182)
+
+Porównaliśmy streszczenie i wnioski artykułu z tabelami pomiarów i z nowym bilansem importów. Cztery liczby były
+nieaktualne: zgodność przesunięcia Lamba wodoru jest dziś 0,005 MHz, a nie 0,02 MHz; w strukturze n = 2 pozytonium
+brakowało linii p-Ps (5,5 MHz, 0,9 odchylenia standardowego); czas życia 2p wodoru wynosi 1,5957 ns, a nie 1,608 ns;
+pozytonium zgadza się do 1,5·10⁻⁴, a nie 10⁻⁴. Do streszczenia i wniosków dopisaliśmy zamknięty bilans importów.
+Poprawiliśmy też nasze własne zdanie z poprzedniego audytu: importy nie sprowadzają się do dwóch rzeczy, tylko
+rozkładają się na wszystkie cztery zasady. W punkcie z pomiarami wodoru zostały dwa nieaktualne miejsca (linia
+21 cm sprzed zmiany 1148 i zdanie o łącznym χ²); zajmiemy się nimi osobno.
+
 #### Bilans końcowy: co w modelu jest wyprowadzone, a co wpisane (audyt 1181)
 
 Zebraliśmy w jednym zestawieniu wszystko, co model bierze z zewnątrz, z powodem i z audytami, które sprawdziły drogę

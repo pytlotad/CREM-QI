@@ -20,11 +20,11 @@ kwantowa to cztery zasady w kolejności postulatów mechaniki kwantowej: **(I) w
 punkcie środkowym z jednym członem porządku), **(III) prawdopodobieństwa** (reguła Borna)
 i **(IV) punkt $r=0$** (gęstość kontaktu oraz liczby QED z literatury). Żaden parametr nie
 jest dopasowany do danych; wejściami są $\alpha$, masy, zmierzone momenty magnetyczne i
-czynniki $g$. Model daje czasy życia p-Ps i o-Ps do $1{,}5\cdot10^{-4}$ i $6\cdot10^{-5}$,
-rozszczepienie nadsubtelne 1s Ps do $6\cdot10^{-6}$ (Ishida), strukturę $n=2$ Ps do 2,6 MHz i 1S–2S Ps do 4,6 MHz (import przesunięcia Lamba Ps [720] z rzędem $m\alpha^6$ od [1014]), przesunięcie Lamba wodoru do 0,02 MHz i 1S–2S wodoru do 0,004 MHz (import [721] z rzędem $\alpha(Z\alpha)^6$ od [1013]),
+czynniki $g$. Bilans importów jest zamknięty: silnik ma siedem osobnych importów i żaden nie ma otwartej drogi klasycznej [1181]. Model daje czasy życia p-Ps i o-Ps do $1{,}5\cdot10^{-4}$ i $6\cdot10^{-5}$,
+rozszczepienie nadsubtelne 1s Ps do $6\cdot10^{-6}$ (Ishida), strukturę $n=2$ Ps do 2,6 MHz w o-Ps i 5,5 MHz ($0{,}9\sigma$) w p-Ps i 1S–2S Ps do 4,6 MHz (import przesunięcia Lamba Ps [720] z rzędem $m\alpha^6$ od [1014]), przesunięcie Lamba wodoru do 0,005 MHz i 1S–2S wodoru do 0,004 MHz (import [721] z rzędem $\alpha(Z\alpha)^6$ od [1013]),
 strukturę subtelną i nadsubtelną $2P$ wodoru oraz czynnik $g$ elektronu związanego
 w granicach niepewności pomiarów. Granice są nazwane: tempo E1 stanów $p$ (2p wodoru
-$+4{,}7\,\%$, $\sim19\sigma$; od [734] tempo E1 z fali EBK: $1{,}608$ ns, $+2{,}1\sigma$), przesunięcie Lamba tylko jako import liczb QED i skład stanów własnych
+$+4{,}7\,\%$, $\sim19\sigma$; od [734] tempo E1 z fali EBK, od [738] $1{,}5957$ ns, $-1{,}07\sigma$), przesunięcie Lamba tylko jako import liczb QED i skład stanów własnych
 w polu pośrednim, którego żadna z sześciu sprawdzonych dróg klasycznych nie odtwarza.
 
 ---
@@ -670,7 +670,7 @@ Po przeglądzie [1177] i audytach [1178–1180] żaden import nie ma otwartej dr
 | $\cos\theta=\tfrac12,-\tfrac12,-1$ | prototyp, 3 liczby | model wektorowy; rzuty dają tylko $J=2$ | tylko o-Ps $n=2$ | [964, 965] |
 | SPS, $\Delta l$, kształt stanu | prototyp, 2 reguły i funkcja | QM $l=0$, symetria stanu s, zasada II | wszystkie (SPS: stany S) | [955, 981–984, 990] |
 
-Razem: silnik ma 7 osobnych importów, a prototyp 9 liczb (11 przy wariancie prowadzenia [1133]), 3 reguły, jedną funkcję i jedną postać prowadzenia (warunkową) [1181]. Wszystko, co spina klasyczny ruch z widmem, sprowadza się do dwóch rzeczy: całkowitości z połówką Maslowa oraz kwantowania pola w punkcie kontaktu.
+Razem: silnik ma 7 osobnych importów, a prototyp 9 liczb (11 przy wariancie prowadzenia [1133]), 3 reguły, jedną funkcję i jedną postać prowadzenia (warunkową) [1181]. Importy rozkładają się na wszystkie cztery zasady: I — cel $2\pi n$, poślizg $\pi$, długość spinu i foton jako kwant $\hbar$; II — kształt stanu, $\Delta l$, $9/8$, $\pi/C^2$ i kąty modelu wektorowego; III — reguła Borna przy powstaniu i chwila fotonu; IV — gęstość kontaktu i liczby QED [1182].
 
 ---
 
@@ -698,10 +698,10 @@ hamiltonian Breita–Pauliego rzędu $1/c^2$.
 Czterech rzeczy nie daje: widma (I), elementów macierzowych przy skończonym $l$ (II),
 reguły Borna w obszarach chaotycznych (III) i QED w punkcie kontaktu (IV). Te braki są
 zmierzone, a nie założone. Przy czterech zasadach i wyłącznie zmierzonych stałych model
-odtwarza pomiary pozytonium do $10^{-4}$, strukturę $2P$ wodoru w granicach niepewności,
+odtwarza pomiary pozytonium do $1{,}5\cdot10^{-4}$ (czasy życia, struktura $n=2$; HFS 1s do $6\cdot10^{-6}$), strukturę $2P$ wodoru w granicach niepewności,
 a granice dziedziny są nazwane i mają oszacowaną skalę. Strukturę subtelną, bez spinu i ze spinem,
 łącznie z połową Thomasa, daje klasyczny hamiltonian przy jednej zaimportowanej fazie $S/\hbar$. Zostaje
-tylko kwantowy czynnik $\langle r^{-3}\rangle$ [628, 706].
+tylko kwantowy czynnik $\langle r^{-3}\rangle$ [628, 706]. W prototypie pola lokalnego także ten czynnik wychodzi warunkowo z orbit $L=|\kappa|$ [1125–1135], ale nie przechodzi do silnika, bo gęstość kontaktu takich orbit znika [1138]. Pełny bilans importów podaje punkt 5.4 [1181].
 
 ---
 

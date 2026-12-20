@@ -1,0 +1,25 @@
+PREREG 1187 2026-12-20 22:05:20 -- prog samoreakcji U*_sr dla Ps: czy blokada peka ponizej (Ps bez spinu, n 2 L 1, SRET 0)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1186).  Drzewo 3e76f817.
+CEL: 1186 pokazal po fakcie, ze <sin thps> U0 = 4,39 / 4,73 / 4,51e-8 Ha = U*_sr = U*/2 = 4,45264e-8 Ha (samoreakcja bez czlonu
+ wzajemnego, 1185 R3), a wszystkie biegi 1186 lezaly nad U*_sr.  Tu: zejscie pod U*_sr.
+UKLAD: jak 1186 bez zmian (local1159 WAUTO 1, linia B080 z jobs1186.py, zmienione tylko KAPPA = KAPR): S050, S080, S125 -- SRET 0,
+ U0 = 0,5 / 0,8 / 1,25 U*_sr = 2,226e-8 / 3,562e-8 / 5,566e-8 Ha.  TEND 2e5 (w 1186 1e5): swobodny zeslizg przy U*_sr ~ -n U*_sr
+ = -8,9e-8 na j.a. (polowa 1186), w wodorze 1117 B080 zeslizg ~ 0,76 swobodnego -> oczekiwane ok. -1,4e-2 na 2e5.  Bez kontroli K
+ (1186 K trzyma na tej samej linii).  xargs -P 3.  Dym TEND 2000 (tylko rc 0) przed biegami pelnymi.
+WIEDZA PRZED PREREGIEM: 1186 (wszystkie wyniki wyzej); 1117 wodor B080 -1,36e-2, A125 zlapana; ze U*_sr to wartosc z dopasowania po
+ fakcie w 1186 (zgodnosc 1-6 %), tu po raz pierwszy jako regula.
+ANALIZA: ana1187.py = odczyt 1186 (J = J_tot + Lcm p; Jref cykle 2-21; J_end ostatnie 10 %; moc i <sin> dla t > 1e4).
+REGULY:
+ H1187h: 3/3 END, bez STOP.
+ H1187b (GLOWNA): S080: J_end - Jref < -5e-3 (peka ponizej U*_sr).
+ H1187a (GLOWNA): S125: J_end - Jref > -3e-3 i min > -3e-3 (trzyma nad U*_sr).
+ H1187p: S050: J_end - Jref < -5e-3.
+ H1187w: S125: moc prowadzenia / promieniowania 0,85-1,15.
+ H1187d: S125: | |<sin thps>| - 0,8 | <= 0,1.
+ H1187g = b i a.
+KANALY: bez spinu p-Ps = o-Ps z konstrukcji; prog nie zalezy od spinu (1117: F = 0 / F = 1 do 1e-7).
+PRZEWIDYWANIE: wszystkie TAK.
+DECYZJA (z gory): g TAK -> prog prototypu dla Ps = U*_sr potwierdzony dynamicznie (Ps/H = 0,25 przez brak czlonu wzajemnego);
+ bramka progu zamknieta.  b NIE przy a TAK -> blokada trzyma ponizej U*_sr: bilans mocy prototypu nie jest progiem; raport.
+ a NIE -> U*_sr za niski; raport.

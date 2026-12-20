@@ -22,3 +22,19 @@ DECYZJA (z gory):
  h, s TAK i m "model" lub "silnik" -> W = a0/(2 mu) daje linie 2P takze przy mu mionu (wpis 1116: "sprawdzone dla H i Mu");
    "silnik" -- dynamika odtwarza czlon odrzutu nieobecny w odczycie (nowy wiersz bilansu); "model" -- czlon odrzutu poza torem 1116.
  s NIE lub m "zadne" -> raport, bez wniosku o W; a NIE -> raport procedury startu.
+
+UZUPELNIENIE 1 (2026-12-20 08:40:44)
+CZASY: prereg 1f4c24ad (2026-12-20 08:32:06); proby A1 08:31-08:35, A2 08:36-08:39, sieczne 08:39-08:43 (po ok. 3 min, 4 / 2 naraz).
+ODSTEPSTWA: brak.  Etap B nie uruchomiony -- zgodnie z regula (dwa razy NIE -> stop).
+WYNIKI (out/probes1165.txt; srednie po calej probie t 0 - 15 000):
+ kontrola H N0 2,0006454, E0 0,866118191869: J - 2 +3,82e-6, x -2,53e-6.
+ mu N0 2,0: J - 2 -2,372e-4, x +1,72e-4;  mu N0 2,0006454: +8,62e-6, x -6,89e-6.
+ mu N0* 2,0006227682 (interpolacja): F = 0 +4,48e-6 (x -4,23e-6), F = 1 +4,32e-6 (x -4,31e-6).
+ mu N0** 2,0005992039 (sieczne): F = 0 -8,94e-6 (x +5,86e-6), F = 1 -9,10e-6 (x +5,78e-6).
+WERDYKTY: H1165a NIE (N0*: 4,5e-6 > 1e-6 i x 4,2e-6 > 2e-6; N0**: 9e-6, 5,9e-6).  H1165c NIE (wodor 3,8e-6, x 2,5e-6).
+ H1165h, s, m -- nie liczone (brak etapu B).
+OCENA PO FAKCIE: progi 1e-6 / 2e-6 leza ponizej rozdzielczosci proby 15 000 j.a. -- wodorowy start, o ktorym wiadomo z 1111-1163,
+ ze daje stabilny poziom (std okien 0,005-0,012 MHz), sam ich nie spelnia; 1111 podawal |J - 2| <= 6e-7 inna miara (nie po calej
+ probie).  Zaleznosc J od N0 nie jest liniowa w skali 1e-5 (2,00060 -> -9e-6, 2,00062 -> +4,4e-6, 2,00065 -> +8,6e-6).
+ Odstep N0* od startu wodorowego: J - 2 mionu przy N0* (4,4e-6) jest tego samego rzedu co wodoru przy starcie z 1111 (3,8e-6).
+DECYZJA (wg preregu): stop, raport procedury startu; bez wniosku o W.  Archiwum prob: runs/probes1165.tar.xz.

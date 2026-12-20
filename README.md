@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Start mionu: próg ustawiony zbyt ostro (audyt 1165)
+
+Krótkimi biegami szukaliśmy startu stanu 2P₁/₂ mionu, przy którym średni moment pędu od razu leży w celu. Znaleźliśmy
+start równie dobry jak ten, którego używamy dla wodoru. Próg, który zapisaliśmy z góry, okazał się jednak ostrzejszy niż
+rozdzielczość tych krótkich biegów. Nie spełnia go nawet sprawdzony start wodoru. Zgodnie z regułą zatrzymaliśmy się
+przed długimi biegami. Ruszą po nowym zapisie reguły z progiem sprawdzonym na wodorze.
+
 #### Mion w torze pełnej dynamiki: orbity trzymają, start trzeba poprawić (audyt 1164)
 
 Policzyliśmy linię 2P z pełnej dynamiki dla mionu. Szerokość jądra program wziął z mas pary, bez żadnych zmian w kodzie.

@@ -1,0 +1,24 @@
+PREREG 1172 2026-12-20 19:33:24 -- reszta poziomu 2P1/2 (orbita L 1, e 0,866) w torze 1116 wobec przesuniecia L i bilansu sil przy trzech masach
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 3 po 1171).  Drzewo 88741780.  Bez nowych biegow.
+TLO: 1167/1168: po odjeciu czlonu Barkera-Glovera 2P3/2 zgadza sie z modelem (-0,0007 / -0,0017 / +0,0022 MHz), a 2P1/2 ma reszte
+ -0,020 / -0,141 / -0,517 MHz (wodor / mion / M1 50, srednia F), ~(1 - mu)^0,90; czesc zalezna od F -1,2e-4 rozszczepienia F.
+ 1129: przy n 3 tez odbiegaja orbity L 1 (3S, 3P1/2: -0,31...-0,38 MHz).  Bilansu sil (kolumny FEM 921) dla tych biegow nikt nie liczyl.
+DANE: 1157 (N_F0/F1, P_F0/F1; wodor), 1166 MN_F0/F1 + 1164 MP_F0/F1 (mion), 1168 XN/XP (M1 50); rozpakowanie do out/h, out/m,
+ out/x, po analizie usuniete.
+METODA: ana1172.py (odczyt 1112 jak 1167/1168; okno 3e5-1e6, sin^4): (1) r' = D - HA(ES + mu/8) - pr - BG na poziom i kanal F;
+ (2) x = L - Lcm - L0 i przesuniecie poziomu dE/dL|_J x (pochodna Sommerfelda przy stalym J; odczyt przyjmuje L nominalne);
+ (3) srednie per cykl pracy W, momentu N i impulsu radialnego I skladnikow E, B (LW), X (XRET), L (LL), S (zwrot SRET), p (psi),
+ c (chi), o (spin-orbita, tylko druk); dopasowanie Q = a + b (1 - mu) na trzech masach (srednia F), osobno N i P.
+REGULY:
+ H1172k (kontrola): r' P i N odtworzone do 1e-3 MHz wobec 1167 (po odjeciu BG z posthoc1167) i 1168, wszystkie biegi bez STOP.
+ H1172x: przesuniecie L tlumaczy reszte: |r'_N - dE/dL x| <= 0,2 |r'_N| przy wszystkich trzech masach (srednia F).
+ H1172s (GLOWNA, klasyfikacja): skladnik Q jest kandydatem, jesli na N |b (1 - mu_X)| >= 10 x std okien Q przy M1 50 (gorszy z F)
+   i na P |b_P (1 - mu_X)| <= 0,3 |b_N (1 - mu_X)| (zaleznosc od masy wlasciwa orbicie L 1).  Raport listy.
+KANALY: wodor/mion/X F = 0 i F = 1 osobno w (1)-(2); w (3) srednia F (raport per F w wydruku).
+WIEDZA PRZED PREREGIEM: reszty z 1167/1168; x z 1168 (X: F0 N -9,7e-7, F1 N -2,0e-6) i szacunek w glowie: dE/dL ok. 2-4e4 MHz na
+ jednostke L -> dE/dL x ok. 5-20 % reszty X.  Kolumn W/N/I nie ogladano.  ana1172.py napisany przed preregiem, nieuruchomiony.
+PRZEWIDYWANIE: k TAK; x NIE (5-20 %); s -- zgadywanie: kandydaci wsrod L (LL jadra ~1/M1) i X (XRET).
+DECYZJA (z gory): x TAK -> reszta 2P1/2 to przesuniecie trzymanego torusa (odczyt do poprawy wyprowadzonym dE/dL x); x NIE i s z
+ kandydatem -> nastepny audyt: mechanizm kandydata (jak jego moment/praca przenosi sie na poziom); x NIE i s brak -> reszta nie z sil
+ niezachowawczych: szukac w dynamice zachowawczej (1/c^4 dwoch cial, spin-orbita z odrzutem).

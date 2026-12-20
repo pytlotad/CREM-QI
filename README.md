@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czynnik 2/3 w rozszczepieniu nadsubtelnym jest klasyczny (audyt 1179)
+
+Rozszczepienie nadsubtelne wodoru (linia 21 cm) i pozytonium liczymy z oddziaływania kontaktowego, w którym stoi
+czynnik 2/3. Spis importów prototypu traktował go jako liczbę wpisaną z mechaniki kwantowej, a opis silnika jako
+klasyczny. Sprawdziliśmy to rachunkiem. Pole magnetyczne małej pętli z prądem, scałkowane po kuli, która ją otacza,
+daje dokładnie 2/3 momentu magnetycznego. Ten sam moment zbudowany z dwóch ładunków magnetycznych dałby −1/3.
+Pomiar rozstrzyga między tymi modelami: z 2/3 wodór daje 1420,49 MHz wobec zmierzonych 1420,41 MHz, a pozytonium
+204,39 GHz wobec 203,39 GHz. Wariant −1/3 odwraca w wodorze kolejność poziomów, a w pozytonium chybia o 86 %.
+Czynnik 2/3 przestaje więc być importem. Wpisane zostają tylko wartości iloczynu spinów (+¼ i −¾) oraz gęstość
+w punkcie zderzenia.
+
 #### Skąd połówka w momencie pędu prototypu (audyt 1178)
 
 W prototypie pola lokalnego moment pędu orbity ustawia się na wartościach połówkowych, bo w zegar pola radialnego

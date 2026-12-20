@@ -1,0 +1,35 @@
+PREREG 1170 2026-12-20 19:19:59 -- czy pola psi/chi moga zyc w przestrzeni fizycznej: przewidywania analityczne wariantow A, B, C (bez biegow)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1169).  Drzewo ab136661.
+TLO: w prototypie (local871 ... local1159) psi i chi sa na siatce w przestrzeni wektora wzglednego r = x2 - x1; zrodlo w r(t)
+ pisze slad z faza dzialania PARY (sum p_i.v_i, minus BMT obu spinow; chi: dzialanie radialne); sila prowadzenia dziala na
+ ruch wzgledny (+F na 2, -F na 1).  Pytanie autora (rozmowa po 1169): czy to oddzialywanie orbity 1 na orbite 2.  Odpowiedz w
+ rozmowie: nie -- jeden zapisujacy (ruch wzgledny).  Ten audyt sprawdza, czy wersja w przestrzeni fizycznej jest mozliwa.
+WARIANTY (pole w przestrzeni fizycznej srodka masy, kazda czastka pisze w swoim x_i):
+ K kontrola (stan obecny).  A: wlasna faza p_i.v_i, czyta ta sama czastka (kropla Coudera), cel 2 pi n_i.
+ B: faza pary, czyta ta sama czastka.  C: wlasna faza, czyta partner.
+METODA: pred1170.py (bez CREM, orbity Keplera rzedu alfa^0): kwadratura podzialu dzialania J_i/J i J_r,i/J_r dla H
+ (M1 1836.15267343) i Ps (M1 1) na orbitach wpisu 1116 (1S L 1, 2P1/2 L 1, 2P3/2 L 2) i wpisu 1133 (Langer: 1S L 1/2, 2S L 1/2,
+ 2P L 3/2); wnioski A dla poziomow; tozsamosc B = K numerycznie (losowy slad, 200 zapisow); geometria torow C (odleglosc toru
+ elektronu od toru partnera wzgledem W) i warunek fazy dla Ps na orbicie kolowej.
+POMIARY ODNIESIENIA: 1S-2S wodoru 2 466 061 413 187,035(10) kHz (Parthey i in., PRL 107, 203001 (2011)); silnik od niego
+ 4-5e-9 (ok. 12 MHz, tabela bilansu Model.md).  1S-2S Ps 1 233 607 216,4(3,2) MHz (Fee i in., PRL 70, 1397 (1993); wartosc z
+ pamieci, niezweryfikowana online -- regula A z niej nie korzysta, tylko z istnienia stanu n 1).
+REGULY:
+ H1170q (kontrola rachunku): |J_i/J - M_j/M| <= 1e-9, |J_r,i/J_r - M_j/M| <= 1e-9, |J - n| <= 1e-9 dla wszystkich stanow i obu
+   ukladow; B: max wzgledna odchylka sily B od K <= 1e-12.
+ H1170A (GLOWNA): wariant A wykluczony pomiarem, jesli jednoczesnie (i) H: |przesuniecie 1S-2S A - K| >= 100 x 12 MHz i
+   (ii) Ps: J = 1 niedozwolone (J = 2 n_i), a 1S-2S Ps zmierzono (stan n 1 istnieje).
+ H1170B: B = K przy W_i = (M_j/M) W, kappa_i = (M_j/M) kappa (q) -> B to przeparametryzowanie K z faza pary (nielokalna); raport.
+ H1170C: wariant C wykluczony dla Ps we wpisie 1116 (1S kolowe), jesli warunek zgodnosci fazy po wszystkich okrazeniach daje
+   tylko J parzyste.  Dla H i dla Ps na orbitach Langera (1133) regula nie rozstrzyga -- raport geometrii; ewentualnie biegi.
+KANALY: rzad alfa^0 bez spinu: wnioski jednakowe dla F = 0 i F = 1 (H) oraz p-Ps i o-Ps -- raportowane jawnie.
+WIEDZA PRZED PREREGIEM: przewidywania z rozmowy (A: H J przesuniete o 5,4e-4, Ps J = 2n; C: tory H rozdzielone, Ps kolowe tylko
+ J parzyste).  Przy pisaniu skryptu (przed preregiem, bez uruchamiania) zauwazono, ze teza "tory H rozdzielone, partner czyta
+ zero" jest falszywa dla orbit eliptycznych: elektron w perycentrum (r ok. 0,13 bohr przy L 1/2) wchodzi w slad protonu
+ (plama szerokosci W ok. 0,5 w srodku masy).  Dlatego regula C dla H nie wyklucza -- tylko raport.  pred1170.py napisany przed
+ preregiem, nieuruchomiony.  Przewidywanie: q TAK, A TAK (przesuniecie ok. 2,7e6 MHz), C TAK dla Ps 1116.
+DECYZJA (z gory): A TAK i q TAK -> w Model.md: lokalny wariant w przestrzeni fizycznej z wlasna faza wykluczony pomiarem
+ (masa zredukowana w H, istnienie Ps n 1); wierna postac w przestrzeni fizycznej (B) wymaga fazy pary i parametrow zaleznych od
+ masy partnera -> psi/chi sa obiektami przestrzeni konfiguracyjnej (albo nielokalnymi polami).  C: biegi tylko jesli autor
+ zechce (H i Ps Langera).  A NIE -> biegi wariantu A.

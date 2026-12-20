@@ -1,0 +1,30 @@
+=== H1180k: K (BRANCH 0) = archiwum 1018 G_k30_g0.01_t11 bajt w bajt ===
+H1180k: TAK
+=== siatka B (BRANCH 1): d [rad] (rozrzut); d > 0 -> poslizg mniejszy od pi; L przesuniete o -d/2pi (1017) ===
+  Gamma T 0.003:
+    kappa T   10: t01 -0.00109 (0.00045) N 5000 J_r 0.50000 L 1.00000 | t02 -0.00100 (0.00028) N 5000 J_r 0.50000 L 2.00000 | t11 -0.00104 (0.00169) N 5000 J_r 1.50001 L 1.00000
+    kappa T   30: t01 -0.00034 (0.00090) N 5000 J_r 0.50000 L 1.00000 | t02 -0.00028 (0.00052) N 5000 J_r 0.50000 L 2.00000 | t11 +0.40704 (0.00547) N 5000 J_r 1.50001 L 1.00000
+    kappa T  100: t01 -0.00010 (0.00160) N 5000 J_r 0.50000 L 1.00000 | t02 -0.00005 (0.00081) N 5000 J_r 0.50000 L 2.00000 | t11 +0.40718 (0.20264) N 5000 J_r 1.50001 L 1.00000
+  Gamma T 0.01:
+    kappa T   10: t01 -0.00362 (0.00043) N 1500 J_r 0.50000 L 1.00000 | t02 -0.00295 (0.00028) N 1500 J_r 0.50000 L 2.00000 | t11 -0.00314 (0.00167) N 1500 J_r 1.50001 L 1.00000
+    kappa T   30: t01 -0.00115 (0.00086) N 1500 J_r 0.50000 L 1.00000 | t02 -0.00060 (0.00052) N 1500 J_r 0.50000 L 2.00000 | t11 +0.40275 (0.00397) N 1500 J_r 1.50001 L 1.00000
+    kappa T  100: t01 -0.00036 (0.00173) N 1500 J_r 0.50000 L 1.00000 | t02 +0.00015 (0.00093) N 1500 J_r 0.50000 L 2.00000 | t11 +0.40447 (0.00336) N 1500 J_r 1.50001 L 1.00000
+=== F (BRANCH 0, kappa T 30, Gamma T 0.003): odniesienie przy nowym Gamma ===
+  t01 -0.00038 (0.00046)
+  t02 -0.00034 (0.00020)
+  t11 +0.40694 (0.00719)
+=== H1180n: t11 z BRANCH 1 przy kappa T 30 i 100 (Gamma T 0.01, 0.003): |d| <= 0.05 (brak zatrzasku 0.36-0.40 z 1018) ===
+H1180n: NIE
+=== H1180g (GLOWNA): punkt z |d| <= 1e-3 i rozrzutem <= 1e-3 na wszystkich trzech torusach (BRANCH 1) ===
+  max|d| 0.00109 max rozrzut 0.00169 -- kappa T 10 Gamma T 0.003
+  max|d| 0.00362 max rozrzut 0.00167 -- kappa T 10 Gamma T 0.01
+  max|d| 0.40275 max rozrzut 0.00397 -- kappa T 30 Gamma T 0.01
+  max|d| 0.40447 max rozrzut 0.00336 -- kappa T 100 Gamma T 0.01
+  max|d| 0.40704 max rozrzut 0.00547 -- kappa T 30 Gamma T 0.003
+  max|d| 0.40718 max rozrzut 0.20264 -- kappa T 100 Gamma T 0.003
+  spelniajace: brak
+H1180g: NIE
+=== przeniesienie na L (dL = d/2pi; jednakowe w kanalach H bez spinu, F = 0, F = 1, p-Ps, o-Ps -- ruch wzgledny bez spinu) ===
+  najlepszy punkt (10, 0.003) t01: dL -0.000174 hbar
+  najlepszy punkt (10, 0.003) t02: dL -0.000159 hbar
+  najlepszy punkt (10, 0.003) t11: dL -0.000165 hbar

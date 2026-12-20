@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy źródło może samo przejąć połówkę z fali (audyt 1180)
+
+Połówkę w działaniu radialnym daje równanie fali modelu. Pytanie brzmi, czy cząstka może ją przejąć z pola na tyle
+dokładnie, żeby blokada momentu pędu działała bez wpisu. Wcześniej to się nie udało. Na orbitach z węzłem fali
+źródło przy silnym sprzężeniu łapało się na złej fazie. Podejrzewaliśmy, że winna jest interferencja fali
+biegnącej do jądra i od jądra. Kazaliśmy więc źródłu czytać tylko tę część fali, która biegnie razem z nim. Nic
+to nie zmieniło: orbita z węzłem łapie się na tej samej złej fazie co poprzednio, a w najlepszym ustawieniu błąd
+wynosi około 0,001 radiana przy rozrzucie 0,0017, nieco powyżej progu. Dla wodoru i obu stanów pozytonium wynik
+jest ten sam. Liczba π pochodzi więc z modelu, ale jej przeniesienie do cząstki nadal wpisujemy.
+
 #### Czynnik 2/3 w rozszczepieniu nadsubtelnym jest klasyczny (audyt 1179)
 
 Rozszczepienie nadsubtelne wodoru (linia 21 cm) i pozytonium liczymy z oddziaływania kontaktowego, w którym stoi

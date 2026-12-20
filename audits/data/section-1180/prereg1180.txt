@@ -31,3 +31,21 @@ DECYZJA (z gory): g TAK -> przeniesienie poslizgu z pola falowego dziala na wszy
  wyprowadzona w warstwie falowej (748), przeniesienie dynamiczne z odczytem galeziowym (1180)"; nastepny krok: przeniesienie do
  prototypu (decyzja autora).  n TAK, g NIE -> wezel usuniety, ograniczenie gdzie indziej (raport, bez dalszego strojenia).
  n NIE -> hipoteza galeziowa odrzucona; #6 zostaje z opisem "liczba z warstwy falowej (748), przeniesienie wpisane".
+
+UZUPELNIENIE 1 (2026-12-20 20:59:31)
+CZASY: prereg, kod i skrypty wypchniete 2026-12-20 20:26:17 (a6888f2e); biegi po pushu, ALLDONE 20:59:02 (22/22, bez FAIL);
+ ana1180 -> out/ana1180.txt 20:59:05; wyjscia w runs/runs1180.tar.xz.
+ODSTEPSTWA: brak.
+WYNIKI (d [rad] (rozrzut)):
+ K: bajt w bajt = 1018 G_k30_g0.01_t11.
+ B, Gamma T 0,003: kappa T 10: t01 -0,00109 (0,00045), t02 -0,00100 (0,00028), t11 -0,00104 (0,00169);
+  kappa T 30: -0,00034 (0,00090), -0,00028 (0,00052), t11 +0,40704 (0,00547); kappa T 100: -0,00010 (0,00160), -0,00005
+  (0,00081), t11 +0,40718 (0,20264).
+ B, Gamma T 0,01: kappa T 10: -0,00362, -0,00295, -0,00314 (1018 z pelnym odczytem: -0,00397, -0,00339, -0,00388);
+  kappa T 30: -0,00115, -0,00060, t11 +0,40275; kappa T 100: -0,00036 (0,00173), +0,00015, t11 +0,40447.
+ F (pelny odczyt, kappa T 30, Gamma T 0,003): t01 -0,00038 (0,00046), t02 -0,00034 (0,00020), t11 +0,40694 (0,00719).
+WERDYKTY: H1180k TAK; H1180n NIE (t11 zatrzaskuje sie na +0,40 przy kappa T >= 30 tak samo jak przy pelnym odczycie);
+ H1180g NIE (najlepiej kappa T 10, Gamma T 0,003: max|d| 0,00109, rozrzut t11 0,00169).  Przewidywanie: n chybione, g trafione.
+DECYZJA (wg preregu, galaz "n NIE"): hipoteza galeziowa odrzucona -- zatrzask t11 nie pochodzi z interferencji galezi w
+ wezle (odczyt bez wezlow daje to samo +0,40); rozrzut t11 ~0,0017 przy kappa T 10 nie zalezy od Gamma ani od odczytu.
+ #6 w tabeli 1019: "liczba z warstwy falowej (748), przeniesienie do zrodla wpisane (1018, 1180)".  Bez dalszego strojenia.

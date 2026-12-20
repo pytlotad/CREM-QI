@@ -24,3 +24,28 @@ PRZEWIDYWANIE (zgadywanie): E i J duze i przeciwne (kompensacja w obu rodzajach 
  "dynamika poziomu", rozrzut okresowy.
 DECYZJA (z gory): "odczyt J" lub "poprawka srodka masy" -> nastepny audyt: poprawka odczytu (bez zmian w tym audycie); "dynamika
  poziomu" -> wlasnosc toru bez spinu (raport okresu), 1169 bez zmian (wynik H/X slaby, Ps TAK), bez scigania dalej.
+
+UZUPELNIENIE 1 (2026-12-20 19:29:53)
+CZASY: prereg (commit b9f096b4); pierwsze uruchomienie ana1171.py przerwane FileNotFoundError (zmienna D nadpisana przez exec
+ ana1112 -> sciezka do section-1097), przed jakimkolwiek wynikiem; drugie zakonczone 19:29:08; posthoc1171.py 19:29:28.
+ODSTEPSTWA: 1. sciezka danych zmieniona z D na DD (jedna linia; rachunek bez zmian).  2. Ostrzezenia numpy dla ZP: skladnik C
+ rowny 0 (std 0) -> korelacje z C i udzial widma C = nan; nie wplywa na reguly.
+WYNIKI (out/ana1171.txt; std okien 100 tys. w MHz):
+ P_F0 (spin, F = 0): D 0,0030; E 0,0392, J 0,0395, S 0, C 0,0000; korelacja okien E-J -0,997.
+ P_F1 (spin, F = 1): D 0,0045; E 0,0360, J 0,0380; E-J -0,994.
+ ZH (bez spinu):     D 0,1172; E 0,1339, J 0,2466; E-J -0,984.
+ ZX:                 D 0,0352; E 0,0711, J 0,0705; E-J -0,876.
+ ZP:                 D 0,0139; E 3,8147, J 3,8111; E-J -1,000.
+ Widma per cykl: E i J drgaja przeciwnie z okresem ok. 2,8e4 j.a. (Ps 3,9e4) i amplituda 14-19 MHz (Ps ok. 190 MHz) we
+ wszystkich biegach -- drganie blokady, kasowane w D.  D w ZH: szczyty 2,3e5 / 6,8e3 / 7,3e3 j.a., kazdy <= 8,5 % mocy.
+WERDYKTY: H1171k TAK (0,1172 / 0,0030 / 0,0045 odtworzone); H1171d: najwiekszy skladnik ZH = J -> klasa "odczyt J"; kompensacja
+ E/J w biegach ze spinem TAK (F = 0 i F = 1), w ZH NIE; H1171p: nieokresowe (szczyt 8,5 %).  Przewidywanie "dynamika poziomu,
+ okresowe" chybione.
+POST HOC (posthoc1171.txt, nie reguly): poprawka Lcm w J jest pomijalna (<= 2e-24; J bez niej daje te same std) -- rozrzut nie
+ pochodzi z poprawki odczytu, tylko z samego J_tot.  Nachylenie okien E wzgledem J (korelacja x std E / std J): spin F = 0 -0,99,
+ F = 1 -0,94; ZH -0,53; ZX -0,88; Ps -1,00.  Bez spinu w wodorze wolne zmiany J niosa tylko ok. polowe energii Bohra(J): albo
+ czesc dzialania J_tot nie jest orbitalna (np. niesiona przez pole), albo energia cyklu EJs nie nadaza za J.  Klasa z reguly
+ ("odczyt J") jest wiec nazwa dla "J zmienia sie bez energii", a nie potwierdzeniem bledu w odczycie.
+DECYZJA (wg preregu, klasa "odczyt J"): nastepny audyt -- poprawka odczytu, ale po post hoc zakres zawezony: nie Lcm; do zbadania
+ relacja EJs - J_tot przy wolnych zmianach w biegu bez spinu (dlaczego nachylenie -0,53).  1169 bez zmian (H/X slabe, Ps TAK).
+ Zgodnie z "bramka, potem dalej" -- tylko na zyczenie autora.

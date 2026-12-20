@@ -19,7 +19,7 @@ def head(path):
 res = {}
 for name, sub, fn, M1 in RUNS:
     MT = M1 + 1; mu = M1 / MT
-    path = os.path.join(D, 'out', sub, 'runs', fn + '.txt'); q, c = comps(path)
+    path = os.path.join(DD, 'out', sub, 'runs', fn + '.txt'); q, c = comps(path)
     P(f'== {name} (M1 {M1}, mu {mu:.12f}); naglowek: ' + ' | '.join(h[:160] for h in head(path)))
     wv = {k: np.array([av(q, k, *w) for w in W7]) for k in 'DEJSC'}
     sd = {k: float(np.std(wv[k], ddof=1)) for k in 'DEJSC'}

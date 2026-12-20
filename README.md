@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dlaczego poziom wodoru bez spinu skacze bardziej (audyt 1171)
+
+W audycie 1169 poziom wodoru bez spinu zmieniał się między oknami czasu o około 0,12 MHz, a ze spinem tylko o 0,003 MHz.
+Rozłożyliśmy odczyt poziomu na część energii i część działania J, korzystając z zapisanych biegów, bez liczenia nowych.
+W każdym biegu obie części drgają w przeciwną stronę z okresem około 28 000 jednostek czasu i amplitudą kilkunastu MHz.
+To drganie blokady, które odczyt kasuje. Ze spinem kasowanie jest prawie pełne. Bez spinu w wodorze wolne zmiany J
+niosą tylko połowę energii, jakiej wymaga wzór Bohra, więc reszta zostaje w odczycie. Poprawka środka masy nie ma tu
+znaczenia. Nie wiemy jeszcze, czy część działania jest wtedy niesiona poza orbitą, czy energia nie nadąża za J.
+Wynik pozytonium z audytu 1169 to nie zmienia.
+
 #### Gdzie żyją pola prowadzące: przestrzeń separacji, nie laboratorium (audyt 1170)
 
 Pola ψ i χ w prototypie zapisuje i czyta ruch względny pary, w przestrzeni wektora r = x₂ − x₁. Sprawdziliśmy bez

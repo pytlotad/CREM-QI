@@ -1,0 +1,5 @@
+Audyt 1171 -- rozrzut okien poziomu 2P3/2 wodoru bez spinu (1169) wobec biegow ze spinem (1157); bez nowych biegow
+Prereg: prereg1171.txt (commit b9f096b4; UZUPELNIENIE 1).
+Dane: section-1157/runs/runs1157.tar.xz (runs/P_F0.txt, P_F1.txt -> out/h) i section-1169/runs/runs1169.tar.xz (-> out/z);
+ po analizie katalogi out/h i out/z usuniete.
+Analiza: python3 -B ana1171.py -> out/ana1171.txt; python3 -B posthoc1171.py -> out/posthoc1171.txt (odczyt 1112 przez exec ana1112).

@@ -1,0 +1,19 @@
+PREREG 1175 2026-12-20 19:46:29 -- kontakt reguly anihilacji d = r1 + r2 wobec warunku |V(d)| = mu c^2; bez biegow, silnik bez zmian
+
+POLECENIE AUTORA: "Zrobmy 2" (kandydat 2 po 1174).  Drzewo 01abff5f.
+TLO: 1050: sigma v = pi (r1 + r2)^2 c, r_i = e^2/(m_i c^2), warunek pary (681); 1174: strumien c = jedyna predkosc bez hbar, zostaje
+ liczba 4 pi.  Pytanie: czy kontakt na sumie promieni to odleglosc, przy ktorej energia Coulomba pary rowna sie mu c^2, i czy ta
+ postac daje cos nowego (przewidywanie dla par o roznych masach).
+METODA: ana1175.py (mpmath, 1000 losowan mas): stosunek d_sum / d_V z ladunkami Z1, Z2 i masami m1, m2; energia kinetyczna przy kontakcie dla spadku
+ z spoczynku (m1 = m2); pary silnika z 1050 (e+e-, mu+mu-, p pbar, mu+e-, p e-).
+REGULY:
+ H1175i: r1 + r2 = e^2/(mu c^2) tozsamosciowo dla dowolnych mas przy Z1 = Z2.
+ H1175p (GLOWNA, klasyfikacja): jesli w zakresie reguly (pary anihilujace wg 681) obie postacie daja to samo d do 1e-12 ->
+   "przeformulowanie, bez nowego przewidywania"; jesli gdzies sie roznia -> przewidywanie do sprawdzenia pomiarem.
+ Raport: energia kinetyczna pary przy kontakcie po spadku z spoczynku.
+KANALY: p-Ps i o-Ps maja ten sam kontakt (regula niezalezna od spinu; spin wchodzi przez warunek kanalu 2 gamma / 3 gamma);
+ wodor F = 0 / F = 1 i mion nie anihiluja.
+WIEDZA PRZED PREREGIEM: w glowie: 1/mu = 1/m1 + 1/m2, wiec tozsamosc dla dowolnych mas; roznica tylko przy Z1 != Z2, czyli poza
+ warunkiem pary.  ana1175.py napisany przed preregiem, nieuruchomiony.  Przewidywanie: i TAK, p "przeformulowanie".
+DECYZJA (z gory): "przeformulowanie" -> w Model.md (wiersz 1050) dopisac rownowazna postac kontaktu |V(d)| = mu c^2 (dwucialowy
+ promien klasyczny) bez zmiany statusu; liczba 4 pi bez zmian.  "roznica" -> kandydat do pomiaru.

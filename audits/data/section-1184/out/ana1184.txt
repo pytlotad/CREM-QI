@@ -1,0 +1,58 @@
+== C1: Quigg-Rosner na orbicie: (mu/2pi) <dV/dr>, <dV/dr> = (1/T) int dt / r^2 (kwadratura po anomalii mimosrodowej) ==
+  H  n 1 L 0.5 : int dt/r^2 = 12.5595304803 (2 pi mu/L = 12.5595304803); waga na przejscie 1.99782331 = mu^2/L 1.99782331 (prototyp 2 mu^2 = 1.99782331); gestosc / QM = 1.0
+  H  n 1 L 1.0 : int dt/r^2 = 6.27976524014 (2 pi mu/L = 6.27976524014); waga na przejscie 0.9989116551 = mu^2/L 0.9989116551 (prototyp 2 mu^2 = 1.99782331); gestosc / QM = 0.5
+  H  n 2 L 0.5 : int dt/r^2 = 12.5595304803 (2 pi mu/L = 12.5595304803); waga na przejscie 1.99782331 = mu^2/L 1.99782331 (prototyp 2 mu^2 = 1.99782331); gestosc / QM = 1.0
+  H  n 2 L 1.0 : int dt/r^2 = 6.27976524014 (2 pi mu/L = 6.27976524014); waga na przejscie 0.9989116551 = mu^2/L 0.9989116551 (prototyp 2 mu^2 = 1.99782331); gestosc / QM = 0.5
+  Ps n 1 L 0.5 : int dt/r^2 = 6.28318530718 (2 pi mu/L = 6.28318530718); waga na przejscie 0.5 = mu^2/L 0.5 (prototyp 2 mu^2 = 0.5); gestosc / QM = 1.0
+  Ps n 1 L 1.0 : int dt/r^2 = 3.14159265359 (2 pi mu/L = 3.14159265359); waga na przejscie 0.25 = mu^2/L 0.25 (prototyp 2 mu^2 = 0.5); gestosc / QM = 0.5
+  Ps n 2 L 0.5 : int dt/r^2 = 6.28318530718 (2 pi mu/L = 6.28318530718); waga na przejscie 0.5 = mu^2/L 0.5 (prototyp 2 mu^2 = 0.5); gestosc / QM = 1.0
+  Ps n 2 L 1.0 : int dt/r^2 = 3.14159265359 (2 pi mu/L = 3.14159265359); waga na przejscie 0.25 = mu^2/L 0.25 (prototyp 2 mu^2 = 0.5); gestosc / QM = 0.5
+== C2: czas przebywania w kuli R na okres / objetosc kuli; R = r* = hbar/(2 m c) = alpha/2 i R = r_e = alpha^2 (wzgledem elektronu) ==
+  H  n 1 L 0.5  r_p 0.134048: R = r* 0.003649 -> gestosc / QM = 0.0
+  H  n 1 L 0.5  r_p 0.134048: R = r_e 5.325e-5 -> gestosc / QM = 0.0
+      promien R, przy ktorym C2 = QM: 0.311406 (w a_0/mu: 0.311237)
+  H  n 1 L 1.0  r_p 1.00054: R = r* 0.003649 -> gestosc / QM = 0.0
+  H  n 1 L 1.0  r_p 1.00054: R = r_e 5.325e-5 -> gestosc / QM = 0.0
+      orbita kolowa: kula R < r daje 0, R > r daje 1/V(R) -- brak punktu niezaleznego od R
+  H  n 2 L 0.5  r_p 0.127086: R = r* 0.003649 -> gestosc / QM = 0.0
+  H  n 2 L 0.5  r_p 0.127086: R = r_e 5.325e-5 -> gestosc / QM = 0.0
+      promien R, przy ktorym C2 = QM: nan (w a_0/mu: nan)
+  H  n 2 L 1.0  r_p 0.53619: R = r* 0.003649 -> gestosc / QM = 0.0
+  H  n 2 L 1.0  r_p 0.53619: R = r_e 5.325e-5 -> gestosc / QM = 0.0
+      promien R, przy ktorym C2 = QM: nan (w a_0/mu: nan)
+  Ps n 1 L 0.5  r_p 0.267949: R = r* 0.003649 -> gestosc / QM = 0.0
+  Ps n 1 L 0.5  r_p 0.267949: R = r_e 5.325e-5 -> gestosc / QM = 0.0
+      promien R, przy ktorym C2 = QM: 0.622473 (w a_0/mu: 0.311237)
+  Ps n 1 L 1.0  r_p 2.0: R = r* 0.003649 -> gestosc / QM = 0.0
+  Ps n 1 L 1.0  r_p 2.0: R = r_e 5.325e-5 -> gestosc / QM = 0.0
+      orbita kolowa: kula R < r daje 0, R > r daje 1/V(R) -- brak punktu niezaleznego od R
+  Ps n 2 L 0.5  r_p 0.254033: R = r* 0.003649 -> gestosc / QM = 0.0
+  Ps n 2 L 0.5  r_p 0.254033: R = r_e 5.325e-5 -> gestosc / QM = 0.0
+      promien R, przy ktorym C2 = QM: 0.592633 (w a_0/mu: 0.296317)
+  Ps n 2 L 1.0  r_p 1.0718: R = r* 0.003649 -> gestosc / QM = 0.0
+  Ps n 2 L 1.0  r_p 1.0718: R = r_e 5.325e-5 -> gestosc / QM = 0.0
+      promien R, przy ktorym C2 = QM: nan (w a_0/mu: nan)
+== C3: zespol mikrokanoniczny powloki n (wszystkie L): gestosc klasyczna rho(r) = mu^2 p(r) / (2 pi^2 n^5) wobec QM sredniej powloki mu^3/(pi n^5) ==
+  H  n 1: rho_cl = QM przy r_c = 0.049435955 = 0.049409046 a_0/mu (1/(2 pi^2) = 0.050660592); r* = 0.003649
+  H  n 2: rho_cl = QM przy r_c = 0.050369216 = 0.050341799 a_0/mu (1/(2 pi^2) = 0.050660592); r* = 0.003649
+  H  n 3: rho_cl = QM przy r_c = 0.050545922 = 0.050518409 a_0/mu (1/(2 pi^2) = 0.050660592); r* = 0.003649
+  Ps n 1: rho_cl = QM przy r_c = 0.098818092 = 0.049409046 a_0/mu (1/(2 pi^2) = 0.050660592); r* = 0.003649
+  Ps n 2: rho_cl = QM przy r_c = 0.1006836 = 0.050341799 a_0/mu (1/(2 pi^2) = 0.050660592); r* = 0.003649
+  Ps n 3: rho_cl = QM przy r_c = 0.10103682 = 0.050518409 a_0/mu (1/(2 pi^2) = 0.050660592); r* = 0.003649
+== C4: Quigg-Rosner przy L - m_s = l + 1/2 na orbicie L = |kappa| = 1 (m_s = +1/2) -- tozsamosc 1138 ==
+  H  n 1: L - m_s = 1/2 -> gestosc / QM = 1.0 (orbita niesiona L = 1, srednia przy L = 1/2)
+  H  n 2: L - m_s = 1/2 -> gestosc / QM = 1.0 (orbita niesiona L = 1, srednia przy L = 1/2)
+  Ps n 1: L - m_s = 1/2 -> gestosc / QM = 1.0 (orbita niesiona L = 1, srednia przy L = 1/2)
+  Ps n 2: L - m_s = 1/2 -> gestosc / QM = 1.0 (orbita niesiona L = 1, srednia przy L = 1/2)
+== bramka H1184g: kandydat bez wspolczynnika z wyniku daje gestosc 1s i 2s (H, Ps) do 1e-3 na L = 1/2 I na L = 1 ==
+  C1: NIE
+  C2r*: NIE
+  C2r_e: NIE
+  C3: zespol, nie orbita; r_c dobrane tak, by trafic w wynik (wspolczynnik z wyniku -- import wg 991): poza bramka
+  C4: wymaga sredniej przy L Langera, nie przy L niesionym -- tozsamosc 1138: poza bramka
+H1184i (identyfikacja wagi prototypu): waga 2 mu^2 = mu^2/L przy L = 1/2: TAK
+H1184g: NIE
+== skutki gestosci C1 na L = 1 (x 1/2) kanalami: H 1S F=1 - F=0, p-Ps i o-Ps (te same dla obu kanalow spinu) ==
+  H 1S: F=1 +1/4 E_F/2, F=0 -3/4 E_F/2 -> odstep ok. 710 MHz wobec 1420,405752 MHz (Hellwig 1970)
+  Ps 1S: kontakt i wirtualna anihilacja x 1/2 -> ok. 101,7 GHz (1138) wobec 203,38910(74) GHz (Ritter 1984); tau p-Ps ok. 250 ps wobec 125,14 ps
+  (Al-Ramadhan, Gidley 1994), tau o-Ps ok. 284 ns wobec 142,04 ns (Vallery i in. 2003); stosunek o/p bez zmian (epsilon_OP, #11)

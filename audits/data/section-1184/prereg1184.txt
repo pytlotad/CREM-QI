@@ -22,3 +22,16 @@ KANALY: gestosc nie zalezy od spinu: H F = 0 / F = 1 i p-Ps / o-Ps te same; skut
 PRZEWIDYWANIE: i TAK; g NIE (C1: 1/2 na L = 1; C2: 0 dla R < r_p, a r*, r_e < r_p na wszystkich orbitach).
 DECYZJA (z gory): g NIE -> droga "waga przejscia" zamknieta: waga prototypu to QR przy L Langera (ta sama tozsamosc co 1138);
  dopisek w wierszach 1138, #10 i tabeli 1019 (kontakt).  g TAK -> raport i kandydat na test w prototypie.
+
+UZUPELNIENIE 1 (2026-12-20 21:28:45)
+CZASY: prereg i ana1184.py 2026-12-20 21:28:19 (eae77953); ana1184 -> out/ana1184.txt 21:28:26.
+ODSTEPSTWA: (1) po preregu, przed biegiem nic; (2) w C2 szukanie promienia zgodnosci (raport, poza bramka) nie zbieglo sie dla
+ H n 2 L 1/2, H n 2 L 1, Ps n 2 L 1 (nan) -- nie poprawiane.  Poprawka obslugi orbity kolowej (e = 0) w ana1184.py byla przed
+ commitem preregu.
+WYNIKI: C1: int dt/r^2 = 2 pi mu/L do 30 cyfr na wszystkich orbitach; waga na przejscie = mu^2/L; gestosc / QM = 1 przy L = 1/2,
+ 0,5 przy L = 1 (H i Ps, n = 1, 2).  C2: r* i r_e < r_p na wszystkich orbitach -> 0; promien zgodnosci (gdzie znaleziony): H 1s
+ 0,3112 a_0/mu, Ps 1s 0,3112, Ps 2s 0,2963 -- zalezy od n.  C3: r_c = 0,04941 / 0,05034 / 0,05052 a_0/mu dla n = 1, 2, 3 (-> 1/(2 pi^2)
+ = 0,05066), H = Ps w a_0/mu; r_c dobrane z wyniku.  C4: 1 (tozsamosc).
+WERDYKTY: H1184i TAK (2 mu^2 = mu^2/L przy L = 1/2), H1184g NIE (C1 0,5 na L = 1; C2 0) -- zgodnie z przewidywaniem.
+DECYZJA (wg preregu): droga "waga przejscia" zamknieta: waga 2 mu^2 prototypu = QR przy L Langera (tozsamosc 1138).  Dopisek w
+ wierszach 1138, #10 i tabeli 1019 (kontakt).

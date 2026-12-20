@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dlaczego prototyp nie da gęstości kontaktu na orbitach Diraca (audyt 1184)
+
+Anihilacja pozytonium i linia 21 cm wodoru zależą od tego, jak często cząstki „są w jednym punkcie”. W silniku liczy
+się to klasyczną średnią przyciągania po orbicie. Rachunek pokazuje, że ta średnia zależy od orbity tylko przez moment
+pędu: jest odwrotnie proporcjonalna do L. Prototyp liczy to samo inaczej, porcją na każde przejście najbliżej
+partnera, i ta porcja wygląda na niezależną od orbity. Okazuje się jednak, że to dokładnie ta sama średnia, policzona
+przy połówkowym momencie pędu. Na orbitach, które w prototypie dają strukturę Diraca (L = 1 dla stanu 1S), wychodzi
+połowa: wodór dawałby 710 MHz zamiast 1420 MHz, a pozytonium żyłoby dwa razy dłużej, przy tym samym stosunku czasów
+p-Ps i o-Ps. Czas spędzony w małej kuli wokół partnera nie pomaga, bo orbity tam nie docierają. Prototyp nie ma więc
+orbity, która dawałaby naraz strukturę Diraca i poprawny kontakt.
+
 #### Tabele pomiarów w artykule odpowiadają obecnemu silnikowi (audyt 1183)
 
 Sprawdziliśmy każdy wiersz tabel zgodności z pomiarami wobec ostatniego pełnego zestawienia silnika. Dwa miejsca były

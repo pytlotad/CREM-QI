@@ -1,0 +1,28 @@
+PREREG 1168 2026-12-20 11:13:11 -- slepy test toru 1116 z fikcyjna masa jadra M1 = 50 m_e (G1 = g_mu): odrzut poziomu i reszta 2P1/2
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 z 1167).  Drzewo 254d3722.  Program ../section-1159/local1159.cpp, WAUTO 1.
+CEL: zamienic obserwacje po fakcie z 1167 w test na trzeciej masie: (1) dynamika daje czlon odrzutu poziomu Barkera-Glovera
+ BG = -mu^2 (f-1)^2 c^2 / (2 M_tot) (wodor -1.4884, muonium -13.0484 MHz; przy M1 = 50: P -51.5891, N -51.5905 MHz);
+ (2) reszta linii siedzi w 2P1/2 (wodor -0.0197, muonium -0.1408 MHz, srednia F; roznica F1-F0 -0.0081 / -0.0249).
+PARA X: M1 = 50 (fikcyjna), G1 = 2.00233184123 (jak muonium, wiec Mu -> X zmienia tylko mase), mu = 50/51, GAM 7.414820e-09
+ (regula 1164: GAM ~ mu).  Linie = linie muonium 1164 z podmienionymi M1 i GAM (runs/jobs1168.py); W, DX z WAUTO.
+ETAP A (proby do t 15 000, runs/probe.sh, probe1168.py): XP_F0, XP_F1 start nominalny (jak muonium); XN_F0, XN_F1 przy
+ N0 = 2.0006454 (start wodoru), 2.0005446 (ekstrapolacja liniowa w 1 - mu z H i Mu), 2.0004438 (krok dalej).
+ Warunek startu (jak 1166): |srednie J - 2| <= 1e-5 dla obu F.  XP musi go spelnic, inaczej STOP.  N0* = sprawdzona wartosc
+ spelniajaca warunek dla obu F z najmniejszym max_F |J - 2|; jesli zadna -- interpolacja liniowa sredniej F J - 2 i jedna para
+ prob potwierdzajacych przy N0* (musi spelnic), inaczej STOP.
+ETAP B (runs/runB.sh N0*): XP_F0, XP_F1, XN_F0, XN_F1 do 1e6, xargs -P 2.
+ANALIZA (ana1168.py; sprawdzona na biegach muonium z M1X = 206.768282702: odtwarza 1166/1167): reszta poziomu jak 1167 minus BG,
+ r'_g = D_g - HA (ES + mu/8) - pr_g - BG_g, okno 300 tys. - 1e6, wagi sin^4; okna 100 tys.
+REGULY:
+ H1168h: bez STOP, |x| <= 1e-4 (okno) dla 4 biegow.
+ H1168s: std 7 okien r'_g <= 0.03 MHz dla 4 biegow.
+ H1168p (GLOWNA 1, odrzut): |srednia F r'_P| <= 0.005 MHz i |r'_P(F)| <= 0.01 dla F0, F1.
+ H1168n (GLOWNA 2, 2P1/2, srednia F r'_N): "pot" jesli |r'_N + 0.500| <= 0.03 (potega (1-mu)^0.902 z H i Mu);
+   "lin" jesli -0.604 <= r'_N <= -0.531 (liniowo w 1-mu z H i Mu: -0.561; proporcjonalnie do 1-mu z Mu: -0.574); inaczej "zadne".
+ H1168f: roznica F1-F0 r'_N w [-0.129; -0.069] (Mu -0.0249 razy stosunek rozszczepienia F modelu X/Mu 3.984 = -0.0992, +-30 %).
+WIEDZA PRZED PREREGIEM: 1167 (H i Mu), w tym obserwacje po fakcie, ktore tu testuje; zadnego biegu z M1 = 50 nie bylo.
+ Przewidywanie: p TAK; n i f bez przewidywania (dwa punkty nie wybieraja prawa).
+DECYZJA (z gory): p TAK -> "dynamika odtwarza czlon odrzutu poziomu" wchodzi do Model.md jako wlasnosc wyprowadzona (slepo,
+ trzy masy); p NIE -> obserwacja 1167 odrzucona.  n "pot"/"lin" i f TAK -> reszta 2P1/2 ma prawo skalowania (kandydat do
+ wyprowadzenia); n "zadne" lub f NIE -> reszta 2P1/2 bez prawa, raport.  STOP w etapie A -> raport, bez etapu B.

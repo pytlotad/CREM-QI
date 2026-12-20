@@ -12735,10 +12735,10 @@ Przejrzeliśmy wszystkie importy silnika i prototypu, czyli liczby i reguły wpi
 z ruchu. W silniku działa siedem osobnych importów: zasada fotonu jako kwantu, wybór stanu przy powstaniu pary,
 gęstość kontaktu oraz cztery bloki liczb elektrodynamiki kwantowej. Opis modelu podawał cztery, bo trzech bloków
 dopisanych później nie doliczono; poprawiliśmy to. Dla większości importów droga klasyczna jest już sprawdzona
-i zamknięta. Otwarte zostają trzy: gęstość kontaktu dla orbit, na których moment pędu jest przesunięty o spin
-(tam prototyp daje strukturę Diraca bez wpisanych liczb, ale silnik traci kontakt w stanie podstawowym), poślizg
-fazy o π przy punktach zwrotnych orbity i to, czy czynnik 2/3 w kontakcie nadsubtelnym liczyć jako import, skoro
-wynika z klasycznego pola dipola.
+i zamknięta. Otwarte zostają dwie: poślizg fazy o π przy punktach zwrotnych orbity i to, czy czynnik 2/3 w kontakcie
+nadsubtelnym liczyć jako import, skoro wynika z klasycznego pola dipola. (Sprostowanie: trzecią drogę, gęstość
+kontaktu dla orbit z momentem pędu przesuniętym o spin, wskazaliśmy najpierw jako otwartą, ale audyt 1138 już ją
+zamknął.)
 
 #### Próba wyłączenia sił opóźnionych przy reszcie 2P₁/₂ (audyt 1176)
 

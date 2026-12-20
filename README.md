@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Prowadzenie fazą: potrzebne, ale jego siła nie ma znaczenia (audyt 1163)
+
+W torze, który liczy strukturę subtelną 2P wodoru z pełnej dynamiki, elektron jest słabo prowadzony przez fazę pola.
+Wcześniej pokazaliśmy, że linia nie zmienia się, gdy siłę prowadzenia zmienimy dziesięciokrotnie. Teraz zeszliśmy
+jeszcze dekadę niżej i do zera. Przy sile dziesięć razy mniejszej linia jest ta sama do 0,001 MHz. Bez prowadzenia
+orbity nadal trwają, ale odczytywane poziomy dryfują o dziesiąte części megaherca. Prowadzenie działa więc jak słaba
+kotwica poziomu: musi być, ale jego wartość w zakresie dwóch dekad nie wpływa na wynik.
+
 #### Mion: trzecia linia zgodna z pomiarem (audyt 1162)
 
 W 2025 roku zmierzono w mionie przejście 2S₁/₂–2P₃/₂ i dostano 9871,0 ± 7,0 MHz. Z liczb silnika wychodzi 9874,44 MHz,

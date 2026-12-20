@@ -24,3 +24,24 @@ DECYZJA (z gory):
  C TAK, Z NIE -> okno [1e-8; 1e-6] Ha; dolna granica miedzy 0 a 1e-8 (raport, jak pada Z).
  C NIE -> dolna granica miedzy 1e-8 a 1e-7; okno [1e-7; 1e-6] bez zmian.
  l NIE przy h TAK -> linia zalezy od U0 ponizej 1e-7: raport roznicy; okno konczy sie na 1e-7.
+
+UZUPELNIENIE 1 (2026-12-20 02:10:15)
+CZASY: prereg 65d735fc (2026-12-19 19:09:29); ana1163.py 7d66075a przed wynikami (sprawdzony na biegach 1158: liczby identyczne); biegi 19:09:41 -
+ 02:08:42 (8 x local1159 WAUTO 1 do 1e6, *.err puste, bez STOP; C ok. 3,5 h, Z ok. 7 h -- rownolegle walidacja 1161 autora).
+ODSTEPSTWA: brak wobec preregu.  Odczyt poziomow P i N w oknach (ponizej) policzony po werdyktach, tymi samymi funkcjami rd/av.
+WYNIKI (W 0,50027; okno 300 tys. - 1e6; sin^4; odczyt 1112; odniesienie 1157, U0 2e-7: +0,0158 / +0,0224):
+ C (U0 1e-8): F = 0 x P -1,8e-8 N -1,5e-7; reszta PN +0,0160 MHz (roznica +0,0002 = +9,8e-7 ueV); std okien 0,0051;
+   linia 10927,4990 MHz = 2,74347 cm = 45,19250 ueV.
+   F = 1 x P +2,7e-9 N -2,3e-7; reszta PN +0,0232 (roznica +0,0008 = +3,4e-6 ueV); std 0,0063; linia 11010,6786 MHz = 2,72274 cm = 45,53651 ueV.
+   srednia F 10969,0888 MHz = 2,73307 cm = 45,36451 ueV; +0,0438 MHz od 10 969,045(15).
+ Z (U0 0): F = 0 x P -4,0e-7 N -2,7e-7; reszta PN +0,0476 (roznica +0,0318 = +1,3e-4 ueV); std okien 0,1965;
+   linia 10927,5306 MHz = 2,74346 cm = 45,19264 ueV.
+   F = 1 x jak F = 0; reszta PN +0,0526 (roznica +0,0302 = +1,25e-4 ueV); std 0,1965; linia 11010,7079 MHz = 2,72274 cm = 45,53663 ueV.
+   srednia F 10969,1193 MHz = 2,73306 cm = 45,36463 ueV; +0,0743 MHz od 10 969,045(15).
+ Jak pada Z (F = 0, poziomy w oknach, MHz):  P -2745,749 -2745,725 -2745,204 -2745,542 -2745,626 -2745,664 -2745,713 (skok +0,52
+   w oknie 500-600 tys., potem powrot);  N -13647,730 ... -13647,630 (dryf liniowy ok. +0,017 MHz na 1e5).  Przy C: P i N stoja do
+   ok. 0,005 MHz.  Orbita (x) trzyma takze bez prowadzenia (|x| <= 4e-7) -- prowadzenie stabilizuje poziom (odczyt D), nie orbite.
+WERDYKTY: C: H1163h TAK, H1163l TAK, H1163s TAK.  Z: H1163h TAK, H1163l NIE (0,032 > 0,02), H1163s NIE (0,197 > 0,03).
+DECYZJA (wg preregu, galaz "C TAK, Z NIE"): okno U0 w torze 1116 = [1e-8; 1e-6] Ha (dwie dekady); dolna granica w (0; 1e-8].
+ Prowadzenie jest potrzebne do linii (bez niego poziomy dryfuja o 0,1-0,5 MHz), ale jego wartosc nie wchodzi do wyniku w
+ dwoch dekadach.  Bilans liczb bez zmian (10; 12 z 1133).  Archiwum: runs/runs1163.tar.xz.

@@ -1,0 +1,29 @@
+PREREG 1186 2026-12-20 21:38:56 -- dynamiczny test progu U* (1117) dla pozytonium: orbita 2P (n 2, L 1) bez spinu, SRET 0, U0 = 0,8 / 1,25 / 2,25 U*
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 2 po 1185).  Drzewo 35b8f639.
+ODSTEPSTWO OD REKOMENDACJI (ujawnione): rekomendacja mowila o Ps 1S.  Przy przygotowaniu: w wodorze 1S i 2S przy Z1 (SRET 0) NIE
+ trzymaja blokady (1124: H1124h NIE, H1124z NIE); jedynym stanem z dzialajaca blokada przy Z1 jest orbita 2P (n 2, L 1): 1117, 1119,
+ 1124 N.  Test Ps 1S nie mialby odniesienia w wodorze -- wybieram orbite 2P z 1117.  Ps bez spinu (jak 1169 ZP, jedyny sprawdzony
+ uklad Ps w torze 1116; tam orbita kolowa L 2), bo U* nie zalezy od spinu, a Ps ze spinem w torze 1116 nie byl uruchamiany.
+UKLAD: local1159 (WAUTO 1) bez zmian; linia ZP z 1169 (M1 1, MS1 = MS2 = 0, SPHI 0, AEPSI 0, GAM ~ mu, W i DX z WAUTO: W 1) z E0
+ 0,8660254038 (L 1 zamiast 2).  U*(Ps; 2, 1) = 8,90528e-8 Ha (1185, wzor z mu).  Biegi (runs/jobs1186.py): K -- kontrola jak 1169
+ (SRET 1, U0 2e-7); B080, A125, A225 -- SRET 0, U0 = KAPPA = KAPR = 0,8 / 1,25 / 2,25 U*.  TEND 1e5 (okres Ps 2P ~ 100 j.a.;
+ zeslizg Ps ~ polowa wodoru na j.a., wiec 1e5 to odpowiednik 5e4 z 1117).  xargs -P 4.
+WIEDZA PRZED PREREGIEM: 1117 (H 2P1/2: B080 -1,36e-2, A125 zlapana -5,2e-4, A225 -1,21e-4; moc 1,040; <sin> 0,453 / 0,444);
+ 1185 (U* ~ mu); orbita Ps n 2 L 1 bez spinu w torze 1116 nieuruchamiana -- K sprawdza, czy blokada w ogole istnieje.  Przed
+ biegami pelnymi: proba dymna TEND 2000 (czy program rusza, rc 0), bez odczytu J.
+ANALIZA: ana1186.py = odczyt ana1117 (J = J_tot + Lcm p; Jref cykle 2-21; J_end ostatnie 10 %).
+REGULY:
+ H1186h: 4/4 bez STOP, END.
+ H1186k: K (SRET 1): |J_end - Jref| <= 1e-3 i min > -3e-3 (blokada istnieje na tej orbicie Ps).
+ H1186b (GLOWNA): 0,8 U*: J_end - Jref < -5e-3 (blokada peka ponizej progu).
+ H1186a (GLOWNA): 2,25 U*: J_end - Jref > -3e-3 i min > -3e-3 (trzyma).
+ H1186c: 1,25 U*: J_end - Jref > -3e-3 (wodor w 1117: zlapana).
+ H1186w: 2,25 U*: moc prowadzenia / promieniowania w 0,85-1,15.
+ H1186d: 2,25 U*: | |<sin thps>| - U*/U0 | <= 0,1.
+ H1186g = b i a.
+KANALY: bez spinu p-Ps = o-Ps z konstrukcji (ten sam bieg); prog nie zalezy od spinu (1117 F = 0 / F = 1 do 1e-7).
+PRZEWIDYWANIE: h, k, b, a, w, d TAK; c TAK (jak wodor); g TAK.
+DECYZJA (z gory): g TAK -> prog U* ~ mu potwierdzony dynamicznie dla Ps (polowa progu wodoru); wiersz 1185 dostaje test.
+ k NIE -> blokada tej orbity Ps nie istnieje nawet ze zwrotem mocy; reszta bez wniosku.  b lub a NIE (przy k TAK) -> prog z
+ bilansu mocy nie opisuje Ps; raport.

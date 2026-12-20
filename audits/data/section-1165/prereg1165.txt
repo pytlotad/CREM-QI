@@ -1,0 +1,24 @@
+PREREG 1165 2026-12-20 08:32:06 -- muonium 2P1/2 w torze 1116 z poprawionym startem (dokonczenie 1164)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 z 1164).  Drzewo f9a24a0b.  Program ../section-1159/local1159.cpp bez zmian.
+STAN: 1164 -- orbity mionu trzymaja (W z WAUTO 0,502418), P (2P3/2, start J 2, L 2) stoi do 0,02 MHz, N (2P1/2, start nominalny J 2,
+ L 1) waha sie +-0,7 MHz jak wodorowy K z 1111 (blad projektu).  Srednie J_orb - 2 nominalnego N mionu: -1,18e-4 (t 0 - 2e4);
+ wodorowy N (1111, start N0 2,0006454, E0 0,866118191869): +2,3e-7.
+ETAP A (proby do t 15 000, F = 0, linie N z 1164 + dopisane N0, E0, TEND; runs/probe.sh, probe1165.py; miara: srednie J_orb - 2
+ i srednie x = L - Lcm - 1 po calej probie):
+ A1: mu N0 2,0 (nominalny);  mu N0 2,0006454 (wodorowa poprawka, E0 = sqrt(1 - 1/N0^2));  kontrola H N0 2,0006454, E0 0,866118191869
+   (ustawienie 1157 -- ma dac |J - 2| <= 1e-6 jak w 1111).
+ A2: N0* z interpolacji liniowej sredniego J - 2 miedzy dwiema probami mionu (zero); proba mu N0* dla F = 0 i F = 1.
+ REGULA STARTU H1165a: przy N0* |srednie J - 2| <= 1e-6 i |srednie x| <= 2e-6 dla F = 0 i F = 1.  Jesli NIE -- jeden krok siecznych
+   (N0** z dwoch ostatnich prob) i ta sama regula; jesli znow NIE -- stop, raport (bez etapu B).
+ Kontrola H1165c: proba wodoru spelnia te sama regule (procedura odtwarza 1111).
+ETAP B: MN_F0, MN_F1 do 1e6 ze startu N0* (4 h, 2 naraz); P z 1164 (runs1164.tar.xz) bez zmian.  ana1165.py = ana1164.py z N z 1165.
+ Reguly jak 1164 (bez zmian progow): H1165h (trzymanie, |x| <= 1e-4), H1165s (std 7 okien linii PN <= 0,03 MHz, F = 0 i F = 1),
+ H1165m (GLOWNA): srednia F linii z biegu wobec modelu odczytu 10922,2196 i silnika (1160) 10922,0986: "model" / "silnik" / "zadne"
+ przy progu 0,05 MHz jak w 1164.
+WIEDZA PRZED PREREGIEM: wyniki 1164 (P_F0, P_F1 poziomy w oknach; N nominalny); w wodorze z poprawionym startem bieg lezal +0,016 /
+ +0,023 MHz nad modelem (1163 C).  Przewidywanie: a, c TAK; h, s TAK; m "model" (dynamika nie pokazala w wodorze czlonu odrzutu).
+DECYZJA (z gory):
+ h, s TAK i m "model" lub "silnik" -> W = a0/(2 mu) daje linie 2P takze przy mu mionu (wpis 1116: "sprawdzone dla H i Mu");
+   "silnik" -- dynamika odtwarza czlon odrzutu nieobecny w odczycie (nowy wiersz bilansu); "model" -- czlon odrzutu poza torem 1116.
+ s NIE lub m "zadne" -> raport, bez wniosku o W; a NIE -> raport procedury startu.

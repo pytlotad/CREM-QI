@@ -1,0 +1,18 @@
+PREREG 1177 2026-12-20 20:07:27 -- przeglad otwartych importow silnika i prototypu po 1155-1176; bez biegow, kod bez zmian
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 2 po 1176).  Drzewo a938db86.
+CEL: mapa importow (review1177.txt): dla kazdego importu w dzialaniu (silnik: tabela "Pelna lista" #1-#26; prototyp: tabela
+ importow 1019 i wpisy warunkowe 1116 / 1133) -- co wpisuje, ostatni audyt, stan drogi klasycznej (wyczerpana z numerem audytu /
+ warunkowa w prototypie / nieotwarta), liczba wpisanych liczb, ktore pomiary dotyka; ranking drog otwartych; poprawa nieaktualnych
+ komorek Model.md.
+REGULY:
+ R1 (spojnosc): wypisac komorki Model.md o liscie importow sprzeczne z nowszym audytem; poprawic.  Przewidywanie: zdanie "Pelna
+   lista (stan audytu 618)" i "Osobnych importow w dzialaniu jest 4" nie licza #24 (720), #25 (721, 1161), #26 (1148).
+ R2 (pokrycie): kazdy numer #1-#26 i kazdy wiersz tabeli 1019 ma status i audyt (bez luk).
+ R3 (ranking): drogi "warunkowe" i "nieotwarte" uszeregowane wg (liczba usuwanych liczb lub regul) x (pomiary dotkniete) /
+   (koszt: bez biegow < krotkie biegi < dlugie biegi); trzy pierwsze to kandydaci.  Przewidywanie (zgadywanie): poslizg pi z
+   geometrii apocentrum (1121), gestosc kontaktu dla orbit L = |kappa| (blokada 1138), kat modelu wektorowego Ps n 2.
+ R4 (raport): drogi "wyczerpane" -- lista z audytem zamykajacym, bez kandydatow.
+KANALY: przy importach dotykajacych pomiarow -- wodor F = 0 / F = 1 i p-Ps / o-Ps osobno (ktore kanaly dany import zmienia).
+WIEDZA PRZED PREREGIEM: tabele Model.md (import silnika, 1019, bilans prototypu, zasady I-IV), audyty 1104-1176 z tej sesji.
+DECYZJA (z gory): poprawki R1 w tym audycie; kandydaci z R3 w odpowiedzi; zadnych zmian kodu.

@@ -1,0 +1,27 @@
+PREREG 1188 2026-12-20 22:48:11 -- czlon wzajemny promieniowania Ps bez zwrotu (XRET 0): czy prog prototypu wraca do U* pary (Ps bez spinu, n 2 L 1, SRET 0)
+
+POLECENIE AUTORA: "Zrobmy 2" (kandydat 2 po 1187: czlon wzajemny promieniowania Ps w prototypie bez zwrotu).  Drzewo bad5c24b.
+STAN: local1159 juz zawiera czlon wzajemny: w MODE 1 dzialaja wzajemne pola LW pary, a XRET 1 (895) dodaje przeciwny czlon 1/c^3
+ (pole wzajemne czasowo symetryczne, Wheeler-Feynman) -- linie 1169/1186/1187 maja XRET 1, wiec Ps traci tylko samoreakcje (U*_sr,
+ 1187).  Kandydat 2 = XRET 0; bez zmian w kodzie.  Decyzja autora o zwrotach (896, otwarta) dotyczy wariantu bazowego; tu tylko test.
+UKLAD: jak 1186 (local1159 WAUTO 1 bez zmian, linie B080 / A125 / A225 z jobs1186.py), jedna zmiana XRET 1 -> 0: X080, X125, X225 --
+ SRET 0, XRET 0, U0 = 0,8 / 1,25 / 2,25 U*, U* = 8,90528e-8 Ha (dipol pary, 1185 R1).  TEND 1e5, xargs -P 3, dym TEND 2000 (tylko rc 0).
+WIEDZA PRZED PREREGIEM: 1186 (XRET 1: wszystkie trzy trzymaja; <sin> U0 = U*_sr) i 1187 (XRET 1: peka pod U*_sr, trzyma nad).
+ Archiwum 1186 B080 (FEM): na obieg WX = +5,54e-7 = -WL -- zwrot XRET oddaje w Ps dokladnie moc samoreakcji.  895: zmierzone
+ rozpraszanie wzajemne LW o 2-10 % slabsze od wzoru 1/c^3 -> oczekiwany prog 0,95-0,98 U*, moc prowadzenia / LL ok. 1,9-2,0.
+ 1077: XRET 0 zmienia poziom czystej dynamiki zaleznie od orbity (nie dotyczy progu).  894 (stara blokada S3): elipsy Ps bez XRET
+ dryfowaly do 7e-6 -- czy blokada WAUTO istnieje przy XRET 0, sprawdza X225 (bez osobnej kontroli).
+ANALIZA: ana1188.py = odczyt 1186/1187; Wp / (-Wrr) to moc prowadzenia wzgledem samej samoreakcji LL (Wrr nie zawiera czlonu wzajemnego).
+REGULY:
+ H1188h: 3/3 END, bez STOP.
+ H1188b (GLOWNA): X080: J_end - Jref < -5e-3 (peka przy 0,8 U*; w 1186 przy XRET 1 trzymalo).
+ H1188a (GLOWNA): X125: J_end - Jref > -3e-3 i min > -3e-3 (trzyma nad U*).
+ H1188z: X225: jak a (blokada istnieje przy XRET 0).
+ H1188w: X225: Wp / (-Wrr) w 1,7-2,3 (prowadzenie placi samoreakcje i czlon wzajemny).
+ H1188d: X225: | |<sin thps>| - U*/U0 | <= 0,1 (U*/U0 = 0,444; w 1186 0,225).
+ H1188g = b i a.
+KANALY: bez spinu p-Ps = o-Ps z konstrukcji; prog nie zalezy od spinu (1117: F = 0 / F = 1 do 1e-7).
+PRZEWIDYWANIE: wszystkie TAK.
+DECYZJA (z gory): g TAK -> z czlonem wzajemnym bez zwrotu prog prototypu dla Ps = U* pary (Ps/H = 0,5 jak fizycznie); roznica
+ 0,25 / 0,5 to wybor zwrotu XRET, nie brak w prototypie -- wiersze 1186/1187 dostaja to wyjasnienie.  b NIE -> czlon wzajemny nie
+ dodaje sie do bilansu prowadzenia; raport.  z NIE -> blokada WAUTO nie istnieje przy XRET 0; reszta bez wniosku.

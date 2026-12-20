@@ -1,0 +1,4 @@
+Audit 1188 -- czlon wzajemny promieniowania Ps bez zwrotu (XRET 0), Ps bez spinu n 2 L 1, local1159 WAUTO 1, SRET 0, U0 = 0,8 / 1,25 / 2,25 U*.
+prereg1188.txt       prereg
+runs/jobs1188.py     linie zadan (linie B080 / A125 / A225 z jobs1186.py, XRET 1 -> 0); runs/all.sh kompiluje ../section-1159/local1159.cpp, xargs -P 3
+ana1188.py           odczyt jak ana1187; RUNS=<dir> python3 -B ana1188.py

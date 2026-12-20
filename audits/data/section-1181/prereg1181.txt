@@ -1,0 +1,18 @@
+PREREG 1181 2026-12-20 21:07:57 -- bilans koncowy importow silnika i prototypu po 1177-1180; bez biegow, kod bez zmian
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1180).  Drzewo 3cb53a73.
+CEL: jedno zestawienie: co wyprowadzone, co wpisane i dlaczego, kanalami (wodor F = 0 / F = 1, p-Ps / o-Ps), do Artykul.md.
+ZRODLA: Model.md -- tabela zasad I-IV, lista importow silnika #1-#26, bilans prototypu (991/1019), tabela importow 1019;
+ audyty 1177 (mapa), 1178, 1179, 1180; Artykul.md par. 3 i 5.3.
+WIEDZA PRZED PREREGIEM (ujawniona): (a) w 1179 nie poprawilem zdania "Razem 10 liczb" pod tabela 1019 (Model.md) -- po 1179
+ kontakt = 2 liczby, wiec razem 9 (11 przy wpisie 1133); (b) Artykul 5.3 mowi "dziesiec liczb (... 2/3 ...)" i "Polowka
+ L = l + 1/2 pozostaje importem" bez 1178/1180; (c) Artykul nie ma zestawienia importow silnika i prototypu w jednym miejscu.
+REGULY:
+ Q1 (kompletnosc): kazdy import silnika w dzialaniu (#1, #5, #10, #11, #24, #25, #26) i kazdy wiersz tabeli 1019 (13) ma w
+  zestawieniu: status, powod, dla ktorego nie jest wyprowadzony, audyty zamykajace i kanaly, ktorych dotyczy.  TAK = 20/20.
+ Q2 (spojnosc): lista komorek Model.md / Artykul.md / README.md sprzecznych z 1177-1180 (poza zdaniami opisujacymi wynik
+  danego audytu w jego czasie); kazda poprawiona albo oznaczona.  Przewidywanie: (a), (b) i co najwyzej 2 inne.
+ Q3 (liczby): silnik 7 importow w dzialaniu; prototyp 9 liczb (11 przy 1133), 3 reguly, 1 funkcja, 1 postac; zadnej otwartej
+  drogi klasycznej (1177 R3 po 1178-1180).  TAK, jesli zestawienie potwierdza wszystkie trzy.
+DECYZJA (z gory): Q1-Q3 TAK -> Artykul.md nowy punkt 5.4 "Bilans koncowy importow" (tabela), poprawki komorek z Q2, akapit i
+ wiersz w Model.md, sekcja README.  Ktorakolwiek NIE -> raport z lista brakow, poprawki tylko tam, gdzie jednoznaczne.

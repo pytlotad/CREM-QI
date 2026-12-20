@@ -1,0 +1,51 @@
+REVIEW 1177 -- otwarte importy silnika i prototypu po 1155-1176
+
+R1 SPOJNOSC (komorki Model.md sprzeczne z nowszym audytem):
+ 1. "Pelna lista (stan audytu 618)" i "Osobnych importow w dzialaniu jest 4 (#1, 5, 10, 11; ...)" -- nie licza #24 (Lamb Ps, 720),
+    #25 (Lamb H, 721; mion od 1161), #26 (teoria HFS S wodoru, 1148).  W dzialaniu jest 7 osobnych importow (#24-#26 to bloki
+    QED jak #11).  Poprawione.
+ 2. Wiersz zasady IV (tabela zasad): tekst wymienia #24 i #25, kolumna "#10, #11"; #26 brak w tekscie i kolumnie.  Poprawione.
+ 3. (niespojnosc klasyfikacji, nie nowszy audyt -- do decyzji autora, bez zmiany): tabela importow prototypu 1019 liczy 2/3
+    kontaktu nadsubtelnego jako import "Fermi, QM", a wiersz zasady IV silnika nazywa kontakt Fermiego klasycznym czlonem delta
+    pola dipola punktowego.  2/3 jest klasyczne; importem sa tylko +1/4 i -3/4 (<S1.S2>, dlugosc spinu).
+
+R2 POKRYCIE (silnik; status; droga klasyczna):
+ #1 foton = kwant hbar modu, chwila bez pamieci        zasada I/III   wyczerpana: 787 (chwila z fazy), 1150-1153 (zanik od t 0 -- ansatz Baruta-Dowlinga)
+ #2 czesc #1 (592); #3 z #2 i siatki (408); #4 z #2 i reguly B (582)                  -- nie osobne
+ #5 wybor przy powstaniu (+#6, #7, #15, #23 od 580)      zasada III     wyczerpana: 602 (chaos 2P Ps w polu), 1054 (prototyp: Born import)
+ #8 bez dzialania (581); #9 przypadek l = 0 reguly B (525)                              -- nie osobne
+ #10 gestosc Quigga-Rosnera                              QM (twierdzenie) warunkowa: orbity L = |kappa| (1125-1135) daja Dirac bez 9/8 i bez skoku Darwina, ale 1138: gestosc QR = 0 dla L >= hbar (1S z L 1 traci kontakt)
+ #11 liczby QED anihilacji i HFS                          QED            rzad wiodacy przeformulowany (1050, 1174, 1175: wierzcholek bez hbar + jedna liczba 4 pi); reszta wyczerpana (1144 jak a_e)
+ #12, #13, #16 czesci #11 (587); #16: 1/(2 alpha) zawiera dlugosc Comptona -- bez drogi klasycznej
+ #14 ZPF (opcja, odrzucona 387, 465)
+ #17 zastapiony #21 (517); #18 klasyczny Breit-Pauli regulami Q i B (590); #21, #22 czesci #18 (532); #19, #20 puste
+ #24 Lamb Ps, #25 Lamb H/mion, #26 teoria HFS S H        QED            wyczerpana: 1144 (a_e), 1146 (Breit z orbity: R2 NIE), 1149 (dwie fazy spinu: NIE)
+R2 POKRYCIE (prototyp, tabela 1019 i wpisy):
+ cel blokady J (2 pi n)        zasada I        wyczerpana (871-872 zegar lagranzjanu 2k/3)
+ cel blokady L (poslizg pi)    1 liczba        nieotwarta po 1018 (pole pamieci 0,004 rad); nowa geometria: moment chi ze strefy apocentrum (1121)
+ <1/r^3> 9/8                    1 liczba        warunkowa: SPHI + spojnosc chi -> L = |kappa| (1065, 1087, 1125, 1135)
+ Darwin S (skok -pi/C^2)        1 liczba        warunkowa: S jako orbita L = |kappa| = 1 (1126-1129, 1135)
+ kontakt nadsubtelny            3 liczby        2/3 klasyczne (R1.3); +1/4, -3/4 -- dlugosc spinu (zasada, #5/#7)
+ SPS                            regula          warunkowa razem z S jako L = 1 (bez osobnej drogi)
+ wirtualna anihilacja (2)       1 liczba        QED, jak #16 -- wyczerpana
+ kat modelu wektorowego         3 liczby        nieotwarta (964: rzuty tylko J = 2); dotyczy o-Ps n 2 (nu0, nu1, nu2)
+ regula Delta l                 regula          nieotwarta (981-984: bez niej 2s/2p 2,41)
+ ksztalt stanu (mod)            funkcja         zasada II -- wyczerpana (990)
+ wpis 1116                      0 liczb         zamkniety (1173)
+ wpis 1133                      2 liczby        warunkowy; zapas 2 konwencja (1124, 1133, 1136: lamie zasade I)
+ Kazdy numer i wiersz ma status i audyt: R2 bez luk.
+
+R3 RANKING DROG OTWARTYCH (usuwane liczby/reguly x pomiary / koszt):
+ 1. Gestosc kontaktu dla orbit L = |kappa| (#10 + 9/8 + Darwin S + SPS): usuwa 2 liczby i 1 regule prototypu i otwiera przejscie
+    silnika na warunki Keppelera (blokada 1138); dotyka HFS 1S/2S wodoru (F = 0 i F = 1), anihilacji p-Ps i o-Ps, 1S-2S; koszt:
+    rachunek offline (orbita L = 1, e 0) -- bez biegow.
+ 2. Poslizg pi z geometrii apocentrum (1121): 1 liczba, wszystkie blokady L/J_r prototypu; koszt: analiza archiwow 1120-1122 +
+    ewentualnie krotkie biegi.
+ 3. Klasyfikacja 2/3 kontaktu (R1.3): 1 liczba mniej w tabeli 1019; koszt: zapis (decyzja autora).
+ Dalej: kat modelu wektorowego (3 liczby, tylko o-Ps n 2, dlugie biegi 3D; L6 zamkniety bramka), regula Delta l (bez drogi).
+ Przewidywanie (poslizg pi, gestosc kontaktu, kat) -- 2 z 3 w pierwszej trojce.
+
+R4 WYCZERPANE: #1 (1150-1153), #5 (602, 1054), #11 poza rzedem wiodacym (1144, 1174), #24-#26 (1144, 1146, 1149), #16 i wirtualna
+ anihilacja prototypu (dlugosc Comptona), cel 2 pi n (871-872), ksztalt stanu (990), ZPF (387, 465).
+KANALY: droga 1 dotyka F = 0 i F = 1 wodoru (kontakt) oraz p-Ps i o-Ps (anihilacja, HFS 1S); droga 2 -- wszystkie kanaly jednakowo
+ (blokada bez spinu); droga 3 -- F = 0 / F = 1 i p-Ps / o-Ps przez <S1.S2> (bez zmiany liczb).

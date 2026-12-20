@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Mapa tego, co w modelu jest jeszcze wpisane (audyt 1177)
+
+Przejrzeliśmy wszystkie importy silnika i prototypu, czyli liczby i reguły wpisane z zewnątrz, a nie wyprowadzone
+z ruchu. W silniku działa siedem osobnych importów: zasada fotonu jako kwantu, wybór stanu przy powstaniu pary,
+gęstość kontaktu oraz cztery bloki liczb elektrodynamiki kwantowej. Opis modelu podawał cztery, bo trzech bloków
+dopisanych później nie doliczono; poprawiliśmy to. Dla większości importów droga klasyczna jest już sprawdzona
+i zamknięta. Otwarte zostają trzy: gęstość kontaktu dla orbit, na których moment pędu jest przesunięty o spin
+(tam prototyp daje strukturę Diraca bez wpisanych liczb, ale silnik traci kontakt w stanie podstawowym), poślizg
+fazy o π przy punktach zwrotnych orbity i to, czy czynnik 2/3 w kontakcie nadsubtelnym liczyć jako import, skoro
+wynika z klasycznego pola dipola.
+
 #### Próba wyłączenia sił opóźnionych przy reszcie 2P₁/₂ (audyt 1176)
 
 Chcieliśmy sprawdzić wprost, czy małą resztę poziomu 2P₁/₂ przy wymyślonym jądrze 50 m_e powodują czasowo-symetryczne

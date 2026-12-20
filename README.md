@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd prędkość światła w regule anihilacji pozytonium (audyt 1174)
+
+Czas życia pozytonium liczymy z reguły: elektron i pozyton znikają, gdy zbliżą się na sumę swoich promieni
+klasycznych, a „strumień” przez to koło płynie z prędkością światła c. Pytaliśmy, skąd bierze się to c. Gdy
+wierzchołek ma nie zależeć od stałej Plancka, z ładunku, masy i c da się zbudować tylko jedną prędkość: samo c.
+Pomiary czasów życia ustalają czynnik przy c na 1,00015 ± 0,00021 (p-Ps, 125,14 ps) i 1,00006 ± 0,00018 (o-Ps,
+142,04 ns). Każda prędkość z klasycznego ruchu modelu (drganie Diraca, spadek kulombowski do kontaktu, prędkość
+orbitalna) dałaby czasy życia inne o setki albo setki tysięcy odchyleń standardowych. Strumień w przypadkowych
+kierunkach przez kulę daje dokładnie pole koła razy prędkość, czyli kształt naszej reguły. Zostaje więc jedno
+założenie (wierzchołek bez stałej Plancka) i jedna liczba 4π, a nie dwa osobne postulaty. Pomiar ustala iloczyn,
+a nie to, jak dzieli się na pole i prędkość.
+
 #### Zamknięcie toru linii 2P z pełnej dynamiki (audyt 1173)
 
 Od audytu 1104 liczyliśmy linię 2P₃/₂ − 2P₁/₂ wodoru wprost z ruchu dwóch naładowanych ciał, z polami prowadzącymi

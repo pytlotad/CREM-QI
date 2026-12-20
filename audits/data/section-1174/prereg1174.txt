@@ -27,3 +27,21 @@ DECYZJA (z gory): w i f TAK -> w Model.md (wiersz 1050, lista importow #11): "st
  wierzcholku bez hbar (r_e klasyczne) c jest jedyna predkoscia, a pomiar w obu kanalach ustala czynnik 1 do ok. 2e-4; zostaje jedna
  liczba (4 pi = pi (2)^2 x 1) i postulat "wierzcholek bez hbar"; S daje odczyt geometryczny (izotropowy strumien predkosci
  wzglednej c przez sfere kontaktu).  f NIE -> regula 1050 w konflikcie z pomiarem, raport.
+
+UZUPELNIENIE 1 (2026-12-20 19:42:30)
+CZASY: prereg commit 604db90a; ana1174.py jedno uruchomienie, koniec 19:42:14.  ODSTEPSTWA: brak.
+WYNIKI (out/ana1174.txt):
+ W: (a, b, g) = (0, 0, 1) jednoznacznie -> c jedyna predkosc z (e^2, m, c); z hbar rodzina c alpha^k.
+ F: u/c z pomiaru: p-Ps 1,000149(213) (+0,70 sigma), o-Ps 1,000061(182) (+0,33 sigma).  Kandydaci: alpha c -> 17 151,6 ps /
+  19 465,4 ns (6,4e5 sigma); 4/3 -> 93,87 ps (1175 sigma); 1,62411 -> 77,06 ps (1806); 0,81184 -> 154,17 ps (1090); 4/pi -> 98,30 ps
+  (1008); spadek wzgl. 0,8824 -> 141,85 ps (628); spadek 2v 1,2 -> 104,30 ps (783); sqrt 2 -> 88,50 ps (1376).
+ S: Monte Carlo 3,1365 wobec pi (-0,16 %).
+ C: gamma 1,25, v 0,6 c kazdej, wzgledna 0,8824 c (relatywistycznie) / 1,2 c (2v).
+ D: nie dotyczy (brak reguly tworzenia par w modelu).
+WERDYKTY: H1174w TAK; H1174f TAK (obie czesci); H1174s TAK; H1174c NIE (jak przewidziano).
+ZASTRZEZENIE (doprecyzowanie, nie zmiana reguly): pomiar ustala iloczyn pole x strumien, czyli liczbe kappa w sigma v = kappa r_e^2 c:
+ kappa / 4 pi = 1,00015(21) (p-Ps), 1,00006(18) (o-Ps); podzial na "pi (2 r_e)^2" i "c" pozostaje odczytem (S), nie pomiarem.
+DECYZJA (wg preregu): "strumien c" nie jest osobnym postulatem -- przy wierzcholku bez hbar c jest jedyna predkoscia (W), a pomiar w obu
+ kanalach ustala liczbe kappa = 4 pi do 2e-4; S daje odczyt kappa = pi d^2 x 1 jako izotropowy strumien predkosci wzglednej c przez
+ sfere kontaktu.  Zostaje: postulat "wierzcholek bez hbar" i jedna liczba 4 pi (kontakt na r1 + r2).  Zadna klasyczna kinematyka
+ modelu (drganie 718, spadek) nie daje czynnika 1.

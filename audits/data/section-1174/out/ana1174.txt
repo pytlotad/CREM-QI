@@ -1,0 +1,24 @@
+== W: predkosc z (e^2, m, c) bez hbar: wykladniki [M, L, T]: e^2 = [1, 3, -2], m = [1, 0, 0], c = [0, 1, -1]
+   rozwiazanie (a, b, g) = (0.0, 0.0, 1.0) -> v = c jedyna (wyznacznik 1.0)
+   z hbar: v = c alpha^k dla dowolnego k (alpha = e^2/(hbar c) bezwymiarowe) -> rodzina predkosci, np. alpha c (Ps n 1)
+== pomiary: p-Ps 125.1423(0.0266) ps; o-Ps 142.0374(0.0258) ns; silnik (u = c): 125.161 ps, 142.046 ns
+== F: czynnik strumienia u/c z pomiaru (u/c = tau_silnik / tau_pomiar): p-Ps 1.000149(0.000213), o-Ps 1.000061(0.000182)
+   odchylka od 1: p-Ps +0.70 sigma, o-Ps +0.33 sigma
+== kandydaci u/c: tau p-Ps [ps], tau o-Ps [ns], odchylka [sigma]
+   alpha c (Ps n 1, predkosc wzgledna)          u/c 0.007297:   17151.5627 ps (+6.395e+05 s),   19465.4155 ns (+7.479e+05 s)
+   alpha c / 2 (Ps n 2)                         u/c 0.003649:   34303.1254 ps (+1.284e+06 s),   38930.8311 ns (+1.501e+06 s)
+   4/3 (izotropowe, 1051)                       u/c 1.333333:      93.8708 ps (-1.175e+03 s),     106.5345 ns (-1.374e+03 s)
+   1,62411 (drganie 718, 1051)                  u/c 1.624110:      77.0644 ps (-1.806e+03 s),      87.4608 ns (-2.112e+03 s)
+   0,81184 (skladowa wzdluz linii, 1051)        u/c 0.811840:     154.1695 ps (+1.090e+03 s),     174.9680 ns (+1.275e+03 s)
+   4/pi (okrag Becka, 1051)                     u/c 1.273240:      98.3012 ps (-1.008e+03 s),     111.5627 ns (-1.180e+03 s)
+   spadek kulombowski, wzgl. relatywistycznie   u/c 0.882353:     141.8491 ps (+6.275e+02 s),     160.9855 ns (+7.334e+02 s)
+   spadek, 2v                                   u/c 1.200000:     104.3008 ps (-7.828e+02 s),     118.3717 ns (-9.160e+02 s)
+   spadek nierelatywistycznie sqrt 2            u/c 1.414214:      88.5022 ps (-1.376e+03 s),     100.4417 ns (-1.610e+03 s)
+   wartosc wlasna Diraca wzdluz linii (1051)    u/c 1.000000:     125.1610 ps (+7.005e-01 s),     142.0460 ns (+3.335e-01 s)
+== C: spadek z spoczynku do d = 2 r_e: gamma 1.25, v kazdej 0.6000 c, wzgledna 0.8824 c (relat.), 1.2000 c (2v)
+== S: strumien izotropowy predkosci 1 przez sfere R 1: MC 3.1365 na jednostke gestosci i czasu, wzor n u/4 * 4 pi R^2 = pi R^2 u = 3.1416; wzgl. -0.0016
+== D: model nie ma reguly tworzenia par (grep Model.md: brak Breita-Wheelera) -> rownowaga szczegolowa nie do sprawdzenia
+H1174w: TAK (c jedyna predkosc bez hbar)
+H1174f: TAK (u/c = 1 w 3 sigma w obu kanalach); wykluczenie kandydatow != 1 o > 100 sigma: TAK (min 639537, 1283775, 1175, 1806, 1090, 1008, 628, 783, 1376)
+H1174s: TAK (strumien przez sfere = pi R^2 u do 2 %)
+H1174c: NIE (spadek kulombowski daje dokladnie c?)

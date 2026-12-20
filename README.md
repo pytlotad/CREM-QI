@@ -12729,9 +12729,21 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pozytonium bez spinu: odrzut przy równych masach (audyt 1169)
+
+Dotąd relatywistykę dwóch ciał w prototypie sprawdzaliśmy głównie dla wodoru, gdzie jądro jest prawie nieruchome.
+W pozytonium obie cząstki mają tę samą masę i obie się ruszają. Wyłączyliśmy spin i policzyliśmy kołową orbitę n = 2
+dla trzech par: wodoru, pary z jądrem 50 m_e i pozytonium. Klasyczna teoria przewiduje, że poziom to wzór Sommerfelda
+z masą zredukowaną plus człon odrzutu. Dla pozytonium ten człon jest duży: −342,167 MHz (−1,415 µeV). Dynamika
+odtworzyła go do 0,002 MHz. Wzór dla jednego ciała, bez odrzutu, jest więc wykluczony. Bez spinu p-Ps i o-Ps
+są tym samym stanem, podobnie F = 0 i F = 1 w wodorze. Dla wodoru i pary 50 m_e poziom też się zgodził, ale wynik
+między oknami czasu skakał bardziej, niż zapisaliśmy w preregu (0,117 i 0,035 MHz), więc tam wynik jest słaby.
+Rachunek teoretyczny okazał się powtórzeniem audytu 1074.
+
 #### Odrzut jądra z dynamiki przy trzech masach (audyt 1168)
 
-Sprawdziliśmy na ślepo to, co w audycie 1167 zobaczyliśmy po fakcie. Policzyliśmy atom z wymyślonym jądrem o masie
+Sprawdziliśmy na ślepo to, co w audycie 1167 zobaczyliśmy po fakcie (dla wodoru człon odrzutu był już widoczny
+w audytach 1128 i 1129, a jego klasyczne pochodzenie policzyliśmy w audycie 1074). Policzyliśmy atom z wymyślonym jądrem o masie
 50 elektronów. Najpierw zapisaliśmy przewidywanie: po odjęciu znanego członu odrzutu poziom 2P₃/₂ zgodzi się z
 rachunkiem do 0,005 MHz. Zgodził się do 0,002 MHz, podobnie jak w wodorze i mionium. Nasza dynamika sama daje więc
 odrzut jądra przy trzech różnych masach. Mała reszta linii siedzi w poziomie 2P₁/₂ i rośnie, gdy jądro jest lżejsze,

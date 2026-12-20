@@ -1,0 +1,6 @@
+Audyt 1169 -- pozytonium bez spinu na torusie kolowym n 2, L 2 w torze 1116 (relatywistyka dwoch cial, nu 1/4)
+Prereg: prereg1169.txt (commit 37f38533; UZUPELNIENIE 1).  Wyprowadzenie: deriv1169.py -> out/deriv1169.txt (commit a22db0d0).
+Program: audits/data/section-1159/local1159.cpp (bez zmian), budowany przez runs/all.sh do katalogu tymczasowego.
+Biegi: runs/jobs1169.py (linia MP_F0 z 1164: M1 podmienione, GAM ~ mu, SPHI 0, AEPSI 0, MS1 = MS2 = 0), runs/all.sh
+ (3 biegi ZH / ZX / ZP do t 1e6, xargs -P 3); log out/runs1169.log; wyjscia w runs/runs1169.tar.xz (runs/ZH.txt, ZX.txt, ZP.txt, *.err).
+Analiza: python3 -B ana1169.py (czyta out/runs/*.txt -- rozpakowac archiwum: tar -xJf runs/runs1169.tar.xz -C out) -> out/ana1169.txt.

@@ -28,3 +28,26 @@ WIEDZA PRZED PREREGIEM: 1167/1168 (P z spinem: r' -0,0007 / -0,0017 / +0,0022 MH
 DECYZJA (z gory): r TAK -> w bilansie prototypu "relatywistyka dwoch cial" wyprowadzona takze dla rownych mas (Ps, kanal bez
  spinu), czlon odrzutu przy nu 1/4; r NIE dla ZP przy TAK dla ZH/ZX -> granica toru przy rownych masach, raport.
  a lub h NIE dla ZP -> raport bez wniosku o r dla Ps.
+
+UZUPELNIENIE 1 (2026-12-20 19:05:20)
+CZASY: build 16:20:30; ZX koniec 18:51:08, ZH 18:54:30, ZP 19:04:29 (END t 1e6 we wszystkich, *.err puste); analiza 19:04-19:05.
+ODSTEPSTWA:
+ 1. Blad w opisie WYPROWADZENIA (w glowie): czlon odrzutu Ps n 2 to -342,1674 MHz (nie "ok. -18"), czesc relatywistyczna
+    poziomu z odrzutem ok. -1710,8 MHz (nie "ok. -170"; pomylony rzad alfa).  Reguly z tych liczb nie korzystaja; ujawnione juz
+    w commicie a22db0d0.
+ 2. Po biegach (przy pisaniu dokumentacji) znaleziono, ze rachunek H1169t powtarza audyt 1074: ten sam lagranzjan Darwina dwoch
+    cial, ta sama kwadratura po anomalii mimosrodowej, ten sam wynik <H2> - Sommerfeld(mu) = -mu^2/(8 M c^2 J^4) niezalezny od L.
+    1074 dawal to dla wodoru; 1169 sprawdza wzor takze dla M1 50 i 1.  H1169t nie jest nowym wyprowadzeniem.  Takze czlon odrzutu
+    w torze dynamiki byl widziany wczesniej: 1128 (po fakcie, 1S, -23,81 MHz), 1129 (slepo n 3, L 2, do 0,015 MHz); opis 1167/1168
+    w dokumentacji ("zaobserwowane po fakcie w 1167") poprawiony w tym commicie.
+WYNIKI (out/ana1169.txt; MHz, w nawiasie ueV):
+ ZH  (nu 5,440e-4): BG -1,4884 (-6,155e-3); r -1,4928; r' -0,0044 (-1,83e-5); std okien 0,1172; start J-2 +1,3e-7; x -1,5e-8.
+ ZX  (nu 1,922e-2): BG -51,5891 (-0,2134); r -51,5870; r' +0,0021 (+8,7e-6); std 0,0352; start +3,1e-7; x -5,1e-7.
+ ZP  (nu 1/4):      BG -342,1674 (-1,4151); r -342,1653; r' +0,0021 (+8,8e-6); std 0,0139; start +4,7e-6; x -6,7e-6.
+ Pozytonium: czlon odrzutu z dynamiki = BG do 6e-6 wzglednie; |r| > 1 MHz -- wzor jednego ciala wykluczony.
+WERDYKTY: H1169t TAK (wczesniej, a22db0d0); H1169a TAK (3/3); H1169h TAK (3/3); H1169s NIE (ZH 0,117 i ZX 0,035 > 0,03; ZP 0,014
+ TAK); H1169r TAK (3/3).
+DECYZJA (wg preregu, r TAK): w bilansie prototypu relatywistyka dwoch cial wyprowadzona takze przy rownych masach (Ps, kanal bez
+ spinu; p-Ps = o-Ps z konstrukcji), czlon odrzutu przy nu 1/4 z dynamiki.  Zastrzezenie (s NIE): dla ZH i ZX blad sredniej z 7
+ okien (0,044 / 0,013 MHz) przekracza tolerancje 0,005, wiec ich r TAK jest slaby; ZP -- cel audytu -- spelnia s.  Rozrzut okien
+ bez spinu wiekszy niz ze spinem (1167, wodor 2P3/2 ze spinem: std okien ok. 0,004; 1168 X: 0,0025-0,0048) -- nie scigany (bramka spelniona na ZP).

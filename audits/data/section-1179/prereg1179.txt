@@ -1,0 +1,27 @@
+PREREG 1179 2026-12-20 20:19:24 -- klasyfikacja 2/3 kontaktu nadsubtelnego (Fermiego): klasyczne czy import; bez biegow
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1178; ostatnia otwarta pozycja mapy importow 1177).  Drzewo 5e51d40a.
+TLO: 1177 R1.3: tabela importow prototypu 1019 liczy kontakt nadsubtelny jako 3 liczby (2/3, +1/4, -3/4; "Fermi, QM"), a wiersz
+ zasady IV silnika nazywa kontakt Fermiego klasycznym czlonem delta pola dipola punktowego.  Nikt tego nie rozstrzygal (grep
+ Model.md: 682, 706, 955, 1019, 1177).
+WIEDZA PRZED PREREGIEM (ujawniona): Jackson (wyd. 3) 5.62-5.64 -- calka B po kuli z pradami w srodku = (2/3) mu0 m, czlon
+ delta (2 mu0/3) m delta(r); dla dipola z ladunkow magnetycznych -(1/3) mu0 m (analogia 4.18 elektrostatyki); Fermi 1930;
+ Ps 1S w rzedzie wiodacym (1/3 + 1/4) alpha^4 mc^2 = 7/12; pomiary: H 1420,405751768 MHz (Hellwig i in. 1970), Ps 203,38910(74)
+ GHz (Ritter i in., PRA 30, 1331 (1984)) -- oba juz w Model.md.  Wyniki przewidziane w glowie (ponizej).
+TEZA: 2/3 nie jest liczba kwantowa: to calka pola petli pradowej (Maxwell, div B = 0 bez monopoli); model dipola z ladunkow
+ magnetycznych dalby -1/3.  Wybor miedzy nimi rozstrzyga pomiar (znak i wielkosc nadsubtelnej H i Ps) -- jak kazdy wybor modelu
+ klasycznego, nie import liczby.  Importem zostaja tylko <S1.S2> = +1/4 / -3/4 (dlugosc spinu) i |psi(0)|^2 (gestosc, #10).
+METODA: ana1179.py (scipy, mpmath-free): (1) kwadratura calki B_z po kuli dla petli (pole dokladne, calki eliptyczne) i pary
+ ladunkow magnetycznych o tym samym m; (2) tozsamosc skoku prototypu (955) dJ*mu/n^3 z czlonem delta Fermiego przy
+ |psi(0)|^2 = mu^3/(pi n^3), 200 losowan mas, g, n; (3) rzad wiodacy dla c = 2/3, -1/3, 0, kanalami: H 1S F=1 i F=0 osobno
+ (odstep z a_e i bez), Ps 1S o-Ps i p-Ps osobno (anihilacja wirtualna 1/4 jako dana -- import #11, nie testowana).
+REGULY:
+ H1179d: |calka petli/(mu0 m) - 2/3| <= 1e-3 i |calka ladunkow/(mu0 m) + 1/3| <= 1e-3.
+ H1179i: tozsamosc do 1e-12.
+ H1179m: c = 2/3: |odstep/pomiar - 1| <= 1e-2 dla H (z a_e) i dla Ps.
+ H1179x: c = -1/3 i c = 0: |odstep/pomiar - 1| > 0,3 w obu ukladach.
+ H1179g (GLOWNA): d, i, m, x TAK.
+PRZEWIDYWANIE: wszystkie TAK; H 2/3: ok. 1420,5 MHz z a_e (+6e-5), Ps 204,39 GHz (+5e-3); -1/3: H -710 MHz (F=0 wyzej), Ps ok. 29 GHz.
+DECYZJA (z gory): g TAK -> w tabeli 1019 kontakt nadsubtelny: 2/3 "klasyczne (Maxwell, petla pradowa; model wybrany pomiarem,
+ 1179)", import = 2 liczby (+1/4, -3/4); niespojnosc 1177 R1.3 zamknieta; mapa importow bez drog otwartych.  g NIE -> raport,
+ klasyfikacja bez zmian.

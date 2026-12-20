@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd połówka w momencie pędu prototypu (audyt 1178)
+
+W prototypie pola lokalnego moment pędu orbity ustawia się na wartościach połówkowych, bo w zegar pola radialnego
+wpisaliśmy poślizg fazy o π na każdy obieg radialny. Sprawdziliśmy, czy ten poślizg mógłby wynikać z samego pola,
+z miejsca, gdzie orbita zawraca daleko od jądra. Nie może. Pole prototypu nie ma własnego ruchu: pamięta fazę
+zapisaną przez cząstkę i ma w każdym punkcie jedną wartość, więc po zamkniętym obiegu jego faza zmienia się
+o całkowitą liczbę pełnych obrotów. Pokazała to synteza pola na czterech orbitach. Część ułamkowa działania
+radialnego równa się więc dokładnie wpisanemu poślizgowi podzielonemu przez 2π, co widać w zapisach audytu 1017
+dla wodoru i obu stanów pozytonium. Bez wpisu pole odbiera brakującą połówkę przy perycentrum, a nie przy
+apocentrum. Poślizg π zostaje więc wpisany jako znana poprawka Maslowa orbity. Wcześniej sprawdzona droga przez pole
+falowe dawała go z błędem 0,004 rad i jest zamknięta.
+
 #### Mapa tego, co w modelu jest jeszcze wpisane (audyt 1177)
 
 Przejrzeliśmy wszystkie importy silnika i prototypu, czyli liczby i reguły wpisane z zewnątrz, a nie wyprowadzone

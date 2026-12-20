@@ -1,0 +1,7 @@
+Audit 1178 -- czy poslizg Maslowa pi wynika z lokalnego pola chi (bez biegow CREM).
+prereg1178.txt     prereg (880648bb) + UZUPELNIENIE 1 (wyniki, werdykty, decyzja)
+synth1178.py       synteza pola chi bez skoku na zamknietej elipsie Keplera, 4 torusy; numpy; python3 -B synth1178.py
+out/synth1178.txt  wynik synth1178 (reguly t, w, c, g)
+posthoc1178.py     post hoc (po wynikach): gdzie odczyt traci czesc ulamkowa
+out/posthoc1178.txt wynik posthoc1178
+Dane wejsciowe: J_r 0,49377 i SLIP 3,1026 z audits/data/section-1017/out/ana1017.txt (archiwum).

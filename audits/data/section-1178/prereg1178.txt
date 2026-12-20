@@ -23,3 +23,22 @@ WIEDZA PRZED PREREGIEM: 1017, 1018, 1121, 1122; teza wyzej.  synth1178.py napisa
 PRZEWIDYWANIE: t, w, c TAK; g TAK.
 DECYZJA (z gory): g TAK -> droga "poslizg pi z geometrii apocentrum" wyczerpana (dowod); SLIP = pi zostaje importem jako indeks
  Maslowa torusa (wlasnosc torusa, nie pola lokalnego); w tabeli 1019 dopisac dowod.  g NIE -> raport, kandydat do biegow.
+
+UZUPELNIENIE 1 (2026-12-20 20:15:23)
+CZASY: prereg i synth1178.py wypchniete 20:14:09 (880648bb); synth1178 -> out/synth1178.txt 20:14:20; posthoc1178.py
+ (napisany PO wynikach) -> out/posthoc1178.txt 20:14:42.
+ODSTEPSTWA: brak w synth1178.  Post hoc (ujawniony): posthoc1178.py szuka, gdzie odczyt rho traci czesc ulamkowa przy J_r
+ polowkowym -- poza regulami.
+WYNIKI: T: SLIP/2pi = 0,493794 vs J_r 0,49377 (roznica -2,4e-5; 5 kanalow).  Zwiniecie arg F / 2pi: 2S +1, 2P 0, 2P1/2 (1116)
+ +1, 1S 0 -- calkowite do 2e-16.  Odczyt rho w strefie apocentrum +-2W: +0,0071 / +0,0081 / +0,0211 / -0,0730 rad (Maslow
+ pi/2 = 1,5708).  Spojnosc 200 przejsc: J_r 1/2 i 3/2 bez poslizgu 0,0000, z poslizgiem pi 1,0000; J_r 0,49377 z 3,1026: 1,0000.
+ Post hoc: przy J_r polowkowym rho traci -pi po cyklu (2S -0,9992 pi, 1S -0,9995 pi) w strefie PERYCENTRUM (+-30 deg: 2S -2,67,
+ 1S -1,44 rad; apocentrum +-30 deg: +0,009 / +0,054); 2P nieczytelne (|F| min 8e-3 przy perycentrum, unwrap -0,74 pi);
+ 2P1/2 (J_r = 1) bez straty (-0,0004 rad).
+WERDYKTY: H1178t TAK, H1178w TAK, H1178c TAK, H1178g TAK -- zgodnie z przewidywaniem.
+DECYZJA: droga "poslizg pi z geometrii apocentrum w lokalnym polu chi" wyczerpana dowodem: pole bez wlasnej dynamiki jest
+ jednoznaczne, ma calkowite zwiniecie, wiec czesc ulamkowa J_r = SLIP/2pi pochodzi wylacznie z zapisanego poslizgu; strefa
+ apocentrum nie daje skoku pi/2 (moment z apocentrum w 1121 jest skutkiem wpisanego skoku, nie jego zrodlem).  Gdy cel jest
+ polowkowy, a poslizgu brak, pole zmusza odczyt do straty pi przy perycentrum (zgodnie z 1106: gladkie chi bez blokady).
+ SLIP = pi zostaje importem #6 tabeli 1019 jako indeks Maslowa torusa; jedyna droga dynamiczna to pole falowe (744/748/1018,
+ najlepiej 0,004 rad) -- zamknieta.

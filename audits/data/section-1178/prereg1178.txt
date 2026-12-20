@@ -1,0 +1,25 @@
+PREREG 1178 2026-12-20 20:14:09 -- czy poslizg Maslowa pi wynika z geometrii apocentrum w lokalnym polu chi; bez biegow CREM
+
+POLECENIE AUTORA: wybor "Poslizg pi" (po sprostowaniu 1177).  Drzewo e2bbaf31.
+TLO: 1017: blokada L = l + 1/2 wymaga ciaglego poslizgu SLIP = pi na okres radialny; czesc ulamkowa J_r = SLIP/2pi (J_r 0,49377
+ przy SLIP 3,1026, 5 kanalow); bez poslizgu (A0) brak blokady przy n 2.  1018: poslizg przejety z pola pamieci (falowego, 744)
+ trafia w pi do 0,004 rad -- import zostaje.  1121/1122: moment chi pochodzi ze strefy apocentrum (galezie toru styczne), ale przy
+ wpisanym skoku -pi/2 -- geometria nie byla testowana bez skoku.
+TEZA (rachunek w glowie przed preregiem, ujawniony): pole chi prototypu nie ma wlasnej dynamiki (czestosc 0, bez propagacji),
+ przechowuje faze zapisana przez zrodlo i jest jednoznaczna funkcja polozenia (w ukladzie apsyd XROT 2 orbita to zamknieta elipsa).
+ Faza takiego pola na zamknietym cyklu zmienia sie o 2 pi k; warunek odczytu (arg chi - phi wraca po okresie) daje
+ 2 pi J_r - SLIP = 2 pi k, czyli czesc ulamkowa J_r = SLIP/2 pi -- pole nie dodaje nic poza calkowitymi.  Poslizg pi moze dac
+ tylko pole z wlasna dynamika falowa (Airy w punkcie zwrotnym; 744/1018, zamkniete).
+METODA: synth1178.py (bez CREM): syntetyczne pole chi zapisane BEZ skoku na zamknietej elipsie Keplera (jadro W = a0/(2 mu), waga
+ |v| dt, faza = dzialanie radialne od perycentrum) dla 4 torusow (1S, 2S, 2P Langera; 2P1/2 wpisu 1116); zwiniecie arg F po
+ cyklu; odczyt rho = arg F - phi w strefie apocentrum +-2W; spojnosc przejsc po cyklach dla (J_r, zapisany poslizg).
+REGULY:
+ H1178t: |J_r(1017) - SLIP/2pi| <= 1e-4 (archiwum 1017).
+ H1178w: zwiniecie arg F / 2pi calkowite do 1e-6 na wszystkich 4 torusach.
+ H1178c: zmiana odczytu rho w strefie apocentrum +-2W <= 0,3 rad (brak skoku pi/2 z samej geometrii).
+ H1178g (GLOWNA): t i w TAK -> "poslizg pi nie wynika z lokalnego pola chi (dowod + 1017)".
+KANALY: ruch wzgledny bez spinu -- wodor F = 0 / F = 1 i p-Ps / o-Ps jednakowo (1017: J_r 0,49377 we wszystkich 5).
+WIEDZA PRZED PREREGIEM: 1017, 1018, 1121, 1122; teza wyzej.  synth1178.py napisany przed preregiem, nieuruchomiony.
+PRZEWIDYWANIE: t, w, c TAK; g TAK.
+DECYZJA (z gory): g TAK -> droga "poslizg pi z geometrii apocentrum" wyczerpana (dowod); SLIP = pi zostaje importem jako indeks
+ Maslowa torusa (wlasnosc torusa, nie pola lokalnego); w tabeli 1019 dopisac dowod.  g NIE -> raport, kandydat do biegow.

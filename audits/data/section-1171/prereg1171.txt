@@ -1,0 +1,26 @@
+PREREG 1171 2026-12-20 19:28:53 -- skad rozrzut okien poziomu 2P3/2 wodoru bez spinu (1169 ZH 0,117 MHz wobec ok. 0,003 ze spinem)
+
+POLECENIE AUTORA: wybor "Rozrzut bez spinu" (pytanie po odrzuceniu mojego kandydata "Ps ze spinem w torze 1116" jako powtorzenia
+ L6 962-966 i 1140; ujawnione autorowi przed wyborem).  Drzewo 590b54a7.  Bez nowych biegow.
+DANE: 1157 P_F0, P_F1 (wodor 2P3/2, orbita kolowa n 2, L 2, ze spinem, local1107, W 0,5, GAM 7,559e-9, H 0,0025, do 1e6; archiwum
+ section-1157/runs/runs1157.tar.xz) i 1169 ZH, ZX, ZP (bez spinu: MS1 = MS2 = 0, SPHI 0, AEPSI 0; local1159 WAUTO; archiwum
+ section-1169/runs/runs1169.tar.xz).  Rozpakowanie do out/h i out/z, po analizie usuniete.
+WIEDZA PRZED PREREGIEM: okna r' z 1169 (ZH +0,0105 -0,0082 -0,0673 +0,1347 -0,1506 +0,1771 -0,0747; ZX std 0,035; ZP 0,014);
+ okna r_P wodoru ze spinem z ana1167 (std ok. 0,003).  Skladnikow odczytu ani widm nikt nie liczyl.  ana1171.py napisany przed
+ preregiem, nieuruchomiony.
+METODA: ana1171.py -- odczyt 1112 rozbity na skladniki: E = HA EJs (srednia energii cyklu), J = HA mu/(2 J^2) (J z poprawka Lcm),
+ S = HA k m1 Phi1/(2 pi) (faza spinu protonu; 0 bez spinu), C = -HA cm (poprawka srodka masy); D = E + J + S + C.  Na kazdy
+ skladnik: srednie 7 okien 100 tys. (sin^4), std, korelacje okien E-J-C, widmo per cykl w oknie 3e5-1e6 (interpolacja na siatke
+ rowna, usuniety trend liniowy; 3 najwieksze szczyty z okresem, udzialem mocy i amplituda).
+REGULY:
+ H1171k (kontrola): std okien D dla ZH = 0,1172 +- 1e-4 (ana1169); dla P_F0 i P_F1 = std okien r_P z ana1167 +- 1e-4.
+ H1171d (GLOWNA, klasyfikacja): skladnik ZH o najwiekszym std okien sposrod E, J, C wyznacza klase: E -> "dynamika poziomu",
+   J -> "odczyt J", C -> "poprawka srodka masy".  Dodatkowo "kompensacja E/J": max(std E, std J) >= 5 x std D, osobno dla biegow
+   ze spinem (F = 0 i F = 1 razem) i ZH.
+ H1171p: szczyt widma D w ZH z udzialem >= 0,5 mocy -> "okresowe" (raport okresu), inaczej "nieokresowe".
+ Raport: ZX, ZP tym samym rachunkiem; okres szczytu porownany z biegami ze spinem.
+KANALY: biegi ze spinem F = 0 i F = 1 osobno; bez spinu jeden bieg (F nieokreslone).
+PRZEWIDYWANIE (zgadywanie): E i J duze i przeciwne (kompensacja w obu rodzajach biegow), w ZH kompensacja niepelna; klasa
+ "dynamika poziomu", rozrzut okresowy.
+DECYZJA (z gory): "odczyt J" lub "poprawka srodka masy" -> nastepny audyt: poprawka odczytu (bez zmian w tym audycie); "dynamika
+ poziomu" -> wlasnosc toru bez spinu (raport okresu), 1169 bez zmian (wynik H/X slaby, Ps TAK), bez scigania dalej.

@@ -1,0 +1,30 @@
+PREREG 1169 2026-12-20 16:20:17 -- relatywistyka dwoch cial przy rownych masach w torze 1116: pozytonium bez spinu na torusie kolowym n 2, L 2
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 z 1168: Sommerfeld dla Ps w prototypie).  Drzewo d3d9d11a.
+TLO: w bilansie prototypu "relatywistyka (Sommerfeld)" jest wyprowadzona tylko dla wodoru, Ps tylko raport 0,86-0,998 (906-945;
+ 894: Ps 9/9 do 0,8 % bez blokady).  1167/1168: w torze 1116 poziom 2P3/2 = model + czlon odrzutu Barkera-Glovera przy
+ nu = mu/M do 0,0192.  Pozytonium ma nu = 1/4.
+WYPROWADZENIE (przed preregiem, w glowie, sprawdzane regula H1169t): srednia poprawki Darwina dwoch cial (Breit bez spinu) po
+ klasycznym torusie (n, L): E4 = (mu/c^2)[3/(8n^4) - 1/(2n^3 L) - nu/(8n^4)] -- Sommerfeld jednego ciala + czlon odrzutu,
+ niezalezny od L.  Dla Ps przy n 2: czlon odrzutu ok. -18 MHz, czesc relatywistyczna poziomu ok. -170 MHz.
+UKLAD: linia MP_F0 z 1164 (orbita kolowa N0 2, E0 0, L 2; postac P, SRET 1, U0 2e-7) bez spinu: MS1 = MS2 = 0, SPHI 0, AEPSI 0
+ (runs/jobs1169.py); G1 z linii (g mionu) bez znaczenia bez spinu.  Pary: ZH wodor (M1 1836.15267343), ZX M1 = 50, ZP pozytonium
+ (M1 = 1).  GAM ~ mu (1164).  W, DX z WAUTO (Ps: W 1, DX 0,2).  Kanal bez spinu: p-Ps i o-Ps sa tu z konstrukcji tym samym
+ biegiem (brak spinu), wodor F = 0 / F = 1 tak samo.  Torus n 2, L 2 bez spinu nie jest stanem Langera (L = l + 1/2); to test
+ dynamiki relatywistycznej na torusie, nie linia mierzalna -- odniesienie to wzor wyprowadzony (wyjatek od porownan z pomiarem,
+ jak wczesniejsze wiersze Sommerfelda), pomiaru dla poziomu bez spinu nie ma.
+BIEGI: runs/all.sh, 3 biegi do 1e6, xargs -P 3 (4 rdzenie).  Przed preregiem: proba dymna 3000 j.a. ZP i ZH (czy program rusza
+ bez bledu; rc 0), bez odczytu poziomu.
+ANALIZA: ana1169.py (odczyt 1112 jak 1167/1168; pr = 0 bez spinu); deriv1169.py (kwadratura mpmath).
+REGULY:
+ H1169t: srednia torusa (kwadratura) = wzor E4 do 1e-10 wzglednie dla M1 1836 / 50 / 1 i (n, L) (2,2), (2,1), (2,3/2), (1,1/2), (3,2).
+ H1169a: start: srednie J_orb - 2 w t <= 15 000 <= 1e-5 (kazda para).
+ H1169h: bez STOP, |x| <= 1e-4 w oknie 300 tys. - 1e6.
+ H1169s: std 7 okien r' <= 0,03 MHz (ZH, ZX), <= 0,1 MHz (ZP; rozdzielczosc Ps nieznana).
+ H1169r (GLOWNA): |r'| <= 0,005 MHz (ZH, ZX) i <= 0,1 MHz (ZP), gdzie r' = D - HA(ES(0,2) + mu/8) - BG; dla ZP dodatkowo
+   |r| > 1 MHz (bez czlonu odrzutu poziom musi odbiegac -- wzor jednego ciala wykluczony).
+WIEDZA PRZED PREREGIEM: 1167/1168 (P z spinem: r' -0,0007 / -0,0017 / +0,0022 MHz).  Biegow bez spinu w torze 1116 nie bylo.
+ Przewidywanie: wszystko TAK.
+DECYZJA (z gory): r TAK -> w bilansie prototypu "relatywistyka dwoch cial" wyprowadzona takze dla rownych mas (Ps, kanal bez
+ spinu), czlon odrzutu przy nu 1/4; r NIE dla ZP przy TAK dla ZH/ZX -> granica toru przy rownych masach, raport.
+ a lub h NIE dla ZP -> raport bez wniosku o r dla Ps.

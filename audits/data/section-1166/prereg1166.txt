@@ -1,0 +1,19 @@
+PREREG 1166 2026-12-20 08:42:53 -- muonium 2P1/2 w torze 1116 ze startu N0* z 1165 (etap B); linia 2P mionu z pelnej dynamiki
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 z 1165).  Drzewo 086cee0d.  Program ../section-1159/local1159.cpp, WAUTO 1.
+START: N0* = 2,0006227682, E0 = sqrt(1 - 1/N0*^2) = 0,866115246004 (L 1).  WARUNEK STARTU (zamiast progu 1165, skalibrowany na wodorze):
+ |srednie J - 2| po probie 15 000 <= 1e-5 -- wodor (start 1111) +3,8e-6, mion N0* +4,5e-6 / +4,3e-6 (F = 0 / F = 1): spelniony przed
+ preregiem (ujawnione; wynik prob 1165, nie nowy test).
+BIEGI: MN_F0, MN_F1 do 1e6 (linie 1164 z tym startem, runs/all.sh -> ../section-1165/runs/jobs1165.py), 2 naraz, ok. 3,5 h.
+ P (2P3/2) bez zmian: MP_F0, MP_F1 z 1164 (runs1164.tar.xz) -- poziom P stal tam do 0,02 MHz.
+ANALIZA: ana1166.py = ana1164.py bez zmian odczytu (zmienione tylko nazwy regul i pliku wyniku).
+REGULY (jak 1164, progi bez zmian):
+ H1166h: bez STOP, |x| <= 1e-4 w oknie 300 tys. - 1e6 dla N i P, F = 0 i F = 1.
+ H1166s: std 7 okien 100 tys. linii PN <= 0,03 MHz, F = 0 i F = 1.
+ H1166m (GLOWNA): srednia F linii wobec modelu odczytu 10922,2196 i silnika (1160) 10922,0986 MHz: "model" jesli |bieg - model| <= 0,05
+   i |bieg - silnik| > 0,05; "silnik" odwrotnie; inaczej "zadne".
+WIEDZA PRZED PREREGIEM: 1164 (P stoi; N nominalny wahal sie), 1165 (proby).  Przewidywanie: h, s TAK; m "model" (w wodorze bieg
+ +0,02 nad modelem).
+DECYZJA (z gory): jak 1164 -- h, s TAK i m "model" / "silnik" -> W = a0/(2 mu) daje linie 2P takze dla mionu (wpis 1116:
+ "sprawdzone dla H i Mu"); "silnik" -> dynamika odtwarza czlon odrzutu (nowy wiersz bilansu); "model" -> czlon odrzutu poza torem.
+ s NIE lub "zadne" -> raport, bez wniosku o W; tor 1116 dla mionu zamkniety jako nierozstrzygniety (gate-then-move-on).

@@ -2,7 +2,7 @@
 # env RUNS = runs dir (default out/runs), PFX = run-name prefix (default M), PAIR = mu (default) or H (check on hydrogen runs).
 import os, math, numpy as np
 from mpmath import mpf, sqrt as ms
-D = os.path.dirname(os.path.abspath(__file__)); RUNS0 = os.environ.get('RUNS', os.path.join(D, 'out', 'runs')); PFX = os.environ.get('PFX', 'M'); PAIR = os.environ.get('PAIR', 'mu')
+D = DD = os.path.dirname(os.path.abspath(__file__)); RUNS0 = os.environ.get('RUNS', os.path.join(D, 'out', 'runs')); PFX = os.environ.get('PFX', 'M'); PAIR = os.environ.get('PAIR', 'mu')
 p = os.path.join(D, '..', 'section-1112', 'ana1112.py'); s = open(p).read(); __file__ = p; exec(s[s.index('import os'):s.index('# (1) shift runs')])
 RUNS = RUNS0; pr = lambda t: print(t, flush=True); OUT = []
 def P(t): OUT.append(t); pr(t)
@@ -35,4 +35,4 @@ if PAIR == 'mu': P(f"  raport: wobec pochodnej Mu-MASS 10918,2(7,4) MHz: {tm - 1
 dm, de = abs(tm - mm), abs(tm - ENG)
 m = 'model' if dm <= .05 and de > .05 else 'silnik' if de <= .05 and dm > .05 else 'zadne'
 P(f"H1164h: {'TAK' if okh else 'NIE'}"); P(f"H1164s: {'TAK' if oks else 'NIE'}"); P(f"H1164m: {m} (|bieg - model| {dm:.4f}, |bieg - silnik| {de:.4f})")
-if PAIR == 'mu' and RUNS0 == os.path.join(D, 'out', 'runs'): open(os.path.join(D, 'out', 'ana1164.txt'), 'w').write('\n'.join(OUT) + '\n')
+if PAIR == 'mu' and RUNS0 == os.path.join(DD, 'out', 'runs'): open(os.path.join(DD, 'out', 'ana1164.txt'), 'w').write('\n'.join(OUT) + '\n')

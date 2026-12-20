@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Mion w torze pełnej dynamiki: orbity trzymają, start trzeba poprawić (audyt 1164)
+
+Policzyliśmy linię 2P z pełnej dynamiki dla mionu. Szerokość jądra program wziął z mas pary, bez żadnych zmian w kodzie.
+Orbity obu stanów 2P trzymają się celu. Poziom 2P₁/₂ waha się jednak w czasie o mniej więcej 0,7 MHz, więc linia nie
+nadaje się do wniosków. Przyczyna leży po naszej stronie. Stan 2P₁/₂ ruszył bez poprawki startu, której używamy dla
+wodoru. Wodór puszczony tak samo waha się identycznie. Następny bieg ruszy z poprawionego startu.
+
 #### Prowadzenie fazą: potrzebne, ale jego siła nie ma znaczenia (audyt 1163)
 
 W torze, który liczy strukturę subtelną 2P wodoru z pełnej dynamiki, elektron jest słabo prowadzony przez fazę pola.

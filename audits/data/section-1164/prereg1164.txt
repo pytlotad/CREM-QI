@@ -32,3 +32,25 @@ DECYZJA (z gory):
    odczyt nie ma (nowy wiersz bilansu); "model" -- czlon odrzutu poza torem 1116 (jak w wodorze), raport.
  h NIE -> W z WAUTO nie trzyma orbit mionu: wyprowadzenie W zostaje wodorowe; raport.
  s NIE lub m "zadne" przy h TAK -> raport, linia mionu bez wniosku o W.
+
+UZUPELNIENIE 1 (2026-12-20 08:07:34)
+CZASY: prereg 0508641e (2026-12-20 04:36:34); ana1164.py a9a09c1c przed wynikami (sprawdzony na biegach C z 1163 przy PAIR=H: liczby identyczne);
+ biegi 04:36:47 - 08:06:18 (4 x local1159 WAUTO 1 do 1e6, *.err puste, bez STOP; W 0,50241817, DX 0,10048363).
+ODSTEPSTWA: (1) ana1164.py: zmienna D nadpisana przez exec ana1112, wiec out/ana1164.txt nie zapisal sie; poprawione (DD) po
+ wynikach, tylko sciezka zapisu, liczby bez zmian.  (2) BLAD PROJEKTU (ujawniony): uzasadnienie startu nominalnego N ("N i K z 1111 zgodne do 0,002 MHz")
+ dotyczylo sredniej z okna 300 tys. - 1e6; po fakcie: poziom K (wodor, start nominalny) w oknach 100 tys. waha sie od -13649,05
+ do -13646,91 MHz (N z poprawionym startem: rozrzut 0,01), wiec start nominalny daje te same wahania, co tu.
+WYNIKI (okno 300 tys. - 1e6, sin^4; model odczytu z mu, M1, G1 mionu):
+ F = 0: x P -1,6e-7 N -3,1e-7; poziom P w oknach staly do 0,02 MHz, poziom N od -13530,33 do -13528,96 MHz (wahanie ok. 5e5 j.a.);
+   reszta PN +0,1259 MHz (std okien 0,507); linia 10791,3935 MHz = 2,778070 cm = 44,629618 ueV (model 10791,2677).
+ F = 1: x P -9,3e-8 N -5,6e-7; ten sam przebieg N; reszta PN +0,1523 MHz (std 0,521); linia 11053,3239 MHz = 2,712238 cm = 45,712875 ueV
+   (model 11053,1716).
+ srednia F: 10922,3587 MHz = 2,744759 cm = 45,171246 ueV; bieg - model +0,139 MHz = +5,75e-4 ueV; bieg - silnik (1160) +0,260 MHz;
+   wobec pochodnej Mu-MASS 10918,2(7,4): +4,16 MHz, z +0,56 (raport).
+ Po fakcie (diagnoza): srednie J_orb - 2 w N: -1,18e-4 (0 - 2e4), -7,8e-6, +1,4e-6, -5,6e-7, +2,6e-7 -- prawie jak K z 1111 w wodorze
+   (-1,23e-4, -7,8e-6, +1,5e-6, -8,8e-7, +3,9e-7); N z poprawionym startem: +2e-7 od poczatku.  Wahanie poziomu N jest wiec skutkiem
+   startu nominalnego (jak K), nie mionu; P (start w celu) stoi w obu parach.
+WERDYKTY: H1164h TAK.  H1164s NIE (0,507 / 0,521 > 0,03).  H1164m "zadne" (|bieg - model| 0,139, |bieg - silnik| 0,260).
+DECYZJA (wg preregu, galaz "s NIE lub m zadne przy h TAK"): raport; linia mionu bez wniosku o W.  Orbity 2P mionu przy W z WAUTO
+ trzymaja (h TAK).  Nastepny krok: N mionu z poprawionym startem (jak N wodoru w 1111: proba do t 15 000, J tak, by srednie J lezalo
+ w celu), P bez zmian (biegi P z 1164 mozna uzyc ponownie).  Archiwum: runs/runs1164.tar.xz.

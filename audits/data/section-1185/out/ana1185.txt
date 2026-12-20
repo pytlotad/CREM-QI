@@ -1,0 +1,33 @@
+== R1: U* z kwadratury <r^-4> wobec wzoru (2/3) alpha^3 mu (1 + e^2/2)/(n L^5); H wobec liczb 1117 (wzor 1117 bez mu) ==
+  H  1S (Langer L 1/2)     : U* 1.13926e-5 Ha = 310.01 ueV (kwadratura / wzor - 1 = -8.87e-31); 1117: 1.141e-5 (-0.00153)
+  H  2S (Langer L 1/2)     : U* 6.08466e-6 Ha = 165.57 ueV (kwadratura / wzor - 1 = -4.83e-30); 1117: 6.09e-6 (-0.000877)
+  H  2P1/2 (L = k = 1)     : U* 1.78009e-7 Ha = 4.8439 ueV (kwadratura / wzor - 1 = -8.87e-31); 1117: 1.782e-7 (-0.00107)
+  H  2P3/2 (L = k = 2)     : U* 4.04565e-9 Ha = 0.11009 ueV (kwadratura / wzor - 1 = 0.0); 1117: 4.05e-9 (-0.00107)
+  H  1S (L = |kappa| = 1)  : U* 2.58922e-7 Ha = 7.0456 ueV (kwadratura / wzor - 1 = 0.0)
+  Ps 1S (Langer L 1/2)     : U* 5.69938e-6 Ha = 155.09 ueV (kwadratura / wzor - 1 = -6.9e-31)
+  Ps 2S (Langer L 1/2)     : U* 3.04399e-6 Ha = 82.831 ueV (kwadratura / wzor - 1 = -4.83e-30)
+  Ps 2P1/2 (L = k = 1)     : U* 8.90528e-8 Ha = 2.4232 ueV (kwadratura / wzor - 1 = -6.9e-31)
+  Ps 2P3/2 (L = k = 2)     : U* 2.02393e-9 Ha = 0.055074 ueV (kwadratura / wzor - 1 = 0.0)
+  Ps 1S (L = |kappa| = 1)  : U* 1.29531e-7 Ha = 3.5247 ueV (kwadratura / wzor - 1 = 0.0)
+== R2: stosunek Ps / H (prawo skalowania U* ~ mu: 0,5 * (1 + 1/m_p) = 0.5002723085) ==
+  1S (Langer L 1/2)     : 0.5002723085
+  2S (Langer L 1/2)     : 0.5002723085
+  2P1/2 (L = k = 1)     : 0.5002723085
+  2P3/2 (L = k = 2)     : 0.5002723085
+  1S (L = |kappa| = 1)  : 0.5002723085
+  jedno U0 >= max U*: H 1.13926e-5 Ha, Ps 5.69938e-6 Ha (1S Langera)
+== R3: moc samoreakcji (suma po czastkach, bez czlonu wzajemnego) / moc dipola pary = mu^2 (1/m1^2 + 1/m2^2) ==
+  H : samoreakcja / dipol = 0.99891195; czlon wzajemny / samoreakcja = 0.00108923 (899: Ps "rowna", H "1/919") -> U* liczone z sama samoreakcja: 1.13802e-5 Ha (1S)
+  Ps: samoreakcja / dipol = 0.5; czlon wzajemny / samoreakcja = 1.0 (899: Ps "rowna", H "1/919") -> U* liczone z sama samoreakcja: 2.84969e-6 Ha (1S)
+== R4: czas klasycznej spirali promienistej po zerwaniu blokady (orbita kolowa n, L = n): t = C^3 n^6 / (4 mu) j.a. ==
+  H  n 1: t = 1.55702e-11 s (calka 0.0); kanaly spinu jednakowo
+  H  n 2: t = 9.96496e-10 s (calka 0.0); kanaly spinu jednakowo
+  Ps n 1: t = 3.11235e-11 s (calka 0.0); kanaly spinu jednakowo
+  Ps n 2: t = 1.99191e-9 s (calka 0.0); kanaly spinu jednakowo
+  Ps 1s wobec tau p-Ps 1.2514e-10 s (Al-Ramadhan, Gidley, PRL 72, 1632 (1994)): t_spirali / tau = 0.24871
+  Ps 1s wobec tau o-Ps 1.4204e-7 s (Vallery i in., PRL 90, 203402 (2003)): t_spirali / tau = 0.00021912
+  stosunek tau(o-Ps)/tau(p-Ps) zmierzony 1135.05; spirala daje 1 (bez zaleznosci od spinu)
+H1185f (wzor = kwadratura, H = 1117 do 2e-3): TAK
+H1185m (U*(Ps)/U*(H) = mu_Ps/mu_H na wszystkich stanach): TAK
+H1185s (spirala nie odtwarza o-Ps: t/tau(o-Ps) < 0,01, i nie rozroznia kanalow): TAK
+H1185g (GLOWNA: prog U* nie tlumaczy niestabilnosci Ps -- m i s TAK): TAK

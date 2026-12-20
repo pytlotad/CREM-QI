@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy próg prowadzenia tłumaczy, że wodór jest trwały, a pozytonium nie (audyt 1185)
+
+W prototypie bez zwrotu mocy orbita trwa tylko wtedy, gdy pole prowadzące dostarcza co najmniej tyle mocy, ile orbita
+wypromieniowałaby klasycznie. Policzyliśmy ten próg dla pozytonium. Jest proporcjonalny do masy zredukowanej, więc
+w pozytonium jest o połowę niższy niż w wodorze: stan podstawowy 155 µeV wobec 310 µeV. Nie zależy od spinu. Gdyby
+prowadzenie było słabsze, orbita pozytonium spadłaby spiralą w około 31 ps, tak samo dla p-Ps i o-Ps, podczas gdy
+w przyrodzie p-Ps żyje 125 ps, a o-Ps 142 ns. Próg odpowiada więc za to, że atom w stanie podstawowym nie świeci, w obu
+atomach jednakowo. To, że pozytonium znika, a jego dwa stany żyją tak różnie, pochodzi z anihilacji w punkcie
+kontaktu, a nie z pola prowadzącego. Przy okazji poprawiliśmy w opisie wcześniejszego audytu przeliczenie progu
+wodoru na µeV: 310, a nie 31.
+
 #### Dlaczego prototyp nie da gęstości kontaktu na orbitach Diraca (audyt 1184)
 
 Anihilacja pozytonium i linia 21 cm wodoru zależą od tego, jak często cząstki „są w jednym punkcie”. W silniku liczy

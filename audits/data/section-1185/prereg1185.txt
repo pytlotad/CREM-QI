@@ -19,3 +19,18 @@ KANALY: U* i spirala nie zaleza od spinu (1117: F = 0 i F = 1 do 1e-7); p-Ps / o
 PRZEWIDYWANIE: wszystkie TAK; U*(Ps 1S) ok. 5,7e-6 Ha; spirala Ps 1s ok. 3,1e-11 s.
 DECYZJA (z gory): g TAK -> zapis: prog U* to klasyczny odpowiednik zasady I (atom nie promieniuje), wspolny dla H i Ps, w Ps
  nizszy; niestabilnosc Ps i p/o w zasadzie IV; wzor 1117 dostaje czynnik mu w Model.md.  g NIE -> raport.
+
+UZUPELNIENIE 1 (2026-12-20 21:35:11)
+CZASY: prereg i ana1185.py 2026-12-20 21:33:59 (8d0ddf24); ana1185 -> out/ana1185.txt 21:34:12.
+ODSTEPSTWA: brak.  (W skrypcie zbedna linia okR4 bez wplywu na reguly.)
+WYNIKI: R1: kwadratura = wzor z mu (<= 5e-30); H wobec 1117: -1,5e-3 / -0,9e-3 / -1,1e-3 / -1,1e-3 (1S, 2S, 2P1/2, 2P3/2; mu_H i
+ zaokraglenia 1117).  U* [Ha]: H 1S 1,13926e-5 (310,0 ueV), 2S 6,0847e-6, 2P1/2 1,7801e-7, 2P3/2 4,0457e-9, 1S jako L = 1
+ 2,589e-7; Ps 1S 5,6994e-6 (155,1 ueV), 2S 3,0440e-6, 2P1/2 8,905e-8, 2P3/2 2,024e-9, 1S jako L = 1 1,295e-7.
+ R2: Ps/H = 0,5002723085 = mu_Ps/mu_H na wszystkich stanach.  R3: samoreakcja/dipol H 0,99891 (wzajemny/samo 1/918), Ps 0,5
+ (wzajemny = samo, jak 899) -> z sama samoreakcja U*(Ps 1S) = 2,85e-6 Ha.  R4: spirala kolowa H n 1 1,557e-11 s, Ps n 1
+ 3,112e-11 s (n 2: 9,96e-10 / 1,99e-9 s); Ps 1s / tau p-Ps 0,249, / tau o-Ps 2,19e-4; zmierzony stosunek o/p 1135,05, spirala 1.
+WERDYKTY: H1185f TAK, H1185m TAK, H1185s TAK, H1185g TAK -- zgodnie z przewidywaniem.
+PO FAKCIE (ujawnione): 1117 podaje U*(1S) = 29,3 alpha^3 Ha = 1,14e-5 Ha jako "31 ueV" -- poprawnie 310 ueV (blad o czynnik 10 w
+ opisie 1117 i derivation1117.txt; liczba w Ha poprawna).  Poprawione w Model.md (archiwum 1117 bez zmian).
+DECYZJA (wg preregu): prog U* = klasyczny odpowiednik zasady I, wspolny dla H i Ps, w Ps o polowe nizszy; niestabilnosc Ps i p/o
+ w zasadzie IV; wzor 1117 z czynnikiem mu w Model.md; 31 -> 310 ueV.

@@ -1,0 +1,29 @@
+PREREG 1174 2026-12-20 19:41:43 -- skad strumien c w regule anihilacji sigma v = pi (r1 + r2)^2 c (1050); bez biegow, silnik bez zmian
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1173).  Drzewo 653fec73.
+TLO: 1050 zastapilo liczbe 4 pi dwoma postulatami (kontakt na r1 + r2, strumien c) i warunkiem pary; 1051: klasyczne drganie
+ Diraca modelu (718) nie daje c (1,62411 c pelna wzgledna, 0,81184 c wzdluz linii srodkow, 4/3 izotropowo, 4/pi okrag Becka);
+ c dokladnie tylko z wartosci wlasnych skladowej Diraca +-c.  Drogi z rozmowy (przed 1169): analiza wymiarowa, strumien przez
+ sfere kontaktu, spadek kulombowski do kontaktu (0,87-1,2 c), rownowaga szczegolowa z tworzeniem par.
+METODA: ana1174.py (mpmath, Monte Carlo 4e6):
+ W: predkosc z (e^2, m, c) -- rozwiazanie ukladu wykladnikow; z hbar rodzina c alpha^k.
+ F: czynnik strumienia u/c wyznaczony z pomiaru czasow zycia: u/c = tau_silnik(u = c) / tau_pomiar, osobno p-Ps i o-Ps
+   (silnik: 125,161 ps, 142,046 ns; pomiar: 7990,9(1,7) us^-1 Al-Ramadhan, Gidley PRL 72, 1632 (1994); 7,0404(10)(8) us^-1
+   Vallery, Zitzewitz, Gidley PRL 90, 203402 (2003)); kandydaci u/c z 1051 i ze spadku -> tau i odchylka w sigma.
+   Zastrzezenie: wyzsze rzedy QED w silniku sa importem liczonym przy wierzcholku 4 pi r_e^2 c, wiec F to test spojnosci.
+ S: Monte Carlo strumienia izotropowego predkosci u przez sfere promienia R: na jednostke gestosci pi R^2 u.
+ C: spadek z spoczynku w nieskonczonosci do d = 2 r_e w ukladzie srodka masy (gamma = 1 + r_e/(2d) = 1,25).
+ D: model nie ma reguly tworzenia par -> nie dotyczy (raport).
+REGULY:
+ H1174w: c jest jedyna predkoscia z (e^2, m, c) (rozwiazanie jednoznaczne).
+ H1174f (GLOWNA): u/c = 1 w 3 sigma w obu kanalach (p-Ps i o-Ps), a kazdy kandydat u/c != 1 (1051, spadek, alpha c) wykluczony
+   o > 100 sigma w gorszym kanale.
+ H1174s: strumien przez sfere = pi R^2 u do 2 %.
+ H1174c: spadek kulombowski daje c dokladnie (|v/c - 1| <= 0,05) -- przewidywanie NIE.
+KANALY: p-Ps i o-Ps osobno w F; wodor F = 0 / F = 1 nie anihiluje (warunek pary).
+WIEDZA PRZED PREREGIEM: 1050/1051 i liczby silnika; szacunek spadku z rozmowy (0,87-1,2 c).  ana1174.py napisany przed preregiem,
+ nieuruchomiony.  Przewidywanie: w TAK, f TAK, s TAK, c NIE.
+DECYZJA (z gory): w i f TAK -> w Model.md (wiersz 1050, lista importow #11): "strumien c" nie jest osobnym postulatem: przy
+ wierzcholku bez hbar (r_e klasyczne) c jest jedyna predkoscia, a pomiar w obu kanalach ustala czynnik 1 do ok. 2e-4; zostaje jedna
+ liczba (4 pi = pi (2)^2 x 1) i postulat "wierzcholek bez hbar"; S daje odczyt geometryczny (izotropowy strumien predkosci
+ wzglednej c przez sfere kontaktu).  f NIE -> regula 1050 w konflikcie z pomiarem, raport.

@@ -19,3 +19,18 @@ WIEDZA PRZED PREREGIEM: znane reszty linii (H +0.0158/+0.0224, Mu +0.1257/+0.153
  Przewidywanie: brak (poziomy moga niesc duze wspolne stale, wtedy "oba").
 DECYZJA (z gory): "P" lub "N" -> nastepny krok: bieg tylko tego poziomu z fikcyjna masa jadra (np. M1 = 50) jako test
  skalowania (osobny prereg); "oba" -> raport, rozklad nie rozdziela; tor mionu pozostaje zamkniety, przejscie do bilansu.
+
+UZUPELNIENIE 1 (2026-12-20 11:09:15)
+CZASY: prereg + ana1167.py c6d3b9ba; rozpakowanie i ana1167.py 11:08-11:09; posthoc1167.py po werdyktach.
+ODSTEPSTWA: brak w czesci preregowanej.  Dodatkowo analiza PO FAKCIE (posthoc1167.py, nie preregowana), opisana nizej.
+WYNIKI (srednia F, MHz): H r_P -1.4890 r_N -1.5081; Mu r_P -13.0502 r_N -13.1895; e_P -11.5611, e_N -11.6814, Delta +0.1203.
+ L odtworzone (H +0.0158/+0.0224, Mu +0.1257/+0.1530), |rP-rN-L| <= 2e-12.  Raport: L Mu/H 7.297; (1-mu) Mu/H 8.842;
+ roznica F1-F0 Mu/H 4.148; rozszczepienie F modelu (pr) Mu/H 3.149; r_g Mu/H P 8.764, N 8.746.
+WERDYKTY: H1167d TAK; H1167g "oba" (oba poziomy niosa wspolna stala ok. -1.49 / -13.05 MHz, skalujaca sie jak 1 - mu).
+DECYZJA wg reguly: "oba" -> raport; rozklad wg reguly nie rozdziela; tor mionu zamkniety.
+PO FAKCIE (nie preregowane): wspolna stala = czlon odrzutu poziomu Barkera-Glovera -mu^2/(2 M_tot) (f-1)^2 c^2 (zalezy od n,
+ nie od j; H -1.4884, Mu -13.0484 MHz).  Po jego odjeciu: poziom P: H -0.0007, Mu -0.0017 MHz (srednia F) -- zgodny z modelem;
+ poziom N: H -0.0197, Mu -0.1408 MHz (Mu/H 7.13); roznica F1-F0 poziomu N: H -0.0081, Mu -0.0249 (Mu/H 3.07, model pr 3.149).
+ Cale przesuniecie linii siedzi w 2P1/2 (N); w wodorze ta sama reszta +0.02 MHz, dotad liczona jako blad odczytu.
+ Pelna dynamika odtwarza czlon odrzutu poziomu bez wpisu.  Bez wniosku: obserwacja po fakcie, do slepego testu
+ (fikcyjna masa jadra, osobny prereg).

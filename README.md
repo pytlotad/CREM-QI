@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Gdzie siedzi przesunięcie linii 2P (audyt 1167)
+
+Bez nowych biegów rozłożyliśmy linię 2P na jej dwa poziomy, osobno dla wodoru i mionu. Reguła zapisana z góry nie
+rozdzieliła ich, bo oba poziomy przesuwają się o tę samą stałą, która rośnie, gdy jądro jest lżejsze. Po fakcie
+rozpoznaliśmy w niej znany człon odrzutu jądra (Barker i Glover). Nasza dynamika odtwarza go sama, bez wpisywania.
+Po jego odjęciu poziom 2P₃/₂ zgadza się z rachunkiem dla obu atomów. Całe przesunięcie linii siedzi w poziomie 2P₁/₂.
+Dotyczy to także małej reszty wodoru, którą dotąd braliśmy za błąd odczytu. Ponieważ zobaczyliśmy to po fakcie,
+sprawdzimy to na ślepo z fikcyjną masą jądra.
+
 #### Mion ze stabilnym startem: przesunięcie zostaje (audyt 1166)
 
 Puściliśmy długie biegi stanu 2P₁/₂ mionu z poprawionego startu. Wahania poziomu znikły prawie całkowicie, ale średnia

@@ -1,0 +1,4 @@
+Audit 1189 -- SRET 1 + XRET 0 przy wspolnym U0 = 0,05 U*_H: wodor 2P1/2 (F = 0 / F = 1) wobec Ps (bez spinu, p-Ps, o-Ps), local1159.
+prereg1189.txt       prereg
+runs/jobs1189.py     linie zadan (1111 N_F0 / N_F1, 1186 K; przelaczniki XRET, KAPPA, KAPR, spin); runs/all.sh kompiluje ../section-1159/local1159.cpp, xargs -P 4
+ana1189.py           odczyt jak ana1186 + nachylenie dJ/dt; RUNS=<dir> python3 -B ana1189.py

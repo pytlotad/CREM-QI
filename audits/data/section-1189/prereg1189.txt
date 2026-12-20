@@ -1,0 +1,30 @@
+PREREG 1189 2026-12-20 23:26:29 -- SRET 1 + XRET 0: czy przy wspolnym U0 wodor trzyma, a pozytonium spada (stan n 2 L 1; p-Ps / o-Ps osobno)
+
+POLECENIE AUTORA: "Zrobmy 1" (kandydat 1 po analizie "XRET: wodor trwaly, Ps nie, czasy p-Ps i o-Ps").  Drzewo e48cddff.
+PODSTAWA (analiza przed preregiem, bez plikow): przy SRET 1 samoreakcja jest zwracana; przy XRET 0 zostaje opozniony czlon wzajemny
+ LW.  Wodor traci 1,09e-3 samoreakcji (1185 R3), Ps tyle co samoreakcja (1186: WX = -WL; 1188: czlon wzajemny 1,05-1,08 samoreakcji).
+ Progi na tej samej orbicie n 2 L 1: wodor ok. 1,9e-10 Ha, Ps ok. 4,5e-8 Ha -- okno ok. 230x.  U0 = 0,05 U*_H = 8,8989e-9 Ha
+ (U*_H = 1,77978e-7 Ha, 1117): ok. 46x nad progiem wodoru, ok. 0,2 progu Ps.  Ten sam stan dla obu, bo U* ~ 1/L^5.
+UKLAD: local1159 bez zmian, TEND 1e5, xargs -P 4 (8 biegow, dwie fale).
+ HF0, HF1  wodor 2P1/2 F = 0 / F = 1: linie N_F0 / N_F1 z 1111 (W 0,25 DX 0,05, start strojony), XRET 1 -> 0, U0 jak wyzej.
+ HK0       kontrola: HF0 z XRET 1 (zadnych strat) -- czy blokada wodoru trzyma przy tak malym U0.
+ P0        Ps bez spinu: linia K z 1186 (WAUTO 1), XRET 0, U0 jak wyzej.
+ PF0, PF1  Ps ze spinem jak linie 1111: SPHI 1, AEPSI 2, MS1 MS2 = 0,5 -0,5 (F = 0, p-Ps) / -0,5 -0,5 (F = 1, o-Ps); XRET 0, U0 jak wyzej.
+ KF0, KF1  kontrole Ps ze spinem w przelacznikach bazowych (SRET 1, XRET 1, U0 2e-7).
+UJAWNIENIA: Ps ze spinem w torze 1116 nigdy nie biegl (start N0 2,0 niestrojony; 1140: dla Ps brak przesuniecia k = L + sigma) --
+ stad KF0 / KF1.  Linie wodoru 1111 biegly w local1107; tu local1159 (przelaczniki 1159 domyslne).  Odczyt J wzgledny (Jref).
+ Czas spadku do J = 1 przy stalym tempie to ekstrapolacja, nie bieg do centrum (spirala n 2 przy samym czlonie wzajemnym ~ ns).
+REGULY (ana1189.py):
+ H1189h: 8/8 END, bez STOP.
+ H1189k: KF0, KF1, HK0 trzymaja: J_end - Jref > -3e-3 i min > -3e-3.
+ H1189H (GLOWNA): HF0 i HF1 trzymaja (jak k).
+ H1189P (GLOWNA): P0, PF0, PF1: J_end - Jref < -5e-3 (spadaja; oczekiwane ok. -8e-3).
+ H1189s: |dJ/dt(PF0) / dJ/dt(PF1) - 1| <= 0,05 (p-Ps i o-Ps spadaja w tym samym tempie).
+ H1189g = H i P.
+KANALY: wodor F = 0 / F = 1, Ps p-Ps / o-Ps (i bez spinu) osobno.
+PRZEWIDYWANIE: wszystkie TAK.  s TAK oznacza z gory: stosunku czasow zycia o-Ps / p-Ps (pomiar 142,04 ns / 125,14 ps = 1135; Vallery
+ i in. 2003, Al-Ramadhan i Gidley 1994) ten mechanizm NIE odtwarza -- spadek jest slepy na spin (1117, 1185, 1188).
+DECYZJA (z gory): g TAK -> SRET 1 + XRET 0 daje "wodor trwaly, Ps nie" z fizyki pary, bez nowej liczby; kandydat na wariant bazowy
+ (decyzja autora, 896).  Czasy p-Ps / o-Ps zostaja w zasadzie IV.  H NIE przy HK0 TAK -> czlon wzajemny lamie wodor (wbrew 1/919).
+ H NIE przy HK0 NIE -> U0 za male dla blokady wodoru w ogole; okno nizej nie istnieje w tej postaci.  k NIE dla KF -> Ps ze spinem
+ nie trzyma w torze 1116; PF bez wniosku.  s NIE -> spadek zalezy od spinu: raport (niespodziewane).

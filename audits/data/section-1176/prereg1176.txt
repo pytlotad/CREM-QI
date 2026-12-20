@@ -23,3 +23,19 @@ PRZEWIDYWANIE (zgadywanie): a TAK przy jednym z N0 (start moze wymagac innego N0
 DECYZJA (z gory): "XRET niesie reszte" -> reszta 2P1/2 to efekt czasowo-symetrycznych pol rzedu 1/c^3 przy odrzucie (do opisu w
  bilansie; nastepny krok: analityka czlonu XRET na orbicie L 1); "bez wplywu" -> XRET wykluczony, zostaje B (LW magnetyczne);
  "czesciowo" -> raport udzialu; a NIE -> raport, bez dalszych prob.
+
+UZUPELNIENIE 1 (2026-12-20 19:56:42)
+CZASY: prereg commit 71657007; etap A 19:51-19:56:18 (6 prob, *.err puste, END we wszystkich); probe1176.py zaraz potem.
+ODSTEPSTWA: brak.
+WYNIKI ETAPU A (out/probes1176.txt; srednie J_orb - 2 / max |x|, F = 0 i F = 1):
+ N0 2,0004438: -1,021e-4 / 1,27e-4 (F0), -1,027e-4 / 1,27e-4 (F1)
+ N0 2,0005446: -5,826e-5 / 6,4e-5,  -5,889e-5 / 6,3e-5
+ N0 2,0006454: -2,303e-5 / 1,6e-5,  -2,366e-5 / 1,6e-5
+ Wszystkie bez STOP; zadna proba nie spelnia |J - 2| <= 1e-5 (a dwie najnizsze takze max |x| > 1e-4 przy 2,0004438).
+WERDYKTY: H1176a NIE (zaden N0 w obu kanalach).  Etap B nie uruchomiony; H1176h i H1176x -- brak (wg preregu).
+POST HOC (nie reguly): orbity z XRET 0 trzymaja sie (bez STOP, |x| <= 1,3e-4), chybiony jest tylko start: J - 2 rosnie liniowo z N0
+ z nachyleniem 0,392 (1168 z XRET 1: 0,387), zero przy N0 ok. 2,000701 (F0) / 2,000702 (F1), poza sprawdzanym zakresem
+ (1168: 2,000561).  Przy N0 2,0005446 XRET 0 przesuwa srednie J o -5,48e-5 wobec 1168.  Etykieta preregu "XRET 0 nie trzyma
+ startu" znaczy tu: XRET przesuwa cel startu, a nie: orbita sie rozpada (inaczej niz 914).
+DECYZJA (wg preregu): raport, bez dalszych prob w tym audycie.  Ewentualny nastepny audyt (decyzja autora): etap A przy
+ N0 ok. 2,000701 (ekstrapolacja liniowa, jak N0* w 1168), potem etap B.

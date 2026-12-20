@@ -1,0 +1,5 @@
+Audyt 1176 -- test przyczynowy reszty 2P1/2 przy M1 = 50 z XRET 0; etap A (proby startu), etap B nie uruchomiony
+Prereg: prereg1176.txt (commit 71657007; UZUPELNIENIE 1).
+Program: audits/data/section-1159/local1159.cpp (bez zmian), budowany przez runs/probe.sh do katalogu tymczasowego.
+Biegi: runs/jobs1176.py (linie 1168 XN_F0/F1 z XRET=0), runs/probe.sh 2.0005446 2.0006454 2.0004438 -> out/probesA.log;
+ wyjscia w runs/probes1176.tar.xz (probes/XN_F*_<N0>.txt).  Analiza: python3 -B probe1176.py out/probes/XN_*.txt -> out/probes1176.txt.

@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Próba wyłączenia sił opóźnionych przy reszcie 2P₁/₂ (audyt 1176)
+
+Chcieliśmy sprawdzić wprost, czy małą resztę poziomu 2P₁/₂ przy wymyślonym jądrze 50 m_e powodują czasowo-symetryczne
+siły opóźnione. W tym celu wyłączyliśmy je i zaczęliśmy od krótkich prób startu. Przy żadnym z trzech sprawdzanych
+startów orbita nie trafiła w zamierzone działanie J = 2 wystarczająco dokładnie, więc zgodnie z planem nie liczyliśmy
+długich biegów. Orbity same się jednak trzymały; wyłączenie tych sił przesuwa tylko punkt startu, który trzeba
+trafić. Pytanie o przyczynę reszty zostaje otwarte.
+
 #### Odległość kontaktu w anihilacji to dwuciałowy promień klasyczny (audyt 1175)
 
 W regule anihilacji para znika, gdy cząstki zbliżą się na sumę swoich promieni klasycznych. Sprawdziliśmy, że ta

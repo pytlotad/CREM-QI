@@ -1,0 +1,21 @@
+PREREG 1194 2026-12-21 09:06:46 -- gestosc kontaktu z jadra prototypu W = a0/(2 mu): skad czynnik ok. 0,2 i czy jakis wariant bez dopasowania daje |psi(0)|^2
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1193; rozwiniecie uwagi autora o rozmyciu kontaktu jadrem W).  Drzewo 30711d2e.
+WIEDZA PRZED PREREGIEM: posthoc1193: srednia czasowa gaussa 3D na orbicie n 1 -- 0,1987 |psi(0)|^2 (L 1/2), 0,2160 (L 1), niezmiennik
+ skali (H = Ps).  1184: kula r* / r_e daje 0, powloka trafia tylko przy promieniu dobranym (1/(2 pi^2) a0/mu); 1138: tozsamosc QR.
+ 1157: W = a0/(2 mu) wyprowadzone warunkowo (nie dobierane).  Jadro zapisu prototypu to rura: przekroj gauss 1D, norma 1/(sqrt(2 pi) W),
+ waga |v| h na jednostke drogi -- nie jest gestoscia; dlatego warianty gestosci K3 (gauss 3D) i K2 (gauss 2D w plaszczyznie orbity).
+ANALIZA (ana1194.py, mpmath 25 cyfr; jednostki a = a0/mu = 1, W = 1/2):
+ K3: srednia czasowa g3 na orbicie Keplera (n, L) / |psi_ns(0)|^2 = 1/(pi n^3); n 1: L 1/2, 1; n 2: L 1/2, 1, 3/2, 2.
+ K2: srednia czasowa g2 / rho2(0) = int |psi_ns(0,0,z)|^2 dz (gestosc rzutowana na plaszczyzne).
+ Q3: kwantowa srednia int |psi_ns|^2 g3 d^3r / |psi_ns(0)|^2 (strata z samego rozmycia, bez orbity).
+ W*: W, przy ktorym K3(n 1, L 1/2) = 1 (informacyjnie; uzycie byloby dopasowaniem = nowy import).
+REGULY:
+ H1194c: istnieje wariant (K3 lub K2, dowolne (n, L) z listy) w 10 % od 1 bez dopasowania.
+ H1194n: K3(n 2, L 1/2) / K3(n 1, L 1/2) w 10 % od 1 (gestosc z jadra skaluje sie jak 1/n^3).
+ H1194q: Q3(n 1) < 1.
+ H1194g = c i n.
+KANALY: gestosc wspolna p-Ps / o-Ps (1192); wodor F = 0 / F = 1 tak samo (niezmiennik skali).
+PRZEWIDYWANIE: c NIE (K3 ok. 0,2; K2 nieznane), n niepewne, q TAK; g NIE.
+DECYZJA (z gory): g TAK -> wariant jest kandydatem na gestosc kontaktu prototypu dla zdarzenia anihilacji (bez nowej liczby).  g NIE ->
+ raport: ktory czynnik (rozmycie Q3 czy orbita K3/Q3) daje niedobor i jakie W* by trafilo; jadro W nie daje kontaktu bez dopasowania.

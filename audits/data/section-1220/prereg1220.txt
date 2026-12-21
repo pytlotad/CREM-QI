@@ -21,3 +21,13 @@ DECYZJA z gory: d TAK -> pole falowe na calej orbicie nie wyprowadza wyboru toru
   cechowania; 2 pi n w prototypie pochodzi z jednoznacznosci wlasnego sladu (pole lokalne, 870-872), pi z rownania falowego (748), a ich
   polaczenie wymaga przeniesienia (#6) -- rekomendacja zamkniecia watku; d NIE -> zakres biegow dla komorki (mody, cechowanie, P).
 KANALY: ruch wzgledny bez spinu -- wodor F = 0 / F = 1, p-Ps / o-Ps jednakowo z konstrukcji (2D -1/r + beta/r^2 wspolne).
+
+UZUPELNIENIE 1 (2026-12-21 20:58:25)
+CZASY: ana1220.py po commicie preregu (b72cc105); out/ana1220.txt; review1220.txt.
+ODSTEPSTWA: czesc raportowa (szukanie J_r z delta = 0 mod 2 pi przez findroot) padla -- takiego J_r w poblizu nie ma; zastapiona skanem J_r w
+  (EBK - 1/2, EBK + 1/2), krok 0,001.  Regula H1220d bez zmian.
+WYNIKI: mody (0, 1), (0, 2), (1, 1): delta w EBK = pi mod 2 pi (do 1e-15), d delta / dJ_r i d delta / dL <= 3e-16, d2 delta / dJ_r2 -11,2 / -7,26 / -7,02;
+  w J_r +- 1/2 delta nie osiaga 0 mod 2 pi (min |delta| 1,61 / 2,18 / 2,21 rad przy brzegu); w |dJ| <= 0,05 odchylka od pi <= 0,014 rad.
+WERDYKTY: H1220d TAK, H1220z TAK (8 komorek przypisanych; jedyna nietestowana (mody, cechowanie, P) -- prognoza analityczna: brak wyboru).
+DECYZJA (wg preregu): pole falowe na calej orbicie nie wyprowadza wyboru torusa przy sile zaleznej od fazy wzglednej; 2 pi n z jednoznacznosci
+  wlasnego sladu, pi z rownania falowego, polaczenie = przeniesienie #6; rekomendacja zamkniecia watku "skad 2 pi n i pi".

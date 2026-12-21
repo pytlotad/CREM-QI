@@ -1,0 +1,5 @@
+  mod (n_r 0, m 1): EBK J_r 0.5, L 1: delta 3.14159265358979 (mod 2 pi 3.14159265358979), d/dJ_r -1.11e-16, d/dL -2.9e-16, d2/dJ_r2 -11.1985; skan J_r w (EBK - 1/2, EBK + 1/2), L = m: najblizej delta = 0 mod 2 pi przy J_r 0.999 (dJ 0.499, |delta| 1.61 rad); w |dJ| <= 0,05 delta odbiega od pi najwyzej o 0.0141 rad
+  mod (n_r 0, m 2): EBK J_r 0.5, L 2: delta 3.14159265358979 (mod 2 pi 3.14159265358979), d/dJ_r -4.66e-17, d/dL -6.77e-17, d2/dJ_r2 -7.25648; skan J_r w (EBK - 1/2, EBK + 1/2), L = m: najblizej delta = 0 mod 2 pi przy J_r 0.999 (dJ 0.499, |delta| 2.18 rad); w |dJ| <= 0,05 delta odbiega od pi najwyzej o 0.00913 rad
+  mod (n_r 1, m 1): EBK J_r 1.5, L 1: delta 9.42477796076938 (mod 2 pi 3.14159265358979), d/dJ_r -4.36e-17, d/dL -2.06e-16, d2/dJ_r2 -7.02499; skan J_r w (EBK - 1/2, EBK + 1/2), L = m: najblizej delta = 0 mod 2 pi przy J_r 1.999 (dJ 0.499, |delta| 2.21 rad); w |dJ| <= 0,05 delta odbiega od pi najwyzej o 0.00884 rad
+H1220d: TAK (pochodne <= 1e-12, delta = pi mod 2 pi w EBK)
+kanaly: ruch wzgledny bez spinu -- wodor F = 0 / F = 1 i p-Ps / o-Ps jednakowo z konstrukcji

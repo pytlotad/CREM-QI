@@ -1,0 +1,30 @@
+AUDYT 1220 -- PRZEGLAD ZAKRESU: POLE FALOWE NA CALEJ ORBICIE + PROWADZENIE POSTACI P
+
+TABELA KOMOREK (pole x zrodlo x sila) -- H1220z
+  pole lokalne (slad wlasny, bez propagacji):
+    zrodlo cechowania, sila dawna   -- 871 / 872: blokady J calkowite (2 pi n) z jednoznacznosci wlasnego sladu; L bez blokady (897, bez Maslowa
+                                       L = l + 1; z MAS 1 -- import).
+    zrodlo cechowania, postac P     -- 1102 / 1104 / 1116: blokady J i L; L = l + 1/2 tylko z wpisanym poslizgiem pi (SLIP, #6).
+    zrodlo dostrajane do pola       -- 1178 (dowod): pole bez dynamiki trzyma faze zapisana przez zrodlo -- dostrajanie nic nie wnosi, pi nie powstaje.
+  pole z modow calej orbity (744: E_n, psi_n wpisane) albo PDE calej orbity (743):
+    zrodlo cechowania, sila dawna   -- 743 (PDE 2D, 0/8), 744 kappa = 0: antyfaza pi na wlasnym torusie EBK.
+    zrodlo cechowania, postac P     -- NIETESTOWANE; prognoza analityczna 1220 (ponizej): brak wyboru torusa.
+    zrodlo dostrajane, sila dawna   -- 744 (poslizg -3,103 rad, Maslow przechodzi, 0/8), 745-747 (gradient natezenia, 0/12), 749 (L = 0).
+    zrodlo dostrajane, postac P     -- faza wzgledna trzymana przez kappa, sila U0 sin Delta grad arg psi o stalym znaku jak w 744 -- brak wyboru;
+                                       sama dokladnosc przeniesienia = 1018 / 1180 (zamkniete, #6).
+
+RACHUNEK 1220 (ana1220.py, H1220d TAK): dla zrodla z faza cechowania i modu calej orbity roznica faz na okres radialny
+  delta(J_r, L) = 2 pi J_r + (L - m) Delta_phi + (E_n - E) T_r
+  ma w punkcie EBK modu pochodne zerowe (do 3e-16), bo dE/dJ_r = omega_r = 2 pi / T_r i dE/dL = Delta_phi / T_r -- czlon energii znosi
+  dokladnie nachylenie dzialania.  Wartosc w EBK: 2 pi (n_r + 1/2) = pi mod 2 pi (antyfaza 743).  W calym przedziale J_r +- 1/2 (L = m)
+  delta nie osiaga 0 mod 2 pi (najblizej 1,6-2,2 rad na brzegu), a w |dJ_r| <= 0,05 odbiega od pi najwyzej o 0,009-0,014 rad.
+
+WNIOSEK FIZYCZNY
+  Fala o wlasnej, ustalonej czestosci (mod E_n) widzi wszystkie torusy w poblizu swojego w tej samej fazie wzglednej -- nie ma gradientu, ktory
+  przyciagnalby czastke do EBK; sila zalezna tylko od fazy (postac P) nie ma czego wybierac.  Wybor pojawia sie tylko wtedy, gdy pole niesie
+  WLASNA faze czastki (slad lokalny, 870-872): wtedy niedopasowanie ma nachylenie 2 pi na jednostke J i blokada dziala -- stad 2 pi n
+  z jednoznacznosci fazy wlasnego sladu.  Ale wlasny slad nie ma Maslowa (1178), wiec pi musi niesc faza czastki -- import #6, albo przeniesienie
+  z fali (1018 / 1180, ok. 1e-3, zamkniete).
+  2 pi n: wynika z jednoznacznosci fazy S / hbar wlasnego sladu (zasada I, wyprowadzone w prototypie).
+  pi: wynika z rownania falowego (748); w czastce -- tylko przez przeniesienie (#6).
+  Pole falowe na calej orbicie nie laczy obu: daje pi, ale odbiera wybor torusa.

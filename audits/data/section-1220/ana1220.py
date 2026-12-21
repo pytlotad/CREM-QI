@@ -14,9 +14,9 @@ for nr, m in ((0, 1), (0, 2), (1, 1)):
     dJ = (delta(J0 + h, L0, nr, m) - delta(J0 - h, L0, nr, m)) / (2 * h); dL = (delta(J0, L0 + h, nr, m) - delta(J0, L0 - h, nr, m)) / (2 * h)
     d2 = (delta(J0 + h, L0, nr, m) - 2 * d0 + delta(J0 - h, L0, nr, m)) / h ** 2; wrap = mp.fmod(d0, 2 * mp.pi)
     ok &= abs(dJ) <= 1e-12 and abs(dL) <= 1e-12 and abs(wrap - mp.pi) <= 1e-12
-    Jz = mp.findroot(lambda J: delta(J, L0, nr, m) - 2 * mp.pi * (nr + 1), J0 + mp.sqrt(2 * mp.pi / abs(d2)) * (1 if d2 > 0 else -1)) if d2 != 0 else None
-    Jz2 = mp.findroot(lambda J: delta(J, L0, nr, m) - 2 * mp.pi * nr, J0 - mp.sqrt(2 * mp.pi / abs(d2)) * (1 if d2 > 0 else -1))
-    P(f'  mod (n_r {nr}, m {m}): EBK J_r {mp.nstr(J0, 3)}, L {m}: delta {mp.nstr(d0, 15)} (mod 2 pi {mp.nstr(wrap, 15)}), d/dJ_r {mp.nstr(dJ, 3)}, d/dL {mp.nstr(dL, 3)}, d2/dJ_r2 {mp.nstr(d2, 6)}; delta = 0 mod 2 pi przy J_r {mp.nstr(Jz, 6)} i {mp.nstr(Jz2, 6)} (dJ {mp.nstr(Jz - J0, 4)} / {mp.nstr(Jz2 - J0, 4)})')
+    sc = [(J, mp.fmod(delta(J, L0, nr, m) + mp.pi, 2 * mp.pi) - mp.pi) for J in [J0 - mp.mpf(.5) + mp.mpf(k) / 1000 for k in range(1, 1000)] if J > 0]
+    Jm, wm = min(sc, key=lambda x: abs(x[1])); wmax = max(abs(abs(w) - mp.pi) for J, w in sc if abs(J - J0) <= mp.mpf('0.05'))
+    P(f'  mod (n_r {nr}, m {m}): EBK J_r {mp.nstr(J0, 3)}, L {m}: delta {mp.nstr(d0, 15)} (mod 2 pi {mp.nstr(wrap, 15)}), d/dJ_r {mp.nstr(dJ, 3)}, d/dL {mp.nstr(dL, 3)}, d2/dJ_r2 {mp.nstr(d2, 6)}; skan J_r w (EBK - 1/2, EBK + 1/2), L = m: najblizej delta = 0 mod 2 pi przy J_r {mp.nstr(Jm, 4)} (dJ {mp.nstr(Jm - J0, 3)}, |delta| {mp.nstr(abs(wm), 3)} rad); w |dJ| <= 0,05 delta odbiega od pi najwyzej o {mp.nstr(wmax, 3)} rad')
 P(f"H1220d: {'TAK' if ok else 'NIE'} (pochodne <= 1e-12, delta = pi mod 2 pi w EBK)")
 P('kanaly: ruch wzgledny bez spinu -- wodor F = 0 / F = 1 i p-Ps / o-Ps jednakowo z konstrukcji')
 open(os.path.join(D, 'out', 'ana1220.txt'), 'w').write('\n'.join(OUT) + '\n')

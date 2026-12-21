@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy fala na całej orbicie może wybrać orbitę (audyt 1220)
+
+Autor zaproponował, żeby pole prowadzące było falą rozciągniętą na całą orbitę. Policzyliśmy, jak zmienia się różnica
+faz między cząstką a taką falą, gdy orbita trochę się przesuwa. Wynik jest prosty: nie zmienia się wcale. Fala ma
+swoją stałą częstość, a zmiana energii orbity dokładnie kompensuje zmianę działania, więc wszystkie pobliskie orbity
+widzą falę w tej samej fazie i żadna nie jest wyróżniona. Wybór orbity dostajemy tylko wtedy, gdy pole pamięta własną
+fazę cząstki — i stąd biorą się całkowite liczby kwantowe. Takie pole nie ma jednak połówki Maslowa, więc ta połówka
+pozostaje w modelu wpisana.
+
 #### Czy pole prowadzące może samo dać połówkę Maslowa (audyt 1219)
 
 Połówka Maslowa to opóźnienie fazy fali o ćwierć okresu w każdym punkcie zwrotnym ruchu. Nasze lokalne pole χ jej nie

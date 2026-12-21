@@ -1,0 +1,17 @@
+== R1: czestosc obiegu (IF wobec KF, orbita trzymana, 5e3 < t < 2e4) ==
+  IF0 (p-Ps): d omega / omega zmierzone -1.9525e-02, model -1.9539e-02 (stosunek 0.999)
+  IF1 (o-Ps): d omega / omega zmierzone +2.0561e-02, model +2.0542e-02 (stosunek 1.001)
+== R2: zmiana tempa zjazdu (SSF 1 i 1000 wobec 1190): model poprawiony omega F r wobec omega F^2 z preregu 1193 ==
+  SF0 (p-Ps, SSF 1): zmierzone -4.1622e-05; poprawiony -4.0051e-05 (stosunek 1.039); 1193 -8.0101e-05 (stosunek 0.520)
+  SF1 (o-Ps, SSF 1): zmierzone +4.1461e-05; poprawiony +4.0054e-05 (stosunek 1.035); 1193 +8.0109e-05 (stosunek 0.518)
+  AF0 (p-Ps, SSF 1000): zmierzone -4.0262e-02; poprawiony -3.8695e-02 (stosunek 1.040); 1193 -7.5893e-02 (stosunek 0.531)
+  AF1 (o-Ps, SSF 1000): zmierzone +4.4364e-02; poprawiony +4.1506e-02 (stosunek 1.069); 1193 +8.4735e-02 (stosunek 0.524)
+== R3: udzial pracy prowadzenia: Wp na jednostke czasu / (omega |dJ/dt|), t > 1e4 ==
+  PF0: Wp/czas +5.3481e-10, omega |dJ/dt| 3.2861e-08, udzial +0.0163
+  PF1: Wp/czas +5.4867e-10, omega |dJ/dt| 3.2856e-08, udzial +0.0167
+  AF0: Wp/czas +5.7702e-10, omega |dJ/dt| 3.0896e-08, udzial +0.0187
+  AF1: Wp/czas +5.5424e-10, omega |dJ/dt| 3.5040e-08, udzial +0.0158
+H1195w (czestosc IF/KF w 10 % modelu): TAK
+H1195f (poprawiony model w 10 % dla AF0, AF1, SF0, SF1): TAK
+H1195p (udzial prowadzenia zmienia sie o <= 0,01 (AF wobec PF)): TAK
+H1195g (GLOWNA: f): TAK

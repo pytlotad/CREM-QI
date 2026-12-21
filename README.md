@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd „połowa” w audycie 1193 (audyt 1195)
+
+W audycie 1193 zmiana tempa spadku orbity wyszła o połowę mniejsza, niż przewidywaliśmy. Przyczyną był nasz rachunek, nie
+program ani fizyka. Orbita traci energię w tempie mocy promieniowania, a ta moc to siła reakcji razy prędkość; w
+przewidywaniu wzięliśmy zamiast niej kwadrat zmiany siły, co podwaja zależność od promienia. Z poprawnym rachunkiem
+pomiary zgadzają się w 4–7 %, częstość obiegu w jednej tysięcznej, a pole prowadzące dokłada niecałe 2 % mocy. Wniosek o
+sile między spinami się nie zmienia.
+
 #### Kontakt z jądra prototypu: dobra orbita, za szerokie jądro (audyt 1194)
 
 Sprawdziliśmy dokładniej pomysł autora, by punkt kontaktu rozmyć szerokością jądra, którą prototyp już ma. Rozdzieliliśmy

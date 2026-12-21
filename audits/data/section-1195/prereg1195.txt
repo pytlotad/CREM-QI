@@ -18,3 +18,16 @@ KANALY: p-Ps (F0) i o-Ps (F1) osobno.
 PRZEWIDYWANIE: w, f, p TAK.
 DECYZJA (z gory): f TAK -> czynnik 0,52 to blad modelu w preregu 1193 (moc z |dF/dt|^2 zamiast F_rr . v); sila spin-spin i jej skutek
  dzialaja zgodnie z fizyka; wniosek 1193 bez zmian, H1193a dostaje wyjasnienie.  f NIE -> czynnik niewyjasniony; raport z R1 i R3.
+
+UZUPELNIENIE 1 (2026-12-21 09:12:00)
+CZASY: jedno uruchomienie ana1195.py po commicie 4529155d.
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1195.txt):
+ R1: d omega/omega IF0 -1,9525e-2 (model -1,9539e-2, 0,999), IF1 +2,0561e-2 (+2,0542e-2, 1,001).
+ R2: SF0 -4,16e-5 (poprawiony -4,01e-5, 1,039; 1193: 0,520), SF1 +4,15e-5 (1,035), AF0 -4,03e-2 (-3,87e-2, 1,040), AF1 +4,44e-2 (+4,15e-2, 1,069).
+ R3: udzial prowadzenia PF0 0,0163, PF1 0,0167, AF0 0,0187, AF1 0,0158.
+WERDYKTY: w, f, p TAK; g TAK.
+PO FAKCIE: reszta 3,5-7 % ponad model poprawiony -- rzedu udzialu prowadzenia (1,6-1,9 %) i nieliniowosci przy SSF 1000; bez dalszego
+ rozbioru.
+DECYZJA: czynnik 0,52 z 1193 = blad modelu w preregu 1193 (moc z |dF/dt|^2 zamiast F_rr . v; poprawnie zjazd ~ omega F r ~ r^-4).
+ Sila spin-spin i jej skutek zgodne z fizyka; wniosek 1193 bez zmian; H1193a wyjasnione.

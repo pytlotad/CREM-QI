@@ -1,0 +1,16 @@
+  B_k2: END bez STOP True, J - 2 +2.966e-05, x -2.230e-05, kontakty / zdarzenia ['1989', '1989']; E - E(ZP_k2) +10950.974 MHz = +45.2896 ueV; z dJ (mu/n^3) +10943.068 MHz
+  O_k2: END bez STOP True, J - 2 +6.518e-05, x +1.324e-05, kontakty / zdarzenia ['1989', '1989']; E - E(ZP_k2) +25560.159 MHz = +105.7083 ueV; z dJ (mu/n^3) +25542.864 MHz
+  O_k4: END bez STOP True, J - 2 +6.270e-05, x +5.094e-06, kontakty / zdarzenia ['1989', '1989']; E - E(ZP_k4) +25560.101 MHz = +105.7081 ueV; z dJ (mu/n^3) +25549.998 MHz
+  Pp_k2: END bez STOP True, J - 2 +2.975e-06, x -4.900e-05, kontakty / zdarzenia ['1989', '1989']; E - E(ZP_k2) -25.352 MHz = -0.1048 ueV; z dJ (mu/n^3) -25.440 MHz
+H1215h: TAK
+H1215k: TAK (o-Ps B + C: k2 +25560.159, k4 +25560.101 MHz; k4 / k2 - 1 = -2.26e-06, prog 0,01)
+  tor 1116: B (Darwin 2S) +10950.974 MHz (linia 923 +10880.148, stosunek 1.00651); C o-Ps +14609.185 MHz (linia 923 +14520.658, stosunek 1.00610; LO +14599.045, 1.00069)
+H1215s (GLOWNA): TAK (prog 2 %)
+H1215p: TAK (C p-Ps -10976.326 MHz; C(p) / C(o) -0.75133 wobec -3/4 (LO: kontakt 4/7, anihilacja 3/7 nadsubtelnej), prog 2 %)
+  raport: 2^3S1 - 2^1S0 w prototypie +25585.511 MHz = 11.7173 mm = 105.8132 ueV (bez pomiaru w tabeli; LO 7/12 alpha^4 mc^2 / 8 x s^2 = 25534.907 MHz)
+== nu_J o-Ps w calosci z toru 1116: baza A -14602.129 + B +10950.974 + C +14609.185 = +10958.030 MHz (1205 / 1214: +10798.677; LO +10949.284) ==
+  nu2: +8844.584 MHz = 33.8956 mm = 36.5783 ueV; wobec 8627.94(0.95) Sheldon i in. 2023: +216.644 MHz (+0.0251, +228 sigma); w 1214 +57.291
+  nu1: +12957.128 MHz = 23.1373 mm = 53.5864 ueV; wobec 13012.42(1.68) Hagena i in. 1993: -55.292 MHz (-0.0042, -33 sigma); w 1214 -214.645
+  nu0: +15527.967 MHz = 19.3066 mm = 64.2185 ueV; wobec 18501.02(0.61) Gurung i in. 2020: -2973.053 MHz (-0.1607, -4874 sigma); w 1214 -3132.406
+  2^3S1 - 2^1P1 (regula singletu): +10958.030 MHz = 27.3582 mm = 45.3188 ueV wobec 11180(6,4) Ley i in. 1994: -221.970 MHz (-0.0199); w 1211 -381.323
+kanaly: o-Ps -- O (+1/2, +1/2), linie nu_J i 2^3S1 - 2^1P1; p-Ps -- Pp (+1/2, -1/2; HFC SS = -3/4, bez anihilacji), raport 2^1S0; B bez spinu wspolne

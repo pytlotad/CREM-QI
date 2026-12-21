@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Linie pozytonium n = 2 w całości z jednego toru (audyt 1215)
+
+Ostatni kawałek starszej linii prototypu w liniach pozytonium n = 2 to były dwa składniki stanu 2S: poprawka Darwina
+oraz kontakt elektronu z pozytonem z wirtualną anihilacją. Przenieśliśmy je do toru 1116 i puściliśmy cztery biegi.
+Oba składniki wyszły takie same jak wcześniej, z dokładnością 0,6 %. Teraz wszystkie linie pozytonium n = 2 pochodzą z
+jednego toru. Część bez spinu zgadza się z rachunkiem kwantowym rzędu wiodącego do 0,08 %. Odchylenia od pomiarów
+(ν₂ +2,5 %, ν₁ −0,4 %, ν₀ −16 %, przejście o-Ps → p-Ps −2,0 %) biorą się więc tylko z klasycznego modelu spinu
+i z braku poprawek QED. Silnik nadal jest bliżej pomiarów.
+
 #### Spin pozytonium w nowym torze prototypu (audyt 1214)
 
 Na życzenie autora wróciliśmy do zamkniętego etapu: policzyliśmy część spinową linii pozytonium n = 2 w torze 1116,

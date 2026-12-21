@@ -1,0 +1,16 @@
+PREREG 1212 2026-12-21 17:08:46 -- klasyczny czlon dipol-dipol singletu Ps w 2^1P1: czy regula S = 0 z 1211 wynika klasycznie; bez biegow
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1211).  Drzewo bazowe dfb35a38 (audyt 1211).  Kod bez zmian.
+TLO: 1211 przyjal regule singletu S = 0 (import): w 2^1P1 brak czlonow spinowych.  Klasycznie antyrownolegle spiny e+ e- maja rownolegle
+  momenty m, |m| = g alpha / 4 (j.a.), a U = m^2 (1 - 3 (m.r)^2) / r^3.  Grep przed preregiem: import #9 (izotropia stanu s silnika), 483
+  (stozek 3P_J), 491 (n z waga r^-3 izotropowe w plaszczyznie), #8 (silnik: energia 1P1 nie zalezy od spinow -- z QM) -- klasycznej
+  energii singletu w 2P nikt nie liczyl.
+ANALIZA ana1212.py (mpmath 30 cyfr): <r^-3> po czasie na torusie (2, 3/2) Langera kwadratura w anomalii mimosrodowej; U dla trzech orientacji m:
+  (a) prostopadle do plaszczyzny (spiny wzdluz L, jak o-Ps J = 2 w 964), (b) w plaszczyznie jednorodnie, (c) izotropowo; raport z <r^-3> QM
+  (czynnik 9/8 = import Borna) i skutek dla linii 1211.
+REGULY:
+  H1212c: kwadratura <r^-3> = mu^3 / (n^3 L^3) do 1e-20 wzglednie.
+  H1212i (GLOWNA): |U(c)| <= 1e-12 MHz oraz |U(a)|, |U(b)| >= 100 MHz -> regula S = 0 wynika klasycznie tylko przy izotropii orientacji pary.
+WIEDZA UPRZEDNIA I PROGNOZA (w glowie przed preregiem): U(a) = m^2 <r^-3>; z <r^-3> QM = 1/192 daje (alpha^2 / 768) Ha ~ +456 MHz = b_LO
+  z 1201 (tensor); klasycznie (8/9) ~ +405 MHz; U(b) = -U(a) / 2; U(c) = 0.  Wszystkie reguly TAK.
+DECYZJA z gory: TAK -- regula S = 0 zostaje importem (izotropia orientacji = obrotowa niezmienniczosc singletu, tresc kwantowa); waga importu
+  w MHz zapisana w bilansie; NIE -- raport.

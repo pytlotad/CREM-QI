@@ -1,0 +1,25 @@
+PREREG 1204 2026-12-21 13:12:45 -- tor 1116 bez spinu na orbicie Langera S (n 2, L 1/2): czy niedobor 0,87 stanu S Ps z linii 923 jest ogolny
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 2 po 1203).  Drzewo bazowe f504ea03 (audyt 1203).  Silnik nietkniety, local1159 bez zmian.
+TLO: 1202 / 1203: w linii 923 (local923) poziom S (2, 1/2) Ps = 0,869 celu Sommerfeld(mu) + BG przy H -> 0 (+2 370 MHz), wodor w tej linii
+  zgodny (945).  1169: tor 1116 (local1159) bez spinu na torusie kolowym (2, 2) daje Ps = Sommerfeld(mu) + BG do +0,002 MHz.
+  Pytanie: czy tor 1116 na orbicie (2, 1/2) (e = sqrt(15)/4 = 0,968) daje 1 (niedobor nalezy do linii 923) czy 0,87 (ogolny).
+UKLAD: runs/jobs1204.py = linie 1169 (ZH wodor M1 1836,15267343, ZX M1 50, ZP Ps M1 1; MS 0, SPHI 0, AEPSI 0, GAM ~ mu, WAUTO 1, H 0,0025)
+  z E0 = 0,968245836552 (oba wpisy linii) i KAPPA = KAPR = -2e-6 (k2) lub -4e-6 (k4); TEND 2e5.  6 biegow, runs/all.sh: xargs -P 3,
+  nice -n 5, ulimit -v 2500000, LC_ALL=C.
+ANALIZA ana1204.py: odczyt poziomu D jak ana1169 (1112); cel T = Sommerfeld(mu) przy (Jr, L) = (3/2, 1/2) + BG (wzor ana1169); Q = D / T.
+  Okno wczesne 5e3-2e4 (stan przygotowania), pozne 1e5-2e5 (stan wyewoluowany; reguly), polowki 1e5-1,5e5 / 1,5e5-2e5.
+  Sprawdzona przed preregiem na archiwum 1169 (CHECK=1169): odtwarza r' -0,0044 / +0,0021 / +0,0021 MHz (ZH / ZX / ZP).
+REGULY:
+  H1204h: kazdy bieg END bez STOP, |J_orb - 2| <= 1e-4 i |x| <= 1e-3 w oknie poznym.
+  H1204k: |Q(k4) - Q(k2)| <= 0,01 dla kazdej pary (przesuniecie od blokady).
+  H1204c (kontrola): wodor ZH k2 |Q - 1| <= 0,01.
+  H1204p (glowna): Ps ZP k2 -- TAK = klasa A |Q - 1| <= 0,02 (niedobor nalezy do linii 923); NIE z klasa B 0,85 <= Q <= 0,89 (niedobor
+    ogolny dla dynamiki dwoch cial na L = 1/2) lub C (ani A, ani B).  ZX raport (zaleznosc od nu).
+  Kanaly: bez spinu p-Ps = o-Ps i wodor F = 0 = F = 1 z konstrukcji (ten sam bieg) -- zgodnosc kanalow nie jest wynikiem.
+DECYZJA z gory: A przy TAK h, k, c -- niedobor 0,87 to cecha linii 923 (zegary / blokada starej linii), obecny prototyp go nie ma: watek zamkniety,
+  wyniki S Ps z 923-965 (L6) oznaczone jako dotkniete; B -- brak czlonu dwucialowego przy perycentrum, nastepny krok skan nu (ZX + dodatkowe M1);
+  C lub NIE h / k / c -- raport bez wniosku, przyczyna w odczycie / blokadzie na orbicie e 0,968.
+WIEDZA UPRZEDNIA: wyniki 1202 / 1203 i 1169 jak wyzej.  Przed preregiem trzy proby dymne ZP (2, 1/2) TEND 5000 przy KAPPA -2e-7 / -2e-6 / -2e-5
+  (dobor sily blokady): odczytane tylko J_orb - 2 (start +3e-3; przy -2e-7 prawie stale, -2e-6 maleje do +1e-4, -2e-5 oscyluje +-1e-3), x
+  (do 6e-4 / 3e-3) i rmin; poziomu D nie odczytano.  Na tej podstawie KAPPA -2e-6 / -4e-6 i TEND 2e5.  Krok H 0,0025 bez kontroli zbieznosci
+  (w 923 blad kroku przy H 0,005 to 6 % niedoboru, rzad 2 -- przy 0,0025 oczekiwane ok. 1,5 %, ponizej progow klas).

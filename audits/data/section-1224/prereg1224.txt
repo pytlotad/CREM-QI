@@ -1,0 +1,17 @@
+PREREG 1224 2026-12-21 21:26:38 -- czesc c linii Ps n 2 toru 1116 z blokiem m alpha^5: bilans z importem #24 (720) i z pelnym alpha^5 wzoru 640
+POLECENIE AUTORA: "Zrobmy 1"; po moim ostrzezeniu (640 / 720: reszta ~268 MHz = blok m alpha^5, import #24 silnika) wybor "Bilans z importem
+  #24".  Drzewo bazowe 7683a312.  Bez biegow; import jawny, nie wyprowadzenie.
+DANE: tor 1116: nu_J z 1222 (18 270,994 / 12 784,940 / 8 399,291), 2^3S1 - 2^1P1 = c_P 10 958,030 (1215), LO 10 949,284.  640 (formula640.txt):
+  #24 = formula - silnik = +266,04 MHz w kazdym przedziale; alpha^5 niezalezne od spinu 2S +357,39, 2P -2,91; alpha^5 spinowe S: wzor -125,6871,
+  silnik (jedna petla 575) -31,4218; P spinowe w silniku jak we wzorze (w torze 1116 przez g_e w biegach spinu 1214).
+WARIANTY: V1 = +266,04 (import #24 tak jak w silniku; silnik ma juz -31,42 czesci S spinowej, tor 1116 nie).  V2 = +357,39 + 2,91 - 125,6871
+  = +234,6129 (pelny blok alpha^5 S i niezalezny od spinu; tor 1116 bez zadnego alpha^5 w S).
+JUZ PRZED PREREGIEM (ujawnione, rachunek w glowie): V1 reszty ok. +36...+44 (c_P - c +266,04 = +37,6 plus reszty spinowe 1222); V2 ok. +4,6 /
+  +7,1 / +6,0 i singlet +12,6 MHz.  Reguly rozstrzygniete przed preregiem; zapisane, zeby wynik byl jawny.
+REGULY (ana1224.py): H1224a: V1 -- rozrzut czterech reszt <= 15 MHz i srednia w [33, 42] MHz.  H1224b: V2 -- |reszta nu_J| <= 10 MHz.
+  Raport: c_P - LO, V1 - V2 (= brakujaca w torze 1116 jedna petla S spinowa), linie w MHz / mm / ueV.
+PRZEWIDYWANIE: a TAK, b TAK.
+DECYZJA (z gory): a i b TAK -> czesc c toru 1116 = LO + 8,7 MHz; z pelnym alpha^5 (import #24 w postaci wzoru 640 plus jedna petla S) linie
+  Ps n 2 zgadzaja sie z pomiarem do ~10 MHz; reszta = nadwyzka toru nad LO (8,7) + m alpha^6 / teoria - pomiar.  W tabeli bilansu: #24 i
+  jedna petla S = importy QED, prototyp ich nie wyprowadza.  b NIE -> raport.
+KANALY: o-Ps (nu_J), p-Ps / o-Ps (2^3S1 - 2^1P1).

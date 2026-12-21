@@ -1,0 +1,28 @@
+PREREG 1191 2026-12-21 08:17:36 -- zamkniecie kanalu 2 fal dla o-Ps: ktora czesc reguly jest klasyczna (moment pedu fal), a ktora kwantowa (bez biegow)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po analizie "jaki mechanizm pompuje p-Ps i o-Ps").  Drzewo af627a42.
+TLO: roznica p/o w silniku = zasada IV: wspolna gestosc kontaktu, p-Ps -> 2 gamma, o-Ps -> 3 gamma z eps_OP (import #11).  Gestosc
+ kontaktu musi byc wspolna (ta sama wchodzi do nadsubtelnej Ps, Ritter 1984).  Pytanie: skad zamkniecie 2 gamma dla S = 1.
+WIEDZA PRZED PREREGIEM: twierdzenie Landaua-Yanga (Landau 1948, Yang 1950): stan J = 1 nie rozpada sie na dwa fotony -- znam wynik;
+ Beth 1936 (Phys. Rev. 50, 115): pomiar momentu pedu swiatla kolowego, J/E = 1/omega.  Nowe tu: rozdzielenie na czesc klasyczna i
+ kwantowa w jednym rachunku.
+ANALIZA (ana1191.py, numpy, bez biegow):
+ R1: klasyczna wiazka gaussowska kolowa (przyblizenie przyosiowe, Ez z warunku poprzecznosci, B = rot E / ik), omega J_z / E dla
+     k w0 = 10, 30, 100, h = +-1.
+ R2: dwie fale przeciwbiezne (ped zero, rowne energie): J_z = (h1 - h2) E/omega na fale; przy E = hbar omega (Planck) w jednostkach hbar.
+ R3: obrot R_y(pi) konfiguracji h1 = h2 (J_z = 0): mapa dwoch modow 2 x 2 z pol wektorowych w 64 losowych punktach; klasycznie
+     (amplitudy a1, a2 dowolne) wartosci wlasne mapy; kwantowo (po jednym kwancie w modzie, stan Focka |1,1>) permanent mapy.
+     Stan |J, M = 0> ma wartosc wlasna P_J(-1) = (-1)^J.
+REGULY:
+ H1191w: |omega J_z / E - h| <= 1e-3 przy k w0 = 100 dla h = +-1.
+ H1191z: zbior J_z = {-2, 0, 2} (|J_z| = 1 nieosiagalne).
+ H1191k: klasycznie wartosci wlasne R3 = {-1, +1} (J = 1, M = 0 klasycznie dozwolone).
+ H1191q: kwantowo permanent = +1 (J = 1, M = 0 zabronione; z z: J = 1 zabronione calkowicie).
+ H1191p: J = 0 dozwolone w obu opisach (= q, bo +1 dostepne zawsze).
+ H1191g = w, z, k, q.
+KANALY: p-Ps (S = 0, J = 0) i o-Ps (S = 1, J = 1) osobno; 1S, L = 0, wiec J = S.
+PRZEWIDYWANIE: wszystkie TAK.
+DECYZJA (z gory): g TAK -> regula "o-Ps nie 2 gamma" = czesc klasyczna (moment pedu fal kolowych, J/E = 1/omega; z Planckiem wyklucza
+ |M| = 1) + czesc kwantowa (jeden kwant na mod, symetria Bosego; wyklucza M = 0).  Wpis importu #11 dostaje ten podzial; liczba
+ eps_OP (koszt alpha trzeciego fotonu i czynnik Ore-Powella) bez zmian.  k NIE -> klasycznie tez zabronione (mocniejsze); q NIE -> blad
+ rachunku (wbrew Landau-Yang).

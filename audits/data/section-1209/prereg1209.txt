@@ -1,0 +1,14 @@
+PREREG 1209 2026-12-21 15:58:45 -- domkniecie Artykul.md 5.3 (tabela prototypu) wobec bilansu Model.md po 1202-1208; bez biegow
+POLECENIE AUTORA: wybor "Domkniecie 5.3 Artykul (Recommended)" (AskUserQuestion po 1208; diagnoza tau 2p odpadla: L7 zamkniety w 986, 983).
+  Drzewo bazowe e24e4b74 (audyt 1208).  Kod bez zmian.
+PROCEDURA: comp1209.py (mapa wierszy bilansu Model.md -> wiersze tabeli 5.3 albo cytowania w tekscie Artykul.md, zapisana przed zmianami).
+  Przed zmianami (out/comp1209a.txt): H1209m NIE -- brak wierszy dla prowadzenia faza pola (linia 2P toru 1116; stany 1S / 2S / 2P) i odrzutu
+  Barkera-Glovera.  Zmiany planowane: (1) Artykul 5.3: nowe wiersze "prowadzenie faza pola, linia 2P z pelnej dynamiki" (10 969,0888 MHz,
+  +0,0438 MHz, 2,9 sigma [1116, 1133, 1163, 1173]), "odrzut poziomu (Barker-Glover)" ([1169, 1204, 1205, 1207]), "1S-2S o-Ps" (+4,70e-7 [1207]);
+  wiersz tau(2p) uzupelniony o 0,976 x przy W = a0/(2 mu) [1156]; jedno zdanie stanu po 1202-1208 w akapicie pod tabela.  (2) Model.md wiersz
+  bilansu tau 2p uzupelniony o 1156 (0,976 x; Ps 0,983 x 3,19 ns), zeby liczby artykulu mialy zrodlo w bilansie.
+REGULY (po zmianach, out/comp1209b.txt):
+  H1209m (GLOWNA): kazdy wiersz bilansu ma odpowiednik w tabeli 5.3 albo cytowanie w tekscie Artykul.md.
+  H1209n: kazda liczba w wierszach nowych / zmienionych tabeli 5.3 wystepuje w bloku bilansu Model.md.
+WIEDZA UPRZEDNIA: wszystkie liczby znane z audytow zrodlowych; mapa i lista wierszy do zmiany ustalone po pierwszym przebiegu (przed zmianami).
+DECYZJA z gory: TAK -- 5.3 zgodne z bilansem; nastepny krok do autora (nowy etap; kandydaci w raporcie).

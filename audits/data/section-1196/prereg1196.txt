@@ -1,0 +1,35 @@
+PREREG 1196 2026-12-21 09:23:58 -- kontakt Fermiego-Segre na stanach S z L calkowitym: 1S / 2S jako L = 1 (m_s +1/2), wodor F = 0 / F = 1, Ps p-Ps / o-Ps
+
+POLECENIE AUTORA: "Zrobmy 1" (kandydat 1 po 1195: kontakt Fermiego-Segre w prototypie -- 2 Z mu^2 na okres stanu S, wybor przez L - m_s = 1/2).
+ Drzewo 800d5e62.
+IDEA: |psi_ns(0)|^2 = (Z mu^2 / pi) dE/dn = 2 Z mu^2 / T (Fermi, Segre 1933).  Gestosc = waga na okres x tempo obiegow; okres zalezy tylko od
+ energii, wiec orbita L = 1 (struktura Diraca, 1125-1126) ma ten sam okres co L = 1/2 i powinna nosic pelny kontakt.  Stala 2 Z mu^2 zostaje
+ importem (ta sama co 955); zysk strukturalny: usuniecie konfliktu 1184 / 1138 (brak orbity dajacej naraz Diraca i kontakt).
+PROGRAM: local1196.cpp = local1193 + FSEG (domyslnie 0 -> bajtowo jak local1193; wymaga HFC != 0, DARW 0, DSEL 0, MS2 != 0): w kazdym zdarzeniu
+ cyklu skok fazy psi -HFC 2 pi DJ955 SS955 (jak 955), gdy l = round(|Lc| - m_s - 1/2) = 0, m_s = MS2 sgn(Lc) (regula spojnosci 1125).  DARW zostaje 0
+ (Darwin jest w orbicie L = |kappa|; SPHI tego wymaga); wybor 947 (|Lc| < 1) nieuzyty.
+BIEGI (runs/jobs1196.py, all.sh, xargs -P 4): linie bez zmian + HFC=1 FSEG=1.
+ HC0 / HC1 = 1126 C1P_F0 / C1P_F1 (wodor 1S jako kolowa L = 1, m_s +1/2), HS0 / HS1 = 1126 S2P_F0 / S2P_F1 (2S jako L = 1), TEND 5e4;
+ HM0 = 1126 C1M_F0 (L = 1, m_s -1/2 -> l = 1, kontrola: brak kontaktu); PK0 / PK1 = 1190 KF0 / KF1 (Ps 1S L = 1, p-Ps / o-Ps), TEND 1e5.
+ Odniesienia HFC 0: archiwa runs1126.tar.xz i runs1190.tar.xz (local1193 bez FSEG odtwarza je wiersz w wiersz -- sprawdzone, ponizej).
+WIEDZA PRZED PREREGIEM (ujawniona; proby w scratchpadzie, TEND 2000 i 600):
+ - local1196 bez FSEG = local1193 bajtowo (HC0, PK0, HM0); local1193 = archiwa 1126 / 1190 wiersz w wiersz (316 / 316, 157 / 157).
+ - FSEG: kontakty = zdarzenia (HC0 318 / 318, PK0 159 / 159), HM0 0 / 318 i wynik = bez FSEG.
+ - dJ = J(FSEG) - J(bez) do t 2000: wodor HC0 -1,7 ... -2,0e-7 (cel -1,62e-7); Ps PK0 narasta powoli: -2,6e-6 przy t 2000 (10 % celu -2,67e-5).
+ - waga na zdarzenie jest stala od 955; tempo kontaktu = tempo cykli, wiec R2 jest bliskie konstrukcji; jedyne wejscia dynamiczne R4 to dJ i tempo.
+ - liczby R4 (HFS, tau) to w duzej mierze wzor: HFS wodoru 1S z wzoru +5,8e-4 od Hellwiga (C = 137, bez poprawek odrzutu / Breita),
+   tau p-Ps / o-Ps z poprawka jednopetlowa (import) +7,2e-4 / +2,3e-4 od pomiaru.
+ANALIZA (ana1196.py): R1 kontakty / zdarzenia, HM0 = archiwum; R2 tempo kontaktu / (mu / 2 pi n^3); R3 dJ srednie w oknie (wodor 2,5e4-5e4,
+ Ps 5e4-1e5) wobec dJ_c = DJ955 SS; R4 raport: HFS wodoru 1S / 2S z dJ wobec 1420,405751768 MHz (Hellwig i in. 1970) i 177,5568343 MHz
+ (Kolachevsky i in. 2009); Ps 1S kontakt + anihilacja wirtualna 1/4 (import) wobec 203,38910(74) GHz (Ritter i in. 1984); tau z tempa kontaktu
+ wobec 125,142(27) ps (Al-Ramadhan, Gidley 1994) i 142,037(26) ns (Vallery i in. 2003).
+REGULY:
+ H1196s: kontakt w kazdym zdarzeniu HC0, HC1, HS0, HS1, PK0, PK1; zero kontaktow w HM0 i wiersze HM0 = archiwum.
+ H1196r: tempo kontaktu / (mu / 2 pi) w 1e-3 dla HC0, HC1, PK0, PK1.
+ H1196j: |dJ / dJ_c - 1| <= 0,05 dla HC0, HC1, PK0, PK1 (2S tylko raport: szum J S2P sd 5e-5 >> sygnal).
+ H1196g (GLOWNA) = s i j.
+KANALY: wodor F = 0 / F = 1, Ps p-Ps / o-Ps osobno.
+PRZEWIDYWANIE: s TAK, r TAK; j: wodor TAK, Ps niepewne (powolne narastanie dJ w probie).
+DECYZJA (z gory): g TAK -> kontakt na okres z wyborem L - m_s = 1/2 dziala na orbitach L = 1: prototyp ma orbite dajaca naraz strukture Diraca
+ i pelny kontakt (konflikt 1184 / 1138 usuniety na poziomie prototypu; stala 2 Z mu^2 nadal import); przeniesienie do silnika = decyzja autora.
+ g NIE przez Ps j -> raport czasu odpowiedzi blokady; bez dopasowania; g NIE przez s -> regula wyboru bledna.

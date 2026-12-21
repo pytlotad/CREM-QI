@@ -1,0 +1,5 @@
+Audit 1196 -- kontakt Fermiego-Segre (FSEG) na stanach S z L calkowitym; wodor F = 0 / F = 1, Ps p-Ps / o-Ps.
+prereg1196.txt       prereg
+local1196.cpp        = ../section-1193/local1193.cpp + FSEG (domyslnie 0 -> bajtowo jak local1193)
+runs/jobs1196.py     linie 1126 (C1P_F0 / F1, S2P_F0 / F1, C1M_F0) i 1190 (KF0 / KF1) + HFC=1 FSEG=1; runs/all.sh xargs -P 4
+ana1196.py           RUNS=<dir> python3 -B ana1196.py; odniesienia z ../section-1126/runs/runs1126.tar.xz i ../section-1190/runs/runs1190.tar.xz

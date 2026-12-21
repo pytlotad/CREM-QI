@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Poprawka: równość p-Ps i o-Ps w spadku była z konstrukcji (audyt 1192)
+
+W audytach 1189–1190 napisaliśmy, że p-Ps i o-Ps spadają w tym samym tempie (1,0001), i uznaliśmy to za wynik. Autor
+uznał to za podejrzane i miał rację. W tym trybie prototypu spin zmienia tylko fazy pola prowadzącego, a siły, które
+zabierają energię, zależą wyłącznie od ładunków. Oba kanały musiały więc spadać jednakowo. Poprawiliśmy opisy. Wniosek, że
+stosunek czasów życia p-Ps i o-Ps (1135) nie pochodzi z orbity, trzyma się — ale z pomiarów: gdyby o-Ps rzadziej
+spotykał się w kontakcie, nadsubtelna pozytonium wyniosłaby 88 GHz zamiast zmierzonych 203 GHz, a cały stosunek 1135
+mieści się w samym akcie anihilacji (1134,45 z poprawkami). Z orbity pochodzi natomiast sam czas życia, przez to, jak
+często cząstki są w kontakcie. Prawdziwy test w biegu wymagałby sił zależnych od spinu.
+
 #### Dlaczego o-Ps nie rozpada się na dwa fotony — ile w tym klasyki (audyt 1191)
 
 Pytanie brzmiało: co mogłoby różnie „pompować” p-Ps i o-Ps, żeby przy stałym poziomie dochodziło do nagłej anihilacji.

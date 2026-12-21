@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Kontakt z jądra prototypu: dobra orbita, za szerokie jądro (audyt 1194)
+
+Sprawdziliśmy dokładniej pomysł autora, by punkt kontaktu rozmyć szerokością jądra, którą prototyp już ma. Rozdzieliliśmy
+dwie przyczyny niedoboru. Samo rozmycie, policzone na prawdziwej funkcji falowej, zostawia czwartą część gęstości w
+punkcie zero. Orbita klasyczna dokłada już niewiele: na orbicie stanu S odtwarza tę rozmytą wartość w 80 %, przy n = 1
+i n = 2. Kłopotem jest więc szerokość jądra — to szerokość pola prowadzącego, za duża dla kontaktu. Żeby trafić, jądro
+musiałoby być trzy razy węższe, a takiej liczby nie umiemy wyprowadzić, więc jej nie przyjęliśmy. Ta droga do kontaktu w
+prototypie jest zamknięta.
+
 #### Siła między spinami: działa, ale w złą stronę (audyt 1193)
 
 Dodaliśmy do prototypu siłę magnetyczną między spinami elektronu i pozytonu (dipol–dipol). W p-Ps momenty magnetyczne są

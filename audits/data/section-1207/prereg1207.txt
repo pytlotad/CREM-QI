@@ -20,3 +20,15 @@ WIEDZA UPRZEDNIA I PROGNOZA (przed preregiem): w 1206 zapowiedzialem, ze niedobo
   (okna puste, poziom 1S NaN) -- tylko przejscie kodu, kontrola 1204 i parsowanie 930 / 963.
 DECYZJA z gory: n TAK -- linia 1S - 2S Ps przeliczona; tabela 1206 / bilans: wiersz 1S - 2S z poprawka; reszta to czesc spinowa stanow S (963) i
   import U; n NIE -- raport.
+
+UZUPELNIENIE 1 (2026-12-21 15:50:39)
+CZASY: build 15:15:52, ALLDONE 15:50:03 (2 / 2 done, .err puste); analiza out/ana1207.txt; biegi runs/runs1207.tar.xz (out/runs usuniete).
+ODSTEPSTWA: brak.
+WYNIKI: 1S (1, 1/2) Ps tor 1116: k4 Q 1,000061 (D - T -6,988 MHz = -2,89e-2 ueV), k8 1,000059 (-6,825); J - 1 -2e-7 / +2e-7, x -3e-5.
+  Kontrola odczytu 1204 zgodna.  Poprawka linii (tor 1116 2S - 1S +96 849,537 MHz wobec linii 923): p-Ps -372,568, o-Ps -327,151 MHz.
+  o-Ps 963: 1 233 608 123,325 -> 1 233 607 796,174 MHz = 243,020885 nm = 5,10179191 eV; wobec Fee 1993 +906,925 -> +579,774 MHz (+4,70e-7, +181 sigma).
+  o-Ps 930 (H, import U): +355,640 -> +28,489 MHz (+2,31e-8, +9 sigma).  p-Ps 963 1 233 785 423,049 MHz (bez pomiaru).
+  Zgodne z prognoza (+574 / +22).
+WERDYKTY: H1207h TAK, H1207k TAK (1e-6), H1207s TAK (1,000061), H1207n (GLOWNA) TAK (907 -> 580 MHz).
+DECYZJA: linia 1S - 2S o-Ps przeliczona bez niedoboru S; pozostale +580 MHz to czesc spinowa stanow S z dynamiki (963: h_K - U +551 MHz w linii);
+  z importem U (930) linia +28 MHz.  Wiersz bilansu 1S - 2S zaktualizowany.

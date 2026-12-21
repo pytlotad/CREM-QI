@@ -1,0 +1,16 @@
+cele Sommerfeld(mu) + BG: 1S -114980.4613 MHz, 2S -18136.4309 MHz
+kontrola odczytu (1204 ZP_k2, n 2): D -18137.9129 MHz (ana1204: -18137.9129) zgodne; Q 1.000082
+  1S k4: END bez STOP True, J - 1 -1.788e-07, x -3.300e-05; D wczesne -114984.0929 (Q 1.000032), pozne -114987.4495 MHz (Q 1.000061), D - T -6.9882 MHz (-2.890e-02 ueV)
+  1S k8: END bez STOP True, J - 1 +2.387e-07, x -3.247e-05; D wczesne -114987.5765 (Q 1.000062), pozne -114987.2864 MHz (Q 1.000059), D - T -6.8250 MHz (-2.823e-02 ueV)
+H1207h: TAK (k4 True, k8 True)
+H1207k: TAK (Q(k8) - Q(k4) -1.42e-06, prog 0,01)
+H1207s: TAK (1S Q 1.000061, prog |Q - 1| <= 1e-3)
+== linia 1S - 2S: czesc bez spinu linii 923 (R00 przy H, 930) -> tor 1116 ==
+  pPs: linia 923 1S -112807.061 (Q 0.98110), 2S -15584.956 (Q 0.85932), 2S - 1S +97222.105 MHz; tor 1116 2S - 1S +96849.537 MHz; poprawka linii -372.568 MHz
+    963 (POST HOC 2): 1,233,785,795.617 -> 1,233,785,423.049 MHz = 242.985897 nm = 5.10252652 eV
+    930 (H, import U): 1,233,785,575.950 -> 1,233,785,203.382 MHz = 242.985940 nm = 5.10252561 eV
+  oPs: linia 923 1S -112758.585 (Q 0.98068), 2S -15581.897 (Q 0.85915), 2S - 1S +97176.687 MHz; tor 1116 2S - 1S +96849.537 MHz; poprawka linii -327.151 MHz
+    963 (POST HOC 2): 1,233,608,123.325 -> 1,233,607,796.174 MHz = 243.020885 nm = 5.10179191 eV; wobec Fee 1993 +906.925 -> +579.774 MHz (+4.700e-07, +181 sigma, +2.3978 ueV)
+    930 (H, import U): 1,233,607,572.040 -> 1,233,607,244.889 MHz = 243.020993 nm = 5.10178963 eV; wobec Fee 1993 +355.640 -> +28.489 MHz (+2.309e-08, +9 sigma, +0.1178 ueV)
+H1207n (GLOWNA): TAK (o-Ps 963: |blad| 906.925 -> 579.774 MHz)
+kanaly: biegi bez spinu (p-Ps = o-Ps z konstrukcji); linie p-Ps / o-Ps roznia sie czescia spinowa z 963 i R00 linii 923; p-Ps bez pomiaru 1S - 2S (raport)

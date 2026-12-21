@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Linia 1S–2S pozytonium po naprawie stanów S (audyt 1207)
+
+Policzyliśmy w obecnym prototypie także stan podstawowy pozytonium; trafia w poprawkę relatywistyczną z dokładnością
+lepszą niż jedna dziesięciotysięczna. W starszej wersji oba stany S, 1S i 2S, były zawyżone o podobną wartość, około
+2,2–2,6 GHz, więc w ich różnicy błąd prawie się znosił. Po naprawie linia 1S–2S ortopozytonium odbiega od pomiaru
+o 580 MHz zamiast 907 MHz. Resztę wnosi część spinowa stanów S liczona dynamicznie; gdy zastąpić ją wartością
+z silnika, odchyłka spada do 28 MHz.
+
 #### Tabela prototyp–silnik–pomiar po poprawkach pozytonium (audyt 1206)
 
 Uaktualniliśmy tabelę z audytu 1200, w której prototyp i silnik stoją obok pomiarów. Trzy linie pozytonium n = 2 mają

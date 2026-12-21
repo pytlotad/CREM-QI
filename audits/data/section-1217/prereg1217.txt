@@ -18,3 +18,16 @@ WIEDZA UPRZEDNIA (ujawniona): proba dymna 4000 j.a. (okno 2000-4000, test kodu):
 DECYZJA z gory: s TAK -> wiersz HFS1S_Ps tabeli z toru 1116 (importy bez zmian: 2/3 i <S1.S2>, 2 anihilacji); s NIE przy h, k TAK -> raport;
   h lub k NIE -> raport bez wniosku.
 KANALY: o-Ps -- O1_k4 / O1_k8; p-Ps -- P1_k4; nadsubtelna = o-Ps - p-Ps; B1 bez spinu wspolne.
+
+UZUPELNIENIE 1 (2026-12-21 20:48:51)
+CZASY: build 19:55:20, ALLDONE 20:47:50 (4 / 4 done, .err puste); analiza out/ana1217.txt (bez zmiennych srodowiska); tab1217.py (tab1216 z wierszem
+  HFS1S_Ps z ana1217, zgodnie z DECYZJA) -> out/tab1217.txt; biegi runs/runs1217.tar.xz, log out/runs1217.log (out/runs usuniete).
+  W trakcie biegow audyt 1218 (przeglad, bez biegow, niezalezny) zostal zapisany wczesniej.
+ODSTEPSTWA: brak.
+WYNIKI: kontakty = zdarzenia (15 913-15 916).  B (Darwin 1S) +87 607,705 MHz; C o-Ps +116 867,120, C p-Ps -87 811,053, C(p)/C(o) -0,75138;
+  kontakt X +117 081,404 (962: 1,00800), anihilacja +87 596,769 (962: 1,00794; udzial 0,4280); k8 / k4 - 1 = +5,8e-7.
+  Nadsubtelna Ps 1S 204 678,173 MHz = 1,4647 mm = 846,481 ueV; wobec Ritter 1984 203 389,1(0,74): +1 289,073 MHz (+6,34e-3, +1742 sigma);
+  w 962 -330,608; LO x s^2 204 279,260 MHz (1,00195).  Tabela: prototyp nadal nigdzie blizej pomiaru niz silnik (HFS1S_Ps |z| 1742 / 5,17).
+WERDYKTY: H1217h TAK, H1217k TAK, H1217s (GLOWNA) TAK, H1217p TAK; H1217z (tabela) TAK.
+DECYZJA (wg preregu): wiersz HFS1S_Ps z toru 1116.  Po fakcie: tor 1116 daje LO x 1,002; pomiar lezy ponizej LO o ok. 890 MHz (QED wyzszych
+  rzedow), wiec dawne -0,16 % w 962 bylo znoszeniem z niedoborem stanu S linii 923, jak nu2 w 1215.

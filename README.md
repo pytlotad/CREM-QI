@@ -12739,6 +12739,13 @@ dzięki czemu wzór Sommerfelda staje się wzorem Diraca. W pozytonium tego zgra
 wpisany, model musiałby wyprowadzić dwa stany elektronu z jakiegoś ruchu wewnętrznego, a tego dziś nie ma; dostępny
 jest tylko krok wspólny z orbitą — wyprowadzenie samej połówki Maslowa z pola falowego.
 
+#### Nadsubtelna pozytonium 1S w nowym torze (audyt 1217)
+
+Przeliczyliśmy w torze 1116 rozszczepienie stanu podstawowego pozytonium między o-Ps i p-Ps. Wyszło 204 678 MHz,
+czyli dokładnie rachunek kwantowy najniższego rzędu (z dokładnością 0,2 %) i 0,63 % powyżej pomiaru. Starsza linia
+prototypu dawała tylko 0,16 % odchylenia, ale przez przypadek: jej stan S miał niedobór, który znosił się z brakującymi
+poprawkami QED. Prototyp nadal nigdzie nie jest bliżej pomiaru niż silnik.
+
 #### Prototyp, silnik i pomiar po domknięciu linii pozytonium (audyt 1216)
 
 Uaktualniliśmy tabelę, w której każdą zmierzoną wielkość porównujemy z prototypem i z silnikiem. Weszły do niej

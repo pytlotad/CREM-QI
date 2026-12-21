@@ -1,0 +1,26 @@
+PREREG 1203 2026-12-21 10:56:32
+Audyt 1203 -- zbieznosc w kroku calkowania H poziomu S (2, 1/2) Ps (seria 923, q 10, k 20 / 40 / 80), osobno p-Ps i o-Ps.
+Drzewo bazowe 2e811036 (audyt 1202).  Silnik nietkniety.  Program ../section-923/local923.cpp bez zmian (domyslny H 0.005).
+
+PYTANIE: 1202 pokazal, ze przeciecie poziomu D stanu S (2, 1/2) Ps to 0,860 celu Sommerfeld(mu) + Barker-Glover (+2534 MHz o-Ps 923)
+  w czterech seriach, a P (2, 3/2) 0,998.  Czy niedobor S to blad kroku (peryapsis orbity L = 1/2 jest bardzo blisko) czy wlasnosc dynamiki?
+
+BIEGI: 12 = linie 923 P_P_P_{pPs,oPs}_n2_L1_q10_k{20,40,80} + H=0.0025 (H2_) i H=0.00125 (H4_), z ../section-923/runs/jobs923.py.
+  Krok H 0.005 = archiwum ../section-923/runs/runs923_2.tar.xz (bez ponownego biegu).  TEND 60000 jak 923.
+  runs/all.sh: kompilacja, xargs -P 3, nice -n 5, ulimit -v 2500000, LC_ALL=C.
+
+ANALIZA ana1203.py (napisana przed wynikami, sprawdzona na archiwum: o-Ps H 0.005 R0 -2.372531998e-06 Ha = 0,86028 celu, +2534,091 MHz
+  jak 1202; p-Ps 0,86044, +2531,049 MHz): R0 = przeciecie liniowe D(k) przy k -> 0 maszyneria ../section-964/ana964.py (jak ana965),
+  cel = Sommerfeld(mu) + BG jak ana1202; MHz przez s^2 = (137 / 137,036)^2.
+
+HIPOTEZY (osobno p-Ps i o-Ps):
+  H1203z (glowna): |R0(H/4) - R0(H)| < 0,05 |R0(H) - cel|  -> TAK: niedobor 0,86 nie jest bledem kroku.
+  H1203r: R0(H/4) / cel w oknie 0,855-0,865.
+  Po fakcie (bez werdyktu): rzad zbieznosci i ekstrapolacja Richardsona z trzech krokow; roznica o-Ps - p-Ps przy kazdym H.
+
+DECYZJA z gory: z TAK -- 0,86 to wlasnosc dynamiki S na L = 1/2, nastepny krok to jej przyczyna (fizyka, nie numeryka); z NIE -- poziomy S
+  Ps (i S wodoru) trzeba przeliczyc przy mniejszym H, zanim cokolwiek o S zostanie przypisane fizyce.
+
+WIEDZA UPRZEDNIA: wynik 1202 (0,860 w czterech seriach o roznych przelacznikach, P 0,998); zamkniecie L3 (945) zapisalo "Ps energia 0,86 (2S)"
+  bez wyjasnienia; 920 badal krok H/2 dla poziomow 1S / 2S wodoru (H/2 -0,24 ueV), nie dla Ps.  Przed preregiem jeden bieg kontrolny
+  o-Ps k20 przy H 0.005 i TEND 3000 (24 s): 27 / 27 wierszy bajtowo jak archiwum 923 -- tylko kontrola kompilacji, bez wartosci poziomu.

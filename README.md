@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Linia pozytonium o-Ps → p-Ps w prototypie (audyt 1211)
+
+W tabeli zgodności brakowało w prototypie linii 2³S₁ → 2¹P₁, w której ortopozytonium przechodzi w parapozytonium.
+W stanie 2¹P₁ spiny tworzą singlet, więc według mechaniki kwantowej nie dokładają żadnych członów spinowych; ten stan
+to zwykły stan P bez spinu, który prototyp już liczy. Linia wychodzi 3,4 % poniżej pomiaru. Największą część różnicy
+stanowią poprawki QED, których prototyp nie ma; reguła „singlet bez członów spinowych” jest tu wpisana, nie wyprowadzona.
+
 #### Odchyłka dla masy 50 razy większej to nie błąd kroku (audyt 1210)
 
 Na wydłużonej orbicie stanu S układ z cięższą cząstką 50 razy masywniejszą od elektronu odbiegał od wzoru o 39 MHz,

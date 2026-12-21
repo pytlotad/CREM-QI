@@ -13,3 +13,17 @@ REGULY:
 KANALY: Ps o-Ps / p-Ps, H F = 0 / F = 1 albo srodek F -- jak w ana1046; linie prototypu w MHz, nm i eV.
 DECYZJA (z gory): z i t TAK -> tabela wchodzi do Model.md i Artykulu jako stan porownania; wiersze, w ktorych prototyp jest najdalej od pomiaru
  przy liczbie z dynamiki (nie z braku importu), sa kandydatami do dalszej pracy.
+
+UZUPELNIENIE 1 (2026-12-21 10:41:40)
+CZASY: tab1200.py uruchomiony po commicie 1f9f82ea; po pierwszym uruchomieniu poprawione przepisanie pomiarow (ponizej), drugie uruchomienie = wynik.
+ODSTEPSTWA: w skrypcie z preregu pomiary przepisalem z wydruku ana1046 z bledami: Fee 1233607216 zamiast 1233607216,4; sigma nu1 1,7 zamiast
+ hypot(0,67; 1,54) = 1,679, Ley 6,4 zamiast hypot(5; 4) = 6,403, muD 0,011 zamiast 0,0114, tau p-Ps / o-Ps zaokraglone zamiast z tempa jak w
+ ana1046 (7990,9(1,7) / 7,0404(10)(8) us^-1).  Poprawione wg ana1046.py; wiersze tabeli i werdykty bez zmiany kierunku; format sigma.
+WYNIKI (out/tab1200.txt): 22 wiersze (z wariantem 1196 HFS Ps); prototyp liczy 14, nie liczy 8 (2^3S1-2^1P1, 2P3/2-2S1/2, 3D5/2-3S1/2, tau 3p,
+ 1S-2S H, gJ, mu H, mu D).  |z| prototyp / silnik: tau o-Ps 1,33 / 0,32, tau p-Ps 2,68 / 0,70, 2P3/2-2P1/2 2,92 / 0,02, tau 2p 9,65 / 1,07,
+ 1S-2S o-Ps 283 / 1,43, HFS Ps 1S 447 / 5,17 (1196: 3978), HFS 2P1/2 898 / 0,37, nu0 1009 / 4,28, nu1 1375 / 0,09, nu2 2728 / 1,12,
+ HFS 2S 1,1e4 / 120 (klasa P), Lamb 3,3e5 / 1,43, HFS 1S 4,9e8 / 6,5e6 (klasa P).
+WERDYKTY: H1200z TAK, H1200t TAK (glowna TAK); H1200p TAK (prototyp nigdzie blizej pomiaru niz silnik).
+DECYZJA: tabela wchodzi do Model.md i Artykulu.  Podzial przyczyn: (i) brak importu QED w prototypie (Lamb, HFS 2P1/2 bez sprzezenia spinow,
+ HFS 1S / 2S bez poprawek, czesc HFS / 1S-2S Ps); (ii) liczby z dynamiki daleko od pomiaru: nu0 / nu1 / nu2 (L6, -3 % / +18 % / +30 %) i tau 2p
+ (-2,4 %, 9,7 sigma); (iii) blisko pomiaru: tau p-Ps / o-Ps (1196, gestosc z dynamiki + import wierzcholka), linia 2P toru 1116 (+0,044 MHz).

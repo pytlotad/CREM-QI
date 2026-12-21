@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Prototyp i silnik obok siebie wobec pomiarów (audyt 1200)
+
+Zestawiliśmy w jednej tabeli 21 pomiarów, z którymi porównujemy silnik, i dla każdego wpisaliśmy najnowszą liczbę z
+prototypu, sprawdzając, że stoi dokładnie w pliku wynikowym jego audytu. Prototyp liczy 14 z tych wielkości i w żadnej
+nie jest bliżej pomiaru niż silnik. Najlepiej wypadają czasy życia pozytonium (różnica 2–6 dziesięciotysięcznych) i linia
+2P wodoru (0,044 MHz od pomiaru). Duże różnice mają dwa źródła: prototyp nie ma poprawek elektrodynamiki kwantowej, które
+silnik bierze z teorii, oraz kilka linii pozytonium n = 2, liczonych dawno na starszych orbitach, odbiega o 3–30 %.
+
 #### Orbity Diraca w silniku: możliwe, ale nic nie dają (audyt 1199)
 
 Przejrzeliśmy cztery ostatnie miejsca, które miały blokować przejście silnika na orbity Diraca: moc promieniowania, cel

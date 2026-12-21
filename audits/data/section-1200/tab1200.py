@@ -7,21 +7,24 @@ C_MHZ_NM = 299792458e-6 * 1e9  # nm * MHz
 H_EV = 4.135667696e-9            # eV per MHz
 def three(f): return f'{f:.4f} MHz = {C_MHZ_NM / abs(f):.6g} nm = {abs(f) * H_EV:.6e} eV' if f else '0'
 ENG = os.path.join(D, 'section-1046', 'out', 'ana1046.txt')
+# measured lifetimes from the decay rates exactly as in ana1046: p-Ps 7990,9(1,7) us^-1, o-Ps 7,0404(10)(8) us^-1
+TP, SP = 1e6 / 7990.9, 1e6 * 1.7 / 7990.9**2
+TO, SO = 1e3 / 7.0404, 1e3 * math.hypot(0.0010, 0.0008) / 7.0404**2
 # key, channel, unit, engine, measurement, sigma, citation, prototype value (string or None), source file, note
 R = [
  ('HFS1S_Ps', 'Ps o-p', 'MHz', 203392.9295, 203389.1, 0.74, 'Ritter et al., PRA 30, 1331 (1984)', '203058.492', 'section-962/out/ana962.txt',
   'L6 (962): S na L 1/2, kontakt Fermiego + anihilacja wirtualna jako fazy; importy <S1.S2>, wsp. anihilacji'),
  ('HFS1S_Ps*', 'Ps o-p', 'MHz', 203392.9295, 203389.1, 0.74, 'Ritter et al. 1984', '206.3327', 'section-1196/out/ana1196.txt',
   '1196 (L = 1, C = 137): kontakt z dynamiki (dJ) + anihilacja 1/4 analitycznie (GHz w pliku)'),
- ('1S-2S_oPs', 'Ps o', 'MHz', 1233607220.9639, 1233607216.0, 3.2, 'Fee et al., PRL 70, 1397 (1993)', '1,233,608,123.325', 'section-963/out/ana963.txt',
+ ('1S-2S_oPs', 'Ps o', 'MHz', 1233607220.9639, 1233607216.4, 3.2, 'Fee et al., PRL 70, 1397 (1993)', '1,233,608,123.325', 'section-963/out/ana963.txt',
   '963 POST HOC 2 (h_K); regula glowna 963 dala +102 354 MHz (NIE)'),
  ('nu0', 'Ps o', 'MHz', 18498.4108, 18501.02, 0.61, 'Gurung et al., PRL 125, 073002 (2020)', '17885.671', 'section-965/out/ana965.txt', 'L6 (965) model wektorowy quasi-3D, <1/r^3> x 9/8 import'),
- ('nu1', 'Ps o', 'MHz', 13012.5719, 13012.42, 1.7, 'Hagena et al., PRL 71, 2887 (1993)', '15321.491', 'section-965/out/ana965.txt', 'L6 (965)'),
+ ('nu1', 'Ps o', 'MHz', 13012.5719, 13012.42, math.hypot(0.67, 1.54), 'Hagena et al., PRL 71, 2887 (1993)', '15321.491', 'section-965/out/ana965.txt', 'L6 (965)'),
  ('nu2', 'Ps o', 'MHz', 8626.8737, 8627.94, 0.95, 'Sheldon et al., PRL 131, 043001 (2023)', '11219.453', 'section-965/out/ana965.txt', 'L6 (965)'),
- ('23S1-21P1', 'Ps o/p', 'MHz', 11185.5368, 11180.0, 6.4, 'Ley et al., Hyperfine Interact. 89, 327 (1994)', None, None, 'prototyp nie liczy (brak 2^1P1)'),
- ('tau_pPs', 'Ps p', 'ps', 125.161, 125.1423494, 0.027, 'Al-Ramadhan, Gidley, PRL 72, 1632 (1994)', '125.2136', 'section-1196/out/ana1196.txt',
+ ('23S1-21P1', 'Ps o/p', 'MHz', 11185.5368, 11180.0, math.hypot(5, 4), 'Ley et al., Hyperfine Interact. 89, 327 (1994)', None, None, 'prototyp nie liczy (brak 2^1P1)'),
+ ('tau_pPs', 'Ps p', 'ps', 125.161, TP, SP, 'Al-Ramadhan, Gidley, PRL 72, 1632 (1994)', '125.2136', 'section-1196/out/ana1196.txt',
   '1196: tempo kontaktu z dynamiki x wzor jednopetlowy (import)'),
- ('tau_oPs', 'Ps o', 'ns', 142.045709, 142.0373842, 0.026, 'Vallery et al., PRL 90, 203402 (2003)', '142.0717', 'section-1196/out/ana1196.txt', '1196, jak wyzej, eps_OP import'),
+ ('tau_oPs', 'Ps o', 'ns', 142.045709, TO, SO, 'Vallery et al., PRL 90, 203402 (2003)', '142.0717', 'section-1196/out/ana1196.txt', '1196, jak wyzej, eps_OP import'),
  ('Lamb', 'H (F-srodek)', 'MHz', 1057.834371, 1057.8298, 0.0032, 'Bezginov et al., Science 365, 1007 (2019)', ('-66.595', '+66.492'), 'section-1126/out/ana1126.txt',
   '1126: D(2S jako L 1) - D(2P1/2), srednia F; prototyp bez QED (import #25 nieobecny)'),
  ('2P32-2S12', 'H (F-srodek)', 'MHz', 9911.210385, 9911.2, 0.012, 'Hagley, Pipkin, PRL 72, 1172 (1994)', None, None, 'nie liczone osobno; bez Lamba = linia 2P'),
@@ -40,7 +43,7 @@ R = [
   '1128 tylko wklad ponad Diraca +22,397 MHz; bez Lamba (QED) linii nie ma'),
  ('gJ_H', 'H g', 'ppm', -17.7075147, -17.709, 0.013, 'Tiedeman, Robinson, PRL 39, 602 (1977)', None, None, 'nie liczone'),
  ('muH', 'H g', 'ppm', 0.025045, 0.0272082, 0.01, 'Winkler et al., PRA 5, 83 (1972)', None, None, 'nie liczone'),
- ('muD', 'D g', 'ppm', -0.02815049871, -0.0342038, 0.011, 'MIT-84 (CODATA 2022 D42)', None, None, 'nie liczone')]
+ ('muD', 'D g', 'ppm', -0.02815049871, -0.0342038, 0.0114, 'MIT-84 (CODATA 2022 D42)', None, None, 'nie liczone')]
 P('=== T2: kazda liczba prototypu wystepuje doslownie w pliku zrodlowym ===')
 t2 = True; eng = open(ENG).read()
 for k, ch, u, e, m, s, cit, pv, src, note in R:
@@ -56,7 +59,7 @@ for k, ch, u, e, m, s, cit, pv, src, note in R:
     else: pr = float(pv.replace(',', '')) * (1e3 if k == 'HFS1S_Ps*' else 1)
     ze, zp = (e - m) / s, (None if pr is None else (pr - m) / s)
     rows.append((k, zp, ze))
-    P(f'{k:11s} {ch:13s} pomiar {m} ({s}) {u} -- {cit}')
+    P(f'{k:11s} {ch:13s} pomiar {m:.12g} ({s:.3g}) {u} -- {cit}')
     P(f'    silnik   {e} {u}: {e - m:+.6g} {u}, z {ze:+.2f}, wzgl. {e / m - 1:+.3e}')
     P(f'    prototyp ' + ('nie liczy' if pr is None else f'{pr:.6f} {u}: {pr - m:+.6g} {u}, z {zp:+.2f}, wzgl. {pr / m - 1:+.3e}') + f'  [{note}]')
     if pr is not None and u == 'MHz': P(f'    prototyp w trzech jednostkach: {three(pr)}; reszta {(pr - m) * H_EV * 1e6:+.4g} ueV')

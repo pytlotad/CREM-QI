@@ -3,8 +3,8 @@
 # Level reading as ana1204 (1112), D in MHz at C = 137 scaled by s^2 (HA of ana1097).  ENV: S1204 = dir with unpacked 1204 runs (default: unpack).
 import os, re, math, tarfile, numpy as np
 from mpmath import mpf, sqrt as ms
-D = DD = os.path.dirname(os.path.abspath(__file__)); RUNS = os.environ.get('RUNS', os.path.join(D, 'out', 'runs')); OUT = []
-p = os.path.join(D, '..', 'section-1112', 'ana1112.py'); s = open(p).read(); __file__ = p; exec(s[s.index('import os'):s.index('# (1) shift runs')]); D = DD
+D = DD = os.path.dirname(os.path.abspath(__file__)); RUNS = RUNS0 = os.environ.get('RUNS', os.path.join(D, 'out', 'runs')); OUT = []
+p = os.path.join(D, '..', 'section-1112', 'ana1112.py'); s = open(p).read(); __file__ = p; exec(s[s.index('import os'):s.index('# (1) shift runs')]); D = DD; RUNS = RUNS0   # 1205: exec of ana1112 overwrites RUNS
 pr = lambda t: print(t, flush=True)
 def P(t): OUT.append(t); pr(t)
 S1204 = os.environ.get('S1204', '/tmp/claude-1000/s/069245006898/scratchpad/u1204')

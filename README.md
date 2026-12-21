@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Linie pozytonium n = 2 po naprawie części bez spinu (audyt 1205)
+
+Policzyliśmy stan P pozytonium w obecnym prototypie i wstawiliśmy poprawną różnicę stanów S i P do rozkładu linii
+z audytu 1201. Dwie linie, które odbiegały o 18 i 30 %, zbliżyły się do pomiaru na 0,7 % i 1,7 %. Trzecia linia (J = 0),
+która wcześniej wyglądała dobrze, odbiega teraz o 17 %: jej poprzednia zgodność brała się z przypadkowego znoszenia się
+błędów. To, co zostało, siedzi w części spinowej, liczonej jeszcze starszą wersją, i w poprawkach QED. Pełna teoria
+w silniku wciąż jest bliżej pomiarów.
+
 #### Obecny prototyp nie ma niedoboru stanu S pozytonium (audyt 1204)
 
 Przenieśliśmy obliczenia bez spinu, które w audycie 1169 dały dokładną relatywistykę pozytonium na orbicie kołowej, na

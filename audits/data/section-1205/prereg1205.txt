@@ -21,3 +21,19 @@ PROGNOZA (rachunek w glowie przed preregiem, ujawniona): przy A_nowe = cel blad 
 DECYZJA z gory: n TAK -- czesc bez spinu naprawiona; porownanie z silnikiem (tabela 1200) w raporcie;
   pozostaly blad to spin (a 0,78, tensor 0,16 LO) i QED.  Uwaga: hybryda -- B, C i spin licza sie w linii 923 (C i P spin na orbitach bez
   niedoboru: C 0,995 LO, P 0,998); n NIE -- raport, rozklad do ponownego sprawdzenia.
+
+UZUPELNIENIE 1 (2026-12-21 15:07:20)
+CZASY: build 14:37:32, ALLDONE 15:06:50 (2 / 2 done, .err puste); analiza out/ana1205.txt; biegi runs/runs1205.tar.xz (out/runs usuniete).
+ODSTEPSTWA: (1) ana1205.py po biegach: exec kodu ana1112 nadpisuje RUNS (ana1112 czyta RUNS ze srodowiska -- dlatego test na plikach
+  podstawionych z RUNS w srodowisku przeszedl), wiec bez zmiennej srodowiska skrypt szukal ../section-1112/out/runs.  Poprawka RUNS = RUNS0 po
+  exec; reguly, progi i wzory bez zmian.
+WYNIKI: P (2, 3/2) Ps: k2 Q 1,000009 (D - T -0,033 MHz), k4 1,000031 (-0,109); J - 2 5e-8 / -4e-9, x -1e-5 / -3e-5.
+  A tor 1116 = D_S - D_P = -14 602,129 MHz wobec celu -14 600,679 (-1,449; k4 -14 602,417).  Baza +10 798,677 MHz (1201: +13 327,604).
+  nu2 +8 690,526 MHz = 34,4965 mm = 35,9411 ueV, model - pomiar +62,586 MHz (+0,73 %), w 1201 +2 591,513 (-97,6 %);
+  nu1 +12 792,564 MHz = 23,4349 mm = 52,9058 ueV, -219,856 MHz (-1,69 %), w 1201 +2 309,071 (-90,5 %);
+  nu0 +15 356,744 MHz = 19,5219 mm = 63,5104 ueV, -3 144,276 MHz (-17,0 %), w 1201 -615,349 (blad 5,1 x wiekszy).
+  Zgodne z prognoza (+64 / -218 / -3 143).
+WERDYKTY: H1205h TAK, H1205k TAK (2e-5), H1205p TAK (1,000009), H1205a TAK (-1,45 MHz), H1205n (GLOWNA) TAK (97,6 % / 90,5 %).
+DECYZJA: czesc bez spinu Ps n = 2 naprawiona torem 1116; pozostaly blad nu_J to spin z linii 923 (nu0 -2 741 MHz: J = 0, a 0,78 i tensor
+  0,16 LO), w nu2 / nu1 takze QED wyzszych rzedow (-233 / -238 MHz).  Silnik (tabela 1200) nadal blizej pomiaru (|z| 1,1 / 0,09 / 4,3 wobec
+  66 / 131 / 5 155).  Hybryda: B, C i spin z linii 923.

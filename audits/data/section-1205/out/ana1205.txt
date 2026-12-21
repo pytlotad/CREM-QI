@@ -1,0 +1,15 @@
+cele (MHz): S (2, 1/2) Sommerfeld(mu) -17794.2362 + BG -342.1947 = -18136.4309; P (2, 3/2) -3193.5813 + BG -342.1704 = -3535.7517; A z celu -14600.6792
+  S k2: END bez STOP True, J - 2 +3.037e-06, x -4.894e-05; D wczesne -18155.8266 (Q 1.001069), pozne -18137.9129 MHz (Q 1.000082), D - T -1.4820 MHz (-6.129e-03 ueV)
+  S k4: END bez STOP True, J - 2 +5.334e-07, x -5.709e-05; D wczesne -18125.9804 (Q 0.999424), pozne -18138.2774 MHz (Q 1.000102), D - T -1.8465 MHz (-7.637e-03 ueV)
+  P k2: END bez STOP True, J - 2 +4.833e-08, x -1.007e-05; D wczesne -3535.9753 (Q 1.000063), pozne -3535.7844 MHz (Q 1.000009), D - T -0.0327 MHz (-1.350e-04 ueV)
+  P k4: END bez STOP True, J - 2 -3.663e-09, x -2.599e-05; D wczesne -3536.1937 (Q 1.000125), pozne -3535.8602 MHz (Q 1.000031), D - T -0.1085 MHz (-4.487e-04 ueV)
+H1205h: TAK (P k2 True, P k4 True)
+H1205k: TAK (Q(k4) - Q(k2) P +2.15e-05, prog 0,01)
+H1205p: TAK (P Q 1.000009, prog |Q - 1| <= 1e-3)
+H1205a: TAK (A tor 1116 -14602.1285 MHz wobec celu -14600.6792, roznica -1.4493; prog 10 MHz; k4: -14602.4172)
+== nu_J o-Ps (2^3S1 - 2^3P_J): baza = A (tor 1116) -14602.129 + B +10880.148 + C +14520.658 = +10798.677 MHz (1201: A -12073.202, baza +13327.604) ==
+  nu2: +8690.526 MHz = 34.4965 mm = 35.9411 ueV wobec 8627.94(0.95) Sheldon et al., PRL 131, 043001 (2023): model - pomiar +62.586 MHz (+0.0073, +66 sigma); w 1201 +2591.513; |bledu| mniej o 97.6 %
+  nu1: +12792.564 MHz = 23.4349 mm = 52.9058 ueV wobec 13012.42(1.68) Hagena et al., PRL 71, 2887 (1993): model - pomiar -219.856 MHz (-0.0169, -131 sigma); w 1201 +2309.071; |bledu| mniej o 90.5 %
+  nu0: +15356.744 MHz = 19.5219 mm = 63.5104 ueV wobec 18501.02(0.61) Gurung et al., PRL 125, 073002 (2020): model - pomiar -3144.276 MHz (-0.1700, -5155 sigma); w 1201 -615.349; |bledu| mniej o -411.0 %
+H1205n (GLOWNA): TAK (nu2 97.6 %, nu1 90.5 %, prog 80 %; nu0 raport -411.0 %)
+kanaly: biegi bez spinu (p-Ps = o-Ps z konstrukcji); nu_J to przejscia o-Ps; p-Ps 2^1S0 - 2^1P1: brak skladnikow w 965, nie liczone

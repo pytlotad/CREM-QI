@@ -1,0 +1,14 @@
+PREREG 1228 2026-12-21 21:54:55 -- nadsubtelna Ps 1S toru 1116 (1217) + jedna petla alpha^5 - podwojne a_e, wobec Rittera 1984 (metoda 1224-1226)
+POLECENIE AUTORA: "zgodnie z rekomendacja" (kandydat 1 po 1227).  Drzewo bazowe ab3a62d1.  Bez biegow.
+SPRAWDZENIE ZAMKNIETYCH ETAPOW: 962 (HFS linii 923), 1196 (orbita L 1), 1217 (tor 1116: 204 678,173 MHz, "LO x 1,00195" sprostowane w 1225:
+  konwencja LO bez s^2), 575 (silnik: jedna petla).  Bilansu toru 1116 z jedna petla bez podwojnego a_e nie bylo.
+SKLAD: HFS = C(o) - C(p) (1217) + jedna petla -(alpha/pi)(8/9 + ln2/2) m alpha^4 (Karplus, Klein 1952; = 640 spinS(1)) - a_e w kontakcie
+  (4/7 LO ((g_e/2)^2 - 1); biegi G1 = g_e).  Raport: + (5/24) alpha^2 ln(1/alpha) m alpha^4; silnik; kanaly o-Ps / p-Ps wobec LO z g_e.
+JUZ PRZED PREREGIEM (ujawnione, rachunek w glowie): dynamika ok. +20 MHz (kontakt 1,000154 i anihilacja 1,000029 z 1225); jedna petla
+  ok. -1005,5; a_e ok. -271; wynik ok. 203 401,6 MHz, +12,5 od Rittera (z ok. +17, 6e-5).
+REGULY: H1228d: |HFS toru - LO - a_e| / LO <= 2e-4.  H1228h (GLOWNA): |wynik / Ritter - 1| <= 1e-4 (Ritter i in., PRA 30, 1331 (1984),
+  203 389,10(74) MHz); z raportowane (niepewnosc pomiaru 3,6e-6 -- prog wzgledny, bo dynamika toru ma 1e-4).
+PRZEWIDYWANIE: d TAK, h TAK (z ok. +17).
+DECYZJA (z gory): d, h TAK -> HFS 1S toru 1116 z importem jednej petli w 6e-5; reszta = dynamika kontaktu (1,5e-4) i wyzsze rzedy QED;
+  "+1289 MHz" z 1217 to brak QED i a_e, nie dynamika.  NIE -> raport.
+KANALY: o-Ps (C o-Ps: kontakt +1/4, anihilacja) i p-Ps (C p-Ps: kontakt -3/4) osobno wobec LO z g_e; HFS = roznica.

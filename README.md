@@ -12734,7 +12734,7 @@ z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności).
 Po dodaniu poprawki kwantowej zostawało nam kilka MHz nadwyżki, którą przypisywaliśmy dynamice prototypu. Rozłożyliśmy
 ją na części i okazało się, że to nie dynamika: w biegach używamy zmierzonego czynnika g elektronu, a ten zawiera już
 mały kawałek tej samej poprawki kwantowej. Policzyliśmy go więc dwa razy. Po usunięciu podwójnego liczenia sama dynamika
-prototypu zgadza się z teorią rzędu wiodącego do trzech milionowych, a linie pozytonium n = 2 odbiegają od pomiaru o 1–4 MHz,
+prototypu zgadza się z teorią rzędu wiodącego do trzech stutysięcznych, a linie pozytonium n = 2 odbiegają od pomiaru o 1–4 MHz,
 prawie tak samo jak silnik. Przy okazji wyszło, że w jednym wcześniejszym porównaniu użyliśmy złej konwencji skali stałej
 struktury subtelnej; poprawiliśmy to.
 

@@ -1,0 +1,16 @@
+PREREG 1226 2026-12-21 21:35:10 -- linia 1S - 2S o-Ps w calosci z toru 1116 + bloki literaturowe (alpha^5, m alpha^6) metoda 1224 / 1225
+POLECENIE AUTORA: "zrobmy 2" (kandydat 2 po 1225).  Drzewo bazowe 4c77c8a7.  Bez biegow.
+SPRAWDZENIE ZAMKNIETYCH ETAPOW: 941 (rozklad linii 923), 963 (czesc spinowa S z linii 923, POST HOC 2), 1207 (czesc bez spinu z toru 1116;
+  decyzja: +580 MHz to czesc spinowa S linii 923; z importem U (930) +28 MHz).  Czesci spinowej S z toru 1116 (C 1215 / 1217) w linii 1S - 2S
+  jeszcze nie bylo; 963 / 1207 skladaja linie z maszynerii 930 (silnik EA / EB, R00 linii 923) -- tu skladam bez silnika.
+SKLAD: nu = 3/8 R_inf c (CODATA 2022, mu = m/2) + alpha^4 toru 1116 [(D2 - D1) z 1207 (+96 849,537) + (B2 - B1) + (C2 - C1) z 1215 / 1217]
+  + alpha^5 wzoru 640 (Pineda, Soto 1998: 1^3S1 - 2^3S1 = -1501,44 MHz; zgodne z Karshenboimem 2004) - a_e w kontakcie (podwojne, 1225)
+  [+ m alpha^6 z 1014: roznica linii silnika po / przed, raport].  Kontrola: alpha^4 toru wobec LO Ferrella (g = 2) + a_e.
+JUZ PRZED PREREGIEM (ujawnione, rachunek w glowie): alpha^4 toru ok. -82 065, LO ok. -82 006, a_e ok. -59,3 -> reszta ok. +0,1 MHz;
+  linia ok. +11 MHz od Fee, z m alpha^6 ok. +4.  Reguly rozstrzygniete przed preregiem; zapisane, zeby wynik byl jawny.
+REGULY (ana1226.py): H1226l: |alpha^4 toru - LO - a_e| <= 2 MHz.  H1226n (GLOWNA): |nu - Fee 1993| <= 15 MHz (Fee i in., PRL 70, 1397 (1993),
+  1 233 607 216,4(3,2) MHz).  Raport: z m alpha^6, silnik, linie w MHz / nm / eV.
+PRZEWIDYWANIE: l TAK, n TAK.
+DECYZJA (z gory): l, n TAK -> linia 1S - 2S o-Ps z toru 1116 (bez silnika) + importy QED zgodna z Fee do ~10 MHz; +580 MHz z 1207 to czesc
+  spinowa S linii 923 (zastapiona torem 1116), nie dynamika toru.  NIE -> raport skladnikow.
+KANALY: o-Ps (pomiar); p-Ps bez pomiaru 1S - 2S -- nie liczone.

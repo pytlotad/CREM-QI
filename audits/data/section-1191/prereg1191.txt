@@ -26,3 +26,17 @@ DECYZJA (z gory): g TAK -> regula "o-Ps nie 2 gamma" = czesc klasyczna (moment p
  |M| = 1) + czesc kwantowa (jeden kwant na mod, symetria Bosego; wyklucza M = 0).  Wpis importu #11 dostaje ten podzial; liczba
  eps_OP (koszt alpha trzeciego fotonu i czynnik Ore-Powella) bez zmian.  k NIE -> klasycznie tez zabronione (mocniejsze); q NIE -> blad
  rachunku (wbrew Landau-Yang).
+
+UZUPELNIENIE 1 (2026-12-21 08:18:02)
+CZASY: jedno uruchomienie ana1191.py po commicie 96c30036.
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1191.txt):
+ R1: omega J_z / E = +0,999950 (h = +1), -0,999950 (h = -1) przy k w0 = 10, 30, 100.  Odchylka 5e-5 identyczna przy kazdym k w0 --
+     krok siatki / w0 staly (8/800), wiec to blad roznic skonczonych (~ (d/w0)^2), nie fizyka.
+ R2: J_z w {-2, 0, +2}; |J_z| = 1 nieosiagalne.
+ R3: mapa modow [[0, 1], [1, 0]] dla h = +-1; klasycznie wartosci wlasne -1, +1; kwantowo permanent +1.
+WERDYKTY: w, z, k, q, p TAK; g TAK.
+DECYZJA: regula "o-Ps nie 2 gamma" = czesc klasyczna (moment pedu fal kolowych J/E = 1/omega, Beth 1936; z Planckiem E = hbar omega
+ wyklucza |M| = 1 wzdluz osi) + czesc kwantowa (jeden kwant na mod: wyklucza M = 0, klasycznie dozwolone).  Wpis #11 dostaje podzial;
+ liczba eps_OP (koszt alpha trzeciej fali i czynnik Ore-Powella 0,1230) bez zmian.  Kanaly: p-Ps (J = 0) 2 fale dozwolone w obu
+ opisach; o-Ps (J = 1) klasycznie tylko przez M = 0, kwantowo wcale.

@@ -1,0 +1,21 @@
+== R1: klasyczna wiazka kolowa, omega J_z / E (Beth 1936: moment pedu swiatla mierzony) ==
+  k w0 =   10: h = +1 -> +0.999950; h = -1 -> -0.999950
+  k w0 =   30: h = +1 -> +0.999950; h = -1 -> -0.999950
+  k w0 =  100: h = +1 -> +0.999950; h = -1 -> -0.999950
+== R2: dwie przeciwbiezne fale (pedy znosza sie, energie rowne): J_z = h1 - h2 w jednostkach E/omega na fale ==
+  h1 +1 (fala +z), h2 +1 (fala -z): J_z = +0
+  h1 +1 (fala +z), h2 -1 (fala -z): J_z = +2
+  h1 -1 (fala +z), h2 +1 (fala -z): J_z = -2
+  h1 -1 (fala +z), h2 -1 (fala -z): J_z = +0
+  zbior J_z = [-2, 0, 2]; |J_z| = 1 nieosiagalne (przy E = hbar omega na fale: J_z w jednostkach hbar)
+== R3: obrot R_y(pi) konfiguracji h1 = h2 (J_z = 0) ==
+  h = +1: mapa modow [[-0.000, +1.000], [+1.000, -0.000]]; klasycznie (a1, a2 dowolne) wartosci wlasne -1.000000, +1.000000; kwantowo (po jednym kwancie w modzie) permanent +1.000000
+  h = -1: mapa modow [[-0.000, +1.000], [+1.000, -0.000]]; klasycznie (a1, a2 dowolne) wartosci wlasne -1.000000, +1.000000; kwantowo (po jednym kwancie w modzie) permanent +1.000000
+  wymagane dla |J, M = 0>: (-1)^J -- J = 0: +1, J = 1: -1, J = 2: +1
+H1191w (R1 omega J_z / E = h do 1e-3 przy k w0 = 100): TAK
+H1191z (R2 |J_z| = 1 nieosiagalne): TAK
+H1191k (R3 klasycznie oba znaki (J = 1, M = 0 dozwolone)): TAK
+H1191q (R3 kwantowo tylko +1 (J = 1, M = 0 zabronione)): TAK
+H1191p (J = 0 (p-Ps) dozwolone w obu opisach): TAK
+H1191g (GLOWNA: w, z, k, q): TAK
+Wniosek wg regul: J = 1 -> 2 fale: |M| = 1 wykluczone przez moment pedu fal (klasyczne J/E = 1/omega + Planck E = hbar omega); M = 0 wykluczone dopiero przez jeden kwant na mod (symetria Bosego) -- klasycznie dozwolone.  Kanaly: p-Ps (J = 0) 2 fale dozwolone; o-Ps (J = 1) zabronione.

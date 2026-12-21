@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dlaczego o-Ps nie rozpada się na dwa fotony — ile w tym klasyki (audyt 1191)
+
+Pytanie brzmiało: co mogłoby różnie „pompować” p-Ps i o-Ps, żeby przy stałym poziomie dochodziło do nagłej anihilacji.
+Odpowiedź: nic w orbicie — gęstość kontaktu musi być wspólna, bo ta sama wchodzi do zmierzonej nadsubtelnej pozytonium.
+Różnica siedzi w samym zdarzeniu: o-Ps nie może oddać energii dwiema falami, musi trzema, a trzecia kosztuje czynnik α.
+Policzyliśmy, ile z tego zakazu wynika z klasycznej elektrodynamiki. Fala o polaryzacji kołowej niesie moment pędu równy
+energii podzielonej przez częstość (sprawdziliśmy to na wiązce: 0,99995). Dwie przeciwbieżne fale, każda z energią
+jednego kwantu, mają więc wzdłuż osi moment 0 albo ±2, nigdy ±1 — tę część zakazu daje klasyka. Pozostałą część (moment
+0 przy spinie 1) klasyczne fale dopuszczają; wyklucza ją dopiero to, że w każdej fali jest dokładnie jeden foton.
+p-Ps (spin 0) rozpada się na dwie fale w obu opisach. Liczba 3γ/2γ zostaje importem.
+
 #### To samo w stanie podstawowym (audyt 1190)
 
 Po audycie 1189 napisaliśmy, że stan podstawowy wodoru nie ma w prototypie blokady. To był błąd: nie trzyma tylko orbita

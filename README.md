@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Obecny prototyp nie ma niedoboru stanu S pozytonium (audyt 1204)
+
+Przenieśliśmy obliczenia bez spinu, które w audycie 1169 dały dokładną relatywistykę pozytonium na orbicie kołowej, na
+bardzo wydłużoną orbitę stanu S. Wodór, układ z masą 50 razy większą i pozytonium trafiają tam w poprawkę Sommerfelda
+z odrzutem do jednej tysięcznej; pozytonium do 0,01 %. Brak 13 % ze starszej wersji prototypu (audyty 923–1203) był więc
+cechą tamtej wersji, a nie fizyki dwóch równych mas. Wyniki starej wersji dla stanu S pozytonium trzeba traktować jako dotknięte.
+
 #### Niedobór stanu S pozytonium to nie błąd kroku (audyt 1203)
 
 Sprawdziliśmy, czy 86 % poprawki relatywistycznej stanu S pozytonium nie wynika ze zbyt dużego kroku całkowania przy

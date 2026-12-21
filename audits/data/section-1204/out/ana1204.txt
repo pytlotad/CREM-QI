@@ -1,0 +1,29 @@
+ZH_k2: M1 1836.15267343 mu 0.999455679425 nu 5.440243e-04; cel T = Sommerfeld(mu) -35569.1008 + BG -1.4885 = -35570.5893 MHz (-1.4711e+02 ueV)
+  END bez STOP True; J - 2: start +3.667e-04, pozno -7.987e-06; x pozno -3.992e-06
+  poziom D: okno wczesne 5000-20000 -35557.2563 MHz (Q 0.99963), pozne 100000-200000 -35572.4219 MHz (Q 1.00005); polowki -35572.4425 / -35572.4339 MHz
+  D - T = -1.8326 MHz = 163591.631 mm = -7.5789e-03 ueV; D - Sommerfeld(mu) bez BG -3.3211 MHz
+ZH_k4: M1 1836.15267343 mu 0.999455679425 nu 5.440243e-04; cel T = Sommerfeld(mu) -35569.1008 + BG -1.4885 = -35570.5893 MHz (-1.4711e+02 ueV)
+  END bez STOP True; J - 2: start -1.713e-04, pozno -5.139e-06; x pozno -7.909e-06
+  poziom D: okno wczesne 5000-20000 -35585.8186 MHz (Q 1.00043), pozne 100000-200000 -35572.7684 MHz (Q 1.00006); polowki -35572.7724 / -35572.7652 MHz
+  D - T = -2.1791 MHz = 137575.232 mm = -9.0121e-03 ueV; D - Sommerfeld(mu) bez BG -3.6676 MHz
+ZX_k2: M1 50.0 mu 0.980392156863 nu 1.922338e-02; cel T = Sommerfeld(mu) -34890.6592 + BG -51.5932 = -34942.2524 MHz (-1.4451e+02 ueV)
+  END bez STOP True; J - 2: start +3.475e-04, pozno -7.399e-06; x pozno -7.366e-06
+  poziom D: okno wczesne 5000-20000 -34976.5717 MHz (Q 1.00098), pozne 100000-200000 -34981.0508 MHz (Q 1.00111); polowki -34981.0579 / -34981.0578 MHz
+  D - T = -38.7984 MHz = 7726.926 mm = -1.6046e-01 ueV; D - Sommerfeld(mu) bez BG -90.3917 MHz
+ZX_k4: M1 50.0 mu 0.980392156863 nu 1.922338e-02; cel T = Sommerfeld(mu) -34890.6592 + BG -51.5932 = -34942.2524 MHz (-1.4451e+02 ueV)
+  END bez STOP True; J - 2: start -1.449e-04, pozno -8.240e-06; x pozno -1.138e-05
+  poziom D: okno wczesne 5000-20000 -34992.3885 MHz (Q 1.00143), pozne 100000-200000 -34981.4899 MHz (Q 1.00112); polowki -34981.4862 / -34981.4856 MHz
+  D - T = -39.2375 MHz = 7640.456 mm = -1.6227e-01 ueV; D - Sommerfeld(mu) bez BG -90.8307 MHz
+ZP_k2: M1 1.0 mu 0.500000000000 nu 2.500000e-01; cel T = Sommerfeld(mu) -17794.2362 + BG -342.1947 = -18136.4309 MHz (-7.5006e+01 ueV)
+  END bez STOP True; J - 2: start -1.429e-04, pozno +3.037e-06; x pozno -4.894e-05
+  poziom D: okno wczesne 5000-20000 -18155.8266 MHz (Q 1.00107), pozne 100000-200000 -18137.9129 MHz (Q 1.00008); polowki -18137.8828 / -18137.9033 MHz
+  D - T = -1.4820 MHz = 202290.379 mm = -6.1290e-03 ueV; D - Sommerfeld(mu) bez BG -343.6767 MHz
+ZP_k4: M1 1.0 mu 0.500000000000 nu 2.500000e-01; cel T = Sommerfeld(mu) -17794.2362 + BG -342.1947 = -18136.4309 MHz (-7.5006e+01 ueV)
+  END bez STOP True; J - 2: start -3.403e-05, pozno +5.334e-07; x pozno -5.709e-05
+  poziom D: okno wczesne 5000-20000 -18125.9804 MHz (Q 0.99942), pozne 100000-200000 -18138.2774 MHz (Q 1.00010); polowki -18138.2733 / -18138.2861 MHz
+  D - T = -1.8465 MHz = 162356.450 mm = -7.6365e-03 ueV; D - Sommerfeld(mu) bez BG -344.0413 MHz
+H1204h: TAK (ZH_k2 TAK, ZH_k4 TAK, ZX_k2 TAK, ZX_k4 TAK, ZP_k2 TAK, ZP_k4 TAK)
+H1204k: TAK (Q(k4) - Q(k2): ZH +0.00001, ZX +0.00001, ZP +0.00002; prog 0,01)
+H1204c: TAK (wodor Q 1.00005, prog |Q - 1| <= 0,01)
+H1204p: TAK (Ps Q 1.00008, klasa A (|Q - 1| <= 0,02: niedobor 923 nalezy do linii 923)); ZX Q 1.00111
+kanaly: bez spinu p-Ps = o-Ps i wodor F = 0 = F = 1 z konstrukcji (ten sam bieg)

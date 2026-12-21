@@ -23,3 +23,18 @@ WIEDZA UPRZEDNIA: wyniki 1202 / 1203 i 1169 jak wyzej.  Przed preregiem trzy pro
   (dobor sily blokady): odczytane tylko J_orb - 2 (start +3e-3; przy -2e-7 prawie stale, -2e-6 maleje do +1e-4, -2e-5 oscyluje +-1e-3), x
   (do 6e-4 / 3e-3) i rmin; poziomu D nie odczytano.  Na tej podstawie KAPPA -2e-6 / -4e-6 i TEND 2e5.  Krok H 0,0025 bez kontroli zbieznosci
   (w 923 blad kroku przy H 0,005 to 6 % niedoboru, rzad 2 -- przy 0,0025 oczekiwane ok. 1,5 %, ponizej progow klas).
+
+UZUPELNIENIE 1 (2026-12-21 14:33:36)
+CZASY: build 13:13:05, ALLDONE 14:32:51 (6 / 6 done, .err puste, bez STOP); analiza out/ana1204.txt; biegi runs/runs1204.tar.xz (out/runs usuniete).
+ODSTEPSTWA: brak.
+WYNIKI (okno pozne 1e5-2e5, Q = D / T, T = Sommerfeld(mu) + BG przy (Jr, L) = (3/2, 1/2)):
+  ZH wodor: k2 Q 1,00005 (D - T -1,833 MHz), k4 1,00006 (-2,179 MHz); J - 2 -8e-6 / -5e-6, x -4e-6 / -8e-6.
+  ZX M1 50: k2 Q 1,00111 (-38,798 MHz), k4 1,00112 (-39,238 MHz).
+  ZP Ps:    k2 Q 1,00008 (D - T -1,482 MHz = 202,3 m = -6,1e-3 ueV), k4 1,00010 (-1,847 MHz); bez BG D - Sommerfeld(mu) -343,68 MHz
+            (BG -342,19 MHz) -- wzor jednego ciala wykluczony jak w 1169.  Polowki okna roznia sie o <= 0,02 MHz (Ps), 0,01 (H, X).
+  Okno wczesne 5e3-2e4 (stan przygotowania, J - 2 do 3,7e-4): Q 0,9994-1,0014 we wszystkich biegach.
+WERDYKTY: H1204h TAK (6 / 6), H1204k TAK (Q(k4) - Q(k2) <= 2e-5), H1204c TAK (wodor 1,00005), H1204p TAK -- klasa A (Ps 1,00008).
+DECYZJA (wg reguly z gory): niedobor 0,87 stanu S Ps (923-965, L6) to cecha linii 923; tor 1116 (obecny prototyp) daje na tej samej orbicie
+  (2, 1/2) Sommerfelda(mu) + BG do 1e-4 w H, X i Ps.  Watek relatywistyki S Ps zamkniety; wyniki S Ps i L6 z 923-965 oznaczone jako dotkniete.
+  Po fakcie (bez werdyktu): ZX odbiega o -39 MHz (1,1e-3), wiecej niz H i Ps (-1,5 do -2,2 MHz); niemonotoniczne w nu, nie scigane;
+  krok H 0,0025 bez kontroli zbieznosci (reszty H i Ps ~2 MHz moga byc bledem kroku).

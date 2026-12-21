@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czasy życia para- i ortopozytonium (audyt 1227)
+
+Policzyliśmy, jak długo żyją oba rodzaje pozytonium, zanim elektron i pozyton anihilują. Prototyp mówi, jak często
+cząstki są w tym samym miejscu (gęstość w zerze), a poprawki kwantowe do samej anihilacji bierzemy z literatury,
+tak samo jak silnik. Wyszło 125,158 ps dla parapozytonium i 142,042 ns dla ortopozytonium, oba w granicach niepewności
+pomiarów. Trzeba jednak uczciwie dodać, że to, co wnosi prototyp, zmienia wynik o trzy stutysięczne, czyli mniej niż
+niepewność pomiaru — test potwierdza, że prototyp ma właściwą gęstość, ale same liczby niosą poprawki z literatury.
+Wcześniejszy, gorszy wynik brał się z uproszczonego wzoru, nie z prototypu.
+
 #### Linia 1S–2S pozytonium z samego prototypu i poprawek kwantowych (audyt 1226)
 
 Linia 1S–2S ortopozytonium w prototypie myliła się o 580 MHz. Złożyliśmy ją od nowa, bez silnika: część

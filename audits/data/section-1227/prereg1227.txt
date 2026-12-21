@@ -18,3 +18,15 @@ PRZEWIDYWANIE: e TAK, t TAK.
 DECYZJA (z gory): e, t TAK -> czasy zycia z toru 1116 w niepewnosci pomiaru; dynamika daje gestosc w zerze do 3e-5, reszta (Ore-Powell,
   QED) to import #11; wiersze tau tabeli zgodnosci do zmiany.  t NIE -> raport.
 KANALY: p-Ps (2 gamma) i o-Ps (3 gamma) osobno.
+
+UZUPELNIENIE 1 (2026-12-21 21:39:37)
+CZASY: ana1227.py po commicie preregu (f65aa9ba); out/ana1227.txt.  ODSTEPSTWA: brak.
+WYNIKI: Q p-Ps 0,99466890, o-Ps 0,97626186; rho anihilacja 1,000029, kontakt 1,000154, zliczenia O1 0,999843, P1 1,000032.
+  p-Ps: rho 1 125,161446 ps (silnik +3,6e-6); rho anihilacja 125,157876 ps (7 989,9087 us^-1), +0,0155 ps (z +0,58); kontakt 125,142193 (z -0,01);
+  zliczenia 125,157469 (z +0,57); 1196 z +2,68, silnik z +0,70.
+  o-Ps: rho 1 142,045709 ns (silnik +3e-9); rho anihilacja 142,041658 ns (7,040188 us^-1), +0,0043 ns (z +0,17); kontakt 142,023860 (z -0,52);
+  zliczenia 142,067976 (z +1,18); 1196 z +1,33, silnik z +0,32.
+WERDYKTY: H1227e TAK, H1227t TAK.  Przewidywanie trafione (wartosci znane w przyblizeniu przed preregiem, ujawnione).
+DECYZJA (wg preregu): czasy zycia z toru 1116 w niepewnosci pomiaru (p-Ps z +0,58, o-Ps z +0,17).  Uwaga: wklad dynamiki (rho - 1 = 3e-5)
+  jest 7 x mniejszy od niepewnosci pomiaru -- test potwierdza gestosc w zerze rzedu LO, a liczby niesie import #11 (Ore-Powell, QED).
+  Blad 1196 (z +2,7) to brak wyrazow alpha^2 we wzorze 1196, nie dynamika.

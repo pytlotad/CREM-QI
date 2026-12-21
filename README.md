@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Spin pozytonium w nowym torze prototypu (audyt 1214)
+
+Na życzenie autora wróciliśmy do zamkniętego etapu: policzyliśmy część spinową linii pozytonium n = 2 w torze 1116,
+w którym część bez spinu nie ma już niedoboru. Dołożyliśmy do programu siłę magnetyczną między spinami z audytu 964
+i puściliśmy cztery biegi. Sprzężenie spin–orbita i człon spin–spin wyszły takie same jak w starszej linii, z
+dokładnością 0,3 %. Linie ortopozytonium przesunęły się o 5–12 MHz: ν₂ +0,66 %, ν₁ −1,65 %, ν₀ −16,9 % od pomiarów.
+Pozostały błąd nie siedzi więc w dynamice prototypu, tylko w klasycznym modelu wektorowym i w braku QED. Bieg z
+przeciwnymi spinami potwierdził przy okazji rachunek z audytu 1212.
+
 #### Reguła singletu w bilansie importów (audyt 1213)
 
 Regułę, że w singlecie spiny nie wnoszą energii, dopisaliśmy do listy rzeczy, które prototyp bierze z mechaniki

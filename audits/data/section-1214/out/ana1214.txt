@@ -1,0 +1,16 @@
+  UP_k2: END bez STOP True, J - 2 +8.938e-06, x -1.277e-06; spin = E - E(P_ZP_k2) +3655.151 MHz = +15.1165 ueV; z dJ (mu/n^3) +3653.577 MHz
+  DN_k2: END bez STOP True, J - 2 -1.107e-05, x -2.105e-05; spin = E - E(P_ZP_k2) -4569.937 MHz = -18.8997 ueV; z dJ (mu/n^3) -4567.903 MHz
+  UP_k4: END bez STOP True, J - 2 +8.893e-06, x -1.736e-05; spin = E - E(P_ZP_k4) +3655.221 MHz = +15.1168 ueV; z dJ (mu/n^3) +3656.493 MHz
+  AP_k2: END bez STOP True, J - 2 +1.160e-06, x -8.966e-06; spin = E - E(P_ZP_k2) +457.308 MHz = +1.8913 ueV; z dJ (mu/n^3) +457.105 MHz
+H1214h: TAK
+  raport dochodzenia: spin UP w oknie 2-5e4 (bez cm) k2 +3684.186, k4 +3656.290 MHz; w oknie WL k2 +3655.151, k4 +3655.221
+H1214k: TAK (UP k4 / k2 - 1 = +1.91e-05, prog 0,01)
+H1214v: TAK (wzor modelu wektorowego z liczb 964 (SO +4101.842, T0 -455.995) wobec spin_J 965: max |roznica| 0.231 MHz, prog 2)
+  tor 1116: SO x 9/8 +4112.544 MHz (linia 923: +4101.842, stosunek 1.00261); tensor T0 -457.393 MHz (linia 923: -455.995, stosunek 1.00307)
+H1214s (GLOWNA): TAK (prog 2 %)
+== nu_J o-Ps (2^3S1 - 2^3P_J), baza 1205 +10798.677 MHz, spin z toru 1116 (B, C nadal z linii 923) ==
+  nu2: spin +2113.446 (1205: +2108.151); nu +8685.231 MHz = 34.5175 mm = 35.9192 ueV; wobec 8627.94(0.95) Sheldon i in. 2023: +57.291 MHz (+0.0066, +60 sigma); w 1205 +62.586
+  nu1: spin -1999.098 (1205: -1993.887); nu +12797.775 MHz = 23.4254 mm = 52.9273 ueV; wobec 13012.42(1.68) Hagena i in. 1993: -214.645 MHz (-0.0165, -128 sigma); w 1205 -219.856
+  nu0: spin -4569.937 (1205: -4558.067); nu +15368.614 MHz = 19.5068 mm = 63.5595 ueV; wobec 18501.02(0.61) Gurung i in. 2020: -3132.406 MHz (-0.1693, -5135 sigma); w 1205 -3144.276
+  raport AP (+1/2, -1/2, momenty rownolegle, iloczyn M_S = 0, nie singlet): spin +457.308 MHz wobec 1212 (a) z <r^-3> QM +457.279 MHz (stosunek 1.00006) i -T0 +457.393
+kanaly: o-Ps -- biegi UP / DN (tryplet M_S = +-1), linie nu_J; p-Ps -- 2^1P1 regula singletu (import, 1211-1213), AP tylko raport

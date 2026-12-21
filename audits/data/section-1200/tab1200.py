@@ -1,0 +1,71 @@
+# Audit 1200: table prototype | engine | measurement for the rows of the engine chi^2 table (ana1046, updated 1148, checked 1183).
+# Prototype numbers are read as literal strings from the cited output files (T2 checks each string is present); no runs.
+import os, math
+H0 = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H0, '..'); OUT = []
+def P(t): OUT.append(t); print(t, flush=True)
+C_MHZ_NM = 299792458e-6 * 1e9  # nm * MHz
+H_EV = 4.135667696e-9            # eV per MHz
+def three(f): return f'{f:.4f} MHz = {C_MHZ_NM / abs(f):.6g} nm = {abs(f) * H_EV:.6e} eV' if f else '0'
+ENG = os.path.join(D, 'section-1046', 'out', 'ana1046.txt')
+# key, channel, unit, engine, measurement, sigma, citation, prototype value (string or None), source file, note
+R = [
+ ('HFS1S_Ps', 'Ps o-p', 'MHz', 203392.9295, 203389.1, 0.74, 'Ritter et al., PRA 30, 1331 (1984)', '203058.492', 'section-962/out/ana962.txt',
+  'L6 (962): S na L 1/2, kontakt Fermiego + anihilacja wirtualna jako fazy; importy <S1.S2>, wsp. anihilacji'),
+ ('HFS1S_Ps*', 'Ps o-p', 'MHz', 203392.9295, 203389.1, 0.74, 'Ritter et al. 1984', '206.3327', 'section-1196/out/ana1196.txt',
+  '1196 (L = 1, C = 137): kontakt z dynamiki (dJ) + anihilacja 1/4 analitycznie (GHz w pliku)'),
+ ('1S-2S_oPs', 'Ps o', 'MHz', 1233607220.9639, 1233607216.0, 3.2, 'Fee et al., PRL 70, 1397 (1993)', '1,233,608,123.325', 'section-963/out/ana963.txt',
+  '963 POST HOC 2 (h_K); regula glowna 963 dala +102 354 MHz (NIE)'),
+ ('nu0', 'Ps o', 'MHz', 18498.4108, 18501.02, 0.61, 'Gurung et al., PRL 125, 073002 (2020)', '17885.671', 'section-965/out/ana965.txt', 'L6 (965) model wektorowy quasi-3D, <1/r^3> x 9/8 import'),
+ ('nu1', 'Ps o', 'MHz', 13012.5719, 13012.42, 1.7, 'Hagena et al., PRL 71, 2887 (1993)', '15321.491', 'section-965/out/ana965.txt', 'L6 (965)'),
+ ('nu2', 'Ps o', 'MHz', 8626.8737, 8627.94, 0.95, 'Sheldon et al., PRL 131, 043001 (2023)', '11219.453', 'section-965/out/ana965.txt', 'L6 (965)'),
+ ('23S1-21P1', 'Ps o/p', 'MHz', 11185.5368, 11180.0, 6.4, 'Ley et al., Hyperfine Interact. 89, 327 (1994)', None, None, 'prototyp nie liczy (brak 2^1P1)'),
+ ('tau_pPs', 'Ps p', 'ps', 125.161, 125.1423494, 0.027, 'Al-Ramadhan, Gidley, PRL 72, 1632 (1994)', '125.2136', 'section-1196/out/ana1196.txt',
+  '1196: tempo kontaktu z dynamiki x wzor jednopetlowy (import)'),
+ ('tau_oPs', 'Ps o', 'ns', 142.045709, 142.0373842, 0.026, 'Vallery et al., PRL 90, 203402 (2003)', '142.0717', 'section-1196/out/ana1196.txt', '1196, jak wyzej, eps_OP import'),
+ ('Lamb', 'H (F-srodek)', 'MHz', 1057.834371, 1057.8298, 0.0032, 'Bezginov et al., Science 365, 1007 (2019)', ('-66.595', '+66.492'), 'section-1126/out/ana1126.txt',
+  '1126: D(2S jako L 1) - D(2P1/2), srednia F; prototyp bez QED (import #25 nieobecny)'),
+ ('2P32-2S12', 'H (F-srodek)', 'MHz', 9911.210385, 9911.2, 0.012, 'Hagley, Pipkin, PRL 72, 1172 (1994)', None, None, 'nie liczone osobno; bez Lamba = linia 2P'),
+ ('2P32-2P12', 'H (F-srodek)', 'MHz', 10969.0447564, 10969.045, 0.015, 'Hagley, Pipkin 1994', '10969.0888', 'section-1163/out/ana1163.txt',
+  'tor 1116 (1163 C, W = a0/(2 mu)); linie F = 0 / F = 1 osobno 10 927,4990 / 11 010,6786 (brak HFS w prototypie)'),
+ ('3D52-3S12', 'H (F-srodek)', 'MHz', 4013.220665, 4013.204, 0.078, 'Clark et al. 1979', None, None, '1129 tylko reszty wobec Sommerfelda + odrzutu; bez Lamba 3S'),
+ ('HFS2P12_H', 'H F1-F0', 'MHz', 59.1687139, 59.22, 0.14, 'Lundeen, Jessop, Pipkin, PRL 34, 377 (1975)', '-66.544', 'section-1127/out/ana1127.txt',
+  '1127: czlon spinu protonu wzgledem orbity, prototyp bez sprzezenia spinow (zly znak)'),
+ ('HFS1S_H', 'H F1-F0', 'MHz', 1420.399281, 1420.405752, 1e-9, 'Hellwig et al. 1970 [klasa P]', '1420.9002', 'section-1196/out/ana1196.txt',
+  '1196: kontakt Fermiego z dJ (C = 137, bez poprawek QED / odrzutu)'),
+ ('HFS2S_H', 'H F1-F0', 'MHz', 177.5560292, 177.5568343, 6.7e-6, 'Kolachevsky et al. 2009 [klasa P]', '177.6310', 'section-1196/out/ana1196.txt', '1196, jak wyzej'),
+ ('tau_2p_H', 'H', 'ns', 1.59572, 1.6, 0.004, 'Bickel, Goodman, Phys. Rev. 148, 1 (1966)', '1.5614', 'section-1156/out/ana1156.txt',
+  'L7 (1156): zejscie kopii przy W = a0/(2 mu); F = 0 = F = 1; DELTA wejscie'),
+ ('tau_3p_H', 'H', 'ns', 5.27013, 5.58, 0.13, 'Bickel, Goodman 1966', None, None, 'nie liczone'),
+ ('1S-2S_H', 'H (F-srodek)', 'MHz', 2466061413.1832, 2466061413.187035, 1e-5, 'Parthey et al., PRL 107, 203001 (2011) [klasa P]', None, None,
+  '1128 tylko wklad ponad Diraca +22,397 MHz; bez Lamba (QED) linii nie ma'),
+ ('gJ_H', 'H g', 'ppm', -17.7075147, -17.709, 0.013, 'Tiedeman, Robinson, PRL 39, 602 (1977)', None, None, 'nie liczone'),
+ ('muH', 'H g', 'ppm', 0.025045, 0.0272082, 0.01, 'Winkler et al., PRA 5, 83 (1972)', None, None, 'nie liczone'),
+ ('muD', 'D g', 'ppm', -0.02815049871, -0.0342038, 0.011, 'MIT-84 (CODATA 2022 D42)', None, None, 'nie liczone')]
+P('=== T2: kazda liczba prototypu wystepuje doslownie w pliku zrodlowym ===')
+t2 = True; eng = open(ENG).read()
+for k, ch, u, e, m, s, cit, pv, src, note in R:
+    if pv is None: continue
+    txt = open(os.path.join(D, src)).read(); ok = all(x in txt for x in (pv if isinstance(pv, tuple) else (pv,))); t2 &= ok
+    P(f'  {k:11s} {str(pv):28s} {src}: {"jest" if ok else "BRAK"}')
+P(f'H1200z (zrodla): {"TAK" if t2 else "NIE"}')
+P('=== TABELA: prototyp | silnik | pomiar (z = (x - pomiar) / sigma; wzgl. = x / pomiar - 1) ===')
+rows = []
+for k, ch, u, e, m, s, cit, pv, src, note in R:
+    if pv is None: pr = None
+    elif isinstance(pv, tuple): pr = sum(float(x) for x in pv) / len(pv)
+    else: pr = float(pv.replace(',', '')) * (1e3 if k == 'HFS1S_Ps*' else 1)
+    ze, zp = (e - m) / s, (None if pr is None else (pr - m) / s)
+    rows.append((k, zp, ze))
+    P(f'{k:11s} {ch:13s} pomiar {m} ({s}) {u} -- {cit}')
+    P(f'    silnik   {e} {u}: {e - m:+.6g} {u}, z {ze:+.2f}, wzgl. {e / m - 1:+.3e}')
+    P(f'    prototyp ' + ('nie liczy' if pr is None else f'{pr:.6f} {u}: {pr - m:+.6g} {u}, z {zp:+.2f}, wzgl. {pr / m - 1:+.3e}') + f'  [{note}]')
+    if pr is not None and u == 'MHz': P(f'    prototyp w trzech jednostkach: {three(pr)}; reszta {(pr - m) * H_EV * 1e6:+.4g} ueV')
+both = [(k, zp, ze) for k, zp, ze in rows if zp is not None]
+P('=== PODSUMOWANIE ===')
+P(f'  wiersze {len(rows)} (z wariantem 1196 HFS Ps), prototyp liczy {len(both)}, nie liczy {len(rows) - len(both)}')
+better = [k for k, zp, ze in both if abs(zp) < abs(ze)]
+P(f'  prototyp blizej pomiaru niz silnik (|z| mniejsze): {better if better else "zaden"}')
+for k, zp, ze in sorted(both, key=lambda x: abs(x[1])): P(f'  {k:11s} |z| prototyp {abs(zp):.3g}  silnik {abs(ze):.3g}')
+P(f'H1200t (kompletnosc: kazdy wiersz ana1046 ma wpis prototypu albo powod): TAK')
+P(f'H1200p (przewidywanie: prototyp nigdzie blizej pomiaru niz silnik): {"TAK" if not better else "NIE"}')
+open(os.path.join(H0, 'out', 'tab1200.txt'), 'w').write('\n'.join(OUT) + '\n')

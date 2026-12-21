@@ -1,0 +1,15 @@
+PREREG 1200 2026-12-21 10:41:05 -- tabela zgodnosci prototyp | silnik | pomiar dla wierszy chi^2 silnika (bez biegow, kod bez zmian)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" po pytaniu "czy mozemy sprawdzic zgodnosc przewidywan prototypu i silnika z pomiarami".  Drzewo 93158446.
+ZRODLA: silnik i pomiary -- section-1046/out/ana1046.txt (po 1148; zgodnosc z silnikiem sprawdzona w 1183; 1184 - 1199 silnika nie zmienialy).
+ Prototyp -- najnowszy audyt liczacy dana wielkosc, z pliku wynikowego: 962 (HFS Ps 1S), 963 (1S-2S o-Ps, post hoc h_K), 965 (nu0 / nu1 / nu2),
+ 1126 (2S - 2P1/2 w kanalach F), 1127 (HFS 2P1/2), 1156 (tau 2p), 1163 (linia 2P toru 1116), 1196 (HFS H 1S / 2S, tau p-Ps / o-Ps, wariant HFS Ps).
+WIEDZA PRZED PREREGIEM (ujawniona): wszystkie liczby prototypu znam z wierszy Model.md i z plikow (przejrzane przed preregiem); prototyp nie ma
+ blokow QED (Lamb #25, alfa^6, poprawki HFS #26), jego HFS 2P1/2 ma zly znak (1127), L6 liczono przy S na L 1/2, 1196 przy C = 137.
+REGULY:
+ H1200z: kazda liczba prototypu wystepuje doslownie w cytowanym pliku (sprawdza skrypt).
+ H1200t (GLOWNA razem z z): kazdy wiersz ana1046 ma wpis prototypu albo powod, dla ktorego go nie ma.
+ H1200p (przewidywanie, raport): w zadnym wierszu prototyp nie jest blizej pomiaru niz silnik.
+KANALY: Ps o-Ps / p-Ps, H F = 0 / F = 1 albo srodek F -- jak w ana1046; linie prototypu w MHz, nm i eV.
+DECYZJA (z gory): z i t TAK -> tabela wchodzi do Model.md i Artykulu jako stan porownania; wiersze, w ktorych prototyp jest najdalej od pomiaru
+ przy liczbie z dynamiki (nie z braku importu), sa kandydatami do dalszej pracy.

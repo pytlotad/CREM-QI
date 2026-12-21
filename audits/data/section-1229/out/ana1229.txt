@@ -1,0 +1,25 @@
+X 350377.082 MHz, (g_e/2)^2 1.002320649, HA mu 3.288114e+09 MHz
+== n 1: LO z g_e: B 87594.270, O 204454.390, P -203.276 MHz; b_pred -4.5619e-10 1/MHz ==
+  B1_k4: S +87607.705, LO +87594.270, nadwyzka +13.435 MHz (+1.534e-04); krzywizna -3.500; a = (nadwyzka - krzywizna) / LO +1.9333e-04
+  O1_k4: S +204474.825, LO +204454.390, nadwyzka +20.435 MHz (+9.995e-05); krzywizna -19.069; a = (nadwyzka - krzywizna) / LO +1.9322e-04
+  O1_k8: S +204474.944, LO +204454.390, nadwyzka +20.554 MHz (+1.005e-04); krzywizna -19.069; a = (nadwyzka - krzywizna) / LO +1.9380e-04
+  P1_k4: S -203.348, LO -203.276, nadwyzka -0.072 MHz (+3.563e-04); krzywizna -0.000; a = (nadwyzka - krzywizna) / LO +3.5622e-04
+  dopasowanie z B1_k4 i O1_k4: a +1.9342e-04, b -4.5714e-10 (b / b_pred 1.0021)
+== n 2: LO z g_e: B 10949.284, O 25556.799, P -25.409 MHz; b_pred -1.8248e-09 1/MHz ==
+  B_k2: S +10950.974, LO +10949.284, nadwyzka +1.690 MHz (+1.544e-04); krzywizna -0.219; a = (nadwyzka - krzywizna) / LO +1.7435e-04
+  O_k2: S +25560.159, LO +25556.799, nadwyzka +3.360 MHz (+1.315e-04); krzywizna -1.192; a = (nadwyzka - krzywizna) / LO +1.7812e-04
+  O_k4: S +25560.101, LO +25556.799, nadwyzka +3.302 MHz (+1.292e-04); krzywizna -1.192; a = (nadwyzka - krzywizna) / LO +1.7585e-04
+  Pp_k2: S -25.352, LO -25.409, nadwyzka +0.057 MHz (-2.261e-03); krzywizna -0.000; a = (nadwyzka - krzywizna) / LO -2.2609e-03
+  dopasowanie z B_k2 i O_k2: a +1.7152e-04, b -1.5665e-09 (b / b_pred 0.8584)
+H1229b (krzywizna = -(3/2) n^2 / (HA mu) w 10 % przy n 1 i 2): NIE
+H1229a (a wspolne dla B i O przy danym n, rozrzut <= 2e-5): n 1: +1.9322e-04 .. +1.9380e-04; n 2: +1.7435e-04 .. +1.7812e-04 -> TAK
+  n 1 bez krzywizny: kontakt / (LO (g_e/2)^2) 1.000194, anihilacja / LO 1.000193; HFS 204697.242 MHz
+    HFS 1S + jedna petla - a_e: 203420.711 MHz = 1.4738 mm = 841.2805 ueV; Ritter 1984 203389.1(0.74): +31.611 MHz (z +42.7); + alpha^6 ln (+19,125): +50.736
+  n 1 bez krzywizny i / (1 + a): kontakt / (LO (g_e/2)^2) 1.000000, anihilacja / LO 0.999999; HFS 204657.651 MHz
+    HFS 1S + jedna petla - a_e: 203381.120 MHz = 1.4740 mm = 841.1167 ueV; Ritter 1984 203389.1(0.74): -7.980 MHz (z -10.8); + alpha^6 ln (+19,125): +11.145
+  n 2 bez krzywizny: kontakt / (LO (g_e/2)^2) 1.000169, anihilacja / LO 1.000185; HFS 25586.703 MHz
+  n 2 bez krzywizny i / (1 + a): kontakt / (LO (g_e/2)^2) 0.999993, anihilacja / LO 1.000009; HFS 25582.198 MHz
+H1229r (po krzywiznie i skali: kontakt i anihilacja w 3e-5 od LO przy n 1 i 2): TAK
+  raport: wzgledna pochodna relatywistyczna LO (Ferrell, l = 0) dE4/dN / (mu / N^3) przy n 1: 8.658e-05 (a +1.935e-04)
+  raport: wzgledna pochodna relatywistyczna LO (Ferrell, l = 0) dE4/dN / (mu / N^3) przy n 2: 6.160e-05 (a +1.761e-04)
+kanaly: o-Ps (O: kontakt +1/4 + anihilacja), p-Ps (P: kontakt -3/4), B bez spinu; HFS = O - P

@@ -18,3 +18,19 @@ DECYZJA (z gory): b i r TAK -> "1,5e-4 kontaktu" to artefakt roznicy biegow (krz
   kontakt = LO (g_e/2)^2 i anihilacja = LO do 3e-5; HFS 1S toru = LO + a_e w rzedzie wiodacym.  Pochodzenie a (relatywistyczne dE/dJ toru,
   rzad alpha^6) -- osobny krok.  b NIE -> hipoteza krzywizny odrzucona, raport.
 KANALY: o-Ps (O: kontakt +1/4 + anihilacja), p-Ps (P: kontakt -3/4) osobno; B bez spinu.
+
+UZUPELNIENIE 1 (2026-12-21 22:16:20)
+CZASY: ana1229.py po commicie preregu (49d1a933); out/ana1229.txt.
+ODSTEPSTWA: pierwsze uruchomienie padlo na wyrazeniu regularnym (nazwa biegu odniesienia "S1_ZP_k4" z mala litera k, wzorzec [A-Z0-9_]);
+  poprawiony tylko wzorzec na [A-Za-z0-9_], wzory i progi bez zmian.
+WYNIKI: n 1: nadwyzka B1 +13,435 (1,53e-4), O1_k4 +20,435 (1,00e-4), O1_k8 +20,554, P1 -0,072 MHz; krzywizna -3,500 / -19,069; a 1,9333e-4 /
+  1,9322e-4 / 1,9380e-4; dopasowanie b / b_pred 1,0021.  n 2: nadwyzka B +1,690 (1,54e-4), O_k2 +3,360, O_k4 +3,302, Pp +0,057; a 1,7435e-4 /
+  1,7812e-4 / 1,7585e-4; b / b_pred 0,8584.  Po krzywiznie i / (1 + a): kontakt / LO (g_e/2)^2 1,000000 (n 1), 0,999993 (n 2); anihilacja 0,999999
+  / 1,000009.  HFS 1S: 204 657,651 MHz; + jedna petla - a_e 203 381,120 MHz (-7,98 od Rittera, z -10,8; z alpha^6 ln +11,15).  Bez skali a:
+  203 420,711 (+31,6).  Pochodna relatywistyczna LO (Ferrell) 0,87e-4 (n 1) / 0,62e-4 (n 2) wobec a 1,93e-4 / 1,76e-4.
+WERDYKTY: H1229b NIE (n 1: 1,0021; n 2: 0,858, poza progiem 10 %), H1229a TAK, H1229r TAK.  Przewidywanie: b chybione (przy n 2).
+DECYZJA (wg preregu, galaz "b NIE"): hipoteza krzywizny formalnie nie potwierdzona przy n 2 -- raport.  POST HOC (nie regula): przy n 2
+  nadwyzki to 1,7 i 3,4 MHz, a roznica O_k2 - O_k4 0,06 MHz daje niepewnosc b ok. 9 %, wiec 0,86 to ok. 1,5 odchylenia; przy n 1 zgodnosc
+  0,2 %.  Obraz "nadwyzka biegu = a S + krzywizna" przechodzi H1229a i H1229r: kontakt i anihilacja zgadzaja sie z LO do 1e-5 i "1,5e-4
+  kontaktu" z 1225 / 1228 to przeniesiona nadwyzka biegu B.  Wspolna skala a (1,9e-4 przy n 1, 1,8e-4 przy n 2) zostaje niewyjasniona --
+  pochodna relatywistyczna LO tlumaczy ok. 40 %.  HFS 1S toru po usunieciu skali = LO + a_e dokladnie (203 381,12 z jedna petla).

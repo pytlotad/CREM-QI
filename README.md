@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Nadwyżka „kontaktu” okazała się cechą odczytu (audyt 1229)
+
+Szukając, skąd kontakt w prototypie jest o półtorej dziesięciotysięcznej za silny, zajrzeliśmy do kodu: współczynniki
+są dokładne. Problem leżał gdzie indziej. Kontakt odczytujemy jako różnicę dwóch biegów, a każdy bieg przesuwa poziom
+trochę za mocno — o mniej więcej dwie dziesięciotysięczne — i do tego z małą krzywizną, którą da się dokładnie
+przewidzieć. Jeden z biegów prawie się nie przesuwa, drugi bardzo, więc różnica przerzuca nadwyżkę na kontakt. Po
+usunięciu obu efektów kontakt i anihilacja zgadzają się z teorią do jednej stutysięcznej. Przewidywana krzywizna
+zgodziła się w stanie podstawowym, a w stanie n = 2 wyszła o 14 % mniejsza, poza ustalonym progiem — tam efekt jest mały
+i szum biegów duży. Skąd bierze się wspólna nadwyżka dwóch dziesięciotysięcznych, jeszcze nie wiemy.
+
 #### Rozszczepienie nadsubtelne stanu podstawowego pozytonium (audyt 1228)
 
 Różnica energii orto- i parapozytonium w stanie podstawowym wychodziła w prototypie o 1289 MHz za duża. Prawie cała

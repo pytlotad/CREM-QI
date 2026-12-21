@@ -5,7 +5,7 @@ import os, re, math
 D = os.path.dirname(os.path.abspath(__file__)); OUT = []
 def P(s): OUT.append(s); print(s)
 t15, t17 = (open(os.path.join(D, '..', f'section-{s}', 'out', f'ana{s}.txt')).read() for s in ('1215', '1217'))
-def run(t, nm): return float(re.search(rf'  {nm}: END.*?E - E\([A-Z0-9_]+\) ([-+0-9.]+) MHz', t).group(1))
+def run(t, nm): return float(re.search(rf'  {nm}: END.*?E - E\([A-Za-z0-9_]+\) ([-+0-9.]+) MHz', t).group(1))
 R = {1: {k: run(t17, k) for k in ('B1_k4', 'O1_k4', 'O1_k8', 'P1_k4')}, 2: {k: run(t15, k) for k in ('B_k2', 'O_k2', 'O_k4', 'Pp_k2')}}
 a_ = 7.2973525693e-3; X = a_ ** 4 * 1.2355899662e20 / 1e6; G = (2.00231930436 / 2) ** 2
 HA = 6.579683920502e9 * (137 / 137.035999177) ** 2; mu = 0.5

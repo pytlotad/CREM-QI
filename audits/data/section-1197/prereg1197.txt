@@ -1,0 +1,16 @@
+PREREG 1197 2026-12-21 10:09:39 -- kontrola wyboru FSEG (1196) w stanach P: 2P1/2 (eliptyczna L = 1, m_s -1/2) i 2P3/2 (kolowa L = 2, m_s +1/2), wodor F = 0 / F = 1
+
+POLECENIE AUTORA: wybor "Kontrola 2P1/2" w pytaniu po 1196 (przeniesienie do silnika = tozsamosc: silnik na orbitach Langera, tam QR = 2 mu^2 / T,
+ 1184).  Drzewo a15c05d6.
+CEL: 1196 sprawdzil brak kontaktu tylko na kolowej L = 1, m_s -1/2 przy n = 1.  Tu: stan P na tej samej orbicie eliptycznej co 2S z 1196 (tylko
+ spin elektronu odwrocony) i 2P3/2 kolowa L = 2 -- regula l = round(|Lc| - m_s - 1/2) ma dac l = 1, czyli zero kontaktow.
+PROGRAM: ../section-1196/local1196.cpp bez zmian.  BIEGI (runs/jobs1197.py): 1124 N_F0 / N_F1 -> NP0 / NP1 i P_F0 / P_F1 -> PP0 / PP1, + HFC=1 FSEG=1,
+ TEND 5e4, xargs -P 4.  Odniesienia HFC 0: archiwum runs1124.tar.xz (local1107; lancuch domyslnych przelacznikow bajtowo; dla 1126 sprawdzone w 1196).
+WIEDZA PRZED PREREGIEM (ujawniona): Lc w archiwum 1124: N_F0 / N_F1 0,99981-1,00064, P_F0 / P_F1 1,99988-2,00001 (zapas reguly ok. 0,499);
+ wynik jest wiec prawie przesadzony -- test sprawdza wykonanie (brak kontaktu w calym biegu, w tym na starcie) i zapas, nie fizyke.  Linie NP
+ roznia sie od S2P z 1126 tylko MS1 / MS2 (sprawdzone).
+ANALIZA (ana1197.py): R1 kontakty / zdarzenia i wiersze = archiwum; R2 zapas reguly per cykl (takze dla linii S z 1196).
+REGULY: H1197z (GLOWNA): zero kontaktow i wiersze identyczne z archiwum w NP0, NP1, PP0, PP1.  H1197m: l = 1 w kazdym cyklu, zapas >= 0,4.
+KANALY: F = 0 i F = 1 osobno.  PRZEWIDYWANIE: z TAK, m TAK.
+DECYZJA (z gory): z TAK -> wybor L - m_s = 1/2 rozdziela S i P na orbitach eliptycznych i kolowych n = 1, 2; etap FSEG zamkniety w prototypie.
+ z NIE -> regula wyboru bledna w stanach P; FSEG nie do uzycia bez poprawki.

@@ -1,0 +1,4 @@
+Audit 1197 -- kontrola wyboru FSEG (1196) w stanach P: 2P1/2 eliptyczna L = 1 m_s -1/2, 2P3/2 kolowa L = 2 m_s +1/2; wodor F = 0 / F = 1.
+prereg1197.txt       prereg
+runs/jobs1197.py     linie 1124 (N_F0 / N_F1, P_F0 / P_F1) + HFC=1 FSEG=1; runs/all.sh kompiluje ../section-1196/local1196.cpp, xargs -P 4
+ana1197.py           RUNS=<dir> python3 -B ana1197.py; odniesienia z ../section-1124/runs/runs1124.tar.xz i ../section-1196/runs/runs1196.tar.xz

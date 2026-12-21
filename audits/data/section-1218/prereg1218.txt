@@ -1,0 +1,17 @@
+PREREG 1218 2026-12-21 20:12:05 -- przeglad: co musialoby wyniknac, zeby dlugosc spinu 1/2 przestala byc importem, i dlaczego spin i Maslow / Langer sie zgadzaja
+POLECENIE AUTORA: "Zrob przeglad: co w modelu musialoby wyniknac, zeby dlugosc spinu 1/2 przestala byc importem i dlaczego spin i Maslow/Langer
+  sie zgadzaja".  Drzewo bazowe 76f49977 (audyt 1216; biegi 1217 w toku, niezalezne).  Bez biegow, kod modelu bez zmian.
+ZRODLA (przeczytane przed preregiem): Model.md -- 723-731 (regula Q z jednoznacznosci fazy i skoku -pi/2; 729 dlugosc S + 1/2 z warunku Diraca
+  i Maslowa na sferze spinu, 730 polaryzacja Schwingera, mu(G) = 6, -A/8), 713-718 (drganie Diraca), 1035 (Beck: |z| = |s|/(mc) nie wybiera
+  dlugosci), 1057-1058 (k = L + sigma = Dirac), 1064 (Keppeler PRL 89, 210405: alfa_r = 2 pi, rho_e 1,002, Ps 0,751), 1140 (Ps: suma m_s 2 pi = 0),
+  1179 (2/3 klasyczne), 1182 (dlugosc spinu w imporcie zasady I prototypu).
+PRODUKTY: review1218.txt (przeglad Q1 / Q2), ana1218.py (dokladne tozsamosci na ulamkach), out/ana1218.txt.
+REGULY (ana1218.py):
+  H1218a: l(l + 1) + 1/4 = (l + 1/2)^2 (l = 0..7) i s(s + 1) + 1/4 = (s + 1/2)^2 (s = 1/2, 1, 3/2).
+  H1218b: <S1.S2> z dlugosci Maslowa (|s| = 1, |S| = 1/2, 3/2) daje rozszczepienie tryplet - singlet = 1 jak QM i wspolne przesuniecie -1/8.
+  H1218c: n <= 4: J_r + L = n i przy k = L + sigma oba dzialania calkowite.
+  Q1 / Q2 (przeglad, bez progu): lista tego, co zostaje importem, z audytami.
+ODSTEPSTWO OD KOLEJNOSCI (ujawnione): ana1218.py uruchomiony raz przed tym preregiem (wynik: a, b, c TAK; -A/8: H 1S -177,551 MHz, Ps 1S kontakt
+  -14 527,793 MHz).  Reguly to dokladne tozsamosci liczone w glowie przed uruchomieniem; tresc regul niezmieniona po wyniku.
+DECYZJA z gory: a, b, c TAK -> przeglad zapisany w Model.md (akapit + wiersz), Artykul (zdanie w 5.4), README; wniosek: co zostaje importem.
+KANALY: (b) H F = 1 / F = 0 i o-Ps / p-Ps osobno (rozszczepienie i przesuniecie wspolne); (a), (c) bez spinu kanalowego.

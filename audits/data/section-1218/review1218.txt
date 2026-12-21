@@ -1,0 +1,36 @@
+AUDYT 1218 -- PRZEGLAD: DLUGOSC SPINU 1/2 A MASLOW / LANGER
+
+Q1. CO JEST DZIS WPISANE, A CO JUZ WYNIKA
+  Silnik (regula Q, 723-731): dlugosc spinu |s| = s + 1/2 = 1 (w jednostkach hbar) wynika z jednoznacznosci fali na sferze spinu (warunek Diraca
+    2|S| calkowite) i ze skoku Maslowa na czapie (pole czapy 2 pi (n + 1/2)) -- dokladnie tak jak L = l + 1/2 z kaustyk w theta (726).
+    Singlet 1/2 i tryplet 3/2 wynikaja z mu(G) = 6 w polaryzacji Schwingera (730).  Wpisane zostaja:
+      (I1) skok -pi/2 na kaustyce (regula WKB) -- ten sam import co polowka Maslowa orbity;
+      (I2) polaryzacja Schwingera jako sposob liczenia Maslowa dla spinu (wybor reprezentacji);
+      (I3) liczba stanow spinu elektronu = 2 (pomiar: Stern-Gerlach, 21 cm, 471), czyli s = 1/2.
+  Prototyp: spin wchodzi jako rzut MS = +-1/2 w fazach Thomasa-BMT i jako <S1.S2> = +1/4 / -3/4 (2 liczby tabeli 1019).
+    H1218b: rozszczepienie tryplet - singlet z dlugosci Maslowa (729-730) jest takie jak w QM; roznica to wspolne przesuniecie -1/8
+    (porzadek operatorow, -A/8 w 730).  Dwie liczby +1/4 / -3/4 sprowadzaja sie wiec do I1-I3 plus jednej stalej -1/8 dla srodka kanalow
+    (H 1S: -177,551 MHz; Ps 1S kontakt: -14 527,793 MHz; rozszczepienia bez zmian).
+  Zeby "1/2" przestalo byc importem, musialoby wyniknac:
+    (W1) I3 -- dlaczego elektron ma 2 stany.  Drganie Diraca (713-718) ma amplitude hbar/(2mc) i daje |z| mc = |s| (1035), ale ta tozsamosc
+      domyka sie przy kazdej dlugosci (hbar/2, sqrt3 hbar/2, hbar) -- nie wybiera s = 1/2; samo drganie pochodzi z rownania Diraca, ktore
+      ma spin 1/2 wbudowany (kolo).  Potrzebny bylby klasyczny model wewnetrznego ruchu elektronu z wlasnym warunkiem jednoznacznosci
+      (np. petla drgania jako torus z Maslowem), ktory daje 2 stany bez rownania Diraca -- tego w modelu nie ma.
+    (W2) I1 -- skok -pi/2 z dynamiki fali (pomysl 1: przeniesienie Maslowa z pola falowego 748 -> 1018 -> 1180, d 1,09e-3 wobec 1e-3).
+      Domkniecie W2 usuwa naraz polowke orbity (SLIP = pi) i polowke w dlugosci spinu, bo to ten sam skok.
+    (W3) I2 -- uzasadnienie polaryzacji Schwingera (spin jako para oscylatorow) z ruchu wewnetrznego; laczy sie z W1.
+
+Q2. DLACZEGO SPIN I MASLOW / LANGER SIE ZGADZAJA
+  (1) Ta sama geometria: polowka Langera i polowka w dlugosci spinu to skok Maslowa na kaustyce przestrzeni fazowej (orbita: kaustyki theta;
+      spin: czapa sfery spinu).  Stad ta sama tozsamosc l(l + 1) + 1/4 = (l + 1/2)^2 i s(s + 1) + 1/4 = (s + 1/2)^2 (H1218a).
+      "Spin 1/2" (s, liczba stanow) i "polowka Maslowa" to rozne rzeczy: |s| = s + 1/2 = 1, gdzie s = 1/2 to pomiar, a + 1/2 to Maslow.
+  (2) Ta sama liczba w wodorze z dynamiki (Keppeler 2002, 1064): spin elektronu obraca sie razem z rozeta (rho_e 1,0020-1,0023), wiec wzgledem
+      promienia o 2 pi na okres radialny; faza m_s 2 pi = +-pi doklada +-1/2 do dzialania.  Polowka Maslowa i polowka spinu sumuja sie wtedy do
+      liczb calkowitych: k = L + sigma = j + 1/2, J_r' = J_r - sigma (H1218c) -- wzor Sommerfelda z k = j + 1/2 to dokladnie Dirac (1057).
+  (3) W pozytonium tego zgrania nie ma: rho = 0,751 dla obu czastek (1064), a suma m_s 2 pi = 0 mod 2 pi (1140), wiec orbity zostaja przy
+      L = l + 1/2, a struktura n = 2 idzie przez fazy ciagle (964-965, 1214).
+  (4) Liczba 2 w n = J_r + L = n_r + l + 1: dwie polowki Maslowa (radialna i katowa) daja 1; w wodorze ze spinem jedna z nich jest zamieniana
+      na polowke spinu (k = L + sigma), dlatego poziomy Diraca zachowuja calkowite n.
+
+WNIOSEK: dlugosc spinu w modelu nie jest osobna liczba -- to s = 1/2 (pomiar liczby stanow) plus ten sam skok Maslowa co w orbicie.  Jedynym
+  "glebszym" krokiem dostepnym w obecnej konstrukcji jest W2 (pomysl 1); W1 wymaga modelu wewnetrznego ruchu elektronu, ktorego model nie ma.

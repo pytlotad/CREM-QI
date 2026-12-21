@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Tabela zgodności po poprawce długości spinu (audyt 1223)
+
+Wpisaliśmy nowe wartości trzech linii pozytonium do tabeli porównania z pomiarami. Linia ν0 poprawiła się z błędu
+prawie 3000 MHz do 230 MHz. Dwie pozostałe w liczbach odchyleń standardowych wyglądają gorzej niż przedtem, ale to
+uczciwszy obraz: wcześniej dwa błędy częściowo się znosiły, a teraz wszystkie trzy linie mylą się o te same 228 MHz.
+Ten wspólny błąd pochodzi z części bez spinu i jest następnym celem. Prototyp wciąż nigdzie nie jest bliżej pomiaru
+niż silnik.
+
 #### Skąd brał się duży błąd linii ν0 pozytonium (audyt 1222)
 
 Linia 2³S₁ − 2³P₀ pozytonium wychodziła nam o 16 % za nisko, podczas gdy dwie pozostałe linie tej grupy myliły się o kilka

@@ -1,0 +1,116 @@
+=== T2: kazda liczba prototypu wystepuje doslownie w pliku zrodlowym ===
+  HFS1S_Ps    204678.173                   section-1217/out/ana1217.txt: jest
+  HFS1S_Ps*   206.3327                     section-1196/out/ana1196.txt: jest
+  1S-2S_oPs   1,233,607,796.174            section-1207/out/ana1207.txt: jest
+  nu0         18270.994                    section-1222/out/ana1222.txt: jest
+  nu1         12784.940                    section-1222/out/ana1222.txt: jest
+  nu2         8399.291                     section-1222/out/ana1222.txt: jest
+  23S1-21P1   10958.030                    section-1215/out/ana1215.txt: jest
+  tau_pPs     125.2136                     section-1196/out/ana1196.txt: jest
+  tau_oPs     142.0717                     section-1196/out/ana1196.txt: jest
+  Lamb        ('-66.595', '+66.492')       section-1126/out/ana1126.txt: jest
+  2P32-2P12   10969.0888                   section-1163/out/ana1163.txt: jest
+  HFS2P12_H   -66.544                      section-1127/out/ana1127.txt: jest
+  HFS1S_H     1420.9002                    section-1196/out/ana1196.txt: jest
+  HFS2S_H     177.6310                     section-1196/out/ana1196.txt: jest
+  tau_2p_H    1.5614                       section-1156/out/ana1156.txt: jest
+H1223z (zrodla): TAK
+=== TABELA: prototyp | silnik | pomiar (z = (x - pomiar) / sigma; wzgl. = x / pomiar - 1) ===
+HFS1S_Ps    Ps o-p        pomiar 203389.1 (0.74) MHz -- Ritter et al., PRA 30, 1331 (1984)
+    silnik   203392.9295 MHz: +3.8295 MHz, z +5.17, wzgl. +1.883e-05
+    prototyp 204678.173000 MHz: +1289.07 MHz, z +1741.99, wzgl. +6.338e-03  [1217: tor 1116, orbita Langera (1, 1/2), kontakt Fermiego + anihilacja wirtualna jako skoki fazy (importy <S1.S2>, 2 anihilacji); w 1216: 203058.492 (962, linia 923)]
+    prototyp w trzech jednostkach: 204678.1730 MHz = 1.4647e+06 nm = 8.464809e-04 eV; reszta +5.331 ueV
+HFS1S_Ps*   Ps o-p        pomiar 203389.1 (0.74) MHz -- Ritter et al. 1984
+    silnik   203392.9295 MHz: +3.8295 MHz, z +5.17, wzgl. +1.883e-05
+    prototyp 206332.700000 MHz: +2943.6 MHz, z +3977.84, wzgl. +1.447e-02  [1196 (L = 1, C = 137): kontakt z dynamiki (dJ) + anihilacja 1/4 analitycznie (GHz w pliku)]
+    prototyp w trzech jednostkach: 206332.7000 MHz = 1.45296e+06 nm = 8.533235e-04 eV; reszta +12.17 ueV
+1S-2S_oPs   Ps o          pomiar 1233607216.4 (3.2) MHz -- Fee et al., PRL 70, 1397 (1993)
+    silnik   1233607220.9639 MHz: +4.5639 MHz, z +1.43, wzgl. +3.700e-09
+    prototyp 1233607796.174000 MHz: +579.774 MHz, z +181.18, wzgl. +4.700e-07  [1207: 963 POST HOC 2 z czescia bez spinu 1S i 2S z toru 1116 (w 1211: 1,233,608,123.325 z orbit S linii 923); spin i kontakt 963]
+    prototyp w trzech jednostkach: 1233607796.1740 MHz = 243.021 nm = 5.101792e+00 eV; reszta +2.398 ueV
+nu0         Ps o          pomiar 18501.02 (0.61) MHz -- Gurung et al., PRL 125, 073002 (2020)
+    silnik   18498.4108 MHz: -2.6092 MHz, z -4.28, wzgl. -1.410e-04
+    prototyp 18270.994000 MHz: -230.026 MHz, z -377.09, wzgl. -1.243e-02  [1222: tor 1116 (c 1215, a = SO x 9/8 / 1,5 i t = -T0 z 1214) z dlugosciami QM i czynnikami katowymi reguly Q (import); w 1217: 15527.967 (model wektorowy)]
+    prototyp w trzech jednostkach: 18270.9940 MHz = 1.64081e+07 nm = 7.556276e-05 eV; reszta -0.9513 ueV
+nu1         Ps o          pomiar 13012.42 (1.68) MHz -- Hagena et al., PRL 71, 2887 (1993)
+    silnik   13012.5719 MHz: +0.1519 MHz, z +0.09, wzgl. +1.167e-05
+    prototyp 12784.940000 MHz: -227.48 MHz, z -135.45, wzgl. -1.748e-02  [1222 jak nu0; w 1217: 12957.128]
+    prototyp w trzech jednostkach: 12784.9400 MHz = 2.34489e+07 nm = 5.287426e-05 eV; reszta -0.9408 ueV
+nu2         Ps o          pomiar 8627.94 (0.95) MHz -- Sheldon et al., PRL 131, 043001 (2023)
+    silnik   8626.8737 MHz: -1.0663 MHz, z -1.12, wzgl. -1.236e-04
+    prototyp 8399.291000 MHz: -228.649 MHz, z -240.68, wzgl. -2.650e-02  [1222 jak nu0; w 1217: 8844.584]
+    prototyp w trzech jednostkach: 8399.2910 MHz = 3.56926e+07 nm = 3.473668e-05 eV; reszta -0.9456 ueV
+23S1-21P1   Ps o/p        pomiar 11180 (6.4) MHz -- Ley et al., Hyperfine Interact. 89, 327 (1994)
+    silnik   11185.5368 MHz: +5.5368 MHz, z +0.86, wzgl. +4.952e-04
+    prototyp 10958.030000 MHz: -221.97 MHz, z -34.67, wzgl. -1.985e-02  [1215: baza A + B + C z toru 1116, regula singletu S = 0 (import); w 1211: 10798.677]
+    prototyp w trzech jednostkach: 10958.0300 MHz = 2.73582e+07 nm = 4.531877e-05 eV; reszta -0.918 ueV
+tau_pPs     Ps p          pomiar 125.142349422 (0.0266) ps -- Al-Ramadhan, Gidley, PRL 72, 1632 (1994)
+    silnik   125.161 ps: +0.0186506 ps, z +0.70, wzgl. +1.490e-04
+    prototyp 125.213600 ps: +0.0712506 ps, z +2.68, wzgl. +5.694e-04  [1196: tempo kontaktu z dynamiki x wzor jednopetlowy (import)]
+tau_oPs     Ps o          pomiar 142.03738424 (0.0258) ns -- Vallery et al., PRL 90, 203402 (2003)
+    silnik   142.045709 ns: +0.00832476 ns, z +0.32, wzgl. +5.861e-05
+    prototyp 142.071700 ns: +0.0343158 ns, z +1.33, wzgl. +2.416e-04  [1196, jak wyzej, eps_OP import]
+Lamb        H (F-srodek)  pomiar 1057.8298 (0.0032) MHz -- Bezginov et al., Science 365, 1007 (2019)
+    silnik   1057.834371 MHz: +0.004571 MHz, z +1.43, wzgl. +4.321e-06
+    prototyp -0.051500 MHz: -1057.88 MHz, z -330587.91, wzgl. -1.000e+00  [1126: D(2S jako L 1) - D(2P1/2), srednia F; prototyp bez QED (import #25 nieobecny)]
+    prototyp w trzech jednostkach: -0.0515 MHz = 5.82121e+12 nm = 2.129869e-10 eV; reszta -4.375 ueV
+2P32-2S12   H (F-srodek)  pomiar 9911.2 (0.012) MHz -- Hagley, Pipkin, PRL 72, 1172 (1994)
+    silnik   9911.210385 MHz: +0.010385 MHz, z +0.87, wzgl. +1.048e-06
+    prototyp nie liczy  [nie liczone osobno; bez Lamba = linia 2P]
+2P32-2P12   H (F-srodek)  pomiar 10969.045 (0.015) MHz -- Hagley, Pipkin 1994
+    silnik   10969.0447564 MHz: -0.0002436 MHz, z -0.02, wzgl. -2.221e-08
+    prototyp 10969.088800 MHz: +0.0438 MHz, z +2.92, wzgl. +3.993e-06  [tor 1116 (1163 C, W = a0/(2 mu)); linie F = 0 / F = 1 osobno 10 927,4990 / 11 010,6786 (brak HFS w prototypie)]
+    prototyp w trzech jednostkach: 10969.0888 MHz = 2.73307e+07 nm = 4.536451e-05 eV; reszta +0.0001811 ueV
+3D52-3S12   H (F-srodek)  pomiar 4013.204 (0.078) MHz -- Clark et al. 1979
+    silnik   4013.220665 MHz: +0.016665 MHz, z +0.21, wzgl. +4.153e-06
+    prototyp nie liczy  [1129 tylko reszty wobec Sommerfelda + odrzutu; bez Lamba 3S]
+HFS2P12_H   H F1-F0       pomiar 59.22 (0.14) MHz -- Lundeen, Jessop, Pipkin, PRL 34, 377 (1975)
+    silnik   59.1687139 MHz: -0.0512861 MHz, z -0.37, wzgl. -8.660e-04
+    prototyp -66.544000 MHz: -125.764 MHz, z -898.31, wzgl. -2.124e+00  [1127: czlon spinu protonu wzgledem orbity, prototyp bez sprzezenia spinow (zly znak)]
+    prototyp w trzech jednostkach: -66.5440 MHz = 4.50518e+09 nm = 2.752039e-07 eV; reszta -0.5201 ueV
+HFS1S_H     H F1-F0       pomiar 1420.405752 (1e-09) MHz -- Hellwig et al. 1970 [klasa P]
+    silnik   1420.399281 MHz: -0.006471 MHz, z -6471000.00, wzgl. -4.556e-06
+    prototyp 1420.900200 MHz: +0.494448 MHz, z +494448000.00, wzgl. +3.481e-04  [1196: kontakt Fermiego z dJ (C = 137, bez poprawek QED / odrzutu)]
+    prototyp w trzech jednostkach: 1420.9002 MHz = 2.10988e+08 nm = 5.876371e-06 eV; reszta +0.002045 ueV
+HFS2S_H     H F1-F0       pomiar 177.5568343 (6.7e-06) MHz -- Kolachevsky et al. 2009 [klasa P]
+    silnik   177.5560292 MHz: -0.0008051 MHz, z -120.16, wzgl. -4.534e-06
+    prototyp 177.631000 MHz: +0.0741657 MHz, z +11069.51, wzgl. +4.177e-04  [1196, jak wyzej]
+    prototyp w trzech jednostkach: 177.6310 MHz = 1.68773e+09 nm = 7.346228e-07 eV; reszta +0.0003067 ueV
+tau_2p_H    H             pomiar 1.6 (0.004) ns -- Bickel, Goodman, Phys. Rev. 148, 1 (1966)
+    silnik   1.59572 ns: -0.00428 ns, z -1.07, wzgl. -2.675e-03
+    prototyp 1.561400 ns: -0.0386 ns, z -9.65, wzgl. -2.413e-02  [L7 (1156): zejscie kopii przy W = a0/(2 mu); F = 0 = F = 1; DELTA wejscie]
+tau_3p_H    H             pomiar 5.58 (0.13) ns -- Bickel, Goodman 1966
+    silnik   5.27013 ns: -0.30987 ns, z -2.38, wzgl. -5.553e-02
+    prototyp nie liczy  [nie liczone]
+1S-2S_H     H (F-srodek)  pomiar 2466061413.19 (1e-05) MHz -- Parthey et al., PRL 107, 203001 (2011) [klasa P]
+    silnik   2466061413.1832 MHz: -0.0038352 MHz, z -383.52, wzgl. -1.555e-12
+    prototyp nie liczy  [1128 tylko wklad ponad Diraca +22,397 MHz; bez Lamba (QED) linii nie ma]
+gJ_H        H g           pomiar -17.709 (0.013) ppm -- Tiedeman, Robinson, PRL 39, 602 (1977)
+    silnik   -17.7075147 ppm: +0.0014853 ppm, z +0.11, wzgl. -8.387e-05
+    prototyp nie liczy  [nie liczone]
+muH         H g           pomiar 0.0272082 (0.01) ppm -- Winkler et al., PRA 5, 83 (1972)
+    silnik   0.025045 ppm: -0.0021632 ppm, z -0.22, wzgl. -7.951e-02
+    prototyp nie liczy  [nie liczone]
+muD         D g           pomiar -0.0342038 (0.0114) ppm -- MIT-84 (CODATA 2022 D42)
+    silnik   -0.02815049871 ppm: +0.0060533 ppm, z +0.53, wzgl. -1.770e-01
+    prototyp nie liczy  [nie liczone]
+=== PODSUMOWANIE ===
+  wiersze 22 (z wariantem 1196 HFS Ps), prototyp liczy 15, nie liczy 7
+  prototyp blizej pomiaru niz silnik (|z| mniejsze): zaden
+  tau_oPs     |z| prototyp 1.33  silnik 0.322
+  tau_pPs     |z| prototyp 2.68  silnik 0.701
+  2P32-2P12   |z| prototyp 2.92  silnik 0.0162
+  tau_2p_H    |z| prototyp 9.65  silnik 1.07
+  23S1-21P1   |z| prototyp 34.7  silnik 0.865
+  nu1         |z| prototyp 135  silnik 0.0904
+  1S-2S_oPs   |z| prototyp 181  silnik 1.43
+  nu2         |z| prototyp 241  silnik 1.12
+  nu0         |z| prototyp 377  silnik 4.28
+  HFS2P12_H   |z| prototyp 898  silnik 0.366
+  HFS1S_Ps    |z| prototyp 1.74e+03  silnik 5.17
+  HFS1S_Ps*   |z| prototyp 3.98e+03  silnik 5.17
+  HFS2S_H     |z| prototyp 1.11e+04  silnik 120
+  Lamb        |z| prototyp 3.31e+05  silnik 1.43
+  HFS1S_H     |z| prototyp 4.94e+08  silnik 6.47e+06
+H1223t (kompletnosc jak 1200): TAK
+H1223p (prototyp nadal nigdzie blizej pomiaru niz silnik): TAK

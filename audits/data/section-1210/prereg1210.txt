@@ -11,3 +11,12 @@ REGULY:
 WIEDZA UPRZEDNIA: wyniki 1204; w 923 blad kroku stanu S Ps rzedu 2 (1203).  Brak przewidywania kierunku.
 DECYZJA z gory: TAK -- odchylka ZX numeryczna, tor 1116 bez anomalii masowej; NIE -- zaleznosc od nu realna (raport, bez scigania: brama 1204
   spelniona dla H i Ps).
+
+UZUPELNIENIE 1 (2026-12-21 17:03:39)
+CZASY: build 16:01:21, ALLDONE 17:03:15 (2 / 2 done, .err puste); analiza out/ana1210.txt; biegi runs/runs1210.tar.xz (out/runs usuniete).
+ODSTEPSTWA: brak.
+WYNIKI: ZX r(H) -38,798, r(H/2) -38,583 MHz (stosunek 0,994; Richardson -38,511 MHz = 7,785 m = -0,159 ueV, 1,10e-3 wzgl.);
+  ZH r(H) -1,833, r(H/2) -1,828 MHz (0,997; Richardson -1,826 MHz).  Blokada: J - 2 -7e-6 / -8e-6, x -7e-6 / -4e-6.
+WERDYKTY: H1210h TAK, H1210s (GLOWNA) NIE (krok zmienia r o 0,6 % w ZX, 0,3 % w ZH).
+DECYZJA (wg reguly z gory): odchylka M1 50 na (2, 1/2) to dynamika, nie krok; takze reszta wodoru -1,8 MHz nie jest krokiem.  Raport bez
+  scigania: brama 1204 spelniona dla H i Ps (do 1e-4); zaleznosc od nu niemonotoniczna (H -1,8, M1 50 -38,5, Ps -1,5 MHz).

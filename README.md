@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Odchyłka dla masy 50 razy większej to nie błąd kroku (audyt 1210)
+
+Na wydłużonej orbicie stanu S układ z cięższą cząstką 50 razy masywniejszą od elektronu odbiegał od wzoru o 39 MHz,
+choć wodór i pozytonium tylko o 2 MHz. Powtórzyliśmy obliczenie z dwa razy mniejszym krokiem: wynik prawie się nie zmienił.
+To więc cecha samej dynamiki prototypu na tej orbicie, a nie numeryki. Ponieważ dla wodoru i pozytonium zgodność jest
+bardzo dobra, nie badamy tego dalej.
+
 #### Tabela prototypu w artykule zgodna z bilansem (audyt 1209)
 
 Uzgodniliśmy tabelę prototypu w artykule z bilansem w opisie modelu. Doszły trzy wiersze, których artykuł dotąd nie

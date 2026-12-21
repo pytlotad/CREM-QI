@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Tabela prototypu w artykule zgodna z bilansem (audyt 1209)
+
+Uzgodniliśmy tabelę prototypu w artykule z bilansem w opisie modelu. Doszły trzy wiersze, których artykuł dotąd nie
+pokazywał w tabeli: poprawka odrzutu dla dwóch ciał wyprowadzona z dynamiki, linia 2P wodoru z pełnej dynamiki obecnego
+prototypu (2,9 odchylenia od pomiaru, przy warunkowej konstrukcji prowadzenia) i linia 1S–2S pozytonium po naprawie
+stanów S. Każda liczba w tabeli ma teraz źródło w bilansie modelu.
+
 #### Sprzątanie po starszej wersji prototypu (audyt 1208)
 
 Przejrzeliśmy bilans prototypu i cały artykuł pod kątem liczb dla pozytonium, które pochodzą ze starszej wersji prototypu

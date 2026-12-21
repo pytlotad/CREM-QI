@@ -1,0 +1,20 @@
+PREREG 1229 2026-12-21 22:15:26 -- skad 1,5e-4 "kontaktu" w torze 1116: nadwyzka kazdego biegu S nad LO = skala a + krzywizna -(3/2) dJ / n
+POLECENIE AUTORA: "zrobmy 1" (kandydat 1 po 1228).  Drzewo bazowe dd01ae35.  Bez biegow; liczby biegow z out/ana1215.txt, ana1217.txt.
+SPRAWDZENIE ZAMKNIETYCH ETAPOW: 946 / 947 / 955 / 962 (fazy kontaktu, Darwina, HFC, anihilacji jako skoki fazy), 1196 (tempo kontaktu),
+  1225 / 1228 (kontakt 1,000154 i 1,000149, anihilacja 1,000029 i 1,000103 wzgledem LO).  Rozkladu nadwyzki na biegi nie bylo.
+CZYTANIE KODU (przed preregiem, ujawnione): local1215.cpp -- HFC dJ = (2/3) G1 G2 mu^2 / (M1 M2 C^2) SS, ANN dJ = 2 mu^2 / (M1 M2 C^2) PT,
+  w tym samym zdarzeniu kontaktu co DARW; wspolczynniki dokladne (kontakt / anihilacja = (4/3)(g/2)^2 jak LO).  HA w odczycie zawiera s^2
+  (ana1097), wiec LO bez s^2 (1225) jest spojne.  Kontakt liczony jako -(4/3)(P - B), anihilacja jako (O - B) - kontakt / 4 -- roznice biegow.
+HIPOTEZA: kazdy bieg ma nadwyzke S_run - S_LO = a S_LO + b S_LO^2, b = krzywizna E = -mu / (2 J^2) przy J = n: b_pred = -(3/2) n^2 / (HA mu);
+  a = wspolna skala odczytu (np. relatywistyczna pochodna dE/dJ).  Bieg P ma S bliskie 0, wiec niesie malo nadwyzki, a B duzo -- roznica
+  P - B przenosi nadwyzke B do "kontaktu".
+JUZ PRZED PREREGIEM (ujawnione, rachunek w glowie): n 1: b z B1 i O1 ok. -4,58e-10 wobec b_pred -4,56e-10; a ok. 1,93e-4 (B1 i O1);
+  n 2: a ok. 1,74e-4 (B) / 1,78e-4 (O); relatywistyczna pochodna LO (Ferrell) ok. 0,9e-4 / 0,6e-4 -- nie tlumaczy a w pelni.
+REGULY (ana1229.py): H1229b: b (z B i O) / b_pred w 10 % przy n 1 i 2.  H1229a: a z biegow B i O wspolne przy danym n (rozrzut <= 2e-5).
+  H1229r: po usunieciu krzywizny i podzieleniu przez (1 + a): kontakt / (LO (g_e/2)^2) i anihilacja / LO w 3e-5 przy n 1 i 2.
+  Raport: HFS 1S + jedna petla - a_e (jak 1228) w obu wariantach; pochodna relatywistyczna LO wobec a.
+PRZEWIDYWANIE: b TAK; a TAK przy n 1, na granicy przy n 2 (50 %); r TAK (60 %).
+DECYZJA (z gory): b i r TAK -> "1,5e-4 kontaktu" to artefakt roznicy biegow (krzywizna i skala a bieg B), nie gestosc ani wspolczynnik kontaktu;
+  kontakt = LO (g_e/2)^2 i anihilacja = LO do 3e-5; HFS 1S toru = LO + a_e w rzedzie wiodacym.  Pochodzenie a (relatywistyczne dE/dJ toru,
+  rzad alpha^6) -- osobny krok.  b NIE -> hipoteza krzywizny odrzucona, raport.
+KANALY: o-Ps (O: kontakt +1/4 + anihilacja), p-Ps (P: kontakt -3/4) osobno; B bez spinu.

@@ -21,3 +21,15 @@ DECYZJA z gory: g TAK -> pole chi z lokalna propagacja w pasie W nie da fazy Gou
   nie ma drogi do pi bez wpisania albo rownania falowego na calej orbicie; poslizg pi zostaje importem #6 (jak 1180).  g NIE (l < 3 W gdzies) ->
   zakres G0: test 1D lokalnego rownania falowego w tych punktach.
 KANALY: wielkosci orbitalne bez spinu -- wodor F = 0 / F = 1 jednakowo, p-Ps / o-Ps jednakowo (z konstrukcji); wodor i Ps osobno (mu).
+
+UZUPELNIENIE 1 (2026-12-21 20:53:14)
+CZASY: ana1219.py po commicie preregu (11c6c3e5); out/ana1219.txt.
+ODSTEPSTWA: brak.
+WYNIKI: H1219k TAK (max odchylka asymptotyki 0,0046).  l / W (wodor = Ps dokladnie; l, W, r_t skaluja sie jak 1/mu): perycentra 1S 0,436, 2S 0,405,
+  2P 2,23, 2P1/2 1116 1,10, 3D 4,89; apocentra 1S 2,52, 2S 6,35, 2P 6,44, 2P1/2 6,36, 3D 11,2.  l / r_t: perycentra 1,63 / 1,60 / 0,82 / 1,03 / 0,61,
+  apocentra 0,68 / 0,40 / 0,48 / 0,43 / 0,40.
+WERDYKTY: H1219k TAK, H1219g (GLOWNA) NIE (perycentra i apocentrum 1S ponizej 3 W).
+DECYZJA (wg preregu): zakres G0 -- test 1D lokalnego rownania falowego w tych punktach (do decyzji autora).
+PO FAKCIE (nie regula): l / r_t >= 0,40 we wszystkich punktach, w perycentrach stanow S l = 1,6 r_t (strefa Airy'ego obejmuje r = 0); strefy
+  punktow zwrotnych zajmuja wiec 40-160 % promienia -- przy n <= 3 nie sa lokalne wzgledem orbity, nawet gdy miesza sie w kilku W.  Test G0 musi
+  to uwzglednic (okno pola przynajmniej l po obu stronach punktu zwrotnego, a w perycentrum S -- az do r = 0).  Regula porownywala tylko z W.

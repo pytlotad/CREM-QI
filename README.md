@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy pole prowadzące może samo dać połówkę Maslowa (audyt 1219)
+
+Połówka Maslowa to opóźnienie fazy fali o ćwierć okresu w każdym punkcie zwrotnym ruchu. Nasze lokalne pole χ jej nie
+ma, bo tylko przechowuje zapisaną fazę i się nie rozchodzi. Sprawdziliśmy, czy pole, które by się rozchodziło, ale
+tylko w wąskim pasie wokół orbity, mogłoby ją wytworzyć. Strefa, w której fala „zawraca”, ma rozmiar od 0,4 do 11
+szerokości tego pasa i od 0,4 do 1,6 odległości punktu zwrotnego od środka. W perycentrach mieści się w kilku
+szerokościach pasa, ale nigdzie nie jest mała wobec samej orbity. Następnym krokiem byłby prosty test w jednym
+wymiarze, czy lokalne pole falowe w takim oknie daje właściwe opóźnienie.
+
 #### Spin ½ i połówki Maslowa: to samo czy co innego (audyt 1218)
 
 Autor zapytał, czy połówki w warunkach kwantowania orbit to spin. Nie: połówka Maslowa bierze się z odbicia fali w

@@ -1,0 +1,15 @@
+PREREG 1211 2026-12-21 17:06:06 -- linia 2^3S1 - 2^1P1 Ps (o-Ps -> p-Ps) w prototypie; bez biegow
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1210).  Drzewo bazowe 94c50019 (audyt 1210).  Kod bez zmian.
+TLO: tabela 1200 / 1206: wiersz 2^3S1 - 2^1P1 "prototyp nie liczy (brak 2^1P1)".  Prototyp nigdy nie liczyl stanu P p-Ps (964 / 965 tylko o-Ps;
+  grep 962-966, 1140).  REGULA SINGLETU (import kwantowy, S = 0): w 2^1P1 znikaja spin-orbita, tensor, kontakt i anihilacja (rzad wiodacy),
+  wiec poziom = stan P bez spinu (1205, tor 1116, Q 1,000009) i linia = baza 1205 = A + B + C.  Klasycznie antyrownolegle spiny e+ e- maja
+  rownolegle momenty, wiec czlon dipol-dipol (SSD) nie bylby zerem -- wariant klasyczny nie liczony (osobny kandydat).
+ANALIZA: ana1211.py (baza z ../section-1205/out/ana1205.txt, LO i skladniki z ../section-1201/out/ana1201.txt, pomiar Ley et al., Hyperfine
+  Interact. 89, 327 (1994) 11 180(6,4) MHz jak ana1046); tab1211.py = tab1206.py z wypelnionym wierszem.
+REGULY:
+  H1211b: budzet (A + B - LO) + (C - LO) + (LO - pomiar) = prototyp - pomiar do 1e-3 MHz.
+  H1211r (GLOWNA): |prototyp / pomiar - 1| <= 0,05.
+  H1211z: liczba prototypu doslownie w pliku zrodlowym (jak 1206).  H1211p: prototyp nadal nigdzie blizej pomiaru niz silnik.
+WIEDZA UPRZEDNIA: wszystkie liczby znane (baza +10 798,677, LO +10 949,284 MHz); przewidywanie: prototyp - pomiar ok. -381 MHz (-3,4 %),
+  z czego LO - pomiar ok. -231 (QED), A + B ok. -71, C ok. -78 MHz; wszystkie reguly TAK.
+DECYZJA z gory: TAK -- wiersz tabeli wypelniony (z regula singletu jako importem), bilans Model.md / Artykul 5.3 uzupelniony; NIE -- raport.

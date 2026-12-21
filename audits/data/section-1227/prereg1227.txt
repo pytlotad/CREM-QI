@@ -1,0 +1,20 @@
+PREREG 1227 2026-12-21 21:38:58 -- czasy zycia p-Ps i o-Ps z toru 1116 (gestosc w zerze orbity Langera 1S z biegow 1217) x czynnik QED importu #11
+POLECENIE AUTORA: "wyliczmy czas zycia o-Ps i p-Ps".  Drzewo bazowe 9f32879b.  Bez biegow (archiwum 1217).
+SPRAWDZENIE ZAMKNIETYCH ETAPOW: 1196 liczyl tau z tempa kontaktu na orbicie L 1 (C 137, FSEG) ze wzorem tylko do rzedu alpha (bez
+  2 alpha^2 ln(1/alpha), B_p, -(1/3) alpha^2 ln, B_o): p-Ps 125,2136 ps (z +2,7), o-Ps 142,0717 ns (z +1,3).  1050: wierzcholek LO z reguly
+  geometrycznej (4 pi r_e^2 c = alpha^5 m c^2 / 2 hbar).  Ore-Powell 4 (pi^2 - 9) / (9 pi) i wspolczynniki QED = import #11 (pamiec: brak
+  wyprowadzenia klasycznego).  Nowe: gestosc w zerze z toru 1116 (1217) i pelny czynnik QED silnika.
+SKLAD: Gamma = Gamma_LO x rho x Q.  Gamma_LO: p-Ps alpha^5 m c^2 / (2 hbar), o-Ps x 4 (pi^2 - 9) alpha / (9 pi).  Q = paraRateQedFactor /
+  orthoRateQedFactor silnika (physical_constants.hpp): p 1 - (5 - pi^2/4) alpha/pi + 2 alpha^2 ln(1/alpha) + 5,1243 (alpha/pi)^2;
+  o 1 - 10,286606 alpha/pi - (1/3) alpha^2 ln(1/alpha) + 45,06 (alpha/pi)^2.  rho = |psi(0)|^2 / LO z przesuniecia anihilacji wirtualnej
+  1S (1217; ten sam wierzcholek, bez czynnika g; 1225: konwencja LO bez s^2).  Raport: rho z kontaktu / (g_e/2)^2 i z liczby kontaktow.
+JUZ PRZED PREREGIEM (ujawnione): rho z anihilacji 1,000029 (1225); spodziewane tau p-Ps ok. 125,157 ps (z ok. +0,6), o-Ps ok. 142,042 ns
+  (z ok. +0,2).  Liczby kontaktow z archiwum przejrzane przed preregiem (O1 15 913, P1 15 916 do t 2e5).
+POMIARY: p-Ps 7 990,9(1,7) us^-1 (Al-Ramadhan, Gidley, PRL 72, 1632 (1994)); o-Ps 7,0404(10)(8) us^-1 (Vallery i in., PRL 90, 203402
+  (2003)) -- jak tabela 1223.
+REGULY (ana1227.py): H1227e: rho = 1 odtwarza tau silnika (tabela 1223: 125,161 ps, 142,045709 ns) do 1e-5.
+  H1227t (GLOWNA): rho z anihilacji -- |z| <= 2 osobno dla p-Ps i o-Ps.
+PRZEWIDYWANIE: e TAK, t TAK.
+DECYZJA (z gory): e, t TAK -> czasy zycia z toru 1116 w niepewnosci pomiaru; dynamika daje gestosc w zerze do 3e-5, reszta (Ore-Powell,
+  QED) to import #11; wiersze tau tabeli zgodnosci do zmiany.  t NIE -> raport.
+KANALY: p-Ps (2 gamma) i o-Ps (3 gamma) osobno.

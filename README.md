@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Sprzątanie po starszej wersji prototypu (audyt 1208)
+
+Przejrzeliśmy bilans prototypu i cały artykuł pod kątem liczb dla pozytonium, które pochodzą ze starszej wersji prototypu
+i niosą niedobór stanów S. Takich miejsc bez oznaczenia było kilka: lista błędów usuniętych po drodze oraz kronika
+w artykule, gdzie opis energii stanów S i dwie wartości linii 1S–2S nie odsyłały jeszcze do wyjaśnienia. Dopisaliśmy
+odsyłacze; teraz każda taka liczba jest oznaczona.
+
 #### Linia 1S–2S pozytonium po naprawie stanów S (audyt 1207)
 
 Policzyliśmy w obecnym prototypie także stan podstawowy pozytonium; trafia w poprawkę relatywistyczną z dokładnością

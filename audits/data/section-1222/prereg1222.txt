@@ -1,0 +1,22 @@
+PREREG 1222 2026-12-21 21:21:22 -- skad nu0 -16 % w torze 1116: rozklad nu_J Ps n 2 na c, a, t (czynniki katowe QM) i porownanie z amplitudami toru 1116
+POLECENIE AUTORA: "Zrobmy 1" (kandydat 1 po 1221).  Drzewo bazowe 240af208.  Bez biegow; liczby toru 1116 z out/ana1214.txt i out/ana1215.txt.
+SPRAWDZENIE ZAMKNIETYCH ETAPOW: L6 (962-966) zamknal model wektorowy z importem kata; 965 przewidzial "skala spin-orbity polowa
+  (|S| klasyczne 1 zamiast sqrt 2)"; 1214 / 1216: blad nu_J = model wektorowy + QED.  Rozkladu na c, a, t z pomiaru i porownania z
+  amplitudami toru 1116 nie bylo (820 robil to dla silnika).
+JUZ PRZED PREREGIEM (ujawnione, rachunek w glowie z zaokraglonymi pomiarami): c ok. 11 186, a ok. 2 741, t ok. 457,5 MHz; a ~ SO x 9/8 / 1,5
+  = 2 741,7 i t ~ -T0 = 457,4.  Reguly a i t sa wiec w praktyce rozstrzygniete przed preregiem; zapisane, zeby wynik byl jawny.
+ROZKLAD: spin_J = c - nu_J = a X_J + t T_J, X_J = <L.S> = -2 / -1 / +1, T_J = <S12> = -4 / +2 / -2/5 (J 0 / 1 / 2; algebra katowa reguly Q,
+  jak 820); c = srednia wazona (2J + 1) (X i T maja srednia zero); trzy rownania, trzy niewiadome, rozwiazanie dokladne.
+  Pomiary: nu0 18 501,02(61) Gurung, PRL 125, 073002 (2020); nu1 13 012,42 (0,67 + 1,54) Hagena, PRL 71, 2887 (1993); nu2 8 627,94(95)
+  Sheldon, PRL 131, 043001 (2023) (jak tabela 1216).
+TOR 1116: model wektorowy (965) ma cos theta = X_J / 2 (dokladnie jak QM), ale amplitude SO policzona przy |L| = 3/2 (Langer) i |S| = 1
+  (klasycznie); dlugosci QM |L||S| = sqrt2 sqrt2 = 2 daja a_P = SO x 9/8 x 2 / (2 x 3/2) = SO / 1,5.  Tensor: t_P = -T0 (T0 z 1214; = AP do
+  2,5e-4).  Wpisane: dlugosci QM sqrt(l(l+1)), sqrt(s(s+1)) i T_J (algebra katowa reguly Q; import, nie wynik toru).
+REGULY (ana1222.py):
+  H1222a: |a / a_P - 1| <= 0,01.   H1222t: |t / t_P - 1| <= 0,01.   Raport: c_P / c.
+  H1222v (GLOWNA): nu_J = c_P - (a_P X_J + t_P T_J) w 3 % od pomiaru dla J 0, 1, 2 (model wektorowy: nu0 -16,1 %).
+PRZEWIDYWANIE: a, t, v TAK; reszta nu_J ~ -2 % = c_P / c (czesc bez spinu: S, QED).
+DECYZJA (z gory): a, t TAK -> amplitudy toru 1116 (spin-orbita i tensor) zgodne z pomiarem do 1 %; nu0 -16 % to wylacznie klasyczne dlugosci
+  i ksztalt tensora modelu wektorowego (algebra katowa), nie dynamika; w tabeli bilansu: kat i dlugosci = import reguly Q.  Nastepny krok:
+  czesc c (-2 %).  a albo t NIE -> raport, ktora amplituda odbiega.
+KANALY: o-Ps (tryplet nu_J); p-Ps: 2^3S1 - 2^1P1 = c bez czesci spinowej (1213, 1215).

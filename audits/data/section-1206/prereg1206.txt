@@ -1,0 +1,15 @@
+PREREG 1206 2026-12-21 15:10:34 -- tabela prototyp | silnik | pomiar po 1203-1205; wiersze prototypu dotkniete niedoborem S linii 923
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1205).  Drzewo bazowe 8596e4f5 (audyt 1205).  Bez biegow, kod bez zmian.
+CEL: tabela 1200 pokazuje dla nu_J o-Ps liczby L6 (965) z bledem czesci bez spinu (1201-1204).  tab1206.py = ../section-1200/tab1200.py z
+  wierszami nu0 / nu1 / nu2 z ../section-1205/out/ana1205.txt (15356.744 / 12792.564 / 8690.526 MHz, hybryda: A z toru 1116, B, C, spin z 965)
+  i z adnotacja przy wierszach liczonych na orbitach S linii 923: 1S-2S o-Ps (963: poziomy 1S / 2S, DOTKNIETE, nie przeliczone) i HFS 1S Ps (962:
+  roznica kanalow na tej samej orbicie, nie przeliczone).  Pozostale wiersze bez zmian (17 linii roznicy wobec tab1200 po zamianie numeru).
+REGULY:
+  H1206z: kazda liczba prototypu wystepuje doslownie w pliku zrodlowym (jak H1200z).
+  H1206t: kompletnosc jak 1200.
+  H1206p: prototyp nadal nigdzie blizej pomiaru niz silnik.
+WIEDZA UPRZEDNIA: wszystkie liczby znane z 1205 (|z| prototypu nu2 66, nu1 131, nu0 5 155 wobec silnika 1,12 / 0,09 / 4,28); przewidywanie:
+  wszystko TAK, kolejnosc |z| zmienia sie tylko w wierszach nu_J.
+DOKUMENTACJA (decyzja z gory): Model.md wiersz bilansu "Ps n = 2: nu0, nu2" -> wartosci 1205 z oznaczeniem hybrydy; wiersz "relatywistyka"
+  w Artykul.md 5.3 -> dopisek o niedoborze S Ps linii 923 i torze 1116 [1203-1205]; tabela 5.3 Artykul.md: nowy wiersz Ps n = 2.  Opisy audytow
+  964 / 965 w README zostaja (historia); README dostaje sekcje 1206.

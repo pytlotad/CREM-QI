@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Kontakt na każdy obieg: orbita Diraca i anihilacja naraz (audyt 1196)
+
+Dotąd prototyp musiał wybierać: orbita z momentem pędu 1 dawała poprawną strukturę subtelną, ale żadnego kontaktu z jądrem,
+a orbita z momentem ½ dawała kontakt, ale złą strukturę. Stary wzór Fermiego i Segrè mówi, że gęstość przy jądrze to stała
+liczba razy liczba obiegów na sekundę, a liczba obiegów zależy tylko od energii. Dodaliśmy więc kontakt raz na każdy obieg stanu S,
+rozpoznając stan S po regule, którą znaleźliśmy wcześniej (moment orbity minus spin elektronu równy ½). Działa w wodorze dla obu
+ustawień spinów (1S i 2S) i w pozytonium dla p-Ps i o-Ps; przy przeciwnym spinie kontakt się nie pojawia. Nadsubtelna wodoru wychodzi
+o 3,5·10⁻⁴ za duża, czasy życia pozytonium różnią się od pomiarów o 2–6·10⁻⁴. Sama stała na obieg nadal pochodzi z teorii kwantowej.
+
 #### Skąd „połowa” w audycie 1193 (audyt 1195)
 
 W audycie 1193 zmiana tempa spadku orbity wyszła o połowę mniejsza, niż przewidywaliśmy. Przyczyną był nasz rachunek, nie

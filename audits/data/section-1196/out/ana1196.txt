@@ -1,0 +1,32 @@
+== R1: liczba kontaktow / zdarzen; HM0 (L 1, m_s -1/2) wiersze = archiwum 1126 ==
+  HC0: kontakty 7953 zdarzenia 7953
+  HC1: kontakty 7953 zdarzenia 7953
+  HS0: kontakty 994 zdarzenia 994
+  HS1: kontakty 994 zdarzenia 994
+  HM0: kontakty 0 zdarzenia 7953 | wiersze zgodne z archiwum 7952 / 7952
+  PK0: kontakty 7958 zdarzenia 7958
+  PK1: kontakty 7957 zdarzenia 7957
+== R2: tempo kontaktu / (mu / (2 pi n^3)) = gestosc / |psi_ns(0)|^2 (Fermi-Segre: 2 mu^2 na okres) ==
+  HC0: kontakty 7953 do t 49995.8 -> tempo / oczekiwane 1.000031
+  HC1: kontakty 7953 do t 49995.9 -> tempo / oczekiwane 1.000030
+  HS0: kontakty 994 do t 49988.9 -> tempo / oczekiwane 1.000043
+  HS1: kontakty 994 do t 49989.0 -> tempo / oczekiwane 1.000043
+  PK0: kontakty 7958 do t 99989.3 -> tempo / oczekiwane 1.000139
+  PK1: kontakty 7957 do t 99993.0 -> tempo / oczekiwane 0.999977
+== R3: dJ = J(FSEG) - J(archiwum) w oknie, wobec dJ_c = DJ955 SS ==
+  HC0: dJ -1.6205e-07 (polowy -1.6205e-07 / -1.6205e-07, sd 7.14e-09) dJ_c -1.6209e-07 -> 0.9998
+  HC1: dJ +5.4019e-08 (polowy +5.4018e-08 / +5.4019e-08, sd 2.38e-09) dJ_c +5.4030e-08 -> 0.9998
+  HS0: dJ -1.6206e-07 (polowy -1.6204e-07 / -1.6209e-07, sd 9.24e-09) dJ_c -1.6209e-07 -> 0.9998
+  HS1: dJ +5.4028e-08 (polowy +5.4046e-08 / +5.4010e-08, sd 2.80e-09) dJ_c +5.4030e-08 -> 1.0000
+  PK0: dJ -2.7059e-05 (polowy -2.7583e-05 / -2.6535e-05, sd 3.16e-06) dJ_c -2.6702e-05 -> 1.0134
+  PK1: dJ +9.0193e-06 (polowy +9.1944e-06 / +8.8444e-06, sd 1.06e-06) dJ_c +8.9006e-06 -> 1.0133
+== R4 (raport): wielkosci wobec pomiarow ==
+  wodor 1S F=1 - F=0: z dJ 1420.9002 MHz (wzor 1421.2321) wobec 1420.405751768 MHz (Hellwig i in. 1970): +3.481e-04 (wzor +5.817e-04)
+  wodor 2S F=1 - F=0: z dJ 177.6310 MHz (wzor 177.6540) wobec 177.5568343 MHz (Kolachevsky i in. 2009): +4.178e-04 (wzor +5.473e-04)
+  Ps 1S kontakt Fermiego z dJ 118.6924 GHz; + anihilacja wirtualna 1/4 (import, nie w tej galezi kodu) 206.3327 GHz wobec 203,38910(74) GHz (Ritter i in. 1984): +1.447e-02
+  tau p-Ps z tempa kontaktu 125.2136 ps wobec 125.142 (Al-Ramadhan i Gidley 1994): +5.718e-04
+  tau o-Ps z tempa kontaktu 142.0717 ns wobec 142.037 (Vallery i in. 2003): +2.444e-04
+H1196s (wybor: kontakt w kazdym cyklu 1S / 2S L 1 m_s +1/2, zero przy m_s -1/2 i HM0 = archiwum): TAK
+H1196r (tempo kontaktu 1S w 1e-3 od mu/(2 pi)): TAK
+H1196j (dJ / dJ_c w 5 % dla HC0, HC1, PK0, PK1): TAK
+H1196g (GLOWNA: s i j): TAK

@@ -33,3 +33,19 @@ PRZEWIDYWANIE: s TAK, r TAK; j: wodor TAK, Ps niepewne (powolne narastanie dJ w 
 DECYZJA (z gory): g TAK -> kontakt na okres z wyborem L - m_s = 1/2 dziala na orbitach L = 1: prototyp ma orbite dajaca naraz strukture Diraca
  i pelny kontakt (konflikt 1184 / 1138 usuniety na poziomie prototypu; stala 2 Z mu^2 nadal import); przeniesienie do silnika = decyzja autora.
  g NIE przez Ps j -> raport czasu odpowiedzi blokady; bez dopasowania; g NIE przez s -> regula wyboru bledna.
+
+UZUPELNIENIE 1 (2026-12-21 09:55:08)
+CZASY: biegi 09:24:10 - 09:54:16 (out/runs1196.log), *.err puste, wszystkie do TEND; archiwum runs/runs1196.tar.xz; ana1196.py raz.
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1196.txt):
+ R1: kontakty = zdarzenia: HC0 / HC1 7953, HS0 / HS1 994, PK0 7958, PK1 7957; HM0 0 / 7953, wiersze = archiwum 7952 / 7952.
+ R2: tempo / (mu / 2 pi n^3): HC 1,000031 / 1,000030, HS 1,000043, PK0 1,000139, PK1 0,999977.
+ R3: dJ / dJ_c: HC0 0,9998 (sd 7e-9), HC1 0,9998, HS0 0,9998, HS1 1,0000, PK0 1,0134, PK1 1,0133 (Ps: polowy okna 1,033 / 0,994 -- nieustalone,
+   wahanie +-2 %).
+ R4: wodor 1S 1420,9002 MHz (+3,48e-4 od Hellwiga; wzor +5,82e-4), 2S 177,6310 MHz (+4,18e-4 od Kolachevsky'ego); Ps 1S kontakt 118,69 GHz,
+   z anihilacja wirtualna (import) 206,33 GHz (+1,45 % od Rittera: +0,68 % z C = 137 i wzoru, reszta z dJ Ps 1,013); tau p-Ps 125,214 ps
+   (+5,7e-4), o-Ps 142,072 ns (+2,4e-4).
+WERDYKTY: s, r, j TAK; g TAK.
+DECYZJA: kontakt na okres z wyborem L - m_s = 1/2 dziala na orbitach L = 1 (1S kolowa, 2S eliptyczna) w obu kanalach wodoru i Ps; prototyp ma
+ orbite dajaca naraz strukture Diraca i pelny kontakt -- konflikt 1184 / 1138 usuniety na poziomie prototypu.  Stala 2 Z mu^2 nadal import.
+ Przeniesienie do silnika (gestosc QR zastapiona waga na okres przy L = |kappa|) = decyzja autora.

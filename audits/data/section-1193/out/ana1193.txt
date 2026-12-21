@@ -1,0 +1,16 @@
+== R1: kontrola implementacji, SSF 1000, przelaczniki bazowe (trzyma): promien wzgledem 1190 (SSF 0) ==
+  IF0 (p-Ps): K' = +1.3351e-02; dr/r zmierzone +9.9069e-03, przewidziane +9.9148e-03 (stosunek 0.999)
+  IF1 (o-Ps): K' = -1.3351e-02; dr/r zmierzone -1.0128e-02, przewidziane -1.0115e-02 (stosunek 1.001)
+== R2: spadek (SRET 1 + XRET 0, U0 1,2946e-8): tempo dJ/dt wzgledem 1190 (SSF 0) ==
+  SF0 (p-Ps, SSF 1): dJ/dt -6.50362e-08 (1190: -6.50389e-08); zmiana -4.1622e-05, przewidziana -8.0101e-05 (stosunek 0.520)
+  SF1 (o-Ps, SSF 1): dJ/dt -6.50315e-08 (1190: -6.50288e-08); zmiana +4.1461e-05, przewidziana +8.0109e-05 (stosunek 0.518)
+  S: tempo p-Ps / o-Ps = 1.000072 (pomiar: tau o-Ps / tau p-Ps = 1135,05; czas zycia ~ 1 / tempo)
+  AF0 (p-Ps, SSF 1000): dJ/dt -6.24203e-08 (1190: -6.50389e-08); zmiana -4.0262e-02, przewidziana -7.5893e-02 (stosunek 0.531)
+  AF1 (o-Ps, SSF 1000): dJ/dt -6.79137e-08 (1190: -6.50288e-08); zmiana +4.4364e-02, przewidziana +8.4735e-02 (stosunek 0.524)
+  A: tempo p-Ps / o-Ps = 0.919112 (pomiar: tau o-Ps / tau p-Ps = 1135,05; czas zycia ~ 1 / tempo)
+H1193h (6/6 END bez STOP): TAK
+H1193i (promien SSF 1000 w 20 % przewidywania, znaki p + / o -): TAK
+H1193a (tempo SSF 1000 w 25 % przewidywania): NIE
+H1193s (SSF 1: zmiana tempa <= 1e-3 w kazdym kanale i p/o w 1e-3): TAK
+H1193w (SSF 1000: o-Ps spada szybciej niz p-Ps (odwrotnie niz w przyrodzie)): TAK
+H1193g (GLOWNA: i i s): TAK

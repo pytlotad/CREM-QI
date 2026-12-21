@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Siła między spinami: działa, ale w złą stronę (audyt 1193)
+
+Dodaliśmy do prototypu siłę magnetyczną między spinami elektronu i pozytonu (dipol–dipol). W p-Ps momenty magnetyczne są
+równoległe i się odpychają, w o-Ps przeciwne i się przyciągają. Sprawdziliśmy, że siła działa poprawnie: wzmocniona
+tysiąckrotnie zmienia promień orbity dokładnie o tyle, ile wynika z rachunku (1 %). W naturalnej sile tempo spadku
+orbity zmienia się o cztery stutysięczne, a o-Ps spada szybciej niż p-Ps — odwrotnie niż w przyrodzie, gdzie o-Ps żyje
+1135 razy dłużej. Zmiana tempa wyszła o połowę mniejsza, niż przewidywaliśmy; nie wiemy jeszcze dlaczego. Autor zwrócił
+uwagę, że członu kontaktowego, który w kwantowym opisie odróżnia oba stany, nie trzeba pomijać: można go rozmyć szerokością
+jądra prototypu. Jako siła daje on 0,77 siły dipolowej z przeciwnym znakiem, więc wniosek się nie zmienia. Jako gęstość
+kontaktu dla anihilacji daje jednak coś nowego: prawie tę samą wartość na każdej orbicie, w wodorze i pozytonium, tylko
+około pięć razy za małą.
+
 #### Poprawka: równość p-Ps i o-Ps w spadku była z konstrukcji (audyt 1192)
 
 W audytach 1189–1190 napisaliśmy, że p-Ps i o-Ps spadają w tym samym tempie (1,0001), i uznaliśmy to za wynik. Autor

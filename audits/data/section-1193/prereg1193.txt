@@ -28,3 +28,21 @@ PRZEWIDYWANIE: wszystkie TAK.
 DECYZJA (z gory): g TAK -> sila spin-spin dziala (i), ale fizycznie zmienia tempo spadku o ok. 1e-4 i w zlym kierunku; stosunku 1135 nie
  daje zaden czlon spin-spin poza kontaktem, a kontaktu orbita klasyczna nie probkuje -- potwierdzenie 1192 w biegu.  i NIE -> blad
  implementacji; reszta bez wniosku.  s NIE -> sila spin-spin wplywa silniej niz rachunek -- raport.
+
+UZUPELNIENIE 1 (2026-12-21 08:56:28)
+CZASY: dym TEND 2000 08:32 (6/6 END, rc 0, naglowki K +-1,335083e-5 / +-1,335083e-2); biegi pelne do 08:55:26 (6/6 END).
+ODSTEPSTWA: brak w biegach.
+WYNIKI (out/ana1193.txt):
+ IF0 p-Ps SSF 1000: dr/r +9,907e-3 (przewidziane +9,915e-3, 0,999); IF1 o-Ps: -1,0128e-2 (-1,0115e-2, 1,001).
+ SF0 p-Ps SSF 1: dJ/dt -6,50362e-8 (1190 -6,50389e-8), zmiana -4,16e-5 (przewidziana -8,01e-5); SF1 o-Ps: +4,15e-5 (+8,01e-5); p/o 1,000072.
+ AF0 p-Ps SSF 1000: -4,03e-2 (przewidziana -7,59e-2); AF1 o-Ps: +4,44e-2 (+8,47e-2); p/o 0,9191.
+WERDYKTY: h, i, s, w TAK; a NIE (zmiana tempa 0,52-0,53 przewidzianej, jednakowo przy SSF 1 i 1000 i w obu kanalach); g TAK.
+PO FAKCIE: zmiana tempa ok. -4 dr/r (model "tempo ~ omega F^2" daje -8 dr/r).  Historia pola LW zawiera pelne przyspieszenia (z sila
+ spin-spin), wiec czlon wzajemny ja widzi; przyczyna czynnika 0,52 niewyjasniona (promien zgodny do 1e-3, wiec sila dziala poprawnie).
+UWAGA AUTORA PO PREREGU (kontakt rozmyty jadrem W = a0/(2 mu)), rachunek posthoc1193.py (jadro gaussowskie 3D, srednia po czasie na
+ orbicie n 1): <g_W> / |psi(0)|^2 = 0,1987 (L 1/2) i 0,2160 (L 1), tak samo w H i Ps (niezmiennik skali); sila rozmytego kontaktu na
+ orbicie kolowej = 0,768 sily dipol-dipol, znak przeciwny (wypadkowa ok. 0,23).  Moje zdanie z preregu "kontakt nie wchodzi" bylo za
+ mocne: punktowego delta nie da sie dodac, rozmyty jadrem prototypu -- tak.
+DECYZJA: sila spin-spin dziala (i), fizycznie zmienia tempo spadku o ok. 4e-5 i w zlym kierunku (o-Ps szybciej); stosunku 1135 nie daje.
+ Kontakt rozmyty jadrem W: jako sila ~0,23 efektu, wniosek bez zmian; jako gestosc dla zdarzenia anihilacji -- prawie niezalezny od
+ orbity, ok. 5x za maly; kandydat do analizy.

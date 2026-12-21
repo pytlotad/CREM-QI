@@ -1,5 +1,7 @@
 Audit 1193 -- sila spin-spin (dipol-dipol) w prototypie: local1193 = local1159 + SSF; Ps 1S p-Ps / o-Ps (linie 1190).
-prereg1193.txt       prereg
+prereg1193.txt       prereg (57db0872) + UZUPELNIENIE 1
 local1193.cpp        program (SSF 0 = local1159 bajt w bajt, sprawdzone na 3 liniach 1190 przy TEND 2000)
 runs/jobs1193.py     linie zadan (1190 KF0 / KF1, PF0 / PF1 + SSF); runs/all.sh kompiluje local1193.cpp, xargs -P 4
 ana1193.py           odczyt jak ana1190; odniesienia z ../section-1190/runs/runs1190.tar.xz; RUNS=<dir> python3 -B ana1193.py
+posthoc1193.py       po fakcie: kontakt rozmyty jadrem W (uwaga autora); out/posthoc1193.txt
+out/ana1193.txt      wynik; out/runs1193.log log biegow; runs/runs1193.tar.xz wyjscia biegow (6)

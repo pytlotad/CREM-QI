@@ -12729,6 +12729,12 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Prototyp, silnik i pomiar po domknięciu linii pozytonium (audyt 1216)
+
+Uaktualniliśmy tabelę, w której każdą zmierzoną wielkość porównujemy z prototypem i z silnikiem. Weszły do niej
+linie pozytonium n = 2 policzone w całości w jednym torze oraz linia 1S–2S, której nowej wartości wcześniej przez
+przeoczenie nie przenieśliśmy. Prototyp liczy 15 z 22 wielkości i w żadnej nie jest bliżej pomiaru niż silnik.
+
 #### Linie pozytonium n = 2 w całości z jednego toru (audyt 1215)
 
 Ostatni kawałek starszej linii prototypu w liniach pozytonium n = 2 to były dwa składniki stanu 2S: poprawka Darwina

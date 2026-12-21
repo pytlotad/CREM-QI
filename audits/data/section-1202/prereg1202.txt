@@ -1,0 +1,15 @@
+PREREG 1202 2026-12-21 10:52:03 -- czy blad A z 1201 to znany niedobor relatywistyki stanu S Ps na orbicie L = 1/2 (bez biegow, kod bez zmian)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1201).  Drzewo 12927ca7.
+DANE: section-965/out/ana965.txt -- przeciecia R0 poziomu D (k -> 0, Ha, C = 137) serii S (2, 1/2) 962 N, 946 D, 923, 955 P0 i P (2, 3/2) 964 Z.
+CEL: Sommerfeld z masa zredukowana (wzor scisly) + odrzut Barkera-Glovera -mu^2 alfa^2 / (8 M n^4) przy tym samym (n, L) -- cel dynamiki
+ prototypu bez spinu (1074, 1169: srednia klasycznego Darwina dwoch cial = Sommerfeld(mu) + BG, niezaleznie od L).  Bez spinu Sommerfeld daje
+ S - P = -4/96 alfa^4 m c^2, a z DARW (3/96) dokladnie LO -1/96 -- wiec cel A jest wyznaczony.
+WIEDZA PRZED PREREGIEM (ujawniona): w glowie z liczb ana965: S ok. 0,86 x cel, P ok. 0,997 x; raporty 906 - 945: Ps (2, 1/2) energia 0,917,
+ precesja 0,842 (911, 1067; inna definicja -- E0, nie R0).
+REGULY: H1202s: R0 / cel stanu S w [0,80; 0,92] we wszystkich czterech seriach.  H1202p: |R0 / cel - 1| <= 0,01 dla P.
+ H1202g (GLOWNA): niedobor stanu S (R0 - cel, MHz) to >= 90 % bledu A + B z 1201 (+2 456,707 MHz).
+KANAL: Ps bez spinu w R0 (fazy poza D); serie S niosa kanaly o-Ps / p-Ps tylko w fazach.
+PRZEWIDYWANIE: s, p, g TAK.
+DECYZJA (z gory): g TAK -> blad nu1 / nu2 z L6 ma jedna przyczyne: relatywistyka stanu S Ps na eliptycznej orbicie L = 1/2 (e 0,968) nie
+ dochodzi do Sommerfelda; tabela 1200 dostaje nazwana przyczyne; dalsza praca = dynamika S Ps (decyzja autora).  g NIE -> reszta w B lub P.

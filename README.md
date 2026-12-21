@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Rozszczepienie nadsubtelne stanu podstawowego pozytonium (audyt 1228)
+
+Różnica energii orto- i parapozytonium w stanie podstawowym wychodziła w prototypie o 1289 MHz za duża. Prawie cała
+ta różnica to brak poprawki kwantowej z jedną pętlą i podwójne liczenie momentu anomalnego elektronu. Po ich
+uwzględnieniu zostaje 12,5 MHz, czyli sześć stutysięcznych. Ta reszta pochodzi już z samego prototypu: w części
+kontaktowej widzi on cząstki w jednym miejscu o półtorej dziesięciotysięcznej częściej, niż powinien. To pierwsza
+linia pozytonium, w której dokładność ogranicza dynamika prototypu, a nie wpisane poprawki — silnik jest tu wyraźnie lepszy.
+
 #### Czasy życia para- i ortopozytonium (audyt 1227)
 
 Policzyliśmy, jak długo żyją oba rodzaje pozytonium, zanim elektron i pozyton anihilują. Prototyp mówi, jak często

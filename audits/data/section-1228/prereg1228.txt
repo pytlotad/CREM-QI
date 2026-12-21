@@ -12,3 +12,14 @@ PRZEWIDYWANIE: d TAK, h TAK (z ok. +17).
 DECYZJA (z gory): d, h TAK -> HFS 1S toru 1116 z importem jednej petli w 6e-5; reszta = dynamika kontaktu (1,5e-4) i wyzsze rzedy QED;
   "+1289 MHz" z 1217 to brak QED i a_e, nie dynamika.  NIE -> raport.
 KANALY: o-Ps (C o-Ps: kontakt +1/4, anihilacja) i p-Ps (C p-Ps: kontakt -3/4) osobno wobec LO z g_e; HFS = roznica.
+
+UZUPELNIENIE 1 (2026-12-21 21:55:27)
+CZASY: ana1228.py po commicie preregu (7da3a054); out/ana1228.txt.  ODSTEPSTWA: brak.
+WYNIKI: LO 204 386,631; jedna petla -1 005,497 (= 640 spinS(1)); a_e +271,034; HFS toru 204 678,173 = LO + a_e + dynamika +20,508 (kontakt
+  +18,009, anihilacja +2,499; 1,0e-4).  Kanaly: o-Ps C +7,001, p-Ps C -13,507 MHz od LO z g_e.  Wynik 203 401,642 MHz = 1,4739 mm =
+  841,2016 ueV, +12,542 MHz od Rittera (z +16,9, 6,2e-5); z alpha^6 ln (+19,125) +31,668 (z +42,8); silnik +3,829 (z +5,17).
+WERDYKTY: H1228d TAK, H1228h TAK.  Przewidywanie trafione (rozstrzygniete przed preregiem, ujawnione).
+DECYZJA (wg preregu): "+1 289 MHz" z 1217 to brak jednej petli (-1 005,5) i a_e (+271,0); po imporcie zostaje +12,5 MHz (6e-5).  Ta reszta
+  to dynamika kontaktu toru (+18,0 MHz = 1,5e-4 gestosci w zerze widzianej przez kontakt) -- po dodaniu wyzszych rzedow QED (alpha^6 ln)
+  roznica rosnie do +31,7, wiec w HFS 1S dokladnosc toru (1e-4) jest ponizej dokladnosci silnika; to jedyna obserwabla Ps, gdzie dynamika
+  toru, a nie import, ogranicza zgodnosc.

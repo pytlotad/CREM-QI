@@ -1,0 +1,15 @@
+PREREG 1230 2026-12-21 22:18:23 -- pochodzenie skali a (1,9e-4) biegow S toru 1116: biegi 1S przy C 274
+POLECENIE AUTORA: "zgodnie z rekomendacja" (kandydat 1 po 1229).  Drzewo bazowe 59780aed.
+SPRAWDZENIE ZAMKNIETYCH ETAPOW: 889 (C 274 / C 137: przesuniecia 0,25 +- 0,5 % -- za mala czulosc na 2e-4), 914 (wykladnik w c dla R_ref),
+  1229 (a = 1,9333e-4 z B1_k4 przy n 1, 1,74-1,78e-4 przy n 2; pochodna relatywistyczna LO tlumaczy ok. 40 %).  Skali a przy C 274 nie bylo.
+BIEGI (local1215 bez zmian, 2 biegi, xargs -P 2, nice 5, ulimit 2,5 GB): Z274 = S1_ZP_k4 z 1207 z C=274; B274 = B1_k4 z 1217 z C=274 (diff
+  linii wobec B1_k4: tylko C).  GAM, KAPPA, H, TEND (2e5), okno WL 1e5-2e5 bez zmian (GAM nie przeskalowane -- ujawnione).
+ODCZYT (ana1230.py = lev z ana1217): S = E(B274) - E(Z274) z HA jak przy C 137 (zawiera s^2), wiec cel LO x (137/274)^2; krzywizna
+  -(3/2) n^2 / (HA mu) S_LO^2; a(274) = (S - S_LO - krzywizna) / S_LO.
+REGULY: H1230h: oba biegi END bez STOP, |J - 1| <= 1e-4, |x| <= 1e-3, kontakty = zdarzenia.
+  H1230c (GLOWNA, klasyfikacja): r = a(274) / a(137) (a(137) = 1,9333e-4, 1229): r w [0,2; 0,3] -> efekt relatywistyczny (1/C^2, rzad
+  alpha^6 skrzyzowany z przesunieciem); r w [0,85; 1,15] -> stala skala odczytu / numeryki; inaczej -> inna.
+PRZEWIDYWANIE: relatywistyczna (55 %), stala (30 %), inna (15 %).  Smoke testow nie bylo.
+DECYZJA (z gory): relatywistyczna -> a nalezy odjac przy porownaniu z LO (wyraz rzedu alpha^6 klasycznej dynamiki, nie LO); 1224-1228
+  przeliczyc z korekta (kandydat).  stala -> blad odczytu / numeryki toru: szukac w odczycie (cm, okno), nie w fizyce.  inna -> raport.
+KANALY: bieg bez spinu (Darwin) -- p-Ps = o-Ps z konstrukcji; skala a wspolna dla biegow O i B (1229).

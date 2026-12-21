@@ -12737,6 +12737,11 @@ z dawnej orbity Langera, tylko liczona na nowej orbicie — to dobry dowód, że
 Pozostałe sześć miejsc (średnia odwrotności sześcianu promienia, stałe nadsubtelne, moc promieniowania, reguły fotonowe,
 przyciąganie do szczebli Langera, fala wychwytu) nadal zależy od kształtu orbity. Silnik zostaje przy orbitach Langera.
 
+W uzupełnieniu zauważyliśmy, że dwa z tych sześciu miejsc (średnia odwrotności sześcianu promienia i stałe nadsubtelne)
+też są tą samą tożsamością: reguła różnicowa, której silnik używa od audytu 790, odejmuje wartości z dwóch orbit, a są to
+dokładnie orbity Diraca obu stanów struktury subtelnej. Blokują więc tylko cztery miejsca związane z promieniowaniem i
+wychwytem.
+
 #### Kontakt nie pojawia się w stanach P (audyt 1197)
 
 Sprawdziliśmy, czy nowa reguła kontaktu z audytu 1196 nie włącza się tam, gdzie nie powinna. W stanach 2P wodoru — na tej samej

@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Jedna przyczyna: stan S pozytonium na wydłużonej orbicie (audyt 1202)
+
+Sprawdziliśmy, skąd bierze się błąd części bez spinu z audytu 1201. Stan P pozytonium trafia w poprawkę relatywistyczną
+do 0,2 %, ale stan S, który w prototypie leci po bardzo wydłużonej orbicie, dostaje tylko 86 % tej poprawki. Ta jedna
+różnica tłumaczy całe odchylenie dwóch linii pozytonium n = 2 (+18 % i +30 %). W wodorze ten sam stan wychodzi poprawnie,
+więc problem dotyczy dwóch równych mas na orbicie, która bardzo blisko podchodzi do środka.
+
 #### Dlaczego linie pozytonium n = 2 w prototypie odbiegają o 3–30 % (audyt 1201)
 
 Rozłożyliśmy trzy linie pozytonium n = 2 z dawnego etapu L6 na części i porównaliśmy każdą z teorią najniższego rzędu,

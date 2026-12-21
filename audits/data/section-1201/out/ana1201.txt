@@ -1,0 +1,28 @@
+alpha^4 m c^2 / h = 350377.080 MHz; skala C = 137 -> 137,036: s^2 = 0.999474672
+== D1: skladniki prototypu (965) sumuja sie do nu_J z ana965 ==
+  baza +13327.604 = A (S - P orbitalnie, bez faz) -12073.202 + B (Darwin 2S, DARW) +10880.148 + C (kontakt + anihilacja 2S) +14520.658 MHz
+  nu2: baza - spin +2108.151 = +11219.453 wobec ana965 +11219.453 MHz
+  nu1: baza - spin -1993.887 = +15321.491 wobec ana965 +15321.491 MHz
+  nu0: baza - spin -4558.067 = +17885.671 wobec ana965 +17885.671 MHz
+H1201s: TAK
+== D2: teoria LO wobec pomiaru (czy LO nadaje sie na rozklad; roznica = QED wyzszych rzedow) ==
+  nu2: LO 8394.451 MHz = 35.7132 mm = 34.7167 ueV wobec 8627.94(0.95) Sheldon et al., PRL 131, 043001 (2023): pomiar - LO +233.489 MHz (+0.0278)
+  nu1: LO 12774.164 MHz = 23.4687 mm = 52.8297 ueV wobec 13012.42(1.68) Hagena et al., PRL 71, 2887 (1993): pomiar - LO +238.256 MHz (+0.0187)
+  nu0: LO 18248.806 MHz = 16.4281 mm = 75.4710 ueV wobec 18501.02(0.61) Gurung et al., PRL 125, 073002 (2020): pomiar - LO +252.214 MHz (+0.0138)
+H1201l: TAK
+== D3: skladniki: prototyp wobec LO (MHz) ==
+  A + B (S - P bez spinu: kinetyka + Darwin + orbit-orbit) prototyp -1193.054, LO -3649.761, roznica +2456.707
+     w tym: A prototyp -12073.202 wobec LO kinetyka + orbit-orbit bez czesci kontaktowej -- rozdzial A / B w LO zalezy od tego, ile orbit-orbit DARW niesie (946: "Darwin + kontakt orbit-orbit")
+     B prototyp +10880.148 wobec LO Darwin +5474.642 (1.9874 x)
+  C (kontakt + anihilacja 2S) prototyp +14520.658, LO +14599.045, roznica -78.387 (0.99463 x)
+  baza prototyp +13327.604, LO +10949.284, roznica +2378.320
+  spin 2^3P_J: dopasowanie prototypu do a <L.S> + b <S12> z J = 2, 1: a +2136.717 (LO +2737.321, 0.7806 x), b +71.415 (LO +456.220, 0.1565 x); J = 0 z dopasowania -4559.094 wobec -4558.067
+  spin P2: prototyp +2108.151, LO +2554.833, roznica -446.682 MHz
+  spin P1: prototyp -1993.887, LO -1824.881, roznica -169.006 MHz
+  spin P0: prototyp -4558.067, LO -7299.523, roznica +2741.456 MHz
+== D4: budzet bledu nu_J (prototyp - pomiar) = baza - spin - QED wyzszych rzedow ==
+  nu2: +2591.513 MHz = baza +2378.320 + spin +446.682 + (LO - pomiar) -233.489  [suma +2591.513]
+  nu1: +2309.071 MHz = baza +2378.320 + spin +169.006 + (LO - pomiar) -238.256  [suma +2309.071]
+  nu0: -615.349 MHz = baza +2378.320 + spin -2741.456 + (LO - pomiar) -252.214  [suma -615.349]
+  najwiekszy skladnik: nu2 baza, nu1 baza, nu0 spin
+H1201g (GLOWNA: w nu1 i nu2 najwiekszy blad to baza S - P, nie spin): TAK

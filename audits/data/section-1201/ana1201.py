@@ -29,7 +29,7 @@ P('== D2: teoria LO wobec pomiaru (czy LO nadaje sie na rozklad; roznica = QED w
 LO = {J: tbase - TSP[J] for J in (0, 1, 2)}; d2 = True
 for J in (2, 1, 0):
     m, s, c = MEAS[J]; d2 &= abs(LO[J] / m - 1) <= 0.03
-    P(f'  nu{J}: LO {LO[J]:.3f} MHz = {299792458e3 / LO[J]:.3f} mm = {LO[J] * 4.135667696e-3:.4f} ueV wobec {m}({s}) {c}: pomiar - LO {m - LO[J]:+.3f} MHz ({m / LO[J] - 1:+.4f})')
+    P(f'  nu{J}: LO {LO[J]:.3f} MHz = {299792.458 / LO[J]:.4f} mm = {LO[J] * 4.135667696e-3:.4f} ueV wobec {m}({s}) {c}: pomiar - LO {m - LO[J]:+.3f} MHz ({m / LO[J] - 1:+.4f})')
 P(f'H1201l: {"TAK" if d2 else "NIE"}')
 P('== D3: skladniki: prototyp wobec LO (MHz) ==')
 P(f'  A + B (S - P bez spinu: kinetyka + Darwin + orbit-orbit) prototyp {A + B:+.3f}, LO {(T["kin"] + T["darw"] + T["oo"]) * X:+.3f}, roznica {A + B - (T["kin"] + T["darw"] + T["oo"]) * X:+.3f}')

@@ -20,3 +20,16 @@ PRZEWIDYWANIE: s TAK, l TAK, g TAK.
 KANAL: o-Ps (tryplet); p-Ps nie wchodzi w nu_J.
 DECYZJA (z gory): g TAK -> blad L6 siedzi w czesci bez spinu (S - P orbitalnie / Darwin): wskazac, ktory z A, B; spin drugorzedny (tensor osobno).
  g NIE -> blad w czesci spinowej (model wektorowy / 9/8).  L6 zostaje zamkniety; wynik idzie do Model.md jako diagnoza.
+
+UZUPELNIENIE 1 (2026-12-21 10:49:11)
+CZASY: ana1201.py po commicie 2f314ed7; drugie uruchomienie po poprawce wydruku dlugosci fali (blad jednostki mm, tylko wydruk).
+ODSTEPSTWA: wydruk mm poprawiony (299 792,458 / f[MHz] mm); liczby regul bez zmian.
+WYNIKI (out/ana1201.txt): alfa^4 m c^2 / h = 350 377,080 MHz.  Baza 965 +13 327,604 = A -12 073,202 + B +10 880,148 + C +14 520,658 MHz.
+ LO wobec pomiaru: nu2 8 394,451 (+233,5), nu1 12 774,164 (+238,3), nu0 18 248,806 MHz (+252,2) -- QED wyzszych rzedow 1,4-2,8 %.
+ Skladniki wobec LO: A + B (bez spinu) -1 193,1 wobec -3 649,8 (+2 456,7 MHz); B = 1,987 x Darwin LO (DARW niesie Darwin + kontakt orbit-orbit,
+ 946; jesli w Ps ta czesc rowna sie Darwinowi, blad +2 457 siedzi w A -- warunkowo, bez osobnego rachunku orbit-orbit); C 0,99463 x LO (-78,4).
+ Spin P_J: a = 2 136,7 (0,781 x LO 2 737,3), b = 71,4 MHz (0,157 x LO 456,2) -- tensor modelu wektorowego prawie nieobecny.
+ Budzet: nu2 +2 591,5 = baza +2 378,3 + spin +446,7 - 233,5; nu1 +2 309,1 = +2 378,3 + 169,0 - 238,3; nu0 -615,3 = +2 378,3 - 2 741,5 - 252,2.
+WERDYKTY: s, l, g TAK (jak przewidziano).
+DECYZJA: blad L6 w nu1 / nu2 siedzi w czesci bez spinu: S - P orbitalnie (A + B) o +2 457 MHz za wysoko, prawdopodobnie w A (dynamika S na L 1/2
+ wobec P na L 3/2, kinetyka + orbit-orbit dwoch cial); w nu0 dominuje spin: tensor 0,16 x LO.  L6 zamkniety; diagnoza w Model.md.

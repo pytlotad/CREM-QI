@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dlaczego linie pozytonium n = 2 w prototypie odbiegają o 3–30 % (audyt 1201)
+
+Rozłożyliśmy trzy linie pozytonium n = 2 z dawnego etapu L6 na części i porównaliśmy każdą z teorią najniższego rzędu,
+której sumy zgadzają się z pomiarami do 1,4–2,8 %. Większość błędu siedzi w części, która w ogóle nie zależy od spinu:
+różnica energii między stanem S a stanem P wychodzi w prototypie o około 2,4 GHz za duża, najpewniej w dynamice dwóch ciał.
+Część spinowa ma oddziaływanie spin–orbita w 78 %, ale człon tensorowy tylko w 16 %. W najlepiej wyglądającej linii
+(−3 %) te dwa błędy przypadkiem prawie się znoszą.
+
 #### Prototyp i silnik obok siebie wobec pomiarów (audyt 1200)
 
 Zestawiliśmy w jednej tabeli 21 pomiarów, z którymi porównujemy silnik, i dla każdego wpisaliśmy najnowszą liczbę z

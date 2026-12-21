@@ -1,0 +1,26 @@
+AUDIT 1198 -- PRZEGLAD 1138 PO 1196 / 1197: MIEJSCA K1 - K7 A ORBITY L = |kappa| W SILNIKU  (2026-12-21; bez biegow, kod bez zmian)
+
+K1  kontakt S (n_QR; anihilacja Ps, nadsubtelna S, kontakt wodoru)
+    1196: skok kontaktu raz na okres stanu S wybranego przez L - m_s = 1/2 na orbicie L = 1 -- H F = 0 / F = 1, p-Ps / o-Ps; 1197: zero w 2P.
+    Waga na okres 2 mu^2 = QR przy L Langera = 1/2 (1184 H1184i: (mu/2 pi) int dt / r^2 = 2 mu^2 przy L = 1/2); wybor przez L - m_s = l + 1/2
+    to wlasnie wariant R z 1138 P1 ("srednie przy L - m_s = l + 1/2").  Status: TOZSAMOSC -- rozwiazane w prototypie wartoscia Langera,
+    nie nowa gestoscia; 1177 R3 zapisal to juz dla silnika.  W silniku: bez zmiany liczb.
+K2  <r^-3> Borna przy L_l (spin-orbita sekularne, stale nadsubtelne)
+    1149: na orbicie L = |kappa| klasyczne <r^-3> 2P1/2 = 1/8 = 3 x QM, 2P3/2 (L 2) R = 0,527; czynnika Borna l(l + 1)(j + 1/2)/(j(j + 1))
+    nie daje zadna pojedyncza orbita -- import 22 zostaje.  Wzor Borna przy L = |kappa|: 2P1/2 x 4 (1138 P2: nadsubtelna 59,169 -> ok. 236,7 MHz
+    wobec 59,22(14) MHz, Lundeen i in. 1975).  Status: BLOKUJE (G), brak analogu Fermiego-Segre: <r^-3> zalezy od ksztaltu orbity, nie tylko od okresu.
+K3  stale nadsubtelne par (I, J): ten sam r3 co K2.  Status: BLOKUJE (jak K2).
+K4  moc Larmora / tempa E1 (larmorOrbitAveragedPower(a, e)): zalezy od mimosrodu; przy L = |kappa| inny mimosrod (2P1/2 n 2: e 0,866 wobec
+    0,661 Langera).  Po 1138 brak audytu na orbitach L = |kappa| (L7 968 - 1156: pole promieniujace, bez porownania orbit).  Status: BLOKUJE (G).
+K5  reguly fotonowe na siatce Langera (turnToTarget((l + 0.5) hbar)).  Brak audytu po 1138.  Status: BLOKUJE (G; cel obrotu = L orbity).
+K6  atraktor Langera / zatrzask fali (szczeble L_l).  Brak audytu po 1138.  Status: BLOKUJE (G).
+K7  fala EBK i tablica wychwytu (L^2 = (l + 1/2)^2).  Brak audytu po 1138.  Status: BLOKUJE (G).
+
+BILANS  tozsamosc 1 (K1), blokuje 6 (K2 - K7); zadne miejsce nie przeszlo na "rozwiazane nowa fizyka".
+Q1 tozsamosc (jak przewidziano), Q2 blokuje (jak przewidziano), Q3 blokuje, brak audytu (jak przewidziano).
+H1198g: decyzja 1138 zmienia sie po 1196?  NIE (jak przewidziano).
+POPRAWKA DO 1196 / 1197: "konflikt 1184 / 1138 usuniety w prototypie" -- prawda w prototypie, ale waga na okres to wartosc Langera (tozsamosc
+  1138 / 1184): prototyp niesie orbite |kappa| do poziomu i Langera do kontaktu, tak jak silnik niesie Langera do srednich i k do poziomu.
+  Zysk 1196 to dynamiczny dowod, ze ta tozsamosc dziala na orbicie L = 1 (wybor, tempo, blokada), nie nowa gestosc.
+WNIOSEK  Seria "silnik na L = |kappa|" zostaje zamknieta (1138); 1196 / 1197 jej nie otwieraja.  Jedyne miejsce bez analogu i z wynikiem
+  zgodnym z pomiarem przy Langerze to <r^-3> (K2 / K3) -- zamkniete w 1149.

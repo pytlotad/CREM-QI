@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy silnik może przejść na orbity Diraca? Nadal nie (audyt 1198)
+
+Po audycie 1196 sprawdziliśmy jeszcze raz siedem miejsc, które w audycie 1138 blokowały przejście silnika na orbity
+Diraca. Kontakt z jądra okazał się tą samą tożsamością co wcześniej: waga na obieg w audycie 1196 to dokładnie wartość
+z dawnej orbity Langera, tylko liczona na nowej orbicie — to dobry dowód, że rachunek jest spójny, ale nie nowa fizyka.
+Pozostałe sześć miejsc (średnia odwrotności sześcianu promienia, stałe nadsubtelne, moc promieniowania, reguły fotonowe,
+przyciąganie do szczebli Langera, fala wychwytu) nadal zależy od kształtu orbity. Silnik zostaje przy orbitach Langera.
+
 #### Kontakt nie pojawia się w stanach P (audyt 1197)
 
 Sprawdziliśmy, czy nowa reguła kontaktu z audytu 1196 nie włącza się tam, gdzie nie powinna. W stanach 2P wodoru — na tej samej

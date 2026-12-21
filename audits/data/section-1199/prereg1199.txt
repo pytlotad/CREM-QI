@@ -1,0 +1,19 @@
+PREREG 1199 2026-12-21 10:34:07 -- przeglad K4 - K7 z 1131 / 1138: czy ktores miejsce naprawde blokuje orbity L = |kappa| w silniku
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1198, uzupelnienie 2: przeglad K4 - K7 bez biegow).  Drzewo a6136d0c.
+WIEDZA PRZED PREREGIEM (ujawniona; kod przeczytany przed preregiem):
+ - K4: larmorOrbitAveragedPower (crem_collapse.hpp 1861) uzywana w diagnostyce "zmierzona moc / Larmor" na tej samej orbicie (6296 - 6315)
+   i w hazardzie fotonow pomijanych orbit klasycznych (6318 - 6442); tempa E1 poziomow od 734 / 738 z elementu macierzowego fali EBK
+   (zasada I, Langer) -- wiec tempa E1 poziomow to K7, nie K4.
+ - K5: crem_interactions.cpp 3143 turnToTarget((chosen.l + 0.5) hbar) -- cel obrotu po fotonie = L Langera nowego l.
+ - K7: crem_trajectory.hpp 909, 1093 L2 = (l + 0,5)^2 (fala EBK); tablica wychwytu 1003 - 1008 (Airy + Langer).
+ - 1138 P1 juz zapisal: wariant R dla wszystkich K naraz = srednie przy L - m_s = l + 1/2 = dzisiejszy silnik w innym zapisie.
+ - tozsamosci algebraiczne: l (l + 1) = kappa- kappa+ (iloczyn L orbit partnerow), (l + 1/2)^2 = ((kappa- + kappa+) / 2)^2 = l (l + 1) + 1/4.
+KLASY: N (nie zalezy od skwantowanej orbity), R (przeetykietowanie przy L = |kappa| bez zmiany liczb, regula wprost), T (tozsamosc przez orbite
+ partnera / L - m_s), B (blokuje: liczby zmieniaja sie nieuchronnie).
+PRZEWIDYWANIA: K4 N (diagnostyka niezalezna od orbity, hazard na orbitach klasycznych wysokich n, gdzie +- hbar/2 jest pomijalne); K5 R (cel
+ |kappa'| = l' + 1/2 + m_s', j' losowane juz w silniku, 619 / 631); K6 R (szczeble przy |kappa| z m_s); K7 T tylko w postaci ogolnej
+ (L_l = (L + L_p)/2, czyli Langer pod inna nazwa); naturalna postac l (l + 1) = L L_p traci poprawke WKB +1/4.
+ H1199g (GLOWNA): czy ktores z K4 - K7 jest B?  Przewidywanie NIE.
+DECYZJA (z gory): g NIE -> przejscie silnika na L = |kappa| mozliwe bez zmiany liczb, ale bez zysku fizycznego (1138: ten sam silnik w innym
+ zapisie); silnik zostaje przy Langerze; watek zamkniety.  g TAK -> raport miejsca B do decyzji autora.

@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Kontakt nie pojawia się w stanach P (audyt 1197)
+
+Sprawdziliśmy, czy nowa reguła kontaktu z audytu 1196 nie włącza się tam, gdzie nie powinna. W stanach 2P wodoru — na tej samej
+wydłużonej orbicie co 2S, tylko z odwróconym spinem elektronu, oraz na orbicie kołowej 2P₃/₂ — kontakt nie pojawił się ani razu,
+a przebieg był identyczny z biegami bez kontaktu. Przenoszenie tej reguły do silnika nic by nie zmieniło, bo silnik liczy na
+orbitach, na których dawny wzór daje dokładnie tę samą gęstość.
+
 #### Kontakt na każdy obieg: orbita Diraca i anihilacja naraz (audyt 1196)
 
 Dotąd prototyp musiał wybierać: orbita z momentem pędu 1 dawała poprawną strukturę subtelną, ale żadnego kontaktu z jądrem,

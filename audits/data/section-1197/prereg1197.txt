@@ -14,3 +14,11 @@ REGULY: H1197z (GLOWNA): zero kontaktow i wiersze identyczne z archiwum w NP0, N
 KANALY: F = 0 i F = 1 osobno.  PRZEWIDYWANIE: z TAK, m TAK.
 DECYZJA (z gory): z TAK -> wybor L - m_s = 1/2 rozdziela S i P na orbitach eliptycznych i kolowych n = 1, 2; etap FSEG zamkniety w prototypie.
  z NIE -> regula wyboru bledna w stanach P; FSEG nie do uzycia bez poprawki.
+
+UZUPELNIENIE 1 (2026-12-21 10:25:38)
+CZASY: biegi 10:09:51 - 10:24:52 (out/runs1197.log), *.err puste; archiwum runs/runs1197.tar.xz; ana1197.py raz.
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1197.txt): kontakty 0 / 994 w NP0, NP1, PP0, PP1; wiersze = archiwum 1124 993 / 993 we wszystkich; l = 1 w kazdym cyklu,
+ zapas 0,4994 (2P1/2) i 0,4999 (2P3/2); linie S z 1196: l = 0, zapas 0,4994-0,5000.
+WERDYKTY: z TAK, m TAK; g TAK.
+DECYZJA: wybor L - m_s = 1/2 rozdziela S i P na orbitach eliptycznych i kolowych n = 1, 2 w obu kanalach F; etap FSEG zamkniety w prototypie.

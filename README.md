@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Wspólna nadwyżka to efekt relatywistyczny (audyt 1230)
+
+Żeby sprawdzić, skąd prototyp ma we wszystkich biegach przesunięcie o dwie dziesięciotysięczne za duże, puściliśmy
+dwa biegi ze sztucznie dwukrotnie większą prędkością światła. Gdyby to był błąd odczytu, nadwyżka by została; gdyby
+efekt relatywistyczny, spadłaby czterokrotnie. Spadła 3,99 raza. To więc prawdziwa fizyka klasycznej dynamiki —
+mała poprawka wyższego rzędu, która nakłada się na przesunięcie — i przy porównaniu z teorią rzędu wiodącego trzeba
+ją odjąć. Wcześniejsze bilanse pozytonium przeliczymy z tą poprawką.
+
 #### Nadwyżka „kontaktu” okazała się cechą odczytu (audyt 1229)
 
 Szukając, skąd kontakt w prototypie jest o półtorej dziesięciotysięcznej za silny, zajrzeliśmy do kodu: współczynniki

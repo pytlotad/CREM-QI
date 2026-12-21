@@ -1,0 +1,10 @@
+PREREG 1223 2026-12-21 21:23:23 -- tabela zgodnosci po 1222: wiersze nu_J z amplitudami toru 1116 i dlugosciami QM (zamiast modelu wektorowego)
+POLECENIE AUTORA: "Zrobmy 1" (kandydat 1 po 1222).  Drzewo bazowe 0e6445f4.  Bez biegow.
+ZMIANA: tab1223.py = ../section-1217/tab1217.py z wierszami nu0, nu1, nu2 z out/ana1222.txt (18270.994, 12784.940, 8399.291 MHz);
+  pozostale wiersze bez zmian (23S1-21P1 = c z 1215 zostaje).  Notatki wierszy podaja wartosci z 1217.
+JUZ PRZED PREREGIEM (ujawnione): reszty z 1222 znane: -230,0 / -227,5 / -228,6 MHz, czyli |z| ok. 377 / 135 / 241 (w 1217: 4874 / 33 / 228);
+  nu1 i nu2 gorzej w |z| niz w modelu wektorowym (tam bledy modelu czesciowo znosily blad c).
+REGULY: H1223z: kazda liczba prototypu doslownie w pliku zrodlowym.  H1223p: prototyp nadal nigdzie blizej pomiaru (|z|) niz silnik.
+PRZEWIDYWANIE: z TAK, p TAK.
+DECYZJA z gory: TAK -> zestawienie aktualne (Model.md, Artykul par. 5.3); w notatce: wspolna reszta nu_J = czesc c.  NIE -> raport.
+KANALY: wiersze o-Ps (nu_J), p-Ps / o-Ps (23S1-21P1), wodor F = 0 / F = 1 bez zmian.

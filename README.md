@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd brał się duży błąd linii ν0 pozytonium (audyt 1222)
+
+Linia 2³S₁ − 2³P₀ pozytonium wychodziła nam o 16 % za nisko, podczas gdy dwie pozostałe linie tej grupy myliły się o kilka
+procent. Rozłożyliśmy trzy zmierzone linie na trzy liczby: wspólne przesunięcie, siłę sprzężenia spin–orbita i siłę
+oddziaływania dwóch momentów magnetycznych. Okazało się, że obie siły spinowe nasz prototyp liczy dobrze — do dwóch
+dziesięciotysięcznych i do jednej tysięcznej — tylko w uproszczonym obrazie wektorowym mnożyliśmy je przez klasyczne długości
+wektorów zamiast kwantowych i przez klasyczny kształt oddziaływania magnetycznego. Po tej zamianie linia ν0 myli się o 1,2 %, a
+wszystkie trzy linie mają ten sam błąd około 228 MHz, który pochodzi z części bez spinu.
+
 #### Sprawdzenie w biegach: fala na całej orbicie nie wybiera orbity (audyt 1221)
 
 Rachunek z audytu 1220 przewidywał, że fala na całej orbicie nie przyciągnie cząstki do dozwolonej orbity. Sprawdziliśmy to

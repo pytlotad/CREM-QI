@@ -1,0 +1,23 @@
+PREREG 1220 2026-12-21 20:57:17 -- przeglad zakresu: pole falowe na calej orbicie (mody ruchu wzglednego jak 744) + prowadzenie postaci P (1102) -- czy da 2 pi n i pi
+POLECENIE AUTORA: "przyjmijmy, ze pole jest fala na calej orbicie, aby wyprowadzic skad 2 pi n i pi"; po moim ostrzezeniu (watek nosnika 743-747
+  zamkniety w 747) wybor "Przeglad zakresu".  Drzewo bazowe d2d53f9b (audyt 1219).  Bez biegow, kod bez zmian.
+TLO (kod lock1180 = lock744 przeczytany): pole = suma dokladnych modow 2D -1/r + beta/r^2 (E_n, psi_n wpisane), zrodlo z faza cechowania
+  int (T - V) dt (+ opcjonalne dostrajanie kappa do arg psi_mem), sila eps Re[exp(-i phi_s) grad psi_mem] (postac dawna).  743: na wlasnym
+  torusie EBK delta = pi (4e-15), delta_n = 2 pi J_r^(n) + O(dJ^2); 744: dostrajanie przenosi Maslowa, ale torus nie jest wybrany (0/8);
+  1102: postac P V = U0 cos(arg psi - phi) -- sila zalezy tylko od fazy wzglednej.
+TEZA (rachunek w glowie przed preregiem, ujawniony): roznica faz zrodla cechowania i modu na okres radialny
+  delta(J_r, L) = 2 pi J_r + (L - m) Delta_phi + (E_n - E) T_r ma w punkcie EBK modu pochodne zerowe (dE/dJ_r T_r = 2 pi, dE/dL T_r = Delta_phi),
+  a wartosc 2 pi (n_r + 1/2) = pi mod 2 pi.  Sila postaci P (zalezna tylko od Delta) nie ma wiec w EBK gradientu wyboru torusa, a faza wzgledna
+  przesuwa sie o pi na okres (antyfaza 743); warunek delta = 0 mod 2 pi spelniaja dopiero torusy odlegle o |dJ| z drugiego rzedu.
+ANALIZA ana1220.py (mpmath 30 cyfr, 2D -1/r + 0,2/r^2 jak 743-748, mody (n_r, m) = (0, 1), (0, 2), (1, 1)): delta w EBK, pochodne po J_r
+  i L (roznice centralne), druga pochodna i odleglosc dJ_r do delta = 0 mod 2 pi (L = m).
+REGULY:
+  H1220d: |d delta / dJ_r| i |d delta / dL| w EBK <= 1e-12 oraz |delta mod 2 pi - pi| <= 1e-12 dla trzech modow.
+  H1220z (przeglad): kazda komorka (pole: lokalne / mody calej orbity) x (zrodlo: cechowanie / dostrajane do pola) x (sila: dawna / postac P)
+    przypisana do audytu z wynikiem albo do prognozy analitycznej (review1220.txt).
+PROGNOZA: d TAK; jedyna nietestowana komorka (mody, cechowanie, postac P) nie wybiera EBK (gradient zero, antyfaza pi); komorka (mody,
+  dostrajane, P) = przeniesienie 1018 / 1180 (zamkniete).
+DECYZJA z gory: d TAK -> pole falowe na calej orbicie nie wyprowadza wyboru torusa przy zadnej sile zaleznej od fazy wzglednej zrodla
+  cechowania; 2 pi n w prototypie pochodzi z jednoznacznosci wlasnego sladu (pole lokalne, 870-872), pi z rownania falowego (748), a ich
+  polaczenie wymaga przeniesienia (#6) -- rekomendacja zamkniecia watku; d NIE -> zakres biegow dla komorki (mody, cechowanie, P).
+KANALY: ruch wzgledny bez spinu -- wodor F = 0 / F = 1, p-Ps / o-Ps jednakowo z konstrukcji (2D -1/r + beta/r^2 wspolne).

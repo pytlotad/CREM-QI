@@ -1,0 +1,24 @@
+PREREG 1192 2026-12-21 08:24:02 -- poprawka opisow 1189-1190: rownosc p-Ps = o-Ps z konstrukcji; argument pomiarowy za wspolna gestoscia kontaktu (bez biegow)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po analizie "podejrzany wynik").  Drzewo 3ebdf8df.
+USTALENIE (przed preregiem, z kodu): local1159 w MODE 1 (D3 0, biegi 1189-1190) -- spin (MS1, MS2) wchodzi tylko do faz: zegar psi
+ (d phi -= MS om, BMT), zegar chi, skok kontaktu (SS +1/4 / -3/4).  Sily promieniste (LL, wzajemne LW, XRET) zaleza tylko od ladunkow;
+ SOF (spin-orbita) dziala tylko przy D3 1; sily spin-spin w prototypie brak.  Stosunek temp p/o 1,0001 / 1,0002 jest wiec
+ tautologia, a nie wynikiem.  Drugie przeskalowanie: "czas zycia nie pochodzi z orbity" -- bezwzgledne tempo = gestosc kontaktu
+ (zalezna od orbity, ~1/n^3) x sigma v; z orbity nie pochodzi tylko STOSUNEK p/o.
+POPRAWKI (Model.md, README.md, Artykul.md, log):
+ 1. Model.md: wiersze 1189 i 1190, akapity 1189 i 1190, pozycje listy 1189 i 1190 -- dopisek "[poprawka 1192: ...]" przy p/o.
+ 2. Artykul.md: zdania 1189 i 1190 przepisane (rownosc z konstrukcji; argument pomiarowy).
+ 3. README: nowa sekcja 1192 (stare sekcje bez zmian -- opis historyczny).
+ 4. Wiersz, akapit i pozycja listy 1192; log 1192 / 1192b.
+ANALIZA (ana1192.py, mpmath 30 cyfr):
+ R1: HFS Ps 1S w rzedzie wiodacym przy rho_T = x rho_S, x = 1, 1/1135,05, 1135,05; pomiar 203,38910(74) GHz (Ritter i in. 1984).
+ R2: tau o-Ps / tau p-Ps: 1/eps_OP i z czynnikami jednej petli importu #11; pomiar 142,04 ns / 125,14 ps.
+REGULY:
+ H1192h: x = 1 w 1 % pomiaru; x = 1/1135 i 1135 dalej niz 40 %.
+ H1192r: stosunek z wierzcholka (eps_OP + jedna petla) w 0,1 % pomiaru.
+ H1192d: kazda podmiana w dokumentach trafia dokladnie raz (asercje skryptu doc1192.py).
+KANALY: p-Ps i o-Ps osobno w R1 (singlet / tryplet) i R2.
+PRZEWIDYWANIE: wszystkie TAK (R1: 204,39 / 87,7 / 132 653 GHz policzone w odpowiedzi przed preregiem -- ujawnione).
+DECYZJA (z gory): h i r TAK -> wspolna gestosc kontaktu i caly stosunek p/o w wierzcholku sa argumentem pomiarowym; dowod z biegow
+ 1189-1190 wycofany jako tautologia.  Test dynamiczny slepoty na spin (D3 1, SOF 1; bez sily spin-spin) zostaje kandydatem.

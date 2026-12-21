@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy klasyczna para magnesów wie, że jest singletem (audyt 1212)
+
+W linii o-Ps → p-Ps przyjęliśmy, że w singlecie spiny nie wnoszą energii. Klasycznie elektron i pozyton z przeciwnymi
+spinami to dwa równoległe magnesy, które się odpychają albo przyciągają zależnie od ułożenia. Policzyliśmy tę energię:
+gdy spiny stoją prostopadle do orbity, wynosi ok. +406 MHz, gdy leżą w płaszczyźnie orbity, ok. −203 MHz. Zero wychodzi
+dopiero wtedy, gdy wszystkie kierunki są jednakowo prawdopodobne — a to właśnie kwantowa własność singletu. Reguła
+pozostaje więc wpisana, a nie wyprowadzona.
+
 #### Linia pozytonium o-Ps → p-Ps w prototypie (audyt 1211)
 
 W tabeli zgodności brakowało w prototypie linii 2³S₁ → 2¹P₁, w której ortopozytonium przechodzi w parapozytonium.

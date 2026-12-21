@@ -1,0 +1,23 @@
+PREREG 1205 2026-12-21 14:37:09 -- Ps n = 2: czesc bez spinu S - P z toru 1116 w miejsce A z linii 923; nu_J o-Ps wobec pomiarow
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1204).  Drzewo bazowe e190d23e (audyt 1204).  Silnik nietkniety, local1159 bez zmian.
+TLO: 1201 rozlozyl nu_J o-Ps z 965 (linia 923) na A (S - P orbitalnie, bez faz) -12 073,202, B (Darwin 2S, DARW) +10 880,148, C (kontakt +
+  anihilacja 2S) +14 520,658 MHz i spin; 1202: blad A (+2 527 MHz) to w calosci stan S (0,86), a cel A = Sommerfeld(mu) S - P (BG sie znosi),
+  z DARW dokladnie rzad alfa^4; 1204: tor 1116 daje stan S (2, 1/2) Ps = cel do 1e-4 (ZP k2 D -18 137,913 MHz).  Brakuje P (2, 3/2) w torze 1116.
+UKLAD: runs/jobs1205.py = linie ZP 1204 z E0 = sqrt(7)/4 = 0,661437827766 (L = 3/2), KAPPA -2e-6 / -4e-6, TEND 2e5; 2 biegi (P_ZP_k2, P_ZP_k4),
+  runs/all.sh: xargs -P 2, nice -n 5, ulimit -v 2500000, LC_ALL=C.
+ANALIZA ana1205.py: odczyt jak ana1204 (okno pozne 1e5-2e5); S z archiwum 1204 (ZP_k2 / k4); A_nowe = D_S(k2) - D_P(k2); baza = A_nowe + B + C
+  (B, C, spin z ../section-1201/out/ana1201.txt), nu_J = baza - spin_J; pomiary jak 1201: nu2 8 627,94(0,95) Sheldon PRL 131, 043001 (2023),
+  nu1 13 012,42(1,68) Hagena PRL 71, 2887 (1993), nu0 18 501,02(0,61) Gurung PRL 125, 073002 (2020).  Kod sprawdzony przed preregiem na plikach
+  podstawionych (biegi S 1204 jako P) -- tylko przejscie kodu i linia celow (A z celu -14 600,679 MHz; 1202 -14 600,655), wartosci odrzucone.
+REGULY:
+  H1205h: oba biegi P END bez STOP, |J_orb - 2| <= 1e-4, |x| <= 1e-3 w oknie poznym.
+  H1205k: |Q(k4) - Q(k2)| <= 0,01 dla P.
+  H1205p: P (2, 3/2) |Q - 1| <= 1e-3.
+  H1205a: |A_nowe - A z celu| <= 10 MHz.
+  H1205n (GLOWNA): |nu_J - pomiar| mniejsze niz w 1201 o >= 80 % dla nu2 (1201: +2 591,513) i nu1 (+2 309,071).  nu0 raport (1201: -615,349).
+  Kanaly: biegi bez spinu (p-Ps = o-Ps z konstrukcji); nu_J to przejscia o-Ps (2^3S1 - 2^3P_J); p-Ps 2^1S0 - 2^1P1 bez skladnikow w 965.
+PROGNOZA (rachunek w glowie przed preregiem, ujawniona): przy A_nowe = cel blad A + B z 1201 (+2 456,707) - blad A (+2 527,453) = -70,7, baza
+  -149 MHz od LO; model - pomiar: nu2 ok. +64, nu1 ok. -218, nu0 ok. -3 143 MHz (dobre nu0 w 1201 bylo znoszeniem bledow, 1201).
+DECYZJA z gory: n TAK -- czesc bez spinu naprawiona; porownanie z silnikiem (tabela 1200) w raporcie;
+  pozostaly blad to spin (a 0,78, tensor 0,16 LO) i QED.  Uwaga: hybryda -- B, C i spin licza sie w linii 923 (C i P spin na orbitach bez
+  niedoboru: C 0,995 LO, P 0,998); n NIE -- raport, rozklad do ponownego sprawdzenia.

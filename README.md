@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Reguła singletu w bilansie importów (audyt 1213)
+
+Regułę, że w singlecie spiny nie wnoszą energii, dopisaliśmy do listy rzeczy, które prototyp bierze z mechaniki
+kwantowej. Prototyp wpisuje teraz dziewięć liczb, cztery reguły, kształt stanu i postać prowadzenia. Nowa reguła
+dotyczy tylko p-Ps i nie zawiera żadnej liczby, ale nie jest bez znaczenia: gdyby spiny ustawić tak, jak układa
+je dynamika prototypu, linia o-Ps → p-Ps przesunęłaby się o ok. 400 MHz.
+
 #### Czy klasyczna para magnesów wie, że jest singletem (audyt 1212)
 
 W linii o-Ps → p-Ps przyjęliśmy, że w singlecie spiny nie wnoszą energii. Klasycznie elektron i pozyton z przeciwnymi

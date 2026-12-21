@@ -6,8 +6,17 @@ TLO: tabela "Importy prototypu w najmniejszej postaci" (Model.md, 1019, Razem po
 ZMIANY: Model.md -- nowy wiersz tabeli (postac, 0 liczb, QM, proba 1212, silnik #18 regula Q), "Razem ... 3 reguly" -> 4 reguly; Artykul 5.4 --
   wiersz tabeli i "3 reguly" -> 4 reguly [1213]; README sekcja; dziennik.
 REGULY:
-  H1213t: kazda podmiana trafia dokladnie raz (assert count == 1) i po zmianie "3 reguły" nie wystepuje w zdaniach stanu biezacego
+  H1213t: kazda podmiana trafia dokladnie raz (assert count == 1) i po zmianie "3 reguly" (w Model.md z l kreskowanym) nie wystepuje w zdaniach stanu biezacego
     (Model.md wiersz Razem, Artykul par. 5.4); historyczne 852, 1013, 1517, 1841, 3636, 3798 i README 13009, 14588 bez zmian.
   H1213k: odpowiednik w silniku -- wiersz #18 Model.md zawiera "regu" Q (dyskretne J z reguly Q), a #8 jest "bez dzialania" od 581.
 WIEDZA UPRZEDNIA: grep przed preregiem (wiersze 593, 603, 698-715 Model.md; 670-679 Artykul).  Prognoza: obie TAK.
 DECYZJA z gory: TAK -- bilans 9 liczb, 4 reguly, 1 funkcja, 1 postac; NIE -- poprawka i raport.
+
+UZUPELNIENIE 1 (2026-12-21 17:11:29)
+CZASY: tylko dokumentacja, bez biegow.
+ODSTEPSTWA: prereg w commicie b494166f mial 1 znak spoza ASCII (l kreskowane w cytacie); poprawione w tym commicie, tresc regul bez zmian.
+WYNIKI: Model.md -- wiersz "regula singletu (od 1211)" po kacie modelu wektorowego, Razem: 9 liczb, 4 reguly; Artykul 5.4 -- wiersz tabeli i
+  "4 reguly (czwarta od [1213])"; "3 reguly" zostaje tylko w wierszach historycznych (Model 3, Artykul 0).  #18 zawiera regule Q, #8 bez
+  dzialania od 581.
+WERDYKTY: H1213t TAK, H1213k TAK.
+DECYZJA: bilans prototypu 9 liczb, 4 reguly, 1 funkcja, 1 postac.

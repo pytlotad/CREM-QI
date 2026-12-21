@@ -1,0 +1,27 @@
+PREREG 1215 2026-12-21 18:21:12 -- skladniki B (Darwin 2S) i C (kontakt + anihilacja wirtualna 2S) Ps w torze 1116 zamiast linii 923; nu_J o-Ps w calosci z toru 1116
+POLECENIE AUTORA: "Zrobmy 2" (kandydat 2 po 1214).  Drzewo bazowe c96889be (audyt 1214).
+SPRAWDZENIE ZAMKNIETYCH ETAPOW (przed preregiem): 962 (ANN, linia 923, L6 zamkniety w 966), 1196-1197 (kontakt Fermiego-Segre na orbitach L = 1,
+  FSEG; Ps 1S na L = 1), 1204 (Ps S (2, 1/2) w torze 1116 bez faz).  B i C stanu S Ps na orbicie Langera (2, 1/2) w torze 1116 nie byly liczone;
+  zgodnie z 1140 Ps zostaje na orbitach Langera (bez k = L + sigma), wiec skoki DARW / HFC / ANN jak w 962-965.  Kontynuacja otwarcia L6 z 1214.
+TLO: 1201 -- B +10 880,148 MHz (DARW, 1,99 x Darwina LO: niesie tez orbit-orbit kontaktowe, 946), C o-Ps +14 520,658 (LO +14 599,045), z linii 923.
+PROGRAM: local1215.cpp = local1214 + ANN przeniesione doslownie z local962.  ANN 0 -> bajtowo local1214 (sprawdzone przed preregiem na linii O_k2
+  z ANN 0 do 3000 j.a.; powtarzane w runs/all.sh jako H1215i).
+BIEGI (runs/jobs1215.py, all.sh; 4 biegi do 2e5, xargs -P 4): linie ZP_k2 / k4 z 1204 (orbita (2, 1/2)) z G1 = g_e i DARW 1 DSEL 1: B_k2 bez spinu;
+  O_k2, O_k4 (+1/2, +1/2) z HFC 1 ANN 1 SPS 1; Pp_k2 (+1/2, -1/2) to samo (SS = -3/4, ANN bez dzialania przy PT 0).  Odniesienie ZP_k2 / k4 z 1204.
+ANALIZA ana1215.py: E = HA (EJs - cm) w oknie 1e5-2e5 (ta sama orbita -- lekcja 1068); B = B_k2 - ZP_k2, C(o) = O_k2 - B_k2, C(p) = Pp_k2 - B_k2;
+  nu_J = A (1205) + B + C(o) - spin_J (1214) wobec Sheldon 2023, Hagena 1993, Gurung 2020; 2^3S1 - 2^1P1 = A + B + C(o) wobec Ley 1994; raport
+  2^3S1 - 2^1S0 = C(o) - C(p) wobec LO (pomiaru w tabeli brak).  Poprawka odczytu: "# 947 contacts" drukowane po END, wiec ok = END w 3 ostatnich
+  liniach i brak STOP (cols z ana1112 sprawdza tylko ostatnia linie).
+REGULY:
+  H1215i: ANN 0 bajtowo = local1214 (all.sh).
+  H1215h: 4 biegi END bez STOP, |J - 2| <= 1e-4, |x| <= 1e-3 w oknie; kontakty = zdarzenia.
+  H1215k: |(O_k4 - ZP_k4) / (O_k2 - ZP_k2) - 1| <= 0,01.
+  H1215s (GLOWNA): |B / B(923) - 1| <= 0,02 i |C(o) / C(923) - 1| <= 0,02.
+  H1215p: |C(p) / C(o) / (-3/4) - 1| <= 0,02 (LO: kontakt 4/7, anihilacja 3/7 nadsubtelnej).
+WIEDZA UPRZEDNIA (ujawniona): proba dymna 4000 j.a. (okno 2000-4000, test kodu): B i C = 0,481 linii 923, k4 / k2 - 1 = +0,73, J - 2 ok. 2e-3
+  (blokada nieustalona, jak w 1214, gdzie w oknie 1e5-2e5 wyszlo 1,003); C(p) / C(o) = -0,751.  1196: blokada przenosi skok kontaktu w Ps
+  w 1,013 (nieustalone, +-2 %) -- ryzyko dla progu 2 %.  Prognoza: h, k, s, p TAK; nu_J zmienione o < 2 % wzgledem 1214.
+DECYZJA z gory: s TAK -> skladniki fazowe B, C nie zaleza od linii; nu_J i 2^3S1 - 2^1P1 w calosci z toru 1116 (hybryda 1205 usunieta, importy
+  bez zmian: skok Darwina, 2/3 i <S1.S2>, 2 anihilacji, kat, 9/8); s NIE przy h, k TAK -> raport, ktory skladnik zalezy od linii; h lub k NIE ->
+  raport bez wniosku.
+KANALY: o-Ps -- O_k2 / O_k4, linie nu_J i 2^3S1 - 2^1P1; p-Ps -- Pp_k2, C(p) i raport 2^1S0; B bez spinu wspolne.

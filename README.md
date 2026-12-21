@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Spin ½ i połówki Maslowa: to samo czy co innego (audyt 1218)
+
+Autor zapytał, czy połówki w warunkach kwantowania orbit to spin. Nie: połówka Maslowa bierze się z odbicia fali w
+punktach zwrotnych ruchu i występuje też w układach bez spinu. Mają jednak wspólną geometrię. Długość spinu w modelu
+to liczba stanów elektronu (dwa, z pomiaru) plus ta sama połówka Maslowa, liczona na sferze kierunków spinu zamiast
+na orbicie. W wodorze obie połówki zgrywają się dynamicznie: spin obraca się razem z orbitą i dokłada ±½ do działania,
+dzięki czemu wzór Sommerfelda staje się wzorem Diraca. W pozytonium tego zgrania nie ma. Żeby spin ½ przestał być
+wpisany, model musiałby wyprowadzić dwa stany elektronu z jakiegoś ruchu wewnętrznego, a tego dziś nie ma; dostępny
+jest tylko krok wspólny z orbitą — wyprowadzenie samej połówki Maslowa z pola falowego.
+
 #### Prototyp, silnik i pomiar po domknięciu linii pozytonium (audyt 1216)
 
 Uaktualniliśmy tabelę, w której każdą zmierzoną wielkość porównujemy z prototypem i z silnikiem. Weszły do niej

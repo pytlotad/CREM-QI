@@ -15,3 +15,13 @@ ODSTEPSTWO OD KOLEJNOSCI (ujawnione): ana1218.py uruchomiony raz przed tym prere
   -14 527,793 MHz).  Reguly to dokladne tozsamosci liczone w glowie przed uruchomieniem; tresc regul niezmieniona po wyniku.
 DECYZJA z gory: a, b, c TAK -> przeglad zapisany w Model.md (akapit + wiersz), Artykul (zdanie w 5.4), README; wniosek: co zostaje importem.
 KANALY: (b) H F = 1 / F = 0 i o-Ps / p-Ps osobno (rozszczepienie i przesuniecie wspolne); (a), (c) bez spinu kanalowego.
+
+UZUPELNIENIE 1 (2026-12-21 20:12:52)
+CZASY: ana1218.py po commicie preregu (ec310498) -- wynik identyczny z uruchomieniem przed preregiem; out/ana1218.txt.
+ODSTEPSTWA: jedno uruchomienie przed preregiem (ujawnione wyzej).
+WYNIKI: H1218a TAK, H1218b TAK (QM +1/4 / -3/4, EBK +1/8 / -7/8; przesuniecie -1/8: H 1S -177,551 MHz = -0,7343 ueV, Ps 1S kontakt -14 527,793 MHz
+  = -60,082 ueV), H1218c TAK; 1064: rho_e 1,002004-1,002308, Ps 0,751143.
+WERDYKTY: H1218a, b, c TAK.  Q1: importy I1 (skok -pi/2), I2 (polaryzacja Schwingera), I3 (2 stany elektronu, pomiar); do usuniecia: W1 (model
+  wewnetrznego ruchu -- w modelu brak), W2 (pomysl 1), W3 (z W1).  Q2: ta sama kaustyka; w wodorze zgranie dynamiczne (Keppeler, k = L + sigma),
+  w Ps brak (rho 0,751, suma m_s 2 pi = 0).
+DECYZJA: przeglad zapisany; jedyny krok dostepny w obecnej konstrukcji to W2 (przeniesienie Maslowa z pola falowego).

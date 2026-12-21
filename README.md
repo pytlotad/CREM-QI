@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Nadwyżka prototypu nad rzędem wiodącym to moment anomalny elektronu (audyt 1225)
+
+Po dodaniu poprawki kwantowej zostawało nam kilka MHz nadwyżki, którą przypisywaliśmy dynamice prototypu. Rozłożyliśmy
+ją na części i okazało się, że to nie dynamika: w biegach używamy zmierzonego czynnika g elektronu, a ten zawiera już
+mały kawałek tej samej poprawki kwantowej. Policzyliśmy go więc dwa razy. Po usunięciu podwójnego liczenia sama dynamika
+prototypu zgadza się z teorią rzędu wiodącego do trzech milionowych, a linie pozytonium n = 2 odbiegają od pomiaru o 1–4 MHz,
+prawie tak samo jak silnik. Przy okazji wyszło, że w jednym wcześniejszym porównaniu użyliśmy złej konwencji skali stałej
+struktury subtelnej; poprawiliśmy to.
+
 #### Wspólny błąd linii pozytonium to brakująca poprawka kwantowa (audyt 1224)
 
 Wspólne 228 MHz, o które myliły się trzy linie pozytonium, okazało się dobrze znaną poprawką elektrodynamiki kwantowej

@@ -17,3 +17,16 @@ PRZEWIDYWANIE: s, g, d, v TAK.
 DECYZJA (z gory): d TAK -> nadwyzka +8,7 to moment anomalny g_e (pomiar wejsciowy) w kontakcie, nie blad dynamiki; dynamika bazy zgodna z
   LO do ~0,3 MHz; 1224 V2 poprawione (bez podwojnego a_e); 1217 "LO x 1,00195" sprostowane na LO bez s^2.  d NIE -> raport skladnikow.
 KANALY: o-Ps (kontakt +1/4, anihilacja), p-Ps (kontakt -3/4, bez anihilacji) osobno; nu_J o-Ps, singlet p-Ps / o-Ps.
+
+UZUPELNIENIE 1 (2026-12-21 21:31:33)
+CZASY: ana1225.py po commicie preregu (3185bb1c); out/ana1225.txt.  ODSTEPSTWA: brak.
+WYNIKI: LO bez s^2: anihilacja / LO 1,000029 (n 1), 1,000103 (n 2); kontakt / (LO (g_e/2)^2) 1,000154 / 1,000149; A + B - LO -1,394 MHz.
+  LO z s^2: 1,000554 / 1,000628; 1,000680 / 1,000674; -3,311 MHz.  Nadwyzka +8,746 = A + B -1,394 + C +10,140; a_e w kontakcie o-Ps +8,470;
+  reszta C +1,670; razem reszta +0,276 MHz.  1224 V2 bez podwojnego a_e: nu0 18 497,137 MHz = 16,2075 mm = 76,4980 ueV, -3,883 (z -6,4);
+  nu1 13 011,083 MHz = 23,0413 mm = 53,8095 ueV, -1,337 (z -0,8); nu2 8 625,434 MHz = 34,7568 mm = 35,6719 ueV, -2,506 (z -2,6);
+  23S1-21P1 11 184,173 MHz = 26,8051 mm = 46,2540 ueV, +4,173 (z +0,65).  Silnik: -2,609 / +0,152 / -1,066 / +5,537.
+WERDYKTY: H1225s TAK, H1225g TAK, H1225d TAK, H1225v TAK.  Przewidywanie trafione (rozstrzygniete przed preregiem, ujawnione).
+DECYZJA (wg preregu): nadwyzka +8,7 MHz to moment anomalny g_e (pomiar wejsciowy) w kontakcie, nie blad dynamiki; baza toru 1116 = LO do
+  +0,28 MHz (2,6e-5).  1224 V2 sprostowane: bez podwojnego a_e linie Ps n 2 toru 1116 z importami alpha^5 -3,9 / -1,3 / -2,5 / +4,2 MHz;
+  roznica wobec silnika (-1,3...-1,5 MHz) ~ blok m alpha^6 (1014), ktorego tor nie ma.  1217 "LO x 1,00195" sprostowane: wlasciwa konwencja
+  LO bez s^2; kontakt 1S = LO (g_e/2)^2 x 1,00015, anihilacja 1S = LO x 1,00003.

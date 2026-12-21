@@ -1,0 +1,14 @@
+X = alpha^4 m c^2 / h = 350377.082 MHz; s^2 = 0.999474672; (g_e/2)^2 = 1.002320649 (G1 = g_e w biegach 1215 / 1217)
+  LO bez s^2: anihilacja / LO n 1 1.000029, n 2 1.000103; kontakt / (LO (g_e/2)^2) n 1 1.000154, n 2 1.000149; A + B - LO -1.394 MHz
+  LO z s^2: anihilacja / LO n 1 1.000554, n 2 1.000628; kontakt / (LO (g_e/2)^2) n 1 1.000680, n 2 1.000674; A + B - LO -3.311 MHz
+H1225s (konwencja LO bez s^2 -- anihilacja w 3e-4 przy n 1 i 2, z s^2 dalej): TAK
+H1225g (kontakt = LO x (g_e/2)^2 w 3e-4 przy n 1 i 2): TAK
+  nadwyzka bazy nad LO +8.746 MHz = A + B -1.394 + C +10.140; w C: a_e w kontakcie o-Ps (1/96 X ((g_e/2)^2 - 1)) +8.470, reszta C +1.670
+H1225d (GLOWNA: nadwyzka - a_e w kontakcie, |reszta| <= 2 MHz): +0.276 MHz -> TAK
+== 1224 V2 bez podwojnego a_e (-8.470 MHz w kazdej linii; czesc a_e bloku S alpha^5 640 juz jest w biegach przez G1 = g_e) ==
+  nu0        18497.137 MHz = 16.2075 mm = 76.4980 ueV; pomiar 18501.02 (0.61) Gurung 2020: -3.883 MHz = -16.06 neV (z -6.37); silnik -2.609 (z -4.28)
+  nu1        13011.083 MHz = 23.0413 mm = 53.8095 ueV; pomiar 13012.42 (1.68) Hagena 1993: -1.337 MHz = -5.53 neV (z -0.80); silnik +0.152 (z +0.09)
+  nu2        8625.434 MHz = 34.7568 mm = 35.6719 ueV; pomiar 8627.94 (0.95) Sheldon 2023: -2.506 MHz = -10.36 neV (z -2.64); silnik -1.066 (z -1.12)
+  23S1-21P1  11184.173 MHz = 26.8051 mm = 46.2540 ueV; pomiar 11180.0 (6.4) Ley 1994: +4.173 MHz = +17.26 neV (z +0.65); silnik +5.537 (z +0.87)
+H1225v (|reszta nu_J| <= 5 MHz): TAK
+kanaly: o-Ps -- kontakt +1/4 i anihilacja (2^3S1; nu_J, singlet przez 2^3S1); p-Ps -- kontakt -3/4 (C p-Ps 1215, P1 1217); anihilacja tylko o-Ps

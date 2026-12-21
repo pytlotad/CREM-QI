@@ -1,0 +1,20 @@
+PREREG 1217 2026-12-21 19:55:08 -- nadsubtelna Ps 1S w torze 1116 (orbita Langera (1, 1/2)) zamiast linii 923 (962)
+POLECENIE AUTORA: "Zrobmy 2" (kandydat 2 po 1216).  Drzewo bazowe 6312e623 (audyt 1216).  Program local1215 bez zmian.
+SPRAWDZENIE ZAMKNIETYCH ETAPOW: 962 (linia 923, orbita S), 1196 (Ps 1S na orbicie L = 1 z FSEG -- inna orbita, wiersz HFS1S_Ps* tabeli),
+  1207 (1S Ps w torze 1116 bez faz).  Stanu (1, 1/2) w torze 1116 ze skokami kontaktu i anihilacji nikt nie liczyl.  Kontynuacja 1215 (n = 2).
+TLO: 962 -- nadsubtelna 1S 203 058,492 MHz (kontakt 116 151,965, anihilacja 86 906,527), -330,608 MHz od Rittera 1984; |z| 447 w tab1216.
+BIEGI (runs/jobs1217.py, all.sh; 4 biegi do 2e5, xargs -P 4): linie S1_ZP_k4 / k8 z 1207 z G1 = g_e i DARW 1 DSEL 1: B1_k4 bez spinu; O1_k4,
+  O1_k8 (+1/2, +1/2) z HFC 1 ANN 1 SPS 1; P1_k4 (+1/2, -1/2) to samo.  Odniesienie S1_ZP_k4 / k8 z 1207.
+ANALIZA ana1217.py: E = HA (EJs - cm) w oknie 1e5-2e5, cm z k = mu / n^3 (n = 1, jak rdn 1207); nadsubtelna = O1_k4 - P1_k4; C(o) = O1 - B1,
+  C(p) = P1 - B1; kontakt X = -4 C(p) / 3, anihilacja = C(o) + C(p) / 3; wobec Rittera 1984 203 389,1(0,74) MHz i LO.
+REGULY:
+  H1217h: 4 biegi END bez STOP, |J - 1| <= 1e-4, |x| <= 1e-3, kontakty = zdarzenia.
+  H1217k: |(O1_k8 - S1_ZP_k8) / (O1_k4 - S1_ZP_k4) - 1| <= 0,01.
+  H1217s (GLOWNA): |nadsubtelna / 962 - 1| <= 0,02.
+  H1217p: |C(p) / C(o) / (-3/4) - 1| <= 0,02.
+WIEDZA UPRZEDNIA (ujawniona): proba dymna 4000 j.a. (okno 2000-4000, test kodu): nadsubtelna 1,354 x 962, k8 / k4 - 1 = -0,34, J - 1 do 1,2e-4
+  (blokada nieustalona; w 1214 / 1215 dym dawal 0,48 a pelne biegi 1,003 / 1,006); C(p) / C(o) -0,7514; udzial anihilacji 0,4280.
+  Prognoza: h, k, s, p TAK; nadsubtelna w torze 1116 ok. 1,006 x 962 (jak B, C w 1215), czyli ok. 204 300 MHz, blisko LO (204 279 MHz x s^2).
+DECYZJA z gory: s TAK -> wiersz HFS1S_Ps tabeli z toru 1116 (importy bez zmian: 2/3 i <S1.S2>, 2 anihilacji); s NIE przy h, k TAK -> raport;
+  h lub k NIE -> raport bez wniosku.
+KANALY: o-Ps -- O1_k4 / O1_k8; p-Ps -- P1_k4; nadsubtelna = o-Ps - p-Ps; B1 bez spinu wspolne.

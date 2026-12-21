@@ -1,0 +1,20 @@
+PREREG 1195 2026-12-21 09:11:15 -- czynnik 0,52 z 1193 (H1193a NIE): model tempa zjazdu, czestosc obiegu i praca prowadzenia z archiwow (bez biegow)
+
+POLECENIE AUTORA: "Zrobmy to: Wyjasnienie czynnika 0,52 z 1193 (FEM z archiwum, bez biegow)".  Drzewo 9e110cab.
+WIEDZA PRZED PREREGIEM (ujawniona): wyniki 1193 znane (zmiana tempa 0,52-0,53 przewidzianej we wszystkich czterech biegach spadku).
+ Wyprowadzenie PO zobaczeniu danych: zjazd dJ/dt = -P/omega, a moc reakcji promienistej (LL i wzajemny czlon 1/c^3) to P = F_rr . v,
+ na orbicie kolowej ~ omega^2 F r; stad zjazd ~ omega F r ~ r^-4 -> -4 dr/r.  Prereg 1193 mial "tempo ~ omega F^2" (moc ~ |dF/dt|^2 --
+ blad wymiarowy), co daje r^-8 -> -8 dr/r; stosunek 0,5.  Ta hipoteza jest wiec sformulowana po fakcie; test sprawdza ja liczbowo.
+ANALIZA (ana1195.py; archiwa runs1190.tar.xz i runs1193.tar.xz):
+ R1: czestosc obiegu z czasow cykli: IF0 / IF1 (SSF 1000, trzyma) wobec KF0 / KF1 (1190), 5e3 < t < 2e4; model d omega/omega = -2 dr/r.
+ R2: zmiana tempa zjazdu SF0 / SF1 / AF0 / AF1 wobec PF0 / PF1 (1190): model poprawiony (omega F r) i dawny (omega F^2).
+ R3: udzial pracy prowadzenia Wp (FEM) na jednostke czasu w omega |dJ/dt| dla PF i AF.
+REGULY:
+ H1195w: R1 w 10 % modelu dla p-Ps i o-Ps.
+ H1195f (GLOWNA): R2 model poprawiony w 10 % zmierzonego dla AF0, AF1, SF0, SF1.
+ H1195p: udzial prowadzenia AF wobec PF rozni sie o <= 0,01 w kazdym kanale.
+ H1195g = f.
+KANALY: p-Ps (F0) i o-Ps (F1) osobno.
+PRZEWIDYWANIE: w, f, p TAK.
+DECYZJA (z gory): f TAK -> czynnik 0,52 to blad modelu w preregu 1193 (moc z |dF/dt|^2 zamiast F_rr . v); sila spin-spin i jej skutek
+ dzialaja zgodnie z fizyka; wniosek 1193 bez zmian, H1193a dostaje wyjasnienie.  f NIE -> czynnik niewyjasniony; raport z R1 i R3.

@@ -28,3 +28,18 @@ KANALY: wodor F = 0 / F = 1, Ps p-Ps / o-Ps (i bez spinu) osobno.
 PRZEWIDYWANIE: wszystkie TAK (jak 1189).  s TAK -> stosunku czasow zycia o-Ps / p-Ps (pomiar 1135) ten mechanizm nie daje.
 DECYZJA (z gory): g TAK -> "wodor trwaly, Ps nie" przy SRET 1 + XRET 0 takze w stanie podstawowym; seria zamknieta.  H NIE przy HK0
  NIE -> U0 za male dla blokady 1S; raport, bez wniosku o czlonie wzajemnym.  k NIE dla KF -> Ps 1S ze spinem nie trzyma w torze 1116.
+
+UZUPELNIENIE 1 (2026-12-21 01:05:46)
+CZASY: dym TEND 2000 00:18 (8/8 END, rc 0, naglowek XRET zgodny); biegi pelne do 01:05:29 (8/8 END t 1e5).
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1190.txt; J_end - Jref, min, dJ/dt):
+ HF0 wodor 1S (L 1) F = 0, XRET 0: +2,19e-6, min -2,0e-6, +2,8e-11 /j.a.   HF1 F = 1: +2,29e-6, min -2,0e-6, +2,8e-11.
+ HK0 F = 0, XRET 1: +1,91e-6, min -5,6e-9.
+ P0 Ps bez spinu: -6,078e-3, min -6,41e-3, -6,503e-8 /j.a.; PF0 p-Ps -6,079e-3, -6,504e-8; PF1 o-Ps -6,078e-3, -6,503e-8; p / o 1,0002.
+ KF0 p-Ps bazowo: -2,5e-5, min -3,3e-5; KF1 o-Ps bazowo: -4,1e-6, min -5,3e-6 (oba plaskie od t 2e4).
+ Skala do J = 0 przy stalym tempie: 1,538e7 j.a. = 0,372 ns w kazdym kanale Ps.
+WERDYKTY: h, k, H, P, s TAK; g TAK.
+PO FAKCIE: tempo Ps / szacunek swobodnego (-6,7e-8) = 0,97.  Kontrole Ps ze spinem osiadaja o rozny staly odstep (p-Ps -2,4e-5,
+ o-Ps -3,8e-6), potem plasko -- zaleznosc od spinu tylko w polozeniu blokady, nie w trwalosci.
+DECYZJA: "wodor trwaly, Ps nie" przy SRET 1 + XRET 0 takze w stanie podstawowym 1S (L = 1); p-Ps = o-Ps (1,0002) -- czasy zycia
+ nie z promieniowania orbity, zasada IV.  Seria 1185-1190 zamknieta.

@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### To samo w stanie podstawowym (audyt 1190)
+
+Po audycie 1189 napisaliśmy, że stan podstawowy wodoru nie ma w prototypie blokady. To był błąd: nie trzyma tylko orbita
+Langera z L = ½, a jako orbita kołowa z L = 1 stan 1S trzyma od audytu 1126. Poprawiliśmy opis i powtórzyliśmy test na tym
+stanie. Wynik jest ten sam: przy jednym, bardzo słabym prowadzeniu wodór 1S trzyma w obu stanach spinu, a pozytonium 1S
+spada — bez spinu, p-Ps i o-Ps w tym samym tempie (stosunek 1,0002). Pozytonium 1S ze spinem biegło w tym torze pierwszy
+raz; w zwykłych ustawieniach trzyma. Seria o progu prowadzenia jest zamknięta: trwałość obu atomów rozróżnia fizyka pary,
+czasy życia p-Ps i o-Ps — anihilacja w kontakcie.
+
 #### Wodór trwały, pozytonium nie — przy jednym prowadzeniu (audyt 1189)
 
 Szukaliśmy ustawienia, w którym ten sam mechanizm utrzymuje wodór, a pozytonium pozwala spaść. Wystarczy zwracać

@@ -1,0 +1,30 @@
+PREREG 1193 2026-12-21 08:31:05 -- sila spin-spin (dipol-dipol) w prototypie: czy rozroznia p-Ps i o-Ps w spadku orbity (local1193 = local1159 + SSF)
+
+POLECENIE AUTORA: "Dodajmy wiec sile spin-spin" (po 1192).  Drzewo 6f6275d2.
+ZMIANA KODU: local1193.cpp = local1159.cpp + SSF (domyslnie 0).  Momenty mu_i = G_i q_i MS_i / (2 M_i C) (q1 +1, q2 -1), spiny wzdluz z
+ (prostopadle do orbity, jak w calym MODE 1 przy D3 0), wiec mu_i . n = 0 i U = SSF mu1 mu2 / r^3; F2 = 3 SSF mu1 mu2 r / r^5 = -F1
+ (centralna, zachowawcza).  SSF przy D3 1 -> blad (rc 5).  Czlon kontaktowy -(8 pi/3) mu1 . mu2 delta(r) NIE wchodzi: orbita nie przechodzi
+ przez r = 0, sila kontaktu na niej jest zerem -- to wlasnie czlon, ktory w QM rozroznia singlet / tryplet w stanie S (ujawnione).
+ Kolumny energii nie zawieraja U_ss.  Naglowek "# 1193 SSF ... K ..." tylko przy SSF != 0.
+KONTROLA PRZED PREREGIEM (ujawniona): SSF 0 = local1159 bajt w bajt na liniach 1190 HF0, PF0, KF1 przy TEND 2000 (344 154 / 171 825 /
+ 172 379 B, cmp bez roznic).
+MODEL SPINU: p-Ps = spiny antyrownolegle wzdluz z (MS -0,5 / +0,5, momenty rownolegle, K > 0, odpychanie); o-Ps = spiny rownolegle
+ (+0,5 / +0,5, m = +1, momenty antyrownolegle, K < 0, przyciaganie); o-Ps m = 0 nie jest reprezentowany.  |K| = 1,335e-5 przy SSF 1.
+BIEGI (runs/jobs1193.py; odniesienia = archiwum 1190, SSF 0): IF0 / IF1 -- linie KF 1190 (bazowe, U0 2e-7, trzymaja), SSF 1000, TEND 2e4;
+ SF0 / SF1 -- linie PF 1190 (SRET 1 + XRET 0, U0 1,2946e-8, spadaja), SSF 1, TEND 1e5; AF0 / AF1 -- to samo z SSF 1000.  xargs -P 4.
+PRZEWIDYWANIA (orbita kolowa, L = 1, mu 1/2; L^2/(mu r^3) = 1/r^2 - 3K'/r^4; tempo ~ omega F^2):
+ SSF 1: dr/r +1,00e-5 (p) / -1,00e-5 (o); tempo -8,0e-5 (p) / +8,0e-5 (o); p/o ok. 0,99984.
+ SSF 1000: dr/r +0,99 % / -1,01 %; tempo -7,6 % / +8,5 %.
+ Kierunek: o-Ps (przyciaganie) spada SZYBCIEJ niz p-Ps -- odwrotnie niz w przyrodzie (tau o-Ps 142,04 ns >> tau p-Ps 125,14 ps).
+REGULY (ana1193.py):
+ H1193h: 6/6 END, bez STOP.
+ H1193i: IF0 / IF1: dr/r zmierzone w 20 % przewidzianego, znaki p + / o -.
+ H1193a: AF0 / AF1: zmiana tempa w 25 % przewidzianej.
+ H1193s (GLOWNA): SF0 / SF1: |zmiana tempa| <= 1e-3 w kazdym kanale i |p/o - 1| <= 1e-3.
+ H1193w: AF: o-Ps spada szybciej niz p-Ps.
+ H1193g = i i s.
+KANALY: p-Ps i o-Ps osobno w kazdej regule.
+PRZEWIDYWANIE: wszystkie TAK.
+DECYZJA (z gory): g TAK -> sila spin-spin dziala (i), ale fizycznie zmienia tempo spadku o ok. 1e-4 i w zlym kierunku; stosunku 1135 nie
+ daje zaden czlon spin-spin poza kontaktem, a kontaktu orbita klasyczna nie probkuje -- potwierdzenie 1192 w biegu.  i NIE -> blad
+ implementacji; reszta bez wniosku.  s NIE -> sila spin-spin wplywa silniej niz rachunek -- raport.

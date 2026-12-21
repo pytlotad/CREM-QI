@@ -1,0 +1,22 @@
+PREREG 1207 2026-12-21 15:15:39 -- Ps 1S w torze 1116 i linia 1S - 2S o-Ps bez niedoboru S linii 923
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1206).  Drzewo bazowe 8e0f0daf (audyt 1206).  Silnik nietkniety, local1159 bez zmian.
+TLO: linia 1S - 2S o-Ps prototypu (963 POST HOC 2: 1 233 608 123,325 MHz, +906,925 od Fee 1993) = linia 930 przy H (import U) + czesc spinowa
+  stanow S z dynamiki; linia 930 bierze poziomy relatywistyczne 1S / 2S wprost z dynamiki linii 923 (d = s^2 R00 HA).  1203 / 1204: stan S
+  (2, 1/2) linii 923 = 0,86 celu, tor 1116 = 1,0001.
+UKLAD: runs/jobs1207.py = linia ZP_k2 1204 z N0 = 1, E0 = sqrt(3)/2 (oba wpisy), KAPPA -4e-6 (k4) / -8e-6 (k8), TEND 2e5; 2 biegi S1_ZP_k4 / k8.
+ANALIZA ana1207.py: odczyt rd z ana1112 z nachyleniem blokady mu / n^3 (ana1112 ma mu / 8 = przypadek n 2; kontrola na 1204 ZP_k2: -18 137,9129 MHz
+  zgodne); cele Sommerfeld(mu) + BG przy (n, 1/2); 2S z 1204 ZP_k2; poprawka linii = [D(2S) - D(1S)] (tor 1116, k4) - s^2 HA [R00(2S) - R00(1S)]
+  (930 przy H, osobno p-Ps / o-Ps); stosowana do linii 963 (POST HOC 2) i raportowo do 930 (H).
+REGULY:
+  H1207h: oba biegi END bez STOP, |J_orb - 1| <= 1e-4, |x| <= 1e-3 w oknie 1e5-2e5.
+  H1207k: |Q(k8) - Q(k4)| <= 0,01.
+  H1207s: 1S |Q - 1| <= 1e-3.
+  H1207n (GLOWNA): |linia o-Ps (963 z poprawka) - Fee 1993| < 906,925 MHz.
+  Kanaly: biegi bez spinu (p-Ps = o-Ps z konstrukcji); poprawka linii rozni sie miedzy p-Ps i o-Ps tylko przez R00 930; p-Ps bez pomiaru (raport).
+WIEDZA UPRZEDNIA I PROGNOZA (przed preregiem): w 1206 zapowiedzialem, ze niedobor S w 1S bedzie ok. 8 razy wiekszy niz w 2S -- BLEDNIE: z ana930.txt
+  (przy H) 1S linii 923 ma Q 0,981 (+2 221 MHz o-Ps), 2S Q 0,859 (+2 555 MHz), wiec w linii niedobor znosi sie do ok. +333 MHz (2S - 1S linii 923
+  +97 176,687 wobec celu +96 844,03).  Prognoza: poprawka ok. -333 MHz, linia 963 o-Ps ok. +574 MHz od Fee, linia 930 (H) ok. +22 MHz.  Proby
+  dymne ZP (1, 1/2) TEND 5000 przy KAPPA -4e-6 / -8e-6 / -2e-5: tylko J - 1 i x (do 4e-4 / 3e-4), bez poziomu.  Test analizy na tych probach
+  (okna puste, poziom 1S NaN) -- tylko przejscie kodu, kontrola 1204 i parsowanie 930 / 963.
+DECYZJA z gory: n TAK -- linia 1S - 2S Ps przeliczona; tabela 1206 / bilans: wiersz 1S - 2S z poprawka; reszta to czesc spinowa stanow S (963) i
+  import U; n NIE -- raport.

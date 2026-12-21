@@ -24,3 +24,20 @@ DECYZJA z gory: z TAK -- 0,86 to wlasnosc dynamiki S na L = 1/2, nastepny krok t
 WIEDZA UPRZEDNIA: wynik 1202 (0,860 w czterech seriach o roznych przelacznikach, P 0,998); zamkniecie L3 (945) zapisalo "Ps energia 0,86 (2S)"
   bez wyjasnienia; 920 badal krok H/2 dla poziomow 1S / 2S wodoru (H/2 -0,24 ueV), nie dla Ps.  Przed preregiem jeden bieg kontrolny
   o-Ps k20 przy H 0.005 i TEND 3000 (24 s): 27 / 27 wierszy bajtowo jak archiwum 923 -- tylko kontrola kompilacji, bez wartosci poziomu.
+
+UZUPELNIENIE 1 (2026-12-21 12:58:42)
+CZASY: build 10:56:52, ALLDONE 12:57:29 (12 / 12 done, .err puste); analiza out/ana1203.txt; biegi w runs/runs1203.tar.xz (out/runs usuniete;
+  ponowna analiza: rozpakowac do out/ albo RUND=...).
+ODSTEPSTWA: (1) blad w ana1203.py wykryty przy pierwszym uruchomieniu po biegach: exec kodu ana964 nadpisuje zmienna D katalogiem section-964,
+  wiec skrypt szukal biegow w ../section-964/out/runs (BRAK biegow) i zapisal ../section-964/out/ana1203.txt (plik niesledzony, usuniety).
+  Poprawka: D = D1203 po exec; reguly, progi i wzory bez zmian; wartosci przy H 0.005 identyczne jak w sprawdzeniu przed preregiem.
+WYNIKI (R0 / cel, R0 - cel w MHz przez s^2):
+  p-Ps: H 0,86044 +2531,049 | H/2 0,86718 +2408,963 | H/4 0,86885 +2378,647; zmiana H -> H/4 -152,402 MHz = -0,0602 niedoboru;
+        rzad p 2,010, Richardson H -> 0: 0,86940, +2368,631 MHz.
+  o-Ps: H 0,86028 +2534,091 | H/2 0,86700 +2412,071 | H/4 0,86867 +2381,772; zmiana -152,319 MHz = -0,0601 niedoboru;
+        rzad p 2,010, Richardson H -> 0: 0,86923, +2371,764 MHz.
+  o-Ps - p-Ps: +3,043 / +3,108 / +3,126 MHz przy H / H/2 / H/4.
+WERDYKTY: H1203z p-Ps NIE (0,0602 > 0,05), o-Ps NIE (0,0601); H1203r p-Ps NIE (0,86885), o-Ps NIE (0,86867) -- oba tuz poza progami.
+DECYZJA: wg reguly z gory (NIE) poziomy S Ps wymagaja mniejszego H; po fakcie: zbieznosc czysta rzedu 2 w obu kanalach, granica H -> 0
+  0,869 celu, czyli krok niesie 6 % niedoboru (-152 MHz przy H), a 94 % (+2 369 / +2 372 MHz) zostaje przy H -> 0 -- niedobor S Ps na L = 1/2
+  jest wlasnoscia dynamiki, z poprawka kroku -152 MHz do wszystkich wynikow S Ps przy H 0.005.  Krok P (2, 3/2) nie sprawdzony.

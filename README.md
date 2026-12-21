@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Niedobór stanu S pozytonium to nie błąd kroku (audyt 1203)
+
+Sprawdziliśmy, czy 86 % poprawki relatywistycznej stanu S pozytonium nie wynika ze zbyt dużego kroku całkowania przy
+bardzo bliskim przejściu przez środek. Zmniejszyliśmy krok dwa i cztery razy, osobno dla para- i ortopozytonium. Wynik
+zbiega czysto, jak przystało na metodę drugiego rzędu, i w granicy zerowego kroku daje 87 % zamiast 86 %. Krok odpowiada
+więc tylko za mniej więcej jedną szesnastą braku; reszta, około 2 370 MHz, to rzeczywista cecha dynamiki tego stanu.
+
 #### Jedna przyczyna: stan S pozytonium na wydłużonej orbicie (audyt 1202)
 
 Sprawdziliśmy, skąd bierze się błąd części bez spinu z audytu 1201. Stan P pozytonium trafia w poprawkę relatywistyczną

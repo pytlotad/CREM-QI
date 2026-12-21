@@ -1,9 +1,9 @@
 # Audit 1203: level D intercept R0 (Ha, C = 137, k -> 0) of the Ps (2, 1/2) series of 923 at H = 0.005 (archive), 0.0025, 0.00125,
 # per channel p-Ps / o-Ps, against Sommerfeld(mu) + Barker-Glover (as ana1202).  Series machinery: ../section-964/ana964.py (as ana965).
 import os, sys, tarfile, numpy as np, mpmath as mp
-D = os.path.dirname(os.path.abspath(__file__)); OUT = []
+D = D1203 = os.path.dirname(os.path.abspath(__file__)); OUT = []
 def P(t): OUT.append(t); print(t, flush=True)
-__file__ = os.path.join(D, '..', 'section-964', 'ana964.py'); exec(open(__file__).read().split('pr("=== H964b')[0])
+__file__ = os.path.join(D, '..', 'section-964', 'ana964.py'); exec(open(__file__).read().split('pr("=== H964b')[0]); D = D1203   # 1203: exec of ana964 overwrites D
 mp.mp.dps = 40; C = mp.mpf(137); MU = mp.mpf(1) / 2; M = mp.mpf(2); n = 2; HA = 6579683920.502; S2 = (137 / 137.035999177) ** 2
 def somm(L): a = 1 / C; return MU * C**2 * ((1 + a**2 / (n - L + mp.sqrt(L**2 - a**2))**2) ** mp.mpf(-0.5) - 1) + MU / (2 * n**2)
 TS = somm(mp.mpf(1) / 2) - MU**2 / (8 * M * n**4) / C**2

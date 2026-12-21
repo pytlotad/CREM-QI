@@ -1,0 +1,21 @@
+PREREG 1221 2026-12-21 21:01:11 -- test falsyfikacyjny komorki (mody calej orbity, zrodlo cechowania, sila postaci P): czy czastka wybiera torus EBK
+POLECENIE AUTORA: "Zrobmy 2" (kandydat 2 po 1220).  Drzewo bazowe b5711005.  Offline, silnik bez zmian.
+TLO: 1220: delta zrodla cechowania wzgledem modu plaskie w EBK (pochodne <= 3e-16), = pi mod 2 pi -- prognoza: sila zalezna od fazy
+  wzglednej nie wybiera torusa.  744 / 745: sila dawna i grad |psi|^2 -- 0/8, 0/12.
+KOD: lock1221.cpp = lock1180 + przelacznik FP (domyslnie 0 = lock1180 bit w bit).  FP 1: V = U0 cos(arg psi_mem(x_p) - phi_s - chi),
+  F = U0 sin(arg psi_mem - phi_s - chi) Im(grad psi_mem / psi_mem), pominieta przy |psi_mem| <= 1e-8 (jak czlon kappa).  U0 = eps.
+BIEGI (runs/all.sh, jobs1221.py): kappa = 0 (faza cechowania), tau T_r0/2, Gamma T_r0 0,1, 2000 krokow na okres, 300 okresow;
+  torusy (0,1), (0,2), (1,1) (L = m); starty J_r = EBK, EBK +- 0,15; chi 0 i pi; U0 1e-3 (out/runs_e1e-3) i 1e-4 (out/runs_e1e-4)
+  -- 36 biegow + kontrola K (FP 0, = 1180 K).  Rownolegle 3, nice 5, ulimit 2,5 GB.
+JUZ PRZED PREREGIEM (ujawnione): kompilacja i jeden bieg dymny 5 okresow (t01, start 0,65, U0 1e-3, chi 0): J_r 0,652 -> 0,656, L 1,001 -> 1,090
+  (sila dziala, dryf L ~0,02 na okres); 0,33 s.
+REGULY (ana1221.py; srednie i zakresy z ostatnich 50 okresow):
+  H1221k: K bajt w bajt = archiwum 1180 K_k30_g0.01_t11.
+  H1221w (GLOWNA): plateau = zakres J_r i L <= 0,02 bez ucieczki; wychwyt = plateau z |J_r - EBK| <= 0,05 i |L - m| <= 0,05.  TAK, gdy
+    przy jakims (U0, chi) wychwycone >= 5 z 6 startow +- 0,15.
+  H1221a (raport): liczba plateau gdziekolwiek (36) i ich polozenie wzgledem EBK.
+PRZEWIDYWANIE: k TAK; w NIE (90 %) -- gradient delta w EBK zerowy (1220); plateau nieliczne albo poza EBK.
+DECYZJA (z gory): w NIE -> komorka zamknieta prognoza 1220 potwierdzona; watek "skad 2 pi n i pi" zamkniety, #6 zostaje importem.
+  w TAK -> pole falowe calej orbity z postacia P wybiera EBK (pi z rownania falowego z wyborem); nastepny krok: dokladnosc polozenia
+  plateau (1e-3) i przeniesienie (decyzja autora).
+KANALY: ruch wzgledny bez spinu -- wodor F = 0 / F = 1, p-Ps / o-Ps jednakowo z konstrukcji.

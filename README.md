@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Linia 1S–2S pozytonium z samego prototypu i poprawek kwantowych (audyt 1226)
+
+Linia 1S–2S ortopozytonium w prototypie myliła się o 580 MHz. Złożyliśmy ją od nowa, bez silnika: część
+nierelatywistyczną daje stała Rydberga, poprawki relatywistyczne i spinowe w całości liczy prototyp, a poprawki
+kwantowe wyższych rzędów bierzemy z literatury (pilnując, żeby nie liczyć dwa razy tego, co prototyp ma już przez
+zmierzony czynnik g). Część liczona przez prototyp zgadza się z teorią do 0,27 MHz. Cała linia różni się od pomiaru
+o 11 MHz, a po dodaniu jeszcze jednej znanej poprawki o 4 MHz — tyle samo co silnik. Dawne 580 MHz pochodziło ze
+starszej, mniej dokładnej wersji prototypu.
+
 #### Nadwyżka prototypu nad rzędem wiodącym to moment anomalny elektronu (audyt 1225)
 
 Po dodaniu poprawki kwantowej zostawało nam kilka MHz nadwyżki, którą przypisywaliśmy dynamice prototypu. Rozłożyliśmy

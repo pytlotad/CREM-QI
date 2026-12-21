@@ -10,7 +10,7 @@ def g(t, rx): return float(re.search(rx, t).group(1))
 dD = g(t07, r'oPs:.*?tor 1116 2S - 1S \+([0-9.]+) MHz')
 B2, C2 = g(t15, r'B \(Darwin 2S\) ([-+0-9.]+)'), g(t15, r'C o-Ps ([-+0-9.]+)')
 B1, C1 = g(t17, r'B \(Darwin\) ([-+0-9.]+)'), g(t17, r'C o-Ps ([-+0-9.]+)')
-assert 'Check 1^3S1-2^3S1 alpha^5: -1501.44 MHz' in rd('section-640/out/formula640.txt'); A5 = -1501.44
+assert 'check 1^3S1-2^3S1 alpha^5: -1501.44 MHz' in rd('section-640/out/formula640.txt'); A5 = -1501.44
 m6 = g(rd('section-1014/out/p1014_after.txt'), r'LINE 1S-2S_oPs ([0-9.]+)') - g(rd('section-1014/out/p1014_before.txt'), r'LINE 1S-2S_oPs ([0-9.]+)')
 Rc = 10973731.568157 * 299792458 / 1e6        # CODATA 2022 R_inf c in MHz
 a = 7.2973525693e-3; X = a ** 4 * 1.2355899662e20 / 1e6; G = (2.00231930436 / 2) ** 2

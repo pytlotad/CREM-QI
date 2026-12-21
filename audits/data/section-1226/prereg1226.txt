@@ -14,3 +14,14 @@ PRZEWIDYWANIE: l TAK, n TAK.
 DECYZJA (z gory): l, n TAK -> linia 1S - 2S o-Ps z toru 1116 (bez silnika) + importy QED zgodna z Fee do ~10 MHz; +580 MHz z 1207 to czesc
   spinowa S linii 923 (zastapiona torem 1116), nie dynamika toru.  NIE -> raport skladnikow.
 KANALY: o-Ps (pomiar); p-Ps bez pomiaru 1S - 2S -- nie liczone.
+
+UZUPELNIENIE 1 (2026-12-21 21:35:48)
+CZASY: ana1226.py po commicie preregu (fbb8e0b5); out/ana1226.txt.
+ODSTEPSTWA: (1) pierwsze uruchomienie padlo na asercji zrodla: w formula640.txt "check" malymi literami, w skrypcie "Check"; poprawiony
+  tylko napis asercji, wzory i progi bez zmian.  (2) X liczone z alpha CODATA 2018 (jak 1225), R_inf CODATA 2022 -- roznica X 3e-9 wzgl.
+WYNIKI: 3/8 R_inf c 1 233 690 735,094 MHz.  alpha^4 toru: D2 - D1 +96 849,537 + B2 - B1 -76 656,731 + C2 - C1 -102 257,935 = -82 065,129;
+  LO (g = 2) -82 005,573; a_e w kontakcie -59,289; reszta -0,267 MHz.  Linia: 1 233 607 227,813 MHz = 243,020997 nm = 5,10178956 eV,
+  +11,413 MHz od Fee 1993 (z +3,57, 9,3e-9); z m alpha^6 (-7,117) 1 233 607 220,696 MHz, +4,296 (z +1,34, 3,5e-9); silnik +4,564 (z +1,43).
+WERDYKTY: H1226l TAK, H1226n TAK.  Przewidywanie trafione (rozstrzygniete przed preregiem, ujawnione).
+DECYZJA (wg preregu): linia 1S - 2S o-Ps z toru 1116 (bez silnika) + importy QED zgodna z Fee 1993 do +11,4 MHz, z m alpha^6 do +4,3 MHz
+  (tyle co silnik); +580 MHz z 1207 to czesc spinowa S linii 923, nie dynamika toru 1116.  alpha^4 toru = LO + a_e do 0,27 MHz (3e-6).

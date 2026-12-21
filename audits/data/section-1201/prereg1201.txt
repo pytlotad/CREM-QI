@@ -1,0 +1,22 @@
+PREREG 1201 2026-12-21 10:48:40 -- diagnoza nu0 / nu1 / nu2 o-Ps n = 2 z L6 (965): ktory skladnik prototypu jest zly (bez biegow, kod bez zmian)
+
+POLECENIE AUTORA: wybor "Diagnoza nu1 / nu2 z archiwow L6" (po 1200; ponowne liczenie L6 odpadlo: orbity |kappa| nie dla Ps (1140), SSF tylko
+ przy D3 0, FSEG na Langerze = tozsamosc).  Drzewo 42becc40.
+DANE: section-965/out/ana965.txt (serie E0 / R0 962 N, 946 D, 923, 955 P0, 964 Z; spin i nu_J przy TILT 60 / 120 / 180); skala s^2 jak ana955.
+ Baza 965 = A (S - P orbitalnie bez faz) + B (Darwin 2S, DARW) + C (kontakt + anihilacja 2S); nu_J = baza - spin(2^3P_J).
+ODNIESIENIE: sumy -- pomiary (Gurung 2020, Hagena 1993, Sheldon 2023); skladniki -- rachunek Breita-Pauliego rzedu alfa^4 dla Ps
+ (Berestetskii, Lifshitz, Pitaevskii, QED par. 84; Ferrell 1951), bo pomiaru skladnikow nie ma (diagnoza, nie porownanie z pomiarem):
+ n = 2, jednostka alfa^4 m c^2: kinetyka -1/96, Darwin +1,5/96, orbit-orbit -1,5/96, kontakt Fermiego trypletu +1/96, anihilacja +3/96;
+ spin 2^3P_J = a <L.S> + b <S12>, a = 0,75/96, b = 0,125/96 (wyprowadzone z poziomow LO; sprawdzenie: HFS 1S 7/12, 2^3S1 - 2^1S0 7/96,
+ rozpietosc P_J ok. 9 854 MHz wobec 9 873 z pomiarow).
+WIEDZA PRZED PREREGIEM (ujawniona): skladniki policzylem w glowie / w jednej linii pythona przed preregiem: A -12 073, B +10 880, C +14 521 MHz;
+ LO baza ok. 10 950 MHz (prototyp +2 378 za duzo), spin prototypu a ok. 0,81 x LO, b ok. 0,16 x LO.  Wspolczynniki LO z pamieci, sprawdzone
+ tylko przez zgodnosc LO z pomiarami (D2).
+REGULY:
+ H1201s: A + B + C - spin_J = nu_J z ana965 do 0,01 MHz (J = 0, 1, 2).
+ H1201l: LO nu_J w 3 % od pomiaru (warunek uzycia LO do rozkladu).
+ H1201g (GLOWNA): w nu1 i nu2 najwiekszy skladnik bledu (MHz) to baza S - P, nie czesc spinowa.
+PRZEWIDYWANIE: s TAK, l TAK, g TAK.
+KANAL: o-Ps (tryplet); p-Ps nie wchodzi w nu_J.
+DECYZJA (z gory): g TAK -> blad L6 siedzi w czesci bez spinu (S - P orbitalnie / Darwin): wskazac, ktory z A, B; spin drugorzedny (tensor osobno).
+ g NIE -> blad w czesci spinowej (model wektorowy / 9/8).  L6 zostaje zamkniety; wynik idzie do Model.md jako diagnoza.

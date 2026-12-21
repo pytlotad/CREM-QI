@@ -15,3 +15,14 @@ DECYZJA (z gory): a i b TAK -> czesc c toru 1116 = LO + 8,7 MHz; z pelnym alpha^
   Ps n 2 zgadzaja sie z pomiarem do ~10 MHz; reszta = nadwyzka toru nad LO (8,7) + m alpha^6 / teoria - pomiar.  W tabeli bilansu: #24 i
   jedna petla S = importy QED, prototyp ich nie wyprowadza.  b NIE -> raport.
 KANALY: o-Ps (nu_J), p-Ps / o-Ps (2^3S1 - 2^1P1).
+
+UZUPELNIENIE 1 (2026-12-21 21:27:13)
+CZASY: ana1224.py po commicie preregu (d197cb51); out/ana1224.txt.  ODSTEPSTWA: brak.
+WYNIKI: V1 (+266,04): nu0 +36,014 (z +59,0), nu1 +38,560 (+23,0), nu2 +37,391 (+39,4), 23S1-21P1 +44,070 MHz (+6,9); srednia +39,009, rozrzut 8,056.
+  V2 (+234,6129): nu0 18 505,607 MHz = 16,2001 mm = 76,5330 ueV, +4,587 (z +7,5); nu1 13 019,553 MHz = 23,0263 mm = 53,8445 ueV, +7,133 (+4,2);
+  nu2 8 633,904 MHz = 34,7227 mm = 35,7070 ueV, +5,964 (+6,3); 23S1-21P1 11 192,643 MHz = 26,7848 mm = 46,2891 ueV, +12,643 (+2,0).
+  V1 - V2 = +31,427 MHz (jedna petla S w silniku, 575); c_P - LO = +8,746 MHz.
+WERDYKTY: H1224a TAK, H1224b TAK.  Przewidywanie trafione (rozstrzygniete przed preregiem, ujawnione).
+DECYZJA (wg preregu): z pelnym alpha^5 (import #24 w postaci wzoru 640 i jedna petla S, oba importy QED) linie Ps n 2 toru 1116 zgadzaja sie
+  z pomiarem do 4,6-7,1 MHz (nu_J) i 12,6 MHz (singlet, 2 sigma); reszta ~ nadwyzka toru nad LO (+8,7) minus m alpha^6 / teoria - pomiar
+  (~ -2).  Import #24 w postaci silnika (+266,04) nie wystarcza torowi 1116, bo silnik ma juz jedna petle S (-31,4), a tor nie.

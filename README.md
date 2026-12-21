@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Wspólny błąd linii pozytonium to brakująca poprawka kwantowa (audyt 1224)
+
+Wspólne 228 MHz, o które myliły się trzy linie pozytonium, okazało się dobrze znaną poprawką elektrodynamiki kwantowej
+wyższego rzędu. Silnik dostał ją wcześniej jako wpisaną liczbę z literatury, a prototyp jej nie ma. Gdy dodamy ją
+w pełnej postaci, trzy linie zgadzają się z pomiarami do 5–7 MHz, a czwarta do 13 MHz. Liczba w postaci, w jakiej siedzi w silniku,
+nie wystarcza, bo silnik ma już osobno część tej poprawki, której prototypowi też brakuje. To bilans, nie wyprowadzenie:
+poprawki kwantowe pozostają w modelu importem.
+
 #### Tabela zgodności po poprawce długości spinu (audyt 1223)
 
 Wpisaliśmy nowe wartości trzech linii pozytonium do tabeli porównania z pomiarami. Linia ν0 poprawiła się z błędu

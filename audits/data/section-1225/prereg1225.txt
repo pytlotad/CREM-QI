@@ -1,0 +1,19 @@
+PREREG 1225 2026-12-21 21:30:53 -- nadwyzka bazy toru 1116 nad LO (+8,746 MHz): rozklad na A + B, kontakt i anihilacje; konwencja LO; skutek dla 1224 V2
+POLECENIE AUTORA: "Zrobmy 1" (kandydat 1 po 1224).  Drzewo bazowe 64a4476b.  Bez biegow; liczby z out/ana1215.txt, ana1217.txt, ana1224.txt.
+SPRAWDZENIE ZAMKNIETYCH ETAPOW: 1201 (rozklad na A, B, C wobec LO dla linii 923), 1203-1205 (niedobor S linii 923, naprawiony torem 1116),
+  1215 / 1217 (B, C, HFS 1S w torze 1116).  Rozkladu C na kontakt i anihilacje wobec LO z g_e oraz pytania o konwencje s^2 nie bylo.
+  Uwaga: 1215 porownuje baze z LO bez s^2 (10 949,284), a raport 2^3S1 - 2^1S0 i 1217 (HFS 1S, "LO x 1,00195") z LO z s^2 -- niespojne.
+JUZ PRZED PREREGIEM (ujawnione, rachunek w glowie): anihilacja / LO bez s^2 ok. 1,00003 (n 1) i 1,0001 (n 2), z s^2 ok. 1,0006; kontakt /
+  (LO (g_e/2)^2) ok. 1,00015; a_e w kontakcie o-Ps 2S ok. +8,47 MHz; reszta ok. +0,3; poprawione V2 ok. -3,9 / -1,3 / -2,5 / +4,2 MHz.
+  Reguly rozstrzygniete przed preregiem; zapisane, zeby wynik byl jawny.
+ZALOZENIE (literatura): blok alpha^5 spinowy S wzoru 640 (Pineda, Soto, PRD 59, 016005 (1998), (3.8)) to pelna jedna petla, wraz z
+  c_F = 1 + a_e (moment anomalny w kontakcie); biegi 1215 / 1217 maja G1 = g_e, wiec 1224 V2 liczy a_e kontaktu dwa razy.
+REGULY (ana1225.py):
+  H1225s: anihilacja (bez czynnika g) / LO bez s^2 w 3e-4 przy n 1 i n 2, a z s^2 dalej -- konwencja LO bez s^2.
+  H1225g: kontakt / (LO bez s^2 x (g_e/2)^2) w 3e-4 przy n 1 i n 2.
+  H1225d (GLOWNA): nadwyzka bazy nad LO minus a_e w kontakcie o-Ps (1/96 X ((g_e/2)^2 - 1)): |reszta| <= 2 MHz.
+  H1225v: 1224 V2 minus podwojne a_e: |reszta nu_J| <= 5 MHz (singlet raport); obok silnik.
+PRZEWIDYWANIE: s, g, d, v TAK.
+DECYZJA (z gory): d TAK -> nadwyzka +8,7 to moment anomalny g_e (pomiar wejsciowy) w kontakcie, nie blad dynamiki; dynamika bazy zgodna z
+  LO do ~0,3 MHz; 1224 V2 poprawione (bez podwojnego a_e); 1217 "LO x 1,00195" sprostowane na LO bez s^2.  d NIE -> raport skladnikow.
+KANALY: o-Ps (kontakt +1/4, anihilacja), p-Ps (kontakt -3/4, bez anihilacji) osobno; nu_J o-Ps, singlet p-Ps / o-Ps.

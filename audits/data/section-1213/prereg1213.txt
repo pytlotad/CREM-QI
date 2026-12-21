@@ -1,0 +1,13 @@
+PREREG 1213 2026-12-21 17:10:55 -- bilans importow prototypu: regula singletu S = 0 (1211, 1212) dopisana do tabeli 1019 i do par. 5.4 Artykul; bez biegow
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1212).  Drzewo bazowe f0114146 (audyt 1212).  Kod bez zmian.
+TLO: tabela "Importy prototypu w najmniejszej postaci" (Model.md, 1019, Razem po 1181) ma 3 reguly (cel 2 pi n, SPS, Delta l); 1211 wpisal
+  regule S = 0 dla 2^1P1 (brak czlonow spinowych), 1212 pokazal, ze klasycznie zero daje tylko izotropia orientacji pary (+406,47 / -203,24 MHz
+  przy orientacjach z dynamiki / w plaszczyznie).  Wiersze historyczne (1019, 1181) zostaja bez zmian.
+ZMIANY: Model.md -- nowy wiersz tabeli (postac, 0 liczb, QM, proba 1212, silnik #18 regula Q), "Razem ... 3 reguly" -> 4 reguly; Artykul 5.4 --
+  wiersz tabeli i "3 reguly" -> 4 reguly [1213]; README sekcja; dziennik.
+REGULY:
+  H1213t: kazda podmiana trafia dokladnie raz (assert count == 1) i po zmianie "3 reguły" nie wystepuje w zdaniach stanu biezacego
+    (Model.md wiersz Razem, Artykul par. 5.4); historyczne 852, 1013, 1517, 1841, 3636, 3798 i README 13009, 14588 bez zmian.
+  H1213k: odpowiednik w silniku -- wiersz #18 Model.md zawiera "regu" Q (dyskretne J z reguly Q), a #8 jest "bez dzialania" od 581.
+WIEDZA UPRZEDNIA: grep przed preregiem (wiersze 593, 603, 698-715 Model.md; 670-679 Artykul).  Prognoza: obie TAK.
+DECYZJA z gory: TAK -- bilans 9 liczb, 4 reguly, 1 funkcja, 1 postac; NIE -- poprawka i raport.

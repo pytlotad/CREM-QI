@@ -1,0 +1,13 @@
+PREREG 1210 2026-12-21 16:01:09 -- odchylka -39 MHz ukladu M1 = 50 na orbicie (2, 1/2) toru 1116: blad kroku czy dynamika
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1209).  Drzewo bazowe 1d4fd23e (audyt 1209).  Silnik nietkniety, local1159 bez zmian.
+TLO: 1204 (krok H 0,0025): r = D - (Sommerfeld(mu) + BG) na (2, 1/2): wodor -1,833, M1 50 -38,798, Ps -1,482 MHz; niemonotoniczne w nu.
+UKLAD: runs/jobs1210.py = linie ZX_k2 i ZH_k2 z 1204 z H = 0,00125 (H/2); TEND 2e5; 2 biegi, xargs -P 2.  H z archiwum 1204.
+ANALIZA ana1210.py: odczyt jak ana1204; r przy H i H/2; Richardson H -> 0 przy rzedzie 2 (raport).  Test przed preregiem na plikach podstawionych
+  (biegi H z 1204 jako H/2): tylko przejscie kodu (r(H/2) / r(H) = 1 z konstrukcji).
+REGULY:
+  H1210h: oba biegi END bez STOP, |J - 2| <= 1e-4, |x| <= 1e-3 w oknie 1e5-2e5.
+  H1210s (GLOWNA): |r_ZX(H/2)| <= 0,5 |r_ZX(H)| -> TAK: odchylka ZX to w wiekszosci blad kroku.  Raport: ZH (kontrola), Richardson.
+  Kanaly: biegi bez spinu (wodor F = 0 = F = 1 z konstrukcji); Ps pominiety (bieg H/2 ok. 2,5 h, reszta -1,5 MHz) -- ujawnione.
+WIEDZA UPRZEDNIA: wyniki 1204; w 923 blad kroku stanu S Ps rzedu 2 (1203).  Brak przewidywania kierunku.
+DECYZJA z gory: TAK -- odchylka ZX numeryczna, tor 1116 bez anomalii masowej; NIE -- zaleznosc od nu realna (raport, bez scigania: brama 1204
+  spelniona dla H i Ps).

@@ -19,3 +19,16 @@ DECYZJA (z gory): w NIE -> komorka zamknieta prognoza 1220 potwierdzona; watek "
   w TAK -> pole falowe calej orbity z postacia P wybiera EBK (pi z rownania falowego z wyborem); nastepny krok: dokladnosc polozenia
   plateau (1e-3) i przeniesienie (decyzja autora).
 KANALY: ruch wzgledny bez spinu -- wodor F = 0 / F = 1, p-Ps / o-Ps jednakowo z konstrukcji.
+
+UZUPELNIENIE 1 (2026-12-21 21:17:11)
+CZASY: prereg, kod i skrypty wypchniete (ce9199db) przed biegami; biegi 38/38 bez FAIL (kontrola K w obu seriach), ALLDONE 21:16:15;
+  ana1221 -> out/ana1221.txt; wyjscia w runs/runs1221.tar.xz; log out/runs1221.log.
+ODSTEPSTWA: brak.  Post hoc (nie regula): runs/posthoc1221.py -> out/posthoc1221.txt.
+WYNIKI: wychwyt startow +- 0,15 do EBK: U0 1e-3 chi 0 0/6, chi pi 0/6; U0 1e-4 chi 0 0/6, chi pi 0/6.  Starty w EBK nie zostaja w EBK
+  (12/12 odchodza o > 0,05 w J_r albo L).  chi 0: czastka ucieka do duzego L (plateau przy J_r 0 albo 0,2, L 2,2-4,1); chi pi: L spada
+  do 0,35-0,80 przy J_r 0,53-1,60.  Plateau 14/36, zadne w EBK.
+WERDYKTY: H1221k TAK; H1221w NIE; H1221a 14/36, polozenia poza EBK.  Przewidywanie: k i w trafione.
+POST HOC: dzialanie N = J_r + sqrt(L^2 + 2 beta) plateau wzgledem poziomow modow: U0 1e-4 chi pi t01 (dwa starty) N 1,6763 / 1,6767 wobec
+  poziomu (0,1) 1,6832 (dN -0,007) przy J_r 0,66, L 0,79 -- energia blisko poziomu modu, torus nie EBK; pozostale |dN| 0,06-0,26.
+DECYZJA (wg preregu, w NIE): prognoza 1220 potwierdzona dynamicznie -- pole falowe calej orbity ze zrodlem cechowania i sila postaci P
+  nie wybiera torusa EBK; watek "skad 2 pi n i pi" zamkniety, #6 zostaje importem.

@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Sprawdzenie w biegach: fala na całej orbicie nie wybiera orbity (audyt 1221)
+
+Rachunek z audytu 1220 przewidywał, że fala na całej orbicie nie przyciągnie cząstki do dozwolonej orbity. Sprawdziliśmy to
+bezpośrednio: dołożyliśmy siłę postaci P do programu z modami fali i puściliśmy 36 biegów z trzech orbit, startując na
+dozwolonej orbicie i obok niej, z dwoma znakami i dwiema siłami sprzężenia. Żaden start obok nie trafił na dozwoloną orbitę,
+a starty na niej z niej odchodziły. Część biegów się ustaliła, ale zawsze gdzie indziej. Tym samym zamykamy pytanie, skąd
+biorą się 2πn i π: całkowite liczby daje pamięć własnej fazy cząstki, połówkę — równanie falowe, a połączenie obu pozostaje
+w modelu wpisane.
+
 #### Czy fala na całej orbicie może wybrać orbitę (audyt 1220)
 
 Autor zaproponował, żeby pole prowadzące było falą rozciągniętą na całą orbitę. Policzyliśmy, jak zmienia się różnica

@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Orbity Diraca w silniku: możliwe, ale nic nie dają (audyt 1199)
+
+Przejrzeliśmy cztery ostatnie miejsca, które miały blokować przejście silnika na orbity Diraca: moc promieniowania, cel
+obrotu orbity po fotonie, przyciąganie do szczebli Langera i falę używaną do temp przejść i wychwytu. Żadne nie blokuje.
+Moc promieniowania liczy się na orbitach klasycznych, gdzie różnica pół kwantu nie gra roli; cel obrotu i szczeble wystarczy
+przenumerować; fala potrzebuje średniej z orbit obu partnerów struktury subtelnej, a to jest dokładnie dawna orbita Langera.
+Silnik mógłby więc przejść na orbity Diraca bez zmiany żadnej liczby, ale nic by na tym nie zyskał. Zostajemy przy
+orbitach Langera i zamykamy ten wątek.
+
 #### Czy silnik może przejść na orbity Diraca? Nadal nie (audyt 1198)
 
 Po audycie 1196 sprawdziliśmy jeszcze raz siedem miejsc, które w audycie 1138 blokowały przejście silnika na orbity

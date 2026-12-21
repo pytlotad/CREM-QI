@@ -1,0 +1,25 @@
+AUDIT 1199 -- PRZEGLAD K4 - K7 (1131 / 1138): CZY KTORES MIEJSCE BLOKUJE ORBITY L = |kappa| W SILNIKU  (2026-12-21; bez biegow, kod bez zmian)
+Klasy: N niezalezne od skwantowanej orbity; R przeetykietowanie (regula wprost, liczby bez zmian); T tozsamosc (orbita partnera / L - m_s);
+B blokuje (liczby zmieniaja sie nieuchronnie).
+
+K4  moc Larmora (crem_collapse.hpp 1861 larmorOrbitAveragedPower): (a) diagnostyka "zmierzona moc / Larmor" na tej samej orbicie oskulacyjnej
+    (6296 - 6315) -- stosunek niezalezny od tego, jaka orbite silnik niesie; (b) hazard fotonow pomijanych orbit klasycznych (6318 - 6442) --
+    orbity wysokich n w kaskadzie, gdzie L_l i |kappa| roznia sie o hbar/2 przy L >> hbar.  Tempa E1 poziomow od 734 / 738 pochodza z fali EBK
+    (zasada I), czyli z K7, nie z K4.  Klasa: N.
+K5  cel obrotu po fotonie wychwytu (crem_interactions.cpp 3143 turnToTarget((chosen.l + 0.5) hbar); tablica kanalow (n, l')).  Przy L = |kappa|
+    cel = l' + 1/2 + m_s' = |kappa'|; wymaga j' kanalu, ktorego tablica wychwytu nie losuje -- potrzebne losowanie j' z waga Borna
+    (2j' + 1)/(2(2l' + 1)) (import #5, juz uzywany przy powstaniu, 619 / 631).  Klasa: R (z istniejacym importem; liczby poziomu bez zmian,
+    bo poziom i tak bierze k = j' + 1/2 z importu 21).
+K6  atraktor Langera / zatrzask fali (crem_collapse.hpp 168, audyt 453; 455, 646 - 647): szczeble L_l.  Przy L = |kappa| szczeble calkowite
+    z wyborem przez m_s (regula spojnosci 1125: L - m_s = l + 1/2; prototyp 1126 trzyma 1S / 2S / 2P na takich szczeblach).  Klasa: R.
+K7  fala EBK (crem_trajectory.hpp 909, 1093: L2 = (l + 0,5)^2) i tablica wychwytu (Airy + Langer, 1003 - 1008).  Czlon odsrodkowy fali:
+    QM l (l + 1) = kappa- kappa+ (iloczyn L orbit partnerow struktury subtelnej, jak K2), ale fala WKB potrzebuje Langera
+    (l + 1/2)^2 = ((kappa- + kappa+)/2)^2 = kappa- kappa+ + 1/4 -- czyli sredniej orbit partnerow (= L - m_s).  Klasa: T, tylko w postaci ogolnej
+    1138 (Langer pod inna nazwa); naturalna postac iloczynu traci poprawke WKB +1/4 i dalaby zla fale (tempa E1, wychwyt).
+BILANS K4 - K7: N 1 (K4), R 2 (K5, K6), T 1 (K7, postac ogolna).  B: 0.
+H1199g: ktores B?  NIE (jak przewidziano).  Przewidywania K4 N, K5 R, K6 R, K7 T -- wszystkie trafione; K5 wymaga dodatkowo losowania j'
+  importem #5 (nieprzewidziane w szczegole).
+BILANS K1 - K7 (1198 + 1199): T 4 (K1 okres, K2 / K3 roznica partnerow, K7 srednia partnerow), R 2 (K5, K6), N 1 (K4), B 0.
+WNIOSEK  Przejscie silnika na orbity L = |kappa| jest mozliwe bez zmiany zadnej liczby, ale nie daje zysku: kazde miejsce wraca do wartosci
+  Langera albo przez orbite partnera (K1 - K3, K7), albo przez przeetykietowanie (K5, K6) -- potwierdza 1138 ("ten sam silnik w innym
+  zapisie").  Importy 17 / 21 zostaja (zasada: warunek Keppelera k = L_l + m_s).  Silnik zostaje przy orbitach Langera; watek zamkniety.

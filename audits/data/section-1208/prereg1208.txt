@@ -1,0 +1,17 @@
+PREREG 1208 2026-12-21 15:54:40 -- przeglad liczb Ps z linii 923 w czesciach stanu biezacego (Model.md, Artykul.md); bez biegow
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1207).  Drzewo bazowe e4629f2f (audyt 1207).  Kod bez zmian.
+CEL: po 1202-1207 (niedobor stanu S Ps linii 923: 2S 0,86, 1S 0,981; tor 1116 bez niedoboru) zadna liczba stanu biezacego nie moze nosic
+  niedoboru bez oznaczenia.  ZAKRES: Model.md od "**Bilans prototypu pola lokalnego" do konca tabeli "**Importy prototypu w najmniejszej postaci"
+  oraz caly Artykul.md.  Poza zakresem: zapisy historyczne pojedynczych audytow (wiersze tabeli audytow, akapity "**Audyt N", punkty listy) i README
+  (kronika, sekcje 1202-1207 juz opisuja niedobor).
+PROCEDURA: find1208.py wypisuje trafienia (linia z Ps / pozyton i z odwolaniem do audytu 906-966 albo liczba 0,84-0,87x / 0,917 / 0,98x).
+  Kazde trafienie klasyfikuje w review1208.txt: A -- niesie niedobor S linii 923 bez oznaczenia; B -- niesie, oznaczone (odwolanie 1202-1207);
+  C -- nie niesie (stan P, roznica kanalow na tej samej orbicie, spin, wodor, silnik, inna wielkosc), z powodem.  Klasa A -> dopisek w tym
+  samym commicie; ponowny przebieg find1208.py po zmianach (find1208b.txt).
+REGULY:
+  H1208z (GLOWNA): po zmianach 0 trafien klasy A (kazde trafienie ponownego przebiegu sklasyfikowane B albo C).
+  H1208p: precesja apsyd Ps linii 923 (0,842, 1202) -- jesli wystepuje w zakresie jako wynik, oznaczona jak energia.
+WIEDZA UPRZEDNIA: wstepne grep przed preregiem (bez zakresu): w bilansie wiersze relatywistyka (677), 1S-2S (683), nu_J (684) juz oznaczone w
+  1204-1207; Artykul 5.3 wiersz relatywistyki oznaczony w 1206.  Przewidywanie: kilka trafien klasy C, 0-2 klasy A (lista bledow usunietych,
+  precesja Ps).
+DECYZJA z gory: z TAK watek linii 923 zamkniety; dalej kandydat 3 z 1207 (nowy etap z bilansu, decyzja autora).

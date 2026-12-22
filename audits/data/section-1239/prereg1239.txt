@@ -1,0 +1,11 @@
+PREREG 1239 2026-12-22 10:57:28 -- Model.md, tabela stanu "Bilans prototypu pola lokalnego": wiersze Ps (1S / 1S-2S; nu_J) po 1222-1236 (bez biegow)
+POLECENIE AUTORA: "Zrobmy 1" (kandydat 1 po 1238; znalezisko poza zakresem 1238).  Drzewo bazowe a3d774b1.
+STAN PRZED: wiersz "1S p-Ps / o-Ps; 1S-2S o-Ps" -- status "import (kontakt + anihilacja QED)", liczby do 1207 (HFS bez petli, 1S-2S
+  +580 MHz); wiersz "Ps n = 2: nu0, nu1, nu2" -- status "import (kat modelu wektorowego, 9/8)", liczby do 1215 (nu0 -16,1 %).
+ZMIANA: statusy zgodne z tabela importow (1238: regula Q z dlugosciami QM, 9/8; wspolczynniki <S1.S2>, 2 anihilacji; dynamika = LO
+  do 1e-5 (1229, 1231); odchylki klasyczny alpha^6 (1230, 1233, 1236); wyzsze rzedy QED import #11, #24); liczby dopisane (historia
+  zostaje): 1222 (regula Q), 1231 (tor + QED), 1236 (bez odchylek alpha^6), 1227 / 1231 (tau).
+REGULY: R1 (GLOWNA): kazda dopisana liczba wystepuje doslownie w ana1222.txt, ana1231.txt albo prereg1236.txt (check w doc1239.py,
+  lista ciagow) -> TAK / NIE.  R2: status obu wierszy zgodny z tabela importow prototypu po 1238 -> TAK / NIE.
+PRZEWIDYWANIE: R1 TAK, R2 TAK.  DECYZJA: TAK -> commit; NIE -> poprawka przed commitem (ujawniona).
+KANALY: wiersze z kanalami jak dotad (p-Ps / o-Ps; nu_J o-Ps; singlet oba; tau p-Ps i o-Ps osobno).

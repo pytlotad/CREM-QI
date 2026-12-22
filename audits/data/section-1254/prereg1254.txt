@@ -1,0 +1,39 @@
+PREREG 1254 2026-12-22 18:48:50 -- prog stabilnosci orbity w prototypie a masa wzgledna: U*_proto = (1 - 2 mu/M) U* (para M1 3, M2 1, bez spinu)
+
+POLECENIE AUTORA: "Sprawdzmy, czy w prototypie jest warunek na stabilnosc orbit - byc moze zwiazany z jakas wzgledna gestoscia
+ energii w powiazaniu z masa wzgledna i srodkiem ciezkosci".  Drzewo 02c33b5f.
+STAN ARCHIWUM: warunek istnieje -- blokada psi trzyma od U* = (2/3) alpha^3 mu (1 + e^2/2)/(n L^5) Ha (1117, czynnik mu 1185);
+ dla Ps prototyp trzyma od U*/2 (1186-1187), a z XRET 0 od U* (1188).  Zmierzone tylko dwa punkty mas: wodor (mu/M 5,4e-4)
+ i Ps (mu/M 1/4).  Ogolnej postaci w archiwum brak (grep Model.md, README.md, Artykul.md).
+HIPOTEZA (wyprowadzona przed biegami, bez dopasowania): przy XRET 1 prototyp wypromieniowuje tylko samoreakcje kazdej czastki,
+ P_sr = (2/3)(F^2/C^3)(1/m1^2 + 1/m2^2), wobec dipola pary (2/3)(F^2/C^3)(1/m1 + 1/m2)^2.  Stosunek
+ f = (m1^2 + m2^2)/M^2 = 1 - 2 mu/M  (zalezy tylko od masy wzglednej w ukladzie srodka masy; Ps 0,5, wodor 0,99891).
+ Prog prototypu U*_proto = f U*.  Jako "wzgledna gestosc energii": U*/|E_n| = (4/3) alpha n (1 + e^2/2)/L^5 nie zalezy od mas
+ (n 2, L 1: 1,426e-6), wiec U*_proto/|E_n| = (4/3) alpha n (1 + e^2/2)/L^5 (1 - 2 mu/M).
+UKLAD: local1159 bez zmian, linia B080 z jobs1186.py (Ps bez spinu, n 2, L 1, SRET 0, XRET 1, WAUTO 1), zmienione tylko:
+ M1 1 -> 3 (M2 1; mu 0,75, mu/M 3/16, f 0,625), GAM ~ mu (5,672337e-9), KAPPA = KAPR = -U0.
+ U* = 8,90528e-8 x 1,5 = 1,335792e-7 Ha (to samo alpha co 1186), f U* = 8,34870e-8 Ha.
+ K080: U0 = 0,8 f U* = 6,67896e-8;  K125: U0 = 1,25 f U* = 1,043587e-7.  TEND 2e5, xargs -P 2, nice 5, ulimit 2,5 GB.
+ Dym TEND 2000 (tylko rc 0 i END) przed biegami pelnymi.
+ROZROZNIENIE: f = 1 (pelny prog pary) -> K125 (0,78 U*) peka; f = 0,5 (jak Ps) -> K125 trzyma, lecz <sin thps> U0 = 0,5 U*
+ (stosunek do f U* = 0,80); f = 1 - 2 mu/M -> stosunek 1,00.
+WIEDZA PRZED PREREGIEM: 1117, 1185-1188 (wyniki wyzej; w 1186 <sin> U0 / U*_sr = 0,986 / 1,063 / 1,012); wzor f wyprowadzony
+ w glowie i sprawdzony liczbowo dla Ps (0,5) i wodoru; Wrr w local1159 = praca LL na cykl (odczyt kodu, wiersz 595).  Para M1 3
+ w torze 1116 nieuruchamiana.
+ANALIZA: ana1254.py = odczyt ana1187 (J = J_tot + Lcm (dtheta-2pi)/2pi; Jref cykle 2-21; J_end ostatnie 10 %; moc i <sin> dla
+ t > 1e4).  Kontrola mocy: Ps S125 z runs1187.tar.xz (rozpakowany do scratchpadu).
+REGULY:
+ H1254h: 2/2 END, bez STOP.
+ H1254b (GLOWNA): K080: J_end - Jref < -5e-3 (peka ponizej f U*).
+ H1254a (GLOWNA): K125: J_end - Jref > -3e-3 i min > -3e-3 (trzyma nad f U*; f = 1 wykluczone).
+ H1254d (GLOWNA): K125: <sin thps> U0 / (f U*) w 0,90-1,10 (f = 0,5 daloby 0,80).
+ H1254w: K125: moc prowadzenia / promieniowania 0,85-1,15.
+ H1254r (konstrukcja, nie fizyka): <-Wrr/cykl> K125 / <-Wrr/cykl> Ps S125 (1187) = [P_sr(3)/P_sr(1)] [T(3)/T(1)]
+  = 2,8125 x 2/3 = 1,875, w 1,78-1,97 (+-5 %); oba dla t > 1e4.
+ H1254g = b i a i d.
+KANALY: bez spinu F = 0 i F = 1 (p-Ps / o-Ps w Ps) identyczne z konstrukcji (ten sam bieg); prog od spinu nie zalezy (1117 do 1e-7).
+PRZEWIDYWANIE: wszystkie TAK.
+DECYZJA (z gory): g TAK -> warunek stabilnosci prototypu = U*_proto/|E_n| = (4/3) alpha n (1 + e^2/2)(1 - 2 mu/M)/L^5,
+ jedyna zaleznosc od mas przez mu/M (srodek masy); wpis do Model.md (rozdzial progu, 1117/1185-1188), bez zmiany silnika
+ (silnik nie ma blokady psi).  a NIE -> prog wyzej niz f U* (blizej pary); raport.  d NIE przy a TAK -> prog nie skaluje sie
+ jak f; raport z ustalonym stosunkiem.  b NIE -> blokada trzyma ponizej f U*; raport.

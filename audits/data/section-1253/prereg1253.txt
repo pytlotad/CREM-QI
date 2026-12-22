@@ -1,0 +1,20 @@
+PREREG 1253 2026-12-22 17:02:11 -- import #26 (teoria nadsubtelnej S) rozszerzony na mion (zmiana domyslna)
+POLECENIE AUTORA: "Zrobmy 1" po 1252.  Drzewo bazowe 3a2540d7.
+LITERATURA (przed preregiem, ujawnione): Eides, Phys. Lett. B (2019), arXiv:1812.10881 (tekst z PDF przez pdftotext): eq. (5) Delta nu =
+  nu_F [1 + F(alpha, Z alpha, m_e/m_mu)] + Delta nu_weak + Delta nu_th; eq. (6) nu_F = (16/3) Z^4 alpha^2 (m_e/m_mu)(m_r/m_e)^3 c R_inf (bez
+  a_mu -- a_mu w F); eq. (7) 4 463 302 872 (511)(70)(2) Hz przy (m_mu/m_e)_ex = 206,768 277 (24) (eq. (4), LAMPF, bez teorii HFS).
+  Zauwazone: moja wartosc 1252 (206,768283733(25)) rozni sie od eq. (4) o +33 ppb (0,27 sigma; inne |mu_e/mu_p|, g) -- obie niezalezne od HFS.
+ZMIANA SILNIKA (modules/crem_collapse.hpp, hydrogenHyperfineTheoryFactor): gdy para = elektron + antymion (mion) i brak CREM_NO_MU_HFS_QED,
+  czynnik kontaktu = Delta nu_th(r_silnika) h / (nu_F(stale silnika) h |g_mu|/2 |g_e|/2), Delta nu_th przeniesione z r_ex na r silnika czuloscia
+  -(1 - 3x/(1 + x)) (th1253.py); n >= 2 -- ten sam czynnik (brak zrodla D21 dla mionu; przyblizenie jawne, bez pomiaru 2S).  Wodor, Ps bez zmian.
+  CREM_NO_MU_HFS_QED=1 przywraca 1161.
+SPRAWDZENIA: sonda ../section-1160/p1160.cpp na nowym drzewie: Mu, Mu z wylacznikiem, H; regresja runs/reg.sh (old 3a2540d7 / new / new_off,
+  sekwencyjnie, uklad 1161); walidacja runs/val.sh -- uruchamia autor.
+REGULY: H1253m (wdrozenie): HFS 1S mionu z sondy = Delta nu_th(r_silnika) z th1253.py do 0,1 kHz.  H1253k: H i Mu z wylacznikiem bajtowo jak
+  p1161 (archiwum section-1161/out).  H1253r: regresja 12/12 SAME (old/new, old/new_off).  H1253v: walidacja PASS (autor).
+  H1253t (GLOWNA, test): teoria przy r niezaleznym od HFS (r_niez z 1252) wobec pomiaru Liu 1999 4 463 302 765(53) Hz: |z| <= 2 (sigma =
+  niepewnosc z r (0,54 kHz) + 70 Hz + 53 Hz w kwadraturze) -> TAK.  Raport: to samo przy r_ex Eidesa; reszta przy r silnika (z konstrukcji ~0).
+PRZEWIDYWANIE: H1253m, k, r TAK (90 %); H1253t TAK (90 %); v TAK (90 %).  th1253.py nie uruchomiony przed commitem.
+DECYZJA (z gory): wszystkie TAK -> import #26 mionu domyslny; HFS mionu silnika = teoria; test przy r niezaleznym do ok. 0,55 kHz.
+  NIE w m/k/r -> poprawka przed commitem kodu; H1253t NIE -> raport (napiecie teoria-pomiar przy r niezaleznym), import zostaje decyzja autora.
+KANALY: HFS = F = 1 - F = 0; F = 0 / F = 1 osobno w sondzie (U_F0, U_F1).

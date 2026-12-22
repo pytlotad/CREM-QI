@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Reszta stanu 1S nie pochodzi z ekstrapolacji (audyt 1256)
+
+Poziom 1S pozytonium w torze prototypu różni się od dokładnej teorii Darwina o ok. 2,2 MHz. Poziom odczytujemy przy
+kilku siłach prowadzenia i przedłużamy prostą do zera. Dla 1S mieliśmy tylko dwa punkty, więc prosta mogła kłamać,
+gdyby zależność była zakrzywiona. Dodaliśmy trzeci, słabszy punkt i jeden silniejszy. Słabszy leży na prostej z
+dokładnością 0,005 MHz, a zakrzywienie widać dopiero przy najsilniejszym prowadzeniu i ma zły znak. Reszta zostaje.
+Wykluczyliśmy już zegar, ekstrapolację, numerykę i reakcję promienistą; zostają definicje samego odczytu i drobne
+człony relatywistyczne, których nasze twierdzenie nie obejmuje. Linii widma to nie zmienia.
+
 #### Jedna reguła dla promieniowania w prototypie (audyt 1255)
 
 Prototyp ma dwa przełączniki, które oddają orbicie energię traconą na promieniowanie: jeden dla promieniowania

@@ -1,0 +1,9 @@
+  1S k2: END bez STOP True, J - 1 +4.590e-07, J_r - 1/2 +5.044e-07; D -114978.2021 MHz, D - T +2.2592, kappa -0.3688
+  1S k4: END bez STOP True, J - 1 -1.789e-07, J_r - 1/2 +3.487e-07; D -114978.1145 MHz, D - T +2.3469, kappa -0.3831
+  1S k8: END bez STOP True, J - 1 +2.388e-07, J_r - 1/2 +2.431e-07; D -114977.9493 MHz, D - T +2.5120, kappa -0.4101
+  1S k16: END bez STOP True, J - 1 +7.266e-08, J_r - 1/2 -5.384e-08; D -114977.6284 MHz, D - T +2.8329, kappa -0.4624
+V (C1k2 poprawny): TAK;  C1k16 (raport): poprawny
+dev = D(k2) - prosta(k4, k8) -0.0050 MHz;  kappa0 liniowe -0.3561 (reszta +0.3880), kwadratowe -0.3539 (reszta +0.3902); D0q - D0l -0.0135 MHz
+raport k16: D -114977.6284, prosta(k4, k8) -114977.7842 (+0.1557), parabola(k2, k4, k8) -114977.6594 (+0.0310) MHz
+H1256 (GLOWNA): liniowe
+kanaly: bez spinu -- p-Ps = o-Ps (F = 0 = F = 1) z konstrukcji

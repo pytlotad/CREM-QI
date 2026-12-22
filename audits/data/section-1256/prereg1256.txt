@@ -23,3 +23,18 @@ PRZEWIDYWANIE: "liniowe".
 DECYZJA (z gory): "liniowe" -> ekstrapolacja KAPPA wykluczona; zostaja definicje odczytu (EJs) i nieLagranzowskie / z przyspieszeniem
  czlony 1/c^4 poza zalozeniami twierdzenia 1243 -- kandydaci.  "krzywizna" -> kappa0 1S przeliczone kwadratowo (1245, 1246
  poprawione), sprawdzenie 2S trzecim punktem jako kandydat.  "posrednie" -> raport.
+
+UZUPELNIENIE 1 (2026-12-22 20:18:02)
+CZASY: prereg 2e0f9eca; biegi 19:50:58-20:17:44 (2/2 END, bez STOP).
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1256.txt), D - T [MHz] / kappa: k2 +2,2592 / -0,3688; k4 +2,3469 / -0,3831; k8 +2,5120 / -0,4101;
+ k16 +2,8329 / -0,4624.  V TAK (C1k2: J - 1 +4,6e-7, J_r - 1/2 +5,0e-7; C1k16 poprawny).
+ dev = D(k2) - prosta(k4, k8) = -0,0050 MHz.  kappa0 liniowe -0,3561 (reszta +0,3880), kwadratowe -0,3539 (reszta +0,3902);
+ D0q - D0l -0,0135 MHz.  Raport k16: +0,156 MHz nad prosta k4-k8, +0,031 nad parabola k2-k4-k8 (krzywizna widoczna dopiero
+ przy duzym KAPPA, w strone przeciwna niz potrzebna).
+WERDYKTY: V TAK; H1256 "liniowe"; H1256s nie dotyczy.
+KANALY: bez spinu -- p-Ps = o-Ps, F = 0 = F = 1 z konstrukcji.
+DECYZJA (wg preregu): ekstrapolacja KAPPA -> 0 wykluczona jako zrodlo reszty 1S (+0,39 alpha^2 = +2,18 MHz przy C 137);
+ wykluczone razem: zegar chi (1244), KAPPA liniowo (1245) i krzywizna (1256), numeryka (skalowanie C, 1246), para LL (1250),
+ dE/dJ w odczycie (-0,047 MHz, prereg).  Zostaja: definicje odczytu EJs poza Darwinem i czlony 1/c^4 poza zalozeniami
+ twierdzenia 1243 (np. zalezne od przyspieszen).

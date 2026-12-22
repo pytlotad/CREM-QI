@@ -28,3 +28,27 @@ PRZEWIDYWANIE: T1, T2, T3 TAK.
 DECYZJA (z gory): wszystkie TAK -> brak pamieci miedzy fotonami wyprowadzony z mieszania mapy 787; postac Exp i rozklad fazy
  przygotowania (U0) -- import zasady III; kandydat nastepny: U0 z dynamiki przygotowania (wychwyt, zderzenie).  T2 NIE ->
  regula fazowa w jednym stanie moze dac zanik wykladniczy -- raport, kandydat.  T3 NIE -> 787 nie daje braku pamieci z dynamiki.
+
+UZUPELNIENIE 1 (2026-12-22 20:24:10)
+CZASY: prereg bd47b5f6; thm1257.py 20:23 (34 s).
+ODSTEPSTWA: brak.
+WYNIKI (out/thm1257.txt):
+ T1: 9/9 -- dokladnie 3 rozne czasy powrotu (np. zloty p 0,001: 610 / 987 / 1597).  TAK.
+ T2: KS pierwszego trafienia wobec geometrycznego: 0,254 / 0,235 / 0,260 (zloty), 0,280 / 0,216 / 0,282 (sqrt 2),
+  0,180 / 0,199 / 0,341 (e - 2).  Dwa przypadki ponizej progu 0,2 -> T2 NIE.
+  Raport 2D: KS 0,201 (p 0,1), 0,237 (p 0,03).
+ T3: Omega 100: KS U 0,0083, Spearman -0,030 (NIE); Omega 1e3: 0,0015 / -0,0041; 1e4: 0,0005 / -0,0015; 8,3e6: 0,0006 / +0,0009
+  (TAK); Lapunow 3,75 / 6,07 / 8,37 / 15,09 = ln Omega + ok. -0,85.  g = identycznosc to samo.  Raport Omega 10,4 (skala 787):
+  KS U 0,127, Spearman -0,447 (-0,402 przy g = id), Lapunow 1,51.  -> T3 NIE (przez Omega 100).
+WERDYKTY: T1 TAK, T2 NIE, T3 NIE.
+DECYZJA WG PREREGU: T2 NIE -> "regula fazowa w jednym stanie moze dac zanik wykladniczy -- raport"; T3 NIE -> "787 nie daje braku
+ pamieci z dynamiki".
+PO FAKCIE (nie werdykt): (1) we wszystkich 9 przypadkach T2 czas pierwszego trafienia jest ograniczony z gory przez najwiekszy
+ odstep (max 12 / 143 / 1596 przy p 0,1 / 0,01 / 0,001, ok. 1,2-1,6/p), a srednia to 0,51-0,68 sredniej geometrycznej --
+ rozklad o zwartym nosniku, z zasady nie wykladniczy; prog KS 0,2 byl zle dobrany (rozklad ~jednostajny na [0, max] ma KS
+ 0,18-0,34 zaleznie od nu i p), wiec wniosek decyzji T2 NIE ("moze dac zanik wykladniczy") nie wynika z danych.  (2) T3:
+ pamiec mapy maleje jak ok. 3/Omega (-0,030 / -0,004 / -0,0015); przy Omega fizycznej 8,3e6 kryteria spelnione z zapasem;
+ prog obejmujacy Omega 100 byl za ostry wobec tego skalowania.  Przy Omega 10,4 (skala 787) mapa idealna ma silna pamiec
+ (-0,45), a 787 zmierzyl Spearman +0,03 / +0,12 -- inny uklad (kaskada 3d -> 2p -> 1s, dwa rozne stany, pierwszy prog ze
+ strumienia), wiec 787 tej pamieci nie testowal wprost.
+KANALY: jednakowo wodor F = 0 / F = 1 i p-Ps / o-Ps (E1 bez spinu).

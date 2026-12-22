@@ -1,0 +1,25 @@
+obrot zloty p 0.1: rozne czasy powrotu 3 [np.int64(5), np.int64(8), np.int64(13)]; pierwsze trafienie: srednia 4.9 (geom. 9.0), max 12 (1/p 10); KS wobec geom. 0.254
+obrot zloty p 0.01: rozne czasy powrotu 3 [np.int64(55), np.int64(89), np.int64(144)]; pierwsze trafienie: srednia 54.7 (geom. 99.0), max 143 (1/p 100); KS wobec geom. 0.235
+obrot zloty p 0.001: rozne czasy powrotu 3 [np.int64(610), np.int64(987), np.int64(1597)]; pierwsze trafienie: srednia 552.1 (geom. 999.0), max 1596 (1/p 1000); KS wobec geom. 0.260
+obrot sqrt2 p 0.1: rozne czasy powrotu 3 [np.int64(5), np.int64(12), np.int64(17)]; pierwsze trafienie: srednia 5.0 (geom. 9.0), max 16 (1/p 10); KS wobec geom. 0.280
+obrot sqrt2 p 0.01: rozne czasy powrotu 3 [np.int64(70), np.int64(99), np.int64(169)]; pierwsze trafienie: srednia 57.0 (geom. 99.0), max 168 (1/p 100); KS wobec geom. 0.216
+obrot sqrt2 p 0.001: rozne czasy powrotu 3 [np.int64(408), np.int64(985), np.int64(1393)]; pierwsze trafienie: srednia 539.7 (geom. 999.0), max 1392 (1/p 1000); KS wobec geom. 0.282
+obrot e-2 p 0.1: rozne czasy powrotu 3 [np.int64(7), np.int64(11), np.int64(18)]; pierwsze trafienie: srednia 5.7 (geom. 9.0), max 17 (1/p 10); KS wobec geom. 0.180
+obrot e-2 p 0.01: rozne czasy powrotu 3 [np.int64(71), np.int64(181), np.int64(252)]; pierwsze trafienie: srednia 67.7 (geom. 99.0), max 251 (1/p 100); KS wobec geom. 0.199
+obrot e-2 p 0.001: rozne czasy powrotu 3 [np.int64(536), np.int64(1001), np.int64(1537)]; pierwsze trafienie: srednia 514.0 (geom. 999.0), max 1536 (1/p 1000); KS wobec geom. 0.341
+T1: TAK
+T2 (GLOWNA A): NIE
+raport 2D p 0.1: srednia 64.1 (geom. 99.0), nietrafione 0, KS wobec geom.(p^2) 0.201
+raport 2D p 0.03: srednia 656.8 (geom. 1110.1), nietrafione 0, KS wobec geom.(p^2) 0.237
+mapa Omega 100 g M + 0,3 sin M: KS U 0.0083, Spearman -0.0304, KS theta/Exp 0.0083, Lapunow 3.753 NIE
+mapa Omega 100 g identycznosc: KS U 0.0084, Spearman -0.0305, KS theta/Exp 0.0084, Lapunow 3.751 (raport)
+mapa Omega 1000 g M + 0,3 sin M: KS U 0.0015, Spearman -0.0041, KS theta/Exp 0.0015, Lapunow 6.069 TAK
+mapa Omega 1000 g identycznosc: KS U 0.0007, Spearman -0.0034, KS theta/Exp 0.0007, Lapunow 6.068 (raport)
+mapa Omega 10000 g M + 0,3 sin M: KS U 0.0005, Spearman -0.0015, KS theta/Exp 0.0005, Lapunow 8.373 TAK
+mapa Omega 10000 g identycznosc: KS U 0.0010, Spearman -0.0016, KS theta/Exp 0.0010, Lapunow 8.373 (raport)
+mapa Omega 8.3e+06 g M + 0,3 sin M: KS U 0.0006, Spearman +0.0009, KS theta/Exp 0.0006, Lapunow 15.094 TAK
+mapa Omega 8.3e+06 g identycznosc: KS U 0.0007, Spearman +0.0003, KS theta/Exp 0.0007, Lapunow 15.094 (raport)
+mapa Omega 10.4 g M + 0,3 sin M: KS U 0.1272, Spearman -0.4470, KS theta/Exp 0.1272, Lapunow 1.513 (raport)
+mapa Omega 10.4 g identycznosc: KS U 0.1096, Spearman -0.4022, KS theta/Exp 0.1096, Lapunow 1.424 (raport)
+T3 (GLOWNA B): NIE
+kanaly: E1 bez spinu -- jednakowo wodor F = 0 / F = 1 i p-Ps / o-Ps

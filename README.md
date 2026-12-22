@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy chwila wysłania fotonu może wynikać z ruchu (audyt 1257)
+
+Sprawdziliśmy na papierze i w krótkim rachunku, ile z momentu emisji fotonu da się wyprowadzić z ruchu. Dopóki atom
+jest w jednym stanie, jego ruch jest regularny jak zegar. Wtedy żadna reguła typu „wyślij foton, gdy faza trafi w
+okienko” nie da obserwowanego zaniku wykładniczego: czasy oczekiwania mają z góry ograniczony zakres. Inaczej jest
+między kolejnymi fotonami: reguła z audytu 787 łączy chwilę następnego fotonu z fazą orbity w chwili poprzedniego, a
+przy prawdziwych skalach czasu atomu to połączenie tak silnie miesza fazę, że kolejne czasy są od siebie niezależne.
+Brak pamięci wynika więc z ruchu. Kształt wykładniczy i faza w chwili przygotowania stanu pozostają założeniem.
+Dwa progi w preregu ustawiliśmy za ostro, więc formalnie dwie reguły wypadły negatywnie; opisaliśmy to osobno.
+
 #### Reszta stanu 1S nie pochodzi z ekstrapolacji (audyt 1256)
 
 Poziom 1S pozytonium w torze prototypu różni się od dokładnej teorii Darwina o ok. 2,2 MHz. Poziom odczytujemy przy

@@ -1,0 +1,30 @@
+PREREG 1260 2026-12-22 20:37:39 -- faza orbity w chwili wychwytu (eksperyment 5): czy przygotowanie przez wychwyt daje jednostajna faze U0
+
+POLECENIE AUTORA: wybor "Faza przy wychwycie" (AskUserQuestion po "Zrobmy 1" po 1259): przelacznik tylko-wydruk, krotki bieg eksperymentu 5.
+ Drzewo d64992d0.
+CEL: kandydat "pierwszy prog emisji z fazy przygotowania" (787: theta = -ln U, U = M/2pi) ma sens tylko, jesli faza przy
+ przygotowaniu jest w zespole jednostajna.  W sondzie 787 wszystkie ziarna startuja z jednego punktu; fizyczne przygotowanie
+ to wychwyt (eksperyment 5).
+ODCZYT KODU (przed preregiem, ujawnione): crem_interactions.cpp 3114-3150 (domyslna sciezka: estymator wymuszony, kanaly z fal EBK
+ od 1010): foton wychwytu pada dokladnie w perycentrum hiperboli (previousRadialProduct < 0 <= radialProduct), energia ->
+ K + B/n^2 (applyStochasticDipolePhoton), potem turnToTarget((l + 1/2) hbar): predkosc obrocona w plaszczyznie, |v| stale,
+ skladowa radialna vr = +sqrt(v^2 - vt^2) ze znakiem dot(v, radial) >= 0.  Stad PRZEWIDYWANIE: nowa orbita zaczyna na polowie
+ wychodzacej (od perycentrum do apocentrum), M w [0, pi], U w [0; 0,5] -- nie jednostajne.
+ZMIANA KODU (tylko wydruk, za CREM_CAPTURE_PHASE, domyslnie wylaczony): po turnToTarget w galezi FORCED5 (mode rule / EBK) linia
+ "CAPTURE1260 K_eV n l l_in r M U e cmu" -- M jak w 787 (crem_trajectory.hpp 1631-1635), cmu = cos kata miedzy momentami
+ magnetycznymi (firstProperDipole, secondProperDipole) -- raport kanalow.
+BIEGI (runs/all.sh): kopia drzewa w scratchpadzie, make crem_interactions (stary = d64992d0 bez zmiany, nowy = z wydrukiem);
+ F: stary i nowy bez przelacznika, --mode statistical --phenomenon 5 --runs 50 --seed 551 (jak 1010) -- stdout i stderr bajtowo;
+ A: nowy z CREM_CAPTURE_PHASE=1, --runs 200 --seed 1260.  ulimit -v 4000000, kolejno.  distributions/ przywrocone po biegach
+ (git status --short distributions pusty przed commitem).
+REGULY:
+ H1260f (kontrola pliku): F stary = nowy bajtowo (stdout i stderr).
+ H1260n: co najmniej 30 linii CAPTURE1260 w A.
+ H1260h (GLOWNA): wszystkie U w [0; 0,5] (polowa wychodzaca), tolerancja 1e-9.
+ H1260u: KS U wobec jednostajnego na (0, 1]: p < 0,01.
+ Raport: rozklad U w [0; 0,5] (decyle), wedlug n, l; theta0 = -ln U: min (przewidywane >= ln 2 = 0,693); cmu < 0 / > 0.
+KANALY: eksperyment 5 = Ps; p-Ps / o-Ps tylko raportem wedlug znaku cmu (spiny klasyczne; kanal silnik przypisuje inaczej) --
+ regula H1260h nie zalezy od spinu.
+DECYZJA (z gory): h TAK -> faza przy wychwycie lezy na polowie wychodzacej; pierwszy prog z fazy (-ln U0) dawalby theta0 >= ln 2,
+ czyli brak fotonow wczesniej niz 0,69 tau po wychwycie -- sprzeczne z zanikiem wykladniczym; faza przygotowania zostaje importem
+ (zasada III), kandydat "pelny 1" zamkniety.  h NIE -> raport rozkladu; jesli u NIE (jednostajne), kandydat pelny otwarty.

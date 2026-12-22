@@ -13,3 +13,17 @@ PRZEWIDYWANIE: obie relatywistyczne (55 %), inna (40 %), stala (5 %).
 DECYZJA (z gory): obie relatywistyczne -> komorka bilansu 1234 "mieszana" -> "klasyczny alpha^6 po KAPPA -> 0" (zamknieta), linie z 1231
   mozna podac z odchylkami po ekstrapolacji jako raport; inna -> komorka zostaje "mieszana", bez dalszego scigania (gate-then-move-on).
 KANALY: biegi bez spinu (p-Ps = o-Ps z konstrukcji).
+
+UZUPELNIENIE 1 (2026-12-22 10:48:55)
+CZASY: biegi 10:26-10:48 po commicie preregu (1f6ca663); ana1236.py -> out/ana1236.txt.  ODSTEPSTWA: brak.
+WYNIKI: S274k4 D -4 534,0247 (D - T -0,2319), P274k4 D -883,9483 (-0,0189 MHz).  KAPPA -> 0: S C 137 D0 - T -1,1175 (q0 6,162e-5),
+  C 274 -0,0683 (q0 1,506e-5), r0_S 0,2444; P +0,0432 / +0,0151 MHz, r0_P 1,399; A0 odchylka -1,1607 / -0,0834 MHz, r0_A 0,2874.
+  Nachylenie KAPPA S wzglednie C 274 / C 137 = 0,898.
+WERDYKTY: H1236h TAK.  H1236c: S relatywistyczna, A relatywistyczna (GLOWNA TAK); raport P inna (odchylki P +0,04 / +0,015 MHz --
+  na poziomie szumu okien ~0,01 MHz).  Przewidywanie (obie relatywistyczne, 55 %) trafione.
+DECYZJA (wg preregu): komorka bilansu 1234 -> "klasyczny alpha^6 po KAPPA -> 0" (zamknieta); czesc stala z 1235 = przesuniecie
+  blokady KAPPA (nachylenie wzglednie prawie stale, 0,90).
+RAPORT (arytmetyka wg decyzji): 1S po KAPPA -> 0 z 1207 (k4, k8 przy C 137): D0 - T -7,1514; odchylka D2 - D1 po ekstrapolacji +6,034 MHz.
+  Linie z 1231 bez odchylek klasycznych alpha^6: nu0 -4,396 (z -7,21), nu1 -1,850 (z -1,10), nu2 -3,019 (z -3,18), singlet +3,660
+  (z +0,57), 1S - 2S +11,251 MHz (z +3,52; z m alpha^6 1014 +4,134, z +1,29).  HFS i tau bez zmian.
+POST HOC: kappa = q0 C^2 dla S: 1,156 (C 137), 1,131 (C 274); dla 1S (k4) 1,141 / 1,082 -- wzgledna odchylka prawie niezalezna od n.

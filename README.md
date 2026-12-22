@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Stan 2S: hipoteza potwierdzona, bilans pozytonium domknięty (audyt 1236)
+
+Sprawdziliśmy hipotezę z poprzedniego kroku. Po usunięciu wpływu siły prowadzenia (dwa biegi z inną siłą
+i ekstrapolacja do zera) odchyłka stanu 2S maleje przy dwukrotnie większej prędkości światła dokładnie tak jak
+efekt relatywistyczny wyższego rzędu. Stała reszta była więc śladem prowadzenia orbity, nie fizyką. Teraz każda
+odchyłka prototypu w pozytonium jest klasyczną poprawką relatywistyczną, a jej względna wielkość jest prawie taka
+sama w stanach 1S i 2S — to liczba, którą można by wyprowadzić z klasycznej elektrodynamiki dwóch ciał.
+
 #### Stan 2S pozytonium: relatywistyka plus ślad prowadzenia (audyt 1235)
 
 Sprawdziliśmy ostatnią niesprawdzoną pozycję bilansu: czy odchyłka stanu 2S też maleje przy dwukrotnie większej

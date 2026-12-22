@@ -1,0 +1,14 @@
+PREREG 1247 2026-12-22 14:31:59 -- bilans toru 1116 po watku kappa (1241-1246): klasyfikacja odchylek czesci bez spinu (bez biegow)
+POLECENIE AUTORA: "Zrobmy 1" po 1246.  Drzewo bazowe cd96ae3d.
+ZAKRES (lista z czytania przed preregiem, ujawniona): Model.md bilans 1234 -- wiersz "czesc bez spinu 1S" (klasa "klasyczny alpha^6 (1233)"),
+  wiersz "czesc bez spinu 2S, 2P" ("klasyczny alpha^6 po KAPPA -> 0 (1236)"), wiersz "skala a biegow przesuniecia" ("klasyczny alpha^6 (1230)");
+  Artykul.md tabela importow, wiersz "relatywistyka, precesja BMT" ("odchylki toru Ps ... to klasyczny alpha^6").  Listy historyczne audytow
+  (np. 1234, 1236) -- bez zmian (zapis tamtego stanu).
+ZMIANY: 1S -> odchylka glownie = definicja blokady chi (J_r mechaniczne; 1243, 1244); z RCAN 1 kappa0 -0,356 wobec Darwina -0,744, reszta +0,39
+  alpha^2 = klasyczny alpha^6 toru 1S poza Darwinem (1245, 1246).  2S, 2P -> S: definicja blokady; z RCAN 1 2S = Darwin (-0,655 / -0,686, 1245);
+  2P z RCAN 1 niesprawdzone.  Skala a -> dopisek: zwiazek z definicja blokady chi niesprawdzony (klasa bez zmian).  Artykul -> to samo zwiezle.
+REGULY: R1: kazda nowa liczba doslownie w pliku zrodlowym (out/ana1244-1246, out/lab1243, prereg1243-1246) -- sprawdzenie skryptem chk1247.py.
+  R2: po zmianie w Model.md (stan bilansu) i Artykul.md zadne zdanie stanu nie przypisuje calej odchylki toru Ps klasycznemu alpha^6
+  (grep "klasyczny alpha^6" w wierszach bilansu i w Artykul.md: tylko w kontekscie reszty 1S albo skali a z dopiskiem).
+PRZEWIDYWANIE: R1, R2 TAK.  DECYZJA: TAK -> bilans aktualny; liczby linii bez zmian.
+KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).

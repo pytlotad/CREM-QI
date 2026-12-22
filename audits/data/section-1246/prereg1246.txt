@@ -1,0 +1,17 @@
+PREREG 1246 2026-12-22 14:04:05 -- skalowanie reszty 1S toru z kanonicznym zegarem chi (RCAN 1) z C: alpha^6, alpha^8 czy numeryka
+POLECENIE AUTORA: "Zrobmy 1" po 1245.  Drzewo bazowe 7077ade3.
+CEL: 1245 -- kappa0 1S toru z RCAN 1 = -0,3561 wobec Darwina kanonicznego -0,7441, reszta R(137) = +0,3880 (niezalezna od zegara i KAPPA).
+  Tu to samo przy C 274: R(274) i stosunek r = R(274)/R(137).  W jednostkach kappa (q C^2): alpha^6 w energii -> r ~ 1; alpha^8 -> 0,25;
+  stala wzgledna q (numeryka blokady) -> 4.
+PROGRAM: local1244.cpp bez zmian.  BIEGI: K4C274, K8C274 = S1_ZP_k4 / S1_ZP_k8 (1207) z C=274 i RCAN=1 (TEND 2e5).  Punkty C 137: 1244 C1,
+  1245 C1k8.  ana1246.py: odczyt jak ana1207 (rdn), okno 1e5-2e5, D0 = 2 D(k4) - D(k8); Darwin kan. 1241: -0,744132 (137), -0,744069 (274).
+REGULY: V1: nowe biegi END bez STOP, |J - 1| <= 1e-4, |J_r - 1/2| <= 1e-5.
+  V2: Delta kappa (kan. - mech.) przy C 274, k4 (mech.: Z274 z 1230) wobec kappa_D,kan - kappa_lab(274) = -1,5239: odchylka <= 1 %.
+  H1246 (GLOWNA): r w [0,85; 1,15] -> "alpha^6"; [0,2; 0,3] -> "alpha^8"; [3,4; 4,6] -> "stala wzgledna"; inaczej "inna".
+WIEDZA WCZESNIEJSZA (ujawniona): przy k4 (zegar mech.) reszta wobec kappa_lab: +0,361 (C 137), +0,302 (C 274; 1243 / 1233), stosunek 0,84;
+  nachylenie KAPPA przy C 274 nieznane.
+PRZEWIDYWANIE: V1 TAK (90 %), V2 TAK (85 %); H1246: alpha^6 (40 %), inna miedzy 0,3 a 0,85 (45 %), alpha^8 (10 %), stala (5 %).
+DECYZJA (z gory): alpha^6 -> reszta 1S to klasyczny alpha^6 toru 1S poza Darwinem (L = 1/2 blisko osobliwosci sqrt(L^2 - alpha^2)), wpis do
+  bilansu jako wlasnosc toru, bez wplywu na linie; alpha^8 -> wyzszy rzad, pomijalny; stala -> numeryka blokady; inna -> raport (mieszanina).
+  W kazdym przypadku watek kappa zamkniety.
+KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).

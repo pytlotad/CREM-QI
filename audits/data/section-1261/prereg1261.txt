@@ -43,3 +43,21 @@ WIEDZA WCZESNIEJSZA (ujawniona):
 ZNACZENIE: "pola LW" -> szukac czlonu LW 1/c^4 zaleznego od przyspieszenia poza 1243; "Darwin" -> reszta 1S to wlasnosc
   odczytu/blokad na dynamice Darwina, dalej: porownanie z torusem Langera klasy Pair (1241) przy tych samych blokadach.
 Kanaly: biegi bez spinu -- p-Ps = o-Ps (F = 0 = F = 1) z konstrukcji.
+
+UZUPELNIENIE 1 (2026-12-22 22:37:11)
+CZASY: prereg ea815a35 (21:52), kod 89cb7d05; biegi 21:53:22-22:36:20 (4/4 END, bez STOP, .err puste).
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1261.txt):
+  D1k4 D -114978.1033 MHz, kappa -0.3849; D1k8 -114977.9449, -0.4108; D2k2 -18136.2197, -0.2186; D2k4 -18136.5556, +0.1290.
+  1S: kappa0 -0.3591 (D0 - T +2.1997 MHz), reszta +0.3851 (LW +0.3880); nachylenie +0.1583 MHz (LW +0.1651).
+  2S: kappa0 -0.5662 (D0 - T +0.5472 MHz), reszta +0.1196 (LW +0.0304); nachylenie -0.3359 MHz (LW -0.3646).
+WERDYKTY: H1261f TAK (przed preregiem, cmp); V TAK; H1261 (GLOWNA, 1S): "Darwin" (|r_D - 0,388| = 0,003);
+  H1261c (2S) NIE (roznica +0,120, prog 0,10).
+PO FAKCIE (nie werdykt): roznica Darwin - LW punkt po punkcie: 1S k4 / k8 +0,011 / +0,004 MHz (kappa -0,002 / -0,001);
+  2S k2 / k4 -0,058 / -0,029 MHz (kappa +0,060 / +0,030) -- w 2S odwrotnie proporcjonalna do |KAPPA| (slabsza blokada,
+  wieksza roznica), wiec ekstrapolacja 2 D(k2) - D(k4) wzmacnia ja do +0,089; przy |KAPPA| -> 0 taki czlon nie ma granicy,
+  czyli 2S przy k2 / k4 nie jest w pelni ustalony (J_r - 3/2 do 3,4e-6 przy 1S 1e-7).  1S: pola LW ponad Darwina daja
+  < 0,002 w kappa -- slepota odczytu (1243) potwierdzona w 1S.
+DECYZJA: reszta 1S +0,39 nie pochodzi z pol LW (ani z ich numeryki historii) -- jest wlasnoscia prototypu z dynamika Darwina
+  (blokady CANON/RCLK/RCAN, samoreakcja LL+SRET+SAVG, odczyt EJs/cm).  Lab1243 (Pair + blokady offline) daje Darwin dokladny,
+  wiec reszta siedzi w tym, czym prototyp rozni sie od lab1243.  Watek pol LW zamkniety.

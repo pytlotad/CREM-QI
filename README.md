@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Reszta stanu podstawowego nie pochodzi z opóźnienia pól (audyt 1261)
+
+W prototypie pozytonium stan 1S od dawna ma małą, uporczywą odchyłkę od przewidywania: około 2,2 MHz, czyli
+0,009 µeV. Sprawdziliśmy, czy bierze się ona z tego, że cząstki czują pola partnera z opóźnieniem, jak w pełnej
+elektrodynamice. Dodaliśmy przełącznik, który zastępuje pola opóźnione polami chwilowymi w przybliżeniu Darwina,
+a resztę prototypu zostawia bez zmian. Odchyłka 1S prawie się nie zmieniła (0,385 zamiast 0,388 w naszych
+jednostkach), więc opóźnienie pól nie jest jej źródłem. Kontrola dla stanu 2S wypadła formalnie negatywnie:
+okazało się, że przy słabych blokadach ten stan nie zdążył się w pełni ustalić. Odchyłka 1S siedzi więc w tym, jak
+prototyp trzyma i odczytuje orbitę, a nie w samych siłach.
+
 #### Gdzie zaczyna się orbita po wychwycie (audyt 1260)
 
 Sprawdziliśmy, czy moment pierwszego fotonu po powstaniu atomu mógłby wynikać z fazy orbity w chwili wychwytu, a nie z

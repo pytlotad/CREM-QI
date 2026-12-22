@@ -1,0 +1,28 @@
+PREREG 1258 2026-12-22 20:27:35 -- pamiec faz kolejnych fotonow w danych 787 (U1 -> U2) wobec mapy foton -> foton z 1257 przy Omega 10,3
+
+POLECENIE AUTORA: "Zrobmy 1" po 1257.  Drzewo 3bdc1d16.  Bez biegow, kod bez zmian; dane: section-787/runs/runs787.tar.xz.
+STAN: 787 testowal brak pamieci jako Spearman(t1, Dt) (H787m TAK), nie zaleznosc faz kolejnych fotonow.  1257: idealna mapa
+ M' = g(M) + Omega (-ln M/2pi) przy Omega ok. 10 ma silna pamiec (-0,45 przy stacjonarnym U).
+ODCZYT KODU (przed preregiem, ujawnione): modules/crem_trajectory.hpp 1621-1637 -- linia "PHASE787 photon t M U e theta" przy kazdym
+ nowym progu; M = anomalia srednia orbity PO skoku (na nowej orbicie); "refused" przy odrzuconym fotonie (nowy prog); t w sekundach
+ (ana787: tau = srednie Dt x 8e5).  Danych 787 nie otwieralem poza ana787.txt / post787.txt (znane z 787).
+RACHUNEK PRZED PREREGIEM: Omega = 2 pi tau_rule / (8e5 T_2p) = 10,302 (wodor; Ps to samo, mu sie skraca).  Dla U1 jednostajnego
+ i monotonicznego g: |Spearman(U1, faza po 2p)| = 0,546 (znak od orientacji g); przesuniecie fazy o stala zmienia rangi, wiec
+ Spearman nie jest regula glowna.
+DEFINICJE (ana1258.py, wariant P: H, pPs, oPs po 100 ziaren; raport D po 30): uklad = ziarno z >= 2 liniami "photon" i bez
+ "refused" miedzy nimi.  U1 = U przy fotonie 1 (3d -> 2p, faza na 2p), theta2 = theta tej linii, U2 = U przy fotonie 2 (faza na 1s).
+ phi_pred = 2 pi U1 + Omega theta2 (faza na 2p w chwili fotonu 2 przy stalym hazardzie).  S = srednia kolowa |phi_obs(i+1) - phi_obs(i)|
+ (phi_obs = 2 pi U2) po sortowaniu wedlug phi_pred (kolowo, z domknieciem); przy niezaleznosci E S = pi/2 = 1,571, sd ok. 0,09
+ przy N 100.  S_U = to samo przy sortowaniu wedlug U1 (bez Omega).
+REGULY:
+ V: liczba ukladow w kazdym zestawie P >= 80.
+ H1258c (diagnostyka): mediana Dt / (theta2 tau_rule / 8e5) w [0,99; 1,01] (hazard staly w czasie) -- tau_rule jak ana787.
+ H1258m (GLOWNA, P lacznie): S <= 0,8 -> "pamiec" (faza drugiego fotonu jest funkcja pierwszej); S >= 1,4 -> "brak"; pomiedzy
+  -> "posrednie".
+ H1258s: kazdy z H, pPs, oPs (P): S <= 0,8.
+ Raport: S_U, Spearman(U1, U2), R = |<exp i(phi_obs - phi_pred)>|; zestaw D; liczba "refused".
+KANALY: wodor (bez rozroznienia F w 787), p-Ps i o-Ps osobno.
+PRZEWIDYWANIE: c TAK, m "pamiec", s TAK.
+DECYZJA (z gory): "pamiec" -> 787 (H787m) nie badal tej pamieci; przy skali 8e5 fazy kolejnych fotonow sa zalezne (zgodnie z 1257),
+ przy skali fizycznej (Omega 8,3e6) znikoma -- dopisek do 787 w Model.md; postulat "brak pamieci" 787 obowiazuje tylko przy skali
+ fizycznej.  "brak" -> silnik miesza silniej niz mapa idealna (np. hazard zmienny w orbicie, c NIE) -- raport.  "posrednie" -> raport.

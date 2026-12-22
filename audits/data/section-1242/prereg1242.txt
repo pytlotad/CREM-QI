@@ -1,0 +1,17 @@
+PREREG 1242 2026-12-22 11:16:59 -- kappa toru wobec pelnej zachowawczej elektrodynamiki dwoch cial rzedu 1/c^4 (2PC; offline)
+POLECENIE AUTORA: "Zbadajmy to dokladniej: lagranzjan Darwina nie wyjasnia kappa toru, wychodzi przeciwny znak".  Drzewo bazowe 59718172.
+ZRODLO: A. Buonanno, Phys. Rev. D 62, 104022 (2000), arXiv:hep-th/0004042, Eq. (2.30): E(N, J) dwoch ladunkow w 2PC (hamiltonian
+  Damoura-Schafera, rzad Golubenkova-Smorodinskiego), N, J -- dzialania kanoniczne tego hamiltonianu.  Wzor sprawdzony w PDF (s. 7).
+  Wyszukiwanie: WebSearch + pomocnik web-fetch (ujawnione).
+USTALENIE Z KODU (przed preregiem): local1159 MODE 1 liczy pola Lienarda-Wiecherta (zachowawczo: Darwin w 1/c^2 + czlony 1/c^4), a
+  odczyt toru uzywa definicji Darwina: energia EFIX 1 (Darwin, znak Jacksona, dokladna kinetyka), dzialanie CANON 1 (kanoniczne Darwina).
+WIEDZA PRZED PREREGIEM: walidacja nu = 0 (2.30 = Sommerfeld do a^4) uruchomiona; kappa_2PC dla 1S policzone w glowie: ok. -2,09
+  (wspolczynniki a^4: 2PC -0,0195, cel -1,3906, cel a^2 -0,6563) -- ujawnione; 2S nie liczone.
+REGULY: V (walidacja nu 0).  H1242k (GLOWNA, 1S i 2S): |kappa_2PC / kappa_tor - 1| <= 0,10 -> "2PC" (alpha^6 toru = zachowawcza
+  dynamika LW we wlasnych dzialaniach); > 0,25 -> "poza 2PC"; pomiedzy -> posrednie.  Raport: kappa_2PC - kappa_D (czlony pola ponad
+  Darwina), tor - 2PC, skalowanie (C 137, 274, 1e4).
+PRZEWIDYWANIE: "poza 2PC" (z rachunku w glowie dla 1S; 90 %).
+DECYZJA (z gory): "poza 2PC" -> roznica tor - 2PC lezy w definicjach odczytu toru (energia Darwina i dzialanie kanoniczne Darwina na orbicie
+  dynamiki 2PC, wspolrzedne fizyczne z wobec q po transformacji kontaktowej 2.5-2.6); nastepny krok: policzyc te poprawki z lagranzjanu
+  z przyspieszeniami (2.2)-(2.4) na orbicie Keplera.  "2PC" -> kappa toru wyprowadzone.
+KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).

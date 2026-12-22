@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Wodór z prototypu w tabelach artykułu (audyt 1240)
+
+Dodaliśmy kolumnę prototypu także do tabeli wodoru. Tor wodoru zamknęliśmy wcześniej, więc wpisaliśmy tylko istniejące
+wyniki, każdy sprawdzony w pliku źródłowym. Najlepiej wypada struktura subtelna 2P: z pełnej dynamiki 0,044 MHz od
+pomiaru, a po dodaniu tych samych poprawek kwantowych poziomów 2P co w silniku 0,019 MHz (1,3 odchylenia standardowego).
+Kolumna pokazuje też uczciwie, czego prototyp nie robi: przesunięcia Lamba bez importu i nadsubtelnej stanu 2P.
+
 #### Ostatnia zaległa tabela po serii pozytonium (audyt 1239)
 
 W tabeli stanu prototypu dwa wiersze pozytonium opisywały jeszcze stan sprzed ostatnich audytów: strukturę trypletu

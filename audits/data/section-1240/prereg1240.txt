@@ -8,3 +8,12 @@ REGULY: R1 (GLOWNA): kazda liczba kolumny doslownie w pliku out/ swojego audytu 
   R2: kolumna w kazdym wierszu 4.2 (wartosc w 6: tau 2p, 2P3/2 - 2P1/2, Lamb, HFS 2P1/2, HFS 1s, HFS 2s; reszta "--").
   R3: kanaly F = 0 / F = 1 osobno tam, gdzie prototyp je liczy (linia 2P, Lamb); HFS = roznica F; tau F = 0 = F = 1.
 PRZEWIDYWANIE: R1-R3 TAK.  DECYZJA: TAK -> commit; NIE -> poprawki przed commitem (ujawnione).
+
+UZUPELNIENIE 1 (2026-12-22 11:00:08)
+CZASY: prereg 2d6de8de; art1240.py, doc1240.py po nim.
+ODSTEPSTWA: z tau 2p -9,6 -> -9,65 sigma (zaokraglenie jak w tab1232; poprawione w doc1240); w pierwszej wersji wpisu Model.md
+  "19 wierszy / 13 bez wartosci" -- jest 18 / 12, poprawione przed commitem.
+WYNIKI: R1 -- wszystkie liczby doslownie w out/ 1126, 1127, 1156, 1163, 1173, 1196; jedna arytmetyczna (10 969,0644 = tor - 0,0244).
+  R2 -- kolumna w 18 wierszach 4.2 (kazdy wiersz 5 kolumn), wartosc w 6.  R3 -- F = 0 / F = 1 w linii 2P i Lamb; HFS jako roznica F;
+  tau F = 0 = F = 1.
+WERDYKTY: R1 TAK, R2 TAK, R3 TAK.  DECYZJA: commit.

@@ -14,3 +14,12 @@ PRZEWIDYWANIE: L1 TAK (95 %; 120 ppb ~ 0,5 kHz), L2 zgodne (85 %).
 DECYZJA (z gory): L1 TAK -> nastepny krok: import #26 dla mionu (teoria HFS mionu z literatury, r_niez albo r silnika z jawna roznica),
   zmiana domyslna z wylacznikiem, regresja, walidacja autora; L1 NIE -> #26 mionu zamkniety jako nierozstrzygalny.  Kod bez zmian.
 KANALY: HFS = F = 1 - F = 0 (jeden przedzial); r niezalezne od kanalu.
+
+UZUPELNIENIE 1 (2026-12-22 16:58:53)
+CZASY: kol1252.py po commicie preregu (e2ffe0f6).  ODSTEPSTWA: brak.
+WYNIKI: r_niez = 206,768283733 +- 0,000025 (123 ppb); czulosc d ln nu_F / d ln r = -0,98556; niepewnosc nu_F 0,539 kHz.
+  r_niez - r_CODATA 2022 = +1,03e-6 (+5,0 ppb), z = 0,04; wobec silnika +4,99 ppb -> nu_F -0,022 kHz.
+WERDYKTY: L1 TAK (0,00054 MHz <= 0,09), L2 zgodne.  Przewidywanie trafione.
+DECYZJA (wg preregu): kolo rozplatane -- stosunek mas z linii Zeemana (bez teorii HFS) zgadza sie z silnikiem do 5 ppb, wiec import #26
+  dla mionu przy masie silnika jest testem do ok. 0,54 kHz (120 ppb), nie odtworzeniem pomiaru; reszta silnika 0,90 MHz jest 1700 x wieksza.
+  Nastepny krok: import #26 dla mionu (teoria HFS z literatury), zmiana domyslna z wylacznikiem, regresja, walidacja autora.

@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dla mionu masa nie zamyka koła (audyt 1252)
+
+Odłożyliśmy kiedyś teorię rozszczepienia nadsubtelnego mionu, bo stosunek mas mionu i elektronu w tablicach stałych
+jest wyznaczany właśnie z tego rozszczepienia; teoria odtworzyłaby wtedy pomiar z konstrukcji. Sprawdziliśmy drogę
+niezależną: z dwóch linii mionu w silnym polu magnetycznym (Liu i in. 1999) wynika stosunek mas bez żadnej teorii
+rozszczepienia. Zgadza się z wartością w silniku do 5 części na miliard, co przesuwa rozszczepienie o 0,02 kHz. Import
+teorii byłby więc prawdziwym testem z dokładnością około 0,5 kHz, a obecna różnica silnika wynosi 900 kHz.
+
 #### Przegląd po zamknięciu wątku: co jeszcze jest otwarte (audyt 1251)
 
 Zebraliśmy wszystkie otwarte sprawy silnika i prototypu. Silnik nie zmienił się od audytu 1161 i w zakresie modelu nie ma

@@ -1,0 +1,31 @@
+PREREG 1262 2026-12-22 22:41:56 -- reszta 1S toru 1116 (Darwin, 1261): torus czy odczyt energii (offline, Pair z cdarw817, bez nowych biegow)
+
+POLECENIE: autor "Zrobmy 1" po 1261 (kandydat: porownanie offline stanu zablokowanego 1S z torusem Pair).
+
+DANE: biegi 1261 (local1261 DFLD 1, dynamika Darwina z dokladna kinetyka; C 137, RCAN 1): D1k4, D1k8 (1S), D2k2, D2k4 (2S);
+  okno 1e5-2e5, srednie wazone sin^4 (av z ana1112).  Kolumny: EJs, cm (jak rdn), J (J_tot + Lcm dtheta/2pi), L - Lcm
+  (kinetyczny moment pedu, srednia czasowa cyklu), Jr (kanoniczne, RCAN 1), rmin, rmax.
+
+RACHUNEK (ana1262.py; Pair(1, 1, -1, 137, dar=1), mp.dps 30, PairK jak lab1243):
+  (a) torus etykiety: L_can = 1/2 (S), J_r,can = n - 1/2 (E z etorus); D_lab = E - Mc^2 + mu/(2 n^2).
+  (b) torus biegu: (E, L_can) z ukladu J_r,can + L_can = J_biegu, <L_kin>_czas = (L - Lcm)_biegu; D_tor = E - Mc^2 + mu/(2 J_biegu^2).
+  (c) D_biegu jak rdn (ana1245/1261).  Rozklad w kappa (q C^2, cel T jak ana1245):
+      r_tor = kappa(D_tor) - kappa(D_lab) (inny torus niz etykieta), r_odc = kappa(D_biegu) - kappa(D_tor) (inna energia na tym samym torusie).
+  Ekstrapolacja do KAPPA 0 liniowa jak 1245: 1S 2 x(k4) - x(k8); 2S 2 x(k2) - x(k4).
+
+REGULY (wg preregu):
+  V: kappa(D_lab) = Darwin kanoniczny (1S -0,744132, 2S -0,685797) z |roznica| <= 0,002.
+  H1262 (GLOWNA, 1S, KAPPA -> 0): "odczyt" jesli |r_odc - 0,385| <= 0,10 i |r_tor| <= 0,10;
+     "torus" jesli |r_tor - 0,385| <= 0,10 i |r_odc| <= 0,10; inaczej "mieszane".
+  Raport (nie werdykt): 2S ten sam rozklad; J_r biegu wobec J_r,can torusu (b); rmin, rmax biegu wobec punktow zwrotnych torusu (b)
+     (rmin z probek krokow: obciazenie w gore ~ r'' h^2 / 24 ~ 6e-6).
+
+WIEDZA WCZESNIEJSZA (ujawniona):
+  - 1243 V1: przy zegarze kinetycznym <L_kin> - 1/2 toru 1S zgodne z Pair do 0,2% (-3,330e-5 wobec -3,337e-5), a reszta
+    +0,39 juz byla -- wskazuje na "odczyt".  Przewidywanie: "odczyt".
+  - EJs (EFIX 1) w kodzie = energia Darwina klasy Pair w ukladzie srodka masy (sprawdzone wzorem przed preregiem);
+    czulosc: dE/dL przy stalym J ~ mu alpha^2/(2 n^3 L^2) = 5,3e-5 Ha, wiec reszta 3,6e-10 Ha odpowiada dL ~ 7e-6.
+  - Biegi i wyniki 1261 znane (reszta 1S +0,385, 2S +0,120).
+ZNACZENIE: "odczyt" -> szukac w definicji EJs / cm / sredniej czasowej (np. praca blokad w cyklu); "torus" -> blokady
+  trzymaja inny torus niz etykieta (blad zegara chi lub psi w 1S).
+Kanaly: biegi bez spinu -- p-Ps = o-Ps (F = 0 = F = 1) z konstrukcji.

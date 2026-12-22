@@ -9,3 +9,13 @@ PRZEWIDYWANIE: relatywistyczna (50 %), stala (35 %), inna (15 %).  Wyniku nie li
 DECYZJA (z gory): relatywistyczna -> czesc bez spinu toru zgodna z celem w rzedzie wiodacym, odchylka to klasyczny wyraz alpha^6 poza celem
   Sommerfelda; stala -> blad dynamiki / numeryki (krok, blokada) -- osobny krok; inna -> raport.
 KANALY: bieg bez spinu (p-Ps = o-Ps z konstrukcji).
+
+UZUPELNIENIE 1 (2026-12-22 09:46:51)
+CZASY: ana1233.py po commicie preregu (3ca10054); out/ana1233.txt.  ODSTEPSTWA: brak.
+WYNIKI: C 137: D -114 987,4495, cel -114 980,4613, D - T -6,9882 MHz, q 6,0777e-5.  C 274: D -28 743,0953, cel -28 742,6812, D - T -0,4141 MHz,
+  q 1,4407e-5.  r = 0,2370.
+WERDYKTY: H1233c: relatywistyczna (wzglednie 1/C^2; bezwzglednie D - T maleje 16,9 x, ~ 1/C^4).  Przewidywanie trafione (50 %).
+DECYZJA (wg preregu): czesc bez spinu 1S toru zgodna z celem Sommerfeld(mu) + BG w rzedzie wiodacym i w alpha^6 celu; odchylka -6,99 MHz to
+  klasyczny wyraz alpha^6 poza celem (jak skala a biegow przesuniecia, 1230), nie blad dynamiki.
+POST HOC (arytmetyka, nie regula): jesli odchylki A (-1,449) i D2 - D1 (+5,506) z 1231 sa tego samego rodzaju (2S nie sprawdzone przy C 274),
+  linie z 1231 przesunelyby sie: nu_J o +1,449 (-4,11 / -1,56 / -2,73 MHz), singlet +3,95, 1S - 2S o -5,506 (+11,78; z m alpha^6 1014 +4,66).

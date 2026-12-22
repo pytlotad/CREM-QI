@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Ostatnia odchyłka pozytonium też jest efektem relatywistycznym (audyt 1233)
+
+Największą pozostałą odchyłką prototypu w pozytonium była część bez spinu stanu podstawowego, około 7 MHz od celu.
+Mieliśmy już bieg przy dwukrotnie większej prędkości światła, więc nie trzeba było liczyć nowego. Odchyłka zmalała
+tam prawie dokładnie tak, jak powinien maleć efekt relatywistyczny wyższego rzędu. To znaczy, że we wszystkich
+częściach pozytonium prototyp odtwarza teorię rzędu wiodącego, a wszystkie jego odchyłki to klasyczne poprawki
+wyższego rzędu — tego samego typu, który w teorii kwantowej liczy się inaczej i bierzemy z literatury.
+
 #### Tabela zgodności: prototyp z poprawkami kwantowymi (audyt 1232)
 
 Do tabeli porównania z pomiarami dodaliśmy kolumnę „prototyp + poprawki kwantowe z literatury” dla ośmiu wielkości

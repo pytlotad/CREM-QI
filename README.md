@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Reszta w stanie 1S nie pochodzi z reakcji promienistej (audyt 1250)
+
+Prototyp zawiera parę sił: hamowanie promieniste i zwrot energii uśredniony po orbicie. W ciągu obiegu nie znoszą się one
+dokładnie, więc mogły wytwarzać resztę w stanie 1S. Wyłączyliśmy obie. Poprawka 1S zmieniła się o 0,002, czyli praktycznie
+wcale, a w 2S o 0,037. Źródłem reszty musi więc być coś innego: wyższe rzędy pól opóźnionych albo prowadzenie orbity.
+Na linie to nie wpływa; zamykamy wątek.
+
 #### Nadwyżka przesunięć fazowych nie zależy od definicji zegara (audyt 1249)
 
 Biegi, w których mierzymy przesunięcia poziomu od kontaktu, dają wynik o 1,93·10⁻⁴ większy niż rząd wiodący. Sprawdziliśmy,

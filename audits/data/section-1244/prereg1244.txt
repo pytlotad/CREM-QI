@@ -18,3 +18,19 @@ PRZEWIDYWANIE: V1 TAK (85 %); H1244 potwierdzona 2S (65 %), 1S (55 %).  Wartosci
 DECYZJA (z gory): potwierdzona w obu -> wyjasnienie 1243 dowiedzione przyczynowo; znak alpha^6 toru = definicja blokady chi; RCAN 1 jako
   wariant spojny z celem (oba J kanoniczne), linie bez zmian (alpha^6 i tak import).  Inaczej -> raport.
 KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).
+
+UZUPELNIENIE 1 (2026-12-22 13:20:06)
+CZASY: biegi 12:54-13:20 po commicie preregu (f43614ab); ana1244.py -> out/ana1244.txt.  ODSTEPSTWA: brak.
+WYNIKI: V1 TAK (oba: END bez STOP, J - n -1,8e-7 / +5,3e-7, kolumna J_r - (n - 1/2) +3,5e-7 / +3,9e-6).
+  kappa (chi mech. -> chi kan., k4, C 137): 1S +1,1407 -> -0,3831 (D - T -6,988 -> +2,347 MHz); 2S +1,9109 -> +0,0993 (-1,847 -> -0,096 MHz).
+  Delta kappa: 1S -1,5238 (przew. -1,5241), 2S -1,8116 (przew. -1,8117).
+  Reszta wobec Darwina (kan.: -0,744 / -0,686; mech.: +0,780 / +1,126): 1S +0,3610 / +0,3607, 2S +0,7851 / +0,7850 -- ta sama przy obu zegarach.
+  V2 (raport): x 1S -6,363e-6 (przew. -6,66e-6, 0,955); 2S -1,713e-5 (przew. -1,67e-6, 10,3) -- w 2S odniesienie mech. tez odbiega od
+  emulacji (-5,709e-5 wobec -4,163e-5) o te sama stala -1,55e-5 (przesuniecie L od KAPPA k4), wiec roznica x zgodna.
+WERDYKTY: V1 TAK.  H1244: 1S przyczyna potwierdzona (odchylka 2e-4), 2S przyczyna potwierdzona (1e-4).  Przewidywanie trafione.
+DECYZJA (wg preregu): wyjasnienie 1243 dowiedzione przyczynowo -- znak alpha^6 toru to definicja blokady chi (dzialanie mechaniczne);
+  RCAN 1 wariant spojny z celem; linie bez zmian (alpha^6 import).
+POST HOC (nie regula): reszta wzgledem Darwina nie zalezy od zegara (+0,361 1S, +0,785 2S przy k4).  2S: to efekt prowadzenia KAPPA
+  (kappa toru k4 1,911, ekstrapolacja k -> 0 1,156; reszta k -> 0 +0,03).  1S: nie -- reszta k4 +0,361, po ekstrapolacji k -> 0 +0,387
+  (1243), wiec przypuszczenie 1243 (reszta 1S w ekstrapolacji KAPPA) odpada; reszta 1S +0,36-0,39 jest niezalezna od zegara i od KAPPA
+  (liniowo), niewyjasniona.  (Pierwsza wersja tego akapitu twierdzila odwrotnie -- poprawione przed commitem.)

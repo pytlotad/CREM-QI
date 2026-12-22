@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Sprawdziliśmy przyczynę wprost: zmiana jednej definicji przesuwa poprawkę dokładnie o przewidywaną wartość (audyt 1244)
+
+Jeśli znak poprawki prototypu bierze się z tego, że prototyp liczy działanie radialne pędem mechanicznym, to zmiana
+tej jednej definicji na pęd kanoniczny powinna przesunąć poprawkę o wartość, którą umiemy z góry policzyć z teorii
+Darwina. Dodaliśmy do programu przełącznik, który to robi, i puściliśmy dwa biegi. Przesunięcie wyszło −1,5238 dla
+stanu 1S (przewidywaliśmy −1,5241) i −1,8116 dla 2S (przewidywaliśmy −1,8117). Przyczyna jest więc dowiedziona.
+Została mała reszta w stanie 1S, która nie zależy ani od tej definicji, ani od siły prowadzenia; jej jeszcze nie rozumiemy.
+
 #### Znak poprawki prototypu wyjaśniony: to etykieta orbity (audyt 1243)
 
 Rozwiązaliśmy zagadkę przeciwnego znaku. Prototyp utrzymuje orbitę na dwóch warunkach: całkowite działanie liczy

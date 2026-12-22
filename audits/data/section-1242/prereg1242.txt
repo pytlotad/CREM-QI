@@ -15,3 +15,14 @@ DECYZJA (z gory): "poza 2PC" -> roznica tor - 2PC lezy w definicjach odczytu tor
   dynamiki 2PC, wspolrzedne fizyczne z wobec q po transformacji kontaktowej 2.5-2.6); nastepny krok: policzyc te poprawki z lagranzjanu
   z przyspieszeniami (2.2)-(2.4) na orbicie Keplera.  "2PC" -> kappa toru wyprowadzone.
 KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).
+
+UZUPELNIENIE 1 (2026-12-22 11:17:37)
+CZASY: kap1242.py po commicie preregu (be7e7516); out/kap1242.txt.  ODSTEPSTWA: brak.
+WYNIKI: V TAK (3,35157 / 3,35156).  kappa_2PC: 1S -2,0893, 2S -1,7730 (stale w C 137 / 274 / 1e4 do 1e-4).  Darwin (1241): -0,7441 / -0,6858.
+  Tor: +1,167 / +1,156.  Czlony pola 1/c^4 ponad Darwina: -1,345 / -1,087.  Tor - 2PC: +3,256 / +2,929.
+WERDYKTY: V TAK; H1242k: 1S poza 2PC, 2S poza 2PC (przewidywanie z rachunku w glowie trafione).
+DECYZJA (wg preregu): roznica tor - 2PC (+3,3 / +2,9 alpha^2 wzglednie) lezy w definicjach odczytu toru -- energia Darwina i dzialanie
+  kanoniczne Darwina mierzone na orbicie dynamiki LW (2PC), wspolrzedne fizyczne z; nastepny krok: poprawki definicji z lagranzjanu
+  z przyspieszeniami (Buonanno 2.2-2.6) na orbicie Keplera.
+UWAGA (po fakcie, nie regula): zachowawcza fizyka 2PC przesuwa poziom w te sama strone co Darwin (oba ponad celem Sommerfelda + BG),
+  a tor ponizej -- znak toru pochodzi wiec z odczytu, nie z fizyki orbity, jesli poprawki definicji go potwierdza.

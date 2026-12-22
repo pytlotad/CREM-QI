@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pełna klasyczna elektrodynamika też nie daje znaku prototypu (audyt 1242)
+
+Sprawdziliśmy tę samą liczbę z pełną zachowawczą teorią dwóch ładunków rzędu 1/c⁴ — energię jako funkcję
+działań z literatury (Buonanno 2000). Wychodzi około −2,1 dla stanu 1S i −1,8 dla 2S: ten sam znak co Darwin, a nie
++1,2 jak w prototypie. Zachowawcza fizyka orbity nie wyjaśnia więc prototypu. Podejrzewamy odczyt: prototyp mierzy
+energię i działanie wzorami poprawnymi do 1/c², a jego orbita podlega pełnym polom, w których obie te wielkości mają
+dodatkowe człony 1/c⁴. To da się policzyć i jest następnym krokiem.
+
 #### Skąd klasyczna poprawka wyższego rzędu? Nie z lagranżjanu Darwina (audyt 1241)
 
 Chcieliśmy wyprowadzić liczbę, która opisuje klasyczną poprawkę wyższego rzędu prototypu w pozytonium (około 1,1).

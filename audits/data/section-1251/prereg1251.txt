@@ -13,3 +13,14 @@ REGULY: R1: kazda pozycja przegladu ma audyt zrodlowy istniejacy w liscie Model.
 PRZEWIDYWANIE: R1, R2 TAK; kryterium: brak pozycji w zakresie modelu z reszta obserwabli > 1 sigma (60 %).
 DECYZJA (z gory): wg kryterium; przeglad do out/przeglad1251.md; lista "Otwarte" sekcji 10 odswiezona.
 KANALY: przeglad -- pozycje z kanalem (H F = 0 / F = 1, p-Ps / o-Ps) tam, gdzie dotyczy.
+
+UZUPELNIENIE 1 (2026-12-22 16:54:42)
+CZASY: przeglad po commicie preregu (7bbe137a); out/przeglad1251.md, chk1251.py -> out/chk1251.txt.  ODSTEPSTWA: jedna komorka przegladu
+  poprawiona przed commitem (pierwsza wersja wymieniala czlon PCOR jako kandydata, choc prereg 1244 uznal go za pomijalny -- usuniete).
+WYNIKI: (A) silnik: ostatnia zmiana kodu 1161 (walidacja 72/72); w zakresie modelu brak otwartych od 1015; odlozone importy: QED m alpha^7
+  Ps, #26 dla mionu (kolo z m_mu/m_e).  Reszty > 1 sigma: Ps HFS 1S +5,17, nu0 -4,28, 1S-2S +1,43, nu2 -1,12 (QED / napiecia teoria-pomiar);
+  wodor jak QM.  (B) prototyp: 9 pozycji (watek kappa zamkniety; reszta 1S alpha^6 otwarta bez wplywu na linie; 2P1/2 H +0,020 MHz zamkniety
+  bramka; rozrzut bez spinu; regula spinu ruchomego zrodla; HFS 2P1/2 zly znak; tau 2p warunkowe; zanik wykladniczy; U0).
+  (C) kryterium: w zakresie modelu brak pozycji.  (D) sprostowanie 1250 dopisane.
+WERDYKTY: R1 TAK (32 audyty), R2 TAK (kryterium: brak).  Przewidywanie trafione (60 %).
+DECYZJA (wg preregu): nastepny krok -- decyzja autora o imporcie m alpha^7 Ps albo zamkniecie fazy; lista sekcji 10 odswiezona.

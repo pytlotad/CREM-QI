@@ -12729,11 +12729,20 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Przegląd po zamknięciu wątku: co jeszcze jest otwarte (audyt 1251)
+
+Zebraliśmy wszystkie otwarte sprawy silnika i prototypu. Silnik nie zmienił się od audytu 1161 i w zakresie modelu nie ma
+w nim otwartych pozycji. Największe różnice wobec pomiarów pozytonium (nadsubtelna 1S, przejście 2³S₁–2³P₀) wynikają
+z poprawek QED wyższego rzędu, których jeszcze nie dodaliśmy, albo ze znanych napięć między teorią a pomiarem. W prototypie
+otwartych jest kilka spraw, ale żadna nie zmienia linii. Poprawiliśmy też jeden błędny wniosek z poprzedniego audytu: pola
+opóźnione nie mają niezachowawczej części rzędu 1/c⁴. Następny krok to decyzja, czy dodać do silnika kolejny rząd QED dla
+pozytonium, czy zamknąć tę fazę pracy.
+
 #### Reszta w stanie 1S nie pochodzi z reakcji promienistej (audyt 1250)
 
 Prototyp zawiera parę sił: hamowanie promieniste i zwrot energii uśredniony po orbicie. W ciągu obiegu nie znoszą się one
 dokładnie, więc mogły wytwarzać resztę w stanie 1S. Wyłączyliśmy obie. Poprawka 1S zmieniła się o 0,002, czyli praktycznie
-wcale, a w 2S o 0,037. Źródłem reszty musi więc być coś innego, najpewniej niezachowawcza część pól opóźnionych rzędu 1/c⁴ albo sama definicja odczytu; jeszcze tego nie wiemy.
+wcale, a w 2S o 0,037. Źródłem reszty musi więc być coś innego, najpewniej sama definicja odczytu (poprawka z audytu 1251: pola opóźnione nie mają niezachowawczej części rzędu 1/c⁴); jeszcze tego nie wiemy.
 Na linie to nie wpływa; zamykamy wątek.
 
 #### Nadwyżka przesunięć fazowych nie zależy od definicji zegara (audyt 1249)

@@ -1,0 +1,14 @@
+PREREG 1237 2026-12-22 10:51:51 -- Artykul.md: kolumna "prototyp: tor 1116 + QED" w tabeli 4.1 (Ps) i aktualizacja wierszy Ps tabeli 5.3 (bez biegow)
+POLECENIE AUTORA: "Zrobmy 2" (kandydat 2 po 1236).  Drzewo bazowe c1bcfc8c.
+SPRAWDZENIE PRZED PREREGIEM (ujawnione): 4.1 ma tylko wartosci silnika (brak kolumny prototypu); 1232 dodalo kolumne tylko w
+  tab1232 / Model.md.  Tabela 5.3 ma trzy nieaktualne wiersze Ps: nu_J (model wektorowy, nu0 -16,1 %), 1S-2S o-Ps (+580 MHz, 1207),
+  Darwin / nadsubtelna / anihilacja (1S Ps 204 678,17 bez petli) -- sprzed 1222-1236.  Bibliografia ma dla HFS tylko [I14]; dodam [R84]
+  (Ritter i in., PRA 30, 1331 (1984)), uzywane w tab1223 / 1232.  Niepewnosc [I14]: 1,6 (stat) i 1,3 (sys) MHz z publikacji, w kwadraturze.
+ZRODLA: section-1231/out/ana1231.txt (poziom LO + importy), section-1236/prereg1236.txt (bez odchylek alpha^6 toru po KAPPA -> 0).
+  art1237.py liczy komorki i sprawdza zrodla (test wydruku przed preregiem -- ujawnione).
+REGULY: R1 (GLOWNA): kazda nowa liczba z art1237 (zrodla doslownie) -> TAK / NIE.  R2: kolumna w kazdym wierszu 4.1 (wartosc toru
+  w 7 wierszach: tau p, tau o, HFS, 1S-2S, przedzialy 2^3P, nu_J, singlet; reszta "--").  R3: trzy wiersze 5.3 zaktualizowane, zdanie
+  "Tabela pokazuje stan po audytach" uzupelnione.
+PRZEWIDYWANIE: R1-R3 TAK.
+DECYZJA (z gory): TAK -> commit; NIE -> poprawki przed commitem (ujawnione).
+KANALY: kanal w kazdym wierszu tabeli 4.1 (jak w tabeli: p-Ps, o-Ps, HFS oba).

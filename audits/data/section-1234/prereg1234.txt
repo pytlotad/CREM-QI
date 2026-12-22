@@ -12,3 +12,14 @@ PRZEWIDYWANIE: R1 TAK, R2 TAK z jednym niesprawdzonym (czesc bez spinu 2S), R3 T
 DECYZJA (z gory): R1 TAK -> tabela sum1234.md do Model.md jako bilans serii (akapit audytu 1234), seria Ps zamknieta formalnie;
   R1 NIE -> poprawic liczby wg plikow zrodlowych (ujawnic) i dopiero wtedy wpis.
 KANALY: w tabeli per wiersz.
+
+UZUPELNIENIE 1 (2026-12-22 09:51:14)
+CZASY: sum1234.py po commicie preregu (f10d27a4); out/sum1234.md.
+ODSTEPSTWA: po pierwszym uruchomieniu poprawilem zapis niepewnosci trzech pomiarow w etykietach tabeli (HFS 203 389,1(74) ->
+  203 389,10(74) MHz; tau p-Ps 125,142349(27) -> 125,142(27) ps; tau o-Ps 142,037384(26) -> 142,037(26) ns) -- tylko tekst
+  etykiet, wartosci i sprawdzenia R1 bez zmian; drugie uruchomienie identyczne w werdyktach.
+WYNIKI: R1 44 sprawdzenia, brak 0.  R2 11 skladnikow z klasa: dynamika = LO (B, C, anihilacja, a, t), + import (tempa),
+  wejscie mierzone (g_e), import (alpha^5, jedna petla), odchylka klasyczna alpha^6 sprawdzona przy C 274 (czesc bez spinu 1S,
+  skala a), niesprawdzona 1 (czesc bez spinu 2S / 2P).  R3 kanal w 19 wierszach.
+WERDYKTY: R1 TAK, R2 TAK (1 niesprawdzony), R3 TAK.  Przewidywanie trafione.
+DECYZJA (wg preregu): tabela do Model.md jako bilans serii; seria Ps toru 1116 (1204-1233) zamknieta formalnie.

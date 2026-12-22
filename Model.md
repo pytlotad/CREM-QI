@@ -10,7 +10,7 @@ jest w nim klasyczne, co jest importem kwantowym i jak wypada wobec pomiarów.
 Szczegóły pomiarów, historia zmian i wycofane twierdzenia są w `README.md` i w
 pliku audytu `audits/2026-09-10-para-ortho-after-dipole-fix.txt` (z danymi w
 `audits/data/section-NNN/`); tutaj są tylko odsyłacze do nich. Stan opisu:
-audyt 1233 (2026-12-22). Każda zmiana modelu trafia tutaj w tym samym
+audyt 1234 (2026-12-22). Każda zmiana modelu trafia tutaj w tym samym
 commicie co audyt.
 
 ## 1. Czym jest model
@@ -715,7 +715,7 @@ Błędy usunięte po drodze (15): odczyt energii elips (892–894), opóźnienie
 
 Razem 9 liczb (od 1179, gdy 2/3 kontaktu okazało się klasyczne; w 1019 — 10; poprawione w 1181) (albo 11 przy wpisie 1133 zamiast 1116: W 0,4, U₀ 2,5·10⁻⁵ Ha, a wpis 1116 od 1158 nie ma liczb — wpisy wykluczają się na tej samej orbicie), 4 reguły (od 1213 z regułą singletu 1211; wcześniej 3), 1 funkcja, 1 postać (P: warunkowo dla 2P na orbitach L = k od 1116 albo warunkowo dla 1S, 2S, 2P na orbitach Langera z zegarem χ bez spinu od 1133); warunkowe (nie import): zarodek J_r ≥ ½, konstrukcja kopii (τ 2p), okno U₀ toru 1116 [10⁻⁸; 10⁻⁶] Ha (1158, 1163; poprawione w 1173); od 1156 w L7 W = ħ/(2μαc) = a₀/(2μ) dla pola prowadzącego i kopii (wyprowadzone warunkowo, ślepy bieg; od 1159 liczone w programie z mas pary: WAUTO 1, W = (M₁ + M₂)/(2M₁M₂) j.a., ładunki jednostkowe), od 1157 także w torze 1116 (ślepy bieg 2P przy W 0,5: linia zmienia się o ≤ 0,012 MHz; W przestaje być liczbą wpisu); wpis 1133 bez zmian. Kanały: wodór F = 0 / F = 1 i p-Ps / o-Ps różnią się tylko w kontakcie, SPS, ⟨1/r³⟩ (stany P), anihilacji i kącie (tylko o-Ps); reguła singletu dotyczy tylko p-Ps. Prototyp nie dodaje do silnika importu; każdy jego import poza SPS, celem 2πn i postacią P ma numerowany odpowiednik o tej samej treści.
 
-**Bilans zasady I po audytach 743–1233 (stan 2026-12-22).**
+**Bilans zasady I po audytach 743–1234 (stan 2026-12-22).**
 
 | element | status | audyty |
 |---|---|---|
@@ -1064,6 +1064,7 @@ Razem 9 liczb (od 1179, gdy 2/3 kontaktu okazało się klasyczne; w 1019 — 10;
 | **Linie Ps 1224–1228 przeliczone na poziomie LO** (1231; ana1231.py, bez biegów) | **wg preregu TAK** (rozstrzygnięte w głowie przed preregiem, ujawnione): H1231l (po usunięciu skali a i krzywizny B, C o-Ps, C p-Ps = LO z g_e do 10⁻⁵, przy n 1 do 3·10⁻⁷), H1231p (z α⁵, bez mα⁶: ν0 18 495,463 −5,56 MHz, ν1 13 009,409 −3,01, ν2 8 623,760 −4,18, singlet 11 182,499 +2,50, 1S–2S 1 233 607 233,685 +17,29, HFS 1S 203 381,120 −7,98, τ p-Ps 125,1615 ps z +0,72, τ o-Ps 142,0458 ns z +0,32; z blokiem mα⁶ 1014: −3,27 / −1,34 / −2,56 / +4,14 / +10,17) | wszystkie przesunięcia fazowe toru (Darwin, kontakt, anihilacja) = LO do 10⁻⁵; jedyne odchyłki dynamiki to części bez spinu wobec celów Sommerfelda (A −1,45, D₂ − D₁ +5,51 MHz) |
 | **Tabela zgodności z kolumną „tor 1116 + importy QED”** (1232; tab1232.py = tab1223 + kolumna z ana1231; bez biegów) | **wg preregu TAK** (H1232z, T3, H1232p, H1232q, H1232t): \|z\| tor+QED (silnik): τ o-Ps 0,325 (0,322), 2³S₁ − 2¹P₁ 0,39 (0,865), τ p-Ps 0,72 (0,70), ν1 1,79 (0,09), ν2 4,4 (1,12), 1S–2S 5,4 (1,43), ν0 9,1 (4,28), HFS 1S 10,8 (5,17); czysty tor jak 1223 | tor 1116 z importami QED: czasy życia na poziomie silnika, singlet bliżej pomiaru niż silnik, pozostałe 1,8–10,8σ; seria Ps 1212–1232 zamknięta zestawieniem |
 | **Odchyłka części bez spinu 1S toru 1116 od celu Sommerfelda przy C = 274** (1233; ana1233.py, bez nowych biegów: Z274 z 1230 = S1_ZP_k4 przy C 274) | **wg preregu**: H1233c **relatywistyczna**: C 137 D − T −6,988 MHz (q 6,08·10⁻⁵), C 274 −0,414 MHz (q 1,44·10⁻⁵); r = q(274)/q(137) = 0,237 | część bez spinu toru = cel Sommerfeld(μ) + BG w LO i w α⁶ celu; odchyłka −6,99 MHz to klasyczny wyraz α⁶ poza celem (jak skala a, 1230), nie błąd dynamiki; post hoc: jeśli A i D₂ − D₁ (2S niesprawdzone) tego samego rodzaju, 1S–2S +11,8 MHz (z mα⁶ +4,7), ν_J −4,1 / −1,6 / −2,7 MHz |
+| **Bilans serii Ps toru 1116 (1204–1233)** (1234; sum1234.py → out/sum1234.md; bez biegów) | **wg preregu** R1 TAK (44 liczby dosłownie w plikach źródłowych), R2 TAK (11 składników z klasą, 1 niesprawdzony przy C 274: część bez spinu 2S / 2P), R3 TAK (kanał w każdym wierszu) | tor odtwarza LO we wszystkich częściach dynamicznych Ps (Darwin, kontakt, anihilacja, spin–orbita, tensor, tempa) do 10⁻⁵–10⁻³; odchyłki to klasyczny α⁶ (1230, 1233); m α⁵, jedna pętla, g_e i czynniki QED temp to importy; seria Ps zamknięta formalnie |
 | test przestrzału przy lądowaniu na n = 1 (886, local886 = 885 + ograniczony debet konta pola EDEB; S3, C = 137) | **wg preregu**: H886c TAK, H886v TAK (prędkość lądowania ~ κ), **H886o NIE** (główna O, 2/4: przesunięcie nie jest czystym przestrzałem), H886q NIE (ani równowagą), **H886d TAK** (główna D, 4/4: debet 10⁻³ usuwa przesunięcie), H886p TAK (debet 10⁻⁴ podnosi blokadę dokładnie o EDEB/μ), H886k TAK | przesunięcie to energia, której puste pole nie mogło oddać; ograniczony debet przywraca blokadę J = 1 i linię z poziomów jak w 882 (wodór −4,2·10⁻⁵), ale foton przewyższa \|ΔE\| o dług (1,1·10⁻³) |
 | spłata długu pola (887, local887 = 886 + zwrot 2Γ·E_f ze znakiem: GRET 3 do promieniowania, GRET 4 do cząstki; S3, C = 137) | **wg preregu**: H887c TAK, **H887m NIE** (główna M, 2/4: blokada w J = 1 4/4, ale foton wodoru o 1,6·10⁻⁵ za mały), H887a NIE (2/4), **H887t TAK** (czas powrotu blokady = μ\|d_B\|/(2Γ·EDEB), wodór do 0,2 %), H887z TAK, H887k NIE (tolerancja przy EDEB 0) | spłata z promieniowania przywraca poziom n = 1 przy dowolnie małym debecie i zamyka foton Ps do 5·10⁻⁶; w wodorze zostaje stały obieg energii, bo prawo oporu 882 nie gaśnie na blokadzie leżącej 1,3·10⁻⁵ Ha nad −μ/2 |
 | opór liczony od energii blokady n = 1 (888, local888 = 887 + energia odniesienia prawa oporu E1L + sumy od TDRAG; S3, C = 137) | **wg preregu**: H888c TAK, H888w NIE (błąd znaku w preregu; tożsamość konta z poprawnym znakiem do 7·10⁻⁹), H888r TAK, **H888m TAK** (główna M, 4/4: blokada w J = 1 do 2,6·10⁻⁶, foton = \|ΔE\| do 7·10⁻⁷), H888s NIE (resztkowy opór na blokadzie), H888t TAK, H888z TAK | pierwsze przejście 2 → 1, w którym poziom n = 1, foton i konto pola zgadzają się jednocześnie we wszystkich kanałach; linia wodoru −4,3·10⁻⁵ (−442 µeV) z poziomów i z fotonu, F = 1 − F = 0 −516 MHz |
@@ -1474,6 +1475,33 @@ nieustalone po 200 obiegach. Warunek Langera nie jest wyprowadzony. Audyt
 423 (600 obiegów): \(L\) i \(L_z\) się nie ustalają; stan bliski EBK
 (\(L\approx2{,}53\hbar\), \(L_z\approx0\)) jest metastabilny (250–300 obiegów w dwóch
 przebiegach z różnych orientacji), potem przechodzi do \(L\approx2{,}65\),
+**Audyt 1234 — bilans serii Ps toru 1116 (1204–1233; bez biegów).** Polecenie autora: „Zgodnie z rekomendacją” po 1233. Rekomendowany kandydat (wodór n = 2 metodą Ps) okazał się powtórzeniem zamkniętego toru 1116 (1173: rozkład linii 2P per F; reszta 2P₁/₂ bez ścigania; test C = 274 w szumie okien), co ujawniłem; autor wybrał podsumowanie serii Ps. sum1234.py składa tabelę i sprawdza, czy każda liczba występuje dosłownie w pliku wynikowym swojego audytu: R1 TAK (44 sprawdzenia), R2 TAK (każdy składnik ma klasę; jeden niesprawdzony przy C = 274 — część bez spinu 2S / 2P), R3 TAK. Odstępstwo: po pierwszym uruchomieniu poprawiony zapis niepewności trzech pomiarów w etykietach (tylko tekst). Wniosek: tor 1116 odtwarza rząd wiodący we wszystkich dynamicznych częściach pozytonium; jego odchyłki od LO są klasycznymi wyrazami α⁶ (skala a, 1230; część bez spinu 1S, 1233); blok mα⁵, jedna pętla, g_e i czynniki QED temp anihilacji to importy. Linie z importami stoją 0,3–10,8σ od pomiaru (silnik 0,1–5,2σ); najdalej HFS 1S (−7,98 MHz) i ν₀ (−5,56 MHz).
+
+| składnik | co liczy tor | dokładność / odchyłka | klasa | importy | kanał |
+|---|---|---|---|---|---|
+| część bez spinu 1S (Sommerfeld(μ) + BG) | orbita Langera (1, ½), relatywistyka dwóch ciał | D − T −6,988 MHz (6,08·10⁻⁵); przy C 274 r = 0,237 | odchyłka = klasyczny α⁶ (1233) | — | bez spinu |
+| część bez spinu 2S, 2P (A, D₂ − D₁) | orbity (2, ½), (2, 3/2) | A −1,449, D₂ − D₁ +5,506 MHz | odchyłka; przy C 274 niesprawdzona | — | bez spinu |
+| Darwin B (skok fazy π/C²) | skok fazy przy kontakcie | B = LO do 1,2·10⁻⁷ (n 1), 1,8·10⁻⁶ (n 2) | dynamika = LO | — | oba |
+| kontakt Fermiego C | skok fazy (2/3)G₁G₂μ²/(M₁M₂C²)·SS | C = LO z g_e do 3·10⁻⁷ (n 1), 7·10⁻⁶ (n 2) | dynamika = LO | ⟨S₁·S₂⟩, g_e (wejście mierzone) | o-Ps i p-Ps osobno |
+| anihilacja wirtualna | skok fazy 2μ²/(M₁M₂C²)·PT | w C (o-Ps), jak kontakt | dynamika = LO | #16 (czynnik 2, kanał) | o-Ps |
+| skala a biegów przesunięcia | nadwyżka S − S_LO = a·S_LO + b·S_LO² | a 1,93·10⁻⁴ (n 1), 1,76·10⁻⁴ (n 2); a(274)/a(137) = 0,2507 | odchyłka = klasyczny α⁶ (1230) | — | oba |
+| spin–orbita a (2³P) | precesja w torze (orbita (2, 3/2)) | a/a_P = 0,99998 | dynamika = LO z długościami QM | #18 (długości √2·√2, reguła Q) | o-Ps |
+| tensor t (2³P) | −T₀ z biegu | t/t_P = 1,00095 | dynamika = LO | #18 (czynniki kątowe) | o-Ps |
+| moment anomalny w kontakcie | G₁ = g_e w biegach | +8,470 MHz (n 2, o-Ps) — bez podwójnego liczenia z pętlą | wejście mierzone | g_e | o-Ps i p-Ps osobno |
+| blok mα⁵, jedna pętla | — (nie z toru) | — | import | #24, #11 | osobno wg kanału |
+| tempa anihilacji | tempo kontaktu z dynamiki | ρ = 0,999999 (=LO) | dynamika = LO + import | #11, #12 (ε_OP) | p-Ps i o-Ps osobno |
+
+| linia / czas | kanał | tor 1116 + QED | jednostki | pomiar | Δ (MHz), z | silnik z |
+|---|---|---|---|---|---|---|
+| ν₀ 2³S₁–2³P₀ | o-Ps | 18 495,463 MHz | 16,2090 mm; 76,4911 µeV | 18 501,02(61) Gurung 2020 | −5,557 (z −9,11) | −4,28 |
+| ν₁ 2³S₁–2³P₁ | o-Ps | 13 009,409 MHz | 23,0443 mm; 53,8026 µeV | 13 012,42(1,68) Hagena 1993 | −3,011 (z −1,79) | +0,09 |
+| ν₂ 2³S₁–2³P₂ | o-Ps | 8 623,760 MHz | 34,7635 mm; 35,6650 µeV | 8 627,94(95) Sheldon 2023 | −4,180 (z −4,40) | −1,12 |
+| 2³S₁–2¹P₁ | o-Ps → p-Ps | 11 182,499 MHz | 26,8091 mm; 46,2471 µeV | 11 180(6,4) Ley 1994 | +2,499 (z +0,39) | +0,86 |
+| 1S–2S | o-Ps | 1 233 607 233,685 MHz | 243,020996 nm; 5,10178959 eV | 1 233 607 216,4(3,2) Fee 1993 | +17,285 (z +5,40) | +1,43 |
+| HFS 1S | o-Ps − p-Ps | 203 381,120 MHz | 1,4740 mm; 841,1167 µeV | 203 389,10(74) Ritter 1984 | −7,980 (z −10,8) | +5,17 |
+| τ p-Ps | p-Ps | 125,161509 ps | — | 125,142(27) Al-Ramadhan 1994 | +0,019160 ps (z +0,72) | +0,70 |
+| τ o-Ps | o-Ps | 142,045781 ns | — | 142,037(26) Vallery 2003 | +0,008397 ns (z +0,32) | +0,32 |
+
 **Audyt 1233 — odchyłka części bez spinu 1S toru 1116 od celu przy C = 274 (bez nowych biegów).** Polecenie autora: „Zróbmy 1” po 1232. Bieg Z274 z 1230 to dokładnie bieg odniesienia 1S (S1_ZP_k4 z 1207) przy C = 274, więc zaplanowane biegi okazały się zbędne (ujawnione). Odczyt i cel Sommerfeld(μ) + BG jak w ana1207, cel przy C 274 z α = 1/274. C 137: D −114 987,450 MHz, cel −114 980,461, D − T −6,988 MHz (q = 6,08·10⁻⁵); C 274: D −28 743,095, cel −28 742,681, D − T −0,414 MHz (q = 1,44·10⁻⁵); r = q(274)/q(137) = 0,237 (H1233c: relatywistyczna — względnie 1/C², bezwzględnie ~1/C⁴). Wniosek: część bez spinu toru zgadza się z celem w rzędzie wiodącym i w części α⁶ zawartej w celu; odchyłka −6,99 MHz to klasyczny wyraz α⁶ spoza celu (tego samego rodzaju co skala a biegów przesunięcia, 1230), nie błąd dynamiki. Post hoc (arytmetyka): jeśli odchyłki A (−1,449) i D₂ − D₁ (+5,506) z 1231 są tego samego rodzaju (2S przy C 274 niesprawdzone), linie przesunęłyby się do ν_J −4,11 / −1,56 / −2,73 MHz, singletu +3,95, 1S–2S +11,78 MHz (z mα⁶ +4,66). Kanał: bieg bez spinu (p-Ps = o-Ps z konstrukcji).
 
 **Audyt 1232 — tabela zgodności z kolumną „tor 1116 + importy QED” (bez biegów).** Polecenie autora: „Zgodnie z rekomendacją” po 1231. tab1232.py = tab1223 z dodatkową kolumną dla ośmiu wierszy Ps z ana1231 (przesunięcia fazowe bez skali a i krzywizny, cele bez α⁶, + α⁵ / jedna pętla − a_e). |z| tor+QED wobec silnika: τ o-Ps 0,325 (0,322), 2³S₁ − 2¹P₁ 0,39 (0,865 — jedyny wiersz bliżej pomiaru niż silnik, H1232q TAK), τ p-Ps 0,72 (0,70), ν1 1,79 (0,09), ν2 4,4 (1,12), 1S–2S o-Ps 5,4 (1,43), ν0 9,1 (4,28), HFS 1S 10,8 (5,17). Kolumna czystego toru bez zmian (15 z 22 wierszy, nigdzie bliżej niż silnik, H1232p TAK). Wartości znane z 1231 przed preregiem (ujawnione). Seria Ps 1212–1232 zamknięta jednym zestawieniem: tor z importami QED trzyma czasy życia na poziomie silnika, a w liniach ustępuje mu o 1–6σ — tyle, ile brakuje mα⁶ i ile wnoszą odchyłki części bez spinu (A, D).
@@ -3666,6 +3694,7 @@ parę daje rozrzut temp.
   środkowym (`CREM_HIDDEN_J_ENDPOINT=1` przywraca). Dryf ÷29–46; o-Ps ze startu 2p 142,046 ns = start 1s (średnio — w rozbiciu na \(J'\) różnice \(\pm4\cdot10^{-5}\), 636); linie 2p → 1s po kaskadzie
   ostre (rozrzut \(3\cdot10^{-9}\) eV, z obrotem = bez do 0,7 MHz). Zostaje fizyczne odchylenie \(|L|\) od \((l+\tfrac12)\hbar\) o
   \(|\Delta\mathbf J_{\rm hid}|\sim2\cdot10^{-6}\hbar\) (człon modelu, 456/562).
+- **Audyt 1234 (bilans serii Ps toru 1116):** R1–R3 TAK; tor = LO we wszystkich częściach dynamicznych, odchyłki klasyczne α⁶, reszta importem; seria zamknięta formalnie.
 - **Audyt 1233 (część bez spinu 1S przy C = 274):** r = 0,237 — odchyłka D − T to klasyczny wyraz α⁶, nie błąd dynamiki; tor = LO we wszystkich częściach Ps.
 - **Audyt 1232 (tabela z kolumną tor + QED):** τ na poziomie silnika, singlet bliżej pomiaru (z 0,39 wobec 0,87), linie 1,8–10,8σ (silnik 0,1–5,2); seria Ps zamknięta.
 - **Audyt 1231 (linie Ps na poziomie LO):** przesunięcia fazowe = LO do 10⁻⁵; z α⁵: ν_J −5,6…−3,0, singlet +2,5, 1S–2S +17,3, HFS −8,0 MHz, τ z +0,7 / +0,3; odchyłki dynamiki tylko A, D.

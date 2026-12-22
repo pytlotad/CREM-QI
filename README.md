@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Bilans pozytonium w jednej tabeli (audyt 1234)
+
+Zebraliśmy trzydzieści audytów pozytonium w jedną tabelę. Pokazuje ona, co prototyp liczy sam, z jaką dokładnością,
+co bierzemy z teorii kwantowej i jak blisko pomiarów lądują linie. Sam prototyp daje wszystkie części rzędu wiodącego:
+oddziaływanie kontaktowe, anihilację wirtualną, sprzężenie spin–orbita i tensor, każdą do kilku milionowych lub
+tysięcznych. Wyższe rzędy (poprawki pętlowe, moment anomalny elektronu) to importy. Każdą liczbę tabeli skrypt
+sprawdził w pliku wynikowym jej audytu. Jedna rzecz zostaje niesprawdzona: czy odchyłka stanu 2S też jest relatywistyczna.
+
 #### Ostatnia odchyłka pozytonium też jest efektem relatywistycznym (audyt 1233)
 
 Największą pozostałą odchyłką prototypu w pozytonium była część bez spinu stanu podstawowego, około 7 MHz od celu.

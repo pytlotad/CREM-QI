@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Przegląd artykułu po serii pozytonium (audyt 1238)
+
+Po szesnastu audytach pozytonium sprawdziliśmy, czy streszczenie, wnioski i bilans importów mówią to samo co tabele.
+Liczby silnika się zgadzały. Brakowało natomiast w streszczeniu i wnioskach samego wyniku serii: prototyp liczy
+z dynamiki cały rząd wiodący pozytonium. Bilans importów prototypu wciąż wymieniał trzy kąty modelu wektorowego, choć
+od audytu 1222 struktura trypletu używa w ich miejsce kwantowej reguły kątowej z długościami kwantowymi. Prototyp ma
+teraz w bilansie sześć liczb i pięć reguł zamiast dziewięciu liczb i czterech reguł.
+
 #### Pozytonium z prototypu w tabelach artykułu (audyt 1237)
 
 Tabela zgodności z pomiarami w artykule pokazywała dotąd tylko silnik. Dodaliśmy do niej kolumnę prototypu: te same

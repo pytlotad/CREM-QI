@@ -948,6 +948,21 @@ inline double hydrogenHyperfineTheoryFactor(double semiMajorAxis) {
     static const bool off=std::getenv("CREM_NO_H_HFS_QED")!=nullptr;
     if(off||particleAntiparticlePair()||!(semiMajorAxis>0.0)) return 1.0;
     const double me=std::min(firstMass,secondMass), mp=std::max(firstMass,secondMass);
+    // MUONIUM (audit 1253; default, CREM_NO_MU_HFS_QED=1 restores 1161).  Eides, Phys. Lett. B (2019), arXiv:1812.10881:
+    // Delta nu = nu_F [1 + F] + weak + th, nu_F = (16/3) alpha^2 (m_e/m_mu)(m_r/m_e)^3 c R_inf (eq. 6, no a_mu); eq. (7)
+    // 4 463 302 872 Hz at (m_mu/m_e)_ex = 206.768 277 (eq. 4), moved to the engine mass ratio with the leading sensitivity
+    // d ln nu / d ln r = -(1 - 3x/(1 + x)), x = m_e/m_mu.  The model's contact is nu_F |g_mu|/2 |g_e|/2 (audit 1160), so the
+    // factor brings it to the theory.  n >= 2 keeps the 1S factor (no muonium D21 source read; no 2S measurement).
+    if(std::abs(me-electronMass)<=1.0e-6*electronMass&&std::abs(mp-1.883531627e-28)<=1.0e-6*mp) {
+        static const bool noMu=std::getenv("CREM_NO_MU_HFS_QED")!=nullptr;
+        if(noMu) return 1.0;
+        const double a=fineStructureConstant, x=me/mp, mr=me/(1.0+x);
+        const double hPlanck=2.0*pi*hbar, r=1.0/x;
+        const double nuF=(8.0/3.0)*a*a*a*a*me*speedOfLight*speedOfLight*x*std::pow(mr/me,3)/hPlanck;   // Hz
+        const double theory=4463302872.0*(1.0-(1.0-3.0*x/(1.0+x))*(r/206.768277-1.0));
+        const double gMu=std::abs(firstMass>secondMass?firstGFactor:secondGFactor);
+        return theory/(nuF*0.5*gMu)/(0.5*std::abs(electronGFactor));
+    }
     if(std::abs(me-electronMass)>1.0e-6*electronMass
        ||std::abs(mp-1.67262192595e-27)>1.0e-6*mp) return 1.0;
     const int n=std::max(1,static_cast<int>(std::lround(

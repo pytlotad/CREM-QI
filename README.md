@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Teoria rozszczepienia nadsubtelnego mionu w silniku (audyt 1253)
+
+Dodaliśmy do silnika teorię rozszczepienia nadsubtelnego mionu (Eides 2019), tak samo jak wcześniej dla wodoru.
+Rozszczepienie 1S mionu wynosi teraz 4463,302751 MHz zamiast 4464,2027 MHz; poprzednio silnik był o 0,9 MHz za wysoko.
+Prawdziwy test robimy ze stosunkiem mas wyznaczonym bez tej teorii: wtedy teoria różni się od pomiaru o −36 Hz przy
+niepewności 546 Hz. Pozostałe przebiegi silnika są bit w bit takie same jak przedtem.
+`CREM_NO_MU_HFS_QED=1` przywraca poprzedni stan. To import z literatury, nie wynik dynamiki modelu.
+
 #### Dla mionu masa nie zamyka koła (audyt 1252)
 
 Odłożyliśmy kiedyś teorię rozszczepienia nadsubtelnego mionu, bo stosunek mas mionu i elektronu w tablicach stałych

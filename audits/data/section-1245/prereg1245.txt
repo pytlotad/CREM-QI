@@ -14,3 +14,14 @@ PRZEWIDYWANIE: V1 TAK (90 %); H1245b TAK w obu (80 %); H1245a: 2S Darwin kanonic
 DECYZJA (z gory): 2S Darwin kanoniczny -> tor z RCAN 1 odtwarza bezwzglednie dokladny Darwin (bez parametru); 1S poza -> reszta 1S
   +0,39 to wlasnosc toru niezalezna od zegara i od KAPPA, opisana jako otwarta; linie bez zmian (alpha^6 import).  Inaczej -> raport.
 KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).
+
+UZUPELNIENIE 1 (2026-12-22 13:50:21)
+CZASY: pierwszy start 13:2x nieudany przed kompilacja (brak katalogu logu w scratchpad; zaden bieg nie ruszyl); biegi 13:24-13:50 po commicie
+  preregu (e5d6acbc); ana1245.py -> out/ana1245.txt.  ODSTEPSTWA: brak (poza ponownym startem).
+WYNIKI: V1 TAK (C1k8 J - n +2,4e-7, J_r +2,4e-7; C2k2 +3,0e-6, -3,5e-7).
+  kappa chi kan.: 1S k4 -0,3831, k8 -0,4101; 2S k2 -0,2781, k4 +0,0993.  Nachylenia KAPPA (k_b - k_a) mech. / kan.: 1S +0,1632 / +0,1651 MHz,
+  2S -0,3645 / -0,3646 MHz.  kappa0: 1S mech. +1,1674, kan. -0,3561 (D0 - T +2,182 MHz); 2S mech. +1,1564, kan. -0,6554 (+0,633 MHz).
+WERDYKTY: V1 TAK.  H1245a: 1S poza (reszta +0,388), 2S Darwin kanoniczny (+0,030).  H1245b: TAK (1S +0,0006, 2S -0,0002).
+  Przewidywanie trafione w calosci.
+DECYZJA (wg preregu): 2S -- tor z RCAN 1 odtwarza bezwzglednie dokladny Darwin kanoniczny (3 % alpha^2-wspolczynnika, bez parametru);
+  1S -- reszta +0,39 alpha^2 (ok. 2,4 MHz przy C 137) to wlasnosc toru niezalezna od zegara i od KAPPA, otwarta; linie bez zmian.

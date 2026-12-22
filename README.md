@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Z poprawioną definicją prototyp trafia w teorię Darwina dla 2S, ale nie dla 1S (audyt 1245)
+
+Z kanoniczną definicją zegara dołożyliśmy drugi punkt siły prowadzenia i przeszliśmy do granicy zerowego prowadzenia,
+tak jak w biegach odniesienia. Zmiana definicji przesuwa poprawkę o tyle samo przy każdej sile prowadzenia. Dla stanu 2S
+prototyp daje teraz −0,655 wobec −0,686 z dokładnej teorii Darwina, czyli zgodność bez żadnego dopasowania. Dla 1S wychodzi
+−0,356 wobec −0,744: zostaje reszta około 2,4 MHz, która nie zależy ani od definicji zegara, ani od siły prowadzenia.
+
 #### Sprawdziliśmy przyczynę wprost: zmiana jednej definicji przesuwa poprawkę dokładnie o przewidywaną wartość (audyt 1244)
 
 Jeśli znak poprawki prototypu bierze się z tego, że prototyp liczy działanie radialne pędem mechanicznym, to zmiana

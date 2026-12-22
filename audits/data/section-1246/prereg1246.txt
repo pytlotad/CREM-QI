@@ -15,3 +15,15 @@ DECYZJA (z gory): alpha^6 -> reszta 1S to klasyczny alpha^6 toru 1S poza Darwine
   bilansu jako wlasnosc toru, bez wplywu na linie; alpha^8 -> wyzszy rzad, pomijalny; stala -> numeryka blokady; inna -> raport (mieszanina).
   W kazdym przypadku watek kappa zamkniety.
 KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).
+
+UZUPELNIENIE 1 (2026-12-22 14:29:39)
+CZASY: biegi 14:04-14:29 po commicie preregu (c21ccdbd); ana1246.py -> out/ana1246.txt.  ODSTEPSTWA: brak.
+WYNIKI: V1 TAK (J - 1 -5,7e-8 / +1,2e-7, J_r - 1/2 +2,1e-7 / +1,1e-7).  V2 TAK: Delta kappa przy C 274, k4 -1,5216 wobec -1,5239 (0,15 %).
+  C 274: kappa k4 -0,4400, k8 -0,5407; nachylenie KAPPA +0,0385 MHz (C 137 +0,1651); kappa0 -0,3394 (D0 - T +0,130 MHz).
+  Reszta wobec Darwina kan.: R(137) +0,3880, R(274) +0,4047; r = 1,0431.
+WERDYKTY: V1 TAK, V2 TAK, H1246: alpha^6 (stala w kappa).  Przewidywanie: alpha^6 (40 %) trafione; stosunek 0,84 z k4 (zegar mech.)
+  mylil, bo nachylenie KAPPA rozni sie miedzy C 137 a 274.
+DECYZJA (wg preregu): reszta 1S to klasyczny alpha^6 toru 1S poza Darwinem (+0,39 alpha^2 wzglednie, 2,38 MHz przy C 137), wlasnosc toru,
+  bez wplywu na linie (alpha^6 import); watek kappa zamkniety.
+POST HOC (nie regula): 2S (L = 1/2, n = 2) zgadza sie z Darwinem (+0,03), 1S (L = 1/2, n = 1) nie -- przy L = 1/2 obu, wiec nie samo L;
+  zrodlo reszty 1S (czlony LW poza Darwinem, powroty XRET/LL/SRET, prowadzenie) nieustalone.

@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Reszta w stanie 1S to prawdziwa poprawka rzędu α⁶, nie błąd numeryczny (audyt 1246)
+
+Powtórzyliśmy pomiar 1S przy dwa razy większej prędkości światła w jednostkach modelu (C = 274). Gdyby reszta była
+błędem numerycznym, jej współczynnik urósłby czterokrotnie; gdyby była poprawką wyższego rzędu, zmalałby czterokrotnie.
+Nie zmienił się (+0,39 i +0,40). To więc prawdziwy klasyczny człon rzędu α⁶ orbity 1S, którego teoria Darwina nie zawiera.
+Skąd się bierze, jeszcze nie wiemy; stan 2S go nie ma. Na linie nie wpływa, bo poprawki α⁶ bierzemy z QED. Na tym
+zamykamy wątek znaku poprawki prototypu.
+
 #### Z poprawioną definicją prototyp trafia w teorię Darwina dla 2S, ale nie dla 1S (audyt 1245)
 
 Z kanoniczną definicją zegara dołożyliśmy drugi punkt siły prowadzenia i przeszliśmy do granicy zerowego prowadzenia,

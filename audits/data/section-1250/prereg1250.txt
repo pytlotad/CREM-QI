@@ -1,0 +1,19 @@
+PREREG 1250 2026-12-22 16:00:52 -- zrodlo klasycznego alpha^6 toru 1S poza Darwinem: para samoreakcji LL + zwrot usredniony SAVG
+POLECENIE AUTORA: "Zrobmy 2" po 1249.  Drzewo bazowe 2fca1d63.
+TLO: z RCAN 1 tor 1S daje kappa0 -0,356 wobec Darwina kanonicznego -0,744 (reszta R +0,388, alpha^6, niezalezna od zegara i KAPPA; 1245, 1246);
+  2S zgodny z Darwinem (+0,03), 2P -0,27 na granicy rozdzielczosci (1248).  Poza Darwinem MODE 1 ma: (i) pola LW 1/c^4 i wyzsze -- w 1. rzedzie
+  niewidoczne dla odczytu (twierdzenie z 1243), (ii) wzajemny czlon 1/c^3 -- usuniety dokladnie przez XRET 1 (zostaje), (iii) pare LL (reakcja
+  wlasna) + SRET / SAVG (zwrot usredniony po orbicie) -- wewnatrz orbity nie znosza sie chwilowo.  Test (iii).
+SPRAWDZENIE ZAMKNIETYCH ETAPOW: 1077 (warianty LL 0 / XRET 0 / SAVG 0 na orbitach swobodnych n 2, 3, bez pola, local1065, rozdzielczosc ~20 MHz:
+  "zaden pojedynczy czlon nie daje odchylen zaleznych od orbity") -- inne ustawienie (bez blokady, stary odczyt), wiec nie powtorzenie; 914, 915,
+  927 (warianty LL 0 na orbitach swobodnych / odczycie zegara).  Pary LL na torze 1116 z blokada nie testowano.
+BIEGI: N1, N2 = C1 / C2 z 1244 (1S / 2S, RCAN 1, k4, C 137) z LL=0 SRET=0 SAVG=0; XRET 1 bez zmian; local1244 bez zmian.  Proba dymna
+  N1 (TEND 300): przebiega (ujawnione).  ana1250.py: kappa przy k4 bez pary wobec C1 / C2 (archiwum 1244), odczyt jak ana1244.
+REGULY: V1: N1, N2 END bez STOP, |J - n| <= 1e-4, |J_r - (n - 1/2)| <= 1e-5.
+  H1250 (GLOWNA, 1S): Delta = kappa(bez LL) - kappa(z LL) przy k4; -Delta / 0,388 w [0,75; 1,25] -> "reszta z pary LL / SAVG";
+  |Delta| <= 0,08 -> "nie z pary LL"; inaczej -> "czesciowo / inna".  Raport 2S: |Delta| <= 0,08 oczekiwane, jesli para nie jest zrodlem 2S.
+PRZEWIDYWANIE: V1 TAK (80 %; bez pary energia moze dryfowac); H1250: nie z pary (50 %), z pary (25 %), czesciowo (25 %).
+DECYZJA (z gory): z pary -> reszta 1S to artefakt usrednionego zwrotu (SAVG), nie fizyka orbity -- zapis w bilansie, kandydat: zwrot chwilowy
+  albo inny ksztalt; nie z pary -> zostaja pola LW wyzszego rzedu (2. rzad) / prowadzenie -- wpis, watek zamkniety; czesciowo -> raport.
+  Linie bez zmian.
+KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).

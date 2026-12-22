@@ -1,0 +1,18 @@
+PREREG 1248 2026-12-22 14:36:48 -- 2P Ps (orbita (2, 3/2)) toru 1116 z kanonicznym zegarem chi (RCAN 1): test etykiety i Darwina kanonicznego
+POLECENIE AUTORA: "Zrobmy 1" po 1247.  Drzewo bazowe 0602ee0b.
+CEL: domknac wiersz bilansu "czesc bez spinu 2S, 2P" -- 2P z RCAN 1 niesprawdzone (1247).
+METODA: (a) offline dar1248.py (Pair z cdarw817, kod jak kap1241 / lab1243): kappa_D,kan (J_r = 1/2, L = 3/2 kanoniczne; C 137 i 274) i
+  kappa_lab (etykiety toru: J = 2 kanoniczne, J_r mechaniczne = 1/2; C 137); przewidywanie Delta = kappa_D,kan - kappa_lab.  Walidacja V0:
+  bez Darwina wzor zamkniety (2P), wzgl. < 1e-15.  (b) biegi PCk2, PCk4 = P_ZP_k2 / P_ZP_k4 (1205) + RCAN=1, local1244 bez zmian, C 137;
+  odniesienia z zegarem mechanicznym z archiwum 1205.  ana1248.py: odczyt jak ana1207 (rdn, n 2, L0 3/2), okno 1e5-2e5, cel Sommerfeld + BG.
+REGULY: V0 jak wyzej; V1: nowe biegi END bez STOP, |J - 2| <= 1e-4, |J_r - 1/2| <= 1e-5.
+  H1248d (GLOWNA): Delta kappa = kappa(RCAN 1) - kappa(RCAN 0) przy k2 i przy k4 wobec przewidywania; max odchylki wzglednej <= 0,10 ->
+  "przyczyna potwierdzona"; > 0,25 -> "nie potwierdzona"; pomiedzy -> posrednie; |przewidywanie| < 0,05 -> "nierozstrzygalne".
+  H1248a: kappa0 (D0 = 2 D(k2) - D(k4)) z RCAN 1 wobec kappa_D,kan: |roznica| <= 0,10 -> "Darwin kanoniczny"; > 0,25 -> "poza"; pomiedzy
+  -> posrednie.  Zastrzezenie z gory: dla 2P jednostka kappa = T/C^2 = 0,188 MHz, a ekstrapolacja KAPPA dla P w 1236 byla na granicy
+  szumu (r0_P 1,40 "inna"), wiec H1248a slabsza od H1248d (roznicowej, przy tym samym k).
+WIEDZA WCZESNIEJSZA (ujawniona): kappa0 2P z zegarem mech. = q0 C^2 = -1,2215e-5 * 137^2 = -0,229 (1236); wartosci dar1248 nieznane.
+PRZEWIDYWANIE: V0, V1 TAK (90 %); H1248d potwierdzona (65 %), nierozstrzygalne (15 %); H1248a Darwin kanoniczny (50 %).
+DECYZJA (z gory): potwierdzona + Darwin -> wiersz 2S / 2P: 2P z RCAN 1 = Darwin, definicja blokady wyjasnia tez 2P; inaczej raport.
+  Linie bez zmian (alpha^6 import).  Biegi i rachunek offline rownolegle (3 procesy, 4 rdzenie).
+KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).

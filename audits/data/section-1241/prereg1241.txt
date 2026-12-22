@@ -1,0 +1,18 @@
+PREREG 1241 2026-12-22 11:05:11 -- kappa ~ 1,1 (klasyczny alpha^6 toru 1116 w Ps bez spinu) z lagranzjanu Darwina z dokladna kinetyka (offline)
+POLECENIE AUTORA: wybor "Wyprowadzenie kappa ~ 1,1" (AskUserQuestion) po moim ostrzezeniu, ze kandydat "HFS 2P wodoru w torze" powtarza
+  1127 / 1149, a ten kandydat czesciowo otwiera droge zamknieta w 817 (alpha^6 orbity klasycznej zalezy od wariantu rownan Darwina).
+  Drzewo bazowe a5060dce.
+METODA: klasa Pair z section-817/cdarw817.py (bez zmian), jednostki atomowe (m 1, kq -1, c = C); poziom torusa Langera z J_r(E, L) = J_r
+  (findroot); 1S (J_r 1/2, L 1/2), 2S (3/2, 1/2); C 137 i 274.  Cel i q jak ana1207 / ana1235; kappa_D = q C^2.
+WIEDZA PRZED PREREGIEM: walidacje uruchomione (V1 bez Darwina = wzor zamkniety 6e-37; V2 granica jednego ciala q 2e-9); kappa_D nie
+  liczone.  Pierwsze uruchomienie walidacji padlo (findroot wyszedl poza stany zwiazane) -- poprawiony przedzial startowy.
+  Tor: kappa po KAPPA -> 0 przy C 137: 1S 1,167 (1207: k4 / k8, D0 - T -7,1514 MHz), 2S 1,156 (1236).
+UWAGA (ujawniona): tor liczy pola Lienarda-Wiecherta (MODE 1, XRET, LL, SRET), nie lagranzjan Darwina; czlony pola 1/c^4 (Golubenkov-
+  Smorodinskii) w rachunku Darwina sa nieobecne.
+REGULY: V1, V2 (walidacje) jak wyzej.  H1241k (GLOWNA, osobno 1S i 2S): |kappa_D / kappa_tor - 1| <= 0,10 -> "Darwin" (alpha^6 toru = alpha^6
+  lagranzjanu Darwina z dokladna kinetyka); > 0,25 -> "poza Darwinem" (czlony pola 1/c^4 albo wariant rownan); pomiedzy -> "posrednie".
+  Raport: kappa_D(274) / kappa_D(137) (oczekiwane ~1).
+PRZEWIDYWANIE: Darwin 35 %, poza Darwinem 50 %, posrednie 15 % (817: dwa warianty Darwina rozne w alpha^6 o ~20 %).
+DECYZJA (z gory): Darwin -> kappa wyprowadzone (klasyczny alpha^6 toru = Darwin z dokladna kinetyka); wtedy raport, ile tego jest w imporcie
+  m alpha^6 (rzad recoil) -- bez zmian linii.  Poza Darwinem / posrednie -> raport; droga 817 zostaje zamknieta (bez rachunku 1/c^4).
+KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).

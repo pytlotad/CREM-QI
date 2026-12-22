@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Tabela zgodności: prototyp z poprawkami kwantowymi (audyt 1232)
+
+Do tabeli porównania z pomiarami dodaliśmy kolumnę „prototyp + poprawki kwantowe z literatury” dla ośmiu wielkości
+pozytonium. Czasy życia wychodzą tak samo dobrze jak w silniku, a jedna linia jest nawet bliżej pomiaru niż silnik.
+W pozostałych liniach prototyp ustępuje silnikowi o jedno do sześciu odchyleń standardowych — tyle, ile brakuje mu
+najwyższej poprawki kwantowej i ile wnoszą jego drobne odchyłki w części bez spinu.
+
 #### Pozytonium przeliczone spójnie (audyt 1231)
 
 Po znalezieniu efektu relatywistycznego przeliczyliśmy wszystkie linie pozytonium jeszcze raz, porównując prototyp

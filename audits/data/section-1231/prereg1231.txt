@@ -1,0 +1,15 @@
+PREREG 1231 2026-12-22 09:42:11 -- linie Ps z 1224-1228 przeliczone na poziomie LO: biegi przesuniecia bez skali a i krzywizny (1229 / 1230), cele bez alpha^6
+POLECENIE AUTORA: "Zrobmy 1" (kandydat 1 po 1230).  Drzewo bazowe eebb734c.  Bez biegow.
+SKLAD (ana1231.py): biegi B, O, P (1215 n 2, 1217 n 1): S_lin = (S - b_pred S_LO^2) / (1 + a_n), a_n srednia z B i O (1229).  Czesci bez spinu:
+  A (1205) i D2 - D1 (1207) z usunieta czescia alpha^6 celow Sommerfeld(mu) + BG (cel - LO Ferrella), odchylka biegu od celu zostaje.
+  Linie: nu_J = c - (a_P X_J + t_P T_J) + alpha^5 (640, V2) - a_e; 2^3S1 - 2^1P1 = c + alpha^5 - a_e; 1S - 2S = 3/8 R c + alpha^4 + alpha^5 (-1501,44)
+  - a_e; HFS 1S = C(o) - C(p) + jedna petla - a_e; tau = tau(rho = 1) / rho, rho z anihilacji po korekcie.  m alpha^6 z 1014 (roznica linii
+  silnika po / przed) jako raport oznaczony -- czy blok 1014 jest pelnym m alpha^6 wzgledem LO toru, nie jest pewne (silnik ma wlasne alpha^6).
+JUZ PRZED PREREGIEM (ujawnione, rachunek w glowie): c ok. 10 956,4 (z 10 958,03); nu_J ok. -5,5 / -3,0 / -4,2 MHz; 1S - 2S ok. +17 (z m alpha^6 ok.
+  +10); HFS 1S -7,98 (1229); tau z rho ok. 1,000000.  Cele bez alpha^6: A -1,63, D2 - D1 +11,3 MHz (szacunek).
+REGULY: H1231l: B, C o-Ps, C p-Ps po korekcie w 3e-5 od LO z g_e (n 1 i 2).  H1231p (GLOWNA, bez m alpha^6): |nu_J - pomiar| <= 10 MHz,
+  |1S - 2S - Fee| <= 25 MHz, |HFS 1S - Ritter| <= 15 MHz, tau |z| <= 2 (p-Ps i o-Ps).  Raport: singlet, warianty z m alpha^6, porownanie z 1225-1228.
+PRZEWIDYWANIE: l TAK, p TAK.
+DECYZJA (z gory): TAK -> bilans Ps toru 1116 spojny na poziomie LO; linie z importami QED (alpha^5) w 10-25 MHz, reszta = m alpha^6 i wyzej +
+  odchylki czesci bez spinu (A, D) od celow; nastepnie tabela zgodnosci.  NIE -> raport, ktora linia.
+KANALY: o-Ps (nu_J, 1S - 2S, tau o-Ps), p-Ps (tau p-Ps), oba (singlet, HFS).

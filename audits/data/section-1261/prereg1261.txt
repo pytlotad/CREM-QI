@@ -1,0 +1,45 @@
+PREREG 1261 2026-12-22 21:52:24 -- zrodlo reszty 1S toru 1116 (kappa0 -0,356 wobec Darwina kanonicznego -0,744): pola partnera Darwina zamiast LW
+
+POLECENIE: autor "Zrobmy 1" po 1260 (kandydat: zrodlo reszty 1S +0,39).
+
+PYTANIE. Czy reszta +0,388 (1245/1256, C 137, RCAN 1) pochodzi z pol Lienarda-Wiecherta ponad rzad 1/c^2
+(czlony 1/c^4 poza twierdzeniem 1243, np. zalezne od przyspieszenia), czy z samej dynamiki Darwina z odczytem i blokadami?
+
+ZMIANA KODU (tylko nowy program, silnik bez zmian): section-1261/local1261.cpp = local1244.cpp + przelacznik DFLD.
+  DFLD 0 (domyslnie): wynik identyczny z local1244.  DFLD 1 (wymaga MODE 1): pola partnera chwilowe, Darwina (do 1/c^2):
+  E = q [ n/R^2 (1 + v^2/2c^2 - 3 (n.v)^2/2c^2) - (a + (a.n) n)/(2 c^2 R) ],  B = (q/c) v x n / R^2,
+  przyspieszenie zrodla a samouzgodnione (4 przejscia od Coulomba, tylko sila EM); kinetyka gamma, LL, SRET, SAVG,
+  blokady CANON/RCLK/RCAN bez zmian.  XRET 0 (pola Darwina sa symetryczne w czasie; brak czlonu 1/c^3 do zwrotu).
+  To jest dynamika lagranzjanu Darwina z dokladna kinetyka (jak klasa Pair, section-817, 1241).
+
+BIEGI (4, C 137, RCAN 1, okno 1e5-2e5, linie bazowe 1244 C1 / C2 z KAPPA = KAPR podmienionymi, + XRET=0 DFLD=1):
+  D1k4, D1k8 (1S, KAPPA -4e-6, -8e-6), D2k2, D2k4 (2S, KAPPA -2e-6, -4e-6).  xargs -P 2, nice 5, ulimit -v 2500000.
+
+ODCZYT: jak ana1245 (rdn, cel Sommerfeld(mu) + BG, kappa = q C^2), ekstrapolacja liniowa jak 1245
+  (1S: 2 D(k4) - D(k8); 2S: 2 D(k2) - D(k4)).  Odniesienie LW (1245, out/ana1245.txt): reszta 1S +0,3880, 2S +0,0304;
+  Darwin kanoniczny (1241): 1S -0,744132, 2S -0,685797.
+
+REGULY (wg preregu):
+  H1261f (tozsamosc): DFLD 0 daje wynik bajtowo identyczny z local1244 (cmp, bieg C1 do TEND 2000).
+  V: 4 biegi END bez STOP, |J - n| <= 1e-4, |J_r - (n - 1/2)| <= 1e-5 w oknie.
+  H1261 (GLOWNA, 1S): r_D = kappa0(DFLD) - (-0,744132).
+     |r_D| <= 0,10 -> "pola LW" (reszta znika z polami Darwina: pochodzi z LW ponad Darwina);
+     |r_D - 0,3880| <= 0,10 -> "Darwin" (reszta zostaje: pochodzi z dynamiki Darwina z odczytem/blokadami);
+     inaczej -> "posrednie".
+  H1261c (kontrola, 2S): |kappa0(DFLD) - (-0,685797)| <= 0,10 -> TAK.
+  Raport (nie werdykt): nachylenia D(KAPPA) Darwin wobec LW (1S +0,1651, 2S -0,3646 MHz).
+
+WIEDZA WCZESNIEJSZA (ujawniona):
+  - Przed preregiem: local1261 skompilowany; H1261f sprawdzona (cmp: identyczne); bieg dymny DFLD 1 XRET 0 do TEND 2000
+    (1S k4) bez STOP; w stanie przejsciowym blokady (J 1,0004 -> 1) energia rozni sie od LW o ~6e-5 wzglednie przy t 2000,
+    przy 1. cyklu J rozni sie o ~1e-6 -- nie przesadza o oknie 1e5-2e5.
+  - Kinetyka p^6 wykluczona (Pair i prototyp maja pelne gamma); liczby (1246), LL pary (1250), dE/dJ (-0,047 MHz),
+    liniowosc ekstrapolacji (1256) -- wykluczone wczesniej.
+  - 1242: czlony pola 1/c^4 ponad Darwina (2PC) daja -1,35 (1S) / -1,09 (2S); 1243: odczyt slepy na nie w 1. rzedzie
+    dla zaburzenia lagranzjanu; 2S LW zgodny z Darwinem (+0,03).  Przewidywanie (niska pewnosc): "Darwin" (reszta zostaje),
+    bo 2S pokazuje slepote odczytu na LW ponad Darwina.
+  - Odczyt silnika (crem_interactions) bez zmian; to wylacznie prototyp offline.
+
+ZNACZENIE: "pola LW" -> szukac czlonu LW 1/c^4 zaleznego od przyspieszenia poza 1243; "Darwin" -> reszta 1S to wlasnosc
+  odczytu/blokad na dynamice Darwina, dalej: porownanie z torusem Langera klasy Pair (1241) przy tych samych blokadach.
+Kanaly: biegi bez spinu -- p-Ps = o-Ps (F = 0 = F = 1) z konstrukcji.

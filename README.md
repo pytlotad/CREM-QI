@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Nadwyżka przesunięć fazowych nie zależy od definicji zegara (audyt 1249)
+
+Biegi, w których mierzymy przesunięcia poziomu od kontaktu, dają wynik o 1,93·10⁻⁴ większy niż rząd wiodący. Sprawdziliśmy,
+czy to też skutek definicji zegara orbity. Nie: z poprawioną definicją nadwyżka wynosi 1,9326·10⁻⁴ wobec 1,9333·10⁻⁴, a samo
+przesunięcie zmienia się o 0,006 MHz z 87 608 MHz. Ta nadwyżka jest więc prawdziwą poprawką relatywistyczną ruchu orbity.
+Tym zamknęliśmy ostatnią otwartą pozycję wątku. Linie bez zmian.
+
 #### Stan 2P potwierdza to samo wyjaśnienie (audyt 1248)
 
 Sprawdziliśmy ostatni stan, którego jeszcze nie testowaliśmy: 2P, orbitę mniej wydłużoną niż stany S. Teoria

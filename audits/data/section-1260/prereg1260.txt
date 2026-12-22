@@ -28,3 +28,22 @@ KANALY: eksperyment 5 = Ps; p-Ps / o-Ps tylko raportem wedlug znaku cmu (spiny k
 DECYZJA (z gory): h TAK -> faza przy wychwycie lezy na polowie wychodzacej; pierwszy prog z fazy (-ln U0) dawalby theta0 >= ln 2,
  czyli brak fotonow wczesniej niz 0,69 tau po wychwycie -- sprzeczne z zanikiem wykladniczym; faza przygotowania zostaje importem
  (zasada III), kandydat "pelny 1" zamkniety.  h NIE -> raport rozkladu; jesli u NIE (jednostajne), kandydat pelny otwarty.
+
+UZUPELNIENIE 1 (2026-12-22 21:43:47)
+CZASY: prereg 08dfcbb8; zmiana kodu (tylko wydruk) po preregu; biegi 21:04-21:15 (build 21:05:53, F_old 21:07:32, F_new 21:09:09,
+ A 21:15:01).
+ODSTEPSTWA: (1) dwa pierwsze starty (ok. 20:38 i 20:50) przerwane limitem miejsca EDQUOT w /tmp/claude-1000 podczas budowy -- zaden
+ bieg nie ruszyl; za zgoda autora usunieto pliki tymczasowe sesji, trzeci start bez zmian.  (2) Kompilacje zajmuja ok. 3 GB; po
+ analizie scratchpad s1260 usuniety -- linie CAPTURE1260 zachowane w out/capture1260.txt, log w out/runs1260.log (ana1260.py czyta
+ juz nieistniejacy katalog; post1260.py czyta out/capture1260.txt).
+WYNIKI (out/ana1260.txt): H1260f TAK (F bajtowo); H1260n TAK (200 linii, 0 niezwiazanych); H1260h NIE: 25/200 U > 0,5;
+ H1260u TAK (KS p 2,4e-83).  Decyle U 10-90 %: 0,0000 / 0,0037 / 0,0111 / 0,0240 / 0,0435 / 0,0707 / 0,1030 / 0,1548 / 1,0000.
+ (n, l): najczesciej 1s 53, 2p 39, 3p 24.  cmu < 0: 96 (mediana U 0,0435), cmu > 0: 104 (0,0429).
+WERDYKTY: f TAK, n TAK, h NIE, u TAK.
+DECYZJA (wg preregu): h NIE -> raport rozkladu; u TAK (niejednostajne) -> kandydat pelny nie otwarty.
+PO FAKCIE (post1260.py -> out/post1260.txt; nie werdykt): wszystkie 25 wartosci U > 0,5 to U = 1 z dokladnoscia double (M = 2 pi:
+ perycentrum, vr = 0 przy zaokragleniu) -- przewidywanie "polowa wychodzaca" pominelo zawiniecie fazy w perycentrum.  Odleglosc
+ kolowa od perycentrum min(U, 1 - U): 10/50/90 % 0,000 / 0,021 / 0,134, max 0,364: faza przy wychwycie skupiona przy perycentrum,
+ a nie jednostajna.  theta0 = -ln U wobec Exp(1): KS p 6,6e-71; theta0 < 0,1 w 17 % (Exp 9,5 %).  Pierwszy prog z fazy wychwytu
+ nie dalby zaniku wykladniczego; faza przygotowania zostaje importem zasady III.
+KANALY: Ps; p-Ps i o-Ps (wg znaku cmu) jednakowe: mediana U 0,0435 / 0,0429.

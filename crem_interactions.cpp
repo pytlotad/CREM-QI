@@ -3141,6 +3141,20 @@ InteractionEvent simulateInteractionEvent(
                         K+binding/(static_cast<double>(chosen.n)*chosen.n),
                         photonDirection(false));
                     turnToTarget((chosen.l+0.5)*hbar);
+                    if (std::getenv("CREM_CAPTURE_PHASE")) {   // audit 1260: print only -- mean anomaly of the new bound orbit (as 787)
+                        const Vec3 xr=state.firstPosition-state.secondPosition, vr=state.firstVelocity-state.secondVelocity;
+                        const double rn=xr.norm(), kk=pairCoulombStrength/reducedMass, eps=0.5*dot(vr,vr)-kk/rn;
+                        double M=std::numeric_limits<double>::quiet_NaN(), U=M, e=M;
+                        if (eps<0.0) {
+                            const double a=-kk/(2.0*eps), rv=dot(xr,vr);
+                            const double ec=1.0-rn/a, es=rv/std::sqrt(kk*a); e=std::sqrt(ec*ec+es*es);
+                            M=std::atan2(es,ec)-es; M=std::fmod(M,2.0*pi); if (M<0.0) M+=2.0*pi; U=M/(2.0*pi);
+                        }
+                        const double d1=state.firstProperDipole.norm(), d2=state.secondProperDipole.norm();
+                        const double cmu=(d1>0.0&&d2>0.0)?dot(state.firstProperDipole,state.secondProperDipole)/(d1*d2):0.0;
+                        std::fprintf(stderr,"CAPTURE1260 K %.6e n %d l %d l_in %d r %.6e M %.15e U %.15e e %.9e cmu %.6f\n",
+                            K/eCharge,chosen.n,chosen.l,static_cast<int>(std::floor(reducedMass*orbitalNormal.norm()/hbar)),r,M,U,e,cmu);
+                    }
                     if (std::getenv("CREM_DEBUG_LADDER"))
                         std::fprintf(stderr,"FORCED5 K=%.6e n=%d l=%d l_in=%d r=%.4e"
                             " Lambda=%.6e type=mode-rule\n",K/eCharge,chosen.n,

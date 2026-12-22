@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Gdzie zaczyna się orbita po wychwycie (audyt 1260)
+
+Sprawdziliśmy, czy moment pierwszego fotonu po powstaniu atomu mógłby wynikać z fazy orbity w chwili wychwytu, a nie z
+losowania. Dopisaliśmy do silnika wydruk tej fazy (bez wpływu na wyniki) i policzyliśmy 200 wychwytów pozytonium. Faza
+nie jest rozłożona równomiernie: prawie zawsze orbita startuje blisko punktu największego zbliżenia, bo tam silnik
+umieszcza foton wychwytu. Z takiej fazy nie da się dostać obserwowanego zaniku wykładniczego, więc losowość chwili
+pierwszego fotonu pozostaje założeniem modelu. Nasza prognoza była trochę inna (połowa orbity od tego punktu), bo
+nie uwzględniliśmy, że faza tuż przed tym punktem to prawie pełny obieg; formalnie reguła wypadła więc negatywnie.
+
 #### Skąd ta pamięć: foton płaci energię stopniowo (audyt 1259)
 
 Znaleźliśmy przyczynę zagadki z audytu 1258. W silniku foton nie obniża orbity jednym skokiem: energię oddaje

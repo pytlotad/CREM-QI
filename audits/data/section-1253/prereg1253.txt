@@ -29,3 +29,12 @@ WYNIKI: th1253: r silnika 206,7682827024 (+27,6 ppb od r_ex); Delta nu_th(r siln
   Reszta przy r silnika: -14,3 Hz (z konstrukcji: r CODATA dopasowane z HFS).
 WERDYKTY: H1253m TAK (0,6 Hz <= 0,1 kHz), H1253k TAK, H1253r TAK, H1253t TAK (z -0,07); H1253v -- czeka na walidacje autora (runs/val.sh).
 DECYZJA (wg preregu): import #26 mionu domyslny (po walidacji); HFS mionu silnika = teoria; test przy r niezaleznym zgodny do 0,55 kHz.
+
+UZUPELNIENIE 2 (2026-12-22 19:42:16)
+CZASY: walidacja uruchomiona przez autora (runs/val.sh) na kopii drzewa nowego (scratchpad r1253/new = 02c33b5f; silnik bez zmian
+ do c9c5ca1b/2d9f9a85); plik validation.txt 19:40.
+ODSTEPSTWA: brak.
+WYNIKI: "Enforced checks: 72/72", "validation verdict: PASS", EXIT 0 (algebraic 30/30, numerical regressions 25/25,
+ convergence 10/10, independent balances 2/2, physical-domain guards 5/5).  Kopia: out/validation1253.txt.
+WERDYKTY: H1253v TAK.  Wszystkie reguly 1253 TAK.
+DECYZJA: import #26 mionu domyslny i zwalidowany; watek mionu (1161, 1252, 1253) zamkniety.

@@ -12746,7 +12746,8 @@ znika (audyt 1188). Silnika nie zmienialiśmy. Bieg jest bez spinu, więc oba st
 Dodaliśmy do silnika teorię rozszczepienia nadsubtelnego mionu (Eides 2019), tak samo jak wcześniej dla wodoru.
 Rozszczepienie 1S mionu wynosi teraz 4463,302751 MHz zamiast 4464,2027 MHz; poprzednio silnik był o 0,9 MHz za wysoko.
 Prawdziwy test robimy ze stosunkiem mas wyznaczonym bez tej teorii: wtedy teoria różni się od pomiaru o −36 Hz przy
-niepewności 546 Hz. Pozostałe przebiegi silnika są bit w bit takie same jak przedtem.
+niepewności 546 Hz. Pozostałe przebiegi silnika są bit w bit takie same jak przedtem, a pełna walidacja
+silnika przechodzi (72 z 72 sprawdzeń).
 `CREM_NO_MU_HFS_QED=1` przywraca poprzedni stan. To import z literatury, nie wynik dynamiki modelu.
 
 #### Dla mionu masa nie zamyka koła (audyt 1252)

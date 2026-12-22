@@ -667,7 +667,7 @@ Po przeglądzie [1177] i audytach [1178–1180] żaden import nie ma otwartej dr
 | wybór stanu przy powstaniu (#5) | silnik, zasada III | 2P Ps w polu jest chaotyczny, torusów brak; dynamika pola nie odtwarza Borna | udziały $F$ i p-Ps : o-Ps = 1 : 3 | [602, 1054] |
 | gęstość kontaktu $|\psi(0)|^2$ (#10) | silnik, zasada IV | twierdzenie QM; dla orbit $L=|\kappa|$ gęstość znika | anihilacja p-Ps i o-Ps, część anomalna HFS | [593, 622, 1138] |
 | QED anihilacji i HFS (#11) | silnik, zasada IV | rząd wiodący to reguła $\pi(r_1+r_2)^2c$; poprawki $\alpha$, $\alpha^2$ wymagają kwantowania pola | tempa p-Ps i o-Ps osobno | [1050, 1144, 1174, 1175] |
-| Lamb Ps, Lamb H i mionu, teoria HFS S wodoru i mionu (#24–#26) | silnik, zasada IV | QED (i struktura protonu) | Lamb bez różnic spinowych; HFS S: oba $F$ | [1144–1149, 1253] |
+| Lamb Ps, Lamb H i mionu, teoria HFS S wodoru i mionu (#24–#26) | silnik, zasada IV | QED (i struktura protonu) | Lamb bez różnic spinowych; HFS S: oba $F$ | [1144–1149, 1253; walidacja 72/72] |
 | cel $2\pi n$ | prototyp, reguła | zasada I | wszystkie jednakowo | [871, 872] |
 | poślizg $\pi$ na okres radialny | prototyp, 1 liczba | liczba z równania fali [748]; przeniesienie do źródła $\le10^{-3}$ rad nieosiągnięte | wszystkie jednakowo | [1018, 1178, 1180] |
 | $9/8$, $\pi/C^2$ | prototyp, 2 liczby | warunkowo z orbit $L=|\kappa|$, bez przejścia do silnika | 2P (oba $F$), stany S; o-Ps $2^3P$ (amplituda spin–orbity [1222]) | [1125–1135, 1138] |

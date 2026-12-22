@@ -14,3 +14,16 @@ PRZEWIDYWANIE: obie relatywistyczne (60 %), jedna lub obie inne (30 %), stala (1
 DECYZJA (z gory): obie relatywistyczne -> pozycja R2 bilansu 1234 zamknieta (wszystkie odchylki toru Ps = klasyczny alpha^6),
   linie z 1231 mozna podac bez tych odchylek (post hoc 1233: 1S-2S +11,78 MHz, nu_J -4,11 / -1,56 / -2,73); inaczej -> raport, bez poprawek linii.
 KANALY: biegi bez spinu (p-Ps = o-Ps z konstrukcji).
+
+UZUPELNIENIE 1 (2026-12-22 10:16:51)
+CZASY: biegi 09:54-10:16 po commicie preregu (0af7eb76); ana1235.py -> out/ana1235.txt.  ODSTEPSTWA: brak.
+WYNIKI: S274 D -4 533,9429, cel -4 533,7928, D - T -0,1501 MHz (q 3,310e-5; C 137 8,171e-5); P274 D -883,9313, cel -883,9294, D - T
+  -0,0019 MHz (q 2,129e-6; C 137 9,235e-6).  r_S 0,405, r_P 0,231.  A: C 274 -3 650,0116 (cel -3 649,8634, odchylka -0,1482), r_A 0,409.
+  D2 - D1: odchylka C 274 +0,2640 (C 137 +5,5062), r_D 0,192.
+WERDYKTY: H1235h TAK.  H1235c: A inna (0,409), D2 - D1 inna (0,192); raport S inna, P relatywistyczna.  Przewidywanie (obie
+  relatywistyczne, 60 %) chybione.
+DECYZJA (wg preregu): raport, bez poprawek linii z 1231; pozycja R2 bilansu 1234 zostaje niesprawdzona (teraz: mieszana).
+POST HOC (arytmetyka, nie regula): dwa punkty C rozkladaja q_S na czesc 1/C^2 i stala: przy C 137 -1,176 + -0,306 MHz.
+  W 1204 / 1205 S przy KAPPA k4 - k2 = -0,365 MHz (liniowo w KAPPA); ekstrapolacja KAPPA -> 0 przy C 137: odchylka S -1,118 MHz.
+  Czesc stala ~ przesuniecie blokady KAPPA -- zgodnie co do rzedu i znaku, bez biegu k4 przy C 274 niesprawdzone.
+  r_D 0,192 miesza S (0,405) z 1S (0,237; local1215).

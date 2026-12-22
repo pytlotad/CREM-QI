@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Stan 2S pozytonium: relatywistyka plus ślad prowadzenia (audyt 1235)
+
+Sprawdziliśmy ostatnią niesprawdzoną pozycję bilansu: czy odchyłka stanu 2S też maleje przy dwukrotnie większej
+prędkości światła tak jak efekt relatywistyczny. Nie maleje czysto — zostaje około jednej czwartej, której
+relatywistyka nie tłumaczy. Rozkład po fakcie pokazuje, że większość (około 1,2 MHz) jest relatywistyczna, a reszta
+(około 0,3 MHz) ma tę samą wielkość co zmiana poziomu przy zmianie siły prowadzenia orbity. To drugie jest hipotezą;
+potwierdziłby ją jeden bieg z inną siłą prowadzenia.
+
 #### Bilans pozytonium w jednej tabeli (audyt 1234)
 
 Zebraliśmy trzydzieści audytów pozytonium w jedną tabelę. Pokazuje ona, co prototyp liczy sam, z jaką dokładnością,

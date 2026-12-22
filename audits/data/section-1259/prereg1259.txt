@@ -1,0 +1,24 @@
+PREREG 1259 2026-12-22 20:31:09 -- przyczyna efektywnego przyrostu fazy 0,30 Omega w danych 787: okno adiabatyczne wyplaty fotonu (odczyt kodu)
+
+POLECENIE AUTORA: "Zrobmy 1" po 1258.  Drzewo 430dffe5.  Bez biegow, kod bez zmian; dane jak 1258 (runs787).
+ODCZYT KODU (przed preregiem): modules/crem_trajectory.hpp 2862-2908, runMechanicalTrajectory: foton nie obniza orbity od razu --
+ energia trafia do okna wyplaty (emissionRemaining, emissionActionRemaining); "ADIABATIC": okno trwa, az J zmieni sie o co najwyzej
+ eps = 0,01 (CREM_LADDER_WINDOW_FRACTION) na orbite: periods = dJ / (eps * level), level = sqrt(Ry/(-E)) = n.  Foton 3d -> 2p
+ (dJ 1, n 3): ok. 33 orbity n 3.  Prog nastepnego fotonu (nextThreshold, 787) liczy M z r, v w chwili fotonu -- czyli na orbicie
+ jeszcze n 3.  Przy skali 8e5: tau_2p,eff = 1,99e-15 s = 1,64 orbity n 2 = 0,486 orbity n 3, wiec foton 2 pada po wyplacie ok.
+ 1,5 % okna: faza miedzy fotonami biegnie z okresem n 3.
+PRZEWIDYWANIE: Omega_eff = Omega(n 2) x (2/3)^3 = 10,302 x 8/27 = 3,0525.
+WIEDZA PRZED PREREGIEM (ujawniona): skan 1258 (out/post1258.txt): minimum S przy 3,06 (D H, D pPs), 3,70 (D oPs), 3,00 (P H),
+ 0,78-0,80 (P Ps, zdegenerowane); wartosci S przy dokladnie 3,0525 nie widzialem.  Zgodnosc 3,06 z 3,0525 zauwazylem przed
+ odczytem kodu (hipoteza (3/2)^3 w odpowiedzi 1258).  Test nie jest wiec slepy dla D H / D pPs; slepe sa tylko liczby S przy 3,0525.
+NARZEDZIE: chk1259.py = funkcje ana1258 (exec), S przy Omega 3,0525 i 10,302 dla zestawow P, D.
+REGULY:
+ K1 (kod): w zrodle crem_trajectory.hpp wystepuja "CREM_LADDER_WINDOW_FRACTION" z domyslnym 0.01 i "periods*2.0*pi/" (okno w
+  orbitach) -- odczyt potwierdzony skryptem (grep).
+ K2 (GLOWNA): D lacznie (N 90): S(3,0525) <= 0,8 i S(3,0525) < S(10,302) - 0,3.
+ K3: kazdy zestaw D: S(3,0525) < S(10,302).
+ Raport: P (H, pPs, oPs) S(3,0525); stosunek tau_2p,eff / okno = 0,486 / 33,3.
+KANALY: wodor, p-Ps i o-Ps osobno (okno i E1 bez spinu -- przewidywanie jednakowe).
+DECYZJA (z gory): K2 TAK -> pamiec i Omega_eff z 1258 to artefakt przyspieszenia hazardu (okno 33 orbit >> czas zycia przy skali
+ 8e5); przy skali fizycznej (tau 2p ok. 1e6 orbit) okno wyplaca sie w ~3e-5 czasu zycia -- bez skutku; silnik bez zmian; dopisek
+ do 787 / 1258.  K2 NIE -> okno nie tlumaczy; raport, kandydat.

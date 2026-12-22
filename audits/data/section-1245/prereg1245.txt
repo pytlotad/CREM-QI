@@ -1,0 +1,16 @@
+PREREG 1245 2026-12-22 13:24:03 -- kappa toru z kanonicznym zegarem chi (RCAN 1) po ekstrapolacji KAPPA -> 0, bezwzglednie wobec Darwina kanonicznego
+POLECENIE AUTORA: "Zrobmy 3" po 1244.  Drzewo bazowe 6367414b.
+CEL: 1244 porownal zegary tylko przy k4.  Tu: drugi punkt KAPPA z RCAN 1 i ekstrapolacja liniowa jak w odniesieniach:
+  1S D0 = 2 D(k4) - D(k8) (1207), 2S D0 = 2 D(k2) - D(k4) (1204/1236).  Bezwzgledne kappa0 kanonicznego toru wobec dokladnego Darwina
+  kanonicznego (1241: -0,744 / -0,686).
+PROGRAM: local1244.cpp bez zmian.  BIEGI: C1k8 = S1_ZP_k8 (1207) + RCAN=1, C2k2 = ZP_k2 (1204) + RCAN=1 (C 137, TEND 2e5); pozostale punkty
+  z archiwow 1207 / 1204 (chi mech.) i 1244 (C1, C2; chi kan., k4).  ana1245.py: odczyt jak ana1207 (rdn), okno 1e5-2e5.
+REGULY: V1: nowe biegi END bez STOP, |J - n| <= 1e-4, |J_r - (n - 1/2)| <= 1e-5.
+  H1245a (GLOWNA, 1S i 2S osobno): |kappa0(kan) - kappa_D,kan| <= 0,10 -> "Darwin kanoniczny"; > 0,25 -> "poza"; pomiedzy -> posrednie.
+  H1245b (addytywnosc): |kappa0(kan) - kappa0(mech) - Delta_przew| <= 0,05 (Delta_przew -1,5241 / -1,8117 z 1244) -> TAK.
+WIEDZA WCZESNIEJSZA (ujawniona): jesli Delta z 1244 nie zalezy od KAPPA, wynik wynika arytmetycznie z 1244 i kappa0 mech. (1S 1,167,
+  2S 1,156): kappa0 kan. ok. -0,357 (1S), -0,656 (2S), czyli reszty +0,39 / +0,03.  Biegi sprawdzaja wiec glownie niezaleznosc Delta od KAPPA.
+PRZEWIDYWANIE: V1 TAK (90 %); H1245b TAK w obu (80 %); H1245a: 2S Darwin kanoniczny (75 %), 1S poza (75 %).
+DECYZJA (z gory): 2S Darwin kanoniczny -> tor z RCAN 1 odtwarza bezwzglednie dokladny Darwin (bez parametru); 1S poza -> reszta 1S
+  +0,39 to wlasnosc toru niezalezna od zegara i od KAPPA, opisana jako otwarta; linie bez zmian (alpha^6 import).  Inaczej -> raport.
+KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).

@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Ostatnia zaległa tabela po serii pozytonium (audyt 1239)
+
+W tabeli stanu prototypu dwa wiersze pozytonium opisywały jeszcze stan sprzed ostatnich audytów: strukturę trypletu
+z klasycznego modelu wektorowego i linię 1S–2S chybioną o 580 MHz. Dopisaliśmy aktualny stan — część spinową liczoną
+kwantową regułą kątową, wartości z poprawkami kwantowymi i ich odległość od pomiarów — zostawiając starsze liczby jako
+historię. Teraz obie tabele prototypu w opisie modelu mówią to samo.
+
 #### Przegląd artykułu po serii pozytonium (audyt 1238)
 
 Po szesnastu audytach pozytonium sprawdziliśmy, czy streszczenie, wnioski i bilans importów mówią to samo co tabele.

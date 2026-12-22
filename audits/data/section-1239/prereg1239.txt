@@ -9,3 +9,9 @@ REGULY: R1 (GLOWNA): kazda dopisana liczba wystepuje doslownie w ana1222.txt, an
   lista ciagow) -> TAK / NIE.  R2: status obu wierszy zgodny z tabela importow prototypu po 1238 -> TAK / NIE.
 PRZEWIDYWANIE: R1 TAK, R2 TAK.  DECYZJA: TAK -> commit; NIE -> poprawka przed commitem (ujawniona).
 KANALY: wiersze z kanalami jak dotad (p-Ps / o-Ps; nu_J o-Ps; singlet oba; tau p-Ps i o-Ps osobno).
+
+UZUPELNIENIE 1 (2026-12-22 10:58:08)
+CZASY: prereg 7c2fd664; doc1239.py po nim.  ODSTEPSTWA: brak.
+WYNIKI: R1 -- 31 ciagow, brak 0.  R2 -- status 1S / 1S-2S: wspolczynniki import, przesuniecia fazowe = LO (1229, 1231), alpha^6 (1230),
+  QED #11, #24; status nu_J: regula Q z dlugosciami QM i 9/8 (zgodnie z tabela importow 1238).  Historia wierszy zachowana.
+WERDYKTY: R1 TAK, R2 TAK.  DECYZJA: commit.

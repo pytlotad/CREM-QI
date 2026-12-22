@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Bilans prototypu uaktualniony po wyjaśnieniu poprawki (audyt 1247)
+
+W podsumowaniu prototypu poprawkę części bez spinu opisywaliśmy jako klasyczny efekt rzędu α⁶. Po ostatnich
+audytach wiemy, że to w większości skutek definicji blokady orbity. Z poprawioną definicją stan 2S zgadza się
+z teorią Darwina, a jako prawdziwy klasyczny efekt α⁶ zostaje tylko reszta w stanie 1S. Poprawiliśmy trzy wiersze
+bilansu i jeden wiersz tabeli w artykule; każdą liczbę sprawdził skrypt w plikach wyników. Linie się nie zmieniają.
+
 #### Reszta w stanie 1S to prawdziwa poprawka rzędu α⁶, nie błąd numeryczny (audyt 1246)
 
 Powtórzyliśmy pomiar 1S przy dwa razy większej prędkości światła w jednostkach modelu (C = 274). Gdyby reszta była

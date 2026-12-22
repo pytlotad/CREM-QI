@@ -1,0 +1,23 @@
+PREREG 1255 2026-12-22 19:45:20 -- decyzja autora: regula XRET = SRET (zwrot calej mocy pary albo zaden); klasyfikacja biegow 1159-1254
+
+POLECENIE AUTORA: "Zrobmy 1" po 1253 (walidacja), z odpowiedzia na pytanie: "XRET = SRET".  Drzewo f081cbec.
+TRESC DECYZJI: prototyp MODE 1 przy LL 1 zwraca albo cala moc promieniowania pary (XRET 1 + SRET 1: baza toru odczytu poziomow,
+ program bazowy od 901), albo nic (XRET 0 + SRET 0: testy progow i promieniowania; tracona moc = pelny dipol pary, jak w silniku:
+ pairDipoleCharge / larmorOrbitAveragedPower, bramka 1015).  Przy LL 0 dopuszczalne tylko XRET 1 (nic nie promieniuje).
+ Mieszanki: M1 (XRET 1, SRET 0, LL 1: traci tylko samoreakcje, ulamek f = 1 - 2 mu/M, 1254) i M2 (XRET 0 przy SRET 1 lub LL 0:
+ traci tylko czlon wzajemny; kandydat 1189 "wodor trwaly, Ps nie", otwarty od 896) -- poza regula; dawne wyniki zostaja
+ z etykieta.  Kandydat 1189 odrzucony decyzja autora: silnik nie ma klasycznej spirali Ps, niestabilnosc Ps z zasady IV (1185).
+WIEDZA PRZED PREREGIEM: 895, 896, 899-901, 1077, 1185-1190, 1254 (Model.md); kod silnika crem_collapse.hpp 1857-1885,
+ pair_configuration.hpp 93-104 (przeczytane w odpowiedzi przed decyzja); domyslne XRET, SRET, LL = 0 w local1159/1215/1244/1249
+ (wariant ustalaja linie biegow).
+NARZEDZIE: chk1255.py -- uruchamia kazdy runs/jobs*.py z sekcji 1159-1254 (bez argumentow, timeout 60 s; niedzialajace
+ generatory wypisane jako pominiete), czyta z kazdej linii ostatnie XRET, SRET, LL, MODE (env: ostatnie wygrywa; brak = 0) i
+ klasyfikuje: Z (zwrot calosci), F (bez zwrotu), M1, M2 (jak wyzej).
+REGULY:
+ H1255c (kod): crem_collapse.hpp larmorOrbitAveragedPower zawiera pairDipoleCharge (moc spojnego dipola pary).
+ H1255z (GLOWNA): wszystkie biegi z sekcji 1241-1250 w klasie Z (tor odczytu poziomow zgodny z regula bez powtorek).
+ H1255m: sekcje 1186, 1187, 1254 -- biegi SRET 0 w klasie M1; 1188 -- biegi SRET 0 w klasie F.
+ H1255r (raport, bez progu): liczby biegow w klasach na sekcje; lista pominietych generatorow.
+PRZEWIDYWANIE: c, z, m TAK.
+DECYZJA (z gory): z TAK -> regula wpisana do Model.md (przelaczniki, program bazowy), README, Artykul; poziomy 1241-1250 bez zmian.
+ z NIE -> wpis reguly i lista biegow toru poziomow poza Z jako kandydat do powtorki.  m NIE -> raport, opis 1186-1188/1254 poprawiony.

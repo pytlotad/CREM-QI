@@ -1,0 +1,20 @@
+PREREG 1244 2026-12-22 12:53:51 -- test przyczynowy 1243: zegar chi na dzialaniu kanonicznym (RCAN 1) -- czy kappa toru spada do Darwina kanonicznego
+POLECENIE AUTORA: "Zrobmy 2" po 1243.  Drzewo bazowe dd9ca0c0.
+HIPOTEZA (1243): znak alpha^6 toru (kappa +1,17 / +1,16) to etykieta torusa -- zegar chi (RCLK 1) liczy radialne dzialanie pedem mechanicznym,
+  wiec tor trzyma J_r mechaniczne = n - 1/2 zamiast kanonicznego.  Dokladny Darwin: etykiety toru kappa_lab +0,780 (1S) / +1,126 (2S),
+  etykiety kanoniczne (1241) -0,744 / -0,686.
+PROGRAM: local1244.cpp = local1159 + RCAN (domyslnie 0 -> wyjscie identyczne; sprawdzone: cmp krotkiego biegu S1_ZP_k4, TEND 3000 --
+  identyczne).  RCAN 1: zegar chi z kanonicznym pedem wzglednym Darwina pi_rel = (M1 pi_2 - M2 pi_1)/MT, pi_i = p_i - (1/(2 c^2 r))
+  (u_j + (u_j.n) n); zegar psi (CANON 1) bez zmian.  Proba dymna RCAN 1 (TEND 3000) -- przebiega; wynikow fizycznych nie czytalem.
+  Pominiete (ujawnione): czlon PCOR zegara psi nadal z pedem mechanicznym (rzad Pc * alpha^2, wzglednie ~alpha^4 -- pomijalny).
+BIEGI: C1 = S1_ZP_k4 (1207) + RCAN=1, C2 = ZP_k4 (1204) + RCAN=1 (C 137, KAPPA 4e-6, TEND 2e5); odniesienia: te same biegi z chi
+  mechanicznym z archiwow 1207 / 1204.  ana1244.py: odczyt jak ana1207 (rdn), okno 1e5-2e5, cel Sommerfeld(mu) + BG, kappa = q C^2.
+REGULY: V1 (poprawnosc): END bez STOP, |J - n| <= 1e-4, |kolumna J_r - (n - 1/2)| <= 1e-5 (blokada na kanonicznym J_r).
+  H1244 (GLOWNA, 1S i 2S osobno): Delta kappa = kappa(RCAN 1) - kappa(RCAN 0) wobec przewidywania kappa_D,kan - kappa_lab = -1,524 (1S),
+  -1,812 (2S); |Delta/przew - 1| <= 0,10 -> "przyczyna potwierdzona"; > 0,25 -> "nie potwierdzona"; pomiedzy -> posrednie.
+  V2 (raport): x = <L_kin> - 1/2 wobec przewidywania z 1243 (L_kin - L_can na torusie): -6,66e-6 (1S), -1,67e-6 (2S).
+  Raport: kappa(RCAN 1) bezwzglednie wobec -0,744 / -0,686 (KAPPA k4 i reszta 1S +0,39 moga zostac -- regula jest roznicowa).
+PRZEWIDYWANIE: V1 TAK (85 %); H1244 potwierdzona 2S (65 %), 1S (55 %).  Wartosci odniesienia k4 (1S 1,141) znane z 1236/1243.
+DECYZJA (z gory): potwierdzona w obu -> wyjasnienie 1243 dowiedzione przyczynowo; znak alpha^6 toru = definicja blokady chi; RCAN 1 jako
+  wariant spojny z celem (oba J kanoniczne), linie bez zmian (alpha^6 i tak import).  Inaczej -> raport.
+KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).

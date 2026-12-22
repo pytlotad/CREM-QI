@@ -1,0 +1,10 @@
+PREREG 1240 2026-12-22 10:59:32 -- Artykul.md 4.2: kolumna "prototyp: tor 1116" dla wodoru (bez biegow, tor wodoru zamkniety w 1173)
+POLECENIE AUTORA: "Zrobmy 1" (kandydat 1 po 1239).  Drzewo bazowe a25c9a94.
+ZRODLA (sprawdzone przed preregiem grepem -- ujawnione): 1163 (linia 2P per F: F0 10927.4990, F1 11010.6786, srednia 10969.0888),
+  1173 (rozklad: dynamika +0,0196, model odczytu bez QED 2P +0,0244, silnik -0,0002), 1126 (2S jako L 1 - 2P1/2: F0 -66.595,
+  F1 +66.492), 1127 (HFS 2P1/2 -66.544, zly znak), 1156 (tau 2p 1.5614 ns, warunkowe L7), 1196 (HFS 1S 1420.9002, 2S 177.6310 z dJ).
+JEDYNA NOWA LICZBA (arytmetyka 1173): linia 2P z QED poziomow 2P silnika = 10 969,0888 - 0,0244 = 10 969,0644 MHz (+0,0194, +1,3 sigma).
+REGULY: R1 (GLOWNA): kazda liczba kolumny doslownie w pliku out/ swojego audytu albo arytmetyka z nich (art1240.py) -> TAK / NIE.
+  R2: kolumna w kazdym wierszu 4.2 (wartosc w 6: tau 2p, 2P3/2 - 2P1/2, Lamb, HFS 2P1/2, HFS 1s, HFS 2s; reszta "--").
+  R3: kanaly F = 0 / F = 1 osobno tam, gdzie prototyp je liczy (linia 2P, Lamb); HFS = roznica F; tau F = 0 = F = 1.
+PRZEWIDYWANIE: R1-R3 TAK.  DECYZJA: TAK -> commit; NIE -> poprawki przed commitem (ujawnione).

@@ -1,0 +1,30 @@
+PREREG 1257 2026-12-22 20:22:59 -- chwila emisji z dynamiki: twierdzenie o ruchu calkowalnym miedzy fotonami i mieszanie mapy foton -> foton (787)
+
+POLECENIE AUTORA: "Zrobmy 1" po 1256 (kandydat 1: twierdzenie offline, bez biegow).  Drzewo 1b55acd3.  Kod bez zmian.
+STAN: 787 (CREM_PHASE_THRESHOLD): po kazdym fotonie prog theta = -ln(M/2pi), M = anomalia srednia w chwili fotonu; Exp(1),
+ brak pamieci (Spearman +0,03 / +0,12), p-Ps = o-Ps (spin zmienia M o ~1e-6); pierwszy prog ze strumienia; skala hazardu 8e5.
+TEZY (wyprowadzone przed preregiem, rachunek w glowie):
+ (A) Miedzy fotonami ruch jest calkowalny (torus, fazy kwaziokresowe).  Regula "emisja przy pierwszym przejsciu k, gdy faza
+  frac(k nu + phi0) trafi w okno [0, p)" (nu niewymierne) ma czasy powrotu o co najwyzej 3 wartosciach (tw. o trzech
+  odstepach, Steinhaus / Slater), a czas pierwszego trafienia z jednostajnego phi0 nie jest geometryczny / wykladniczy.
+  Wniosek: wykladniczy czas emisji nie moze wynikac z samej fazy w obrebie jednego stanu.
+ (B) Mapa foton -> foton z 787: M' = g(M) + Omega * (-ln(M/2pi)) mod 2pi, Omega = omega tau (g -- gladka zmiana anomalii przy
+  skoku orbity) jest rozciagajaca (|dM'/dM| ~ Omega/M), wiec mieszajaca: gestosc niezmiennicza M jednostajna, kolejne U = M/2pi
+  niezalezne -> brak pamieci i Exp(1) kolejnych odstepow wyprowadzone z dynamiki, jesli U0 jednostajne.
+ (C) Zostaja importem: postac F = Exp (funkcja -ln) i rozklad fazy przy przygotowaniu (U0).
+ Omega przy skali 787: tau_2p/8e5 = 2,0e-15 s, okres n 2 wodoru 1,216e-15 s -> 1,65 obiegu, Omega = 10,4; skala fizyczna
+ Omega = 2 pi x 1,32e6 = 8,3e6.  Idealizacja: ta sama Omega przy kazdym kroku (w kaskadzie stany sie zmieniaja).
+NARZEDZIE: thm1257.py (numpy; ziarno 1257).
+REGULY:
+ T1: obrot o nu = zloty podzial, sqrt 2, e - 2; okna p = 0,1 / 0,01 / 0,001: liczba roznych czasow powrotu <= 3 (9/9).
+ T2 (GLOWNA A): ten sam obrot, czas pierwszego trafienia z 1e5 jednostajnych phi0 wobec rozkladu geometrycznego(p):
+  odleglosc KS >= 0,2 we wszystkich 9 przypadkach (niewykladniczy).  Raport (bez progu): obrot 2D (dwie czestosci, okno
+  kwadrat p x p, p 0,1 / 0,03) -- KS wobec geometrycznego(p^2).
+ T3 (GLOWNA B): mapa (B) z g(M) = M + 0,3 sin M, Omega = 100, 1e3, 1e4, 8,3e6; 1e6 krokow po 1e3 rozbiegu:
+  KS histogramu U wobec jednostajnego <= 0,005, |Spearman(U_k, U_k+1)| <= 0,005, KS theta wobec Exp(1) <= 0,005;
+  wykladnik Lapunowa > 0.  Raport: Omega = 10,4 (skala 787) i g = identycznosc.
+KANALY: E1 bez spinu -- regula jednakowa dla wodoru F = 0 / F = 1 i p-Ps / o-Ps (787: spin zmienia M o ~1e-6).
+PRZEWIDYWANIE: T1, T2, T3 TAK.
+DECYZJA (z gory): wszystkie TAK -> brak pamieci miedzy fotonami wyprowadzony z mieszania mapy 787; postac Exp i rozklad fazy
+ przygotowania (U0) -- import zasady III; kandydat nastepny: U0 z dynamiki przygotowania (wychwyt, zderzenie).  T2 NIE ->
+ regula fazowa w jednym stanie moze dac zanik wykladniczy -- raport, kandydat.  T3 NIE -> 787 nie daje braku pamieci z dynamiki.

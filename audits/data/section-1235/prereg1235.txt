@@ -1,0 +1,16 @@
+PREREG 1235 2026-12-22 09:53:54 -- czesc bez spinu Ps n = 2 toru 1116 przy C 274: czy odchylki A (-1,449) i D2 - D1 (+5,506 MHz) to klasyczny alpha^6
+POLECENIE AUTORA: "Zgodnie z rekomendacja" po 1234 (kandydat 1: jedyna niesprawdzona pozycja R2 bilansu).  Drzewo bazowe cbdb4855.
+SPRAWDZENIE ZAMKNIETYCH ETAPOW: 1204 (ZP_k2, orbita (2, 1/2)), 1205 (P_ZP_k2, (2, 3/2)), 1230 / 1233 (1S przy C 274: relatywistyczne).
+BIEGI: 2, local1159 bez zmian (jak odniesienia): S274 = ZP_k2 z 1204, P274 = P_ZP_k2 z 1205, jedyna zmiana C=137 -> C=274
+  (E0, KAPPA, GAM, H, TEND bez zmian -- jak w 1230).  xargs -P 2, ulimit -v 2500000, nice 5.
+ODCZYT: rd z ana1112 jak ana1205, okno WL (1e5, 2e5); cel Sommerfeld(mu) + BG z alpha = 1/274, C^2 = 274^2.  q = (D - T) / T.
+  A = S - P (odchylka od celu A); D2 - D1 z 1S z 1233 (C 137 -6,9882 / C 274 -0,4141 MHz; 1S przy C 274 liczony local1215 w 1230 --
+  ujawnione, przelaczniki 1215 wylaczone).  r = q(274) / q(137).
+WIEDZA PRZED PREREGIEM: test skryptu na czesci C 137 (odtwarza 1204 D -18 137,9129 i A -14 602,1285; odchylka S -1,482, P -0,033 MHz).
+  Wynika z tego, ze A jest zdominowane przez orbite S; r_P bedzie w szumie (oczekiwane D - T przy C 274 ~ -0,002 MHz) -- tylko raport.
+REGULY: H1235h: oba biegi END bez STOP, |J - 2| <= 1e-4, |x| <= 1e-3.
+  H1235c (GLOWNA): r_A i r_D w [0,2; 0,3] -> relatywistyczna; [0,85; 1,15] -> stala; inaczej -> inna.  r_S, r_P raport.
+PRZEWIDYWANIE: obie relatywistyczne (60 %), jedna lub obie inne (30 %), stala (10 %).
+DECYZJA (z gory): obie relatywistyczne -> pozycja R2 bilansu 1234 zamknieta (wszystkie odchylki toru Ps = klasyczny alpha^6),
+  linie z 1231 mozna podac bez tych odchylek (post hoc 1233: 1S-2S +11,78 MHz, nu_J -4,11 / -1,56 / -2,73); inaczej -> raport, bez poprawek linii.
+KANALY: biegi bez spinu (p-Ps = o-Ps z konstrukcji).

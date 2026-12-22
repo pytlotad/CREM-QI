@@ -32,7 +32,7 @@ def rdrun(nm, n):
     R = dict(t=c['t'], D=Dc, J=J, Lk=c['L'] - c['Lcm'], Jr=c['Jr'], rmin=c['rmin'], rmax=c['rmax']); return {q: av(R, q, *WL) for q in ('D', 'J', 'Lk', 'Jr', 'rmin', 'rmax')}
 res = {}
 for n, runs in ((1, ('D1k4', 'D1k8')), (2, ('D2k2', 'D2k4'))):
-    nn = mp.mpf(n); L0 = mp.mpf(.5); E = mp.findroot(lambda E: pr.acts(E, L0)[0] - (nn - L0), Mc2 - mu / (2 * nn ** 2), tol=mp.mpf(10) ** -24);   # etorus of cdarw817 uses SI HBAR (fixed after the first run) jc, lk, r1, r2 = pr.acts(E, L0); Dlab = E - Mc2 + mu / (2 * nn ** 2); kl = kap(Dlab, n)
+    nn = mp.mpf(n); L0 = mp.mpf(.5); E, _ = mp.findroot(lambda E, L: [pr.acts(E, L)[0] + L - nn, L - L0], (Mc2 - mp.mpf(mu) / (2 * nn ** 2), L0), tol=mp.mpf(10) ** -22);   # 2D as lab1243 (etorus uses SI HBAR; 1D secant hit E = Mc^2) jc, lk, r1, r2 = pr.acts(E, L0); Dlab = E - Mc2 + mu / (2 * nn ** 2); kl = kap(Dlab, n)
     P(f'{n}S etykieta: J_r,can - (n - 1/2) {mp.nstr(jc - nn + .5, 4)}, <L_kin> - 1/2 {mp.nstr(lk - .5, 8)}, r {mp.nstr(r1, 10)} / {mp.nstr(r2, 10)}; kappa(D_lab) {kl:+.6f}')
     res[n, 'V'] = kl
     for nm in runs:

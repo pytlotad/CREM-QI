@@ -22,3 +22,17 @@ KANALY: wodor, p-Ps i o-Ps osobno (okno i E1 bez spinu -- przewidywanie jednakow
 DECYZJA (z gory): K2 TAK -> pamiec i Omega_eff z 1258 to artefakt przyspieszenia hazardu (okno 33 orbit >> czas zycia przy skali
  8e5); przy skali fizycznej (tau 2p ok. 1e6 orbit) okno wyplaca sie w ~3e-5 czasu zycia -- bez skutku; silnik bez zmian; dopisek
  do 787 / 1258.  K2 NIE -> okno nie tlumaczy; raport, kandydat.
+
+UZUPELNIENIE 1 (2026-12-22 20:31:50)
+CZASY: prereg f71f732e; chk1259.py 20:31.
+ODSTEPSTWA: brak.  Sprostowanie liczby w DECYZJI: okno 33 orbit n 3 = 111 orbit n 2 wobec tau 2p ok. 1,3e6 orbit n 2 -> 8,5e-5
+ czasu zycia (nie 3e-5); wniosek bez zmian.
+WYNIKI (out/chk1259.txt): K1 TAK.  S przy Omega 3,0525 / 10,302:
+ D: H 0,318 / 1,538; pPs 0,570 / 1,368; oPs 0,662 / 1,274; razem 0,431 / 0,955.
+ P: H 0,095 / 0,431; pPs 0,772 / 1,188; oPs 0,820 / 1,133; razem 0,395 / 0,668.
+ tau_2p,eff = 0,486 orbity n 3 wobec okna 33,3 orbit n 3.
+WERDYKTY: K1 TAK, K2 TAK, K3 TAK.
+KANALY: wodor, p-Ps, o-Ps osobno; Ps slabiej uporzadkowane niz wodor (S 0,57 / 0,66 wobec 0,32), p = o w granicach rozrzutu.
+DECYZJA (wg preregu): pamiec faz i Omega_eff 0,30 z 1258 to artefakt przyspieszenia hazardu 8e5: foton 2p -> 1s pada, zanim okno
+ adiabatyczne fotonu 3d -> 2p obnizy orbite (faza biegnie z okresem n 3).  Przy skali fizycznej okno trwa 8,5e-5 czasu zycia --
+ bez skutku.  Silnik bez zmian; dopisek do 787 i 1258.

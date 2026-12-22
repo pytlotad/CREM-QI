@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd ta pamięć: foton płaci energię stopniowo (audyt 1259)
+
+Znaleźliśmy przyczynę zagadki z audytu 1258. W silniku foton nie obniża orbity jednym skokiem: energię oddaje
+stopniowo, przez kilkadziesiąt obiegów, bo prawdziwa fala świetlna też trwa wiele okresów. W audycie 787 sztucznie
+przyspieszyliśmy emisję prawie milion razy, więc drugi foton padał, zanim orbita zdążyła zejść po pierwszym. Faza
+biegła wtedy w tempie starej orbity, a to daje dokładnie te 0,30, które zmierzyliśmy. Przy prawdziwych czasach życia
+zejście zajmuje znikomą część czasu oczekiwania, więc w normalnych biegach ten efekt nie występuje. Silnika nie zmieniamy.
+
 #### Fotony z audytu 787 jednak pamiętają poprzednika (audyt 1258)
 
 W audycie 787 chwila każdego fotonu zależała od fazy orbity w chwili poprzedniego, a test pokazał brak pamięci.

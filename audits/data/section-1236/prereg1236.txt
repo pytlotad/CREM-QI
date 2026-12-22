@@ -1,0 +1,15 @@
+PREREG 1236 2026-12-22 10:25:57 -- Ps n = 2 bez spinu toru 1116: ekstrapolacja KAPPA -> 0 przy C 137 i C 274 (czy czesc stala z 1235 to blokada)
+POLECENIE AUTORA: "Zgodnie z rekomendacja" po 1235 (kandydat 1).  Drzewo bazowe 394fd8bb.
+ODSTEPSTWO OD KANDYDATA (ujawnione): kandydat mowil o jednym biegu (S k4); orbita P przy C 137 tez zalezy od KAPPA (k4 - k2 -0,076 MHz
+  przy odchylce -0,033), wiec dla A potrzebny tez P k4 -- 2 biegi rownolegle (ten sam czas).
+BIEGI: 2, local1159 bez zmian: S274k4 = ZP_k4 z 1204, P274k4 = P_ZP_k4 z 1205, jedyna zmiana C=274.  xargs -P 2, ulimit -v 2500000, nice 5.
+ODCZYT: jak ana1235; D0 = 2 D(k2) - D(k4) (KAPPA 2e-6 / 4e-6, liniowo); q0 = (D0 - T) / T; r0 = q0(274) / q0(137).  k2 przy C 274 z 1235.
+WIEDZA PRZED PREREGIEM (arytmetyka z 1204/1205/1235): przy C 137 D0 - T S -1,1175, P +0,0431, odchylka A0 -1,1606 MHz; przy C 274 k2 S -0,1501.
+  Jesli czesc stala 1235 (-0,31 MHz przy 137) jest blokada o stalym nachyleniu wzglednym, S k4 przy C 274 ~ k2 - 0,365/4 ~ -0,24 MHz.
+REGULY: H1236h: oba biegi END bez STOP, |J - 2| <= 1e-4, |x| <= 1e-3.
+  H1236c (GLOWNA): r0_S i r0_A w [0,2; 0,3] -> relatywistyczna; [0,85; 1,15] -> stala; inaczej -> inna.  r0_P i wzgledne nachylenie
+  KAPPA (C 274 / C 137; blokada: ~1) -- raport.
+PRZEWIDYWANIE: obie relatywistyczne (55 %), inna (40 %), stala (5 %).
+DECYZJA (z gory): obie relatywistyczne -> komorka bilansu 1234 "mieszana" -> "klasyczny alpha^6 po KAPPA -> 0" (zamknieta), linie z 1231
+  mozna podac z odchylkami po ekstrapolacji jako raport; inna -> komorka zostaje "mieszana", bez dalszego scigania (gate-then-move-on).
+KANALY: biegi bez spinu (p-Ps = o-Ps z konstrukcji).

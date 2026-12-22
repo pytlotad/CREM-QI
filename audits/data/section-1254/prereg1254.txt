@@ -37,3 +37,19 @@ DECYZJA (z gory): g TAK -> warunek stabilnosci prototypu = U*_proto/|E_n| = (4/3
  jedyna zaleznosc od mas przez mu/M (srodek masy); wpis do Model.md (rozdzial progu, 1117/1185-1188), bez zmiany silnika
  (silnik nie ma blokady psi).  a NIE -> prog wyzej niz f U* (blizej pary); raport.  d NIE przy a TAK -> prog nie skaluje sie
  jak f; raport z ustalonym stosunkiem.  b NIE -> blokada trzyma ponizej f U*; raport.
+
+UZUPELNIENIE 1 (2026-12-22 19:13:26)
+CZASY: commit preregu c9c5ca1b; dym TEND 2000 18:49 (2/2 END, rc 0, bez STOP); biegi pelne 18:49:33-19:12:39 (2/2 END t 2e5).
+ODSTEPSTWA: brak.  Odniesienie Ps S125 z runs1187.tar.xz rozpakowane do scratchpadu (PSREF).
+WYNIKI (out/ana1254.txt):
+ K080 0,8 f U* = 6,679e-8 Ha: J_end - Jref -2,818e-2, min -2,978e-2, okna 4e4 monotonicznie w dol (-2,0e-3 ... -2,65e-2);
+  moc prowadzenia / promieniowania 0,085; <sin> 0,107.
+ K125 1,25 f U* = 1,0436e-7 Ha: J_end - Jref -6,1e-5, min -1,36e-3; moc 1,018; <sin thps> 0,786;
+  <sin> U0 / (f U*) = 0,982 (f = 0,5 daloby 0,80; f = 1 -> peka).  Prog zmierzony <sin> U0 = 8,20e-8 Ha = 2,231 ueV
+  wobec f U* = 8,349e-8 Ha = 2,272 ueV (-1,8 %) i U* pary 1,3358e-7 Ha = 3,635 ueV.
+ -Wrr/cykl K125 1,0119e-6, Ps S125 5,4928e-7: stosunek 1,842 wobec 1,875 (-1,7 %).
+WERDYKTY: h TAK, b TAK, a TAK, d TAK, w TAK, r TAK.  g TAK.
+KANALY: bez spinu F = 0 i F = 1 ten sam bieg (z konstrukcji).
+DECYZJA (wg preregu): warunek stabilnosci orbity w prototypie (XRET 1, bez zwrotu mocy) = U_0 >= U*_proto,
+ U*_proto/|E_n| = (4/3) alpha n (1 + e^2/2)(1 - 2 mu/M)/L^5; jedyna zaleznosc od mas przez mu/M (srodek masy) -- trzy punkty
+ mas (wodor 1117, Ps 1187, M1 3 tu) zgodne do 2-6 %.  Wpis do Model.md; silnik bez zmian (silnik nie ma blokady psi).

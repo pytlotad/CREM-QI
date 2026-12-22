@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Kiedy orbita w prototypie jest trwała i co ma do tego masa (audyt 1254)
+
+Zapytaliśmy, czy prototyp ma warunek stabilności orbity. Ma, i to od audytu 1117: orbita trzyma się tylko wtedy, gdy
+siła prowadząca dostarcza tyle mocy, ile para traci na promieniowanie. Teraz zapisaliśmy ten warunek ogólnie. Jeśli
+próg zmierzyć w jednostkach energii wiązania orbity, to sama orbita (n, L, mimośród) daje liczbę niezależną od mas.
+Masy wchodzą tylko przez jeden ułamek, 1 − 2μ/M, czyli przez to, jak masa rozkłada się wokół środka masy. Bierze się
+on stąd, że prototyp wypromieniowuje tylko samoreakcję każdej cząstki, bez członu wspólnego. Dla wodoru ten ułamek
+jest prawie równy 1, dla pozytonium wynosi ½. Sprawdziliśmy go na ślepo na parze mas 3 : 1, gdzie przewidywaliśmy 0,625.
+Orbita pękła poniżej progu, utrzymała się powyżej, a zmierzony próg zgadza się z przewidywaniem do 2 %. To opis tego,
+jak prototyp traktuje promieniowanie, a nie nowe prawo: z pełnym promieniowaniem pary ułamek wynosi 1 i zależność
+znika (audyt 1188). Silnika nie zmienialiśmy. Bieg jest bez spinu, więc oba stany spinowe są tu identyczne.
+
 #### Teoria rozszczepienia nadsubtelnego mionu w silniku (audyt 1253)
 
 Dodaliśmy do silnika teorię rozszczepienia nadsubtelnego mionu (Eides 2019), tak samo jak wcześniej dla wodoru.

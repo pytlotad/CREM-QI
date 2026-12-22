@@ -21,3 +21,17 @@ REGULY:
 PRZEWIDYWANIE: c, z, m TAK.
 DECYZJA (z gory): z TAK -> regula wpisana do Model.md (przelaczniki, program bazowy), README, Artykul; poziomy 1241-1250 bez zmian.
  z NIE -> wpis reguly i lista biegow toru poziomow poza Z jako kandydat do powtorki.  m NIE -> raport, opis 1186-1188/1254 poprawiony.
+
+UZUPELNIENIE 1 (2026-12-22 19:46:16)
+CZASY: prereg 630ef262; chk1255.py 19:45 (out/chk1255.txt).
+ODSTEPSTWA: 4 generatory pominiete (1165, 1168, 1169, 1176: wymagaja argumentow, rc 1) -- poza torem 1241-1250 i poza H1255m.
+ Funkcja pomocnicza sret0 w chk1255.py nieuzywana (bez wplywu).
+WYNIKI: H1255c TAK (larmorOrbitAveragedPower z pairDipoleCharge).  H1255z TAK: 11/11 biegow 1241-1250 w Z (1244 C1 C2,
+ 1245, 1246, 1248, 1249 BC, 1250 N1 N2 -- te ostatnie LL 0, XRET 1).  H1255m TAK: 1186 B080/A125/A225, 1187, 1254 = M1; 1188 = F.
+ Raport: Z w 1163, 1164, 1203-1217, 1230-1236 (tor poziomow); M2 w 1189, 1190, 1193 (mieszanka 1189); M1 w 1196, 1197 (biegi
+ spadku bez zwrotu samoreakcji).  1180 i 1221 (lock1180 / lock1221, bez przelacznikow LW/LL/XRET) oznaczone M2 tylko przez brak
+ pol -- regula ich nie dotyczy (post hoc, odczyt naglowkow preregu).
+WERDYKTY: c TAK, z TAK, m TAK.
+DECYZJA (wg preregu): regula XRET = SRET wpisana; tor odczytu poziomow (1241-1250 i wczesniejsze Z) zgodny bez powtorek;
+ kandydat 1189 (XRET 0 + SRET 1) odrzucony decyzja autora; wyniki M1 (1186, 1187, 1196, 1197, 1254) i M2 (1189, 1190, 1193)
+ zostaja jako historyczne z etykieta; progi z regula: U* pary (F, 1188), bez czynnika 1 - 2 mu/M.

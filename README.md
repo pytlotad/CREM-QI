@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Jedna reguła dla promieniowania w prototypie (audyt 1255)
+
+Prototyp ma dwa przełączniki, które oddają orbicie energię traconą na promieniowanie: jeden dla promieniowania
+każdej cząstki osobno, drugi dla członu wspólnego obu cząstek. Dotąd mieszaliśmy je w różnych testach, a audyt 1254
+pokazał, że mieszanka zmienia nawet warunek stabilności orbity. Przyjęliśmy jedną regułę: albo oddajemy całą moc
+pary (tak liczymy poziomy energii), albo nic (tak liczymy progi i promieniowanie; wtedy para traci tyle, ile w
+silniku liczy wzór na dipol pary). Sprawdziliśmy, że wszystkie biegi, z których odczytywaliśmy poziomy, już tę
+regułę spełniają, więc nic nie trzeba powtarzać. Odrzuciliśmy wariant, w którym wodór jest trwały, a pozytonium
+spada po spirali: w silniku nietrwałość pozytonium bierze się z anihilacji, nie ze spirali.
+
 #### Kiedy orbita w prototypie jest trwała i co ma do tego masa (audyt 1254)
 
 Zapytaliśmy, czy prototyp ma warunek stabilności orbity. Ma, i to od audytu 1117: orbita trzyma się tylko wtedy, gdy

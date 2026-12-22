@@ -1,0 +1,14 @@
+PREREG 1234 2026-12-22 09:50:33 -- bilans serii Ps toru 1116 (1204-1233): co tor liczy, z jaka dokladnoscia, co jest importem (bez biegow)
+POLECENIE AUTORA: "Zgodnie z rekomendacja" po 1233; rekomendowany kandydat 2 (wodor n = 2 metoda Ps) okazal sie powtorzeniem
+  zamknietego toru 1116 (1173: rozklad linii 2P per F, reszta 2P1/2 "bez scigania"; test C 274 w szumie okien) -- ujawnione,
+  autor wybral (AskUserQuestion) kandydata 3: podsumowanie serii Ps.  Drzewo bazowe 282c1055.
+WIEDZA PRZED PREREGIEM: wszystkie liczby znane z 1214-1233 (zebrane z plikow out przed preregiem); tabela to zestawienie, nie pomiar.
+REGULY:
+ R1 (GLOWNA): kazda liczba tabeli wystepuje doslownie w pliku out/ swojego audytu (sum1234.py, lista sprawdzen) -> TAK / NIE.
+ R2: kazdy skladnik Ps ma klase z zamknietej listy (dynamika = LO / + import / import / wejscie mierzone / odchylka klasyczna
+  alpha^6 sprawdzona przy C 274 / odchylka niesprawdzona) -> TAK / NIE; liczba niesprawdzonych raportowana.
+ R3: kanal (p-Ps / o-Ps / oba / bez spinu) w kazdym wierszu -> TAK / NIE.
+PRZEWIDYWANIE: R1 TAK, R2 TAK z jednym niesprawdzonym (czesc bez spinu 2S), R3 TAK.
+DECYZJA (z gory): R1 TAK -> tabela sum1234.md do Model.md jako bilans serii (akapit audytu 1234), seria Ps zamknieta formalnie;
+  R1 NIE -> poprawic liczby wg plikow zrodlowych (ujawnic) i dopiero wtedy wpis.
+KANALY: w tabeli per wiersz.

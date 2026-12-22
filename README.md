@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd klasyczna poprawka wyższego rzędu? Nie z lagranżjanu Darwina (audyt 1241)
+
+Chcieliśmy wyprowadzić liczbę, która opisuje klasyczną poprawkę wyższego rzędu prototypu w pozytonium (około 1,1).
+Policzyliśmy ją z najprostszej klasycznej teorii dwóch ładunków, która jest dokładna w pierwszej poprawce
+relatywistycznej (lagranżjan Darwina). Wyszło około −0,7, czyli przeciwny znak. Poprawka prototypu pochodzi więc
+z członów pola, których ta teoria nie ma, a w tym rzędzie klasyczna fizyka nie daje jednej odpowiedzi. Dlatego linie
+pozytonium podajemy bez tej klasycznej poprawki, z kwantową poprawką tego samego rzędu z literatury — i nic nie jest
+liczone podwójnie.
+
 #### Wodór z prototypu w tabelach artykułu (audyt 1240)
 
 Dodaliśmy kolumnę prototypu także do tabeli wodoru. Tor wodoru zamknęliśmy wcześniej, więc wpisaliśmy tylko istniejące

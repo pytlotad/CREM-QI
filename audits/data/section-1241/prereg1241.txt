@@ -16,3 +16,16 @@ PRZEWIDYWANIE: Darwin 35 %, poza Darwinem 50 %, posrednie 15 % (817: dwa wariant
 DECYZJA (z gory): Darwin -> kappa wyprowadzone (klasyczny alpha^6 toru = Darwin z dokladna kinetyka); wtedy raport, ile tego jest w imporcie
   m alpha^6 (rzad recoil) -- bez zmian linii.  Poza Darwinem / posrednie -> raport; droga 817 zostaje zamknieta (bez rachunku 1/c^4).
 KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).
+
+UZUPELNIENIE 1 (2026-12-22 11:10:11)
+CZASY: kap1241.py po commicie preregu (8ca3431e); out/kap1241.txt, out/run1241.log.  ODSTEPSTWA: brak.
+WYNIKI: V1 TAK (5,6e-37), V2 TAK (q 2,0e-9).  Lagranzjan Darwina z dokladna kinetyka: 1S q -3,965e-5 (C 137), -9,911e-6 (C 274),
+  kappa_D -0,7441 / -0,7441 (stosunek 0,99991); 2S q -3,654e-5 / -9,134e-6, kappa_D -0,6858 / -0,6857 (0,99993).
+  Tor (KAPPA -> 0): 1S +1,167, 2S +1,156.  kappa_D / kappa_tor - 1 = -1,64 (1S), -1,59 (2S).
+WERDYKTY: V1, V2 TAK.  H1241k: 1S poza Darwinem, 2S poza Darwinem.  Przewidywanie (poza Darwinem 50 %) trafione.
+DECYZJA (wg preregu): raport; droga 817 zostaje zamknieta (bez rachunku 1/c^4).
+POST HOC (nie regula): lagranzjan Darwina ma alpha^6 przeciwnego znaku niz tor; roznica kappa_tor - kappa_D = +1,91 (1S), +1,84 (2S) --
+  jak samo kappa_tor prawie niezalezna od n.  Cel Sommerfeld(mu) + BG nie jest wiec "dokladnym klasycznym" poziomem dwoch cial w alpha^6
+  (Darwin odbiega od niego o -0,74 alpha^2 wzglednie), a tor odbiega od Darwina o ~ +1,9 alpha^2 -- to rzad, w ktorym pracuja czlony pola
+  1/c^4 (LW) albo wariant rownan (817).  Klasyczny alpha^6 toru nie jest jednoznaczny, wiec linie Ps nalezy podawac bez niego (1236) i z
+  kwantowym m alpha^6 z importu -- podwojnego liczenia nie ma.

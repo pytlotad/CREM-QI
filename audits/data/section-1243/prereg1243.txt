@@ -1,0 +1,20 @@
+PREREG 1243 2026-12-22 11:21:10 -- kappa toru jako etykieta torusa: Darwin dokladny przy blokadach toru (J kanoniczne = n, J_r mechaniczne = 1/2)
+POLECENIE AUTORA: "Zrobmy 1" po 1242 (poprawki definicji odczytu).  Drzewo bazowe c0f00ab0.
+ZMIANA PLANU (ujawniona, przed preregiem):
+ (1) Rachunek zaburzen pierwszego rzedu (w odpowiedzi do autora): dla L = L_D + eps L1 (L1 z przyspieszeniami, Ostrogradski) na orbicie
+  zaburzonej <E_D> = E - eps<E1>, J_D = J - eps dJ; przy blokadzie J_D = n odczyt = E_D(n) + eps (omega dJ - <L1> - <E1>) = E_D(n), bo
+  omega dJ = <pi.v> = <L1> + <E1>.  Odczyt w definicjach Darwina jest slepy na czlony 1/c^4 w pierwszym rzedzie -- hipoteza 1242
+  ("definicje + 1/c^4") w tej postaci odpada; transformacja kontaktowa nie jest potrzebna.
+ (2) Kod local1159: angmom = sum x cross p (p mechaniczne gamma m v); zegar chi RCLK 1 liczy radialne dzialanie z pedem mechanicznym
+  (p_rel.r^)(v_rel.r^); zegar psi -- dzialanie kanoniczne (CANON 1).  Biegi 1233 (okno 1e5-2e5): J kanoniczne - 1 = -1,8e-7, J_r - 1/2 =
+  +3,4e-7, kolumna L (mechaniczne, srednia cyklu) - 1/2 = -3,337e-5 (C 137), -8,121e-6 (C 274).  Pair (1241) etykietowal torus
+  kanonicznymi J_r = L = 1/2 -- inny torus.
+METODA: Pair z cdarw817 (bez zmian) + podklasa: J_r,kin = (1/pi) int F v_r dr, srednia czasowa L_kin = r F v_t; torus z J_r,kin = n - 1/2,
+  J_r,can + L_can = n (findroot 2D); 1S, 2S; C 137, 274; q i cel jak 1241.
+REGULY: V1 (walidacja, GLOWNA dla metody): <L_kin> - 1/2 z emulacji wobec kolumny L toru, stosunek w [0,9; 1,1] przy C 137 i 274.
+  H1243k (GLOWNA, 1S i 2S): |kappa_lab / kappa_tor - 1| <= 0,10 -> "etykieta" (kappa toru = Darwin na torusie toru; przeciwny znak
+  wobec 1241 to roznica etykiet kanoniczne / mechaniczne); > 0,25 -> "poza etykieta"; pomiedzy -> posrednie.
+PRZEWIDYWANIE: V1 TAK (70 %); H1243k etykieta (45 %), posrednie (25 %), poza (30 %).  Wynikow nie liczylem.
+DECYZJA (z gory): etykieta -> kappa toru wyprowadzone (Darwin dokladny + blokada chi na dzialaniu mechanicznym); klasyczny alpha^6 toru
+  to efekt definicji blokady L, fizyczny alpha^6 orbity klasycznej to 2PC (1242); linie bez zmian (1236).  Inaczej -> raport.
+KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).

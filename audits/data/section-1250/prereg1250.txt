@@ -26,3 +26,9 @@ WYNIKI: V1 TAK (N1 J - 1 -2,1e-7, J_r +3,5e-7; N2 J - 2 +7,5e-8, J_r +2,6e-6; be
 WERDYKTY: V1 TAK.  H1250: nie z pary LL (|Delta| 0,002 <= 0,08).  Raport 2S: |Delta| 0,037 <= 0,08.  Przewidywanie trafione (50 %).
 DECYZJA (wg preregu): reszta 1S nie pochodzi z pary samoreakcji LL + SAVG; zostaja pola LW wyzszego rzedu (w 2. rzedzie, bo 1. rzad
   odczyt nie widzi -- 1243) albo prowadzenie (KAPPA -> 0 jej nie usuwa, 1245) -- wpis do bilansu, watek zamkniety.  Linie bez zmian.
+
+UZUPELNIENIE 2 (2026-12-22 16:28:09) -- SPROSTOWANIE DECYZJI
+"pola LW wyzszego rzedu (w 2. rzedzie)" w UZUPELNIENIU 1 jest niespojne: efekt 2. rzedu czlonu 1/c^4 skaluje sie jak 1/c^8, a reszta 1S jak
+  alpha^6 (r 1,043, 1246).  Poprawnie: alpha^6 to 1. rzad w 1/c^4; twierdzenie 1243 obejmuje tylko zaburzenia lagranzowskie (zachowana
+  energia), wiec zostaja: nielagranzowskie (niezachowawcze) czesci pol LW rzedu 1/c^4 albo czlony 1/c^4 w samych definicjach odczytu;
+  prowadzenie KAPPA mniej prawdopodobne (ekstrapolacja k -> 0 reszty nie usuwa).  Zrodlo nieustalone; watek zamkniety bez zmian.

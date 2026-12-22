@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Fotony z audytu 787 jednak pamiętają poprzednika (audyt 1258)
+
+W audycie 787 chwila każdego fotonu zależała od fazy orbity w chwili poprzedniego, a test pokazał brak pamięci.
+Sprawdzaliśmy jednak tylko czas pierwszego fotonu wobec odstępu do drugiego. Teraz porównaliśmy same fazy obu fotonów
+w tych samych zapisanych danych. Są wyraźnie powiązane, w wodorze i w obu stanach pozytonium. To zgadza się z
+rachunkiem z audytu 1257: przy przyspieszonym czasie, jakiego wtedy użyliśmy, mieszanie jest słabe; przy prawdziwych
+czasach życia pamięć znika. Nie zgadza się za to tempo, w jakim faza przyrasta między fotonami: jest ok. trzy razy
+wolniejsze, niż wynika z okresu orbity. Tego jeszcze nie rozumiemy.
+
 #### Czy chwila wysłania fotonu może wynikać z ruchu (audyt 1257)
 
 Sprawdziliśmy na papierze i w krótkim rachunku, ile z momentu emisji fotonu da się wyprowadzić z ruchu. Dopóki atom

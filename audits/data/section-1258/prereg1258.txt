@@ -26,3 +26,20 @@ PRZEWIDYWANIE: c TAK, m "pamiec", s TAK.
 DECYZJA (z gory): "pamiec" -> 787 (H787m) nie badal tej pamieci; przy skali 8e5 fazy kolejnych fotonow sa zalezne (zgodnie z 1257),
  przy skali fizycznej (Omega 8,3e6) znikoma -- dopisek do 787 w Model.md; postulat "brak pamieci" 787 obowiazuje tylko przy skali
  fizycznej.  "brak" -> silnik miesza silniej niz mapa idealna (np. hazard zmienny w orbicie, c NIE) -- raport.  "posrednie" -> raport.
+
+UZUPELNIENIE 1 (2026-12-22 20:28:40)
+CZASY: prereg ecce0d3c; ana1258.py 20:27.
+ODSTEPSTWA: brak w regulach.  Po fakcie dopisany post1258.py (skan Omega) -> out/post1258.txt.
+WYNIKI (out/ana1258.txt), zestaw P (prog z fazy), N 100 kazdy, bez pominietych (refused 2 w H, poza parami):
+ H: Dt/(theta tau) mediana 1,0016; S 0,431, S_U 0,105, Spearman(U1, U2) +0,492.
+ pPs: 1,0007; S 1,188, S_U 0,219, Spearman +0,749.   oPs: 1,0007; S 1,133, S_U 0,346, Spearman +0,736.
+ P lacznie N 300: S 0,668.  Zestaw D (kontrola Poissona, N 30): S 1,538 / 1,368 / 1,274, lacznie 0,955.
+WERDYKTY: V TAK; H1258c TAK (1,0009); H1258m "pamiec" (S 0,668); H1258s NIE (pPs 1,19, oPs 1,13).
+DECYZJA (wg preregu): "pamiec" -> przy skali 8e5 fazy kolejnych fotonow 787 sa zalezne (Spearman +0,49 / +0,75 / +0,74), czego
+ H787m (Spearman(t1, Dt)) nie badal; brak pamieci 787 obowiazuje tylko przy skali fizycznej (1257: ~3/Omega); dopisek do 787.
+PO FAKCIE (nie werdykt): S_U (bez Omega) 0,10-0,35 jest duzo mniejsze niz S z Omega 10,30, wiec przyrost fazy na 2p nie ma postaci
+ Omega theta z okresu Keplera n 2.  Skan Omega minimalizujacy S: zestaw D (theta niezalezne od U1, test czysty) H 3,06, pPs 3,06,
+ oPs 3,70 (S 0,31 / 0,57 / 0,65); zestaw P: H 3,00 (S 0,088), Ps 0,78-0,80 (zdegenerowane, bo theta = -ln U1).  Efektywny
+ przyrost ok. 0,30 Omega_Kepler(n 2) -- przyczyna nieustalona (np. inny okres orbity miedzy fotonami albo definicja M po skoku);
+ dopasowanie jednego parametru na N 30-100 obniza S, wiec liczby orientacyjne.  Hazard staly w czasie (c TAK).
+KANALY: wodor (787 bez rozroznienia F), p-Ps i o-Ps osobno -- Ps: p = o w granicach rozrzutu (787: spin zmienia M o ~1e-6).

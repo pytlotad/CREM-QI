@@ -16,3 +16,18 @@ PRZEWIDYWANIE: V0, V1 TAK (90 %); H1248d potwierdzona (65 %), nierozstrzygalne (
 DECYZJA (z gory): potwierdzona + Darwin -> wiersz 2S / 2P: 2P z RCAN 1 = Darwin, definicja blokady wyjasnia tez 2P; inaczej raport.
   Linie bez zmian (alpha^6 import).  Biegi i rachunek offline rownolegle (3 procesy, 4 rdzenie).
 KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).
+
+UZUPELNIENIE 1 (2026-12-22 15:09:15)
+CZASY: biegi 14:37-15:07, dar1248.py rownolegle (koniec po biegach), oba po commicie preregu (c9aaacf5); ana1248.py -> out/ana1248.txt.
+  ODSTEPSTWA: brak.
+WYNIKI: V0 TAK (6,9e-26).  kappa_D,kan 2P -0,080758 (C 274 -0,080757); kappa_lab +0,033939 (L_can - 3/2 -4,44e-6, <L_kin> - 3/2 -9,435e-6);
+  przewidywanie Delta -0,11470.  V1 TAK (J - 2 <= 5e-8, J_r - 1/2 <= 4,7e-6).
+  kappa: mech. k2 +0,1733, k4 +0,5759; kan. k2 +0,0632, k4 +0,4723.  Delta: k2 -0,1101 (Delta D +0,0207 MHz), k4 -0,1036 (+0,0195 MHz);
+  odchylki wzgl. -0,040 / -0,097.  kappa0: mech. -0,2293, kan. -0,3459 (D0 - T +0,065 MHz); reszta wobec Darwina kan. -0,2651
+  (przy zegarze mech. wobec kappa_lab: -0,2632 -- ta sama).
+  Raport: przesuniecie x (kan. - mech.) +4,23e-6 (k2), +3,91e-6 (k4) wobec przewidywania -(L_can - 3/2) = +4,44e-6.
+WERDYKTY: V0, V1 TAK.  H1248d: przyczyna potwierdzona (max 0,097 <= 0,10).  H1248a: poza (-0,265; prog 0,25).
+  Przewidywanie: H1248d trafione, H1248a nie (50 %).
+DECYZJA (wg preregu): raport.  Definicja blokady chi wyjasnia tez 2P (Delta zgodne).  Reszta 2P wobec Darwina -0,265 jednostki kappa
+  = -0,050 MHz, niezalezna od zegara; dla 2P lezy w zakresie, w ktorym ekstrapolacja KAPPA byla w 1236 niepewna (nachylenie k4 - k2
+  0,40 kappa przy reszcie 0,27; r0_P "inna"), wiec "poza" jest slabe -- zastrzezenie zapisane z gory.  Linie bez zmian.

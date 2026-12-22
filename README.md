@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Stan 2P potwierdza to samo wyjaśnienie (audyt 1248)
+
+Sprawdziliśmy ostatni stan, którego jeszcze nie testowaliśmy: 2P, orbitę mniej wydłużoną niż stany S. Teoria
+Darwina przewiduje, że zmiana definicji zegara przesunie tu poprawkę dziesięć razy słabiej niż w stanach S, o −0,115.
+Prototyp dał −0,110 i −0,104 przy dwóch siłach prowadzenia, więc wyjaśnienie trzyma się i tutaj. Po przejściu do zerowego
+prowadzenia 2P odbiega od teorii Darwina o 0,05 MHz, czyli tyle, ile wynosi niepewność tej ekstrapolacji. Linie bez zmian.
+
 #### Bilans prototypu uaktualniony po wyjaśnieniu poprawki (audyt 1247)
 
 W podsumowaniu prototypu poprawkę części bez spinu opisywaliśmy jako klasyczny efekt rzędu α⁶. Po ostatnich

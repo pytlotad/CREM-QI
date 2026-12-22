@@ -1,0 +1,16 @@
+PREREG 1252 2026-12-22 16:58:19 -- import #26 dla mionu: rozplatanie kola z m_mu/m_e (stosunek mas niezalezny od teorii HFS mionu)
+POLECENIE AUTORA: "Zrobmy 2" po 1251.  Drzewo bazowe 74b98797.
+TLO: 1161 odlozyl #26 dla mionu, bo m_mu/m_e w CODATA pochodzi glownie z HFS mionu + teorii, wiec import teorii HFS odtworzylby pomiar
+  z konstrukcji.  Silnik: m_mu/m_e 206,768282702, HFS 1S +0,9000 MHz (+201,6 ppm) od Liu 1999 (1160).
+LITERATURA (przed preregiem, WebSearch, ujawnione): Liu i in., PRL 82, 711 (1999): z dwoch linii Zeemana w silnym polu mu_mu/mu_p =
+  3,183 345 13(39) (120 ppb) i Delta nu = 4 463 302 765(53) Hz; dopasowanie Breita-Rabiego z poprawkami zwiazanego g (podany stosunek dla
+  wolnego mionu -- zalozenie ujawnione), bez teorii HFS.  CODATA 2022 laczy te linie z teoria HFS; Eides (arXiv:2510.07281) krytykuje opis
+  wejscia teorii w CODATA.
+METODA: kol1252.py: r_niez = (g_mu/g_e) |mu_e/mu_p| / (mu_mu/mu_p) (|mu_e/mu_p| 658,21068789 i g_e z CODATA 2022, g_mu jak w silniku);
+  propagacja do nu_F ~ (m_e/m_mu)(1 + m_e/m_mu)^-3.  Wartosci nie liczylem.
+REGULY: L1 (GLOWNA): niepewnosc nu_F z r_niez <= 0,1 x |reszta HFS silnika| (0,09 MHz) -> TAK: kolo rozplatane, import #26 dla mionu
+  z r_niez mozliwy jako test (nie odtworzenie pomiaru).  L2: r_niez wobec r_CODATA 2022 206,7682827(46): |z| <= 2 -> zgodne.
+PRZEWIDYWANIE: L1 TAK (95 %; 120 ppb ~ 0,5 kHz), L2 zgodne (85 %).
+DECYZJA (z gory): L1 TAK -> nastepny krok: import #26 dla mionu (teoria HFS mionu z literatury, r_niez albo r silnika z jawna roznica),
+  zmiana domyslna z wylacznikiem, regresja, walidacja autora; L1 NIE -> #26 mionu zamkniety jako nierozstrzygalny.  Kod bez zmian.
+KANALY: HFS = F = 1 - F = 0 (jeden przedzial); r niezalezne od kanalu.

@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pozytonium przeliczone spójnie (audyt 1231)
+
+Po znalezieniu efektu relatywistycznego przeliczyliśmy wszystkie linie pozytonium jeszcze raz, porównując prototyp
+z teorią na tym samym poziomie dokładności. Okazało się, że wszystkie skoki fazy w prototypie — Darwin, kontakt,
+anihilacja — dają dokładnie to, co teoria rzędu wiodącego, do jednej stutysięcznej. Jedyne odchyłki samej dynamiki to
+kilka MHz w części bez spinu. Z poprawkami kwantowymi z literatury linie pozytonium odbiegają od pomiarów o 3–17 MHz,
+a czasy życia mieszczą się w niepewności pomiarów.
+
 #### Wspólna nadwyżka to efekt relatywistyczny (audyt 1230)
 
 Żeby sprawdzić, skąd prototyp ma we wszystkich biegach przesunięcie o dwie dziesięciotysięczne za duże, puściliśmy

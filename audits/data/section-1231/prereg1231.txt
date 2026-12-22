@@ -13,3 +13,16 @@ PRZEWIDYWANIE: l TAK, p TAK.
 DECYZJA (z gory): TAK -> bilans Ps toru 1116 spojny na poziomie LO; linie z importami QED (alpha^5) w 10-25 MHz, reszta = m alpha^6 i wyzej +
   odchylki czesci bez spinu (A, D) od celow; nastepnie tabela zgodnosci.  NIE -> raport, ktora linia.
 KANALY: o-Ps (nu_J, 1S - 2S, tau o-Ps), p-Ps (tau p-Ps), oba (singlet, HFS).
+
+UZUPELNIENIE 1 (2026-12-22 09:42:51)
+CZASY: ana1231.py po commicie preregu (99062880); out/ana1231.txt.  ODSTEPSTWA: prereg mial 5 znakow spoza ASCII (alfa w "m alpha^6"),
+  zamienione przed commitem; tresc bez zmian.
+WYNIKI: po korekcie B / C o-Ps / C p-Ps od LO z g_e: n 1 -1,2e-7 / -3,1e-7 / +2,6e-7; n 2 -1,8e-6 / +4,8e-6 / -7,4e-6.  A bez alpha^6 celu
+  -14 600,494 (-1,449 od LO); D2 - D1 bez alpha^6 celu 96 838,235 (+5,506 od LO; alpha^6 celow -1,634 / +11,302).  c 10 956,356 MHz.
+  nu0 18 495,463 MHz -5,557 (z -9,1; z m alpha^6 -3,27); nu1 13 009,409 -3,011 (z -1,8; -1,34); nu2 8 623,760 -4,180 (z -4,4; -2,56); singlet
+  11 182,499 +2,499 (z +0,4); 1S - 2S 1 233 607 233,685 MHz +17,285 (z +5,4; z m alpha^6 +10,17); HFS 1S 203 381,120 -7,980 (z -10,8; z alpha^6 ln
+  +11,15); tau p-Ps 125,161509 ps (z +0,72), o-Ps 142,045781 ns (z +0,32), rho 0,999999.
+WERDYKTY: H1231l TAK, H1231p TAK.  Przewidywanie trafione (rozstrzygniete przed preregiem, ujawnione).
+DECYZJA (wg preregu): bilans Ps toru 1116 spojny na poziomie LO: wszystkie przesuniecia fazowe (Darwin, kontakt, anihilacja) = LO do 1e-5,
+  jedyne odchylki dynamiki to czesci bez spinu wobec celow Sommerfelda (A -1,45 MHz, D2 - D1 +5,51 MHz; 1S D - T -6,99).  Linie z importem
+  alpha^5: nu_J -5,6...-3,0, singlet +2,5, 1S - 2S +17,3, HFS -8,0 MHz; reszta = m alpha^6 i wyzej + odchylki A / D.  Nastepnie tabela zgodnosci.

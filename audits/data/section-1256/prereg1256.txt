@@ -1,0 +1,25 @@
+PREREG 1256 2026-12-22 19:50:27 -- reszta alpha^6 toru 1S (+0,39 alpha^2): czy to krzywizna ekstrapolacji KAPPA -> 0 (trzeci punkt k2, kontrola k16)
+
+POLECENIE AUTORA: "Zrobmy 1" po 1255 (zrodlo klasycznego alpha^6 toru 1S).  Drzewo a45d0b10.
+STAN: 1S z RCAN 1 przy C 137: kappa0 = -0,356 (D0 = 2 D(k4) - D(k8)) wobec Darwina kanonicznego -0,744, reszta +0,388
+ (D0 - T +2,182 MHz; 1245); przy C 274 reszta +0,405 (r 1,043, 1246); nie z zegara (1244), nie z pary LL (1250); 2S zgodne
+ z Darwinem (+0,030).  Liniowosc D(KAPPA) dla 1S nigdy nie sprawdzona: tylko punkty k4, k8 (2S: k2, k4).
+WIEDZA PRZED PREREGIEM (ujawniona): (1) w biegu C1 (1244) czlony fazowy i cm odczytu sa zerowe (bez spinu), D = EJs + mu/(2J^2);
+ (2) poprawka relatywistyczna do dE/dJ przy odchylce blokady J - n = -1,79e-7 daje tylko -0,047 MHz (1S), +0,013 MHz (2S) --
+ odpada jako zrodlo; (3) nachylenie D(k8) - D(k4) = +0,165 MHz (C 137), +0,039 (C 274): ~1/C^2 w MHz, czyli stale w kappa --
+ artefakt KAPPA skalowalby sie jak alpha^6 i nie jest wykluczony przez 1246.  (4) Aby krzywizna dala cala reszte, odchylka
+ D(k2) od prostej przez k4, k8 musi wynosic ok. -0,82 MHz (5x wiecej niz cale nachylenie k4 -> k8) -- oczekuje "liniowe".
+BIEGI (local1244 bez zmian, xargs -P 2): C1k2 = S1_ZP_k4 (1207) z KAPPA = KAPR = -2e-6, RCAN=1; C1k16 = to samo z -1,6e-5
+ (kontrola, tylko raport).  C 137, TEND 2e5, okno 1e5-2e5, odczyt rdn jak ana1245.  Punkty k4, k8: C1 (1244), C1k8 (1245).
+ANALIZA (ana1256.py): dev = D(k2) - (3 D(k4) - D(k8))/2;  kappa0 kwadratowe z k2, k4, k8: D0q = 8/3 D2 - 2 D4 + 1/3 D8
+ (= D0lin + 8/3 dev);  reszta_q = kappa0q - (-0,744132).  Raport: D(k16) wobec prostej i paraboli.
+REGULY:
+ V: oba biegi END bez STOP, |J - 1| <= 1e-4, |J_r - 1/2| <= 1e-5 (C1k16 tylko raport).
+ H1256 (GLOWNA): |dev| <= 0,15 MHz -> "liniowe" (reszta nie z krzywizny KAPPA);  dev <= -0,41 MHz -> "krzywizna" (co najmniej
+  polowa reszty);  pomiedzy -> "posrednie".
+ H1256s: znak: jesli "krzywizna", reszta_q w [-0,2; +0,2].
+KANALY: bez spinu -- p-Ps = o-Ps (i F = 0 = F = 1) z konstrukcji.
+PRZEWIDYWANIE: "liniowe".
+DECYZJA (z gory): "liniowe" -> ekstrapolacja KAPPA wykluczona; zostaja definicje odczytu (EJs) i nieLagranzowskie / z przyspieszeniem
+ czlony 1/c^4 poza zalozeniami twierdzenia 1243 -- kandydaci.  "krzywizna" -> kappa0 1S przeliczone kwadratowo (1245, 1246
+ poprawione), sprawdzenie 2S trzecim punktem jako kandydat.  "posrednie" -> raport.

@@ -12,3 +12,11 @@ REGULY: R1 (GLOWNA): kazda nowa liczba z art1237 (zrodla doslownie) -> TAK / NIE
 PRZEWIDYWANIE: R1-R3 TAK.
 DECYZJA (z gory): TAK -> commit; NIE -> poprawki przed commitem (ujawnione).
 KANALY: kanal w kazdym wierszu tabeli 4.1 (jak w tabeli: p-Ps, o-Ps, HFS oba).
+
+UZUPELNIENIE 1 (2026-12-22 10:52:52)
+CZASY: art1237.py i doc1237.py po commicie preregu (47d33f8f).  ODSTEPSTWA: brak (komorki z testu przed preregiem bez zmian).
+WYNIKI: kolumna w 15 wierszach 4.1 (w preregu nie liczylem -- 15, nie 14 jak w pierwszej wersji wiersza Model.md, poprawione przed
+  commitem); wartosc toru w 7: tau p 125,1615 ps (+0,015 %), tau o 142,0458 ns (+0,006 %), HFS 203,3811 GHz (-13,1 MHz, -6,3 sigma [I14];
+  -7,98, -10,8 sigma [R84]), 1S-2S +17,285 MHz (+5,4 sigma; [1236] +11,25, z m alpha^6 +4,13), 2^3P 5,4861 / 4,3856 GHz, nu_J -5,56 /
+  -3,01 / -4,18 MHz ([1236] -4,40 / -1,85 / -3,02), singlet +2,50 MHz (+0,4 sigma).  5.3: 3 wiersze + zdanie o stanie tabeli; [R84].
+WERDYKTY: R1 TAK, R2 TAK, R3 TAK.  DECYZJA: commit.

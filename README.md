@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pozytonium z prototypu w tabelach artykułu (audyt 1237)
+
+Tabela zgodności z pomiarami w artykule pokazywała dotąd tylko silnik. Dodaliśmy do niej kolumnę prototypu: te same
+importy kwantowe, ale rząd wiodący policzony z dynamiki toru. Prototyp jest w każdym wierszu nieco dalej od pomiaru
+niż silnik, ale w tym samym rzędzie wielkości, a odstępy między poziomami 2³P zgadzają się z silnikiem do 0,3 MHz.
+Przy okazji poprawiliśmy w opisie prototypu trzy wiersze pozytonium, które pochodziły sprzed ostatniej serii audytów.
+
 #### Stan 2S: hipoteza potwierdzona, bilans pozytonium domknięty (audyt 1236)
 
 Sprawdziliśmy hipotezę z poprzedniego kroku. Po usunięciu wpływu siły prowadzenia (dwa biegi z inną siłą

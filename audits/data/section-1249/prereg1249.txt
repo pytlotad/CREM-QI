@@ -1,0 +1,16 @@
+PREREG 1249 2026-12-22 15:33:16 -- skala a biegow przesuniecia S toru 1116 z kanonicznym zegarem chi (RCAN 1): czy a = 1,93e-4 to definicja blokady
+POLECENIE AUTORA: "Zrobmy 1" po 1248.  Drzewo bazowe e15a379b.
+SPRAWDZENIE ZAMKNIETYCH ETAPOW: 1229 (a z B1_k4 1,9333e-4 przy n 1; Ferrell tlumaczy ok. 40 %: 8,658e-5), 1230 (a skaluje sie 1/C^2,
+  r 0,2507), 1247 (dopisek: zwiazek z blokada chi niesprawdzony).  RCAN tylko w 1244-1248 (biegi bez kontaktu).
+PROGRAM: local1249.cpp = local1215 (program biegow 1217 / 1229 / 1230) + RCAN przeniesione doslownie z local1244.  Testy tozsamosci (TEND 3000,
+  przed preregiem, ujawnione): (a) RCAN 0: B1_k4 local1249 = local1215 (cmp identyczne); (b) RCAN 1: S1_ZP_k4 local1249 = local1244
+  (diff identyczne) -- wiec C1 z 1244 sluzy jako odniesienie Z z zegarem kanonicznym.
+BIEG: BC = B1_k4 (1217) + RCAN=1 (C 137, KAPPA 4e-6, TEND 2e5).  ana1249.py: odczyt lev jak ana1230; S_kan = E(BC) - E(C1),
+  S_mech = E(B1_k4) - E(S1_ZP_k4) z archiwow; a = (S - LO - krzywizna) / LO jak 1229.
+REGULY: V1: BC END bez STOP, |J - 1| <= 1e-4, |J_r - 1/2| <= 1e-5, |x| <= 1e-3, kontakty = zdarzenia.  V2: a_mech odtworzone (1,9333e-4) do 1e-3.
+  H1249 (GLOWNA): rho = a_kan / a_mech: [0,9; 1,1] -> "niezalezna od zegara"; |rho| <= 0,6 -> "w duzej czesci definicja blokady";
+  inaczej -> posrednie / inna.  Raport: a_kan wobec Ferrella 8,658e-5.
+PRZEWIDYWANIE: V1, V2 TAK (90 %); H1249: niezalezna (50 %), definicja (25 %), posrednie (25 %).  Wynikow nie liczylem.
+DECYZJA (z gory): niezalezna -> skala a to fizyka toru (klasyczny alpha^6 skrzyzowany z przesunieciem), dopisek 1247 zamieniony na wynik;
+  definicja -> skala a w duzej czesci z blokady chi, wiersz bilansu poprawiony.  Linie bez zmian (porownanie z LO odejmuje a; 1230).
+KANALY: bieg bez spinu (B, Darwin) -- p-Ps = o-Ps z konstrukcji.

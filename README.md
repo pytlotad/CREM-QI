@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Znak poprawki prototypu wyjaśniony: to etykieta orbity (audyt 1243)
+
+Rozwiązaliśmy zagadkę przeciwnego znaku. Prototyp utrzymuje orbitę na dwóch warunkach: całkowite działanie liczy
+z pędem kanonicznym, ale działanie radialne z pędem mechanicznym. Te dwa pędy różnią się o mały człon magnetyczny,
+więc prototyp trzyma nieco inną orbitę niż ta, którą liczyliśmy wcześniej. Gdy policzyliśmy dokładną teorię Darwina
+na orbicie z etykietami prototypu, wyszło +1,13 dla stanu 2S wobec +1,16 w prototypie i +0,78 dla 1S wobec +1,17.
+Ta sama rachuba odtworzyła bez dopasowania drobną liczbę zmierzoną w prototypie (moment pędu o 3,3·10⁻⁵ poniżej ½).
+Poprawka prototypu jest więc głównie skutkiem definicji, a nie fizyki orbity.
+
 #### Pełna klasyczna elektrodynamika też nie daje znaku prototypu (audyt 1242)
 
 Sprawdziliśmy tę samą liczbę z pełną zachowawczą teorią dwóch ładunków rzędu 1/c⁴ — energię jako funkcję

@@ -18,3 +18,16 @@ PRZEWIDYWANIE: V1 TAK (70 %); H1243k etykieta (45 %), posrednie (25 %), poza (30
 DECYZJA (z gory): etykieta -> kappa toru wyprowadzone (Darwin dokladny + blokada chi na dzialaniu mechanicznym); klasyczny alpha^6 toru
   to efekt definicji blokady L, fizyczny alpha^6 orbity klasycznej to 2PC (1242); linie bez zmian (1236).  Inaczej -> raport.
 KANALY: bez spinu (p-Ps = o-Ps z konstrukcji).
+
+UZUPELNIENIE 1 (2026-12-22 12:49:13)
+CZASY: lab1243.py po commicie preregu (d8d58ef5), ok. 70 min; out/lab1243.txt, out/run1243.log.  ODSTEPSTWA: brak.
+WYNIKI: V1: <L_kin> - 1/2 = -3,3303e-5 (C 137; tor -3,3370e-5, stosunek 0,998), -8,3251e-6 (C 274; tor -8,121e-6, 1,025) -> TAK.
+  Torus toru: L_can - 1/2 = -2,664e-5 (1S), -3,996e-5 (2S) przy C 137 (skalowanie 1/C^2).  kappa_lab: 1S +0,7800 (C 274 +0,7798),
+  2S +1,1259 (+1,1257); Darwin kanoniczny (1241) -0,744 / -0,686; tor +1,167 / +1,156.
+WERDYKTY: V1 TAK.  H1243k: 1S poza etykieta (-0,332), 2S etykieta (-0,026).  Przewidywanie: V1 trafione, H1243k czesciowo.
+DECYZJA (wg preregu): 2S -- kappa toru wyprowadzone (Darwin dokladny + blokada chi na dzialaniu mechanicznym); 1S -- raport: znak i
+  2/3 wartosci z etykiety, reszta +0,39 alpha^2 (ok. 2,4 MHz przy C 137) niewyjasniona.
+POST HOC (nie regula): kappa toru 1S (1,167) to ekstrapolacja KAPPA k4 / k8 z 1207 tylko przy C 137; przy k4 1S ma 1,141 (C 137) i
+  1,082 (C 274) -- niestale w C, wiec reszta 1S moze lezec w punkcie odniesienia (blokada), nie w fizyce; bez biegu k8 przy C 274
+  niesprawdzone.  Ogolnie: "klasyczny alpha^6 toru" z 1230-1236 to w glownej czesci definicja blokady L (dzialanie mechaniczne
+  zamiast kanonicznego), nie fizyka orbity; fizyczny alpha^6 klasycznej orbity to 2PC (1242).  Linie bez zmian (1236).

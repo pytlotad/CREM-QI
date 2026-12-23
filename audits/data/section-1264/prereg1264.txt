@@ -1,0 +1,25 @@
+PREREG 1264 2026-12-23 04:53:51 -- poprawka odczytu J (1263) w liniach Ps n = 2 i 1S-2S toru 1116 (offline, bez biegow)
+
+POLECENIE: autor "Zrobmy 1" po 1263 (kandydat: poprawka J dla linii Ps n = 2 z toru 1116).
+
+ZRODLA (z kodu ana1231, przed preregiem): linie tor + QED (1231) biora czesci bez spinu z: A = D(2S) - D(2P) -- 1205
+  (S: 1204 ZP_k2, P: 1205 P_ZP_k2); 1S-2S: D2 - D1 -- 1207 (2S: 1204 ZP_k2, 1S: 1207 S1_ZP_k4).  nu_J i singlet
+  2^3S1 - 2^1P1 = c1 + ..., c1 = A1 + B + C(o): zmiana = dA.  1S-2S o-Ps: zmiana = d(D2 - D1).  B, C, spin (a_P, t_P):
+  roznice biegow przesuniecia na tej samej orbicie -- blad J znosi sie w 1. rzedzie (zalozenie, nie sprawdzane).
+
+POPRAWKA (1263): J' = J - dL (dtheta-2pi)/2pi na kazdym cyklu, dL = L_can - L_kin orbity.  Postac zamknieta (rzad wiodacy):
+  L_can - L_kin = 2|A(r)| r v_t = <v_t>/(4 C^2), <v_t> = (L/mu) <1/r> = L/(mu a), a = n^2/mu: 1S 0,5, 2S 0,125, 2P 0,375
+  -> dL 6,65992e-6 / 1,66498e-6 / 4,99494e-6 (C 137).  dD = HA mu/2 (1/J'^2 - 1/J^2), srednia sin^4 w oknie 1e5-2e5
+  (jak odczyty 1204 / 1205 / 1207).
+
+REGULY (wg preregu):
+  V: dL z postaci zamknietej wobec Pair (1262, etykiety): 1S 6,660362e-6, 2S 1,665057e-6 -- wzglednie <= 1e-3.
+  H1264 (GLOWNA): |dA| <= 0,2 MHz -> "linie n = 2 bez zmian" (nu0, nu1, nu2, singlet); inaczej "zmiana".
+  Raport: dD kazdego biegu (tez k4 / k8); nowe nu_J, singlet, 1S-2S o-Ps w MHz, mm/nm, microeV wobec pomiarow
+  (Gurung 2020, Hagena 1993, Sheldon 2023, Ley 1994, Fee 1993) z z-score; HFS i tau bez zmian (nie zaleza od A ani D).
+PRZEWIDYWANIE (szacunek przed preregiem): dD 2S +0,076, 1S +2,34, 2P ~ +0,02 MHz -> dA ~ +0,05 MHz ("bez zmian"),
+  d(1S-2S) ~ -2,3 MHz (1S-2S o-Ps +17,29 -> ~ +15,0 MHz).
+WIEDZA WCZESNIEJSZA: wyniki 1263, linie 1231 i ich odchylki znane.  Biegi 1204/1205/1207 maja kinetyczny zegar chi (RCAN 0):
+  przeniesienie na kanoniczny (1244) to osobna sprawa -- tu tylko blad odczytu J.
+ZNACZENIE: "bez zmian" -> linie n = 2 toru 1116 nie zaleza od bledu J; zmienia sie tylko 1S-2S (blad 1S).
+Kanaly: o-Ps (nu_J, 1S-2S), oba (singlet); biegi czesci bez spinu -- p-Ps = o-Ps z konstrukcji.

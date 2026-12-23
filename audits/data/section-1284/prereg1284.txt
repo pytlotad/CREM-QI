@@ -27,3 +27,15 @@ REGULY.  R1: wszystkie podciagi obecne (14).  Przewidywanie: TAK.
   R3: 0 nowych liczb.  Przewidywanie: TAK.
 ZNACZENIE.  R1-R3 TAK -> Zeeman zapisany w bilansie jednym wierszem: model wyprowadza czesc liniowa (precesja Larmora, g, ekranowanie), a
   energie stanow mieszanych w polu i foton biora QM; zadna liczba nie zmienia sie.  R1 NIE -> poprawka wiersza przed wpisem.
+
+UZUPELNIENIE 1 (2026-12-23 21:22:17)
+CZASY: prereg i skrypt w 7ae527a0 (push przed biegiem); chk1284.py kilka sekund.
+ODSTEPSTWA: brak.  (I4 bez liczby -- "wagi = CG^2 dokladnie" -- nie ma podciagu; R1 liczy 14 podciagow W1-I3.)
+WYNIKI (out/chk1284.txt): 14/14 podciagow obecnych; I1 w jednostkach: 38,6 MHz / 7763,57 mm / 0,1597 ueV (0,1 T), 2856,0 MHz /
+  104,97 mm / 11,8115 ueV (0,866 T), 3791,0 MHz / 79,08 mm / 15,6785 ueV (1 T).
+WERDYKTY: R1 TAK (14/14), R2 TAK (przeglad: W1-W4 liniowe w B z mechaniki modelu, I1-I4 dotycza mieszania stanow albo fotonu -- bez
+  wyjatku), R3 TAK.
+(PO FAKCIE, nie werdykt) Granica przebiega tam, gdzie stan przestaje byc iloczynem klasycznych wektorow: przy x = 0,28 (1 T) klasyczna
+  energia trypletu Ps odbiega od Breita-Rabiego o 5,7 %, przy x = 2,76 (10 T) trzykrotnie (539), a obraz klasyczny antywodoru o 708,6 MHz
+  (677).  To ten sam brak co w 1283: czynnik spinowy C klasyczny, stany mieszane -- nie.
+DECYZJA: wiersz zbiorczy Zeemana w bilansie zasady I po wierszu 1282; liczby i kod bez zmian.  Zamkniete.

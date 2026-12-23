@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Co model wie o atomie w polu magnetycznym (audyt 1284)
+
+Zebraliśmy w jednym wierszu bilansu wszystko, co model mówi o efekcie Zeemana. Część, która rośnie liniowo z polem,
+wynika z samej mechaniki: precesja orbity daje kwantowany rzut momentu pędu, a ruch elektronu w wodorze i deuterze daje
+czynnik g i ekranowanie jądra zgodne z pomiarami w granicach ich niepewności. Tam, gdzie pole miesza stany spinowe, jak w
+pozytonium czy antywodorze w silnym polu, klasyczny obraz zawodzi, czasem o setki megaherców. Tę część model bierze z
+mechaniki kwantowej i wtedy zgadza się z pomiarami. Nowych liczb nie dodaliśmy; to tylko uporządkowanie tego, co już było.
+
 #### Dlaczego parapozytonium daje dwa fotony, a ortopozytonium trzy (audyt 1283)
 
 Zapisaliśmy regułę, która w modelu wybiera liczbę fotonów przy anihilacji, w jednym języku: parzystości ładunkowej C.

@@ -1,0 +1,21 @@
+R1 H-S: X = 16*kappa*r*(-2*a_e - 1)/(9*(kappa**2 - 9)); d ln X / d kappa przy kappa 1 = 5/4
+R1 H-B: X = 2*kappa*r*(2*a_e + 1)/9; d ln X / d kappa przy kappa 1 = 1
+R1 Ps-0: X = 256*kappa**2*(a_e + 1)**2/27 + 64/9; d ln X / d kappa przy kappa 1 = 8*(a_e + 1)**2/(4*(a_e + 1)**2 + 3)
+R1 Ps-2: X = 64*kappa**2*(4*(a_e + 1)**2 + 3)/27; d ln X / d kappa przy kappa 1 = 2
+R1 (1276, spin skalowany z orbita): d X_H / d kappa = 0, d X_Ps / d kappa = 0
+R1: TAK
+wejscia: m_e c^2 / h = 123558996548510.0 MHz; FS H 10969.045 MHz = 27.330771 cm... (lambda 27.330771 mm, 45.364325 ueV)
+R2 H-S: X_H pomiar 0.222861687797, kappa = 1.00000990006 (kappa - 1 = 9.9e-6), czulosc d ln X / d kappa 1.2500 -> T
+R2 H-B: X_H pomiar 0.222861687797, kappa = 1.00001237511 (kappa - 1 = 1.238e-5), czulosc d ln X / d kappa 1.0000 -> T
+R2 (GLOWNA): TAK
+R3 Ps-0 (LO + a_e wobec Rittera (werdykt)): X_Ps pomiar 16.5138465477, kappa = 0.9946852295 (kappa - 1 = -0.005315), czulosc 1.1440 -> T
+R3 Ps-2 (LO + a_e wobec Rittera (werdykt)): X_Ps pomiar 16.5138465477, kappa = 0.99696344 (kappa - 1 = -0.003037), czulosc 2.0000 -> T
+  RAPORT: wartosc silnika z jedna petla #11 (203 401,642 MHz) jako odniesienie LO Ps-0: kappa = 0.9999460985 (kappa - 1 = -5.39e-5)
+  RAPORT: wartosc silnika z jedna petla #11 (203 401,642 MHz) jako odniesienie LO Ps-2: kappa = 0.9999691689 (kappa - 1 = -3.083e-5)
+R3: TAK
+RAPORT kanal Ps-0 o-Ps: d E(1S) / d kappa = +0.16705 alfa^4 m c^2 = +242.068 ueV na jednostke kappa (przy stalym alfa')
+RAPORT kanal Ps-0 p-Ps: d E(1S) / d kappa = -0.50116 alfa^4 m c^2 = -726.203 ueV na jednostke kappa (przy stalym alfa')
+RAPORT kanal Ps-2 o-Ps: d E(1S) / d kappa = +0.66705 alfa^4 m c^2 = +966.589 ueV na jednostke kappa (przy stalym alfa')
+RAPORT kanal Ps-2 p-Ps: d E(1S) / d kappa = -0.50116 alfa^4 m c^2 = -726.203 ueV na jednostke kappa (przy stalym alfa')
+RAPORT wodor F = 0 / F = 1: FS z centrow nadsubtelnych; spin protonu nie wchodzi do FS 2P w tym rzedzie, wiec kappa jednakowe w obu kanalach z konstrukcji.
+R4: nowe liczby 0 -- kappa wyznaczone z pomiarow, warianty tylko klasyfikuja, gdzie wchodzi dlugosc spinu: TAK

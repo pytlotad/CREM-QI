@@ -34,3 +34,27 @@ ZNACZENIE.  R1-R3 TAK -> gdy spin o zmierzonej dlugosci hbar/2 wchodzi do poziom
   jest z nim zgodna.  R2 NIE -> kappa != 1 lub wariant zly -- do autora.
 WIEDZA UPRZEDNIA (ujawniona): wynik rozstrzygniety w glowie przed preregiem -- X_H = (64/9)(m/mu)(1 + 2a_e) g(kappa), g(1) = 1/32; LO FS 10 943,3 MHz
   i reszta 2 a_e znane z Model.md; Ps LO HFS 204 386,6 MHz (0,49 % nad pomiarem).  Biegi 1279 ida rownolegle w tle (bez zwiazku).
+
+UZUPELNIENIE 1 (2026-12-23 20:26:15) -- wyniki (out/chk1280.txt)
+CZASY: prereg i skrypt w commicie b6361180, chk1280.py uruchomiony raz po pushu (< 1 min).
+ODSTEPSTWA: (1) skrypt pisany w tym samym poleceniu co prereg, zaraz po nim (bez uruchamiania). (2) Blad etykiety w wierszu "wejscia":
+  "27.330771 cm..." to dlugosc fali w mm (c / 10 969,045 MHz = 27,331 mm), jak w nawiasie obok -- tylko wydruk, liczby werdyktow bez zmian.
+  (3) W galezi RAPORT zostal martwy wiersz (if False) -- bez wplywu.
+WYNIKI:
+  R1 TAK: X_H-S = 16 kappa r (1 + 2a_e) / (9 (9 - kappa^2)) (d ln X / d kappa = 5/4), X_H-B ~ kappa (1), X_Ps-0 (8 (1+a_e)^2 / (4 (1+a_e)^2 + 3) = 1,144),
+     X_Ps-2 ~ kappa^2 (2); przy spinie skalowanym z orbita (1276) d X / d kappa = 0 dokladnie (wodor i Ps).
+  R2 TAK (GLOWNA): X_H pomiar 0,222861687797; kappa H-S 1,0000099 (+9,9e-6), H-B 1,0000124 (+1,24e-5) -- reszta z pominietych poprawek odrzutu
+     i wyzszych rzedow, ~1e-5.  FS 10 969,045 MHz = 27,331 mm = 45,364 ueV.
+  R3 TAK: kappa Ps-0 0,99469 (-5,3e-3), Ps-2 0,99696 (-3,0e-3) wobec Rittera przy LO + a_e (pominieta jedna petla -0,5 %).
+     RAPORT: z wartoscia silnika z jedna petla #11 (203 401,642 MHz) kappa - 1 = -5,4e-5 (Ps-0) / -3,1e-5 (Ps-2).
+  R4 TAK: 0 nowych liczb.
+  RAPORT kanaly: Ps 1S przy stalym alfa' d E / d kappa: o-Ps +242,1 ueV (Ps-0) / +966,6 ueV (Ps-2), p-Ps -726,2 ueV (oba) na jednostke kappa;
+     wodor F = 0 / F = 1 jednakowo (FS z centrow, spin protonu poza FS w tym rzedzie).
+WERDYKTY: R1 TAK, R2 TAK, R3 TAK, R4 TAK.
+(PO FAKCIE, nie werdykt) Dane ustalaja kappa = 1 do ~1e-5 (wodor, dokladnosc teorii wiodacej z a_e) i ~5e-5 (Ps z jedna petla), bez uzycia
+  alfa: kombinacja nu(FS) m c^2 / nu(1S-2S)^2 nie zawiera alfa, a zalezy od kappa tylko wtedy, gdy dzialanie / dlugosc spinu jest liczona w
+  hbar fotonu, a orbita w hbar / kappa.  To nie wybiera kappa z dynamiki -- wybieraja pomiary, przy imporcie dlugosci 1/2 (1218).
+DECYZJA: pomysl "jeden zegar dla orbity i spinu" ma tresc tylko wtedy, gdy spin wchodzi do poziomow (silnik: k = L + sigma): wtedy zmierzona
+  struktura subtelna (wodor) i nadsubtelna (Ps) wymuszaja ten sam kwant dzialania dla orbity i spinu do 1e-5 (ponad 1276, gdzie kappa = alfa).
+  Regula "faza = S / hbar" zostaje importem (1019), teraz z potwierdzeniem zgodnosci: kwant orbitalny = 2 s (zmierzona dlugosc spinu).
+  Etap zamkniety.

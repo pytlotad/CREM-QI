@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy pomiary wymuszają jeden kwant dla orbity i spinu (audyt 1280)
+
+W audycie 1276 zmiana skali fazy orbity okazała się nieodróżnialna od zmiany stałej struktury subtelnej, bo w tamtym programie
+spin dopisywał do zegara tylko kąt bez ħ. Sprawdziliśmy drugi przypadek: spin ma zmierzoną długość ħ/2 i wchodzi do poziomów,
+tak jak w silniku, gdzie struktura subtelna bierze się z reguły dodającej działanie spinu do działania orbity. Wtedy z
+pomiarów da się utworzyć wielkość, w której stała struktury subtelnej się skraca, a skala fazy orbity zostaje. Z rozszczepienia
+2P₃/₂ − 2P₁/₂ i linii 1S–2S wodoru wychodzi, że orbita i spin mają ten sam kwant działania z dokładnością 10⁻⁵, a z
+nadsubtelnej i 1S–2S pozytonium z dokładnością 5·10⁻⁵. To potwierdza zgodność, ale nie wyprowadza reguły: długość spinu ½
+nadal bierzemy z pomiaru.
+
 #### Jak orbita dochodzi do pierwszego poziomu od dołu (audyt 1275)
 
 Sprawdziliśmy, co się dzieje, gdy orbita startuje poniżej pierwszego poziomu: przy 0,3, 0,5, 0,8, 0,9 i 0,95 zamiast 1.

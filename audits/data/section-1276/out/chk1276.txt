@@ -1,0 +1,39 @@
+  local878.cpp:17: komentarz
+  local878.cpp:43: odczyt parametru
+  local878.cpp:51: flaga spin
+  local878.cpp:131: zegar (dphi)
+  local878.cpp:158: wydruk naglowka
+  local878.cpp:159: wydruk naglowka
+  local878.cpp:5: flaga spin -> komentarz
+  local878.cpp:8: flaga spin -> komentarz
+  local878.cpp:112: flaga spin -> pola E, B do Thomasa-BMT (tylko om1, om2)
+  local878.cpp:128: flaga spin -> pola E, B do Thomasa-BMT (tylko om1, om2)
+  uzycia om1 / om2: linie [108, 131, 189, 232, 245, 251] (zegar dphi, akumulatory Phi1 / Phi2, zerowanie)
+R1 (spin tylko w zegarze, nie w silach): TAK
+  H  F0   n 1: analitycznie +1.3310e-05, bieg 880 +1.331e-05 (+0.0000) -> T
+  H  F1   n 1: analitycznie +1.3391e-05, bieg 880 +1.339e-05 (+0.0001) -> T
+  H  F0   n 2: analitycznie +3.3275e-06, bieg 880 +3.328e-06 (-0.0001) -> T
+  H  F1   n 2: analitycznie +3.3478e-06, bieg 880 +3.348e-06 (-0.0001) -> T
+  Ps o-Ps n 1: analitycznie +2.0011e-05, bieg 880 +2.001e-05 (+0.0000) -> T
+  Ps p-Ps n 1: analitycznie +0.0000e+00, bieg 880 +0.000e+00 -> T (|a| < 1e-12)
+  Ps o-Ps n 2: analitycznie +5.0027e-06, bieg 880 +5.003e-06 (-0.0001) -> T
+  Ps p-Ps n 2: analitycznie +0.0000e+00, bieg 880 +0.000e+00 -> T (|a| < 1e-12)
+R2 (czlon spinu na obieg = kolumna spin 880 do 2 %, 8/8): TAK
+  H  n 1 kappa 0.5: J_F0 2.00000666 J_F1 2.00000670; rozszczepienie / poziom +4.049312e-08 (kappa 1: +1.619644e-07, x0.2500, kappa^2 0.2500); przy (1, C / kappa) +4.049312e-08, roznica wzgl. 0.0e+00 T
+  H  n 1 kappa 0.9: J_F0 1.11112309 J_F1 1.11112316; rozszczepienie / poziom +1.311928e-07 (kappa 1: +1.619644e-07, x0.8100, kappa^2 0.8100); przy (1, C / kappa) +1.311928e-07, roznica wzgl. 4.0e-10 T
+  H  n 1 kappa 1.1: J_F0 0.90910555 J_F1 0.90910564; rozszczepienie / poziom +1.959741e-07 (kappa 1: +1.619644e-07, x1.2100, kappa^2 1.2100); przy (1, C / kappa) +1.959741e-07, roznica wzgl. 1.6e-10 T
+  H  n 1 kappa 2.0: J_F0 0.50002662 J_F1 0.50002678; rozszczepienie / poziom +6.477276e-07 (kappa 1: +1.619644e-07, x3.9992, kappa^2 4.0000); przy (1, C / kappa) +6.477276e-07, roznica wzgl. 0.0e+00 T
+  H  n 2 kappa 0.5: J_F0 4.00000166 J_F1 4.00000167; rozszczepienie / poziom +5.061714e-09 (kappa 1: +2.024673e-08, x0.2500, kappa^2 0.2500); przy (1, C / kappa) +5.061714e-09, roznica wzgl. 0.0e+00 T
+  H  n 2 kappa 0.9: J_F0 2.22222522 J_F1 2.22222524; rozszczepienie / poziom +1.639988e-08 (kappa 1: +2.024673e-08, x0.8100, kappa^2 0.8100); przy (1, C / kappa) +1.639988e-08, roznica wzgl. 2.4e-08 N
+  H  n 2 kappa 1.1: J_F0 1.81818548 J_F1 1.81818550; rozszczepienie / poziom +2.449850e-08 (kappa 1: +2.024673e-08, x1.2100, kappa^2 1.2100); przy (1, C / kappa) +2.449850e-08, roznica wzgl. 9.9e-09 N
+  H  n 2 kappa 2.0: J_F0 1.00000665 J_F1 1.00000670; rozszczepienie / poziom +8.098489e-08 (kappa 1: +2.024673e-08, x3.9999, kappa^2 4.0000); przy (1, C / kappa) +8.098489e-08, roznica wzgl. 0.0e+00 T
+  Ps n 1 kappa 0.5: J_p-Ps 2.00000000 J_o-Ps 2.00001001; rozszczepienie / poziom +1.000513e-05 (kappa 1: +4.001827e-05, x0.2500, kappa^2 0.2500); przy (1, C / kappa) +1.000513e-05, roznica wzgl. 0.0e+00 T
+  Ps n 1 kappa 0.9: J_p-Ps 1.11111111 J_o-Ps 1.11112912; rozszczepienie / poziom +3.241526e-05 (kappa 1: +4.001827e-05, x0.8100, kappa^2 0.8100); przy (1, C / kappa) +3.241526e-05, roznica wzgl. 5.5e-13 T
+  Ps n 1 kappa 1.1: J_p-Ps 0.90909091 J_o-Ps 0.90911292; rozszczepienie / poziom +4.842134e-05 (kappa 1: +4.001827e-05, x1.2100, kappa^2 1.2100); przy (1, C / kappa) +4.842134e-05, roznica wzgl. 8.1e-13 T
+  Ps n 1 kappa 2.0: J_p-Ps 0.50000000 J_o-Ps 0.50004001; rozszczepienie / poziom +1.600368e-04 (kappa 1: +4.001827e-05, x3.9991, kappa^2 4.0000); przy (1, C / kappa) +1.600368e-04, roznica wzgl. 0.0e+00 T
+  Ps n 2 kappa 0.5: J_p-Ps 4.00000000 J_o-Ps 4.00000250; rozszczepienie / poziom +1.250662e-06 (kappa 1: +5.002611e-06, x0.2500, kappa^2 0.2500); przy (1, C / kappa) +1.250662e-06, roznica wzgl. 0.0e+00 T
+  Ps n 2 kappa 0.9: J_p-Ps 2.22222222 J_o-Ps 2.22222672; rozszczepienie / poziom +4.052123e-06 (kappa 1: +5.002611e-06, x0.8100, kappa^2 0.8100); przy (1, C / kappa) +4.052123e-06, roznica wzgl. 7.5e-11 T
+  Ps n 2 kappa 1.1: J_p-Ps 1.81818182 J_o-Ps 1.81818732; rozszczepienie / poziom +6.053146e-06 (kappa 1: +5.002611e-06, x1.2100, kappa^2 1.2100); przy (1, C / kappa) +6.053146e-06, roznica wzgl. 1.6e-11 T
+  Ps n 2 kappa 2.0: J_p-Ps 1.00000000 J_o-Ps 1.00001001; rozszczepienie / poziom +2.000984e-05 (kappa 1: +5.002611e-06, x3.9999, kappa^2 4.0000); przy (1, C / kappa) +2.000984e-05, roznica wzgl. 0.0e+00 T
+R3 (kappa nieodroznialne od C -> C / kappa, czyli od zmiany alfa, do 1e-9): NIE
+kanaly: wodor F = 0 (MS1 -1/2, MS2 +1/2) / F = 1 (+1/2, +1/2); pozytonium p-Ps / o-Ps osobno (p-Ps: czlony e+ i e- znosza sie dokladnie)

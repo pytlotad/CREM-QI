@@ -25,3 +25,20 @@ SKRYPT chk1276.py (local878.cpp bez zmian, ana880.txt):
 ZNACZENIE: R1 + R3 TAK -> pomysl 1 zamkniety: w 878 kappa jest dokladnie zdegenerowane z alfa (zmiana skali hbar), spin s = hbar/2
 wchodzi tylko jako bezwymiarowe m_s = +-1/2 i niczego nie wybiera; skale ustala mierzona alfa z Rydbergiem. Regula 'faza = S/hbar'
 zostaje importem. R1 NIE -> spin dziala na sily i potrzebny jest test z biegami. R2 jest kontrola wzoru (NIE -> rachunek R3 niewiarygodny).
+
+UZUPELNIENIE 1 (2026-12-23 14:54:23)
+CZASY: prereg 14:53:18 (commit 392cf7f9), chk1276.py uruchomiony po pushu, post1276.py po nim.
+ODSTEPSTWA: brak w R1-R3.
+WYNIKI (out/chk1276.txt): R1 -- MS1 / MS2 w local878.cpp: odczyt (43), flaga (51), zegar d.dphi (131), wydruk (158-159), komentarz (17);
+  flaga spin: pola E, B wylacznie do om1 / om2 (112, 128). R2 -- czlon spinu na obieg = kolumna spin 880 do 1e-4 (H n 1: 1,3310e-5 /
+  1,3391e-5; n 2: 3,3275e-6 / 3,3478e-6; o-Ps 2,0011e-5 / 5,0027e-6; p-Ps 0 dokladnie). R3 -- rozszczepienie / poziom skaluje sie jak
+  kappa^2 i jest rowne wartosci przy (1, C / kappa) do 0 .. 1,6e-10 we wszystkich przypadkach poza H n 2 kappa 0,9 / 1,1: 2,4e-8 / 9,9e-9.
+WERDYKTY: R1 TAK; R2 TAK; R3 NIE (wg progu 1e-9).
+(PO FAKCIE, nie werdykt) post1276.py: ten sam rachunek w 50 cyfrach (mpmath) -- najwieksza roznica wzgl. 1,4e-43 (H n 2: 1e-43 .. 1e-44).
+  NIE w R3 to zaokraglenie podwojnej precyzji: rozszczepienie wodoru n 2 to roznica dwoch J ~ 2 rozniacych sie o ~2e-8, wiec podloga
+  bledu stosunku ~1e-8 -- prog 1e-9 w preregu byl ponizej tej podlogi (moj blad przy pisaniu preregu). Degeneracja kappa <-> C / kappa
+  jest dokladna, jak w rachunku wymiarow.
+DECYZJA: pomysl 1 ("jeden zegar dla orbity i spinu") zamkniety negatywnie. W programie 878 spin wchodzi tylko do zegara jako m_s razy kat
+  Thomasa-BMT (bez hbar), wiec zmiana skali fazy orbitalnej kappa jest dokladnie rownowazna zmianie alfa (C -> C / kappa); zatrzask
+  przesuwa sie do J = (n + m_s Theta / 2pi) / kappa, struktura spinowa / poziom ~ kappa^2 / C^2. Skale ustala mierzona alfa razem z
+  Rydbergiem, nie dlugosc spinu. Regula "faza = S / hbar" zostaje importem (1019). Biegi 1275 do wznowienia.

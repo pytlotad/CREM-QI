@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy spin może ustalić skalę fazy orbity (audyt 1276)
+
+Sprawdziliśmy pomysł, że wymóg jednego wspólnego zegara dla ruchu orbitalnego i spinu wyznaczy, ile fazy orbita zapisuje
+na jednostkę działania. Nie wyznaczy. Spin dopisuje do zegara tylko kąt swojej precesji pomnożony przez ±½, a ten ułamek nie
+zawiera ħ. Gdy zmienimy skalę fazy orbity, cały obraz zmienia się dokładnie tak, jakby zmieniła się stała struktury
+subtelnej: przesuwają się poziomy, a proporcje między nimi zostają. Sprawdziliśmy to w 50 cyfrach dokładności. Skalę
+fazy ustala więc dopiero zmierzona α razem ze stałą Rydberga, a reguła „faza = działanie / ħ” pozostaje założeniem.
+
 #### Dlaczego granica wypada przy 1,54, a nie przy 1,5 (audyt 1274)
 
 Napisaliśmy prosty model: orbita kołowa i pole zapisywane wzdłuż niej dokładnie tak, jak robi to program. Model odtwarza

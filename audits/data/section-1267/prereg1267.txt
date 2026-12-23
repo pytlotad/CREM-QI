@@ -1,0 +1,26 @@
+PREREG 1267 2026-12-23 05:06:58 -- stale spinowe 2P toru 1116 (a, t) wobec silnika: relatywistyczna skala orbity P? biegi przy C 274
+
+POLECENIE: autor "Zrobmy 1" po 1266; po moim ostrzezeniu, ze z istniejacych biegow nie da sie rozstrzygnac przyczyny, wybor
+  (AskUserQuestion) "Biegi przy C 274".
+
+ODCZYT PRZED PREREGIEM (ujawniony): rozklad linii nu_J na c, a, t (X_J -2, -1, +1; T_J -4, +2, -2/5): wariant A (1266) minus silnik
+  (1014, p1014_after) = dc +0,048, da +0,143 MHz (5,2e-5 a), dt +0,114 MHz (2,5e-4 t); wobec silnika bez m alpha^6 (p1014_before)
+  te same da, dt -- roznica to stale spinowe toru 1214 (a_P = SO x 9/8 / 1,5 = 2741,696; t_P = -T0 = 457,393) wobec Breita-Pauliego
+  z mierzonym g (+ alpha^5) silnika (2741,553 / 457,279).  Bieg AP (1214) daje t 457,308 (6,3e-5), blisko wzglednej odchylki a.
+
+BIEGI (6, C 274, reszta jak 1214 / 1205; GAM nieprzeskalowane jak 1230 -- ujawnione): P_ZP_k2, P_ZP_k4 (local1159, linie 1205),
+  UP_k2, DN_k2, UP_k4, AP_k2 (local1214, linie 1214).  xargs -P 2, nice 5, ulimit -v 2500000.  Okno 1e5-2e5.
+ODCZYT: lev jak ana1214 (E = HA (EJs - cm), sin^4); spin = E - E(P_ZP_k); SO = (UP - DN)/2, T0 = (UP + DN)/2 (k2).
+  R(C) = wielkosc x (C/137)^2 (MHz w tej samej skali HA); s137 = (R137/R274 - 1)/0,75 (skala ~ 1/C^2, jak 1230).
+  Wartosci C 137 z out/ana1214.txt (SO x 9/8 4112,544 -> SO 3655,594; T0 -457,393; AP 457,308).
+
+REGULY (wg preregu):
+  V: 6 biegow END bez STOP, |J - 2| <= 1e-4, |x| <= 1e-3 (jak H1214h).
+  H1267 (GLOWNA, spin-orbita): s137(SO) a_P wobec da = +0,143 MHz: |s137(SO) a_P - 0,143| <= 0,07 MHz -> "skala relatywistyczna";
+     |s137(SO) a_P| <= 0,05 MHz -> "nie skala"; inaczej "posrednie".
+  H1267t (tensor, raport-regula): to samo dla AP (s137(AP) t wobec +0,029) i T0 (s137(T0) t wobec +0,114), prog 0,07 MHz.
+  Raport: UP k4 / k2 - 1 przy C 274 (blokada; przy C 137 +1,9e-5); linie wariantu A po usunieciu skali (a, t / (1 + s137)).
+PRZEWIDYWANIE: "skala relatywistyczna" (s137 ~ 5e-5 dla SO i AP); T0 moze odstawac (+0,085 MHz miedzy T0 a AP przy C 137).
+ZNACZENIE: skala -> usunac ja z wariantu A (jak skale a bieg S w 1231) -> tor + QED rowny silnikowi w nu0 do ~0,1 MHz;
+  nie skala -> roznica a, t toru wobec Breita-Pauliego to inna rzecz (dynamika spinu toru).
+Kanaly: o-Ps (UP, DN: tryplet M_S = +-1; nu_J), AP raport (M_S = 0, nie singlet); p-Ps -- 2^1P1 regula singletu (bez zmian).

@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Prognoza dla prawdziwego mionium, zanim ktoś je zobaczy (audyt 1286)
+
+Prawdziwe mionium to atom z mionu i antymionu. Nikt go jeszcze nie zaobserwował, choć kilka eksperymentów planuje
+poszukiwania. Zapisaliśmy, co przewiduje nasz silnik: stan para powinien żyć około 0,605 pikosekundy, co prawie dokładnie
+zgadza się z rachunkiem kwantowym. Dla stanu orto silnik daje 0,69 nanosekundy, czyli około 380 razy za długo, bo nie zna
+rozpadu na parę elektron–pozyton przez wirtualny foton. Brakuje mu też wpływu wirtualnych par elektronowych na poziomy
+energii, który w tym atomie jest duży. Gdy przyjdzie pierwszy pomiar, porównamy go z liczbami zapisanymi dziś.
+
 #### Czy echo fali materii od drugiej cząstki może prowadzić orbitę (audyt 1285)
 
 Sprawdziliśmy obraz, w którym każda cząstka niesie falę o częstości Comptona, a fala ta odbija się od partnera i wraca.

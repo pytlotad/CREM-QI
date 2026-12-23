@@ -25,3 +25,23 @@ REGULY (stany para = F 0 / S 0, orto = F 1 / S 1 osobno).
      2,197 us (pomijalny); czynniki QED #11 policzone dla Ps (dla mu mu inne, bez pomiaru).
 ZNACZENIE.  R1-R2 TAK -> prognoza silnika dla mu+ mu- zapisana w gicie przed obserwacja; przewidywanie: para ~0,60 ps (LO QED 0,601 ps),
   orto ~0,69 ns wobec LO QED ~1,8 ps (brak kanalu e+ e-) -- pierwszy pomiar orto rozstrzygnie granice modelu.
+
+UZUPELNIENIE 1 (2026-12-23 21:46:07)
+CZASY: prereg i sonda w 1e8a09f6 (push przed budowa); budowa g++ -O3 (flagi Makefile bez -march=native) w scratchpadzie; sonda dla
+  electron,positron i muon,antimuon (exit 0); ana1286.py dopisany po biegu (tylko odczyt wyjscia).
+ODSTEPSTWA: ana1286.py nie byl w preregu (analiza = przepisanie regul R1-R3 na odczyt plikow out); poziomy 2P sondy nie raportowane --
+  sonda 1160 liczy P jak dla pary wodoropodobnej, bez struktury J pary czastka-antyczastka (F_2P1/2 = F_2P3/2).
+WYNIKI (out/ana1286.txt):
+  R1: Ps tau para 125,1614 ps (+3,6e-6), orto 142,0457 ns (-2,1e-6).
+  R2: tau_p -2,0e-10, tau_o -2,8e-10, wiazanie +1,8e-12, HFS 1S -5,8e-5 wzgledem m_mu / m_e.
+  R3 (prognoza mu+ mu-): wiazanie 1S 1406,6129 eV; 1S-2S srodek 2,550804e11 MHz = 1,175286 nm = 1054,9278 eV (orto 1054,8897 eV,
+     para 1055,0419 eV); HFS 1S 4,205277e7 MHz = 7,128959 um = 0,173916 eV; HFS 2S 5,256596e6 MHz = 57,0317 um = 0,021740 eV;
+     tau para 0,6053 ps; tau orto 0,6870 ns (tylko 3 gamma).
+  RAPORT (teoria LO): orto -> e+ e- 1,806 ps; para LO 0,602 ps; a_B(mu mu) = 1,326 lambdabar_C(e).
+WERDYKTY: R1 TAK, R2 TAK, R3 zapisane (brak pomiaru -- bez werdyktu).
+(PO FAKCIE, nie werdykt) (1) HFS 1S Ps z sondy 203 392,93 MHz = wartosc silnika z 1271 (+3,8 MHz od Ritter 1984), wiec sonda = silnik.
+  (2) F_1S(mu mu) / F_1S(Ps) = 222,98, nie 206,77: importy poziomow Ps (#24 / mal^6) maja bramke masy elektronu, wiec 1S-2S mu mu niesie
+  tylko czesc Diraca / Breita z odrzutem, bez poprawek radiacyjnych i bez polaryzacji proznie e+ e- (w mu mu duza).  (3) Orto: silnik
+  0,687 ns wobec LO QED 1,81 ps (x 380) -- brak kanalu e+ e-.  Para: silnik 0,605 ps wobec LO 0,602 ps (czynnik QED Ps -0,5 %).
+DECYZJA: prognoza zapisana; kod bez zmian; przy pierwszym pomiarze (najpewniej para -> gamma gamma, Belle II) porownac tau para i
+  ewentualnie orto -> e+ e-.

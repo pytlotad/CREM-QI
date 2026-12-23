@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dlaczego parapozytonium daje dwa fotony, a ortopozytonium trzy (audyt 1283)
+
+Zapisaliśmy regułę, która w modelu wybiera liczbę fotonów przy anihilacji, w jednym języku: parzystości ładunkowej C.
+Parapozytonium ma C dodatnie i może zamienić się tylko w parzystą liczbę fotonów, ortopozytonium ma C ujemne i daje
+nieparzystą. Sprawdziliśmy kod: dla spinów przeciwnych momenty magnetyczne elektronu i pozytonu dodają się i silnik zawsze
+wybiera dwa fotony, dla spinów zgodnych znoszą się i wybiera trzy, przy każdej orientacji. Kanału zakazanego przez C model więc
+nie produkuje, zgodnie z pomiarami, które takich rozpadów nie znalazły (granice 2,6 na milion). Część reguły dotycząca spinu
+wynika z klasycznej geometrii momentów, część dotycząca fotonów pozostaje założeniem przejętym z teorii kwantowej. Rzadkich
+kanałów dozwolonych, czyli czterech i pięciu fotonów, model nie liczy.
+
 #### Co wiemy o zasadzie fazy po audytach 1273–1280 (audyt 1282)
 
 Zebraliśmy w jednym miejscu bilansu, co ostatnia seria audytów powiedziała o regule, że faza ruchu to działanie podzielone

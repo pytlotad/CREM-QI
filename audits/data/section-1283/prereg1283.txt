@@ -25,3 +25,15 @@ REGULY (p-Ps i o-Ps osobno; wodor F = 0 / F = 1 bez kanalu anihilacji).
      wlasnymi C, to nie naruszenie.
 ZNACZENIE.  R1-R3 TAK -> regula wyboru #11 zapisana jako parzystosc C: zastepuje dwa osobne zakazy (1191 i przypisanie singlet -> 2 gamma)
   jednym, silnik ja spelnia; R1 NIE -> silnik dopuszcza kanal zabroniony przez C -- do autora.
+
+UZUPELNIENIE 1 (2026-12-23 21:15:20)
+CZASY: prereg i skrypt w a31056a3 (push przed biegiem); chk1283.py uruchomiony po pushu, kilka sekund.
+ODSTEPSTWA: brak.
+WYNIKI (out/chk1283.txt): 6/6 wierszy kodu obecnych; singlet w = 1 (min = max = 1 dla 10^4 osi), tryplet w = 0 (max 0, os dowolna, w tym
+  m = 0); P(3 gamma | p-Ps) = 0, P(2 gamma | o-Ps) = 0.
+WERDYKTY: R1 TAK, R2 TAK, R3 TAK.
+(PO FAKCIE, nie werdykt) Zgodnosc z C wynika w silniku z dwoch rzeczy naraz: losowanie Borna daje tylko stany o okreslonym S (spiny dokladnie
+  antyrownolegle albo rownolegle) i dla e+ e- momenty mu ~ q s; dla par o roznych g lub masach (np. mion-elektron) w nie jest 0 / 1, ale takie
+  pary nie anihiluja.  Poza polem B silnik nie ma stanow mieszanych S, wiec kanal zabroniony przez C nie moze sie pojawic.
+DECYZJA: wpisac regule C do wiersza importu #11 w Model.md: dobor kanalow = parzystosc C, (-1)^S realizowane geometria momentow (w),
+  (-1)^n importem; 1191 jako przypadki szczegolne; kod bez zmian.

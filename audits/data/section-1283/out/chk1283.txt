@@ -1,0 +1,10 @@
+  kod modules/crem_trajectory.hpp: "const double ratio=(first+second).norm()/scale;" -> T
+  kod modules/contact_annihilation.hpp: "const double twoPhoton=w/(w+(1.0-w)*eps);" -> T
+  kod modules/crem_collapse.hpp: "secondDipole=s1*(-secondSign*secondMoment);" -> T
+  kod modules/crem_collapse.hpp: "firstDipole=axis*(firstSign*firstMoment);" -> T
+  kod modules/crem_collapse.hpp: "*(weight+(1.0-weight)*threePhotonRateRatio());" -> T
+  kod modules/crem_collapse.hpp: "with l >= 1 (L >= hbar on the Langer lattice) have no contact" -> T
+R1: singlet w min 1 max 1; tryplet w max 0; P(3 gamma | p-Ps) max 0; P(2 gamma | o-Ps) max 0 (10^4 osi) -> TAK
+R2: silnik p-Ps -> 3 gamma 0 < 2,6e-6 (68 % CL, Mills i Berko 1967, za J-PET arXiv:1912.03394); o-Ps -> 4 gamma / 3 gamma 0 (brak kanalu) < 2,6e-6 (90 % CL, Yang i in. 1996) -> TAK
+R3: C = (-1)^(L+S) x (-1)^n; L = 0: (-1)^S <-> w (singlet: momenty e+ e- rownolegle, w = 1; tryplet: znosza sie, w = 0) -- klasyczna geometria; (-1)^n <-> przypisanie w -> 2 gamma, 1 - w -> 3 gamma -- import (jeden kwant na mod, jak Landau-Yang w 1191); nowe liczby 0 -> TAK
+RAPORT: dozwolone przez C, nieobecne w silniku: p-Ps -> 4 gamma, o-Ps -> 5 gamma, anihilacja ze stanow P (L >= hbar bez kontaktu) -- pominiecia malych temp; w polu B precesja zmienia w (gaszenie magnetyczne o-Ps m = 0), stan nie jest wtedy wlasny C; wodor F = 0 / F = 1: bez kanalu.

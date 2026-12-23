@@ -1,0 +1,26 @@
+PREREG 1266 2026-12-23 05:01:48 -- podwojne liczenie alpha^6 w liniach Ps toru 1116 (odchylka toru Darwina + blok m alpha^6 1014)? (offline)
+
+POLECENIE: autor "Zrobmy 1" po 1265 (kandydat: czy blok m alpha^6 z 1014 zawiera czlony, ktore tor daje jako klasyczny alpha^6 Darwina).
+
+SKLADNIKI: linie 1265 (glowny) = LO + odchylka biegu od celu (RCAN 1 + J; klasyczny alpha^6 dokladnego Darwina minus alpha^6
+  celu Sommerfeld(mu) + BG) + importy alpha^5; raport "+ m alpha^6 1014" dodaje blok Czarnecki, Melnikov, Yelkhovsky,
+  PRA 59, 4316 (1999), rown. (91)-(93), (C1) (silnik: positroniumAlpha6Coefficient, crem_collapse.hpp 866-918).
+
+REGULY (wg preregu):
+  H1266k (GLOWNA, klasyfikacja): "podwojne" jesli wszystkie trzy:
+    C1: zrodlo bloku deklaruje pelny rzad m alpha^6 z odrzutem (komentarz silnika / akapit 1014: "radiacyjny, odrzutowy,
+        anihilacyjny, radiacyjno-odrzutowy");
+    C2: blok ma czlony niezalezne od spinu, bez logarytmu, zalezne od n -- S: (-7/n + 17/(12 n^2) - 69/(16 n^3))/(32 n^3) != 0
+        przy n 1, 2; P: wspolny -69/(512 n^3) we wszystkich (S, J);
+    C3: odchylka toru jest bez spinu i bez QED (biegi bez spinu, dynamika Darwina -- z konstrukcji).
+    Inaczej "rozlaczne".
+  Raport: trzy warianty linii (nu0, nu1, nu2, singlet, 1S-2S o-Ps) wobec pomiarow jak 1231, z suma |z| (bez singletu):
+    A = LO + alpha^5 + m alpha^6 1014 (bez odchylki toru) -- linie 1231 minus odchylka 1231 (A -1,449; D2 - D1 +5,506) + M6;
+    B = linie 1265 (odchylka toru, bez m alpha^6);  C = B + M6 (oba).
+    Odchylka toru na stan (RCAN 1 + J, 1265) wobec bloku CMY srednio po spinie i jego czesci wymiernej (MHz, microeV).
+ZNACZENIE / DECYZJA WARUNKOWA: "podwojne" -> wariant C odpada; spojne sa A ("tor + QED": dynamika toru daje LO, alpha^6 z importu)
+  i B ("tor klasyczny": alpha^6 tylko klasyczny Darwina, niepelny); A jako odniesienie linii toru + QED.
+WIEDZA WCZESNIEJSZA (ujawniona): C1-C3 odczytane z kodu i z 1014 przed preregiem -- werdykt glowny wynika z tego odczytu;
+  liczby CMY srednio po spinie (1S +5,868, 2S +1,164, 2P +0,008 MHz; czesci wymierne S -5,770 / -0,269 MHz) policzone przed
+  preregiem; szacunek sum |z|: A ~ 5,7, B 11,78, C ~ 3,6.
+Kanaly: o-Ps (nu_J, 1S-2S), oba (singlet); odchylka toru bez spinu -- p-Ps = o-Ps z konstrukcji.

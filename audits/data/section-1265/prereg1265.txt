@@ -1,0 +1,24 @@
+PREREG 1265 2026-12-23 04:57:18 -- linie Ps n = 2 i 1S-2S toru 1116 z kanonicznym zegarem chi (RCAN 1) i poprawionym J (offline, bez biegow)
+
+POLECENIE: autor "Zrobmy 1" po 1264; wybor wariantu (AskUserQuestion): "Zachowac odchylke" -- glowny jak 1231 (odchylka
+  biegu od celu zostaje w liniach), teraz z biegow RCAN 1 z poprawka J (1263); bez odchylek (= 1236) i z m alpha^6 1014 jako raport.
+
+BIEGI (istniejace, te same linie co w 1231 poza RCAN 1): 2S k2 = 1245 C2k2 (zamiast 1204 ZP_k2), 2P k2 = 1248 PCk2 (zamiast
+  1205 P_ZP_k2), 1S k4 = 1244 C1 (zamiast 1207 S1_ZP_k4).  Raport KAPPA -> 0: 2S k2/k4 (C2k2, 1244 C2), 2P k2/k4 (PCk2, PCk4),
+  1S k4/k8 (C1, 1245 C1k8); D0 = 2 D(a) - D(b).
+ODCZYT: rdn jak ana1245 (okno 1e5-2e5, sin^4); poprawka J jak 1264: J' = J - dL (dtheta-2pi)/2pi, dL = <v_t>/(4 C^2)
+  (1S 6,659918e-6, 2S 1,664979e-6, 2P 4,994938e-6).  Linie = linie 1231 + dA (nu_J, singlet), + d(D2 - D1) (1S-2S o-Ps),
+  dA = A_nowe - A_1231 (A_1231 = -14602,1285 MHz, 1205), d(D2 - D1) wobec D2 -18137,9129 / D1 -114987,4495 (1207).
+
+REGULY (wg preregu):
+  V: ten sam czytnik na biegach 1231 (1204 ZP_k2, 1205 P_ZP_k2, 1207 S1_ZP_k4) odtwarza D 1231 z |roznica| <= 1e-3 MHz.
+  H1265 (GLOWNA): suma |odchylka|/sigma dla nu0, nu1, nu2, 1S-2S o-Ps (pomiary jak 1231) mniejsza niz w 1264 -> "blizej pomiaru";
+     inaczej "dalej od pomiaru".  Singlet (sigma 6,4) raport.
+  Raport: wszystkie linie w MHz, mm/nm, microeV z z-score; wariant bez odchylek = 1236 (nu_J -4,40 / -1,85 / -3,02, singlet +3,66,
+     1S-2S +11,25 -- niezalezny od zegara); wariant + m alpha^6 1014 (jak 1231); KAPPA -> 0.
+PRZEWIDYWANIE (z liczb biegow znanych przed preregiem: D can - D kin 2S k2 +1,751, 2P k2 +0,021, 1S k4 +9,335 MHz; dD J 1264):
+  dA ~ +1,78 MHz -> nu0 ~ -3,78, nu1 ~ -1,23, nu2 ~ -2,40 MHz; 1S-2S ~ +7,4 MHz -> "blizej pomiaru".
+UWAGA (ujawniona przy wyborze wariantu): odchylka toru od celu po RCAN 1 + J to klasyczny alpha^6 dokladnej dynamiki Darwina
+  (kappa_D); fizyczny alpha^6 orbity to 2PC (1242), m alpha^6 QED (1014) to import -- przy wariancie glownym grozi podwojne
+  liczenie z raportem + m alpha^6.  Ekstrapolacja KAPPA dla 2P na granicy (1248).
+Kanaly: o-Ps (nu_J, 1S-2S), oba (singlet); czesci bez spinu -- p-Ps = o-Ps z konstrukcji.

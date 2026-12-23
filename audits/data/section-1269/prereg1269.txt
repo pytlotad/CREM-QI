@@ -1,0 +1,19 @@
+PREREG 1269 2026-12-23 09:55:27 -- kappa Ps 2P toru 1116 (RCAN 1) po poprawce odczytu J; liniowosc ekstrapolacji KAPPA dla P (2 biegi: k1, k8)
+POLECENIE AUTORA: "Zrobmy 2" po 1268.  Drzewo bazowe 4466af47.
+WIEDZA PRZED PREREGIEM (ujawniona): punkty 2P k2 / k4 z poprawka J sa juz w ana1265 (a -3535.7405, b -3535.8188 MHz; przed poprawka
+  -3535.7636 / -3535.8407, ana1248).  Z nich policzylem w glowie: kappa(k2) ~ -0,059, kappa(k4) ~ +0,356, kappa0 (k2-k4) ~ -0,475 wobec
+  Darwina kanonicznego -0,081 -> reszta ~ -0,39 (w 1248 -0,265).  Czesc glowna jest wiec rozstrzygnieta przed preregiem; rzeczywistym testem
+  jest liniowosc ekstrapolacji KAPPA -> 0 dla P (zastrzezenie 1248: k4 ma kappa +0,47, roznica k4 - k2 ~ 0,41 >> reszta).
+BIEGI: PCk1 (KAPPA = KAPR = -1e-6) i PCk8 (-8e-6) = linia PCk2 z 1248 (RCAN 1, CANON 1, RCLK 1, C 137, TEND 200000, MS1 = MS2 = 0), local1244
+  bez zmian; runs/jobs1269.py, runs/all.sh (xargs -P 2, nice 5, ulimit -v 2500000).  Odczyt jak ana1248 / ana1265, okno 1-2e5, J' z L_kan.
+REGULY:
+  V: oba nowe biegi END bez STOP, |J' - 2| <= 1e-4, |J_r - 1/2| <= 1e-5 w oknie (jak V1 1248).  V0: czytnik na k2 / k4 = ana1248 / ana1265 do 1e-3 MHz.
+  H1269 (GLOWNA): r = kappa0(k2-k4, J') - kappa_D,kan (-0,0808): |r| <= 0,10 "Darwin kanoniczny", > 0,25 "poza", inaczej "posrednie".
+    Przewidywanie: "poza" (rachunek wyzej).
+  H1269l (liniowosc): dev1 = D(k1) - (1,5 D(k2) - 0,5 D(k4)); potrzebna krzywizna need1 = 3/8 (D_Darwin - D0_lin) (parabola przez k2, k4 z
+    D0 = Darwin).  |dev1| <= 0,25 |need1| "liniowe"; dev1 tego samego znaku i |dev1| >= 0,5 |need1| "krzywizna istotna"; inaczej "posrednie".
+    Przewidywanie: "liniowe" (jak 1S w 1256) -- slabe; dla P rozrzut polokien moze byc porownywalny (raportuje polokna).
+  RAPORT: parabola k1-k2-k4 (kappa0, kontrola k8 wobec paraboli), prosta k1-k2, parabola 4 punktow; dD poprawki J w kazdym punkcie.
+DECYZJA: "poza" + "liniowe" -> reszta 2P po poprawce J (~ +0,07 MHz) realna przy tym odczycie; zapis w bilansie, linie bez zmian (wariant A ich
+  nie uzywa).  "krzywizna istotna" -> ekstrapolacja liniowa dla P niewiarygodna; kappa0 z paraboli; zapis w bilansie.  Silnik bez zmian.
+KANALY: biegi bez spinu -- p-Ps = o-Ps z konstrukcji.

@@ -1,0 +1,24 @@
+PREREG 1287 2026-12-23 21:50:10 -- wodor mionowy (mu- p) wobec CREMA: przesuniecie Lamba n = 2 i nadsubtelna 2S z silnika (sonda 1160, bez biegow
+  dynamiki, kod bez zmian)
+POLECENIE AUTORA: "Zbadajmy pare mion-proton".
+ZAMKNIETE ETAPY (grep): mu- p jako uklad nie badany; w modelu tylko R_p z wodoru mionowego jako wejscie importu #25 dla wodoru
+  (Antognini 2013, A13).  Dla mu- p bramka #25 (qedNucleusGate: lekka czastka = elektron) i #26 (e + p / e + mu) zamkniete, wiec R_p
+  nie wchodzi -- porownanie nie jest kolowe.
+POMIARY: Antognini i in., Science 339, 417 (2013), DOI 10.1126/science.1230016: Delta E_L(2S1/2 - 2P1/2) = 202,3706(23) meV,
+  Delta E_HFS(2S) = 22,8089(51) meV -- obie wyprowadzone z dwoch zmierzonych linii (2S F=1 -> 2P3/2 F=2, 2S F=0 -> 2P3/2 F=1) z
+  teoria struktury subtelnej i nadsubtelnej 2P (ujawnione; jak 1162: wielkosc pochodna).  HFS 1S mu- p: brak pomiaru (HyperMu w budowie,
+  FAMU: pierwszy wynik rozruchu bez liczby w zrodle).
+JUZ PRZED PREREGIEM (ujawnione): wyszukiwanie (LKB, PSI); kod bramek; wiedza ksiazkowa: Lamb mu p ~ 206,03 - 5,23 r_p^2 meV, w czym
+  polaryzacja proznie e+ e- ~205 meV (teoria, tylko raport).
+SONDA: ../section-1160/p1160.cpp bez zmian, zbudowana na HEAD (flagi Makefile bez -march=native); pary "proton,muon" (mu- p) i kontrola
+  "antimuon,electron" (wyjscie porownane bajtowo z ../section-1253/out/p1253_Mu.txt).  Lamb = F_2S - F_2P1/2 (jak 1161 / 1162),
+  HFS 2S = U_2S_F1 - U_2S_F0; kanaly 2S F = 1 / F = 0 osobno (U).
+REGULY.
+  R1 (kontrola): sonda dla muonium bajtowo = p1253_Mu.txt.  Przewidywanie: TAK.
+  R2 (Lamb): |silnik - 202,3706| < 1 % pomiaru.  Przewidywanie: NIE -- silnik < 1 meV (brak polaryzacji proznie e+ e-, rozmiaru
+     protonu, QED mionu); niedobor > 200 meV.
+  R3 (HFS 2S): |silnik - 22,8089| < 1 %.  Przewidywanie: TAK (Fermi z g_p, g_mu i odrzutem; brakujace Zemach i VP rzedu 0,5 %);
+     w sigma pomiaru (5,1 ueV) -- daleko (raport).
+  R4 (raport): 2P3/2 - 2P1/2 z silnika (bez pomiaru niezaleznego), poziomy w trzech jednostkach.
+ZNACZENIE.  R2 NIE i R3 TAK -> w mu- p model daje czesc magnetyczna (kontakt), ale nie ma polaryzacji proznie par lzejszych czastek,
+  ktora w tym ukladzie jest przesunieciem dominujacym -- ta sama luka co w mu+ mu- (1286), tu wobec pomiaru.

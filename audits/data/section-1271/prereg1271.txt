@@ -1,0 +1,16 @@
+PREREG 1271 2026-12-23 10:42:04 -- przeglad otwartych watkow silnika i prototypu po seriach 1251-1270 (bez biegow; wzor 992 / 1251)
+POLECENIE AUTORA: "Zrobmy 1" po 1270.  Drzewo bazowe fa8d99f0.
+ZAKRES: (A) silnik -- zmiany kodu od 1251 (git log modules, crem_interactions.cpp: 1253 import #26 mionu, 1260 przelacznik tylko-wydruk),
+  importy odlozone (m alpha^7 Ps); (B) prototyp -- 9 pozycji przegladu 1251 ze statusem po 1252-1270 + pozycje nowe (watek chwili emisji
+  1257-1260, reszta 2P 1269); (C) obserwable z reszta > 1 sigma (silnik i tor + QED); (D) Artykul.md -- rozbieznosci streszczenia, wnioskow
+  i narracji 5.3 z watkiem 1261-1270 (kandydat 3 z 1270; wzor 1238), z poprawkami.
+ZNANE PRZED PREREGIEM (ujawnione): streszczenie Artykul.md (linia "W prototypie pola lokalnego ... 0,3-10,8 sigma [1234-1237]") i zdania
+  narracji [1246], [1251], [1256] opisuja reszte 1S jako klasyczny alpha^6 -- odwolane w 1263; wnioski bez stanu 1267 / 1270.
+KRYTERIUM NASTEPNEGO ETAPU (z gory, jak 992 / 1251): pozycja w zakresie modelu, niezamknieta, dotykajaca obserwabli z reszta > 1 sigma albo
+  zadeklarowanego importu; gdy brak -- rekomendacja to decyzja autora o imporcie (QED) albo zamkniecie fazy.
+REGULY: R1: kazda pozycja przegladu ma audyt zrodlowy istniejacy w liscie Model.md (chk1271.py), status sprawdzony wobec pozniejszych audytow.
+  R2: wynik kryterium jawnie (lista albo "brak").  R3: kazda poprawka Artykul.md ma audyt zrodlowy; po poprawce zadne zdanie stanu
+  (streszczenie, wnioski) nie przypisuje reszty 1S toru klasycznemu alpha^6 ani nie podaje 0,3-10,8 sigma jako stanu (grep w chk1271.py).
+PRZEWIDYWANIE: R1, R2, R3 TAK; kryterium: brak (70 %) -- nastepny krok: decyzja autora o m alpha^7 Ps albo zamkniecie fazy.
+DECYZJA (z gory): wg kryterium; przeglad do out/przeglad1271.md; lista sekcji 10 Model.md odswiezona (wpis "Przeglad 1271").
+KANALY: pozycje z kanalem (H F = 0 / F = 1, p-Ps / o-Ps) tam, gdzie dotyczy.

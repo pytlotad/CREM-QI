@@ -28,3 +28,20 @@ ZNACZENIE: "J" -> reszta 1S toru 1116 to blad odczytu J w prototypie (odjemna pr
   odczycie (i sprawdzenie, czy ta sama odjemna jest w zegarze psi przez PCOR/XROT) -- wniosek 1246 "klasyczny alpha^6
   toru 1S" do rewizji.  Silnik nie ma tego odczytu -- bez zmian.
 Kanaly: biegi bez spinu -- p-Ps = o-Ps (F = 0 = F = 1) z konstrukcji.
+
+UZUPELNIENIE 1 (2026-12-23 04:50:54)
+CZASY: prereg 5c902498; ana1263.py uruchomiony raz po commicie preregu.
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1263.txt):
+  delta J: D1k4 -7,110e-10, D1k8 -7,121e-10, D2k2 -1,858e-10, D2k4 -1,837e-10;
+  delta kappa: -0,382 / -0,382 (1S), -0,078 / -0,077 (2S).
+  1S KAPPA -> 0: kappa0 -0,3591 -> -0,7401, reszta +0,3851 -> +0,0040 (D0' - T +4,534 MHz).
+  2S KAPPA -> 0: kappa0 -0,5662 -> -0,6449, reszta +0,1196 -> +0,0409.
+WERDYKTY: H1263 (GLOWNA, 1S): "J" (r' +0,0040); H1263k (2S) TAK (+0,041).
+PO FAKCIE (nie werdykt; post1263.py, out/post1263.txt): ta sama poprawka na torze LW (1244 C1 / C2, 1245 C1k8 / C2k2),
+  L_can = srednia wazona sin^4 L_kin + (L_can - L_kin) etykiety 1262: 1S reszta +0,388 -> +0,007, 2S +0,030 -> -0,048.
+  Pierwsza wersja post1263 uzyla sredniej bez wag i dala 2S -0,458 (1S +0,054): przy stalym L_can poprawka cyklu zalezy od
+  zgodnosci L_can ze srednia L_kin w oknie; wersja wazona jest spojna z wejsciem torusu 1262.
+DECYZJA: reszta 1S toru 1116 (+0,39, 1245-1262) to blad odczytu J w prototypie: odjemna precesji J = Ac/2pi - Lc (dtheta - 2pi)/2pi
+  uzywa L kinetycznego zamiast kanonicznego.  Wniosek 1246 ("klasyczny alpha^6 toru 1S poza Darwinem") odwolany: tor 1116 z RCAN 1
+  daje Darwin kanoniczny w 1S i 2S.  Silnik nie ma tego odczytu -- bez zmian.

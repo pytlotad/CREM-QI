@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Znaleźliśmy błąd odczytu stanu 1S (audyt 1263)
+
+Uporczywa odchyłka stanu 1S w prototypie pozytonium okazała się błędem w sposobie liczenia, a nie fizyką. Prototyp
+liczy działanie orbity, czyli wielkość, która ustala jej poziom. Robi to po jednym obiegu i odejmuje część związaną
+z powolnym obrotem elipsy. W tej odjemnej użyliśmy zwykłego momentu pędu, a powinien być moment pędu uwzględniający
+pole magnetyczne partnera. Różnica jest maleńka (jedna dziesięciomiliardowa działania), ale w stanie 1S wystarczyła na
+2,4 MHz. Po poprawce odchyłka znika w obu wersjach prototypu, a stany 1S i 2S zgadzają się z przewidywaniem
+dokładnej teorii Darwina. Wcześniejszy wniosek, że to prawdziwy efekt fizyczny, odwołujemy. Silnik nie korzysta z
+tego odczytu, więc jego wyniki się nie zmieniają.
+
 #### Orbita jest właściwa, błąd siedzi w odczycie (audyt 1262)
 
 Sprawdziliśmy, czy odchyłka stanu 1S prototypu bierze się z tego, że blokady trzymają orbitę nieco inną niż

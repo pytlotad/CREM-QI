@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Linie pozytonium bliżej pomiaru po zmianie zegara (audyt 1265)
+
+Prototyp może trzymać orbitę na dwa sposoby, różniące się tym, jak liczy ruch promieniowy: przez zwykły pęd albo
+przez pęd uwzględniający pole partnera. Wcześniej pokazaliśmy, że tylko drugi sposób zgadza się dokładnie z teorią
+Darwina. Przeliczyliśmy więc linie pozytonium n = 2 i przejście 1S–2S z biegów, które już mieliśmy dla tego drugiego
+sposobu, razem z poprawką odczytu z audytu 1263. Wszystkie linie przesunęły się w stronę pomiaru. Największa
+odchyłka spadła z 5,5 do 3,8 MHz, a przejście 1S–2S z 15,0 do 7,4 MHz. Zastrzeżenie: część tej poprawki to efekt
+tego samego rzędu co poprawka kwantowa, którą dodajemy osobno, więc trzeba jeszcze sprawdzić, czy nie liczymy go
+dwa razy.
+
 #### Poprawka odczytu prawie nie rusza linii pozytonium (audyt 1264)
 
 Sprawdziliśmy, jak naprawiony błąd odczytu wpływa na linie pozytonium w stanie n = 2 liczone w prototypie. Błąd

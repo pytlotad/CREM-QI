@@ -22,3 +22,17 @@ UWAGA (ujawniona przy wyborze wariantu): odchylka toru od celu po RCAN 1 + J to 
   (kappa_D); fizyczny alpha^6 orbity to 2PC (1242), m alpha^6 QED (1014) to import -- przy wariancie glownym grozi podwojne
   liczenie z raportem + m alpha^6.  Ekstrapolacja KAPPA dla 2P na granicy (1248).
 Kanaly: o-Ps (nu_J, 1S-2S), oba (singlet); czesci bez spinu -- p-Ps = o-Ps z konstrukcji.
+
+UZUPELNIENIE 1 (2026-12-23 04:58:03)
+CZASY: prereg 15ffda12; ana1265.py uruchomiony raz po commicie preregu.
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1265.txt): V TAK (czytnik odtwarza D 1231 do 5e-5 MHz).  RCAN 1 + J wobec biegow 1231: 1S k4 +11,672, 2S k2 +1,822,
+  2P k2 +0,044 MHz; dA +1,778 MHz, d(D2 - D1) -9,850 MHz.
+  nu0 18 497,241 MHz (-3,779, z -6,19), nu1 13 011,187 (-1,233, z -0,73), nu2 8 625,538 (-2,402, z -2,53),
+  singlet 11 184,277 (+4,277, z +0,67), 1S-2S o-Ps 1 233 607 223,835 MHz (+7,435, z +2,32).
+  Raport + m alpha^6 1014: -1,490 / +0,443 / -0,786 / +5,914 / +0,318 MHz (z -2,44 / +0,26 / -0,83 / +0,92 / +0,10).
+  Raport KAPPA -> 0: dA +2,066, nu_J -3,491 / -0,945 / -2,114, 1S-2S +7,970 MHz.
+WERDYKTY: V TAK; H1265 (GLOWNA): "blizej pomiaru" (suma |z| 11,78 wobec 19,83).
+PO FAKCIE: przewidywanie (dA ~ +1,78, 1S-2S ~ +7,4) trafione -- wynikalo z liczb biegow znanych przed preregiem.
+DECYZJA: linie toru 1116 z kanonicznym zegarem chi i poprawionym J sa blizej pomiaru; odchylka toru = klasyczny alpha^6 dokladnego
+  Darwina -- raport + m alpha^6 1014 grozi podwojnym liczeniem (zastrzezenie z preregu).  Silnik bez zmian.

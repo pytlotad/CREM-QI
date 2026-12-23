@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Poprawka odczytu prawie nie rusza linii pozytonium (audyt 1264)
+
+Sprawdziliśmy, jak naprawiony błąd odczytu wpływa na linie pozytonium w stanie n = 2 liczone w prototypie. Błąd
+dotyczył głównie stanu podstawowego, więc linie między poziomami n = 2 przesuwają się zaledwie o 0,05 MHz, czyli
+dużo mniej niż ich odchyłki od pomiaru (od 3 do 6 MHz). Te odchyłki mają więc inne źródło. Zmienia się natomiast
+przejście 1S–2S: jego odchyłka od pomiaru maleje z 17,3 do 15,0 MHz.
+
 #### Znaleźliśmy błąd odczytu stanu 1S (audyt 1263)
 
 Uporczywa odchyłka stanu 1S w prototypie pozytonium okazała się błędem w sposobie liczenia, a nie fizyką. Prototyp

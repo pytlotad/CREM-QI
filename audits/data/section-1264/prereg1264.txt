@@ -23,3 +23,14 @@ WIEDZA WCZESNIEJSZA: wyniki 1263, linie 1231 i ich odchylki znane.  Biegi 1204/1
   przeniesienie na kanoniczny (1244) to osobna sprawa -- tu tylko blad odczytu J.
 ZNACZENIE: "bez zmian" -> linie n = 2 toru 1116 nie zaleza od bledu J; zmienia sie tylko 1S-2S (blad 1S).
 Kanaly: o-Ps (nu_J, 1S-2S), oba (singlet); biegi czesci bez spinu -- p-Ps = o-Ps z konstrukcji.
+
+UZUPELNIENIE 1 (2026-12-23 04:54:33)
+CZASY: prereg 6f282595; ana1264.py uruchomiony raz po commicie preregu.
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1264.txt): V TAK (dL zamkniete wobec Pair -6,7e-5 / -4,7e-5).  dD: 2S k2 +0,0716, 2P k2 +0,0231, 1S k4 +2,3371 MHz
+  (k4 / k8: +0,0703 / +0,0219 / +2,3406).  dA +0,0485 MHz; d(D2 - D1) -2,2655 MHz.
+  nu0 18 495,512 MHz (-5,508, z -9,03; bylo -5,557), nu1 13 009,458 (-2,962, z -1,76), nu2 8 623,809 (-4,131, z -4,35),
+  2^3S1 - 2^1P1 11 182,548 (+2,548, z +0,40), 1S-2S o-Ps 1 233 607 231,420 MHz (+15,020, z +4,69; bylo +17,285, z +5,40).
+WERDYKTY: V TAK; H1264 (GLOWNA): "linie n = 2 bez zmian" (|dA| 0,049 MHz <= 0,2).
+DECYZJA: linie Ps n = 2 toru 1116 przesuwaja sie o +0,05 MHz (bez znaczenia wobec odchylek -3...-6 MHz); 1S-2S o-Ps toru
+  + QED: +15,02 MHz od Fee 1993 (z +4,7).  Odchylki nu_J zostaja -- ich zrodlo nie jest bledem odczytu J.

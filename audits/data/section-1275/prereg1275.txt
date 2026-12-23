@@ -1,0 +1,42 @@
+PREREG 1275 2026-12-23 12:54:18 -- basen n = 1 od dolu w prototypie pola lokalnego (local878.cpp bez zmian, jak 880 / 1273)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (po pytaniu "A co sie dzieje pomiedzy n=0 i n=1"; rekomendacja 1: audyt basenu n = 1 od dolu
+w prototypie, program 878, C 137, starty 0,90 / 0,80 / 0,30, 4 kanaly, prereg z przewidywaniami modelu pierscienia).
+
+ZAMKNIETE ETAPY (przejrzane): 872-880, 949 -- wychwyt na n 1 ze startu N0 0,98 (873, 880); 1273 -- basen 1-2 (granica 1,542);
+1274 -- model pierscienia odtwarza 1273. Startow ponizej J 0,98 dotad nie bylo (grep N0 0.[0-8] w section-8xx..12xx: brak).
+
+WIEDZA UPRZEDNIA (ujawniona): przewidywania policzone przed preregiem (odpowiedz na pytanie autora; skrypt w scratchpadzie, tu jako
+mod1275.py, out/mod1275.txt). Model pierscienia 1274 z pamiecia zsumowana po obiegach dokladnie (szereg geometryczny); kontrola 1,40 / 1,60
+odtwarza mod1274 do 4 cyfr. Wynik modelu: v > 0 (ku n = 1) dla J 0,377 .. 1; ponizej 0,377 v < 0, ale 3-4 rzedy slabsze; bez opoznienia
+zapisu (TAUF 0) v > 0 az do J 0,1. Czasy dojscia do 0,95: z 0,9 1,5e6 (H) / 7,6e5 (Ps); stad wychwyt testowany ze startu 0,95.
+Zadnych biegow prototypu ponizej 0,98 nie widzialem.
+
+UKLAD (runs/jobs1275.py, runs/all.sh): local878.cpp bez zmian; CLOCK 3, OMEGA 0, MODE 0, C 137, E0 0, W 2 (H) / 4 (Ps), DX W/5,
+GAM 1e-3, TAUF 0,3, KAPPA domyslne (-0,2 GAM^2/mu). Krok H = min(0,005; T0(N0)/400) -- ODSTEPSTWO od 1273 (tam 0,005 zawsze):
+przy 0,005 orbita J 0,3 wodoru ma 34 kroki. Kanaly: wodor F = 0 (MS1 -1/2, MS2 +1/2) / F = 1 (MS1 +1/2), Ps p-Ps / o-Ps.
+  L: N0 0,95, TEND 6e5, 4 kanaly (wychwyt).
+  G: N0 0,30 / 0,50 / 0,80 / 0,90, TEND 3e4, 4 kanaly (znak i tempo dryfu).
+  K: kontrola KAPPA 0 (bez sily prowadzenia; numeryczny dryf J_phi) przy N0 0,30 / 0,50, tylko H F0 i Ps p-Ps (kanaly MS1 +1/2
+     porownywane z ta sama kontrola -- w 1273 F0 = F1 i p-Ps = o-Ps do 4 cyfr).
+  Razem 24 biegi, 9,1e8 krokow, xargs -P 2, nice 5, ulimit -v 2500000; szacunek ~2,7 h.
+
+ODCZYT (ana1275.py, jak ana1273): J_phi = J - (MS1 Phi1 + MS2 Phi2)/2pi na obieg; v = nachylenie dopasowania liniowego J_phi(t) dla
+t >= 5e3 z bledem standardowym; LOCK_phi i t_wych jak 1273 (t_wych = pierwsze |J_phi - 1| < 0,005).
+
+PRZEWIDYWANIA MODELU (v w 1/j.a.; H / Ps):
+  0,30: -8,61e-13 / -1,72e-12;  0,50: +4,14e-11 / +8,26e-11;  0,80: +4,85e-09 / +9,70e-09;  0,90: +2,11e-08 / +4,22e-08
+  t_wych z 0,95: 3,84e5 (H) / 1,93e5 (Ps).
+
+WERDYKTY:
+  V: 24 biegi END bez STOP, L_k/L0 > 0,8.
+  H1275d (GLOWNA): przy 0,80 i 0,90 v > 0 i |v / v_model - 1| <= 0,30, kazdy kanal (8/8). TAK / NIE.
+  H1275s: roznica d = v - v_kontroli (ten sam gatunek, KAPPA 0); 'ku 1' gdy d > 3 SE, 'ku 0' gdy d < -3 SE, inaczej 'nierozstrzygniete'
+     (SE = pierwiastek sumy kwadratow bledow obu nachylen). Przewidywanie: 0,50 'ku 1' 4/4, 0,30 'nierozstrzygniete' 4/4
+     (model: zmiana J przy 0,30 w oknie 2,5e4 ~ 2e-8). TAK / NIE.
+  H1275w: L 0,95 -> LOCK_phi na n 1 i t_wych do 30 % modelu, 4/4. TAK / NIE.
+  RAPORT (nie werdykt): Ps / H przy 0,50 / 0,80 / 0,90 (model 2,00).
+
+ZNACZENIE: H1275d + H1275w TAK -> n = 1 jest atraktorem od dolu, z tempem z konstrukcji prowadzenia (model 1274 dziala ponizej n 1);
+v < 0 przy 0,30 rozstrzygniete -> potwierdzony slaby "basen zera" (cecha TAUF); NIE -> model pierscienia nie przenosi sie na R < W
+i trzeba wyjasnic, czym prowadzenie rozni sie przy malym promieniu.

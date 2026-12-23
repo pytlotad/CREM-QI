@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Ostatnia linia pozytonium w nowej konwencji (audyt 1270)
+
+Rozszczepienie nadsubtelne stanu podstawowego pozytonium, czyli różnica energii między o-Ps i p-Ps, było jedyną linią
+prototypu liczoną jeszcze po staremu, bez kwantowej poprawki wyższego rzędu. Dodaliśmy tę poprawkę z tej samej pracy
+źródłowej, której używa silnik, i przeliczyliśmy jej wartość od nowa ze wzoru. Wynik był znany z góry i to zapisaliśmy:
+prototyp daje teraz 203 392,916 MHz, o 0,014 MHz mniej niż silnik. Od nowszego pomiaru (Ishida i współpracownicy, 2014)
+dzieli go 0,6 odchylenia, od starszego (Ritter i współpracownicy, 1984) 5,2 odchylenia, tak samo jak silnik. Wszystkie
+linie pozytonium z prototypu liczymy teraz w jednej konwencji.
+
 #### Stan 2P pozytonium: reszta mniejsza niż szum odczytu (audyt 1269)
 
 Po poprawce odczytu z poprzednich kroków stan podstawowy i stan 2S dają w prototypie dokładnie znany klasyczny wynik.

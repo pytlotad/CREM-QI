@@ -11,3 +11,14 @@ REGULY: V: czlon ze wzoru = zmiana HFS1S silnika w 1014 do 1e-3 MHz.  H1270 (GLO
 DECYZJA: "= silnik" -> kolumna toru tabeli 4.1 dla HFS 1s wg wariantu A, wiersz 1S Ps w bilansie Model.md; konwencja 1231 jako historia;
   wszystkie linie Ps toru + QED w jednej konwencji.  Silnik bez zmian.
 KANALY: HFS = o-Ps - p-Ps (tryplet +1/4, singlet -3/4 E_hfs); raport przesuniecia kazdego kanalu.
+
+UZUPELNIENIE 1 (2026-12-23 10:40:07)
+CZASY: ana1270.py uruchomiony po commicie preregu (0a3c2b6e) -> out/ana1270.txt.  ODSTEPSTWA: brak.
+WYNIKI: CMY (93) n 1: E_hfs +0,632216 m c^2 alpha^6 = +11,7959 MHz; silnik 1014 +11,7959 -> V TAK (+1,5e-5 MHz).
+  Wariant A: 203 392,916 MHz = 1,4740 mm = 841,1655 ueV; wobec silnika -0,0136 MHz = -5,6e-5 ueV -> H1270 "= silnik".
+  Ritter 1984: +3,816 MHz (z +5,16; silnik +5,17); Ishida 2014: -1,284 MHz (z -0,62; silnik -0,62); konwencja 1231: -7,98 / -13,08.
+  Kanaly: o-Ps +2,9490, p-Ps -8,8469 MHz wzgledem srodka.
+WERDYKTY: V TAK; H1270 "= silnik".  Przewidywanie trafione.
+(PO FAKCIE, nie werdykt): napiecie z Ritter 1984 (+5,2 sigma) i zgodnosc z Ishida 2014 (-0,6 sigma) sa te same co w silniku -- znane
+  napiecie miedzy starszymi pomiarami a teoria, nie cecha toru.
+DECYZJA (wg preregu): HFS 1s wg wariantu A w tabeli 4.1 i w bilansie; wszystkie linie Ps toru + QED w jednej konwencji. Silnik bez zmian.

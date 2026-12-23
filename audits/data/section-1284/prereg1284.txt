@@ -1,0 +1,29 @@
+PREREG 1284 2026-12-23 21:22:02 -- efekt Zeemana w bilansie: co wyprowadzone z mechaniki modelu, co importem (krok porzadkujacy, bez biegow, kod bez zmian)
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (przeglad otwartych punktow) -> moje ostrzezenie: przeglad = 1271, brak pozycji -> wybor autora
+  "Efekt Zeemana" -> moje ostrzezenie: Zeeman w silniku zamkniety (500-690, 727, 1036-1045) -> wybor autora "Podsumowanie Zeemana w bilansie".
+JUZ PRZED PREREGIEM (ujawnione): przeczytane wiersze Model.md i pliki out audytow 539, 650, 651, 677, 727, 1041, 1042, 1044, 1045; liczby
+  ponizej przepisane z tych plikow.  Nowych biegow ani nowej literatury brak.
+WIERSZ ZBIORCZY (do tabeli "Bilans zasady I" po wierszu 1282; kanaly osobno):
+  WYPROWADZONE (mechanika klasyczna, liniowe w B):
+   W1 Zeeman orbity: L_z = m hbar z odczytu fazy przy precesji wezla (727, offline); wodor tak; p-Ps i o-Ps bez orbitalnego momentu
+      magnetycznego (q1/m1 + q2/m2 = 0); o-Ps (precesja wokol J) poza zasiegiem 727.
+   W2 g_J wodoru 1s na sciezce mechanicznej: -17,7067e-6 (kolo, 1041), -17,7075e-6 (Langer, 1042), F = 0 = F = 1, wobec -17,709(13)e-6
+      (Tiedeman, Robinson, PRL 39, 602 (1977)).
+   W3 ekranowanie protonu, mu_e(H)/mu_p(H) wzgledem wolnych: +0,02485e-6 (F = 0) / +0,02519e-6 (F = 1) (1044) wobec +0,0272(100)e-6
+      (Winkler, Kleppner, Myint, Walther, PRA 5, 83 (1972)).
+   W4 deuter (1045): +0,02805e-6 / +0,02830e-6 (etykiety sondy F 0 / F 1 = F = 1/2 / 3/2), w konwencji 1045 -0,028e-6 wobec -0,0342(114)e-6
+      (MIT-84, CODATA 2022 D42).
+  IMPORTOWANE (mieszanie stanow, nieliniowa czesc Breita-Rabiego, foton):
+   I1 energia fotonu w polu z wartosci wlasnych (#5 / #23; 547, 619a, 651): Ps T0' - (m = +-1) 0,1597 / 11,8115 / 15,6785 ueV przy
+      0,1 / 0,866 / 1 T, iloraz 0,99985-0,99986 wobec Breita-Rabiego ze zmierzonym Delta HFS (Ishida i in., PLB 734, 338 (2014)); p-Ps i
+      o-Ps te same ilorazy; klasyczny bilans spinow (650) dawal 0,28 i zly znak; 2P Ps w polu posrednim chaotyczny (602).
+   I2 regula sqrt(P_T) energii Zeemana trypletu Ps (539): stan stacjonarny = Breit-Rabi 1,0000 przy 0,1-10 T; klasycznie 1,0006-3,0354.
+   I3 antywodor 1S w 1,0329 T (677): z wartosci wlasnych f_da - f_cb 1420,4855 MHz wobec 1420,4(5) MHz (Ahmadi i in., Nature 548, 66
+      (2017); +0,2 sigma); obraz klasyczny +708,6 MHz (1417 sigma).
+   I4 foton Zeemana: Delta m i przesuniecie Delta m hbar omega_L, wagi = CG^2 dokladnie (import 2, wariant polowy; 505, 518).
+SKRYPT chk1284.py: kazda liczba W1-W4, I1-I3 jako podciag w pliku out zrodla; przeliczenie I1 na MHz, mm, ueV.
+REGULY.  R1: wszystkie podciagi obecne (14).  Przewidywanie: TAK.
+  R2 (przeglad reczny): podzial "liniowe w B wyprowadzone, mieszanie stanow importem" bez wyjatku w W / I.  Przewidywanie: TAK.
+  R3: 0 nowych liczb.  Przewidywanie: TAK.
+ZNACZENIE.  R1-R3 TAK -> Zeeman zapisany w bilansie jednym wierszem: model wyprowadza czesc liniowa (precesja Larmora, g, ekranowanie), a
+  energie stanow mieszanych w polu i foton biora QM; zadna liczba nie zmienia sie.  R1 NIE -> poprawka wiersza przed wpisem.

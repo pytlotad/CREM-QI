@@ -24,3 +24,24 @@ REGULY (2S F = 0 / F = 1 i 2P: VP nie zalezy od spinu -- kanaly rowne z konstruk
 ZNACZENIE.  R2 TAK -> klasyczna orbita modelu niesie poprawny ksztalt polaryzacji proznie; import Uehlinga dla par z lekka czastka
   ciezsza od elektronu bylby uzasadniony na orbitach (do decyzji autora, zmiana silnika).  R2 NIE -> potencjal na orbicie Langera nie
   zastepuje gestosci QM dla potencjalu o zasiegu porownywalnym z orbita; liczba odchylenia mowi, jak daleko.
+
+UZUPELNIENIE 1 (2026-12-23 21:54:01)
+CZASY: prereg i skrypt w e15a8d61 (push przed biegiem); pierwszy bieg przerwany bledem (patrz odstepstwa), drugi -- kilka minut.
+ODSTEPSTWA: (1) scipy quad nie przyjmuje punktow podzialu przy granicy nieskonczonej -- w (A) granica math.inf zamieniona na 60 lb_e
+  (calka maleje jak e^-120); poprawka po pierwszym biegu, przed jakimkolwiek wynikiem (A), (B), R2.  Wynik (Q) i T z pierwszego biegu:
+  tylko T zdazylo sie wypisac.  (2) Poza tym brak.
+WYNIKI (out/ana1288.txt):
+  T = 205,9861 +- 0,0871 meV.
+  mu- p: a_B 284,7475 fm, a(n 2) 1138,99 fm; peryapsis 2S 36,17 fm, 2P 385,62 fm; lb_e 386,159 fm.
+    (Q) <V>2S -219,5840, <V>2P -14,5766, D_QM 205,0074 meV.
+    (B) <V>2S -240,7003, <V>2P -12,3843, D_B 228,3160 meV (1,1137 D_QM).
+    (A) D_A 720,1102 meV (3,5126 D_QM).
+  e- p (raport): D_QM 26,8436 MHz; (B) 0,0000 MHz (peryapsis 2S 6725 fm >> zasieg VP); (A) 27,0845 MHz (1,0090 D_QM).
+WERDYKTY: R1 TAK (9,8e-8), R2 NIE (+10,84 % wobec T; tuz poza szacunkiem "w 10 %"), R3 raport: D_A +249,6 % wobec T; D_QM -0,48 %
+  wobec T (reszta = inne wyrazy niezalezne od r_p, rzad 1 meV jak w preregu).
+(PO FAKCIE, nie werdykt) Dwie reprezentacje gestosci modelu dzialaja w przeciwnych granicach: kontakt (rho_QR) -- gdy zasieg potencjalu
+  << orbita (wodor elektronowy, +0,9 %), orbita Langera -- gdy zasieg >> orbita (granica Coulomba); w mu- p zasieg ~ orbita i zadna nie
+  daje QM (orbita +11 %, kontakt x 3,5).  Brakuje rozkladu radialnego gestosci (|psi|^2), ktorego jedna orbita klasyczna nie niesie.
+  Kanaly: VP bez spinu, 2S F = 0 / F = 1 i 2P rowne z konstrukcji.
+DECYZJA: import Uehlinga na orbitach modelu nieuzasadniony dla mu- p (11 %); jedyna droga do 205 meV to gestosc QM -- import, nie
+  orbita.  Kod bez zmian.

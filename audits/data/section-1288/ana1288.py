@@ -24,7 +24,7 @@ def orbit(aB, l):
     return quad(lambda E: V(a * (1 - e * math.cos(E))) * (1 - e * math.cos(E)), 0, 2 * math.pi, limit=400)[0] / (2 * math.pi), e
 def contact(aB):
     rho = 1 / (8 * math.pi * aB**3)
-    iv = quad(lambda r: 4 * math.pi * r * r * V(r), 0, math.inf, limit=400, points=[lb * 0.01, lb * 0.1, lb, 10 * lb])[0]
+    iv = quad(lambda r: 4 * math.pi * r * r * V(r), 0, 60 * lb, limit=400, points=[lb * 0.01, lb * 0.1, lb, 10 * lb])[0]
     return rho * iv
 meV = 1e9   # MeV -> meV
 h = 4.135667696e-21   # MeV s

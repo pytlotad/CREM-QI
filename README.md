@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy klasyczna orbita uniesie polaryzację próżni (audyt 1288)
+
+Sprawdziliśmy, czy brakujące przesunięcie w wodorze mionowym da się dostać, uśredniając znany kwantowy potencjał wirtualnych
+par elektronowych po orbitach naszego modelu. Rachunek z funkcjami falowymi daje 205,0 milielektronowolta, co po odjęciu
+rozmiaru protonu zgadza się z pomiarem w granicach pół procenta. Orbita modelu daje 228, czyli o 11 procent za dużo, a
+przybliżenie kontaktowe, którego silnik używa w wodorze, aż trzy i pół raza za dużo. W zwykłym wodorze to samo przybliżenie
+kontaktowe działa z dokładnością do 1 procenta, bo potencjał jest tam bardzo krótkozasięgowy. W wodorze mionowym zasięg jest
+porównywalny z rozmiarem orbity i potrzebny jest pełny rozkład gęstości, którego jedna klasyczna orbita nie niesie.
+
 #### Wodór mionowy: magnetyzm tak, przesunięcie Lamba nie (audyt 1287)
 
 W wodorze mionowym elektron zastępuje mion, około 207 razy cięższy, więc atom jest 200 razy mniejszy. Porównaliśmy silnik z

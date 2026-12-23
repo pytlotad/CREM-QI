@@ -1,0 +1,13 @@
+PREREG 1270 2026-12-23 10:39:52 -- HFS 1S Ps toru 1116 w wariancie A 1266 (+ czesc spinowa m alpha^6 CMY), bez biegow
+POLECENIE AUTORA: "Zrobmy 1" po 1269.  Drzewo bazowe ca99f10c.
+WIEDZA PRZED PREREGIEM (ujawniona): HFS 1S toru w konwencji 1231 = 203 381,120 MHz (LO z toru do 3e-7 + jedna petla, g_e w kontakcie);
+  silnik przed 1014 203 381,1335, po 1014 203 392,9295 MHz (+11,7959 MHz, ana1014).  Z tego wariant A ~ 203 392,916 MHz, silnik -0,013 MHz,
+  Ritter 1984 ~ +3,8 MHz, Ishida 2014 ~ -1,3 MHz.  Wynik jest wiec znany przed preregiem; audyt domyka tabele (ostatnia linia Ps
+  w konwencji 1231), nie testuje dynamiki.  Tozsamosc z konstrukcji: tor daje LO, import m alpha^6 ten sam co w silniku.
+METODA: ana1270.py -- czlon E_hfs CMY PRA 59, 4316 (1999) rown. (93) przy n = 1 przeliczony od nowa ze wzoru (h = ln alpha, m c^2 alpha^6),
+  dodany do wartosci ana1231; pomiary: Ritter i in. 1984 203 389,10(74) MHz; Ishida i in. 2014 203 394,2(16)(13) MHz (bledy w kwadraturze).
+REGULY: V: czlon ze wzoru = zmiana HFS1S silnika w 1014 do 1e-3 MHz.  H1270 (GLOWNA): |wariant A - silnik| <= 0,1 MHz "= silnik", inaczej
+  "rozne".  Przewidywanie: V TAK, H1270 "= silnik" (-0,013 MHz).
+DECYZJA: "= silnik" -> kolumna toru tabeli 4.1 dla HFS 1s wg wariantu A, wiersz 1S Ps w bilansie Model.md; konwencja 1231 jako historia;
+  wszystkie linie Ps toru + QED w jednej konwencji.  Silnik bez zmian.
+KANALY: HFS = o-Ps - p-Ps (tryplet +1/4, singlet -3/4 E_hfs); raport przesuniecia kazdego kanalu.

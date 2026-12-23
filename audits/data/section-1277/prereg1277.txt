@@ -23,3 +23,17 @@ ZNACZENIE: H1277 TAK -> pomysl 2 zamkniety: faza wewnetrzna BZ to zegar czasu wl
 hbar w BZ jest wpisana w czlon kinetyczny spinora (ta sama hbar co dlugosc spinu), wiec i tak nie bylaby wyprowadzeniem. H1277 NIE ->
 faza BZ liczy dzialanie -- wynik nowy, do sprawdzenia dla Ps i w prototypie.
 Kanaly: jadro bez spinu i nieruchome -> wodor F = 0 = F = 1 z konstrukcji; p-Ps / o-Ps nie liczone (brak ukladu BZ dla dwoch cial).
+
+UZUPELNIENIE 1 (2026-12-23 17:18:36)
+CZASY: prereg i push 14:58 (f9ed0d0e), bz1277.py od razu po pushu, wynik 17:18:17 (~2 h 20 min, nice 5, rownolegle z biegami 1275).
+ODSTEPSTWA: brak.
+WYNIKI (out/bz1277.txt): 3 obiegi na spin; zbar z = H = 1 (dryf 1,4e-8), E = 0,999271087 (dryf 1e-13); S0 / 2pi = 26,2176 (+z) /
+  26,2160 (-z). dtheta / (H dtau) - 1 = 0 (do zaokraglenia); Rm 0,499760 .. 0,499797; RE -1,0e-5 .. +1,8e-6.
+WERDYKTY: H1277f TAK; H1277m TAK; H1277e TAK; H1277 (GLOWNA) TAK -- faza BZ nie liczy S0.
+(PO FAKCIE, nie werdykt) Rm = 1/2 - 2e-4: odchylka ~ v^2 / 8 sredniego rzedu; RE ~ 0 do 1e-5 -- wzgledem E t zegar czasu wlasnego nie zapisuje
+  dzialania w rzedzie Bohra wcale (691 potrzebowal czlonu q phi, ktorego faza BZ nie ma, bo pi^0 = E + k/r wchodzi tylko przez H = 1).
+  Roznica spinow: dtheta(+z) - dtheta(-z) = -1,2e-2 .. -1,4e-2 rad na obieg przy S0(+z) - S0(-z) = +1,0e-2 -- spin wchodzi do fazy tylko przez
+  zmiane toru (dtheta = H dtau; spin-orbita 1040), bez osobnego czlonu m_s razy kat Thomasa-BMT jak w zegarze S3 prototypu.
+DECYZJA: pomysl 2 zamkniety negatywnie. Faza wewnetrzna elektronu BZ to zegar czasu wlasnego m c^2 tau / hbar (dokladnie, z zachowania
+  zbar z i H), wzgledem zegara Comptona liczy S0 / 2, wzgledem E t zero; regula "faza = S / hbar" nie wynika z BZ i zostaje importem (1019).
+  Obie niesprawdzone drogi z odpowiedzi o domknieciu 2pi (1276, 1277) zamkniete.

@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy wewnętrzny zegar elektronu ze spinem liczy działanie (audyt 1277)
+
+W klasycznym modelu elektronu ze spinem (Barut–Zanghi) elektron ma wewnętrzną fazę, która kręci się z częstością Comptona.
+Sprawdziliśmy, czy na orbicie wokół jądra ta faza przyrasta o działanie orbity, czyli tak, jak wymaga nasza reguła. Nie przyrasta.
+Jest to po prostu zegar czasu własnego: liczy połowę działania względem zegara spoczynkowego i nic względem zegara energii.
+To ten sam zegar, który sprawdziliśmy już dawno innymi drogami. Reguła „faza = działanie / ħ” pozostaje więc założeniem modelu.
+
 #### Czy spin może ustalić skalę fazy orbity (audyt 1276)
 
 Sprawdziliśmy pomysł, że wymóg jednego wspólnego zegara dla ruchu orbitalnego i spinu wyznaczy, ile fazy orbita zapisuje

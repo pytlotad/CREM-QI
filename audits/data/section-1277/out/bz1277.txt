@@ -1,0 +1,14 @@
+spin +z: v_p 0.05193, a 686.813, obiegow 3; zbar z 1.000000000000 (dryf 1.4e-08), H 1.000000000000 (dryf 1.4e-08), E 0.999271087282 (dryf 9.2e-14)
+  obieg 1: dtau 112861.445081 dt 112943.771518 dtheta 112861.445081 S0 164.729931 = 2pi x 26.217583; dtheta / (H dtau) - 1 +0.0e+00; Rm 0.499766; RE +0.000002
+  obieg 2: dtau 112859.048978 dt 112941.371711 dtheta 112859.048978 S0 164.723451 = 2pi x 26.216551; dtheta / (H dtau) - 1 +0.0e+00; Rm 0.499763; RE -0.000010
+  obieg 3: dtau 112861.448549 dt 112943.774057 dtheta 112861.448549 S0 164.729938 = 2pi x 26.217584; dtheta / (H dtau) - 1 +0.0e+00; Rm 0.499760; RE -0.000004
+spin -z: v_p 0.05193, a 686.813, obiegow 3; zbar z 1.000000000000 (dryf 1.4e-08), H 1.000000000000 (dryf 1.4e-08), E 0.999271087282 (dryf 1.0e-13)
+  obieg 1: dtau 112861.457452 dt 112943.783912 dtheta 112861.457452 S0 164.719895 = 2pi x 26.215985; dtheta / (H dtau) - 1 +0.0e+00; Rm 0.499797; RE +0.000002
+  obieg 2: dtau 112859.061949 dt 112941.384705 dtheta 112859.061949 S0 164.713416 = 2pi x 26.214954; dtheta / (H dtau) - 1 +0.0e+00; Rm 0.499794; RE -0.000010
+  obieg 3: dtau 112861.462743 dt 112943.788276 dtheta 112861.462743 S0 164.719906 = 2pi x 26.215987; dtheta / (H dtau) - 1 +0.0e+00; Rm 0.499791; RE -0.000004
+H1277f (faza na obieg = H dtau, czyli zegar czasu wlasnego, do 1e-9): TAK (max 0.0e+00)
+H1277m (Rm = (dt - dtheta) / S0 w [0,49; 0,51]): TAK (0.499760 .. 0.499797)
+H1277e (|RE| = |(E dt - dtheta) / S0| <= 0,01): TAK (-1.01e-05 .. +1.82e-06)
+H1277 (GLOWNA: faza BZ nie liczy S0 -- ani Rm, ani RE nie jest 1 +- 0,05): TAK
+RAPORT spin +z minus -z, dtheta na obieg: -1.237e-02 -1.297e-02 -1.419e-02  (S0: +1.004e-02 +1.004e-02 +1.003e-02)
+kanaly: jadro nieskonczenie ciezkie bez spinu -> wodor F = 0 = F = 1 z konstrukcji; p-Ps / o-Ps nie liczone (uklad BZ dla dwoch cial niedostepny)

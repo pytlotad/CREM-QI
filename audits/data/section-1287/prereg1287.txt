@@ -22,3 +22,20 @@ REGULY.
   R4 (raport): 2P3/2 - 2P1/2 z silnika (bez pomiaru niezaleznego), poziomy w trzech jednostkach.
 ZNACZENIE.  R2 NIE i R3 TAK -> w mu- p model daje czesc magnetyczna (kontakt), ale nie ma polaryzacji proznie par lzejszych czastek,
   ktora w tym ukladzie jest przesunieciem dominujacym -- ta sama luka co w mu+ mu- (1286), tu wobec pomiaru.
+
+UZUPELNIENIE 1 (2026-12-23 21:50:53)
+CZASY: prereg w b7248535 (push przed budowa); sonda p1160 zbudowana i uruchomiona dla proton,muon i antimuon,electron; ana1287.py
+  napisany po biegu (odczyt; nie byl w preregu -- ujawnione).
+ODSTEPSTWA: brak w sondzie.  ana1287.py po biegu (przepisanie R1-R4 na odczyt).
+WYNIKI (out/ana1287.txt):
+  R1: muonium bajtowo = p1253_Mu.txt.
+  R2: Lamb 2S1/2 - 2P1/2 silnik 2843,2156 MHz = 105,4413 mm = 0,011759 meV wobec 202,3706(23) meV: 5,8e-5 pomiaru, -202,3588 meV.
+  R3: HFS 2S silnik 5 520 754,32 MHz = 54,302807 um = 22,832005 meV wobec 22,8089(51) meV: +0,101 %, +23,1 ueV = +4,53 sigma;
+     kanaly 2S: U(F = 1) +5,708001 meV, U(F = 0) -17,124004 meV.
+  R4: 2P3/2 - 2P1/2 8,433274 meV = 147,0179 um; HFS 1S 182,656042 meV = 6,787851 um (bez pomiaru); wiazanie 1S 2528,4934 eV.
+WERDYKTY: R1 TAK, R2 NIE (jak przewidziano), R3 TAK (w 1 %; w sigma pomiaru +4,5).
+(PO FAKCIE, nie werdykt) (1) Reszta HFS 2S +23 ueV ma rzad poprawek, ktorych silnik dla mu- p nie ma (Zemach -, polaryzacja proznie
+  +; teoria, nie liczona tu).  (2) Lamb: silnik niesie tylko odrzut i czesc anomalna z g_mu (0,0118 meV); 99,994 % zmierzonego
+  przesuniecia to polaryzacja proznie e+ e- i rozmiar protonu -- poza modelem przy zamknietej bramce #25.  (3) Ta sama luka co w
+  mu+ mu- (1286), tu potwierdzona pomiarem.
+DECYZJA: mu- p wpisany do granic dziedziny: kontakt magnetyczny 2S do 0,1 % od pomiaru, Lamb nieobecny; kod bez zmian.

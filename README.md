@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Wodór mionowy: magnetyzm tak, przesunięcie Lamba nie (audyt 1287)
+
+W wodorze mionowym elektron zastępuje mion, około 207 razy cięższy, więc atom jest 200 razy mniejszy. Porównaliśmy silnik z
+pomiarami grupy CREMA. Rozszczepienie nadsubtelne stanu 2S, które wynika z oddziaływania magnetycznego mionu i protonu,
+silnik odtwarza z dokładnością 0,1 procent. Przesunięcie Lamba to jednak zupełnie inna sprawa: zmierzono 202 milielektronowolty,
+a silnik daje setne części milielektronowolta. Prawie całe to przesunięcie pochodzi od wirtualnych par elektron–pozyton w
+silnym polu blisko protonu, a tego model nie zawiera. To ta sama luka, którą przewidzieliśmy dla prawdziwego mionium, tym razem
+potwierdzona pomiarem.
+
 #### Prognoza dla prawdziwego mionium, zanim ktoś je zobaczy (audyt 1286)
 
 Prawdziwe mionium to atom z mionu i antymionu. Nikt go jeszcze nie zaobserwował, choć kilka eksperymentów planuje

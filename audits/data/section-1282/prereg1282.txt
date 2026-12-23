@@ -1,0 +1,16 @@
+PREREG 1282 2026-12-23 21:11:24 -- podsumowanie watku fazy (1273-1280) w bilansie zasady I (krok porzadkujacy, bez biegow, kod bez zmian)
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat: podsumowanie watku fazy w bilansie zasady I z poprawionym sformulowaniem -- kappa
+  skalibrowane pomiarami, nie wyprowadzone).
+ZAMKNIETE ETAPY (grep): wiersz "cel blokady J" w bilansie prototypu (1019, dopiski 1276-1278, 1280) i wiersz 1276 w tabeli audytow; w tabeli
+  "Bilans zasady I" (743-...) brak wiersza zbiorczego dla 1273-1280.
+PLAN: jeden wiersz w tabeli "Bilans zasady I" zaraz po wierszu "postac zwiezla zasady I": trzy czesci zasady I -- numer n (dynamika
+  prowadzenia w prototypie, warunkowo: 1273-1275), skala kappa (1276: zdegenerowana z alfa przy spinie tylko w zegarze; 1280: kappa = 1 z
+  pomiarow bez alfa przy spinie hbar/2 w poziomach -- kalibracja), regula faza = S / hbar (import 1019; 1277: nie z fazy Baruta-Zanghiego;
+  1278: zapis jako wlasnosc pola fali materii mc^2 / hbar, 0 nowych liczb).  Naglowek bilansu 743-1282.  Bez nowych liczb.
+SKRYPT chk1282.py: kazda liczba wiersza ma zrodlo w plikach out audytow 1273-1280 (lista ponizej, podciagi dokladnie).
+  1273 ana1273.txt "J_b 1.5422", "J_b 1.5425"; 1274 mod1274.txt "J_b 1.5046"; 1275 mod1275.txt "dolna granica basenu n = 1 0.3774";
+  1275 ana1275.txt "+0.006) T", "+0.012) T"; 1276 post1276.txt "1.41e-43"; 1277 bz1277.txt "Rm 0.499766", "RE -0.000010";
+  1278 chk1278.txt "R2 (czestosc Comptona wypada"; 1280 chk1280.txt "kappa - 1 = 9.9e-6", "kappa - 1 = -5.39e-5".
+REGULY.  R1: wszystkie podciagi obecne (TAK / NIE).  R2: wiersz nie zawiera liczby spoza tej listy i rownowaznych zaokraglen (przeglad
+  reczny, ujawniony).  Przewidywanie: TAK / TAK.
+ZNACZENIE: porzadkowanie; R1 NIE -> poprawic liczbe w wierszu przed commitem dokumentacji.

@@ -1,0 +1,28 @@
+PREREG 1273 2026-12-23 10:50:40 -- basen n w prototypie pola lokalnego: start z J miedzy poziomami (program 878 jak 880, C 137)
+POLECENIE AUTORA: "Sprawdzic w prototypie wybor n przy starcie: czy start z J pomiedzy poziomami (np. 1,4 lub 1,6) idzie do najblizszej
+  liczby calkowitej i gdzie lezy granica basenow; przed wyborem przejrzec zamkniete etapy (872-880, 949)."  Po moim przegladzie wybor
+  "Znak dryfu + 2 wychwyty".  Drzewo bazowe c402de39.
+PRZEGLAD ZAMKNIETYCH ETAPOW (ujawniony): 871 (local871, C 10, starty N0 0,8 / 1,15 / 1,35 / 1,6 / 1,85 / 2,2 / 2,45 / 2,7 / 3,2): po fakcie J
+  dryfuje do najblizszego punktu stalego 53/53, ale bez wychwytu (dryf 1e-7 - 1e-6 / j.a.); 872 i 880: starty tylko w oknie +-0,02-0,05,
+  880 z obu stron (8/8 + 8/8); 948-949: basen L (n 2), nie n; 1056: n 3 z obu stron.  Nie bylo: wychwytu do konca ze srodka przedzialu,
+  granicy basenu ani testu w programie 878 przy C 137.
+WIEDZA / RACHUNEK PRZED PREREGIEM: z czasow wychwytu 880 (od 0,02 do 0,005: H n 1 ~ 4,5e4, Ps ~ 2,3e4) przy prawie typu sin(2 pi dJ)
+  szacuje tempo przy dJ 0,4 rzedu 1e-6 / j.a. i czas wychwytu z 1,4 rzedu 1e5 - 2,5e5 j.a. (szacunek, nie wynik).  Bez biegow probnych.
+BIEGI (local878.cpp bez zmian, jak 880: CLOCK 3 OMEGA 0 MODE 0 C 137, GAM 1e-3, KAPPA domyslne, wodor W 2, Ps W 4, DX = W/5, orbity kolowe
+  E0 0; kanaly wodor F = 0 (MS1 -1/2 MS2 +1/2) / F = 1 (+1/2 +1/2), Ps M1 1 G1 g_e p-Ps / o-Ps; runs/jobs1273.py, runs/all.sh, xargs -P 2,
+  nice 5, ulimit -v 2500000):
+  G (siatka): N0 w {1,40; 1,45; 1,50; 1,55; 1,60} x 4 kanaly, TEND 3e4 (20).
+  L (dlugie): N0 1,40 i 1,60 x 4 kanaly, TEND 3e5 (8).
+DEFINICJE: J_phi jak 880; v = nachylenie prostej J_phi(t) dla t >= 5e3 (pole zapisane, 1/GAM = 1e3); LOCK_phi jak 880 (bez STOP, L_k/L0 > 0,8,
+  dryf ostatnich 10 % wobec 70-80 % < 0,002, |J_phi,k - n| < 0,005), n = najblizsza calkowita od J_phi na koncu; t_wych = pierwszy cykl
+  z |J_phi - n| < 0,005.
+REGULY:
+  V: 28 biegow END bez STOP, L_k/L0 > 0,8.
+  H1273d (GLOWNA): G przy N0 1,40 / 1,45 v < 0, przy 1,55 / 1,60 v > 0 -- 16/16, kazdy kanal osobno.  Przewidywanie: TAK.
+  H1273g: granica J_b = zero v(N0) z interpolacji liniowej (dokladnie jedna zmiana znaku na siatce) w [1,45; 1,55] w kazdym kanale -> "srodek";
+    inaczej "przesunieta albo niejednoznaczna" (raport J_b).  Przewidywanie: "srodek" (60 %; mozliwe przesuniecie od zaleznosci okresu od J).
+  H1273w: L 1,40 -> LOCK_phi n 1, L 1,60 -> LOCK_phi n 2, 8/8.  Przewidywanie: TAK (55 %; czas wychwytu wodoru n 1 moze przekroczyc 3e5).
+DECYZJA: d TAK + w TAK -> wybor n przy starcie wynika z dynamiki: start idzie do najblizszego poziomu, granica przy J_b (raport); wpis do
+  wiersza "blokada J (poziom n)" bilansu prototypu.  d NIE -> raport kanalu / punktu.  w NIE przy d TAK -> kierunek ok, czas wychwytu
+  dluzszy niz 3e5 (bez wydluzania poza preregiem).  Silnik bez zmian.
+KANALY: wodor F = 0 / F = 1, pozytonium p-Ps / o-Ps osobno.

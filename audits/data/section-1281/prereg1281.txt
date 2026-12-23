@@ -1,0 +1,23 @@
+PREREG 1281 2026-12-23 21:08:42 -- orbita radialna L = 0 Ps (n = 1, 2): prawdopodobienstwo anihilacji na jedno przejscie przez styk (bez biegow)
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat: czas w kuli styku e^2 / (mu c^2) na orbicie radialnej a regula gestosci kontaktu).  Przed
+  preregiem pokazalem, ze w duzej czesci zamknal to 1184 (C2: czas w kuli styku na orbitach Keplera L = 1/2, 1 daje 0; C3: zespol mikrokanoniczny
+  trafia tylko przy promieniu dobranym z wyniku).  Pytanie do autora (AskUserQuestion), odpowiedz: "Krotki audyt: orbita L = 0".
+ZAMKNIETE ETAPY: 1184, 1050 / 1051 / 1174 / 1175 (regula geometryczna pi (r1 + r2)^2 c, r1 + r2 = e^2 / (mu c^2), strumien c, kappa = 4 pi), 1227
+  (czasy zycia z toru 1116), 593 (gestosc kontaktu, zasada IV), 1131 / 1017 (orbita L = 0 a poziomy Langera).
+UKLAD (j.a., Ps: mu = 1/2, k = 1): orbita radialna n przechodzi przez r = 0 raz na okres T_n = 2 pi n^3 / mu.  Regula modelu (LO):
+  Gamma_p(n) = pi d^2 c rho_n(0), d = 1 / (mu c^2), rho_n(0) = mu^3 / (pi n^3); Gamma_o = Gamma_p 4 (pi^2 - 9) alfa / (9 pi) (import #11, eps_OP).
+  Prawdopodobienstwo na przejscie p_n = Gamma(n) T_n.
+WIEDZA UPRZEDNIA (ujawniona): p_n nie zalezy od n i wynosi 2 pi alfa^3 (p-Ps), (8/9)(pi^2 - 9) alfa^4 (o-Ps) -- policzone w glowie przed preregiem.
+SKRYPT chk1281.py (sympy + mpmath 30 cyfr; pisany po tym preregu).
+REGULY (p-Ps i o-Ps osobno; wodor F = 0 / F = 1 bez kanalu anihilacji -- nie dotyczy).
+  R1 (sympy, dokladnie): p_n = 2 pi alfa^3 (p-Ps) i (8/9)(pi^2 - 9) alfa^4 (o-Ps) dla dowolnego n.  Przewidywanie: TAK.
+  R2 (pomiar): p_zm = T_1 / tau_zm (p-Ps 7990,9(1,7) us^-1, Al-Ramadhan i Gidley, PRL 72, 1632 (1994); o-Ps 7,0404(10)(8) us^-1, Vallery,
+     Zitzewitz i Gidley, PRL 90, 203402 (2003)) rowne p z R1 razy czynnik QED importu #11 (p-Ps 1 - (5 - pi^2/4) alfa / pi + 2 alfa^2 ln(1/alfa)
+     + 5,1243 (alfa / pi)^2; o-Ps 1 - 10,286606 alfa / pi - (1/3) alfa^2 ln(1/alfa) + 45,06 (alfa / pi)^2) do 1e-3 wzglednie.  Przewidywanie: TAK.
+  R3 (klasyczna alternatywa): zespol orbit powloki n jednostajny w L^2 na [0; n^2] (mikrokanoniczny), kolizja gdy perycentrum < d: P_n na
+     przejscie rowne p z R1 do 10 %.  Przewidywanie: NIE (P_n ~ 2 alfa^2 / n^2: za duze o 1 / (pi alfa n^2), zle n).
+  R4: 0 nowych liczb (p to inny zapis reguly sigma v rho(0); klasyfikacja).
+  RAPORT: "anihilacja przy kazdym przejsciu" 1 / T_1 wobec pomiaru (p-Ps, o-Ps); predkosc wzgledna orbity radialnej przy r = d (NR: sqrt(2) c).
+ZNACZENIE.  R1 + R2 TAK, R3 NIE -> tor dochodzacy do styku moze niesc regule anihilacji tylko jako prawdopodobienstwo na przejscie
+  2 pi alfa^3 (niezalezne od n) -- liczba z reguly, nie z kinematyki; klasyczny zespol prawie radialnych orbit tego nie daje.  Zasada IV bez zmian.
+LIMITS: orbita radialna nierelatywistyczna (bez precesji i spinu); LO + czynniki QED z #11; n = 2 tylko z reguly (pomiaru 2S nie uzywam).

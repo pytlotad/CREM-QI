@@ -50,3 +50,29 @@ ODSTEPSTWA: krok. Prereg ustawil H = min(0,005; T0(N0)/400) z uzasadnieniem "prz
   Werdykty, progi i przewidywania bez zmian. Szacunek czasu w preregu (2,7 h) tez byl bledny: L95 ~1,5 h, reszta ~3,4 h.
 WIEDZA: z biegow L95 widzialem tylko koncowe J (1,00001 / 1,00002 / 0,99999) i przyblizony czas pierwszego |J - 1| < 0,005 z surowego J
   (nie J_phi): 3,84e5 (H) / 1,93e5 (Ps). Wplywa to tylko na H1275w, ktorego progi sa w preregu od 12:53.
+
+UZUPELNIENIE 2 (2026-12-23 19:11:09) -- wyniki (ana1275.py -> out/ana1275.txt)
+CZASY: L95 12:54 -> 14:25 (H 0,005 od poczatku). Restart G/K po UZUPELNIENIU 1 o 14:47:52; o 14:50:14 przerwalem go (moje PID) na
+  audyt 1276 -- dwa biegi G30_H przerwane po ~2 min, wyniku nie czytalem, wystartowaly potem od zera. Wznowienie 14:56:12, koniec 19:09:44
+  (G30 4x do 17:15, G50 do 17:40, G80 / G90 do 17:52, K do 19:09). Biegi szly w tle w czasie audytow 1276-1278 (osobne procesy, bez wplywu).
+ODSTEPSTWA: poza UZUPELNIENIEM 1 brak. Wyjscia spakowane do runs/runs1275.tar.xz (9,2 MB), out/runs/ nie w repozytorium.
+WYNIKI (v = nachylenie J_phi dla t >= 5e3, j.a.; kanaly osobno):
+  0,80: F0 / F1 +4,855e-9 (model +4,852e-9, +0,1 %); p-Ps / o-Ps +9,713e-9 / +9,712e-9 (model +9,695e-9, +0,2 %)
+  0,90: F0 / F1 +2,126e-8 (model +2,113e-8, +0,6 %); p-Ps / o-Ps +4,274e-8 / +4,273e-8 (model +4,222e-8, +1,2 %)
+  0,50: d = v - v(KAPPA 0): F0 / F1 +4,121e-11 (model +4,135e-11); p-Ps / o-Ps +8,191e-11 / +8,187e-11 (model +8,259e-11); SE ~5e-16
+  0,30: d: F0 / F1 -8,647e-13 (model -8,612e-13); p-Ps / o-Ps -1,776e-12 / -1,782e-12 (model -1,718e-12); SE ~8e-16 / 2e-16
+  kontrole KAPPA 0: H -3,8e-13 (0,30) / -2,5e-13 (0,50); Ps -1,36e-12 / -4,9e-13 (dryf silnika bez sprzezenia pola)
+  L 0,95: LOCK_phi na n 1 we wszystkich 4; t_wych F0 / F1 384 367 / 384 374 (model 3,836e5, +0,2 %); p-Ps / o-Ps 193 175 / 193 325
+  (model 1,927e5, +0,2 / +0,3 %); J_phi koncowe 1,000000 / 1,000000 / 0,999998 / 0,999998.
+  RAPORT Ps / H: 0,50 1,987; 0,80 2,001; 0,90 2,010 (model 2,00).
+WERDYKTY: V TAK (24/24 END, bez STOP). H1275d (glowna) TAK 8/8. H1275w TAK 4/4.
+  H1275s NIE: 0,50 'ku 1' 4/4 zgodnie z przewidywaniem, ale 0,30 'ku 0' 4/4 zamiast 'nierozstrzygniete'.
+(PO FAKCIE, nie werdykt) Przewidywanie 'nierozstrzygniete' przy 0,30 bralo sie z bledu w preregu: szacowalem rozdzielczosc ze zmiany J
+  w oknie (~2e-8), a nie z bledu nachylenia z dopasowania (~1e-16 przy ~10^5 punktach). Dryf ku 0 przy 0,30 jest rozdzielony > 1000 SE
+  i zgadza sie z modelem pierscienia co do znaku i wielkosci (H 0,4 %, Ps 3,4-3,7 %). Wedlug mod1275 (TAUF 0: +8,0e-12 H przy 0,30)
+  znak ujemny ponizej dolnej granicy basenu 0,377 to skutek opoznienia zapisu pola, nie przyciagania n = 0. Granicy 0,377 biegi nie
+  wyznaczaja (brak punktu 0,40), sa tylko zgodne ze zmiana znaku miedzy 0,30 i 0,50. F0 = F1 i p-Ps = o-Ps do 4 cyfr: spin wchodzi
+  tylko do zegara (1276 R1), wiec rownosc kanalow jest z konstrukcji.
+DECYZJA: n = 1 jest w prototypie atraktorem od dolu od ~0,38 w gore, z tempem z modelu pierscienia (do 1 % przy 0,8-0,95, do 0,3 % w
+  czasie wychwytu). Model 1274/1275 dziala po obu stronach n = 1 -- etap zamkniety (bramka H1275d + H1275w spelniona). Ponizej ~0,38
+  pole jest slabym dryfem ku 0 z opoznienia zapisu; n = 0 nie jest stanem modelu, wiec tego nie scigam.

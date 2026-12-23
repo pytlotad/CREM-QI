@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Jak orbita dochodzi do pierwszego poziomu od dołu (audyt 1275)
+
+Sprawdziliśmy, co się dzieje, gdy orbita startuje poniżej pierwszego poziomu: przy 0,3, 0,5, 0,8, 0,9 i 0,95 zamiast 1.
+Przed biegami prosty model z audytu 1274 podał, jak szybko orbita powinna płynąć i ile potrwa dojście do poziomu.
+Program zgodził się z nim w każdym kanale (wodór w obu stanach spinu protonu, para- i ortopozytonium): tempa przy 0,8
+i 0,9 do około 1 %, a czas dojścia z 0,95 do 1 (około 384 tysięcy jednostek czasu w wodorze i dwa razy krócej w
+pozytonium) do 0,3 %. Od około 0,38 w górę orbita idzie więc do pierwszego poziomu. Poniżej tej granicy orbita
+dryfuje bardzo słabo w dół. Przewidzieliśmy, że przy 0,3 tego nie da się odróżnić od zera, ale pomyliliśmy się w
+ocenie dokładności: dryf jest wyraźny i ma dokładnie taką wartość, jaką daje model. Według modelu bierze się on z
+opóźnienia, z jakim program wpisuje ślad do pola, a nie z jakiegoś przyciągania do stanu zerowego. Jedna z trzech
+hipotez nie przeszła więc w zapisanej formie, choć model przeszedł mocniejszy test, niż planowaliśmy.
+
 #### Fala materii jako jawny nośnik zasady I (audyt 1278)
 
 Skoro reguły „faza = działanie / ħ” nie da się wyprowadzić, zapisaliśmy ją jako własność konkretnego pola. Każda cząstka niesie

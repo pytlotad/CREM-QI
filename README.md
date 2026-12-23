@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Fala materii jako jawny nośnik zasady I (audyt 1278)
+
+Skoro reguły „faza = działanie / ħ” nie da się wyprowadzić, zapisaliśmy ją jako własność konkretnego pola. Każda cząstka niesie
+falę o częstości Comptona mc²/ħ, która czuje potencjał elektryczny i magnetyczny (tak jak w doświadczeniach z interferencją
+elektronów i neutronów), a jej fazę porównujemy z energią stanu. Sprawdziliśmy rachunkiem, także symbolicznie, że faza takiej
+fali na jeden obieg to dokładnie działanie orbity, że ogromna częstość Comptona się skraca i że zegary w naszych programach
+liczą właśnie tę fazę. Nie wchodzi przy tym żadna nowa liczba. To nie jest wyprowadzenie, tylko nazwanie tego, co model zakłada.
+
 #### Czy wewnętrzny zegar elektronu ze spinem liczy działanie (audyt 1277)
 
 W klasycznym modelu elektronu ze spinem (Barut–Zanghi) elektron ma wewnętrzną fazę, która kręci się z częstością Comptona.

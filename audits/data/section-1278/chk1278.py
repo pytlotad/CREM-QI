@@ -8,24 +8,24 @@
 #     act = sum p_kin . v - (1/(C^2 r))(u1.u2 + (u1.n)(u2.n)) = sum p_can . v (= sum p_kin . v + 2 L_D for q1 q2 = -1).
 # R1s: the same exactly with sympy (Darwin energy, 2 L_D, no dependence on the rest-energy constant).
 # R4: numbers entering the carrier: m_i, q_i, C (= 1/alpha), g_i, hbar -- all measured inputs by the 1019 criterion -> 0 new numbers.
-import os, re, random, mpmath as mp, sympy as sp
+import os, re, random, mpmath as mp, sympy as sy
 # ---- symbolic part (sympy, exact): Legendre energy of the full Lagrangian (rest energies, relativistic kinetic, Coulomb, Darwin)
 #      equals the textbook Darwin energy sum gamma m c^2 + q1 q2 / r + L_D (Landau-Lifshitz par. 65), the phase rate L + E equals
 #      sum p_can . v, sum p_can . v - sum p_kin . v = 2 L_D, and L + E does not depend on the rest-energy constant.
 def symbolic():
-    m1, m2, c, Q = sp.symbols('m1 m2 c Q', positive=True)   # Q = q1 q2
-    X = sp.symbols('x1:4'); V1 = sp.symbols('u1:4'); V2 = sp.symbols('w1:4'); R0 = sp.symbols('k0', real=True)
-    r = sp.sqrt(sum(x ** 2 for x in X)); n = [x / r for x in X]
+    m1, m2, c, Q = sy.symbols('m1 m2 c Q', positive=True)   # Q = q1 q2
+    X = sy.symbols('x1:4'); V1 = sy.symbols('u1:4'); V2 = sy.symbols('w1:4'); R0 = sy.symbols('k0', real=True)
+    r = sy.sqrt(sum(x ** 2 for x in X)); n = [x / r for x in X]
     d = lambda a, b: sum(ai * bi for ai, bi in zip(a, b))
-    g1 = 1 / sp.sqrt(1 - d(V1, V1) / c ** 2); g2 = 1 / sp.sqrt(1 - d(V2, V2) / c ** 2)
+    g1 = 1 / sy.sqrt(1 - d(V1, V1) / c ** 2); g2 = 1 / sy.sqrt(1 - d(V2, V2) / c ** 2)
     LD = Q / (2 * c ** 2 * r) * (d(V1, V2) + d(V1, n) * d(V2, n))
     L = -m1 * c ** 2 / g1 - m2 * c ** 2 / g2 - Q / r + LD + R0          # R0: arbitrary constant (rest-energy reference)
-    pc1 = [sp.diff(L, v) for v in V1]; pc2 = [sp.diff(L, v) for v in V2]
+    pc1 = [sy.diff(L, v) for v in V1]; pc2 = [sy.diff(L, v) for v in V2]
     pv = d(pc1, V1) + d(pc2, V2); E = pv - L
     pk = d([g1 * m1 * v for v in V1], V1) + d([g2 * m2 * v for v in V2], V2)
-    eD = sp.simplify(E - (g1 * m1 * c ** 2 + g2 * m2 * c ** 2 + Q / r + LD - R0))
-    eC = sp.simplify(pv - pk - 2 * LD)
-    eR = sp.simplify(sp.diff(L + E, R0))
+    eD = sy.simplify(E - (g1 * m1 * c ** 2 + g2 * m2 * c ** 2 + Q / r + LD - R0))
+    eC = sy.simplify(pv - pk - 2 * LD)
+    eR = sy.simplify(sy.diff(L + E, R0))
     return eD, eC, eR
 mp.mp.dps = 50; D = os.path.dirname(os.path.abspath(__file__)); OUT = []
 def P(t): OUT.append(t); print(t, flush=True)

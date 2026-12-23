@@ -25,3 +25,16 @@ ZNACZENIE: R1-R3 TAK -> w tabeli importow 1019 wiersz "cel blokady J" zapisany j
 sprzezenie cechowania, odczyt wzgledem E / hbar), 0 nowych liczb; zegary prototypow sa faza tego pola. Bilans liczb bez zmian (6);
 regula nie zostaje wyprowadzona, tylko nazwana -- uczciwie: to przemianowanie, z uzasadnieniem, ze alternatywy (1276, 1277) zawodza.
 Kanaly: wodor F = 0 / F = 1, p-Ps / o-Ps -- ten sam nosnik; spin tylko w fazie spinora (1276).
+
+UZUPELNIENIE 1 (2026-12-23 17:36:05)
+CZASY: prereg i push 17:35:04 (a63f86b9); pierwsze uruchomienie przerwal blad (R1 wypisane), drugie pelne zaraz po poprawce.
+ODSTEPSTWA: blad skryptu -- petla 'for sp, M in ...' (gatunek) nadpisala alias 'sp' (sympy), AttributeError po R1. Poprawka: alias 'sy'
+  w funkcji symbolic(); reszta skryptu bez zmian, R1 identyczne w obu uruchomieniach.
+WYNIKI (out/chk1278.txt): R1 -- max |L + E - sum p_can.v| 2e-47 .. 4,5e-44 (wodor, Ps; (a)-(d)); R1s -- sympy: wszystkie trzy roznice = 0
+  dokladnie; R2 -- zmiana L + E bez energii spoczynkowej <= 3,5e-45; R3 -- czlon Darwina: sum (dL_D/dv).v = 2 L_D = linia CANON local1159
+  = 1,71504835873742e-6 (losowy stan wodoru), linie local878 / local1159 obecne; R4 -- 0 nowych liczb.
+WERDYKTY: R1 TAK; R1s TAK; R2 TAK; R3 TAK; R4 TAK (klasyfikacja).
+DECYZJA: zasada I zapisana jako wlasnosc jawnego pola fali materii: fala o czestosci mc^2/hbar, sprzezona cechowaniem (q phi, q A),
+  odczytywana wzgledem E / hbar stanu; jej faza na obieg = oint p_can . dx / hbar (Legendre), czestosc Comptona wypada, zegary
+  prototypow (878 S3, 1159 CANON) sa ta faza. Liczb nowych 0; bilans 6 liczb bez zmian. To nazwanie nosnika, nie wyprowadzenie: importem
+  zostaja istnienie pola, odniesienie E / hbar i jednoznacznosc fazy; alternatywy bez potencjalu w fazie zawodza (1276, 1277).

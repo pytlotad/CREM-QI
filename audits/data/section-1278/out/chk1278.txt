@@ -1,0 +1,16 @@
+  wodor (a) NR Coulomb: max |L + E - sum p_can.v| 4.26e-44; bez energii spoczynkowej: zmiana L + E 3.05e-45 (E przesuniete o sum m C^2)
+  wodor (b) relatywistyczny, Coulomb statyczny: max |L + E - sum p_can.v| 4.36e-44; bez energii spoczynkowej: zmiana L + E 2.98e-45 (E przesuniete o sum m C^2)
+  wodor (c) (b) + Darwin: max |L + E - sum p_can.v| 4.48e-44; bez energii spoczynkowej: zmiana L + E 4.29e-46 (E przesuniete o sum m C^2)
+  Ps (a) NR Coulomb: max |L + E - sum p_can.v| 4.31e-47; bez energii spoczynkowej: zmiana L + E 5.73e-46 (E przesuniete o sum m C^2)
+  Ps (b) relatywistyczny, Coulomb statyczny: max |L + E - sum p_can.v| 4.32e-47; bez energii spoczynkowej: zmiana L + E 4.43e-46 (E przesuniete o sum m C^2)
+  Ps (c) (b) + Darwin: max |L + E - sum p_can.v| 3.85e-47; bez energii spoczynkowej: zmiana L + E 5.3e-46 (E przesuniete o sum m C^2)
+  elektron (d) w statycznym A (p_can = p_kin + qA) + Coulomb: max |L + E - sum p_can.v| 2.05e-47; bez energii spoczynkowej: zmiana L + E 3.49e-45 (E przesuniete o sum m C^2)
+R1 (faza fali Comptona wzgledem E = sum p_can . v, 50 cyfr, < 1e-30): TAK
+  sympy: E_Legendre - (sum gamma m c^2 + q1q2/r + L_D) = 0; sum p_can.v - sum p_kin.v - 2 L_D = 0; d(L + E)/d(stala spoczynkowa) = 0
+R1s (to samo dokladnie, sympy: energia Darwina, 2 L_D, brak zaleznosci od energii spoczynkowej): TAK
+R2 (czestosc Comptona wypada: L + E bez zmian przy dodaniu sum m C^2, < 1e-30): TAK
+  czlon Darwina: sum (dL_D/dv).v = 1.71504835873742e-6, 2 L_D = 1.71504835873742e-6, linia CANON local1159 = 1.71504835873742e-6
+  local878: act = sum p.v, MODE 0 p = m v (p_kin = p_can): T; local1159: CANON odejmuje (1/(C^2 r))(u1.u2 + (u1.n)(u2.n)): T; zgodnosc z 2 L_D: T
+R3 (zegary prototypow = faza fali Comptona wzgledem E): TAK
+R4 (liczby w nosniku): m_i (masy), q_i (ladunki), C = 1/alfa, g_i (spin, faza Thomasa-BMT), hbar (jednostka dzialania) -- wejscia mierzone wg kryterium 1019; regula: odniesienie E / hbar stanu i jednoznacznosc fazy (domkniecie 2 pi); nowych liczb 0 -> TAK (klasyfikacja, nie test)
+kanaly: wodor F = 0 / F = 1 i p-Ps / o-Ps maja ten sam nosnik; roznia je tylko czlony spinu w fazie (spinor, 1276), nie R1-R3

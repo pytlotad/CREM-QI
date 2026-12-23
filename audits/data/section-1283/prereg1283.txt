@@ -1,0 +1,27 @@
+PREREG 1283 2026-12-23 21:14:53 -- regula wyboru kanalow anihilacji Ps jako parzystosc C w imporcie #11 (krok porzadkujacy, bez biegow, kod bez zmian)
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat: zapisac dobor kanalow anihilacji jako parzystosc C; najpierw pomiary zakazow C i
+  sprawdzenie, czy silnik dopuszcza kanal zabroniony przez C).
+ZAMKNIETE ETAPY (grep): 1191 (o-Ps nie w 2 gamma: czesc klasyczna -- moment pedu fal kolowych wyklucza |M| = 1; kwantowa -- M = 0 wyklucza
+  Landau-Yang), 620 / 587 (#11), 1050 / 1174 / 1175 (regula geometryczna), 1281.  "Parzystosc C" w Model.md: brak.
+JUZ PRZED PREREGIEM (ujawnione): literatura -- p-Ps -> 3 gamma < 2,6e-6 (68 % CL), Mills i Berko, PRL 18, 420 (1967), wartosc i poziom ufnosci
+  za praca J-PET arXiv:1912.03394 (oryginalu nie czytalem); o-Ps -> 4 gamma / 3 gamma < 2,6e-6 (90 % CL), Yang, Chiba, Hamatsu, Hirose,
+  Matsumoto, Yu, PRA 54, 1952 (1996) (rekord OSTI 383129; strona z DOI).  Kod przeczytany: contactTwoPhotonWeight (crem_trajectory.hpp 198),
+  drawContactAnnihilationPhotons (contact_annihilation.hpp), currentAnnihilationRate i losowanie Borna singlet / tryplet (crem_collapse.hpp
+  ~3490-3535, ~4200-4228): w = |mu1 + mu2|^2 / (|mu1| + |mu2|)^2, P(2 gamma) = w / (w + (1 - w) eps); singlet = spiny antyrownolegle,
+  tryplet = spiny rownolegle wzdluz jednej osi (takze m = 0 z osia prostopadla do B); L >= hbar bez kontaktu.
+REGULA C: stan Ps C = (-1)^(L + S), n fotonow C = (-1)^n; zachowanie C: p-Ps (1S0, C +1) -> parzyste n, o-Ps (3S1, C -1) -> nieparzyste n.
+SKRYPT chk1283.py (python, bez silnika): R1 -- odtworzenie w dla momentow mu_i = sgn(q_i) |mu| s_i po losowaniu Borna (singlet s2 = -s1,
+  tryplet s1 = s2 = os; osie losowe, 10^4) i obecnosc w kodzie wierszy wymienionych wyzej (podciagi).
+REGULY (p-Ps i o-Ps osobno; wodor F = 0 / F = 1 bez kanalu anihilacji).
+  R1 (kod): po losowaniu Borna w = 1 dokladnie dla singletu i w = 0 dokladnie dla trypletu przy kazdej osi (takze m = 0), wiec P(3 gamma | p-Ps)
+     = 0 i P(2 gamma | o-Ps) = 0; L >= hbar: gestosc kontaktu 0.  Przewidywanie: TAK.
+  R2 (pomiar): galezie zabronione przez C w silniku = 0, ponizej ograniczen p-Ps -> 3 gamma < 2,6e-6 i o-Ps -> 4 gamma / 3 gamma < 2,6e-6
+     (silnik 4 gamma nie ma w ogole).  Przewidywanie: TAK.
+  R3 (klasyfikacja): C = (-1)^S (dla L = 0) x (-1)^n: czynnik spinowy realizuje klasyczna geometria momentow (w: singlet -- momenty e+ e-
+     rownolegle, tryplet -- znosza sie), czynnik fotonowy (-1)^n to import (jeden kwant na mod, jak Landau-Yang w 1191); 0 nowych liczb.
+     Przewidywanie: TAK.
+  RAPORT: kanaly dozwolone przez C, ktorych silnik nie ma (p-Ps -> 4 gamma, o-Ps -> 5 gamma, anihilacja ze stanow P: 2 3P_J -> 2 gamma,
+     2 1P1 -> 3 gamma) -- pominiecia malych temp, nie naruszenia C; w polu B precesja zmienia w (gaszenie magnetyczne) -- stany nie sa wtedy
+     wlasnymi C, to nie naruszenie.
+ZNACZENIE.  R1-R3 TAK -> regula wyboru #11 zapisana jako parzystosc C: zastepuje dwa osobne zakazy (1191 i przypisanie singlet -> 2 gamma)
+  jednym, silnik ja spelnia; R1 NIE -> silnik dopuszcza kanal zabroniony przez C -- do autora.

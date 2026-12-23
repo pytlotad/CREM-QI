@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Nie liczymy tej samej poprawki dwa razy (audyt 1266)
+
+Sprawdziliśmy zastrzeżenie z poprzedniego kroku. Prototyp daje małą poprawkę wyższego rzędu, wynikającą z klasycznej
+dynamiki dwóch naładowanych ciał. Do linii dodawaliśmy też pełną poprawkę tego samego rzędu z elektrodynamiki
+kwantowej. Ta poprawka kwantowa zawiera już wszystkie efekty tego rzędu, także ten, który prototyp liczy klasycznie,
+więc dodanie obu liczy go dwa razy. Co ciekawe, klasyczny wkład ma nawet przeciwny znak niż odpowiadająca mu część
+kwantowa, więc lepsza zgodność sumy z pomiarem była przypadkiem. Za spójny wynik prototypu z poprawkami kwantowymi
+przyjmujemy więc wersję, w której prototyp odpowiada za rząd wiodący, a wyższe rzędy pochodzą z teorii kwantowej.
+Linie zgadzają się wtedy z pomiarem w granicach 3σ, a przejście 1S–2S w granicach 1,5σ.
+
 #### Linie pozytonium bliżej pomiaru po zmianie zegara (audyt 1265)
 
 Prototyp może trzymać orbitę na dwa sposoby, różniące się tym, jak liczy ruch promieniowy: przez zwykły pęd albo

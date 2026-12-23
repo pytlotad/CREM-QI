@@ -1,0 +1,27 @@
+C1 (zrodlo: pelny rzad z odrzutem): True; C2 (czlony bez spinu i logarytmu: S n1 -5.770, n2 -0.269 MHz; P -69/(512 n^3) w 4 galeziach): True; C3 (biegi bez spinu MS1 = MS2 = 0, SPHI 0): True
+H1266k (GLOWNA): podwojne
+  1S: odchylka toru (RCAN 1 + J) +4.6837 MHz = +1.94e-02 ueV; CMY srednio po spinie +5.8684 MHz, czesc wymierna bez spinu -5.7699 MHz
+  2S: odchylka toru (RCAN 1 + J) +0.3403 MHz = +1.41e-03 ueV; CMY srednio po spinie +1.1639 MHz, czesc wymierna bez spinu -0.2686 MHz
+  2P: odchylka toru (RCAN 1 + J) +0.0112 MHz = +4.63e-05 ueV; CMY srednio po spinie +0.0080 MHz, czesc wymierna bez spinu -0.0393 MHz
+wariant A (LO + alpha^5 + m alpha^6 1014, bez odchylki toru)
+  nu0          18,499.201 MHz = 16.2057 mm = 76.5065 ueV; Gurung 2020: -1.819 MHz (z -2.98)
+  nu1          13,012.534 MHz = 23.0387 mm = 53.8155 ueV; Hagena 1993: +0.114 MHz (z +0.07)
+  nu2          8,626.825 MHz = 34.7512 mm = 35.6777 ueV; Sheldon 2023: -1.115 MHz (z -1.17)
+  2^3S1-2^1P1  11,185.585 MHz = 26.8017 mm = 46.2599 ueV; Ley 1994: +5.585 MHz (z +0.87)
+  1S-2S_oPs    1,233,607,221.062 MHz = 243.020998 nm = 5.10178953 eV; Fee 1993: +4.662 MHz (z +1.46)
+  suma |z| (nu0, nu1, nu2, 1S-2S): 5.68
+wariant B (1265: odchylka toru, bez m alpha^6)
+  nu0          18,497.241 MHz = 16.2074 mm = 76.4984 ueV; Gurung 2020: -3.779 MHz (z -6.20)
+  nu1          13,011.187 MHz = 23.0411 mm = 53.8099 ueV; Hagena 1993: -1.233 MHz (z -0.73)
+  nu2          8,625.538 MHz = 34.7564 mm = 35.6724 ueV; Sheldon 2023: -2.402 MHz (z -2.53)
+  2^3S1-2^1P1  11,184.277 MHz = 26.8048 mm = 46.2545 ueV; Ley 1994: +4.277 MHz (z +0.67)
+  1S-2S_oPs    1,233,607,223.835 MHz = 243.020997 nm = 5.10178955 eV; Fee 1993: +7.435 MHz (z +2.32)
+  suma |z| (nu0, nu1, nu2, 1S-2S): 11.78
+wariant C (odchylka toru + m alpha^6 1014)
+  nu0          18,499.530 MHz = 16.2054 mm = 76.5079 ueV; Gurung 2020: -1.490 MHz (z -2.44)
+  nu1          13,012.863 MHz = 23.0382 mm = 53.8169 ueV; Hagena 1993: +0.443 MHz (z +0.26)
+  nu2          8,627.154 MHz = 34.7499 mm = 35.6790 ueV; Sheldon 2023: -0.786 MHz (z -0.83)
+  2^3S1-2^1P1  11,185.914 MHz = 26.8009 mm = 46.2612 ueV; Ley 1994: +5.914 MHz (z +0.92)
+  1S-2S_oPs    1,233,607,216.718 MHz = 243.020999 nm = 5.10178952 eV; Fee 1993: +0.318 MHz (z +0.10)
+  suma |z| (nu0, nu1, nu2, 1S-2S): 3.63
+kanaly: o-Ps (nu_J, 1S-2S), oba (singlet); odchylka toru bez spinu -- p-Ps = o-Ps z konstrukcji

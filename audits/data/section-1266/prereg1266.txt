@@ -24,3 +24,17 @@ WIEDZA WCZESNIEJSZA (ujawniona): C1-C3 odczytane z kodu i z 1014 przed preregiem
   liczby CMY srednio po spinie (1S +5,868, 2S +1,164, 2P +0,008 MHz; czesci wymierne S -5,770 / -0,269 MHz) policzone przed
   preregiem; szacunek sum |z|: A ~ 5,7, B 11,78, C ~ 3,6.
 Kanaly: o-Ps (nu_J, 1S-2S), oba (singlet); odchylka toru bez spinu -- p-Ps = o-Ps z konstrukcji.
+
+UZUPELNIENIE 1 (2026-12-23 05:02:34)
+CZASY: prereg a7b3bdc7; ana1266.py uruchomiony raz po commicie preregu.
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1266.txt): C1, C2, C3 prawda.  Odchylka toru (RCAN 1 + J) / CMY srednio po spinie / czesc wymierna bez spinu:
+  1S +4,684 / +5,868 / -5,770 MHz; 2S +0,340 / +1,164 / -0,269; 2P +0,011 / +0,008 / -0,039 (wspolny czlon).
+  A: nu0 -1,819 (z -2,98), nu1 +0,114 (+0,07), nu2 -1,115 (-1,17), singlet +5,585 (+0,87), 1S-2S +4,662 MHz (+1,46); suma |z| 5,68.
+  B: suma |z| 11,78 (= 1265).  C: nu0 -1,490, nu1 +0,443, nu2 -0,786, singlet +5,914, 1S-2S +0,318 MHz; suma |z| 3,63.
+WERDYKTY: H1266k (GLOWNA): "podwojne".
+PO FAKCIE (nie werdykt): odchylka toru w 1S i 2S jest dodatnia, a wymierna czesc bez spinu bloku CMY ujemna -- klasyczny alpha^6
+  Darwina ponad Sommerfeld(mu) + BG nie jest fragmentem QED alpha^6 tego samego znaku; lepsza zgodnosc C (3,63) jest przypadkowa.
+  Wariant A jest blisko silnika (1014: nu0 -2,61, 1S-2S +4,56 MHz) -- roznica to reszty LO / alpha^5 toru.
+DECYZJA (warunkowa z preregu): wariant C odpada.  Odniesienie "tor + QED" = A (dynamika toru do LO, alpha^6 z importu CMY);
+  B ("tor klasyczny", alpha^6 tylko klasyczny Darwina, niepelny) jako raport.  Silnik bez zmian.

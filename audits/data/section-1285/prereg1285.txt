@@ -1,0 +1,30 @@
+PREREG 1285 2026-12-23 21:33:24 -- echo fali Comptona od partnera jako prowadzenie prototypu: wielkosc wobec U* i okna U0, srednia po orbicie w funkcji J
+  (offline, bez biegow L7, kod bez zmian)
+POLECENIE AUTORA: pytanie o fale materii o czestosci Comptona, zrodlo pola z alfa, odbita od partnera -> moja rekomendacja (U0 z odbicia
+  wobec U*) -> "Zgodnie z rekomendacja" -> moje zastrzezenie (prognoza "rzedy ponizej" bledna; faza echa 2r / lambdabar_C, 434) -> wybor
+  autora "Wielkosc + usrednienie fazy".
+ZAMKNIETE ETAPY: 433 (echo klasyczne = promieniowanie pary), 434 (faza echa 4n^2/alfa na obieg kolowy -- tylko fazy, bez sily), 435
+  (lancuch odbic: faza B-S, amplituda < 1e-2100), 712 / 715 / 870 / 1278 (zegar Comptona; pole swobodne nie daje Bohra).  Nowe: wielkosc
+  pojedynczego echa wobec progow prototypu i srednia sily echa po orbicie jako funkcja ciaglego J.
+JUZ PRZED PREREGIEM (ujawnione): U* = (2/3) alfa^3 mu (1 + e^2/2) / (n L^5) Ha (1117, 1185, 1254); okno U0 toru 1116 [1e-8; 1e-6] Ha
+  (1158, 1163; dolna granica miedzy 0 a 1e-8); szacunek rzedu z rozmowy: alfa^2 / r^2 Ha.
+MODEL ECHA (j.a., hbar = m_e = e = 1, c = 1/alfa): skladowa pola zrodla i o czestosci m_i c^2 / hbar, amplituda potencjalu A e / r (A <= 1;
+  A = 1 -- gorna granica, pole stojace bez wyplywu energii); partner j rozprasza jak Thomson z dlugoscia r_j = alfa^2 / m_j; energia echa
+  przy zrodle U = A r_j / r^2 cos(2 r / lb_i + delta), lb_i = alfa / m_i; czynniki rzedu 1 (polaryzacja, kat) pominiete.
+PRZYPADKI (kanaly; obraz bez spinu, wiec H F = 0 = F = 1 i p-Ps = o-Ps z konstrukcji -- raportowane osobno, rowne):
+  He: wodor, fala elektronu od protonu (r_j = alfa^2 / m_p, lb = alfa);  Hp: wodor, fala protonu od elektronu (r_j = alfa^2, lb = alfa / m_p);
+  Ps: fala e- od e+ (i symetrycznie), r_j = alfa^2, lb = alfa.  Orbity: kolowe n = 1..4 (a = n^2 / mu) i 2P (n 2, L 1, e = 0,866).
+SKRYPT chk1285.py (mpmath / numpy).
+  R0 (raport): pole wylacznie wychodzace o amplitudzie kulombowskiej: moc alfa hbar omega_C^2, czas utraty m c^2 = 1 / (alfa omega_C);
+     przewidywanie 1,77e-19 s -- dlatego A = 1 tylko jako gorna granica pola stojacego.
+  R1 (wielkosc): glebokosc grzebienia D = |< A r_j / r^2 exp(2 i r / lb) >_t| (A = 1; srednia po anomalii sredniej) wobec U* tej orbity i okna.
+     Przewidywanie: kolowe -- He < U* (rzad 1e-9 Ha przy n 2), Hp > U* (rzad 3e-6), Ps > U* (rzad 8e-7); 2P -- D stlumione wzgledem
+     kolowej o czynnik 1e-1 .. 1e-4 (faza stacjonarna w punktach zwrotnych).  TAK, jesli wszystkie piec nierownosci kolowych n = 2 i
+     kierunek stlumienia 2P sie zgadzaja.
+  R2 (faza): dla rodziny kolowej <U>(J) = (r_j / a^2) cos(2 a / lb + delta), a = J^2 / mu; liczba minimow na jednostke J przy J = n
+     N = 2 J / (pi lb mu).  Przewidywanie: N >= 100 dla wszystkich przypadkow i n = 1..4 (He ok. 174 przy n 2, Hp ok. 3e5, Ps ok. 350),
+     wiec echo kotwiczy odleglosc w grzebieniu co pi lb (1,21 pm dla e, 0,66 fm dla p), a nie J = n hbar; zadne delta tego nie zmienia.
+     TAK, jesli N >= 10 wszedzie; NIE (echo moze wybierac poziomy) w przeciwnym razie.  Kontrola numeryczna: liczba minimow policzona na
+     siatce J w [n - 1/2, n + 1/2] zgodna z N do 2 %.
+ZNACZENIE.  R2 TAK -> obraz echa nie moze byc prowadzeniem prototypu niezaleznie od wielkosci (R1): kotwiczy odleglosc co pi lb; zamkniecie
+  liczba tego, co 434 pokazal fazami.  R2 NIE -> echo jako kandydat na prowadzenie J, do biegu L7.

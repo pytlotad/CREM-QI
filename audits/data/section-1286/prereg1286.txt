@@ -1,0 +1,27 @@
+PREREG 1286 2026-12-23 21:44:53 -- prawdziwe mionium (mu+ mu-): prognoza silnika zapisana przed pierwsza obserwacja (sonda na funkcjach silnika, bez biegow
+  dynamiki, kod bez zmian)
+POLECENIE AUTORA: "Zbadajmy prawdziwe mionium" -> (pytanie) "mion-mion" -> wyjasnienie bez plikow -> "Zgodnie z rekomendacja" (kandydat 1:
+  prognoza silnika dla mu+ mu- przed obserwacja).
+POMIAR: brak -- mu+ mu- nie zaobserwowane (stan 2026-12-23; propozycje: Belle II arXiv:2501.17753, LHCb PRD 100, 053003, NA62
+  arXiv:2502.10346, ciezkie jony arXiv:2505.10070, zderzacz e+ e- arXiv:2612.37499).  Zadnego werdyktu wobec pomiaru; liczby QED ponizej to
+  TEORIA rzedu wiodacego, tylko do raportu brakujacej fizyki, nie odniesienie.
+JUZ PRZED PREREGIEM (ujawnione): przeczytany kod -- gatunki muon / antimuon (particle_species.hpp), isPositronium false dla mu+ mu-,
+  particleAntiparticlePair true, bramki #24 (masa elektronu) i #25 (e + p / e + mu) zamkniete dla mu+ mu-, regula kontaktu
+  pi (r1 + r2)^2 c ogolna w masach (pairAnnihilationRadius), gestosc Quigga-Rosnera z promieniem Bohra pary, czynniki QED #11 i
+  threePhotonRateRatio bez bramki pary (stosowane jak dla Ps); eksperymenty 1 i 2 odmawiaja par innych niz e+ e- (crem_interactions.cpp
+  ~327).  Szacunki z rozmowy: wiazanie 1S ~1406,6 eV, 1S-2S ~1055 eV, HFS ~42 THz, tau para ~0,60 ps, tau orto (tylko 3 gamma) ~0,67 ns.
+SONDA p1286.cpp = p1160.cpp (poziomy F_nS, U(F = 1), U(F = 0), P) + tempa: Gamma_p = annihilationRateCoefficient(geometryczny)
+  x paraRateQedFactor x rho_QR(a_1, hbar/2), Gamma_o = Gamma_p x threePhotonRateRatio (jak currentAnnihilationRate przy w = 1 / 0).
+  Pary: "electron,positron" (kontrola) i "muon,antimuon".  Budowa w scratchpadzie z flagami Makefile (bez -march=native).
+REGULY (stany para = F 0 / S 0, orto = F 1 / S 1 osobno).
+  R1 (kontrola Ps): tau p-Ps i o-Ps z sondy = 125,161 ps i 142,046 ns (575) do 1e-4 wzglednie.  Przewidywanie: TAK.
+  R2 (skalowanie): tau_p(mu mu) / tau_p(Ps) i tau_o(mu mu) / tau_o(Ps) = m_e / m_mu do 1e-9 (te same czynniki, regula ogolna w masach);
+     wiazanie 1S(mu mu) / wiazanie 1S(Ps) = m_mu / m_e do 1e-4; HFS_1S(mu mu) / HFS_1S(Ps) = m_mu / m_e do 1e-2 (importy Ps z bramka
+     masy elektronu nie dzialaja).  Przewidywanie: TAK.
+  R3 (prognoza, raport): liczby sondy dla mu+ mu- w trzech jednostkach (MHz, nm / um, eV): 1S-2S (srodek), HFS 1S, poziomy 2S / 2P, tau
+     para, tau orto.
+  RAPORT (brakujaca fizyka, teoria LO, nie odniesienie): orto -> e+ e- przez jeden wirtualny foton (dozwolone przez C, 1283),
+     Gamma = alfa^5 m_mu c^2 / 6 -> tau ~1,80 ps; polaryzacja proznie e+ e- (a_B(mu mu) ~ 1,3 x lambdabar_C elektronu); rozpad mionu
+     2,197 us (pomijalny); czynniki QED #11 policzone dla Ps (dla mu mu inne, bez pomiaru).
+ZNACZENIE.  R1-R2 TAK -> prognoza silnika dla mu+ mu- zapisana w gicie przed obserwacja; przewidywanie: para ~0,60 ps (LO QED 0,601 ps),
+  orto ~0,69 ns wobec LO QED ~1,8 ps (brak kanalu e+ e-) -- pierwszy pomiar orto rozstrzygnie granice modelu.

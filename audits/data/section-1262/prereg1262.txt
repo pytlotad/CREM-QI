@@ -29,3 +29,24 @@ WIEDZA WCZESNIEJSZA (ujawniona):
 ZNACZENIE: "odczyt" -> szukac w definicji EJs / cm / sredniej czasowej (np. praca blokad w cyklu); "torus" -> blokady
   trzymaja inny torus niz etykieta (blad zegara chi lub psi w 1S).
 Kanaly: biegi bez spinu -- p-Ps = o-Ps (F = 0 = F = 1) z konstrukcji.
+
+UZUPELNIENIE 1 (2026-12-23 02:19:42)
+CZASY: prereg 47be46d8 (2026-12-22 22:41); poprawki techniczne skryptu e6001d4a, 4a5ff912, 88375a20; wynik 2026-12-23.
+ODSTEPSTWA (techniczne, bez zmiany regul; trzy pierwsze uruchomienia przerwane na torusie etykiety, zanim cokolwiek wydrukowaly):
+  (1) etorus z cdarw817 uzywa HBAR w SI -- etykieta liczona ukladem 2D jak lab1243 (J_r,can + L_can = n, L_can = 1/2);
+  (2) sieczna 1D trafila w E = Mc^2; (3) komentarz w srodku linii zakomentowal acts etykiety.
+WYNIKI (out/ana1262.txt):
+  V: kappa(D_lab) 1S -0,744132, 2S -0,685797 (roznica 0,000000) -> TAK.
+  1S k4: r_tor -0,0260, r_odc +0,3853; k8: r_tor -0,0527, r_odc +0,3860; KAPPA -> 0: r_tor +0,0006, r_odc +0,3845 (reszta +0,3851).
+  2S k2: r_tor +0,3536, r_odc +0,1135; k4: r_tor +0,7109, r_odc +0,1039; KAPPA -> 0: r_tor -0,0036, r_odc +0,1232 (reszta +0,1196).
+WERDYKTY: V TAK; H1262 (GLOWNA, 1S): "odczyt" (r_odc +0,3845, r_tor +0,0006).
+PO FAKCIE (nie werdykt):
+  - ruch srodka masy dokladnie zero (Px = Py = 0, EJa - EJi = 0, cm = 0); EJs - EJa ~ 1e-15 -> D = EJs + mu/(2 J^2) dokladnie.
+  - geometria niezalezna od energii: rmin bieg - torus biegu +1,2e-7 po KAPPA -> 0 (k4 -5,0e-7, k8 -1,1e-6); torus z
+    r_tor = r (dL ~ -6,6e-6) przesunalby rmin o ~7,6e-6 (drmin/dL 1,155) -- torus potwierdzony.
+  - r_odc 1S = D_biegu - D_torusu = -2,355 MHz (3,58e-10 Ha, 0,00974 microeV): rownowazne energii EJs nizszej o 3,6e-10 Ha
+    od energii Darwina tego torusu ALBO J biegu wyzszemu o 7,2e-10 od dzialania kanonicznego tej orbity (D = E + mu/2J^2
+    nie rozroznia); rmax (dr/dJ ~ 8) tego nie rozdziela (zgodnosc 6e-8 wobec potrzebnych 6e-9).
+  - 2S: reszta +0,12 tez cala w odczycie (r_tor po KAPPA -> 0 -0,004).
+DECYZJA: reszta 1S toru 1116 to odczyt energii lub J na wlasciwym torusie, nie blokady i nie pola.  Rozdzielenie E / J:
+  okres radialny biegu wobec omega_r Pair (dT/T = 1,5 dE/E = 2e-9) -- kandydat nastepny.

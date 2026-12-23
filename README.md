@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Orbita jest właściwa, błąd siedzi w odczycie (audyt 1262)
+
+Sprawdziliśmy, czy odchyłka stanu 1S prototypu bierze się z tego, że blokady trzymają orbitę nieco inną niż
+zamierzona, czy z tego, jak potem odczytujemy jej energię. Dokładną orbitę Darwina o tych samych wielkościach co w
+biegu policzyliśmy niezależnie, poza prototypem. Orbita w biegu jest dokładnie tą zamierzoną: jej najbliższy punkt
+zgadza się do dziesięciomilionowych części. Cała odchyłka, około 2,4 MHz, siedzi w odczycie: albo energia jest
+liczona o drobinę za nisko, albo działanie orbity o drobinę za wysoko. Rozstrzygnie to porównanie okresu obiegu.
+
 #### Reszta stanu podstawowego nie pochodzi z opóźnienia pól (audyt 1261)
 
 W prototypie pozytonium stan 1S od dawna ma małą, uporczywą odchyłkę od przewidywania: około 2,2 MHz, czyli

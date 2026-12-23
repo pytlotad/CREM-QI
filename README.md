@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy echo fali materii od drugiej cząstki może prowadzić orbitę (audyt 1285)
+
+Sprawdziliśmy obraz, w którym każda cząstka niesie falę o częstości Comptona, a fala ta odbija się od partnera i wraca.
+Przyjęliśmy najsilniejszą rozsądną wersję: amplitudę jak pole kulombowskie i odbicie jak na swobodnym ładunku. Echo bywa
+wtedy silniejsze od progu, którego potrzebuje nasz prototyp, przynajmniej na orbitach kołowych. Kłopot leży jednak gdzie
+indziej: echo wraca w zgodnej fazie co pół długości fali Comptona, czyli mniej więcej co 1,2 pikometra. Zamiast jednego
+stabilnego poziomu na każde n daje kilkaset stabilnych odległości, a w wodorze dla fali protonu nawet setki tysięcy. Taki
+mechanizm kotwiczy odległość, a nie poziom energii, więc nie może zastąpić reguły kwantowania w prototypie.
+
 #### Co model wie o atomie w polu magnetycznym (audyt 1284)
 
 Zebraliśmy w jednym wierszu bilansu wszystko, co model mówi o efekcie Zeemana. Część, która rośnie liniowo z polem,

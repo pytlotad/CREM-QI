@@ -28,3 +28,22 @@ SKRYPT chk1285.py (mpmath / numpy).
      siatce J w [n - 1/2, n + 1/2] zgodna z N do 2 %.
 ZNACZENIE.  R2 TAK -> obraz echa nie moze byc prowadzeniem prototypu niezaleznie od wielkosci (R1): kotwiczy odleglosc co pi lb; zamkniecie
   liczba tego, co 434 pokazal fazami.  R2 NIE -> echo jako kandydat na prowadzenie J, do biegu L7.
+
+UZUPELNIENIE 1 (2026-12-23 21:34:02)
+CZASY: prereg i skrypt w 3cca84cd (push przed biegiem); chk1285.py kilkanascie sekund.
+ODSTEPSTWA: brak w skrypcie.  Hp 2P liczony faza stacjonarna (zakres fazy ~1e7 rad), jak w skrypcie przed biegiem.
+WYNIKI (out/chk1285.txt):
+  R0: 1 / (alfa omega_C) = 1,765e-19 s.
+  R1 (A = 1; Ha): kolowe n = 2 -- He D 1,811e-9 < U* 4,046e-9; Hp 3,325e-6 > U* (x 822); Ps 8,321e-7 > U* 2,024e-9 (x 411) -- trzy
+     nierownosci zgodne.  2P (n 2, L 1): He D 1,841e-10 (D/D_kol 0,1017; D/U* 1,0e-3), Hp 7,477e-9 (0,00225; D/U* 0,042), Ps 5,903e-8
+     (0,071; D/U* 0,66).  He 2P: 0,1017 poza przedzialem [1e-4; 1e-1].
+  R2: minima na jednostke J: He 87 / 175 / 262 / 349 (n 1..4), Ps 175 / 349 / 523 / 698, Hp 1,6e5 .. 6,4e5; siatka zgodna z
+     N = 2J / (pi lb mu) do 1,2 % dla kazdego z czterech delta; odstep w a: 1213 fm = 1,213 pm (fala e), 0,66 fm (fala p).
+WERDYKTY: R1 NIE (wg litery: stlumienie He 2P 0,1017 tuz poza przedzialem; trzy nierownosci kolowe TAK), R2 TAK.
+(PO FAKCIE, nie werdykt) (1) Wzor fazy stacjonarnej sprawdzony na He i Ps 2P (sp1285.py, scratchpad): iloraz numerycznie / estymata
+  1,055 i 1,041 -- wiec liczba Hp 2P wiarygodna do ~5 %.  (2) Na orbicie 2P, na ktorej tor 1116 czyta linie, echo jest PONIZEJ U* we
+  wszystkich trzech przypadkach (D/U* 1e-3, 0,042, 0,66), mimo ze na kolowych jest powyzej -- moja uwaga w rozmowie "powyzej progu
+  U*" dotyczyla tylko orbit kolowych.  (3) Kanaly: obraz bez spinu, H F = 0 = F = 1, p-Ps = o-Ps z konstrukcji.
+DECYZJA: obraz echa fali Comptona od partnera zamkniety jako prowadzenie prototypu: niezaleznie od amplitudy kotwiczy odleglosc w
+  grzebieniu co pi lambdabar_C (87-700 minimow na jednostke J dla fali elektronu, ~1e5 dla fali protonu), nie J = n hbar; uzupelnia 434
+  liczba.  Kod bez zmian.

@@ -1,0 +1,25 @@
+PREREG 1277 2026-12-23 14:58:46 -- faza wewnetrzna elektronu Baruta-Zanghiego na orbicie Coulomba: czy liczy dzialanie S0 (bez biegow modelu)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (po 1276: wznowic 1275 i rownolegle pomysl 2 -- faza BZ na orbicie Coulomba). 1275 wznowiony
+w tle. Przed preregiem zastrzeglem (AskUserQuestion): w ukladzie BZ zachowane sa zbar z i H = zbar pi-slash z, wiec faza rosnie jak
+H tau = m c^2 tau / hbar -- zegar czasu wlasnego, zamkniety w 603 / 691 / 452. Autor wybral "Krotki audyt 1277" (sprawdzenie liczbami).
+
+ZAMKNIETE ETAPY: 452 (zegar w spinie: faza zitterbewegung = zegar de Broglie'a, odczyt tylko wzgledem zegara Comptona), 603 (faza zegara
+czasu wlasnego liczy J tylko w 1/4 na zegar w Ps), 691 (zegar (mc^2 + q phi) dtau daje J = n hbar tylko z odniesieniem E / hbar), 1039,
+1040 (uklad BZ w polu Coulomba: spin-orbita, fazy nie liczono), 1276 (jeden zegar orbity i spinu).
+
+WIEDZA UPRZEDNIA: wyprowadzenie wyzej (d(zbar z)/dtau = 0, Im(zbar zdot) = H). Rachunek przyblizony przed preregiem: dt - dtau ~ int v^2/2 dt
+= S0 / 2 (wirial), E dt ~ dt - S0 / 2, wiec Rm ~ 1/2, RE ~ 0. Liczb nie liczylem.
+
+SKRYPT bz1277.py: uklad i start jak bz1040.py (k 1, L 25, e 0,3, v_p 0,052, spin +z / -z, DOP853 rtol 1e-12, ~3 obiegi) plus calki
+theta (dtheta/dtau = Im(zbar zdot)/(zbar z)) i S0 (dS0/dtau = pi_i v^i). Na obieg (miedzy perycentrami): dtau, dt, dtheta, S0.
+WERDYKTY:
+  H1277f: dtheta = H dtau na kazdym obiegu do 1e-9 (faza = zegar czasu wlasnego). Przewidywanie TAK.
+  H1277m: Rm = (dt - dtheta) / S0 w [0,49; 0,51] (odniesienie m t). Przewidywanie TAK.
+  H1277e: |RE| = |(E dt - dtheta) / S0| <= 0,01 (odniesienie E t). Przewidywanie TAK.
+  H1277 (GLOWNA): ani Rm, ani RE nie jest 1 +- 0,05 (faza BZ nie liczy S0 / hbar). Przewidywanie TAK.
+  RAPORT: roznica dtheta i S0 miedzy spinem +z i -z na obieg; zbar z, H, E stale (dryf).
+ZNACZENIE: H1277 TAK -> pomysl 2 zamkniety: faza wewnetrzna BZ to zegar czasu wlasnego (603 / 691), nie regula faza = S / hbar; skala
+hbar w BZ jest wpisana w czlon kinetyczny spinora (ta sama hbar co dlugosc spinu), wiec i tak nie bylaby wyprowadzeniem. H1277 NIE ->
+faza BZ liczy dzialanie -- wynik nowy, do sprawdzenia dla Ps i w prototypie.
+Kanaly: jadro bez spinu i nieruchome -> wodor F = 0 = F = 1 z konstrukcji; p-Ps / o-Ps nie liczone (brak ukladu BZ dla dwoch cial).

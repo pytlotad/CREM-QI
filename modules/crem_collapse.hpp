@@ -1477,11 +1477,16 @@ inline double uehlingHydrogenicExpectation(int n,int l,double bohr,double lambda
             sum+=half*w[i]*(1.0+0.5*s*s)*co*co/s*expectation(2.0/(lambdaE*s)); } }
     return sum;
 }
+// Audit 1290: also true muonium mu+ mu- (particle-antiparticle pair of muon mass; point-like, no size term; CREM_NO_MUMU_VP=1
+// restores 1289).  No measurement exists -- a forecast.
 inline double muonicVacuumPolarization(double semiMajorAxis,double orbitalAngularMomentum) {
     static const bool off=std::getenv("CREM_NO_MU_VP")!=nullptr;
-    if(off||particleAntiparticlePair()||!(semiMajorAxis>0.0)||!(orbitalAngularMomentum>0.0)) return 0.0;
+    static const bool offMuMu=std::getenv("CREM_NO_MUMU_VP")!=nullptr;
+    if(!(semiMajorAxis>0.0)||!(orbitalAngularMomentum>0.0)) return 0.0;
     const double ml=std::min(firstMass,secondMass), mh=std::max(firstMass,secondMass);
-    if(std::abs(ml-1.883531627e-28)>1.0e-6*ml||std::abs(mh-1.67262192595e-27)>1.0e-6*mh) return 0.0;
+    const bool muMu=particleAntiparticlePair()&&std::abs(ml-1.883531627e-28)<=1.0e-6*ml;
+    if(muMu?offMuMu:(off||particleAntiparticlePair())) return 0.0;
+    if(!muMu&&(std::abs(ml-1.883531627e-28)>1.0e-6*ml||std::abs(mh-1.67262192595e-27)>1.0e-6*mh)) return 0.0;
     const double bohr=pairBohrRadius(activePair);
     const int n=std::max(1,static_cast<int>(std::lround(std::sqrt(semiMajorAxis/bohr))));
     const bool sBand=orbitalAngularMomentum<hbar*(1.0-1.0e-9);
@@ -1490,7 +1495,7 @@ inline double muonicVacuumPolarization(double semiMajorAxis,double orbitalAngula
     const int nc=std::min(n,12), lc=std::min(l,nc-1);
     const double ahc=coulombConstant*elementaryCharge*elementaryCharge, lambdaE=hbar/(electronMass*c);
     double e=-ahc*(2.0*fineStructureConstant/(3.0*pi))*uehlingHydrogenicExpectation(nc,lc,bohr,lambdaE);
-    if(l==0) e+=(2.0/3.0)*ahc*0.84087e-15*0.84087e-15/(bohr*bohr*bohr*nc*nc*nc);
+    if(l==0&&!muMu) e+=(2.0/3.0)*ahc*0.84087e-15*0.84087e-15/(bohr*bohr*bohr*nc*nc*nc);
     return n>12?e*std::pow(12.0/n,3):e;
 }
 inline double levelFineStructureEnergy(double semiMajorAxis,

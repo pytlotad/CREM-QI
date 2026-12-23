@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy szum próżni może rozpocząć emisję (audyt 1279)
+
+Sprawdziliśmy jeszcze raz, tym razem w prototypie z pierścieniami pola, czy klasyczne losowe pole o widmie drgań zerowych
+może zastąpić ręczny zarodek, który w modelu uruchamia przejście 2p → 1s. W tym prototypie szum działa na samą orbitę.
+Wynik jest wyraźnie negatywny we wszystkich czterech kanałach (wodór w obu stanach spinu protonu, para- i ortopozytonium).
+Zejście nie startuje z tempem Einsteina, tylko około 20 razy wolniej, a większość orbit (od 71 do 92 %) w czasie krótszym
+niż jeden czas życia zostaje przez szum wypchnięta aż do jonizacji. Orbita eliptyczna ma bowiem wiele harmonicznych i przy
+zmianie energii kolejne z nich trafiają w pasmo szumu, który pompuje ją coraz wyżej. To powtarza znany kłopot klasycznej
+elektrodynamiki stochastycznej i wcześniejszy wynik z audytu 753. Start emisji pozostaje więc w modelu osobną regułą.
+
 #### Czy pomiary wymuszają jeden kwant dla orbity i spinu (audyt 1280)
 
 W audycie 1276 zmiana skali fazy orbity okazała się nieodróżnialna od zmiany stałej struktury subtelnej, bo w tamtym programie

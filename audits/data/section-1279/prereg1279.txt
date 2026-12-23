@@ -44,3 +44,35 @@ ZNACZENIE.  H1279a NIE (przewidywane) -> w L7, jak w 753, klasyczny szum punktu 
 LIMITS.  Pasmo szumu (wybor jak 753; szerokopasmowe ZPF ~omega^3 jonizuje orbity, 387); FACC 3e5 jawny w oporze i szumie; dipol w plaszczyznie (bez
   skladowej z); 24 biegi na kanal (blad udzialu ~0,1); te same ziarna w kanalach (F = 0 / F = 1, p-Ps / o-Ps prawie identyczne z konstrukcji -- spin
   tylko w zegarze, 1276); populacje z energii czastki (L7).
+
+UZUPELNIENIE 1 (2026-12-23 21:01:22) -- wyniki (ana1279.py -> out/ana1279.txt)
+CZASY: budowa 19:57:53, 102 biegi do 21:00:00 (szacunek ~3 h byl za duzy: ~1 h), 0 FAIL, ana1279 i liczenie STOP 21:00.
+ODSTEPSTWA: brak w biegach i regulach.  ana1279.py wlicza biegi zakonczone STOP do srednich <p2> z ostatnia wartoscia (np.interp), p2 obciete
+  do [0, 1] -- ucieczka liczy sie jak p2 = 1, upadek jak p2 = 0; werdykty V / K / H wg preregu.  Liczenie STOP na kanaly (ponizej) zrobione
+  po ana1279 krotkim skryptem w terminalu (bez pliku), z tych samych wyjsc.  Wyjscia spakowane do runs/runs1279.tar.xz (2,3 MB).
+WYNIKI (kazdy kanal osobno; tau = 1 / (FACC A_dyn): wodor 208,2, Ps 414,4 j.a.):
+  linie (model, jak 980): wodor 10,1937 eV / 121,628 nm / 2,4648e9 MHz (F = 0 = F = 1); p-Ps 5,0979 eV / 243,207 nm / 1,2327e9 MHz,
+  o-Ps 5,0969 eV / 243,253 nm / 1,2324e9 MHz; pomiar Ly alfa 121,567 nm.
+  STOP: ucieczka (r > BOX - 1, jonizacja) F = 0 18/24, F = 1 17/24, p-Ps 19/24, o-Ps 22/24 (mediana 0,65-0,74 tau, min 0,13-0,17 tau);
+    upadek (r < RCUT) F = 0 3, F = 1 2, Ps 0; do konca bez STOP z p2 < 0,5: F = 0 3, F = 1 5, p-Ps 5, o-Ps 2; z p2 >= 0,5: 0 we wszystkich.
+  max p2 1,58-1,63 (energia dodatnia: p2 > 1 + |E2| / w = 1,333); kiedykolwiek p2 > 1: 24/24 we wszystkich kanalach.
+  nachylenie <p2> na [0; 0,5 tau]: F = 0 -0,040, F = 1 -0,040, p-Ps -0,052, o-Ps -0,077 Gamma; <p2>(4 tau) 0,83 / 0,76 / 0,87 / 0,93.
+  HALF (p2 <= 1/2 kiedykolwiek): 13 / 12 / 6 / 5 z 24; t_half / tau mediana 0,36 / 0,31 / 1,12 / 1,46, CV 0,97 / 0,94 / 0,54 / 0,48.
+  kontrole bez szumu (DELTA 0): HALF brak, ale p2 schodzi logistycznie -- p2(TEND) 0,557 (F = 0 i F = 1), 0,846 / 0,849 (p-Ps / o-Ps).
+  K1279b: ADYN = 980 (A, w) we wszystkich biegach.  K1279e: local1279 bez przelacznikow = local979 bajt w bajt.
+WERDYKTY: V NIE (76 ucieczek + 5 upadkow); K1279a NIE; K1279b TAK; K1279e TAK; H1279a (GLOWNA) NIE 4/4 (zgodnie z przewidywaniem);
+  H1279h NIE 4/4 (model zabawkowy chybil); H1279c NIE (wodor F = 0 / F = 1 T -- CV 0,97 / 0,94; Ps N -- 0,54 / 0,48).
+(PO FAKCIE, nie werdykt)
+  1. Model zabawkowy liczyl tylko harmoniczna k = 3.  Orbita eliptyczna n = 2 (e 0,66) ma cala drabine harmonicznych: przy wzroscie energii
+     w pasmo wchodzi k = 4 (p2 ~ 1,06), potem k = 5, 6, ...; przy spadku k = 2 (p2 ~ 0,90).  Szum pompuje wiec energie dalej -- jak klasyczne
+     SED dla wodoru (387; Cole i Zou 2003): 71-92 % orbit jonizuje sie w czasie ~0,7 tau.  W 753 tego nie bylo, bo model amplitud mial tylko
+     n <= 2.  Rozklady t_half (CV ~1 w wodorze) to w tej sytuacji mieszanina ucieczek i zejsc, nie test wykladniczosci.
+  2. Kontrola: DELTA 0 nie wylacza startu.  Energia newtonowska orbity w chwili ADYN lezy minimalnie ponizej E2N (p1 ~ 2e-5 z kolysania energii
+     orbity), a opor RR 6 rosnie z tego logistycznie (jak przy DELTA ~ 2e-5).  Zdanie 881 "czysty n = 2 nie startuje sam" nie przenosi sie
+     doslownie na L7 RR 6 -- wewnetrzny zarodek ~2e-5 (wodor i Ps) zamiast 0.
+  3. F = 0 / F = 1 i p-Ps / o-Ps z tymi samymi ziarnami daja rozne biegi (np. ucieczki 18 / 17, 19 / 22): mala roznica zegara spinowego rosnie
+     w dynamice chaotycznej pod szumem -- liczby kanalow to te same zespoly statystycznie, nie osobna fizyka.
+DECYZJA: H1279a NIE -> w L7, jak w 753, klasyczne pole punktu zerowego nie daje startu emisji z tempem A.  Wynik jest silniejszy niz w 753:
+  ze szumem pasmowym o widmie hbar omega / 2 orbita L7 jest pompowana do jonizacji (71-92 % w < 1 tau), zamiast schodzic do 1s.  Zasada III
+  (start i statystyka emisji) zostaje importem; 753 / 967 Q3 potwierdzone na L7.  Etap zamkniety.  Do bilansu L7: zarodek wewnetrzny ~2e-5
+  przy DELTA 0 (uwaga do 881).

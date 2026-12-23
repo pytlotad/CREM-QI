@@ -1,0 +1,18 @@
+PREREG 1290 2026-12-23 23:52:22 -- import #27 rozszerzony na prawdziwe mionium mu+ mu- (polaryzacja proznie e+ e- z gestoscia QM; zmiana domyslna,
+  CREM_NO_MUMU_VP=1 przywraca 1289); aktualizacja prognozy 1286
+POLECENIE AUTORA: "Zrobmy 3" (kandydat 3 po 1289).
+POMIAR: brak (mu+ mu- nie zaobserwowane; jak 1286).  Wynik = prognoza, bez werdyktu wobec doswiadczenia.
+ZMIANA: muonicVacuumPolarization -- bramka rozszerzona: oprocz mu- p (1289) para czastka-antyczastka o masie m_mu (mu+ mu-); dla
+  mu+ mu- bez czlonu rozmiaru (mion punktowy); osobny wylacznik CREM_NO_MUMU_VP=1.  Wyrazy Ps (#24) i QED wodoropodobne (#25) dla
+  mu+ mu- dalej zamkniete; tempa anihilacji bez zmian (gestosc kontaktu QR nie zalezy od VP w silniku).
+JUZ PRZED PREREGIEM (ujawnione): kod 1289; ana1288 (funkcje Uehlinga, QM) -- uzyte jako odniesienie implementacji; szacunek: a_B(mu mu)
+  = 2 hbar c / (alfa m_mu) ~ 512 fm, wiec przesuniecia VP mniejsze niz w mu- p (a_B 285 fm), rzedu -100 meV w 2S.
+REGULY (para = S 0, orto = S 1: VP bez spinu -- przesuniecie jednakowe, raport osobno).
+  R1 (implementacja): przyrosty F_1S, F_2S, F_2P1/2 sondy p1286 dla mu+ mu- wobec QM <V_U> (ana1288 z masa zredukowana m_mu/2) do 1e-7.
+     Przewidywanie: TAK.
+  R2 (regresja): 12 biegow jak 1289 (stary = drzewo 1289 / nowy / nowy z CREM_NO_MUMU_VP=1) SAME; sondy: H, muonium, Ps, mu- p bajtowo
+     jak przed zmiana; mu+ mu- z wylacznikiem bajtowo = p1286_muon.txt.  Przewidywanie: TAK.
+  R3 (prognoza, raport): mu+ mu- 1S-2S (srodek, orto, para) i 2S - 2P (z VP) w MHz / nm / eV; tau bez zmian.
+  R4 (walidacja): autor, runs/val.sh.  Przewidywanie: TAK.
+ZNACZENIE.  R1-R4 TAK -> prognoza mu+ mu- zawiera dominujacy efekt poziomow, ktorego brakowalo w 1286 (VP e+ e-); dalej bez kanalu
+  orto -> e+ e- i bez wyzszych poprawek QED.

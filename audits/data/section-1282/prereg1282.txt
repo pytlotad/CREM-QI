@@ -14,3 +14,11 @@ SKRYPT chk1282.py: kazda liczba wiersza ma zrodlo w plikach out audytow 1273-128
 REGULY.  R1: wszystkie podciagi obecne (TAK / NIE).  R2: wiersz nie zawiera liczby spoza tej listy i rownowaznych zaokraglen (przeglad
   reczny, ujawniony).  Przewidywanie: TAK / TAK.
 ZNACZENIE: porzadkowanie; R1 NIE -> poprawic liczbe w wierszu przed commitem dokumentacji.
+
+UZUPELNIENIE 1 (2026-12-23 21:12:02) -- wyniki
+CZASY: prereg i skrypt w commicie 32aefa28; chk1282.py uruchomiony raz po pushu.
+ODSTEPSTWA: brak.  Wiersz napisany po uruchomieniu skryptu; liczby zaokraglone (1,5422 / 1,5425 -> 1,54; 1,5046 -> 1,505; 0,3774 -> 0,377;
+  +0,6 / +1,2 % -> do 1,2 %; Rm 0,499766 -> 0,4998; RE -1,0e-5 -> 10^-5; 1,41e-43 -> 1,4e-43; 9,9e-6; -5,39e-5 -> -5,4e-5).
+WYNIKI: R1 TAK (12/12 podciagow obecnych, out/chk1282.txt).  R2 TAK (przeglad reczny wiersza: tylko liczby z listy i ich zaokraglenia;
+  mc^2 / hbar i S0 / 2 to symbole, nie liczby).
+DECYZJA: wiersz zbiorczy wpisany po "postaci zwiezlej zasady I"; naglowek bilansu 743-1282.  Zamkniete.

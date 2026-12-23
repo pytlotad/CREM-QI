@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Co wiemy o zasadzie fazy po audytach 1273–1280 (audyt 1282)
+
+Zebraliśmy w jednym miejscu bilansu, co ostatnia seria audytów powiedziała o regule, że faza ruchu to działanie podzielone
+przez ħ. Numer poziomu wybiera w prototypie sama dynamika: orbita płynie do najbliższego poziomu, ale granice tego wyboru i
+tempo zależą od tego, jak zbudowaliśmy prowadzenie. Skali fazy nie wyprowadziliśmy: albo jest nieodróżnialna od stałej
+struktury subtelnej, albo, gdy spin wchodzi do poziomów, ustalają ją pomiary z dokładnością 10⁻⁵. Samą regułę nadal przyjmujemy,
+ale zapisaliśmy ją jako własność fali materii, bez nowych liczb.
+
 #### Dlaczego pozytonium nie anihiluje przy każdym zbliżeniu (audyt 1281)
 
 Na orbicie, która wpada prosto w drugą cząstkę, elektron i pozyton stykają się raz na obieg, czyli około 3·10¹⁵ razy na

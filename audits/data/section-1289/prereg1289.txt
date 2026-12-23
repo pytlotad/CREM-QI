@@ -1,0 +1,24 @@
+PREREG 1289 2026-12-23 21:56:42 -- import #27: polaryzacja proznie e+ e- (Uehling) z gestoscia QM i rozmiar protonu dla mu- p (zmiana domyslna silnika;
+  CREM_NO_MU_VP=1 przywraca 1288)
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1288).
+ZMIANA: modules/crem_collapse.hpp -- nowa funkcja muonicVacuumPolarization(a, L) dodana w levelFineStructureEnergy obok
+  hydrogenLambShift.  Bramka: nie para czastka-antyczastka, lzejsza masa = m_mu (1e-6), ciezsza = m_p (1e-6) (mu- p i mu+ pbar).
+  n, l jak w hydrogenLambShift (pasmo S: l = 0).  Energia = <V_U>_nl z gestoscia wodoropodobna (masa zredukowana) -- wielomian
+  Laguerre'a analitycznie (int r^k e^{-gamma r}), jedna kwadratura po u (u = 1/sin theta, Gauss-Legendre) -- plus rozmiar protonu
+  (2/3) alfa hbar c R_p^2 / (a_B^3 n^3) przy l = 0, R_p = 0,84087 fm (ta sama stala co #25).  Spin bez zmian (poziomy, nie U).
+  n > 12: wartosc n = 12 x (12/n)^3.  Inne pary bez zmian.
+KOLOWOSC (ujawniona): R_p silnika pochodzi z mu- p (Antognini 2013), wiec porownanie pelnego Lamba mu- p z CREMA jest kolowe przez czlon
+  rozmiaru; niekolowe jest porownanie czesci niezaleznej od R_p z celem 1288 (T = 205,986(87) meV przy r_p elektronowym 0,833(10) fm).
+JUZ PRZED PREREGIEM: ana1288 (Q): <V>2S -219,5840, <V>2P -14,5766 meV; Lamb silnika 1287 0,011759 meV; szacunek rozmiaru 2S ok. 3,675 meV.
+REGULY.
+  R1 (implementacja): sonda p1160 (bez zmian) dla proton,muon na nowym drzewie: przyrost F_2S i F_2P1/2 wzgledem 1287 = (Q) 1288
+     (+ rozmiar dla 2S) do 1e-6 wzglednie.  Przewidywanie: TAK.
+  R2 (pomiar, niekolowe): (Lamb_nowy + rozmiar_silnika) wobec T = 205,986(87): |roznica| < 1 %.  Przewidywanie: TAK, ok. -0,47 %
+     (brak Kallen-Sabry, QED mionu, odrzutu wyzszego rzedu -- ok. 1 meV).
+  R3 (pomiar, kolowe -- raport): Lamb_nowy wobec 202,3706(23) meV; przewidywanie ok. 201,34 meV (-0,51 %).
+  R4 (regresja): 12 biegow jak 1253 (eksp. 1, 2, 2 --level 2, 5 Ps, 5 H, 6) stary / nowy / nowy z CREM_NO_MU_VP=1 bajtowo SAME.
+     Przewidywanie: TAK.  Sondy H i muonium (p1160) bajtowo jak przed zmiana.  Przewidywanie: TAK.
+  R5 (walidacja): autor uruchamia runs/val.sh (72/72).  Przewidywanie: TAK.
+  Kanaly: VP bez spinu -- 2S F = 0 / F = 1 przesuniete jednakowo (U bez zmian), raport osobno.
+ZNACZENIE.  R1-R5 TAK -> mu- p ma w silniku przesuniecie Lamba do ok. 0,5 % (z 5,8e-5) przez nazwany import gestosci QM; granica 1288
+  zapisana: polaryzacja proznie o zasiegu ~ orbity tylko jako import.

@@ -1,0 +1,30 @@
+PREREG 1263 2026-12-23 04:49:17 -- reszta 1S toru 1116 a poprawka precesji w J: L kinetyczne zamiast kanonicznego (offline, bez biegow)
+
+POLECENIE: autor "Zrobmy 1" po 1262 (rozdzielenie E / J); po moim ostrzezeniu, ze okres radialny nie ma czulosci
+  (oscylacja blokady w czasach perycentrum, amplituda 0,05, autokorelacja 0,9998 -> okres do ~1e-6, potrzeba 2e-9),
+  autor wybral (AskUserQuestion) "Test poprawki J".
+
+HIPOTEZA Z KODU (local1244/1261, przed preregiem): J cyklu = Ac/2pi - Lc (|dtheta| - 2pi)/2pi, gdzie Ac = calka
+  akcji kanonicznej (act = sum p.u + 2 L_D przy CANON 1, linia 362-363), a Lc = srednia czasowa cyklu angmom = sum x x p
+  z pedem KINETYCZNYM.  Dla torusu Darwina sum oint p_can.dx = 2pi J_r + L_can dtheta, wiec poprawna odjemna to L_can:
+  J_praw = J_biegu - (L_can - Lc) (dtheta - 2pi)/2pi.  Szacunek 1S: (6,66e-6)(6,7e-4)/2pi = 7,1e-10 wobec 7,2e-10
+  potrzebnych w 1262 (ten sam znak: J biegu za wysokie); skala alpha^4 -> kappa niezalezne od C (zgodnie z 1246).
+
+RACHUNEK (ana1263.py): biegi 1261 (D1k4, D1k8, D2k2, D2k4; archiwum runs1261.tar.xz).  L_can kazdego biegu = 1/2 +
+  (L_can - 1/2) torusu biegu z out/ana1262.txt (Pair; zaleznosc od J biegu pomijalna).  Na kazdym cyklu
+  J' = J - (L_can - (L - Lcm)) (dtheta-2pi)/2pi; D' = odczyt rdn z J' zamiast J; kappa jak ana1261; ekstrapolacja liniowa
+  jak 1245 (1S 2 x(k4) - x(k8), 2S 2 x(k2) - x(k4)).
+
+REGULY (wg preregu):
+  H1263 (GLOWNA, 1S): r' = kappa0(D') - (-0,744132).  |r'| <= 0,05 -> "J" (poprawka wyjasnia reszte);
+     |r' - 0,385| <= 0,05 -> "nie J"; inaczej -> "czesciowo".
+  H1263k (kontrola, 2S): |kappa0(D') - (-0,685797)| <= 0,10 -> TAK (przed poprawka +0,120, NIE w 1261).
+  Raport: delta J i delta kappa na bieg; przewidywana zmiana 2S ok. -0,08 (L_can - L_kin 1,665e-6 przy tej samej precesji).
+
+WIEDZA WCZESNIEJSZA (ujawniona): wyniki 1261 i 1262 znane; szacunek 7,1e-10 policzony przed preregiem z liczb etykiety
+  1262 i jednego wiersza biegu (dtheta-2pi 6,7e-4); okres radialny sprawdzony przed preregiem (dopasowanie liniowe
+  czasow perycentrum D1k4/D1k8/D2k2) -- niewystarczajacy, opisane wyzej.
+ZNACZENIE: "J" -> reszta 1S toru 1116 to blad odczytu J w prototypie (odjemna precesji z L kinetycznym); poprawka w
+  odczycie (i sprawdzenie, czy ta sama odjemna jest w zegarze psi przez PCOR/XROT) -- wniosek 1246 "klasyczny alpha^6
+  toru 1S" do rewizji.  Silnik nie ma tego odczytu -- bez zmian.
+Kanaly: biegi bez spinu -- p-Ps = o-Ps (F = 0 = F = 1) z konstrukcji.

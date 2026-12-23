@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Porządki w bilansie po serii poprawek (audyt 1268)
+
+W ostatnich krokach kilka wcześniejszych wniosków o prototypie okazało się nieaktualnych. Najważniejszy dotyczył stanu
+podstawowego: rzekoma klasyczna nadwyżka energii w 1S była błędem odczytu, a po jego usunięciu orbita daje dokładnie
+znany klasyczny wynik dla dwóch ciał. Drugi wniosek: tej klasycznej odchyłki nie wolno dodawać obok kwantowej
+poprawki tego samego rzędu, bo liczylibyśmy ją dwa razy. Przepisaliśmy więc tabele stanu w opisie modelu i w
+artykule tak, by mówiły to, co dziś wiemy: prototyp daje rząd wiodący, wyższe rzędy pochodzą z teorii kwantowej,
+a linie pozytonium z prototypu są równe liniom silnika. Każdą przepisaną liczbę sprawdził skrypt w plikach wyników
+audytów, z których pochodzi (44 sprawdzenia, wszystkie zgodne). Jedna linia, rozszczepienie nadsubtelne stanu
+podstawowego, jest nadal liczona po staremu, bez kwantowej poprawki wyższego rzędu; to następny kandydat.
+
 #### Prototyp i silnik dają teraz te same linie (audyt 1267)
 
 Po poprzednich krokach linie pozytonium z prototypu różniły się od linii silnika już tylko w jednym przejściu, o 0,8 MHz.

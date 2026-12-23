@@ -27,3 +27,16 @@ REGULY: R1: kazda nowa liczba w zmienionych komorkach doslownie w pliku zrodlowy
   znacznika historii "do 1263"/"do 1266"/"(1231)"... -- dokladne wzorce w skrypcie).
 PRZEWIDYWANIE: R1, R2 TAK.  DECYZJA: TAK -> bilans aktualny; liczby linii zgodne z 1267; HFS 1S wariantem A jako kandydat.
 KANALY: czesc bez spinu p-Ps = o-Ps z konstrukcji; nu_J, 1S-2S o-Ps; singlet o-Ps -> p-Ps; HFS o-Ps - p-Ps.
+
+UZUPELNIENIE 1 (2026-12-23 09:51:31)
+CZASY: zmiany dokumentow po commicie preregu (e3b9b39f); chk1268.py -> out/chk1268.txt.
+ODSTEPSTWA: (1) w chk1268.py przed pierwszym uruchomieniem uproszczony test zaokraglenia (|zrodlo - zapis| <= pol ostatniej cyfry), przed
+  commitem preregu -- bez wplywu na wynik.  (2) wiersz "czesc bez spinu 2S, 2P": kappa 2P po poprawce J nie bylo liczone -- zapisane jako
+  "przed poprawka J; kappa 2P po poprawce nieliczone" zamiast nowej liczby (zgodnie z R1).  (3) wiersz 1S Ps: dopisane tez +15,020 (1264).
+WYNIKI: R1 TAK (44 sprawdzenia: 43 liczby doslownie w ana1263/1264/1266/1267 w zapisanym zaokragleniu + interwaly 2^3P 5,4858 / 4,3857 GHz
+  jako roznice nu_J z ana1267 -- rowne kolumnie silnika w tabeli 4.1).  R2 TAK (zadna komorka stanu nie przypisuje reszty 1S klasycznemu
+  alpha^6 poza Darwinem; liczby 1231/1236 tylko obok odniesienia 1266/1267 jako historia).
+WERDYKTY: R1 TAK, R2 TAK.  Przewidywanie trafione.
+(PO FAKCIE, nie werdykt): HFS 1S toru + QED (203 381,120 MHz, -7,98 MHz, -10,8 sigma Ritter 1984) jest jedyna linia Ps w konwencji 1231 bez
+  m alpha^6; silnik z m alpha^6 1014 ma 203,393 GHz.  Wariant A dla HFS nie byl liczony.
+DECYZJA (wg preregu): bilans aktualny; linie zgodne z 1267; HFS 1S wariantem A jako kandydat.

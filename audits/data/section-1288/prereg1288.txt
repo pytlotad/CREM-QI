@@ -1,0 +1,26 @@
+PREREG 1288 2026-12-23 21:53:06 -- polaryzacja proznie (potencjal Uehlinga) na orbitach modelu w wodorze mionowym mu- p: przesuniecie 2S - 2P wobec
+  pomiaru CREMA bez rozmiaru protonu (offline, bez zmiany silnika)
+POLECENIE AUTORA: "Zgodnie z rekomendacja" (kandydat 1 po 1287).
+ZAMKNIETE ETAPY (grep): 1287 (Lamb mu- p z silnika 0,0118 meV wobec 202,3706 meV); 713 / 718 (rozmycie drganiem Diraca -> Darwin);
+  polaryzacja proznie w modelu tylko jako czesc importu #25 (wodor, bramka elektronu).  Uehling na orbitach modelu: nie liczony.
+POMIAR I ODEJMOWANIE: Lamb n = 2 mu- p 202,3706(23) meV (Antognini i in., Science 339, 417 (2013)).  Rozmiar protonu odejmowany
+  wspolczynnikiem teorii 5,2275(10) meV / fm^2 (Antognini i in., Ann. Phys. 331, 127 (2013) -- teoria, ujawnione) przy r_p z pomiaru
+  elektronowego 0,833(10) fm (Bezginov i in., Science 365, 1007 (2019), Lamb wodoru) -- nie z mu- p (inaczej kolowe).  Cel:
+  T = 202,3706 + 5,2275 r_p^2 - 0,0118 (czesc silnika z 1287) = ok. 205,99 +- 0,09 meV; T zawiera tez wyrazy niezalezne od r_p inne niz
+  Uehling (Kallen-Sabry, QED mionu, odrzut; rzad 1 meV = 0,5 % -- wiedza ksiazkowa, ujawnione).
+JUZ PRZED PREREGIEM (ujawnione): wartosc ksiazkowa Uehlinga dla 2P - 2S mu- p ok. 205,0074 meV (Antognini 2013 Ann. Phys., teoria) --
+  uzyta tylko jako kontrola implementacji (R1).  Rachunkow na orbitach nie wykonywalem.
+SKRYPT ana1288.py (mpmath / scipy): V_U(r) = -(alfa hbar c / r)(2 alfa / 3 pi) K(2 r / lb_e), K(x) = int_1^inf e^{-x u}(1 + 1/(2u^2))
+  sqrt(u^2 - 1)/u^2 du; mu- p: mu z mas CODATA (m_mu, m_p), a_B = hbar c / (alfa mu c^2), a = 4 a_B.
+  (Q) QM: <V_U> z funkcjami wodoropodobnymi 2S i 2P (masa zredukowana); D_QM = <V>_2P - <V>_2S.
+  (B) model, orbita Langera: srednia czasowa V_U po elipsie Keplera a = 4 a_B, L = (l + 1/2) hbar (2S: e = sqrt(15)/4, 2P: e = sqrt(7)/4);
+      D_B = <V>_2P - <V>_2S.
+  (A) model, granica kontaktowa (jak gestosc Quigga-Rosnera silnika): D_A = rho_QR(2S) x int V_U d^3r, 2P bez kontaktu.
+REGULY (2S F = 0 / F = 1 i 2P: VP nie zalezy od spinu -- kanaly rowne z konstrukcji, raport osobno).
+  R1 (kontrola implementacji): D_QM = 205,0074 meV do 0,1 %.  Przewidywanie: TAK.
+  R2 (glowna): |D_B - T| < 1 % T.  Przewidywanie: nierozstrzygniete (orbita 2S Langera prawie radialna, peryapsis ~36 fm, zasieg VP
+     ~190 fm; szacunek: w 10 %).
+  R3 (raport): D_A wobec T; D_B i D_A wobec D_QM; dla porownania to samo dla wodoru elektronowego (Uehling 2S, teoria ok. -27 MHz).
+ZNACZENIE.  R2 TAK -> klasyczna orbita modelu niesie poprawny ksztalt polaryzacji proznie; import Uehlinga dla par z lekka czastka
+  ciezsza od elektronu bylby uzasadniony na orbitach (do decyzji autora, zmiana silnika).  R2 NIE -> potencjal na orbicie Langera nie
+  zastepuje gestosci QM dla potencjalu o zasiegu porownywalnym z orbita; liczba odchylenia mowi, jak daleko.

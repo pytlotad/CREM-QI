@@ -1436,13 +1436,71 @@ inline double hydrogenLambShift(double semiMajorAxis,
     return mc2*(se+vp+twoLoop+salpeter+radiativeRecoil+size
         +hydrogenQedAlpha6(n,l,lnk0,x,r,Lr,0,pointNucleus));   // audit 1013, 1161
 }
+// IMPORT 27 -- ELECTRON VACUUM POLARIZATION WITH THE QM DENSITY IN MUONIC HYDROGEN (audit 1289; default, CREM_NO_MU_VP=1 restores
+// 1288).  For mu- p (and mu+ pbar) the e+e- loop has the range lambdabar_e / 2 ~ 193 fm, comparable to the n = 2 orbit (a = 1139 fm):
+// the contact form of import 25 gives 3.5 x, the time average on the Langer orbit +10.8 % (audit 1288), so the level carries the
+// Uehling potential averaged with the hydrogen-like density (reduced mass):
+//   V_U(r) = -(alpha hbar c / r)(2 alpha / 3 pi) int_1^inf du e^{-2 u r / lambdabar_e} (1 + 1/(2u^2)) sqrt(u^2 - 1)/u^2,
+// <e^{-beta r}/r>_nl in closed form from the Laguerre polynomial, the u integral by Gauss-Legendre in theta (u = 1/sin theta);
+// plus the finite proton size (2/3) alpha hbar c R_p^2 / (a_B^3 n^3) at l = 0 with import 25's R_p = 0.84087 fm (taken from muonic
+// hydrogen itself: a comparison of the full Lamb shift with CREMA is circular through this term).  One loop only: no Kallen-Sabry,
+// no muon self-energy, no higher recoil (~1 meV of 206 in the 2S - 2P).  n > 12: the n = 12 value x (12/n)^3.  Spin-independent.
+inline double uehlingHydrogenicExpectation(int n,int l,double bohr,double lambdaE) {
+    // <e^{-beta r}/r> for R_nl = N rho^l L^{2l+1}_{n-l-1}(rho) e^{-rho/2}, rho = 2r/(n a)
+    const int m=n-l-1;
+    std::vector<double> coef(m+1);
+    const auto binom=[](int top,int bottom){ double v=1.0; for(int i=1;i<=bottom;++i) v=v*(top-bottom+i)/i; return v; };
+    double kf=1.0;
+    for(int k=0;k<=m;++k){ if(k>0) kf*=k; coef[k]=((k%2)?-1.0:1.0)*binom(n+l,m-k)/kf; }
+    std::vector<double> q(2*m+1,0.0);
+    for(int i=0;i<=m;++i) for(int j=0;j<=m;++j) q[i+j]+=coef[i]*coef[j];
+    double nfac=1.0; for(int i=1;i<=m;++i) nfac*=i;
+    double dfac=1.0; for(int i=1;i<=n+l;++i) dfac*=i;
+    const double na=n*bohr, norm2=std::pow(2.0/na,3)*nfac/(2.0*n*dfac);
+    const auto expectation=[&](double beta){
+        const double g=1.0+0.5*beta*na; double s=0.0;
+        for(int k=0;k<=2*m;++k){ const int p=k+2*l+1; double f=1.0; for(int i=2;i<=p;++i) f*=i; s+=q[k]*f/std::pow(g,p+1); }
+        return norm2*0.25*na*na*s; };
+    // u = 1/sin(theta), theta in (0, pi/2]: du (1 + 1/(2u^2)) sqrt(u^2 - 1)/u^2 = (1 + sin^2/2) cos^2 / sin dtheta
+    static const double x[16]={0.0483076656877383,0.1444719615827965,0.2392873622521371,0.3318686022821277,
+        0.4213512761306353,0.5068999089322294,0.5877157572407623,0.6630442669302152,0.7321821187402897,
+        0.7944837959679424,0.8493676137325700,0.8963211557660521,0.9349060759377397,0.9647622555875064,
+        0.9856115115452684,0.9972638618494816};
+    static const double w[16]={0.0965400885147278,0.0956387200792749,0.0938443990808046,0.0911738786957639,
+        0.0876520930044038,0.0833119242269467,0.0781938957870703,0.0723457941088485,0.0658222227763618,
+        0.0586840934785355,0.0509980592623762,0.0428358980222267,0.0342738629130214,0.0253920653092621,
+        0.0162743947309057,0.0070186100094701};
+    double sum=0.0; const int panels=16; const double h=0.5*pi/panels;
+    for(int pnl=0;pnl<panels;++pnl){ const double mid=(pnl+0.5)*h, half=0.5*h;
+        for(int i=0;i<16;++i) for(int sgn=-1;sgn<=1;sgn+=2){
+            const double th=mid+sgn*half*x[i], s=std::sin(th), co=std::cos(th);
+            sum+=half*w[i]*(1.0+0.5*s*s)*co*co/s*expectation(2.0/(lambdaE*s)); } }
+    return sum;
+}
+inline double muonicVacuumPolarization(double semiMajorAxis,double orbitalAngularMomentum) {
+    static const bool off=std::getenv("CREM_NO_MU_VP")!=nullptr;
+    if(off||particleAntiparticlePair()||!(semiMajorAxis>0.0)||!(orbitalAngularMomentum>0.0)) return 0.0;
+    const double ml=std::min(firstMass,secondMass), mh=std::max(firstMass,secondMass);
+    if(std::abs(ml-1.883531627e-28)>1.0e-6*ml||std::abs(mh-1.67262192595e-27)>1.0e-6*mh) return 0.0;
+    const double bohr=pairBohrRadius(activePair);
+    const int n=std::max(1,static_cast<int>(std::lround(std::sqrt(semiMajorAxis/bohr))));
+    const bool sBand=orbitalAngularMomentum<hbar*(1.0-1.0e-9);
+    if(!sBand&&n==1) return 0.0;
+    const int l=sBand?0:std::clamp(static_cast<int>(std::lround(orbitalAngularMomentum/hbar-0.5)),1,n-1);
+    const int nc=std::min(n,12), lc=std::min(l,nc-1);
+    const double ahc=coulombConstant*elementaryCharge*elementaryCharge, lambdaE=hbar/(electronMass*c);
+    double e=-ahc*(2.0*fineStructureConstant/(3.0*pi))*uehlingHydrogenicExpectation(nc,lc,bohr,lambdaE);
+    if(l==0) e+=(2.0/3.0)*ahc*0.84087e-15*0.84087e-15/(bohr*bohr*bohr*nc*nc*nc);
+    return n>12?e*std::pow(12.0/n,3):e;
+}
 inline double levelFineStructureEnergy(double semiMajorAxis,
                                        double orbitalAngularMomentum) {
     static const bool off=std::getenv("CREM_NO_FINE_STRUCTURE_ENERGY")!=nullptr;
     if(off) return 0.0;
     return breitLevelFineStructureEnergy(semiMajorAxis,orbitalAngularMomentum)
         +positroniumLambShift(semiMajorAxis,orbitalAngularMomentum)
-        +hydrogenLambShift(semiMajorAxis,orbitalAngularMomentum);
+        +hydrogenLambShift(semiMajorAxis,orbitalAngularMomentum)
+        +muonicVacuumPolarization(semiMajorAxis,orbitalAngularMomentum);   // import 27, audit 1289
 }
 // SOMMERFELD k = j + 1/2 (audit 515, import 21 -- since audit 532 part of import
 // 18: lambda [F(k) - F(L_l)] is the Breit-Pauli spin-orbit with the recoil term to

@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Błąd odczytu z pozytonium nie dotyka wodoru (audyt 1272)
+
+Przegląd zostawił jedno przypuszczenie: błąd odczytu znaleziony w pozytonium powinien w wodorze być znikomy, bo proton
+jest prawie 2000 razy cięższy od elektronu. Sprawdziliśmy to na tych samych biegach, z których pochodzi linia 2P wodoru
+w prototypie. Poprawka zmienia tę linię o 0,00016 MHz, sto razy mniej niż niepewność pomiaru, jednakowo w obu stanach
+spinu protonu. Linia wodoru w prototypie zostaje taka, jak była, a przegląd nie ma już żadnego zastrzeżenia.
+
 #### Przegląd: co zostało otwarte po ostatnich seriach (audyt 1271)
 
 Zebraliśmy, co od poprzedniego przeglądu (audyt 1251) zostało zamknięte, a co nadal jest otwarte. W silniku zmieniło się

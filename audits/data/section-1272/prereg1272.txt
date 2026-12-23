@@ -15,3 +15,12 @@ REGULY: V: czytnik bez poprawki = ana1163 C (F = 0 +0,0160, F = 1 +0,0232) do 1e
 DECYZJA: "bez wplywu" -> szacunek 1271 potwierdzony, linia 2P toru bez zmian, przeglad 1271 bez zastrzezenia; "wplyw" -> linia
   przeliczona, wpis w bilansie.  Silnik bez zmian.
 KANALY: wodor F = 0 i F = 1 osobno; 2P3/2 (L 2) i 2P1/2 (L 1).
+
+UZUPELNIENIE 1 (2026-12-23 10:47:08)
+CZASY: ana1272.py po commicie preregu (107fa501) -> out/ana1272.txt.  ODSTEPSTWA: brak.
+WYNIKI: mu/M 5,440e-4; L_kan - L_kin 2P1/2 (L 1) 7,25e-9, 2P3/2 (L 2) 1,45e-8 (Ps 2P 4,99e-6).  p: 2P1/2 2,66e-5, 2P3/2 2,2e-13 (orbita
+  kolowa -- bez precesji perycentrum, poprawka zerowa).  dD 2P1/2 +1,59e-4 MHz w F = 0 i F = 1 jednakowo; reszta PN F = 0 +0,01604 ->
+  +0,01588, F = 1 +0,02323 -> +0,02307 MHz.  Srednia F: -1,59e-4 MHz = -6,6e-7 ueV; linia 10 969,0886 MHz = 2,73307 cm = 45,36451 ueV,
+  +0,0436 MHz (+2,91 sigma) od Hagley i Pipkin 1994.
+WERDYKTY: V TAK; H1272 "bez wplywu".  Przewidywanie trafione (rzad 1e-4 MHz).
+DECYZJA (wg preregu): szacunek 1271 potwierdzony; linia 2P toru bez zmian (zapis 10 969,0888 zostaje, poprawka ponizej cyfr); silnik bez zmian.

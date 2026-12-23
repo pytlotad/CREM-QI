@@ -14,3 +14,16 @@ REGULY: R1: kazda pozycja przegladu ma audyt zrodlowy istniejacy w liscie Model.
 PRZEWIDYWANIE: R1, R2, R3 TAK; kryterium: brak (70 %) -- nastepny krok: decyzja autora o m alpha^7 Ps albo zamkniecie fazy.
 DECYZJA (z gory): wg kryterium; przeglad do out/przeglad1271.md; lista sekcji 10 Model.md odswiezona (wpis "Przeglad 1271").
 KANALY: pozycje z kanalem (H F = 0 / F = 1, p-Ps / o-Ps) tam, gdzie dotyczy.
+
+UZUPELNIENIE 1 (2026-12-23 10:43:35)
+CZASY: przeglad i poprawki Artykul.md po commicie preregu (21d25f4c); chk1271.py -> out/chk1271.txt.
+ODSTEPSTWA: (1) R3 dla narracji sprawdza zdania wyciete prostym podzialem na "]. " -- trafia 5 zdan zawierajacych [1246], [1251] albo [1256]
+  (w tym pozniejsze zdania odwolujace sie do nich); wszystkie zawieraja [1263].  (2) W pozycji "reszta 2P1/2 wodoru" dopisana uwaga
+  "czy poprawka J z 1263 dotyczy wodoru -- niesprawdzone" z szacunkiem (tlumienie m_e/M_p), oznaczona jako szacunek, nie wynik.
+WYNIKI: (A) silnik: zmiany kodu od 1251 -- 1253 (#26 mionu, walidacja PASS 72/72), 1260 (tylko wydruk); odlozony import #26 mionu zamkniety;
+  zostaje m alpha^7 Ps.  (B) prototyp: zamkniete od 1251 -- reszta 1S (blad odczytu J, 1263), odchylki bez spinu (Darwin), 2P Ps (bramka,
+  1269), linie Ps toru + QED (= silnik, 1264-1270), chwila emisji (import, 1257-1260), prog trwalosci (1254, 1255); bez zmian -- 2P1/2 H
+  +0,020 MHz (bramka 1173), rozrzut 1171, regula spinu ruchomego zrodla, HFS 2P1/2 znak, tau 2p, U0.  (C) kryterium: brak.
+  (D) Artykul.md: 5 poprawek (streszczenie, wnioski, 3 zdania narracji).
+WERDYKTY: R1 TAK (36 audytow), R2 TAK (kryterium: brak), R3 TAK.  Przewidywanie trafione.
+DECYZJA (wg preregu): nastepny krok -- decyzja autora o imporcie m alpha^7 Ps albo zamkniecie fazy; sekcja 10 Model.md odswiezona.

@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Przegląd: co zostało otwarte po ostatnich seriach (audyt 1271)
+
+Zebraliśmy, co od poprzedniego przeglądu (audyt 1251) zostało zamknięte, a co nadal jest otwarte. W silniku zmieniło się
+tylko jedno: dla mionu dodaliśmy teorię rozszczepienia nadsubtelnego, więc z odłożonych importów został jeden — kwantowa
+poprawka jeszcze wyższego rzędu do poziomów pozytonium. W prototypie zamknęliśmy cały wątek klasycznej nadwyżki w
+pozytonium (okazała się błędem odczytu), linie pozytonium z prototypu równają się liniom silnika, a wątek chwili emisji
+fotonu skończył się na imporcie. Otwarte zostały drobne sprawy, które nie zmieniają żadnej linii. Według kryterium
+przyjętego z góry nie ma w zakresie modelu pozycji, która by czekała na pracę; następny krok należy do autora: dodać
+ostatni import albo zamknąć tę fazę. Przy okazji poprawiliśmy w artykule streszczenie, wnioski i trzy zdania, które
+wciąż opisywały odwołany wniosek.
+
 #### Ostatnia linia pozytonium w nowej konwencji (audyt 1270)
 
 Rozszczepienie nadsubtelne stanu podstawowego pozytonium, czyli różnica energii między o-Ps i p-Ps, było jedyną linią

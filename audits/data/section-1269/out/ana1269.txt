@@ -1,0 +1,13 @@
+  2P k1: END bez STOP True, J' - 2 +8.526e-08, J_r - 1/2 -1.077e-05; D bez poprawki -3535.6944, z poprawka J -3535.6707 MHz (dD +0.0237); D - T +0.0810 MHz = +3.35e-01 ueV, kappa -0.4299; polokna (2. - 1.) -0.0024 MHz
+  2P k2: END bez STOP True, J' - 2 +4.827e-08, J_r - 1/2 -1.072e-06; D bez poprawki -3535.7636, z poprawka J -3535.7405 MHz (dD +0.0231); D - T +0.0112 MHz = +4.62e-02 ueV, kappa -0.0593; polokna (2. - 1.) -0.1613 MHz
+  2P k4: END bez STOP True, J' - 2 -3.718e-09, J_r - 1/2 +4.674e-06; D bez poprawki -3535.8407, z poprawka J -3535.8188 MHz (dD +0.0219); D - T -0.0671 MHz = -2.78e-01 ueV, kappa +0.3563; polokna (2. - 1.) +0.2006 MHz
+  2P k8: END bez STOP True, J' - 2 +6.517e-08, J_r - 1/2 +3.194e-06; D bez poprawki -3535.6950, z poprawka J -3535.6755 MHz (dD +0.0194); D - T +0.0762 MHz = +3.15e-01 ueV, kappa -0.4044; polokna (2. - 1.) -0.3074 MHz
+V (nowe biegi k1, k8 poprawne): NIE
+V0 (czytnik: k2, k4 wobec ana1248 / ana1265): max 3.3e-05 MHz -> TAK
+  kappa0 (k2-k4, z poprawka J) -0.4749 (bez poprawki -0.3459); Darwin kan. -0.0808; reszta -0.3942 = +0.0743 MHz
+H1269 (GLOWNA): poza
+  k1 od prostej k2-k4: +0.0307 MHz; krzywizna potrzebna do Darwina (parabola przez k2, k4 z D0 = Darwin): -0.0278 MHz
+H1269l: posrednie
+  parabola k1-k2-k4: kappa0 -0.9089 (reszta -0.8282); kontrola k8: bieg -3535.6755, parabola -3535.7301 MHz (roznica +0.0546)
+  RAPORT: prosta k1-k2 kappa0 -0.8004 (reszta -0.7197); parabola k1-k8 (4 pkt) kappa0 -0.9572 (reszta -0.8765)
+kanaly: biegi bez spinu -- p-Ps = o-Ps z konstrukcji

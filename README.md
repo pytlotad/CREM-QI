@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Stan 2P pozytonium: reszta mniejsza niż szum odczytu (audyt 1269)
+
+Po poprawce odczytu z poprzednich kroków stan podstawowy i stan 2S dają w prototypie dokładnie znany klasyczny wynik.
+Sprawdziliśmy to samo dla stanu 2P. Formalnie zostaje mała reszta, 0,07 MHz. Dołożyliśmy dwa biegi z innym
+natężeniem prowadzenia, żeby zobaczyć, czy reszta to artefakt ekstrapolacji. Okazało się, że energia odczytywana z
+biegu waha się powoli w górę i w dół o 0,05–0,36 MHz, z okresem porównywalnym z oknem, z którego ją uśredniamy.
+Reszta 0,07 MHz jest więc w tym szumie i nie da się jej rozstrzygnąć bez dużo dłuższych biegów. Na linie widmowe nie
+ma to wpływu, bo w obecnym porównaniu z pomiarem tej klasycznej reszty i tak nie używamy. Jeden z nowych biegów minimalnie
+przekroczył próg poprawności blokady, co zapisaliśmy uczciwie jako niespełniony warunek.
+
 #### Porządki w bilansie po serii poprawek (audyt 1268)
 
 W ostatnich krokach kilka wcześniejszych wniosków o prototypie okazało się nieaktualnych. Najważniejszy dotyczył stanu

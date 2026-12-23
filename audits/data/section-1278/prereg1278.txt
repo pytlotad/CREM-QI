@@ -1,0 +1,27 @@
+PREREG 1278 2026-12-23 17:35:25 -- zasada I jako wlasnosc jawnego pola fali materii o czestosci Comptona (krok porzadkujacy, bez biegow, kod bez zmian)
+
+POLECENIE AUTORA: "Sprobujmy to: Pole fali materii z czestoscia Comptona jako jawny element modelu: zamiast szukac wyprowadzenia, zapisac
+regule jako wlasnosc tego pola (zasada I) i sprawdzic, czy da sie to zrobic bez nowych liczb." Po moim zastrzezeniu (788 / 603 / 691 / 1019
+to w duzej czesci zrobily; test w biegach bylby tautologia) autor wybral "Krok porzadkujacy 1278". W trakcie: "Zainstaluj Sympy" --
+sympy 1.14.0 zainstalowany w ~/.local (pip przez ensurepip --user); czesc symboliczna dodana przed preregiem.
+
+ZAMKNIETE ETAPY: 603 (tozsamosc Legendre'a, odniesienie E / hbar), 691 (zegar (mc^2 + q phi) dtau), 743 (prototyp nosnika z faza
+cechowania), 786 / 788 (zasada I w postaci zwiezlej, harmonia faz), 894 / 901 (zegar kanoniczny CANON w MODE 1), 1019 (tabela importow),
+1276 / 1277 (zegar spinu / czasu wlasnego nie daja S0).
+
+WIEDZA UPRZEDNIA: R1 jest z definicji Legendre'a (E = sum p_can . v - L) -- sprawdzenie jest kontrola rachunku i postaci Lagrangianu,
+nie odkryciem. Nowe sa: jawne powiazanie linii kodu (878, 1159 CANON) z faza nosnika i lista liczb (R4).
+
+SKRYPT chk1278.py (bez biegow; local878.cpp, local1159.cpp czytane jako tekst):
+  R1: L + E - sum p_can . v = 0 w 50 cyfrach (mpmath, 20 losowych stanow) dla (a) NR Coulomb z energiami spoczynkowymi, (b) relatywistyczny
+      Coulomb statyczny, (c) (b) + Darwin, wodor i Ps; (d) elektron w statycznym A + Coulomb. Prog 1e-30. TAK / NIE.
+  R1s: sympy dokladnie: energia Legendre'a = sum gamma m c^2 + q1q2/r + L_D; sum p_can.v - sum p_kin.v = 2 L_D; L + E nie zalezy od
+      stalej energii spoczynkowej. TAK / NIE.
+  R2: L + E bez zmian przy dodaniu sum m C^2 (czestosc Comptona wypada) -- 50 cyfr, prog 1e-30. TAK / NIE.
+  R3: local878 CLOCK 3 / MODE 0: act = sum p.v, p = m v; local1159 CANON: act -= (1/(C^2 r))(u1.u2 + (u1.n)(u2.n)) = 2 L_D (q1q2 = -1).
+      TAK / NIE.
+  R4: liczby nosnika: m, q, C, g, hbar -- wejscia mierzone (kryterium 1019); reguly: odniesienie E / hbar, jednoznacznosc fazy. Klasyfikacja.
+ZNACZENIE: R1-R3 TAK -> w tabeli importow 1019 wiersz "cel blokady J" zapisany jako wlasnosc pola fali materii (czestosc mc^2/hbar,
+sprzezenie cechowania, odczyt wzgledem E / hbar), 0 nowych liczb; zegary prototypow sa faza tego pola. Bilans liczb bez zmian (6);
+regula nie zostaje wyprowadzona, tylko nazwana -- uczciwie: to przemianowanie, z uzasadnieniem, ze alternatywy (1276, 1277) zawodza.
+Kanaly: wodor F = 0 / F = 1, p-Ps / o-Ps -- ten sam nosnik; spin tylko w fazie spinora (1276).

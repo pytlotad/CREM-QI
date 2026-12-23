@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Wodór mionowy dostaje polaryzację próżni jako import (audyt 1289)
+
+Skoro orbita modelu nie potrafi sama dać polaryzacji próżni w wodorze mionowym, dodaliśmy ją do silnika jako jawny import,
+tak jak wcześniej poprawki kwantowe dla zwykłego wodoru. Silnik liczy teraz ten efekt z kwantowym rozkładem gęstości i
+dodaje wpływ rozmiaru protonu. Przesunięcie Lamba w wodorze mionowym wynosi teraz 201,32 milielektronowolta wobec zmierzonych
+202,37, czyli zgadza się do pół procenta, zamiast być prawie zerowe. Brakujący milielektronowolt to wyższe poprawki, których
+import nie zawiera. Zwykłego wodoru, mionium i pozytonium zmiana nie dotyka. Przy okazji poprawiliśmy znak w dwóch
+poprzednich porównaniach; wnioski z nich się nie zmieniły.
+
 #### Czy klasyczna orbita uniesie polaryzację próżni (audyt 1288)
 
 Sprawdziliśmy, czy brakujące przesunięcie w wodorze mionowym da się dostać, uśredniając znany kwantowy potencjał wirtualnych

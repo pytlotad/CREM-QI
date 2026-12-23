@@ -22,3 +22,25 @@ REGULY.
   Kanaly: VP bez spinu -- 2S F = 0 / F = 1 przesuniete jednakowo (U bez zmian), raport osobno.
 ZNACZENIE.  R1-R5 TAK -> mu- p ma w silniku przesuniecie Lamba do ok. 0,5 % (z 5,8e-5) przez nazwany import gestosci QM; granica 1288
   zapisana: polaryzacja proznie o zasiegu ~ orbity tylko jako import.
+
+UZUPELNIENIE 1 (2026-12-23 23:40:18)
+CZASY: prereg 86ad8685; kod, ana1289.py, reg.sh, val.sh w 54cf364d (push przed regresja); sondy p1160 na nowym drzewie przed commitem
+  kodu (ujawnione); regresja 21:5x-23:39:56 (18 biegow po jednym).
+ODSTEPSTWA: (1) Sondy uruchomione na drzewie roboczym przed commitem kodu (kod w commicie identyczny z uzytym, poza zmiana nazwy
+  wektora c -> coef, po ktorej sondy powtorzono).  (2) ana1289.py: po pierwszym biegu poprawiony znak -- CREMA podaje
+  E(2P1/2) - E(2S1/2) (w mu- p 2S nizej), skrypt bral F_2S - F_2P1/2; ten sam blad znaku byl w 1287 i 1288 (patrz nizej).
+  (3) Dopisane linie "po fakcie" w ana1289.py (Q z 9 miejscami, T z poprawionym znakiem).
+WYNIKI (out/ana1289.txt, out/regression1289.txt, out/p1289_*.txt):
+  R1: przyrost F_2S -215,909041 meV (bez rozmiaru 3,674924: -219,583964), F_2P1/2 -14,576585 meV; wobec (Q) 1288 z 4 miejscami
+     1,04e-6; po fakcie (Q przy 9 miejscach: -219,583964903 / -14,576584960) 3,5e-9.
+  R2: Lamb + rozmiar 204,9956 meV wobec T 205,9861(871): -0,481 %.
+  R3: Lamb 201,3207 meV = 48 679 128 MHz = 6,159 um wobec 202,3706(23) meV: -1,0499 meV, -456 sigma, -0,519 % (kolowe przez R_p).
+  R4: regresja 12/12 SAME (stary 86ad8685 / nowy / nowy z CREM_NO_MU_VP=1); sondy H i muonium bajtowo = p1253_H / p1253_Mu;
+     mu- p z CREM_NO_MU_VP=1 bajtowo = p1287_mup.
+  HFS 2S bez zmian 22,832005 meV; kanaly 2S F = 0 / F = 1 przesuniete jednakowo; 2P3/2 - 2P1/2 bez zmian 8,433274 meV.
+WERDYKTY: R1 NIE wg litery (prog 1e-6 wobec odniesienia o rozdzielczosci ~5e-7 -- moj blad w doborze progu; po fakcie 3,5e-9),
+  R2 TAK, R3 raport, R4 TAK, R5 -- czeka na walidacje autora (runs/val.sh).
+SPROSTOWANIE 1287 / 1288 (PO FAKCIE): czesc silnika w konwencji CREMA to -0,011759 meV (nie +); cel 1288 T = 202,3706 + 5,2275 x
+  0,833^2 + 0,011759 = 206,0097 meV (nie 205,9861; roznica 0,27 sigma celu).  Wnioski 1287 i 1288 bez zmian (orbita +10,8 % -> +10,8 %
+  wobec 206,010; R2 1289 -0,49 %).
+DECYZJA: import #27 domyslny po walidacji autora.

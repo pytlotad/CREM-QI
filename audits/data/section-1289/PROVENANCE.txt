@@ -1,0 +1,6 @@
+Audyt 1289 -- import #27 (Uehling z gestoscia QM + rozmiar protonu, mu- p; zmiana domyslna, CREM_NO_MU_VP=1 przywraca 1288).
+Kod: modules/crem_collapse.hpp (muonicVacuumPolarization, uehlingHydrogenicExpectation), commit 54cf364d.
+Sonda ../section-1160/p1160.cpp bez zmian -> out/p1289_proton_muon.txt, out/p1289_proton_muon_off.txt (CREM_NO_MU_VP=1),
+out/p1289_antimuon_electron.txt, out/p1289_proton_electron.txt; ana1289.py -> out/ana1289.txt.
+runs/reg.sh -> out/regression1289.txt (12/12 SAME); runs/val.sh -- walidacja, uruchamia autor (wynik w scratchpad r1289/validation.txt).
+prereg1289.txt -- prerejestracja (+ uzupelnienia).

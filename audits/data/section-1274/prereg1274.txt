@@ -1,0 +1,19 @@
+PREREG 1274 2026-12-23 12:43:38 -- skad granica basenu n przy J_b ~ 1,54 i tempo Ps = 2 x wodor (1273): model pierscienia offline, bez biegow
+POLECENIE AUTORA: "Zrobmy 2" po 1273.  Drzewo bazowe 2b48ba20.
+ODCZYT KODU PRZED PREREGIEM (ujawniony; local878.cpp): zapis w = |v| dt / (sqrt(2 pi) W) x Gauss(W, obciety przy 3W) x e^{i phi_w},
+  osadzany po TAUEX = 0,3 T0(N0) (T0 z N0 startu, nie z biezacego J), wygaszany e^{-GAM (t - t_dep)}; odczyt f = Re[psi e^{-i phi}],
+  sila na wspolrzedna wzgledna KAPPA grad f, KAPPA = -0,2 GAM^2 / mu; zegar S3: dphi/dt = sum p.v.
+WIEDZA: wyniki 1273 (v(N0), J_b 1,5422 / 1,5425, Ps / H = 2,0).  Przed preregiem szkic analityczny: przy GAM T << 1 suma po obiegach
+  daje czlon ~ cot(pi J), symetryczny wokol 1,5 -- przesuniecie musi pochodzic z czlonow niezaleznych od J mod 1 (biezacy slad po
+  opoznieniu TAUEX, szerokosc W porownywalna z promieniem orbity, R(J)).  Modelu nie uruchamialem przed preregiem.
+METODA: mod1274.py -- stacjonarna orbita kolowa o dzialaniu J (R = J^2/mu, omega = mu/J^3, |v| = 1/J, phi = J omega t), calka po opoznieniu
+  s >= TAUEX ciaglego jadra (bez siatki), dJ/dt = R e_theta . KAPPA grad f; H: mu wodoru, W 2; Ps: mu 0,5, W 4 (jak 880 / 1273).
+REGULY:
+  H1274m (GLOWNA): model = bieg (ana1273) do 15 % przy N0 1,40 / 1,45 / 1,50 / 1,60 (przy 1,55 v bliskie zera -- tylko raport) i
+    |J_b(model) - J_b(bieg)| <= 0,01, wodor i Ps.  Przewidywanie: TAK (55 %; siatka DX = W/5 i Catmull-Rom, dryf J w biegu pominiete).
+  H1274p: model Ps / H = 2,00 +- 0,04 przy kazdym N0 (oczekiwane z KAPPA ~ 1/mu przy W skalowanym z promieniem).  Przewidywanie: TAK.
+  RAPORT (bez reguly): J_b przy zmianie jednego skladnika -- TAUF 0, tylko poprzednie obiegi (s >= T), tau stale (N0 1,5), bez obciecia
+    3W, GAM / 4.
+DECYZJA: H1274m TAK -> przesuniecie granicy wyjasnione modelem pierscienia, przyczyna z raportu rozkladu; wpis do bilansu (wiersz blokady J).
+  H1274m NIE -> model pierscienia nie wystarcza (raport ktory punkt); bez dalszego scigania (gate).  Silnik bez zmian.
+KANALY: model bez spinu; w 1273 F = 0 = F = 1 i p-Ps = o-Ps do 1e-11 / j.a.

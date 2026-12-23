@@ -24,3 +24,16 @@ PRZEWIDYWANIE: "skala relatywistyczna" (s137 ~ 5e-5 dla SO i AP); T0 moze odstaw
 ZNACZENIE: skala -> usunac ja z wariantu A (jak skale a bieg S w 1231) -> tor + QED rowny silnikowi w nu0 do ~0,1 MHz;
   nie skala -> roznica a, t toru wobec Breita-Pauliego to inna rzecz (dynamika spinu toru).
 Kanaly: o-Ps (UP, DN: tryplet M_S = +-1; nu_J), AP raport (M_S = 0, nie singlet); p-Ps -- 2^1P1 regula singletu (bez zmian).
+
+UZUPELNIENIE 1 (2026-12-23 06:39:47)
+CZASY: prereg bc56dcef; biegi 05:07:47-06:37:48 (6/6 END, bez STOP, .err puste).
+ODSTEPSTWA: brak.  (Raport "A bez skali" wybral skale tensora z T0, blizsza swojemu celowi niz AP -- tak jak w kodzie z preregu.)
+WYNIKI (out/ana1267.txt): V TAK.  Spin przy C 274 (x 4): UP +3655,075, DN -4569,680, UP k4 +3655,141, AP +457,294 MHz.
+  s137: SO +5,396e-5, T0 +2,643e-4, AP +4,207e-5.  s137(SO) a_P +0,148 MHz wobec da +0,143; T0 +0,121 wobec +0,114; AP +0,019 wobec +0,029.
+  Blokada: UP k4 / k2 - 1 +1,79e-5 (C 137 +1,92e-5).
+  Raport A bez skali: nu0 18 498,422 MHz (-2,598, z -4,26; silnik +0,011), nu1 13 012,628 (+0,208, z +0,12; silnik +0,056),
+  nu2 8 626,925 (-1,015, z -1,07; silnik +0,051).
+WERDYKTY: V TAK; H1267 (GLOWNA): "skala relatywistyczna"; H1267t: AP "skala", T0 "skala".
+DECYZJA: stale spinowe 2P toru niosa relatywistyczna skale ~1/C^2 (alpha^6 skrzyzowany ze spinem, jak skala a bieg S w 1230);
+  przy porownaniu na LO usuwana (jak 1231).  Wariant A (tor + QED) po usunieciu skali = silnik do 0,06 MHz we wszystkich nu_J:
+  nu0 -2,60 MHz (-4,3 sigma Gurung 2020 -- znane napiecie teoria - pomiar), nu1 +0,21, nu2 -1,02 MHz.  Silnik bez zmian.

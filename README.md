@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Prototyp i silnik dają teraz te same linie (audyt 1267)
+
+Po poprzednich krokach linie pozytonium z prototypu różniły się od linii silnika już tylko w jednym przejściu, o 0,8 MHz.
+Różnica siedziała w sile oddziaływania spinów ze stanem P. Policzyliśmy te same stany w świecie z dwa razy
+wolniejszym światłem w jednostkach atomu i porównaliśmy wyniki. Nadwyżka maleje dokładnie tak, jak powinna mała
+poprawka relatywistyczna wyższego rzędu. Takie poprawki pochodzą już z teorii kwantowej, więc po ich odjęciu prototyp
+i silnik zgadzają się co do 0,06 MHz we wszystkich trzech liniach. Odchyłka największej linii od pomiaru Gurunga i
+współpracowników (2020), 2,6 MHz, to znane napięcie między tym pomiarem a teorią, a nie błąd modelu.
+
 #### Nie liczymy tej samej poprawki dwa razy (audyt 1266)
 
 Sprawdziliśmy zastrzeżenie z poprzedniego kroku. Prototyp daje małą poprawkę wyższego rzędu, wynikającą z klasycznej

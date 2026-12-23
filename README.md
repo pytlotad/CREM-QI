@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd prototyp wie, na który poziom wskoczyć (audyt 1273)
+
+Sprawdziliśmy, co robi orbita, której start leży między dwoma poziomami, na przykład przy 1,4 albo 1,6 zamiast 1 czy 2.
+We wszystkich czterech przypadkach (wodór w obu stanach spinu protonu, para- i ortopozytonium) orbita zaczyna płynąć ku
+najbliższemu poziomowi. Granica między „idę do 1” a „idę do 2” leży przy 1,54, nie dokładnie w połowie, i jest taka sama w
+wodorze i pozytonium. Daleko od poziomu przyciąganie jest jednak bardzo słabe: w czasie biegu orbita przesunęła się tylko o
+setne części, a dojście do poziomu trwałoby około stu razy dłużej. Blisko poziomu (jak w audycie 880) wychwyt jest szybki.
+Wybór poziomu jest więc dynamiczny, ale z daleka powolny; sama zasada, że poziomy leżą przy liczbach całkowitych, zostaje
+regułą fazy.
+
 #### Błąd odczytu z pozytonium nie dotyka wodoru (audyt 1272)
 
 Przegląd zostawił jedno przypuszczenie: błąd odczytu znaleziony w pozytonium powinien w wodorze być znikomy, bo proton

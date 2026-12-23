@@ -26,3 +26,23 @@ DECYZJA: d TAK + w TAK -> wybor n przy starcie wynika z dynamiki: start idzie do
   wiersza "blokada J (poziom n)" bilansu prototypu.  d NIE -> raport kanalu / punktu.  w NIE przy d TAK -> kierunek ok, czas wychwytu
   dluzszy niz 3e5 (bez wydluzania poza preregiem).  Silnik bez zmian.
 KANALY: wodor F = 0 / F = 1, pozytonium p-Ps / o-Ps osobno.
+
+UZUPELNIENIE 1 (2026-12-23 12:39:32)
+CZASY: biegi 10:50:48-12:38:45 (28 done, 0 FAIL, puste *.err); ana1273.py -> out/ana1273.txt; archiwum runs/runs1273.tar.xz.  ODSTEPSTWA: brak.
+WYNIKI: V TAK (28/28 END bez STOP, L_k/L0 0,990-1,005).
+  v(J_phi) [1/j.a.] przy N0 1,40 / 1,45 / 1,50 / 1,55 / 1,60: wodor F = 0 = F = 1 -2,46e-8 / -1,76e-8 / -8,96e-9 / +1,67e-9 / +1,49e-8;
+  p-Ps = o-Ps -4,94e-8 / -3,54e-8 / -1,82e-8 / +3,2e-9 / +3,00e-8.  H1273d TAK (16/16).
+  H1273g: jedna zmiana znaku, J_b 1,5422 (wodor), 1,5425 (Ps) w kazdym kanale -> "srodek" wg reguly (przedzial [1,45; 1,55]); start 1,50
+  idzie do n = 1.
+  H1273w NIE (0/8): po 3e5 J_phi 1,3926 (wodor), 1,3850 (Ps) z 1,40; 1,6046 / 1,6096 z 1,60 -- kierunek dobry, bez wychwytu; tempo
+  w dlugich biegach = tempo siatki (L140 -2,47e-8 wobec G140 -2,46e-8), stale w czasie.
+WERDYKTY: V TAK; H1273d TAK; H1273g "srodek"; H1273w NIE.  Przewidywania: d, g trafione; w chybione (szacunek tempa 1e-6 / j.a. za duzy
+  ~40 razy -- prawo sin(2 pi dJ) z okna wychwytu nie przenosi sie na daleki start).
+(PO FAKCIE, nie werdykt): (1) granica J_b ~ 1,542 lezy 0,04 nad srodkiem przedzialu, tak samo w wodorze i Ps (do 3e-4) -- nie zalezy od
+  masy ani spinu; (2) tempo Ps = 2,0 x wodor przy tym samym N0 (rowne masy, w / promien jak w 880); (3) v(N0) prawie liniowe w N0 miedzy
+  1,40 a 1,60; (4) czas dojscia z 1,40 do okna wychwytu z tego tempa ~1e7 j.a. (wodor), ~6e6 (Ps) -- 30-50 x dluzej niz bieg; wychwyt
+  znany z 880 zachodzi dopiero blisko poziomu (|dJ| <~ 0,05), gdzie pole rosnie rezonansowo (871).  F = 0 = F = 1 i p-Ps = o-Ps do 1e-11
+  w v -- faza spinu (~1e-5) nie zmienia granicy.
+DECYZJA (wg preregu, w NIE przy d TAK): wybor n przy starcie wynika z dynamiki -- start idzie do najblizszego poziomu, granica basenu
+  J_b ~ 1,54 (nie dokladnie polowka); daleko od poziomu przyciaganie jest bardzo slabe (2-5e-8 / j.a.), wychwyt ze srodka przedzialu
+  w 3e5 nie zachodzi; bez wydluzania biegow poza preregiem.  Wpis do wiersza "blokada J (poziom n)".  Silnik bez zmian.

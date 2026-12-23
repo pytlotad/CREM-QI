@@ -1,0 +1,8 @@
+Audyt 1279 -- start emisji z klasycznego pola punktu zerowego w prototypie L7 (offline, silnik nietkniety).
+mod1279.py     -- model zabawkowy (przed biegami): energia orbity n = 2 jako proces 1D (opor RR 6 + dyfuzja klasyczna z harmonicznej 3) -> out/mod1279.txt
+local1279.cpp  -- ../section-979/local979.cpp + ZPF (szum na ruch wzgledny od chwili ADYN) + ZDT (probki p2); bez przelacznikow = local979 bajt w bajt
+runs/jobs1279.py, runs/all.sh -- 102 biegi (24 x 4 kanaly z szumem, 4 kontrole, 2 rownowaznosci); linie bazowe z ../section-980/runs/jobs980.py,
+                  zarodki z ../section-978/runs/runs978.tar.xz; wyjscia out/runs/ (archiwum runs/runs1279.tar.xz)
+ana1279.py     -- werdykty V, K1279a / b / e, H1279a / h / c -> out/ana1279.txt (ADYN 980 z ../section-980/runs/runs980.tar.xz)
+prereg1279.txt -- prerejestracja (+ uzupelnienia)
+Pomiar: Bickel i Goodman, Phys. Rev. 148, 1 (1966) (tau 2p wodoru 1,600(4) ns).

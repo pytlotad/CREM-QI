@@ -1,0 +1,46 @@
+PREREG 1279 2026-12-23 19:57:19 -- start emisji z klasycznego pola punktu zerowego w prototypie L7 (local979 RR 6 + szum, program local1279.cpp) -- tempo startu wobec A
+(OFFLINE, SILNIK NIETKNIETY; wodor F = 0 / F = 1, Ps p-Ps / o-Ps osobno).
+Polecenie autora: "Zrobmy to: Start emisji z fluktuacji pola zamiast z zarodka ... jesli nie, zrobic tani test offline na prototypie L7: tempo startu
+  z szumu wobec A Einsteina."  Przed preregiem pokazalem, ze to bylo juz zbadane: 753 (prototyp 751, model amplitud, szum hbar omega / 2 na mod:
+  nachylenie -0,47 Gamma, wzbudzanie 1s, emisja niewykladnicza) i 967 Q3 ("SED NIE").  Pytanie do autora (AskUserQuestion), odpowiedz:
+  "Krotkie powtorzenie na L7".
+JUZ PRZED PREREGIEM (ujawnione):
+  - 753 (wyniki powyzej), 967, 980 (L7: A_dyn wodor 1,6011e-8, Ps 8,044e-9 j.a.; czynnik t_half / t_p 1,106 / 1,110; DELTA 1e-3 bez szumu: t_half
+    1590,3 j.a. wodor, 3177,0 Ps); 881 (czysty n = 2 nie startuje sam), 1274 / 1275 (blokada prowadzenia silna tylko blisko poziomu).
+  - mod1279.py (model zabawkowy, out/mod1279.txt) policzony PRZED preregiem i przed biegami -- z niego przewidywania ponizej.
+  - local1279.cpp, runs/jobs1279.py, runs/all.sh, ana1279.py napisane przed preregiem; program skompilowany, zadnego biegu nie bylo.
+MODEL.  L7 jak 980 (local979 bez zmian w mechanice: RR 6 -- moc oporu P = FACC w A_dyn p1 p2 jako moment sily zachowujacy J_r, p2 z energii orbity
+  miedzy E1N i E2N, p1 = max(1 - p2, DELTA); FACC 3e5; C 137; kopia RADW 1, RADWC = W, RADSUB 2; zarodki zrzuty 978).  Nowe (local1279, ZPF 1):
+  od chwili ADYN (TSEED + ADW = 1200) klasyczne losowe pole E(t) w plaszczyznie orbity dziala na ruch wzgledny (sila +E na czastke 1 o ladunku +1,
+  -E na czastke 2): kazda skladowa x, y to suma ZN = 500 cosinusow, omega jednostajnie w w (1 -+ 0,1333) (pasmo wzgledne jak 753: 0,1 / 0,375),
+  fazy losowe, A_k = sqrt(2 S dOmega), S(omega) = FACC (2 / (3 pi)) omega^3 / C^3 -- jednostronna gestosc jednej skladowej pola punktu zerowego,
+  pomnozona przez to samo FACC co opor (jak K w 753: w obrazie amplitud daje W = Gamma_eff / 2, Gamma_eff = FACC A_dyn).  DELTA 0 -- jedyny
+  wyzwalacz startu to szum.  Generator mt19937_64(ZSEED), ZSEED 1..24 (te same w kazdym kanale); kazdy bieg deterministyczny.
+  W L7 szum nie dziala na amplitudy (jak w 753), tylko na orbite: orbita n = 2 (J 2, L 3/2, e 0,661) ma harmoniczna 3 Omega_2 = omega_21, wiec szum
+  dyfunduje jej energie w obie strony; pasmo obejmuje tylko energie z p2 w ~[0,971; 1,030].
+BIEGI (102; xargs -P 2, nice 5, ulimit -v 2500000, LC_ALL=C; szacunek ~3 h).  Linie 980, TEND = TDRAG + 10 tau: wodor 3300, Ps 5400 j.a.
+  Z_<kanal>_k (k 1..24): ZPF 1, DELTA 0, ZDT 5 (p2 co 5 j.a.).  K_<kanal>: kontrola ZPF 0, DELTA 0.  E979_F0 / E1279_F0: TEND 1300, rownowaznosc.
+PRZEWIDYWANIA (mod1279.py: energia orbity jako proces 1D -- opor RR 6 + dyfuzja klasyczna z harmonicznej 3, d Var(E) / dt = (pi / 2) S (3 Omega)^2 |X_3|^2;
+  pominiete: blokada prowadzenia, zmiany e i L, dryf drugiego rzedu, czas korelacji szumu).  R_cl = |X_3|^2 / (2 |d12|^2) = 0,276 (wodor) / 0,275 (Ps):
+  klasyczna dyfuzja orbity jest ~4 razy slabsza niz "dyfuzja" przeskokow z tempem Gamma / 2.  Wynik (kazdy kanal, w jednostkach tau = 1 / Gamma_eff):
+  nachylenie <p2> na [0; 0,5 tau] -0,024..-0,025 Gamma; <p2> 0,97 (0,5 tau), 0,95 (1), 0,89 (2), 0,67 (4), 0,51 (10); zejscie (p2 <= 1/2) do 10 tau
+  w ~49 % biegow, mediana t_half 3,3 tau, min ~2,4 tau (czas martwy), CV 0,05; ~80 % biegow kiedykolwiek ponad p2 = 1; czesc zostaje nad pasmem.
+REGULY (kazdy kanal osobno; TAK = 4/4).
+  V       96 biegow Z + 4 K: END, bez STOP.
+  K1279a  kontrola bez szumu, DELTA 0: brak HALF i min p2 >= 0,99 do TEND (881).  Przewidywanie TAK.
+  K1279b  linia ADYN (A, w) = 980 (A do 1e-6, w do 1e-9) we wszystkich biegach (szum wlacza sie dopiero po pomiarze A).  Przewidywanie TAK.
+  K1279e  local1279 bez przelacznikow = local979 bajt w bajt (E979_F0 / E1279_F0).  Przewidywanie TAK.
+  H1279a (GLOWNA; jak H753a)  zanik wykladniczy od t = 0 z tempem A: nachylenie <p2> na [0; 0,5 tau] w [-1,1; -0,9] Gamma_eff ORAZ
+          max |<p2> - e^(-Gamma_eff t)| na [0; 4 tau] < 0,04.  Przewidywanie: NIE (model zabawkowy: -0,025 Gamma).
+  H1279h  zgodnosc z modelem zabawkowym: nachylenie w [-0,1; 0] Gamma, zejscie do 10 tau w [0,25; 0,75] biegow, mediana t_half w [2; 5] tau.
+          Przewidywanie: TAK, niepewne (pominieta blokada i zmiany ksztaltu orbity).
+  H1279c  chwile zejscia wykladnicze: CV t_half w [0,8; 1,2].  Przewidywanie: NIE (czas martwy).
+  RAPORT (nie werdykt): <p2> przy 0,25 / 0,5 / 1 / 2 / 4 / 10 tau; udzial biegow ponad p2 = 1 i na koncu ponad 1; t_half na tle 980 (DELTA 1e-3).
+POROWNANIE Z POMIAREM.  Zanik 2p wodoru wykladniczy od t = 0 z tau 1,600(4) ns (Bickel i Goodman, Phys. Rev. 148, 1 (1966)); dla Ps 2P pomiaru brak
+  (QM 3,19 ns).  Linie jak 980: wodor 10,1937 eV / 121,628 nm, Ps 5,098 eV / 243,21 nm (model); pomiar Ly alfa 121,567 nm.
+ZNACZENIE.  H1279a NIE (przewidywane) -> w L7, jak w 753, klasyczny szum punktu zerowego nie zastepuje zasady III: nie daje startu z tempem A;
+  w L7 dziala jako losowy wyzwalacz z czasem martwym, a nie zrodlo tempa.  H1279a TAK -> szum w L7 daje start z A -- do autora (wbrew 753).
+  H1279h NIE przy H1279a NIE -> obraz jakosciowy ten sam, liczby zalezne od blokady / ksztaltu orbity (opisac, nie scigac).
+LIMITS.  Pasmo szumu (wybor jak 753; szerokopasmowe ZPF ~omega^3 jonizuje orbity, 387); FACC 3e5 jawny w oporze i szumie; dipol w plaszczyznie (bez
+  skladowej z); 24 biegi na kanal (blad udzialu ~0,1); te same ziarna w kanalach (F = 0 / F = 1, p-Ps / o-Ps prawie identyczne z konstrukcji -- spin
+  tylko w zegarze, 1276); populacje z energii czastki (L7).

@@ -40,3 +40,13 @@ WERDYKTY:
 ZNACZENIE: H1275d + H1275w TAK -> n = 1 jest atraktorem od dolu, z tempem z konstrukcji prowadzenia (model 1274 dziala ponizej n 1);
 v < 0 przy 0,30 rozstrzygniete -> potwierdzony slaby "basen zera" (cecha TAUF); NIE -> model pierscienia nie przenosi sie na R < W
 i trzeba wyjasnic, czym prowadzenie rozni sie przy malym promieniu.
+
+UZUPELNIENIE 1 (2026-12-23 14:47:43) -- przed jakimkolwiek wynikiem biegow G / K
+ODSTEPSTWA: krok. Prereg ustawil H = min(0,005; T0(N0)/400) z uzasadnieniem "przy 0,005 orbita J 0,3 ma 34 kroki" -- to bledne: silnik
+  sam skraca krok, he = H min(1, r^1,5) (local878.cpp, petla RK4), wiec przy H 0,005 kolowa orbita r < 1 ma 1257 krokow (H) / 889 (Ps).
+  Moje H skracalo krok drugi raz (J 0,3 wodoru: ~15 000 krokow na obieg, ~15 h na bieg). Wycofane: H 0,005 we wszystkich biegach, jak 1273.
+  Biegi L95 (4) i tak mialy H 0,005 (T0(0,95)/400 > 0,005) -- skonczone 13:41 / 14:25, zostaja. Przerwane (moje procesy, po PID) dwa biegi
+  G30_H (t ~ 700 z 3e4, wyniku nie czytalem), pliki usuniete. Pozostale 20 biegow powtorzone od zera z H 0,005; all.sh pomija biegi z '# END'.
+  Werdykty, progi i przewidywania bez zmian. Szacunek czasu w preregu (2,7 h) tez byl bledny: L95 ~1,5 h, reszta ~3,4 h.
+WIEDZA: z biegow L95 widzialem tylko koncowe J (1,00001 / 1,00002 / 0,99999) i przyblizony czas pierwszego |J - 1| < 0,005 z surowego J
+  (nie J_phi): 3,84e5 (H) / 1,93e5 (Ps). Wplywa to tylko na H1275w, ktorego progi sa w preregu od 12:53.

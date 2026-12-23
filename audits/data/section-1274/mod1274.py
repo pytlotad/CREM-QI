@@ -10,10 +10,10 @@ GAM, TAUF = 1e-3, 0.3
 SYS = {'H': (1836.15267343 / 1837.15267343, 2.0), 'Ps': (0.5, 4.0)}   # mu, W (as 880 / 1273)
 MEAS = {'H': [-2.455e-08, -1.759e-08, -8.961e-09, +1.667e-09, +1.493e-08], 'Ps': [-4.944e-08, -3.544e-08, -1.819e-08, +3.214e-09, +3.001e-08]}   # ana1273 (o-Ps / F0 rows)
 NS = [1.40, 1.45, 1.50, 1.55, 1.60]
-def v_model(J, sp, N0=None, tauf=TAUF, kmin=0, cut=True, gam=GAM):
+def v_model(J, sp, N0=None, tauf=TAUF, kmin=0, cut=True, gam=GAM, npp=4000):
     mu, W = SYS[sp]; N0 = J if N0 is None else N0; kap = -0.2 * gam * gam / mu
     R, om, vv = J * J / mu, mu / J ** 3, 1 / J; T = 2 * math.pi / om; tau = tauf * 2 * math.pi * N0 ** 3 / mu
-    s0 = max(tau, kmin * T); s1 = s0 + 40 / gam; s = np.linspace(s0, s1, int((s1 - s0) / T * 4000) + 1); ds = s[1] - s[0]
+    s0 = max(tau, kmin * T); s1 = s0 + 40 / gam; s = np.linspace(s0, s1, int((s1 - s0) / T * npp) + 1); ds = s[1] - s[0]
     a = -om * s                                                  # angle of the write point relative to the particle (at angle 0)
     y = np.stack([R * np.cos(a), R * np.sin(a)], 1); x = np.array([R, 0.0]); dvec = x - y; d2 = (dvec ** 2).sum(1)
     g = np.exp(-d2 / (2 * W * W)) * (d2 <= 9 * W * W if cut else 1.0)
@@ -40,7 +40,7 @@ if __name__ == '__main__':
     # decomposition of the boundary shift (report): no deposit delay; only past orbits (k >= 1); infinite memory limit; N0 fixed at 1.5 (tau constant)
     P('RAPORT rozklad przesuniecia granicy (J_b przy zmienionym jednym skladniku):')
     for lab, kw in (('bazowy', {}), ('TAUF 0 (bez opoznienia zapisu)', dict(tauf=0.0)), ('tylko poprzednie obiegi (s >= T)', dict(kmin=1)),
-                    ('tau stale (N0 = 1,5)', dict(N0=1.5)), ('bez obciecia 3W', dict(cut=False)), ('GAM / 4 (dluzsza pamiec)', dict(gam=GAM / 4))):
+                    ('tau stale (N0 = 1,5)', dict(N0=1.5)), ('bez obciecia 3W', dict(cut=False)), ('GAM / 4 (dluzsza pamiec; 1000 pkt / obieg)', dict(gam=GAM / 4, npp=1000))):
         for sp in ('H', 'Ps'):
             vm = [v_model(J, sp, **kw) for J in NS]; P(f"  {lab:34s} {sp:2s}: J_b {zero(vm):.4f}; v(1,40) {vm[0]:+.3e}, v(1,60) {vm[4]:+.3e}")
     P('kanaly: model bez spinu (faza spinu ~1e-5 w 1273 nie zmienia v do 1e-11): wodor F = 0 = F = 1, p-Ps = o-Ps')

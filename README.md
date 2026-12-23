@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dlaczego granica wypada przy 1,54, a nie przy 1,5 (audyt 1274)
+
+Napisaliśmy prosty model: orbita kołowa i pole zapisywane wzdłuż niej dokładnie tak, jak robi to program. Model odtwarza
+zmierzone tempa dryfu z dokładnością lepszą niż 1 % i granicę basenu co do czwartej cyfry. Rozbierając go na części
+widzimy, skąd bierze się przesunięcie granicy: program wpisuje ślad do pola z opóźnieniem 0,3 obiegu, a bez tego opóźnienia
+granica leżałaby przy 1,505. Pozytonium dryfuje dwa razy szybciej, bo siła prowadzenia jest odwrotnie proporcjonalna do
+masy zredukowanej. Położenie granicy i tempo dryfu są więc cechami konstrukcji prototypu, a nie fizyką; fizyczne jest
+tylko to, że orbita idzie do najbliższego poziomu.
+
 #### Skąd prototyp wie, na który poziom wskoczyć (audyt 1273)
 
 Sprawdziliśmy, co robi orbita, której start leży między dwoma poziomami, na przykład przy 1,4 albo 1,6 zamiast 1 czy 2.

@@ -17,3 +17,21 @@ REGULY:
 DECYZJA: H1274m TAK -> przesuniecie granicy wyjasnione modelem pierscienia, przyczyna z raportu rozkladu; wpis do bilansu (wiersz blokady J).
   H1274m NIE -> model pierscienia nie wystarcza (raport ktory punkt); bez dalszego scigania (gate).  Silnik bez zmian.
 KANALY: model bez spinu; w 1273 F = 0 = F = 1 i p-Ps = o-Ps do 1e-11 / j.a.
+
+UZUPELNIENIE 1 (2026-12-23 12:47:16)
+CZASY: mod1274.py po commicie preregu (58a356cc).  ODSTEPSTWA: pierwsze uruchomienie przerwal MemoryError w ostatnim wariancie raportu
+  (GAM / 4: tablica 4 x dluzsza) po wypisaniu werdyktow i pieciu wariantow; dodany parametr npp (punkty na obieg), dla GAM / 4 1000 zamiast
+  4000; caly skrypt powtorzony -- liczby werdyktow i pieciu wariantow identyczne.
+WYNIKI: wodor model v -2,458 / -1,758 / -0,898 / +0,164 / +1,486 e-8 wobec biegu -2,455 / -1,759 / -0,896 / +0,167 / +1,493 e-8 (odchylki
+  +0,1 / -0,0 / +0,2 / -0,5 %), J_b 1,5423 wobec 1,5422; Ps -4,938 / -3,539 / -1,815 / +0,317 / +2,974 e-8 wobec -4,944 / -3,544 / -1,819 /
+  +0,321 / +3,001 e-8 (do -0,9 %), J_b 1,5426 wobec 1,5425.  Ps / H model 2,009-2,021, bieg 2,010-2,030.
+  Raport J_b (H / Ps): TAUF 0 1,5046 / 1,5047; tau stale (N0 1,5) 1,5616 / 1,5618; bez obciecia 3W bez zmian; GAM / 4 1,5423 / 1,5425 przy
+  v / 16 (v ~ KAPPA ~ GAM^2); tylko s >= T -- brak zmiany znaku (v(1,40) +1,36e-8, v(1,60) -1,92e-8).
+WERDYKTY: H1274m TAK; H1274p TAK.  Przewidywania trafione.
+(PO FAKCIE, nie werdykt): (1) przesuniecie granicy pochodzi z opoznienia osadzania TAUEX = 0,3 T0(N0): bez niego J_b 1,505; zaleznosc
+  TAUEX od N0 przesuwa w druga strone (przy stalym tau 1,562); (2) dlugosc pamieci nie zmienia J_b, a tempo skaluje sie z KAPPA (GAM^2) --
+  dryf z daleka to efekt jednego powrotu sladu pod czastke, nie rezonansu wielu obiegow; (3) rozciecie s >= T przecina szczyt jadra przy
+  czastce (slad sprzed jednego obiegu), wiec ten wariant nie jest czystym rozdzieleniem "biezacy obieg / pamiec" -- tylko raport;
+  (4) Ps / H = 2 z KAPPA ~ 1/mu przy W skalowanym z promieniem.
+DECYZJA (wg preregu): przesuniecie granicy wyjasnione modelem pierscienia -- to cecha konstrukcji (opoznienie zapisu TAUF, W ~ R), nie
+  fizyka; wybor n z dynamiki jakosciowo, polozenie granicy i tempo z daleka zalezne od parametrow prowadzenia.  Wpis do bilansu.  Silnik bez zmian.

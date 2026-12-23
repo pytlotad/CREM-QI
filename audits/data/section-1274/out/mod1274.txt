@@ -1,0 +1,20 @@
+H: model v -2.458e-08 -1.758e-08 -8.983e-09 +1.640e-09 +1.486e-08; bieg -2.455e-08 -1.759e-08 -8.961e-09 +1.667e-09 +1.493e-08
+H: wzgl. odchylka (bez 1,55) +0.001 -0.000 +0.002 -0.005; przy 1,55 model +1.64e-09 wobec +1.67e-09; J_b model 1.5423, bieg 1.5422 (roznica +0.0001)
+Ps: model v -4.938e-08 -3.539e-08 -1.815e-08 +3.169e-09 +2.974e-08; bieg -4.944e-08 -3.544e-08 -1.819e-08 +3.214e-09 +3.001e-08
+Ps: wzgl. odchylka (bez 1,55) -0.001 -0.002 -0.002 -0.009; przy 1,55 model +3.17e-09 wobec +3.21e-09; J_b model 1.5426, bieg 1.5425 (roznica +0.0001)
+H1274m (GLOWNA: model = bieg do 15 % przy 1,40 / 1,45 / 1,50 / 1,60 i J_b do 0,01, H i Ps): TAK (v T, J_b T)
+H1274p (stosunek Ps / H): model 2.0091 2.0124 2.0206 2.0015; bieg 2.0138 2.0148 2.0299 2.0100 -> TAK (model 2,00 +- 0,04)
+RAPORT rozklad przesuniecia granicy (J_b przy zmienionym jednym skladniku):
+  bazowy                             H : J_b 1.5423; v(1,40) -2.458e-08, v(1,60) +1.486e-08
+  bazowy                             Ps: J_b 1.5426; v(1,40) -4.938e-08, v(1,60) +2.974e-08
+  TAUF 0 (bez opoznienia zapisu)     H : J_b 1.5046; v(1,40) -1.726e-08, v(1,60) +2.459e-08
+  TAUF 0 (bez opoznienia zapisu)     Ps: J_b 1.5047; v(1,40) -3.450e-08, v(1,60) +4.900e-08
+  tylko poprzednie obiegi (s >= T)   H : J_b nan; v(1,40) +1.361e-08, v(1,60) -1.915e-08
+  tylko poprzednie obiegi (s >= T)   Ps: J_b nan; v(1,40) +2.650e-08, v(1,60) -3.671e-08
+  tau stale (N0 = 1,5)               H : J_b 1.5616; v(1,40) -1.820e-08, v(1,60) +7.186e-09
+  tau stale (N0 = 1,5)               Ps: J_b 1.5618; v(1,40) -3.668e-08, v(1,60) +1.437e-08
+  bez obciecia 3W                    H : J_b 1.5423; v(1,40) -2.458e-08, v(1,60) +1.486e-08
+  bez obciecia 3W                    Ps: J_b 1.5426; v(1,40) -4.938e-08, v(1,60) +2.974e-08
+  GAM / 4 (dluzsza pamiec; 1000 pkt / obieg) H : J_b 1.5423; v(1,40) -1.532e-09, v(1,60) +9.235e-10
+  GAM / 4 (dluzsza pamiec; 1000 pkt / obieg) Ps: J_b 1.5425; v(1,40) -3.065e-09, v(1,60) +1.844e-09
+kanaly: model bez spinu (faza spinu ~1e-5 w 1273 nie zmienia v do 1e-11): wodor F = 0 = F = 1, p-Ps = o-Ps

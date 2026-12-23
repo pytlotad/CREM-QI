@@ -1,0 +1,27 @@
+PREREG 1276 2026-12-23 14:53:36 -- "jeden zegar dla orbity i spinu" jako zrodlo skali fazy: zamkniecie analityczne dla programu 878 (bez biegow)
+
+POLECENIE AUTORA: "Zatrzymaj na razie i zrob to: Skala z wymogu jednego zegaru dla orbity i spinu (offline, tani test falsyfikacyjny
+w programie 878)". Biegi 1275 wstrzymane (moje PID; L95 skonczone, G / K do wznowienia). Po moim zastrzezeniu (spin w 878 wchodzi tylko do
+fazy, wiec test jest tautologia z konstrukcji, jak 1189-1190) autor wybral "Zamknac analitycznie" -- audyt bez biegow.
+
+POMYSL (moja odpowiedz z 2026-12-23 o domknieciu 2pi): faza orbitalna kappa * int p.dx przy niezmienionym spinie; czy zatrzask albo
+roznice kanalow psuja sie tylko przy kappa != 1. Moja prognoza wtedy: nie wybierze, zatrzask przesunie sie do J = (n - spin)/kappa.
+
+ZAMKNIETE ETAPY: 1019 (regula, nie wspolczynnik), 1020-1022 (faza z mv^2), 1189-1190 (rownosc kanalow z konstrukcji), 691, 712, 870-871.
+Testu ze skala kappa nie bylo (grep 'skala fazy', KPHI w Model.md i *.cpp: brak).
+
+WIEDZA UPRZEDNIA: R1 widzialem w kodzie przed preregiem (MS1 / MS2 tylko w linii 131: d.dphi -= MS1 om1 + MS2 om2). R3 wynika z
+rachunku wymiarow: r ~ 1/kappa^2, u ~ kappa, E ~ kappa^4, B ~ kappa^5 / C, Om ~ kappa^5 / C^2, T ~ kappa^-3, wiec kat spinu na obieg zalezy
+tylko od kappa / C. R2 (porownanie z 880) nie liczone.
+
+SKRYPT chk1276.py (local878.cpp bez zmian, ana880.txt):
+  R1: kazde uzycie MS1 / MS2 i flagi spin w local878.cpp sklasyfikowane; TAK gdy spin wchodzi tylko do zegara (i do pol E, B uzytych
+      wylacznie w Thomasie-BMT), nie do sil.
+  R2: czlon spinu na obieg, (MS1 Om1 + MS2 Om2) T / 2pi, wzorem jak local878 (MODE 0, galaz spin) na orbicie kolowej J = n, C 137,
+      wobec kolumny 'spin' (J - J_phi) biegow U 880 (e 0; n 1, 2; H F0 / F1, Ps p-Ps / o-Ps): do 2 %, p-Ps |a| < 1e-12; 8/8.
+  R3: zatrzask kappa J - spin(J) = n (punkt staly), rozszczepienie kanalow / poziom brutto przy kappa 0,5 / 0,9 / 1,1 / 2,0 i C 137
+      rowne temu przy (kappa 1, C / kappa) do 1e-9 (H F0 / F1, Ps p-Ps / o-Ps; n 1, 2).
+
+ZNACZENIE: R1 + R3 TAK -> pomysl 1 zamkniety: w 878 kappa jest dokladnie zdegenerowane z alfa (zmiana skali hbar), spin s = hbar/2
+wchodzi tylko jako bezwymiarowe m_s = +-1/2 i niczego nie wybiera; skale ustala mierzona alfa z Rydbergiem. Regula 'faza = S/hbar'
+zostaje importem. R1 NIE -> spin dziala na sily i potrzebny jest test z biegami. R2 jest kontrola wzoru (NIE -> rachunek R3 niewiarygodny).

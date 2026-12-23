@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dlaczego pozytonium nie anihiluje przy każdym zbliżeniu (audyt 1281)
+
+Na orbicie, która wpada prosto w drugą cząstkę, elektron i pozyton stykają się raz na obieg, czyli około 3·10¹⁵ razy na
+sekundę. Gdyby każde takie zbliżenie kończyło się anihilacją, parapozytonium żyłoby 400 tysięcy razy krócej, a
+ortopozytonium 470 milionów razy krócej, niż pokazują pomiary. Policzyliśmy, jakie prawdopodobieństwo na jedno zbliżenie
+odpowiada naszej regule anihilacji: 2πα³ ≈ 2,4·10⁻⁶ dla parapozytonium i około 2,1·10⁻⁹ dla ortopozytonium, tak samo na każdym
+poziomie. Zgadza się to z pomiarem czasów życia, ale to tylko inny zapis tej samej reguły. Zespół prawie prostych
+klasycznych orbit daje zderzenia kilkadziesiąt razy za często i ze złą zależnością od poziomu, więc punkt styku nadal
+opisujemy regułą, a nie ruchem.
+
 #### Czy szum próżni może rozpocząć emisję (audyt 1279)
 
 Sprawdziliśmy jeszcze raz, tym razem w prototypie z pierścieniami pola, czy klasyczne losowe pole o widmie drgań zerowych

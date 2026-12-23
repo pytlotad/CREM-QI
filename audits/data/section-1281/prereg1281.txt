@@ -21,3 +21,22 @@ REGULY (p-Ps i o-Ps osobno; wodor F = 0 / F = 1 bez kanalu anihilacji -- nie dot
 ZNACZENIE.  R1 + R2 TAK, R3 NIE -> tor dochodzacy do styku moze niesc regule anihilacji tylko jako prawdopodobienstwo na przejscie
   2 pi alfa^3 (niezalezne od n) -- liczba z reguly, nie z kinematyki; klasyczny zespol prawie radialnych orbit tego nie daje.  Zasada IV bez zmian.
 LIMITS: orbita radialna nierelatywistyczna (bez precesji i spinu); LO + czynniki QED z #11; n = 2 tylko z reguly (pomiaru 2S nie uzywam).
+
+UZUPELNIENIE 1 (2026-12-23 21:09:03) -- wyniki (out/chk1281.txt)
+CZASY: prereg i skrypt w commicie cdc4fcdc, chk1281.py uruchomiony raz po pushu (< 1 s).
+ODSTEPSTWA: skrypt pisany w tym samym poleceniu co prereg, zaraz po nim (bez uruchamiania).  Wynik R1 policzony w glowie przed preregiem (ujawnione).
+WYNIKI:
+  R1 TAK: p_n = 2 pi alfa^3 (p-Ps), (8/9)(pi^2 - 9) alfa^4 (o-Ps), dokladnie i bez n (rho(0) ~ 1 / n^3, T_n ~ n^3).
+  R2 TAK: T_1 = 3,0397e-16 s; p-Ps p_zm 2,42896e-6 (tau 125,142 ps) wobec 2 pi alfa^3 x QED #11 = 2,44161e-6 x 0,994669 = 2,42859e-6, +1,5e-4;
+     o-Ps p_zm 2,14004e-9 (tau 142,037 ns) wobec 2,19195e-9 x 0,976262 = 2,13992e-9, +5,9e-5.
+  R3 NIE (przewidywane): zespol mikrokanoniczny, kolizja przy perycentrum < d = 2 alfa^2 = 1,065e-4 j.a.: P_1 = 1,0650e-4 = 43,62 x p(p-Ps)
+     (= 1 / (pi alfa)), P_2 = 2,663e-5 = 10,90 x (1 / (pi alfa 4)); o-Ps 48 587 x / 12 147 x; zla zaleznosc od n (1 / n^2 zamiast stalej).
+  R4 TAK: 0 nowych liczb.
+  RAPORT: "anihilacja przy kazdym przejsciu" 1 / T_1 = 3,29e15 s^-1 = 4,12e5 x pomiar (p-Ps), 4,67e8 x (o-Ps); predkosc wzgledna orbity radialnej
+     przy r = d (NR) 1,41419 c = sqrt(2) c; wodor F = 0 / F = 1 bez kanalu (nie dotyczy).
+WERDYKTY: R1 TAK, R2 TAK, R3 NIE, R4 TAK -- wszystkie zgodnie z przewidywaniem.
+(PO FAKCIE, nie werdykt) Prawdopodobienstwo na przejscie 2 pi alfa^3 (= pi d^2 c rho_n(0) T_n) nie ma interpretacji kinematycznej na
+  orbicie radialnej: nierelatywistycznie para wpada w kule d z predkoscia sqrt(2) c (poza stosowalnoscia), a klasyczny zespol trafia 1 / (pi alfa)
+  razy za czesto i z inna zaleznoscia od n.
+DECYZJA: tor dochodzacy do styku moze niesc anihilacje tylko jako regule "prawdopodobienstwo 2 pi alfa^3 (p-Ps) / (8/9)(pi^2 - 9) alfa^4 (o-Ps)
+  na przejscie, niezalezne od n" -- inny zapis sigma v rho(0), nie wyprowadzenie.  Zasada IV bez zmian; 1184 uzupelniony o orbite L = 0.  Zamkniete.

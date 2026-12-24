@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Jeden brakujący odrzut i ukryta kompensacja w wodorze (audyt 1296)
+
+Z wyrazów brakujących w wodorze mionowym tylko jeden mógł należeć do samego modelu, a nie do elektrodynamiki kwantowej:
+poprawka od odrzutu jądra rzędu 0,057 meV. Sprawdziliśmy, skąd się bierze. Spin lekkiej cząstki krążącej wokół ciężkiej czuje
+pole magnetyczne poruszającego się jądra i precesję Thomasa; razem dają one współczynnik, który różni się od tego, jaki wychodzi
+z wodoru liczonego masą zredukowaną, dokładnie o jeden wyraz 1/(2M²). To czysta kinematyka spinu, więc mieści się w modelu.
+Silnik liczy poziomy przez masę zredukowaną i tego wyrazu nie ma — w wodorze mionowym, a także w zwykłym wodorze, gdzie jest
+on rzędu 2 kHz. Niespodzianka: w zwykłym wodorze silnik i tak zgadza się z pełną teorią do 0,25 kHz, bo inna, nienazwana część
+poziomu 2P₁/₂ ma prawie tyle samo nadwyżki. Zanim dodamy brakujący wyraz, trzeba znaleźć tę drugą część — inaczej poprawilibyśmy
+jedno, psując zgodność z teorią. Kodu nie zmieniliśmy.
+
 #### Skąd biorą się różnice w wodorze mionowym (audyt 1295)
 
 W wodorze mionowym silnik mylił się o 1,05 meV w przesunięciu Lamba i o 4,5 odchylenia w rozszczepieniu nadsubtelnym 2S.

@@ -26,3 +26,26 @@ LIMITS.  Offline; wodor sprzezony z importem #25 (YPP przenosi czlon do E_L); sp
 UJAWNIENIE.  Przed preregiem policzylem R1 w pamieci (0,05747 meV -- zgodnie z #17), zauwazylem tozsamosc R2 (1/(2 m_r^2) =
   1/(2m^2) + 1/(mM) + 1/(2M^2)), dla H oszacowalem 2,16 kHz w 2P1/2; przeczytalem 1028 (degeneracja 2S1/2 = 2P1/2 przy g = 2,
   "relatywistyka z odrzutem = E_D + E_M - 1,574 kHz w obu poziomach") i streszczenie YPP (agent web-fetch; rown. 41-42 nieprzeczytane).
+
+UZUPELNIENIE 1 (2026-12-24 09:25:07)
+CZASY.  Prereg commit 128de4c0; ana1296.py pisany i uruchomiony po commicie (bez biegow).  Po pierwszym uruchomieniu zmieniony
+  tylko format wydruku ueV w RAPORCIE (liczby bez zmian).
+ODSTEPSTWA.  Wzor E_REC,2 YPP w RAPORCIE wziety ze streszczenia agenta web-fetch (rown. 42 nieprzeczytana dokladnie) --
+  zgodnosc jego czesci Lambowej (-2,165 kHz) z czlonem BG (-2,162 kHz) jest kontrola wewnetrzna, nie weryfikacja zrodla.
+WYNIKI (out/ana1296.txt).
+  R1  BG l mu- p 2P1/2 = 0,057471 meV = 13 896,3 MHz wobec #17 0,05747: +1e-6 -> TAK.
+  R2  1/(2m^2) + 1/(mM) = 1/(2 m_r^2) - 1/(2M^2) dokladnie; <-Z alpha L.s/(2 M^2 r^3)> = czlon BG l dla j = l +- 1/2 -> TAK.
+  R3  mu- p bez #27: 2P3/2 - 2P1/2 silnika 8,433274 meV wobec Dirac(m_r) + BG j + a_mu 8,433279 (-5e-6); Lamb -0,011759 wobec
+      -0,011758 (-5e-7); z czlonem l FS bylaby 8,347073 (-0,086206 meV) -> TAK.
+  R4  H przy g = 2 bez importu: 2P1/2 - 2S = 0 dokladnie (czlon l dalby +2,162 kHz) -> TAK.
+  RAPORT  czlon l w 2P1/2 / zmiana FS: H +2,162 / -3,242 kHz; Mu +168,3 / -252,4 kHz; mu- p +13 896 MHz = +0,05747 meV /
+      -0,0862 meV; e- tau+ +0,60 / -0,90 kHz.  H wobec YPP: E_REC,2 2S -1,624, 2P1/2 +0,541 kHz; silnik ma -1,574 kHz w obu ->
+      2S +0,050, 2P1/2 -2,115 kHz; przy zmierzonej roznicy 2P1/2 silnik - YPP -0,262 kHz reszta 2P1/2 silnika ma +1,853 kHz
+      ponad YPP w innych czesciach (kompensacja, zrodlo nieznane).  H Lamb z czlonem l: 1057,8322 MHz, wobec Bezginov +2,44 kHz
+      = +0,76 sigma (teraz +1,43), wobec YPP -1,88 kHz (teraz +0,25).
+WERDYKTY.  R1 TAK, R2 TAK, R3 TAK, R4 TAK.
+(PO FAKCIE, nie werdykt)  Zgodnosc Lamba H z YPP do 0,25 kHz jest kompensacja dwoch ok. 2 kHz: brak czlonu l (-2,1 kHz w 2P1/2)
+  i nieznana nadwyzka +1,85 kHz w innych czesciach 2P1/2.
+DECYZJA.  Czlon l lezy w klasycznej spin-orbicie dwoch cial (dziedzina modelu); silnik gubi go przez k = j + 1/2 z masa zredukowana
+  (import 21).  Warunek spojnosci wodoru NIE jest spelniony (kompensacja +1,85 kHz bez nazwy) -> zmiana kodu dopiero po
+  zlokalizowaniu tej nadwyzki (osobny prereg).  Kod bez zmian.

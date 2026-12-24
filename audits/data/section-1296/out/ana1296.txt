@@ -1,0 +1,13 @@
+R1: BG l-term mu- p 2P1/2 = 0.057471 meV = 13896.3 MHz vs #17 0.05747: +0.000001 -> TAK
+R2: 1/(2m^2)+1/(mM) - [1/(2m_r^2) - 1/(2M^2)] = 0; <-Za L.s/(2M^2 r^3)> - BG: j=l+1/2 0, j=l-1/2 0 -> TAK
+R3: mu- p engine (no #27): 2P3/2-2P1/2 8.433274 meV vs Dirac(m_r)+BG j+a_mu 8.433279 (-5.08e-06); Lamb -0.011759 vs -0.011758 (-4.87e-07); with l-term FS would be 8.347073 (-0.086206) -> TAK
+R4: H g = 2 no import: F_2P1/2 - F_2S = +0.000e+00 MHz (l-term would give +2.162 kHz) -> TAK
+RAPORT: l-term (MHz; meV; ueV) -- Lamb = shift of 2P1/2 relative to 2S, FS = 2P3/2 - 2P1/2 change
+  H (e- p)     2P1/2 +0.002162 MHz = +8.9395e-06 ueV; FS -0.003242 MHz = -1.3409e-05 ueV
+  Mu (e- mu+)  2P1/2 +0.168283 MHz = +6.9596e-04 ueV; FS -0.252425 MHz = -1.0439e-03 ueV
+  mu- p        2P1/2 +13896.336235 MHz = +5.7471e+01 ueV; FS -20844.504352 MHz = -8.6206e+01 ueV
+  e- tau+      2P1/2 +0.000603 MHz = +2.4944e-06 ueV; FS -0.000905 MHz = -3.7416e-06 ueV
+  H vs YPP: E_REC,2 2S -1.624, 2P1/2 +0.541 kHz, Lamb part -2.165 kHz (BG l-term on Lamb -2.162)
+  engine recoil beyond E_D+E_M (1028): -1.574 kHz in 2S and 2P1/2 -> vs E_REC,2: 2S +0.050, 2P1/2 -2.115 kHz
+  engine 2P1/2 - YPP after 1029/1030: -0.262 kHz -> other parts of engine 2P1/2 vs YPP +1.853 kHz (compensation)
+  H Lamb with l-term: 1057.8322 MHz vs Bezginov 1057.8298(32): +2.44 kHz = +0.76 sigma (now +1.43); vs YPP -1.88 kHz

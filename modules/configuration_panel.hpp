@@ -392,7 +392,8 @@ namespace configuration {
 // -------------------------------------------------------------------
 
 // "first,second", the same spelling --pair takes.  Selectable species are
-// electron, positron, muon, antimuon, proton and antiproton, and the pair
+// electron, positron, muon, antimuon, proton, antiproton, tau and antitau
+// (tau since audit 1294: g = 2, weak decay outside the model), and the pair
 // must ATTRACT and carry opposite unit charges -- applyPair rejects anything
 // else, because a repelling pair has no bound states and every experiment
 // here is built around capture and inspiral.

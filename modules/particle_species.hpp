@@ -64,6 +64,15 @@ inline constexpr ParticleSpecies proton{
     "proton",     1.67262192595e-27, +elementaryCharge, 5.5856946893};
 inline constexpr ParticleSpecies antiproton{
     "antiproton", 1.67262192595e-27, -elementaryCharge, 5.5856946893};
+// Audit 1294: the tau lepton.  Mass 1776.93(9) MeV (PDG 2024) converted with
+// 1 MeV/c^2 = 1.782661921e-30 kg.  g = 2 exactly: the measured anomaly is only
+// an interval, -0.039 < a_tau < 0.032 (95 % CL, CMS gamma gamma -> tau tau in
+// PbPb), so g = 2 lies inside the measurement and no Standard Model a_tau is
+// imported.  The weak decay (290.3 fs, width 548 GHz) is outside the model.
+inline constexpr ParticleSpecies tau{
+    "tau",        3.16766544728e-27, -elementaryCharge, 2.0};
+inline constexpr ParticleSpecies antitau{
+    "antitau",    3.16766544728e-27, +elementaryCharge, 2.0};
 
 // The two particles a run actually integrates, plus the scales their pairing
 // implies.  Everything the dynamics needs about "which particles are these"
@@ -346,8 +355,8 @@ constexpr double pointParticleBoundaryOf(const ParticlePair& pair) {
 
 // Everything --pair is allowed to name.  Kept next to the species themselves
 // so a new species cannot be added without becoming selectable.
-inline constexpr std::array<const ParticleSpecies*,6> selectableSpecies{
-    &electron,&positron,&muon,&antimuon,&proton,&antiproton};
+inline constexpr std::array<const ParticleSpecies*,8> selectableSpecies{
+    &electron,&positron,&muon,&antimuon,&proton,&antiproton,&tau,&antitau};
 
 inline const ParticleSpecies* speciesByName(std::string_view name) {
     for(const ParticleSpecies* species:selectableSpecies)

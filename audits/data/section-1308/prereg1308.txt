@@ -1,0 +1,31 @@
+PREREG 1308 2026-12-24 21:51:09 -- ANIHILACJA W LOCIE e+ e- JAKO ZDARZENIE W DYNAMICE EKSPERYMENTU 5 (PRZELACZNIK CREM_INFLIGHT_EVENT, DOMYSLNIE
+WYLACZONY; KLASA InflightAnnihilation; FOTONY 2 gamma / 3 gamma; p-Ps / o-Ps OSOBNO).
+POLECENIE.  "Zrobmy anihilacje w locie jako zdarzenie w dynamice" (kandydat 2 po 1307).
+KOD (crem_interactions.cpp).  Nowa klasa InteractionOutcome::InflightAnnihilation (tylko za przelacznikiem; szesc paneli jej nie
+  wymienia, cenzurowanie traktuje ja jak kategorie -1).  Za CREM_INFLIGHT_EVENT na poczatku zdarzenia: ekspozycja X pasma s jak 1306,
+  kanal Borna z tego samego strumienia co 1307, P = C Q_p X (singlet) albo C Q_p X eps Q_o/Q_p (tryplet), x CREM_INFLIGHT_SCALE
+  (wzmacniacz sondy, domyslnie 1, obciety do 1), decyzja z drugiego wlasnego strumienia.  Anihilacja w peryapsis (pierwszy krok z
+  dodatnia predkoscia radialna, przed rozpoznaniem przelotu): fotony w ukladzie srodka pedu, W = (m1 + m2) c^2 + K; 2 gamma po W/2,
+  3 gamma udzialy Ore-Powella x_i W/2 (drawOrePowellEnergyFractions, trzeci wlasny strumien); wiersz INFLIGHTEVENT1308; zdarzenie
+  konczy sie klasa InflightAnnihilation.  Zadne inne losowanie sie nie przesuwa.
+PRZYPADEK REGULY 707.  Dynamika zmieniona tylko za przelacznikiem; sciezka domyslna (bez zmiennych srodowiskowych) liczy to samo, wiec
+  kontrola plikowa bajtowa zamiast reg.sh i walidacji (walidacja nie ustawia przelacznika).  Jesli autor chce reg.sh -- osobno.
+BIEGI (runs/all.sh).  F: stary 221e5b82 i nowy bez przelacznikow, faza 5, 50 zdarzen, seed 551.  e+e- K_CM 0,5 eV, sigma_b 300 pm,
+  CREM_NO_FORCED_CAPTURE=1, CREM_CAPTURE_DUMP=1, 200 zdarzen, seed 1306 (zdarzenia 1306/1307): N0 bez przelacznika, S1 skala 1,
+  S5 skala 1e5, S8 skala 1e8.  Oczekiwane liczby z INFLIGHT1307 (E = sum min(1, S P_drawn)): S1 7,3e-5; S5 6,44 (singlet 6,42,
+  tryplet 0,02); S8 42,98 (singlet 23 -- wszystkie z P = 1, tryplet 19,98).
+REGULY (ana1308.py).
+ R1  F stary = nowy bajtowo.  Przewidywanie: TAK.
+ R2  S1: zero anihilacji i wiersze CAPDUMP = N0 (multizbior).  Przewidywanie: TAK.
+ R3  (glowna) S5: liczba anihilacji w E +- 3 sqrt(E); kazde zdarzenie w pasmie s, kanal = 1307, P = min(1, S P_drawn) do 1e-10.
+     Przewidywanie: TAK.
+ R4  S8 jak R3; energie fotonow: 2 gamma E1 = E2 = W/2, E3 = 0; 3 gamma suma = W, kazda <= W/2 -- do 1e-12 (S5 i S8).
+     Przewidywanie: TAK.
+ R5  Zdarzenia bez anihilacji w S5 i S8: CAPDUMP = N0.  Przewidywanie: TAK.
+ Raport: liczby p-Ps (singlet, 2 gamma) / o-Ps (tryplet, 3 gamma), r przy anihilacji, energie fotonow.
+DECYZJA  R1-R5 TAK -> anihilacja w locie jest zdarzeniem silnika za przelacznikiem (domyslnie wylaczona; prognoza, pomiaru brak);
+  domyslnie nic sie nie zmienia.  Kod zostaje.
+LIMITS.  Tylko e+e-; tylko pasmo s; anihilacja w peryapsis (chwila kontaktu), bez rozkladu w czasie; kierunki fotonow nie liczone
+  (tylko energie); skala != 1 to wzmacniacz sondy, nie fizyka; brak pomiaru (1304).
+UJAWNIENIE.  Kod napisany, sprawdzona skladnia (-fsyntax-only -Wall -Wextra), nie budowany do biegu; liczby oczekiwane policzone z
+  danych 1307 przed preregiem; skrypty nie uruchomione.

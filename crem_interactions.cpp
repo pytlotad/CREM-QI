@@ -2295,7 +2295,10 @@ BeamEvent simulateBeamEvent(
 
 enum class InteractionOutcome {
     Collision, Scattering, ParaPositronium, OrthoPositronium,
-    Unresolved, NumericalFailure
+    Unresolved, NumericalFailure,
+    // Audit 1308: annihilation in flight, only behind CREM_INFLIGHT_EVENT
+    // (never produced otherwise; the six panels' slots do not list it).
+    InflightAnnihilation
 };
 
 const char* interactionOutcomeName(InteractionOutcome outcome) {
@@ -2306,6 +2309,7 @@ const char* interactionOutcomeName(InteractionOutcome outcome) {
         case InteractionOutcome::OrthoPositronium: return "Ortho-Positronium";
         case InteractionOutcome::Unresolved:       return "Unresolved";
         case InteractionOutcome::NumericalFailure: return "NumericalFailure";
+        case InteractionOutcome::InflightAnnihilation: return "InflightAnnihilation";
     }
     return "Unknown";
 }
@@ -2938,6 +2942,47 @@ InteractionEvent simulateInteractionEvent(
                          singlet ? p2 : p3);
         }
     }
+    // CREM_INFLIGHT_EVENT (audit 1308, dynamics behind a switch; unset, no
+    // line here runs and the run is bit-identical): annihilation in flight as
+    // an event.  The same pieces as the 1306/1307 prints -- s-band exposure X
+    // on the event's Kepler hyperbola, Born channel from the same stream as
+    // 1307 -- give the channel probability P = C Q_p X (singlet, 2 gamma) or
+    // C Q_p X eps Q_o/Q_p (triplet, 3 gamma); one uniform from a second own
+    // stream decides, and the pair annihilates at the periapsis (first step
+    // with outgoing radial velocity).  CREM_INFLIGHT_SCALE multiplies P (a
+    // probe amplifier to make the rare event visible, capped at 1; default 1).
+    static const bool inflightEventOn =
+        std::getenv("CREM_INFLIGHT_EVENT") != nullptr;
+    bool inflightAnnihilate = false, inflightSinglet = false;
+    double inflightProbability = 0.0;
+    if (inflightEventOn && startState.firstDipole.norm() > 0.0
+        && startState.secondDipole.norm() > 0.0) {
+        const double angular = reducedMass*cross(
+            startState.firstPosition - startState.secondPosition,
+            startState.firstVelocity - startState.secondVelocity).norm();
+        double exposure = 0.0;
+        if (angular > 0.0 && angular < hbar) {
+            const double eccentricity = std::sqrt(1.0 + 2.0*kineticEnergy
+                *angular*angular/(reducedMass*pairCoulombStrength*pairCoulombStrength));
+            exposure = reducedMass*(pairCoulombStrength*reducedMass
+                    *(pi + 2.0*std::asin(1.0/eccentricity))/angular
+                + 2.0*std::sqrt(2.0*reducedMass*kineticEnergy))/(2.0*pi*hbar*hbar);
+        }
+        const Vec3 s1 = startState.firstDipole
+            *((firstCharge < 0.0 ? -1.0 : 1.0)/startState.firstDipole.norm());
+        const Vec3 s2 = startState.secondDipole
+            *((secondCharge < 0.0 ? -1.0 : 1.0)/startState.secondDipole.norm());
+        std::uint64_t bornStream = splitMix64(seed ^ 0x13070b0124c4ULL);
+        inflightSinglet = drawUniformUnit(bornStream) < 0.25*(1.0 - dot(s1, s2));
+        static const double scale = std::getenv("CREM_INFLIGHT_SCALE")
+            ? std::atof(std::getenv("CREM_INFLIGHT_SCALE")) : 1.0;
+        inflightProbability = std::min(1.0, scale
+            *geometricAnnihilationRateCoefficient()*paraRateQedFactor()*exposure
+            *(inflightSinglet ? 1.0 : threePhotonRateRatio()));
+        std::uint64_t decisionStream = splitMix64(seed ^ 0x1308a11e0f11ULL);
+        inflightAnnihilate = exposure > 0.0
+            && drawUniformUnit(decisionStream) < inflightProbability;
+    }
     const auto wallClockStart = std::chrono::steady_clock::now();
     long stepCounter = 0;
     // Photon process of the stochastic mode (audit 549): own stream, and a
@@ -3343,6 +3388,30 @@ InteractionEvent simulateInteractionEvent(
             return finish(InteractionOutcome::Collision, cutoffState);
         }
 
+        if (inflightAnnihilate && !bound && !passedClosestApproach
+            && dot(relative, state.firstVelocity - state.secondVelocity) > 0.0) {
+            // Audit 1308: annihilation at the periapsis.  Photons in the
+            // centre-of-momentum frame share W = (m1 + m2) c^2 + K: 2 gamma
+            // back to back with W/2 each, 3 gamma with Ore-Powell fractions
+            // x_i (sum 2) of W/2 from a third own stream.
+            const double total = (firstMass + secondMass)*speedOfLight*speedOfLight
+                + kineticEnergy;
+            double fractions[3] = {1.0, 1.0, 0.0};
+            if (!inflightSinglet) {
+                std::uint64_t photonStream = splitMix64(seed ^ 0x1308f07011ULL);
+                drawOrePowellEnergyFractions(photonStream, fractions);
+            }
+            std::fprintf(stderr, "INFLIGHTEVENT1308 b=%.12e P=%.12e ch=%s "
+                         "r=%.12e t=%.12e W_keV=%.12f E1_keV=%.12f E2_keV=%.12f "
+                         "E3_keV=%.12f\n",
+                         impactParameter, inflightProbability,
+                         inflightSinglet ? "singlet" : "triplet",
+                         currentRadius, state.time, total/eCharge*1.0e-3,
+                         fractions[0]*0.5*total/eCharge*1.0e-3,
+                         fractions[1]*0.5*total/eCharge*1.0e-3,
+                         fractions[2]*0.5*total/eCharge*1.0e-3);
+            return finish(InteractionOutcome::InflightAnnihilation, state);
+        }
         if (dot(relative, state.firstVelocity - state.secondVelocity) > 0.0) {
             passedClosestApproach = true;
         }

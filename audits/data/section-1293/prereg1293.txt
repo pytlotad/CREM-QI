@@ -24,3 +24,18 @@ PRZEWIDYWANIE: R1, R2, R3 TAK; kryterium: brak (80 %); poza kryterium: mu- p Lam
   importu dla autora.
 DECYZJA (z gory): wg kryterium; przeglad do out/przeglad1293.md; sekcja 10 Model.md odswiezona (wpis "Przeglad 1293").
 KANALY: pozycje z kanalem (H F = 0 / F = 1, p-Ps / o-Ps, 1S0 / 3S1) tam, gdzie dotyczy.
+
+UZUPELNIENIE 1 (2026-12-24 07:10:46)
+CZASY: przeglad i poprawki Artykul.md po commicie preregu (1cf43035); chk1293.py -> out/chk1293.txt.
+ODSTEPSTWA: (1) pierwsze uruchomienie chk1293: R1 NIE -- tabela F cytowala sam przeglad (1293) jako audyt zrodlowy wiersza
+  streszczenia; zamienione na 1181, 1289 (zrodla liczby importow), ponowne uruchomienie R1 TAK.  (2) R3 sprawdza linie zawierajace
+  wzorce (streszczenie, "Razem", wnioski, "- HFS 1s Ps:", punkt 10 granic); zdanie narracji 5.x z [1177] ("siedem osobnych
+  importow w dzialaniu" po 618) zostawione jako historyczne.
+WYNIKI: (A) silnik: zmiany kodu od 1271 -- 1289, 1290 (#27), 1291 (logarytmy m alpha^7); importow osobnych 8; odlozony m alpha^7 Ps
+  zamkniety (czesc bez logarytmu poza silnikiem).  (B) prototyp: zamkniete od 1271 -- basen n (1273-1275), watek fazy (1276-1282),
+  ZPF (1279), orbita radialna (1281), echo (1285); 2P1/2 H bez wplywu poprawki J (1272); bez zmian -- rozrzut 1171, spin ruchomego
+  zrodla, HFS 2P1/2 znak, tau 2p, U0.  (C) pary: mu+ mu- prognoza; mu- p Lamb -1,05 meV i HFS 2S +4,5 sigma (import nie
+  zadeklarowany); p pbar poza modelem.  (E) kryterium: brak.  (F) Artykul.md: 8 poprawek (streszczenie, 4.3 x2, 5.4 x2, 6 x2, wnioski).
+WERDYKTY: R1 TAK (34 audyty), R2 TAK (kryterium: brak), R3 TAK.  Przewidywanie trafione.
+DECYZJA (wg preregu): w zakresie modelu brak pozycji; nastepny krok -- decyzja autora: import wyzszych rzedow QED mu- p (Lamb, HFS 2S
+  ze struktura protonu) albo koniec fazy; sekcja 10 Model.md odswiezona.

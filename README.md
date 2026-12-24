@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Przegląd po dwudziestu audytach: co jeszcze jest otwarte (audyt 1293)
+
+Przejrzeliśmy wszystko, co zrobiliśmy od poprzedniego przeglądu (audyty 1272–1292), z tym samym pytaniem co zawsze: czy jest w
+zakresie modelu jakaś niezamknięta sprawa, która dotyka wyniku odbiegającego od pomiaru o więcej niż jedno odchylenie? Odpowiedź
+brzmi: nie. Silnik ma teraz osiem importów z zewnątrz (doszła polaryzacja próżni w wodorze mionowym), a ostatni odłożony import,
+logarytmy rzędu α⁷ w pozytonium, jest już w środku. W prototypie zamknęliśmy wątki basenu poziomów, fazy, szumu punktu zerowego,
+orbity radialnej i echa fali Comptona. Poza tym kryterium zostają dwie reszty wodoru mionowego (przesunięcie Lamba o 1 meV za małe i
+rozszczepienie nadsubtelne 2S o 4,5 odchylenia za duże), które wymagałyby kolejnych liczb z teorii i ze struktury protonu, oraz
+protonium, które leży całkiem poza modelem. Przy okazji poprawiliśmy w artykule osiem zdań, które opisywały stan sprzed tych
+audytów: liczbę importów, rząd QED w pozytonium, granice dziedziny i wnioski.
+
 #### Protonium: gdzie kończy się model (audyt 1292)
 
 Protonium to atom z protonu i antyprotonu. Silnik liczy go tak samo jak pozytonium, tylko z masą protonu: wiązanie wychodzi

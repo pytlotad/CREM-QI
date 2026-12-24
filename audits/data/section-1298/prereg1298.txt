@@ -46,3 +46,11 @@ WYNIKI.  R1: przyrosty (MHz) H +0,000285 / -0,000143; Mu +0,149268 / -0,074634; 
 WERDYKTY.  R1 TAK, R2 TAK, R3 TAK, R5 TAK; R4 czeka na walidacje autora.
 (PO FAKCIE, nie werdykt)  Zgodnosc H z YPP nie opiera sie juz na kompensacji: oba brakujace wyrazy sa w silniku jawnie.
 DECYZJA.  Zmiana domyslna zostaje (R1-R3 TAK); ostatecznie po R4.
+UZUPELNIENIE 2 (2026-12-24 17:32:17)
+CZASY.  Walidacja autora runs/val.sh na drzewie po 0a6f31b6 (kod 3fa72ccc): plik r1298/validation.txt 2026-12-24 17:28:13,
+  kopia out/validation1298.txt.
+ODSTEPSTWA.  Brak.
+WYNIKI.  R4: PASS 72/72 (tozsamosci 30/30, regresje liczbowe 25/25, zbieznosc 10/10, bilanse 2/2, granice dziedziny 5/5),
+  EXIT 0; wiersz [W] H 2P3/2 - 2P1/2: silnik 10969,0443287 MHz, tabela 10969,044, odchylka 0,000329 (granica 0,0005).
+WERDYKTY.  R4 TAK.  R1-R5 TAK.
+DECYZJA.  Zmiana domyslna ostatecznie (czlon l BG i E_REC,hfs w poziomach P, przelaczniki CREM_NO_BG_L, CREM_NO_REC_HFS).

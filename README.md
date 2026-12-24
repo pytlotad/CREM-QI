@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Kompensacja w wodorze ma nazwę (audyt 1297)
+
+W poprzednim kroku zgodność wodoru z pełną teorią okazała się kompensacją: brakowało jednego wyrazu, a coś innego prawie
+go znosiło. Przeczytaliśmy dokładnie opis teorii (Yerokhin, Pachucki, Patkoš 2019) i znaleźliśmy to „coś”. To nie nadwyżka w
+silniku, tylko drugi brakujący wyraz: oddziaływanie nadsubtelne lekko miesza poziomy 2P₁/₂ i 2P₃/₂ i obniża środek 2P₁/₂ o
+1,88 kHz (w całości stan F = 1). Silnik nie ma ani tego mieszania, ani członu odrzutu z poprzedniego kroku, a oba mają prawie
+tę samą wielkość i przeciwne znaki. Z obydwoma przesunięcie Lamba w wodorze zgadza się z teorią co do 0,01 kHz, a od pomiaru
+odstaje o 1,35 odchylenia — to już tylko różnica promienia protonu. Droga do poprawki kodu jest teraz otwarta.
+
 #### Jeden brakujący odrzut i ukryta kompensacja w wodorze (audyt 1296)
 
 Z wyrazów brakujących w wodorze mionowym tylko jeden mógł należeć do samego modelu, a nie do elektrodynamiki kwantowej:

@@ -23,3 +23,20 @@ DECYZJA  R1-R3 TAK -> kompensacja nazwana: silnik nie ma dwoch wyrazow (m/M)^2-p
 LIMITS.  Offline; E_REC,hfs zalezy od spinu i momentu jadra (proton I = 1/2); kanaly F 2P1/2 tylko w raporcie.
 UJAWNIENIE.  Przed preregiem przeczytalem rown. (41), (42) i tab. VII YPP i policzylem w pamieci: E_REC,hfs(H 2P1/2) ~ -1,877 kHz,
   E_REC,2 +0,541 kHz (suma -1,336 -- R1), reszta R2 ~ -0,02 kHz.  Wynik jest wiec znany z gory; wartosc = jawne zapisanie rozkladu.
+
+UZUPELNIENIE 1 (2026-12-24 14:49:26)
+CZASY.  Prereg commit afef4431; ana1297.py pisany i uruchomiony raz po commicie; bez biegow.
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1297.txt).
+  R1  H 2P1/2: E_REC,2 +0,5413 kHz + E_REC,hfs -1,8764 kHz = -1,3351 kHz wobec REC(ho) YPP -1,335(4): -0,0001 kHz -> TAK.
+  R2  -0,262 = [-1,574 - 0,541 = -2,115] + [+1,876] + reszta -0,023 kHz -> TAK.  "Nadwyzka +1,85 kHz" z 1296 = brak E_REC,hfs.
+  R3  brak w zrodle silnika wyrazow niediagonalnej hfs -> TAK.
+  RAPORT  Lamb H: teraz 1057,83440 MHz (YPP +0,28 kHz; Bezginov +4,60 kHz = +1,44 sigma); z czlonem l 1057,83224 (YPP -1,88;
+      +0,76 sigma); z czlonem l i E_REC,hfs 1057,83411 MHz = 283,4021 mm = 4,374850 ueV (YPP -0,01 kHz; Bezginov +4,31 kHz =
+      +1,35 sigma).  Kanaly 2P1/2: E_REC,hfs tylko F = 1 (-2,502 kHz), F = 0 0.  Skala E_REC,hfs (srodek 2P1/2): Mu -19,0 kHz,
+      mu- p -0,0686 meV (w kompilacji czesc struktury 2P, poza tab. I).
+WERDYKTY.  R1 TAK, R2 TAK, R3 TAK.
+(PO FAKCIE, nie werdykt)  Reszta wodoru wobec Bezginova (+1,35 sigma) po obu wyrazach to roznica promienia protonu (1028: YPP przy
+  0,84087 fm, zgoda przy 0,8278 fm).  Czy srodek Bezginova zawiera E_REC,hfs -- nie ustalone (YPP przesuwa tak Lundeena-Pipkina).
+DECYZJA.  Kompensacja nazwana: silnik nie ma czlonu l Barkera-Glovera (+2,162 kHz) ani E_REC,hfs (-1,876 kHz) w 2P1/2 H; warunek
+  (Lamb H wobec YPP <= 0,5 kHz) spelniony przy obu (-0,01 kHz).  Kandydat: zmiana kodu z oboma wyrazami (osobny prereg).  Kod bez zmian.

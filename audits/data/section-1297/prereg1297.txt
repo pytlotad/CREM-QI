@@ -1,0 +1,25 @@
+PREREG 1297 2026-12-24 14:48:40 -- LOKALIZACJA NADWYZKI +1,85 kHz W 2P1/2 WODORU SILNIKA WOBEC YPP (OFFLINE, KOD BEZ ZMIAN).
+POLECENIE.  "Zrobmy 1" po 1296 (kandydat 1: zlokalizowac kompensacje, ktora maskuje brak czlonu l Barkera-Glovera w wodorze).
+ZRODLO.  Yerokhin, Pachucki, Patkos, Ann. Phys. (Berlin) 531, 1800324 (2019), arXiv:1809.00462 -- PDF pobrany, tekst przez pdftotext
+  (teoria, nie odniesienie): rown. (41) E_REC,2 = (m/M)^2 (Z alpha)^4/n^3 [3/(4n) - 1/(2l+1) + delta_l0 delta_I,1/2 / 2] - ... delta_l0;
+  rown. (42) E_REC,hfs(nP) = (m/m_p)^2 alpha^2 (Z alpha)^2/n^3 (mu/mu_N)^2 2I(I+1)/81 (-1)^(j+1/2) delta_l1 (niediagonalna hfs;
+  "shifts the 2P1/2 centroid energy by -1.88 kHz for hydrogen"); tab. VII: "REC(ho)" = E_REC,2 + E_REC,hfs + E_RREC,
+  H 2P1/2 REC(ho) = -0,001335(4) MHz, REC = -0,016656 MHz.
+REGULY.
+ R1  E_REC,2(2P1/2) + E_REC,hfs(2P1/2) (stale silnika, mu_p/mu_N = g_p/2 silnika, I = 1/2; E_RREC = 0 dla l > 0) = REC(ho) 2P1/2
+     tab. VII (-1,335 kHz) z dokladnoscia 0,01 kHz.  Przewidywanie: TAK.
+ R2  Rozklad roznicy 2P1/2 silnik - YPP (-0,262 kHz, 1030): -0,262 = [odrzut silnika ponad E_D + E_M (-1,574 kHz, 1028)
+     - E_REC,2(2P1/2)] + [0 - E_REC,hfs(2P1/2)] + reszta; |reszta| <= 0,1 kHz -- tzn. "nadwyzka +1,85 kHz" z 1296 to brak
+     E_REC,hfs w silniku, nie nadmiar w innych czesciach.  Przewidywanie: TAK.
+ R3  Silnik nie ma niediagonalnej poprawki hfs w energii poziomu (brak w modules/crem_collapse.hpp wyrazow "off-diagonal" / mieszania
+     2P1/2 - 2P3/2 przez hfs; sprawdzenie grep + odczyt hydrogenLambShift).  Przewidywanie: TAK.
+RAPORT (bez reguly).  Lamb H silnika z oboma brakujacymi wyrazami (czlon l +2,162 kHz i E_REC,hfs -1,877 kHz w srodku 2P1/2) wobec
+  YPP i Bezginov 1057,8298(32) MHz; skladowe F 2P1/2 (E_REC,hfs dotyczy F = 1: srodek x 4/3, F = 0: 0); skala E_REC,hfs dla Mu, mu- p
+  (w mu- p mieszanie 2P jest czescia struktury 2P kompilacji, poza tab. I).  Uwaga: YPP przesuwa wynik Lundeena-Pipkina o 1,88 kHz
+  z tego powodu; czy srodek Bezginova go zawiera -- do ustalenia.
+DECYZJA  R1-R3 TAK -> kompensacja nazwana: silnik nie ma dwoch wyrazow (m/M)^2-podobnych w 2P1/2 (czlon l BG i E_REC,hfs); kandydat:
+  zmiana kodu (oba wyrazy, osobny prereg, przelacznik), warunek: Lamb H wobec YPP nie gorszy niz 0,5 kHz.  R2 NIE -> nadwyzka
+  gdzie indziej: raport.
+LIMITS.  Offline; E_REC,hfs zalezy od spinu i momentu jadra (proton I = 1/2); kanaly F 2P1/2 tylko w raporcie.
+UJAWNIENIE.  Przed preregiem przeczytalem rown. (41), (42) i tab. VII YPP i policzylem w pamieci: E_REC,hfs(H 2P1/2) ~ -1,877 kHz,
+  E_REC,2 +0,541 kHz (suma -1,336 -- R1), reszta R2 ~ -0,02 kHz.  Wynik jest wiec znany z gory; wartosc = jawne zapisanie rozkladu.

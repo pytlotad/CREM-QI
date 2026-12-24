@@ -6512,10 +6512,10 @@ inline int runMaxwellSelfTest(
         const double triplet1S=tripletS(1)
             -levelFineStructureEnergy(bohr,0.5*hbar);
         agreementTableValues.push_back({"HFS 1s Ps [GHz]",
-            (triplet1S-singlet1S)*GHz,203.393,0.0005});   // 1014 (was 203.381)
+            (triplet1S-singlet1S)*GHz,203.3917,0.0005});   // 1291 (1014: 203.393, was 203.381)
         agreementTableValues.push_back({"1S-2S residual [MHz]",
             (0.75*pairBindingEnergy(activePair)+tripletS(2)-tripletS(1))*MHz
-                -1233607216.4,4.56,0.05});   // 1014 (was 11.68)
+                -1233607216.4,5.80,0.05});   // 1291 (1014: 4.56, was 11.68)
         // n = 2: 2^3P_J from the projection cosine of the J triangle
         const double a2=4.0*bohr, lP=1.5, sP=1.0;
         const double eP=std::sqrt(1.0-std::pow(lP/2.0,2));
@@ -6531,7 +6531,7 @@ inline int runMaxwellSelfTest(
         }
         const double triplet2S=tripletS(2)*GHz;
         const double nuMeasured[3]={18.49965,13.01242,8.62438};
-        const double nuTable[3]={-0.00124,0.00015,0.00249};   // audit 1014 (720: -0.0035, -0.0015, 0.0009); audit 720 (before: -0.270, -0.268, -0.265)
+        const double nuTable[3]={-0.00140,-0.00001,0.00233};   // audit 1291 (1014: -0.00124, 0.00015, 0.00249); audit 1014 (720: -0.0035, -0.0015, 0.0009); audit 720 (before: -0.270, -0.268, -0.265)
         const char* nuRow[3]={"nu_0 residual [GHz]","nu_1 residual [GHz]",
                               "nu_2 residual [GHz]"};
         for(int J=0;J<3;++J)
@@ -6545,7 +6545,7 @@ inline int runMaxwellSelfTest(
         const double singletP=fineP+spinCouplingEnergy(a2,eP,zAxis,xAxis,
             zAxis*(sign1*moment1),zAxis*(-sign2*moment2),lP*hbar);
         agreementTableValues.push_back({"2^3S_1 - 2^1P_1 [GHz]",
-            triplet2S-singletP*GHz,11.1855,0.0005});   // 1014 (was 11.184, F of 2^1P1 only)
+            triplet2S-singletP*GHz,11.1854,0.0005});   // 1291 (1014: 11.1855; was 11.184, F of 2^1P1 only)
         gSingletChannelEligible=savedChannel;
         // 2p -> 1s lines: o-Ps from the 2p starts above (J = 0, 1, 2 by
         // seed), p-Ps from its own 2p cascade

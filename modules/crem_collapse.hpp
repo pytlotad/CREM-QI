@@ -871,7 +871,14 @@ inline std::optional<double> pStateHyperfineEnergy(double semiMajorAxis,
 // radiative recoil).  Placement as 575 / 720: the centre of gravity of (n, l) in F (positroniumLambShift), the spin-dependent rest
 // in U (spinCouplingEnergy).  P triplets: the engine's spin-orbit (2g - 1) and tensor (g/2)^2 with the measured g already hold the
 // part of a_e beyond one loop and the square of one loop (order m alpha^6, inside (C1)); spinCouplingEnergy subtracts it.  Omitted:
-// l >= 2 (no formula in the source), m alpha^7 ln^2 alpha (eq. 95).
+// l >= 2 (no formula in the source).
+// m alpha^7 LOGARITHMS OF S STATES (audit 1291, part of import 24; default, CREM_NO_PS_LAMB7=1 restores 1014 - 1290; off also with
+// CREM_NO_PS_LAMB6 / CREM_NO_PS_LAMB / CREM_LO_QED).  Added to the S coefficient below (units m c^2 alpha^6, so times alpha):
+//   ln^2: -(499/15 + 7 s.s') ln^2(alpha) / (32 pi n^3), s.s' = 1 triplet, -3 singlet (Melnikov, Yelkhovsky, PLB 458, 143 (1999),
+//         hep-ph/9902276 v2 eq. (37); Adkins, Cassidy, Perez-Rios, Phys. Rep. 975, 1 (2022) eq. (17));
+//   ln:   n = 1 HFS only, (217/90 - (17/3) ln 2) ln(1/alpha) / pi (Kniehl, Penin, PRL 85, 5094 (2000), eq. (8); Phys. Rep. 975
+//         eq. (18)), split as the S block: triplet +1/4, singlet -3/4 (ln of the S centroid and of HFS n >= 2 not imported).
+// Non-logarithmic m alpha^7: incomplete in the literature, not imported.  Offline check: audits/data/section-1291/ana1291.py.
 inline bool positroniumAlpha6Active() {
     static const bool off=std::getenv("CREM_NO_PS_LAMB6")!=nullptr||std::getenv("CREM_NO_PS_LAMB")!=nullptr;
     return !off&&qedHigherOrder()&&particleAntiparticlePair()
@@ -887,7 +894,14 @@ inline double positroniumAlpha6Coefficient(int n,int l,int S,int J) {
             -7.0/x+17.0/(12.0*x2)-69.0/(16.0*x3))/(32.0*x3);
         const double hfs=(-5.0/24.0*h+1367.0/(648.0*p2)-4297.0/3456.0+(221.0/144.0+0.5/p2)*l2
             -53.0/(32.0*p2)*z3+5.0/(8.0*x)-85.0/(96.0*x2))/x3;
-        return aver+(S==0?-0.75:0.25)*hfs;
+        static const bool off7=std::getenv("CREM_NO_PS_LAMB7")!=nullptr;
+        double a7=0.0;                                       // audit 1291
+        if(!off7) {
+            const double L=std::log(1.0/a);
+            a7=-(499.0/15.0+(S==0?-21.0:7.0))*L*L/(32.0*pi*x3);
+            if(n==1) a7+=(S==0?-0.75:0.25)*(217.0/90.0-17.0/3.0*l2)*L/pi;
+        }
+        return aver+(S==0?-0.75:0.25)*hfs+a*a7;
     }
     if(l!=1) return 0.0;
     double b;

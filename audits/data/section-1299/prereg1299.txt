@@ -28,3 +28,23 @@ LIMITS.  Oscylator, nie Kepler: dla Keplera kat Hannaya moze zalezec od I, ale p
   kanaly H F = 0 / F = 1 i p-Ps / o-Ps nie dotyczy (brak spinu w ukladzie).
 UJAWNIENIE.  Przed preregiem: rachunek G (quad) i wartosci gamma_n powyzej; skrypt ana1299.py napisany, nie uruchomiony.
   Faza Berry'ego spinu uzyta wczesniej w 729 (warunek Diraca, inny temat).  Model.md: 0 wystapien "Berry", 0 "Hannay".
+UZUPELNIENIE 1 (2026-12-24 17:40:20)
+CZASY.  ana1299.py uruchomiony raz po commicie preregu 3af6a965 (1 min 31 s) -> out/ana1299.txt.  Po wynikach: diag1299.py
+  (po fakcie, nie werdykt) -> out/diag1299.txt.
+ODSTEPSTWA.  Brak w rachunku.  Usterka planu: tolerancje R2 (druga czesc) i R3 nie skalowaly bledu skonczonego T kata Hannaya
+  (8,1e-4 przy T 400) czynnikiem (n + 1/2); petla wlaczana ostro (ds/dt skacze na koncach), czego R4 nie uwzglednil.
+WYNIKI.  R1: dth_H (T 400) +0,075756 dla wszystkich 5 I0 (0,5 / 1,0 / 1,37 / 1,5 / 2,0), rozrzut po I0 1,8e-12; od +0,076568
+  -8,1e-4 (T 100 / 200 / 400: +0,073386 / +0,074955 / +0,075756; Richardson 200/400 +0,076558).
+  R2: gamma_0..3 -0,038284 / -0,114853 / -0,191421 / -0,267989 = (n + 1/2) G do 1e-6 (czesc 1 TAK); |gamma_n| wobec
+  (n + 1/2)|dth_H(T 400)|: roznice 4,1e-4 / 1,2e-3 / 2,0e-3 / 2,8e-3 (czesc 2 NIE dla n >= 1).  Energie kwantowe = (n + 1/2) omega
+  do 1e-6.  R3: znak zgodny (gamma_n < 0, dth_H > 0), roznice jak w R2 -> NIE wg litery.
+  R4: max |I1/I0 - 1| = 2,64e-3 przy T 400, jednakowe dla wszystkich I0 (takze 1,37) -> NIE wg litery.  R5: |gamma_0| 0,0383 TAK.
+WERDYKTY.  R1 TAK, R2 NIE, R3 NIE, R4 NIE, R5 TAK.
+(PO FAKCIE, nie werdykt)  (1) Z ekstrapolacja Richardsona dth_H = +0,076558: |gamma_n + (n + 1/2) dth_H| <= 4e-5 dla n = 0..3,
+  czyli relacja Berry'ego gamma_n = -I dth_H z I = (n + 1/2) hbar trzyma; NIE w R2/R3 to blad skonczonego T pomnozony przez n + 1/2.
+  (2) diag1299 (I0 1,37): petla liniowa dI/I 2,9e-2 / 2,8e-3 / 2,9e-3 / 2,6e-3 / 1,3e-3 przy T 50 / 100 / 200 / 400 / 800
+  (czlon brzegowy ~1/T z niegladkim wlaczeniem, niemonotoniczny przez wspolmiernosc); petla gladka (s = 2 pi (u - sin(2 pi u)/2 pi)):
+  dI/I 3,5e-5 / 5,9e-6 / 1,4e-6 / 1,3e-8 / 4,9e-9, dth_H +0,067053 / ... / +0,075274 / +0,075917 (zbieznosc 1/T do +0,0766).
+  Odchylka I jest wzgledna i identyczna dla kazdego I0 -- I nie jest przyciagane do (n + 1/2) hbar w zadnym wariancie.
+DECYZJA.  Teza (a) i (b) potwierdzone po fakcie; NIE w R2-R4 to usterki tolerancji i wlaczania petli, nie fizyka.  Wiersz bilansu:
+  faza geometryczna (Hannay / Berry) nie wytwarza dyskretnosci; watek Berry + WKB zamkniety bez zmiany kodu.

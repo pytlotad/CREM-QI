@@ -1,0 +1,28 @@
+A = 0.30; omega(0) = 1.140175
+T    100 I0 0.50: dth_H +0.073386 (rozrzut faz 1.4e-03), max|I1/I0-1| 2.81e-03
+T    100 I0 1.00: dth_H +0.073386 (rozrzut faz 1.4e-03), max|I1/I0-1| 2.81e-03
+T    100 I0 1.37: dth_H +0.073386 (rozrzut faz 1.4e-03), max|I1/I0-1| 2.81e-03
+T    100 I0 1.50: dth_H +0.073386 (rozrzut faz 1.4e-03), max|I1/I0-1| 2.81e-03
+T    100 I0 2.00: dth_H +0.073386 (rozrzut faz 1.4e-03), max|I1/I0-1| 2.81e-03
+T    200 I0 0.50: dth_H +0.074955 (rozrzut faz 1.5e-03), max|I1/I0-1| 2.93e-03
+T    200 I0 1.00: dth_H +0.074955 (rozrzut faz 1.5e-03), max|I1/I0-1| 2.93e-03
+T    200 I0 1.37: dth_H +0.074955 (rozrzut faz 1.5e-03), max|I1/I0-1| 2.93e-03
+T    200 I0 1.50: dth_H +0.074955 (rozrzut faz 1.5e-03), max|I1/I0-1| 2.93e-03
+T    200 I0 2.00: dth_H +0.074955 (rozrzut faz 1.5e-03), max|I1/I0-1| 2.93e-03
+T    400 I0 0.50: dth_H +0.075756 (rozrzut faz 1.3e-03), max|I1/I0-1| 2.64e-03
+T    400 I0 1.00: dth_H +0.075756 (rozrzut faz 1.3e-03), max|I1/I0-1| 2.64e-03
+T    400 I0 1.37: dth_H +0.075756 (rozrzut faz 1.3e-03), max|I1/I0-1| 2.64e-03
+T    400 I0 1.50: dth_H +0.075756 (rozrzut faz 1.3e-03), max|I1/I0-1| 2.64e-03
+T    400 I0 2.00: dth_H +0.075756 (rozrzut faz 1.3e-03), max|I1/I0-1| 2.64e-03
+dth_H (T 400, srednia po I0) +0.075756; max odchylka po I0 1.8e-12; Richardson 200/400 +0.076558
+energie kwantowe (s = 0): 0.570088 1.710263 2.850439 3.990614 ; (n + 1/2) omega: 0.570088 1.710263 2.850439 3.990614
+n 0: gamma_n -0.038284; gamma_n/(n+1/2) -0.076568; -(n+1/2) dth_H -0.037878; roznica 4.1e-04
+n 1: gamma_n -0.114853; gamma_n/(n+1/2) -0.076568; -(n+1/2) dth_H -0.113635; roznica 1.2e-03
+n 2: gamma_n -0.191421; gamma_n/(n+1/2) -0.076568; -(n+1/2) dth_H -0.189391; roznica 2.0e-03
+n 3: gamma_n -0.267989; gamma_n/(n+1/2) -0.076568; -(n+1/2) dth_H -0.265147; roznica 2.8e-03
+analitycznie (Gauss, Z = 1): gamma_n = (n+1/2) G, G = int dY/(2 omega) = -0.076568; Hannay = -G = +0.076568
+R1 TAK
+R2 NIE
+R3 NIE
+R4 NIE
+R5 TAK

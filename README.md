@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Faza geometryczna nie wybiera orbit (audyt 1299)
+
+Autor zapytał, czy brakującym elementem zatrzasku nie jest faza geometryczna (Berry) razem z przybliżeniem WKB. Sprawdziliśmy to
+na najprostszym układzie, na którym tę fazę zwykle się liczy: oscylatorze, którego parametry powoli obiegają pętlę. Klasyczny
+odpowiednik fazy Berry'ego (kąt Hannaya) wychodzi taki sam dla każdego działania orbity, także dla wartości "między" poziomami,
+a samo działanie po pętli wraca do wartości początkowej -- nic nie ściąga go do (n + ½)ħ. W wersji kwantowej faza Berry'ego jest
+po prostu kątem Hannaya pomnożonym przez działanie (n + ½)ħ: połówka Maslowa trafia do fazy geometrycznej dlatego, że poziomy
+już są skwantowane, a nie odwrotnie. Trzy z pięciu reguł nie przeszły wg litery, bo źle dobraliśmy tolerancje i ostro
+włączaliśmy pętlę; po poprawce w obu miejscach wniosek trzyma. Kod się nie zmienia; warunek kwantowania zostaje więzem.
+
 #### Dwa brakujące wyrazy wchodzą do silnika (audyt 1298)
 
 Wprowadziliśmy do silnika oba wyrazy znalezione w poprzednich krokach. Pierwszy to pełna spin-orbita dwóch ciał: poziomy P

@@ -44,3 +44,14 @@ WYNIKI.
 WERDYKTY.  R1 TAK (czesc regresyjna; walidacja autora -- uzupelnienie 2), R2 TAK, R3 TAK, R4 TAK.
 (PO FAKCIE, nie werdykt)  brak.
 DECYZJA.  R1 (regresja), R2 TAK -> gatunki tau, antitau zostaja (commit 35615849); ostateczne po walidacji autora.
+
+UZUPELNIENIE 2 (2026-12-24 08:58:48)
+CZASY.  Walidacja autora (runs/val.sh, drzewo r1294/new = 35615849) zakonczona 2026-12-24 08:54:42; wczesniejsze uruchomienie o 08:34
+  dotyczylo skryptu 1291 (drzewo bez taonu) -- nie liczone.
+ODSTEPSTWA.  Brak.
+WYNIKI.  validation verdict: PASS; Enforced checks 72/72 (algebraiczne 30/30, regresje numeryczne 25/25, zbieznosc 10/10, bilanse 2/2,
+  straznicy dziedziny 5/5); EXIT 0.  Wzgledem walidacji 1291 roznia sie tylko czasy (branch speedup, coherent/LL cost, wall).
+  out/validation1294.txt.
+WERDYKTY.  R1 TAK (regresja 6/6 SAME + walidacja PASS 72/72).
+(PO FAKCIE, nie werdykt)  brak.
+DECYZJA.  Gatunki tau, antitau domyslnie dostepne (ostatecznie); oddzialywanie slabe poza modelem.

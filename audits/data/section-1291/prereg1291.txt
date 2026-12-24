@@ -1,0 +1,45 @@
+PREREG 1291 2026-12-24 01:52:30 -- IMPORT CZLONOW LOGARYTMICZNYCH m alpha^7 POZIOMOW S POZYTONIUM (ROZSZERZENIE IMPORTU #24; ZMIANA DOMYSLNA;
+  CREM_NO_PS_LAMB7=1 PRZYWRACA STAN 1290).
+Zapisany PRZED zmiana kodu i PRZED regresja.  Drzewo 7ea854f6.  Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1290:
+  odlozony od 1014 import m alpha^7 Ps; przeglady 1251, 1271: jedyna odlozona pozycja z reszta > 1 sigma).
+ZRODLA (tresc przez agenta pobierajacego z ar5iv; przeglad przez pdftotext z par.nsf.gov):
+  (a) Melnikov, Yelkhovsky, PLB 458, 143 (1999), hep-ph/9902276 v2 ("result corrected"), rown. (37):
+      dE = -(499/15 + 7 s.s') m alpha^7 ln^2(alpha) / (32 pi n^3) delta_l0, s.s' = 1 tryplet, -3 singlet; rown. (38), (39):
+      n^3S1 -1,3/n^3, n^1S0 -0,40/n^3 MHz.  To samo: Adkins, Cassidy, Perez-Rios, Phys. Rep. 975, 1 (2022), rown. (17).
+  (b) Kniehl, Penin, PRL 85, 5094 (2000), hep-ph/0010159, rown. (3), (8): HFS 1S, czlon C (alpha^3/pi) ln(1/alpha) (7/12) m alpha^4,
+      C = 62/15 - (68/7) ln 2 = -2,6001 ("reduces Delta nu by 323 kHz"); Phys. Rep. 975 rown. (18).
+  Czesc bez logarytmu m alpha^7: w literaturze niepelna (Phys. Rep. 975 s. 8: "many more remain to be computed") -- NIE importowana.
+UMIESZCZENIE (jak 575 / 1014).  Wspolczynnik m alpha^7 dodany do positroniumAlpha6Coefficient dla l = 0 (stad srodek ciezkosci w F
+  przez positroniumAlpha6Centroid, reszta spinowa w U przez positroniumAlpha6Spin).  (a) dla wszystkich n; (b) tylko n = 1, jako
+  rozszczepienie: tryplet +1/4, singlet -3/4 (srodek ciezkosci bez czlonu ln -- czlon ln srodka nieznany; to konwencja silnika,
+  nie zrodla).  Bramka: positroniumAlpha6Active() i brak CREM_NO_PS_LAMB7 (wiec CREM_NO_PS_LAMB6 / CREM_NO_PS_LAMB / CREM_LO_QED
+  tez wylaczaja).  Stany P bez zmian (delta_l0).  mu+ mu-, wodor, mion: nie dotyczy (bramka masy elektronu).
+PRZEWIDYWANIA (out/pred1291.txt, ana1291.py na out/p1291_before.txt = 1014 after bajtowo, przed kodem).  Delta (MHz):
+  1^3S1 -1,401090, 1^1S0 -0,159621, 2^3S1 -0,165029, 2^1S0 -0,050274, 3^3S1 -0,048898, 3^1S0 -0,014896; P bez zmian.
+  HFS 1S: ln^2 -0,918043, ln -0,323426 MHz.  Linie (MHz): o-Ps 1S - 2S 1 233 607 220,9639 -> 222,2000 (+1,2361);
+  HFS 1S (o-Ps - p-Ps) 203 392,9295 -> 203 391,6880 (-1,2415); HFS 2S 25 424,7870 -> 25 424,6723; nu_J i p-Ps 2^3S1 - 2^1P1 -0,1650.
+  Pomiary (reszta przed -> przewidywana): HFS Ritter 1984 +5,17 -> +3,50 sigma; Ishida 2014 -0,62 -> -1,22 sigma; o-Ps 1S - 2S Fee
+  1993 +1,43 -> +1,81 sigma; nu0 Gurung 2020 -4,28 -> -4,55 sigma; nu2 Sheldon 2023 -1,12 -> -1,30 sigma; nu1 Hagena +0,09 -> -0,01;
+  Ley 2^3S1 - 2^1P1 +0,86 -> +0,84 sigma.  chi^2 po 9 pomiarach (lista ana1014) 52,35 -> 42,59.
+REGULY.
+ R1  Sonda p1291 (= p1014) po zmianie: 6 stanow S przesuniete o Delta z ana1291 do 1e-4 MHz, 8 stanow P bez zmian do 1e-6 MHz;
+     z CREM_NO_PS_LAMB7=1 sonda = przed bajt w bajt.  Przewidywanie: TAK.
+ R2  Regresja (runs/reg.sh, uklad 1290; stary = git archive commitu tego preregu, nowy, nowy z CREM_NO_PS_LAMB7=1; 6 biegow 1, 2,
+     L2, 5Ps, 5H, 6): new_off = old bajt w bajt we wszystkich 6; new = old w 5H.  Biegi Ps new moga sie roznic (1014: tylko wiersz
+     ksiegowania "terminal dipole-dipole" i zaokraglenia) -- raport.  Przewidywanie: TAK.
+ R3  (pomiar) chi^2 po 9 pomiarach po zmianie silnika spada ponizej 52,35 i |HFS 1S - Ritter| < 4 sigma.  Przewidywanie: TAK.
+     UWAGA: wynik znany z ana1291 przed preregiem -- R3 sprawdza zgodnosc kodu z przewidywaniem, nie jest testem nieznanego.
+ R4  Walidacja autora (runs/val.sh) PASS, EXIT 0, po przeliczeniu wierszy [W] Ps w maxwell_validation.hpp w tym samym commicie co kod:
+     HFS 1s Ps 203,393 -> 203,3917 GHz; reszta 1S - 2S 4,56 -> 5,80 MHz; reszty nu -0,00124 / 0,00015 / 0,00249 -> -0,00140 /
+     -0,00001 / 0,00233 GHz; 2^3S_1 - 2^1P_1 11,1855 -> 11,1854 GHz (w tolerancji, przepisane); linie 2p -> 1s o-Ps +5,8e-9 eV (w
+     tolerancji 5e-8, bez zmian).  Przewidywanie: TAK.
+ (kontrola przepisania, teoria, nie odniesienie)  Po zmianie linie silnika = Phys. Rep. 975 tabela 2 do 0,01 MHz dla HFS 1S, HFS 2S,
+     nu_J, 2^3S1 - 2^1P1; o-Ps 1S - 2S +0,080 MHz ponad tabele (1/4 czlonu ln HFS w trypletcie -- konwencja silnika; tabela bez ln
+     w 1S - 2S).  Bez werdyktu.
+DECYZJA  R1, R2, R3, R4 TAK -> zmiana domyslna; ktorakolwiek NIE -> kod cofniety do 7ea854f6, raport.
+LIMITS.  Bez czesci m alpha^7 bez logarytmu (szacunek przegladu: niepewnosc = polowa czlonu ln^2, 1S - 2S 0,58, HFS 0,46 MHz);
+  bez ln srodkow S i ln HFS n >= 2 (wzoru nie czytalem; HFS 2S ok. -0,04 MHz przy skalowaniu 1/n^3 -- szacunek); niepewnosci teorii
+  nie propagowane.  p-Ps / o-Ps raportowane osobno (HFS = ich roznica; 1S - 2S dla o-Ps; 2^3S1 - 2^1P1 dla p-Ps w P).
+UJAWNIENIE.  Znalem przed preregiem rzad wielkosci (1014: ln^2 1S - 2S +1,2, HFS -0,9 MHz) i wartosc teorii HFS 203,39169 GHz
+  (Kniehl-Penin).  Sonda przed, ana1291 i przewidywania policzone przed preregiem (dlatego uwaga przy R3).  Wiersze [W] Ps przejrzane
+  w maxwell_validation.hpp przed preregiem.

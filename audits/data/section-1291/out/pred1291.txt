@@ -1,0 +1,29 @@
+Ps: alpha^-1 137.035999177, m c^2 alpha^7 = 0.136154 MHz, m alpha^7 L^2/pi = 1.049192 MHz, m alpha^7 L/pi = 0.213240 MHz
+per channel (MHz; p-Ps = n^1S0, o-Ps = n^3S1); P states unchanged:
+  Delta 1^3S1  -1.401090 MHz = -0.005794 ueV
+  Delta 1^1S0  -0.159621 MHz = -0.000660 ueV
+  Delta 2^3S1  -0.165029 MHz = -0.000683 ueV
+  Delta 2^1S0  -0.050274 MHz = -0.000208 ueV
+  Delta 3^3S1  -0.048898 MHz = -0.000202 ueV
+  Delta 3^1S0  -0.014896 MHz = -0.000062 ueV
+  HFS 1S parts: ln^2 -0.918043, ln -0.323426 MHz
+lines: engine before -> predicted after (shift); [theory Phys. Rep. 975 Table 2 -- teoria, nie odniesienie]
+  1S-2S_oPs    1233607220.9639 -> 1233607222.2000 MHz (+1.2361 MHz = +0.00511 ueV) = 243.020998 nm = 5.10178954 eV; [teoria 1233607222.12: +0.080 MHz]
+  HFS1S        203392.9295 -> 203391.6880 MHz (-1.2415 MHz = -0.00513 ueV) = 1473966.12 nm = 0.000841160434 eV; [teoria 203391.69: -0.002 MHz]
+  HFS2S        25424.7870 -> 25424.6723 MHz (-0.1148 MHz = -0.00047 ueV) = 11791399.1 nm = 0.000105147996 eV; [teoria 25424.67: +0.002 MHz]
+  2^3S1-2^1P1  11185.5368 -> 11185.3717 MHz (-0.1650 MHz = -0.00068 ueV) = 26802189.9 nm = 4.62589806e-05 eV; [teoria 11185.37: +0.002 MHz]
+  nu0          18498.4108 -> 18498.2458 MHz (-0.1650 MHz = -0.00068 ueV) = 16206534.4 nm = 7.65025977e-05 eV; [teoria 18498.25: -0.004 MHz]
+  nu1          13012.5719 -> 13012.4068 MHz (-0.1650 MHz = -0.00068 ueV) = 23038970.6 nm = 5.38149905e-05 eV; [teoria 13012.41: -0.003 MHz]
+  nu2          8626.8737 -> 8626.7086 MHz (-0.1650 MHz = -0.00068 ueV) = 34751661.5 nm = 3.56772002e-05 eV; [teoria 8626.71: -0.001 MHz]
+vs measurement (residual before -> predicted, in sigma):
+  nu0          18501.0200(0.61) Gurung et al., PRL 125, 073002 (2020): -2.6092 (-4.28 sigma) -> -2.7742 (-4.55 sigma)
+  nu0          18499.6500(4.18) Hagena et al., PRL 71, 2887 (1993): -1.2392 (-0.30 sigma) -> -1.4042 (-0.34 sigma)
+  nu1          13012.4200(1.68) Hagena et al. 1993: +0.1519 (+0.09 sigma) -> -0.0132 (-0.01 sigma)
+  nu2          8627.9400(0.95) Sheldon et al., PRL 131, 043001 (2023): -1.0663 (-1.12 sigma) -> -1.2314 (-1.30 sigma)
+  nu2          8624.3800(1.50) Hagena et al. 1993: +2.4937 (+1.66 sigma) -> +2.3286 (+1.55 sigma)
+  2^3S1-2^1P1  11180.0000(6.40) Ley et al., Hyperfine Interact. 89, 327 (1994): +5.5368 (+0.86 sigma) -> +5.3717 (+0.84 sigma)
+  1S-2S_oPs    1233607216.4000(3.20) Fee et al., PRL 70, 1397 (1993): +4.5639 (+1.43 sigma) -> +5.8000 (+1.81 sigma)
+  HFS1S        203389.1000(0.74) Ritter et al., PRA 30, 1331 (1984): +3.8295 (+5.17 sigma) -> +2.5880 (+3.50 sigma)
+  HFS1S        203394.2000(2.06) Ishida et al., PLB 734, 338 (2014): -1.2705 (-0.62 sigma) -> -2.5120 (-1.22 sigma)
+chi2 over 9 measurements: before 52.35 -> predicted 42.59
+validation rows [W] after: HFS 1s 203.3917 GHz, 1S-2S residual 5.80 MHz, nu residuals -0.00140 -0.00001 0.00233 GHz, 2^3S1-2^1P1 11.1854 GHz, o-Ps 2p->1s lines shift +5.79e-09 eV

@@ -1,0 +1,7 @@
+AUDYT 1291 -- PROVENANCE (IMPORT CZLONOW LOGARYTMICZNYCH m alpha^7 POZIOMOW S POZYTONIUM; CREM_NO_PS_LAMB7=1 PRZYWRACA STAN 1290)
+Prereg prereg1291.txt (przed kodem).  Zrodla: Melnikov, Yelkhovsky PLB 458, 143 (1999) hep-ph/9902276 v2 rown. (37); Kniehl, Penin
+  PRL 85, 5094 (2000) hep-ph/0010159 rown. (3), (8); Adkins, Cassidy, Perez-Rios Phys. Rep. 975, 1 (2022) rown. (17), (18), tabele 1, 2.
+Sonda p1291.cpp (kopia ../section-1014/p1014.cpp; budowa: g++ -O2 -std=c++20 -I. $(root-config --cflags) ... $(root-config --libs))
+  -> out/p1291_before.txt (7ea854f6), out/p1291_after.txt, out/p1291_off.txt (CREM_NO_PS_LAMB7=1).
+ana1291.py -> out/pred1291.txt (przed kodem), out/ana1291.txt (python3 -B ana1291.py after).
+Regresja runs/reg.sh -> out/regression1291.txt; walidacja runs/val.sh (autor) -> out/validation1291.txt.

@@ -45,14 +45,14 @@ def ens(items):                                     # items: (p, <c>, <c^2>)
     N = np.sum(p*2*mc); D = np.sum(p*(1 + mc2)); m = np.sum(p*mc)/np.sum(p)
     # Jensen (czas i zespol): D/sum p = 1 + <c^2> >= 1 + m^2, N/sum p = 2m
     return N/D, m
-def E2(variant):                                    # Born: |J| = j + 1/2, P(j) = (2j + 1)/6
+def ens_born(variant):                                    # Born: |J| = j + 1/2, P(j) = (2j + 1)/6
     a = W(FS)/LL; items = []; ch = {}
     for j, p in ((0.5, 1/3), (1.5, 2/3)):
         Jl = j + 0.5; ca = (LL*LL + Jl*Jl - SS*SS)/(2*LL*Jl)
         aa = a*(1.5/Jl) if variant == "B" else a
         mc, mc2 = moments(ca*ca, aa*Jl); items.append((p, mc, mc2)); ch[j] = 2*mc/(1 + mc2)
     R, m = ens(items); return R, m, ch
-def E1(n=4000):                                     # S izotropowe (|S| = 1), bez wyboru j: cos(L,S) = u jednorodne
+def ens_iso(n=4000):                                     # S izotropowe (|S| = 1), bez wyboru j: cos(L,S) = u jednorodne
     a = W(FS)/LL; u, wq = np.polynomial.legendre.leggauss(n)
     Jm = np.sqrt(LL*LL + SS*SS + 2*LL*SS*u); ca = (LL + SS*u)/Jm
     mc, mc2 = moments(ca*ca, a*Jm)
@@ -68,7 +68,7 @@ def main():
           % (qa["razem"], qa["F=0"], qa["F=1"], qa["Lz"], *qa["pm"]))
     pp, p0 = q0["pm"][0], q0["pm"][1]
     res = {}
-    rA, mA, chA = E2("A"); rB, mB, chB = E2("B"); r1, m1 = E1()
+    rA, mA, chA = ens_born("A"); rB, mB, chB = ens_born("B"); r1, m1 = ens_iso()
     res["E1 S izotropowe (dynamika)"] = (r1, m1)
     res["E2 Born |J|, wariant A (dynamika)"] = (rA, mA); res["E2 Born |J|, wariant B (dynamika)"] = (rB, mB)
     res["E3a stozki 1300 z p_m QM (c 2/3 i 0)"] = static([(pp, 1/1.5), (p0, 0.0)])

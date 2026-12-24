@@ -1,0 +1,32 @@
+PREREG 1298 2026-12-24 15:34:27 -- ZMIANA KODU: CZLON l BARKERA-GLOVERA I NIEDIAGONALNA POPRAWKA NADSUBTELNA (E_REC,hfs) W POZIOMACH P (DOMYSLNIE, Z PRZELACZNIKAMI).
+POLECENIE.  "Zgodnie z rekomendacja" po 1297 (kandydat 1: oba wyrazy jako energia poziomu).
+KOD (po commicie tego preregu).  modules/crem_collapse.hpp: nowa funkcja recoilSecondOrderLevel(a, l, k), dodawana we wszystkich
+  galeziach sommerfeldLevelFineStructureEnergy z k != L (pary nie czastka-antyczastka, l >= 1):
+  (A) czlon l BG (1296): alpha^4 m_r^3 c^2/(2 n^3 M^2) (hbar/k - 1/(l + 1/2)), M = ciezsza masa, n = sqrt(m_r k_C a)/hbar --
+      poprawka importu 21 (spin-orbita z masa zredukowana -> dwucialowa); CREM_NO_BG_L=1 wylacza.
+  (B) E_REC,hfs (YPP rown. 42, 1297), tylko l = 1 i para z bramka qedNucleusGate (lzejsza = elektron, ciezsza proton / mion):
+      X = (4/3) (m/M)^2 (g_N/2)^2 alpha^4 m c^2/(54 n^3) (przesuniecie skladowej F = 1), energia poziomu jako srodek (2F+1):
+      P1/2: -3X/4 (= rown. 42), P3/2: +3X/8 (z zachowania sladu; rachunek drugiego rzedu z jawna macierza hfs l = 1 przed preregiem:
+      F = 1 -2,5015 / +2,5015 kHz, F = 0, 2 bez zmian) -- czesc importu #25 (literatura QED/hfs, bez nowego importu);
+      CREM_NO_REC_HFS=1 wylacza.  mu- p, e- tau+: tylko (A) (w kompilacji mu- p mieszanie 2P nalezy do struktury 2P, nie do Lamba).
+  modules/maxwell_validation.hpp: wiersz [W] "H 2P3/2 - 2P1/2" 10969.045 -> 10969.044 (przewidywanie silnika 10969.04437).
+REGULY.
+ R1  Sonda ../section-1160/p1160.cpp bez zmian; przyrosty nowy - stary (MHz): H 2P1/2 +0,000286, 2P3/2 -0,000143 (BG +0,002162 /
+     -0,001081; hfs -0,001876 / +0,000938); Mu 2P1/2 +0,149268, 2P3/2 -0,074634 (BG +0,168283 / -0,084141; hfs -0,019015 / +0,009508);
+     mu- p 2P1/2 +13896,336 (= +0,057471 meV), 2P3/2 -6948,168; e- tau+ 2P1/2 +0,000603, 2P3/2 -0,000301; stany S bez zmian;
+     kazdy z dokladnoscia 2e-6 MHz (mu- p: 1e-3 MHz).  Przewidywanie: TAK.
+ R2  Sonda z CREM_NO_BG_L=1 CREM_NO_REC_HFS=1 = stary bajt w bajt (4 pary).  Przewidywanie: TAK.
+ R3  Regresja (runs/reg.sh; stary 25598081 / nowy / nowy z oboma wylacznikami; 1, 2, L2, 5Ps, 5H, 6): wszystkie 12 SAME.
+     Przewidywanie: TAK (zmiany ponizej rozdzielczosci wydrukow biegow; 1029 przy 9 kHz: SAME).
+ R4  Walidacja autora (runs/val.sh): PASS 72/72 z przestawionym wierszem.  Przewidywanie: TAK.
+ R5  (wobec pomiaru) Lamb H 2S1/2 - 2P1/2 = 1057,83411 MHz: Bezginov 1057,8298(32) +4,31 kHz = +1,35 sigma (bylo +1,44);
+     2P3/2 - 2S1/2 wobec Hagley-Pipkin 9911,200(12) w 1 sigma; Lamb mu- p 201,3782 meV wobec 202,3706(23) (reszta -0,992 meV,
+     QED poza silnikiem, 1295).  Przewidywanie: TAK.
+DECYZJA  R1-R3 TAK -> zmiana domyslna (ostatecznie po R4); R1 lub R2 NIE -> kod cofniety do 25598081; R3 DIFF -> raport i decyzja
+  wg roznicy (bez cofania, jesli DIFF tylko w 5H i wynika z poziomu 2P).
+LIMITS.  (B) liczone perturbacyjnie (drugi rzad) i jako srodek; skladowe F poziomow P nie sa w silniku rozdzielone (raport).
+  Ps bez zmian (inna sciezka).  F = 0 / F = 1 stanow S bez zmian.
+UJAWNIENIE.  Liczby R1 policzone przed preregiem z wzorow 1296 / 1297 (ana1296, ana1297) i rachunku macierzowego hfs l = 1
+  (hfsmix.py: plik ze scratchpadu zaginal, odtworzony w tej sekcji przed commitem preregu i uruchomiony ponownie, out/hfsmix.txt:
+  F = 1 -2,5015 / +2,5015 kHz, srodek 2P1/2 -1,876 = rown. 42 YPP; kontrola: hfs 2P1/2 59,18, 2P3/2 23,67 MHz).  Rownanie 42 YPP czytane doslownie
+  daje dla P3/2 +1,876 (ten sam modul); przyjmuje +0,938 z rachunku macierzowego (YPP tabelaryzuja tylko 2P1/2).

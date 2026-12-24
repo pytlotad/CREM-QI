@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Taon w silniku i atom elektron–antytaon (audyt 1294)
+
+Dodaliśmy do silnika trzeci i najcięższy lepton, taon, razem z jego antycząstką. Masę bierzemy z pomiaru (1776,93 MeV), ale
+czynnika g taonu nikt jeszcze nie zmierzył dokładnie — wiadomo tylko, że jego anomalia leży między −0,039 a 0,032 — więc
+przyjmujemy g = 2, co mieści się w pomiarze i nie wymaga wpisywania teorii. Atom z elektronu i antytaonu silnik liczy jak wodór z
+bardzo ciężkim jądrem: wiązanie 13,60 eV, przejście 1S–2S przy 121,54 nm, rozszczepienie nadsubtelne 269 MHz osobno dla obu
+stanów spinu. Taki atom nigdy nie powstał w laboratorium i trudno o niego: taon rozpada się słabo po 290 femtosekundach, czyli po
+około 1900 obiegach elektronu. Ten rozpad rozmywa poziomy na 548 GHz, dwa tysiące razy więcej niż rozszczepienie nadsubtelne, więc
+widać by było tylko przejście 1S–2S. Oddziaływania słabego model nie ma — to kolejna nazwana granica, obok silnego w protonium.
+
 #### Przegląd po dwudziestu audytach: co jeszcze jest otwarte (audyt 1293)
 
 Przejrzeliśmy wszystko, co zrobiliśmy od poprzedniego przeglądu (audyty 1272–1292), z tym samym pytaniem co zawsze: czy jest w

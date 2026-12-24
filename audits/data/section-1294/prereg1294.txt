@@ -27,3 +27,20 @@ DECYZJA  R1, R2 TAK -> gatunki domyslnie dostepne (commit); R3 / R4 -- raport; k
 LIMITS.  Pomiaru e- tau+ brak (nie zaobserwowany); importy QED dla tau nie rozszerzane; rozpad slaby, a_tau, rozmiar -- poza silnikiem.
   Kanaly F = 0 / F = 1 osobno.
 UJAWNIENIE.  Przed preregiem: masa i czas zycia z PDG (wyszukiwarka), przedzial a_tau (CMS); szacunki szerokosci i HFS liczone recznie.
+
+UZUPELNIENIE 1 (2026-12-24 08:24:18)
+CZASY.  Prereg commit cebb3da4 07:15:11; sonda p1160 (antitau,electron / tau,positron / Mu) 07:15:36 -- po preregu,
+  na drzewie z edycja kodu, przed commitem kodu 35615849 (07:16:04); ana1294 07:15:54; regresja (stary cebb3da4 / nowy) do 2026-12-24 08:24:18.
+ODSTEPSTWA.  (a) Sonda uruchomiona przed commitem kodu (kod w drzewie identyczny z 35615849).  (b) Pliki ana1294.py i out/ ida
+  z commitem wynikow, nie z commitem kodu.  (c) Szacunek Lamba w preregu (~ +70 MHz) bledny: silnik daje 16,920782 MHz;
+  szacunek nie mial reguly -- bez wplywu na werdykty.
+WYNIKI.
+  R1  regresja 6/6 SAME (1, 2, L2, 5Ps, 5H, 6); out/regression1294.txt, out/reg1294.log.  Walidacja autora: oczekuje.
+  R2  wiazanie 1S 3288896159,066451 MHz = 13,601782 eV (wzgl. -4,4e-16 do przewidywania); tau,positron = antitau,electron bajt w bajt;
+      Mu bajt w bajt jak w 1290.
+  R3  HFS 1S 268,771260 MHz (okno 267,4 - 270,1): F = 1 U +67,192815 MHz, F = 0 U -201,578445 MHz; HFS 2S 33,596408 MHz.
+  R4  szerokosc hbar/tau = 548243 MHz = 2,2674 meV = 2040 x HFS 1S = 50,0 x (2P3/2 - 2P1/2 = 10971,881234 MHz);
+      1S - 2S F = 1: 10,201460501 eV = 121,535733 nm; F = 0: 10,201461473 eV = 121,535722 nm; ok. 1910 obiegow 1S na zycie tau.
+WERDYKTY.  R1 TAK (czesc regresyjna; walidacja autora -- uzupelnienie 2), R2 TAK, R3 TAK, R4 TAK.
+(PO FAKCIE, nie werdykt)  brak.
+DECYZJA.  R1 (regresja), R2 TAK -> gatunki tau, antitau zostaja (commit 35615849); ostateczne po walidacji autora.

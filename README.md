@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Wiele orbit naraz też nie odtwarza tej polaryzacji (audyt 1302)
+
+Po audycie 1301 zostało pytanie, czy rozbieżność zniknie, jeśli zamiast jednej orbity weźmiemy całą ich rodzinę -- na przykład
+z losowo ustawionymi spinami. Pokazaliśmy, że nie, i to z prostego powodu. Każda nasza orbita, która nie leży dokładnie
+prostopadle do osi obserwacji, świeci wzdłuż tej osi światłem częściowo eliptycznym, a jej jasność nie spada poniżej połowy. Z
+takich cegiełek nie da się złożyć stanu, który w mechanice kwantowej wzdłuż osi w ogóle nie świeci -- a właśnie taki stan
+powstaje, gdy spin elektronu przekręca orbitę. Policzyliśmy kilka rodzin orbit: najlepsza z możliwych daje 96,9 % polaryzacji
+zamiast 100 %, a te, które wynikają z naszej dynamiki, około 90-91 %. Mieszanina, którą tworzy splątanie spinu z orbitą, wymaga
+więc czegoś więcej niż zbioru orbit. Uznajemy ten kierunek za zamknięty. Kod się nie zmienia.
+
 #### Ile polaryzacji kołowej Lyman alfa gubi się przez spiny (audyt 1301)
 
 Gdy wzbudzony atom wodoru ma orbitę skierowaną wzdłuż osi obserwacji, światło Lyman alfa wysyłane wzdłuż tej osi jest w pełni

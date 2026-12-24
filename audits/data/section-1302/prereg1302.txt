@@ -28,3 +28,26 @@ LIMITS.  Pozytonium nie liczone (p-Ps / o-Ps brak).  Bez pomiaru (1053; QM tylko
 UJAWNIENIE.  Przed preregiem znane: wyniki 1301 (QM 1,000000 / 0,960776, <L_z> 0,777796 / 0,745152, model E2A 0,902614); recznie
   policzone: E2A 0,90261, E3a 84/109 = 0,7706, E3b 7/8 = 0,875, granice 0,9693 i ~0,958.  Skrypt napisany, sprawdzona tylko skladnia,
   nie uruchomiony.
+
+UZUPELNIENIE 1 (2026-12-24 20:12:00)
+CZASY.  Prereg i skrypt: commit 706c4c59 (20:11).  Pierwszy bieg 20:11:35 przerwany bledem przed jakimkolwiek wynikiem (TypeError:
+  funkcja zespolu E2 przeslaniala macierz jednostkowa E2 uzywana w QM); zmiana nazw funkcji na ens_born / ens_iso w osobnym commicie
+  przed drugim biegiem; drugi bieg ok. 1 s.
+ODSTEPSTWA.  Tylko zmiana nazw dwoch funkcji (fizyka, liczby i reguly bez zmian).
+WYNIKI (out/ana1302.txt).  QM (teoria, nie odniesienie), sama FS: R 1,000000 (1S F=0 1,000000, F=1 1,000000), <L_z> 0,777796,
+  p_m(+1, 0, -1) 0,777796 / 0,222204 / 0; FS + hfs: R 0,960776 (F=0 1,000000, F=1 0,947651), <L_z> 0,745152, p_m 0,760363 / 0,224426 /
+  0,015211.  Zespoly (R / <c> / granica Jensena): E1 S izotropowe 0,914925 / 0,732058 / 0,953257; E2 Born A 0,902614 / 0,697951 /
+  0,938651; E2 Born B 0,902607 / 0,697942 / 0,938647; E3a stozki 1300 0,770656 / 0,518531 / 0,817308; E3b c=1 + stozek c=0 0,875012 /
+  0,777796 / 0,969236; E3c c = <L_z>_QM 0,969236 / 0,777796 / 0,969236.  E2 kanaly j (A / B): j 1/2 0,796742 / 0,796708; j 3/2
+  0,948941 / 0,948943.  E2 A analitycznie wobec ODE 1301: roznica -5,0e-7.  Granica Jensena przy <L_z>_QM: sama FS 0,969236 (QM 1),
+  FS + hfs 0,958240 (QM 0,960776).
+WERDYKTY.  R1 TAK, R2 TAK, R3 TAK (max 0,969236 < 0,98, osiaga go tylko E3c), R4 TAK (0,969236), R5 TAK (0,958240 < 0,960776; zapas
+  0,0025).
+PO FAKCIE (nie werdykt).  (a) Najblizej QM podchodzi zespol statyczny E3c (wszystkie orbity pod jednym katem, c = 7/9), ktory nie
+  wynika z zadnej dynamiki modelu; zespoly dynamiczne E1 i E2 zostaja przy 0,90-0,91.  (b) Izotropowe S (E1) daje R o 0,012 wyzej niz
+  Born (E2) -- wybor |J| reguly Borna nie jest tu przyczyna rozbieznosci.  (c) Przyczyna jest strukturalna: QM m = 0 jest wzdluz z
+  ciemne (zerowa amplituda kolowa), a kazda orbita z c < 1 swieci wzdluz z z natezeniem (1 + c^2)/2 >= 1/2; |1,0> nie ma dodatniej
+  funkcji P w stanach koherentnych.  (d) Wariant analityczny zastepuje ODE 1301 dla samej FS (1 s zamiast 131 min) z roznica 5e-7.
+DECYZJA.  Wg prereg (R3 i R4 TAK): mieszanina m po splataniu spin-orbita nie wynika z zadnego dodatniego zespolu orbit silnika
+  (granica Jensena 2<c>/(1 + <c>^2) < 1 przy <L_z> = 7/9); kandydat zamkniety negatywnie.  Kod bez zmian.  Odtworzenie wymagaloby
+  ujemnych wag (quasi-rozklad) albo amplitud, czyli wyjscia poza zespol orbit -- poza zakresem modelu.

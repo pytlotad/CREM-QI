@@ -26,3 +26,27 @@ LIMITS.  Brak pomiaru (wyszukiwanie 2026-12-24); S tylko teoria.  Bez wychwytu r
   dotyczy (brak anihilacji); mion nie liczony.
 UJAWNIENIE.  Przed preregiem: szacunek S = 23,2 i sigma ~ 3e-21 cm^2 przy 0,5 eV (pytanie do autora); skrypt napisany, sprawdzona
   skladnia, nie uruchomiony.  Wynik WKB-Langera dla S nie byl liczony; spodziewam sie zgodnosci przy duzym eta, odstepstwa przy malym.
+
+UZUPELNIENIE 1 (2026-12-24 20:42:15)
+CZASY.  ana1304.py uruchomiony raz po commicie 6b2c336a (20:41), ok. 1 min.  Po wyniku diagnostyka diag1304.py (po fakcie, nie
+  werdykt) -> out/diag1304.txt.
+ODSTEPSTWA.  Brak w biegu.  Diagnostyka dopisana po wyniku.
+WYNIKI (out/ana1304.txt).  Teoria S (nie odniesienie) / S_EBK (r = r1 1e-12) / EBK/QM - 1:  0,1 eV (eta 8,248) 51,8233 / 60,3794 /
+  +16,51 %; 0,5 eV (3,689) 23,1761 / 27,0683 / +16,79 %; 1 eV 16,3880 / 19,1979 / +17,15 %; 2 eV 11,5882 / 13,6558 / +17,84 %; 5 eV
+  7,3337 / 8,7855 / +19,80 %; 10 eV 5,2116 / 6,3785 / +22,39 %; 30 eV 3,1501 / 4,0187 / +27,57 %; 100 eV 2,0338 / 2,6802 / +31,78 %.
+  Kontrola coulombf / wzor: do 1,7e-13.  Zbieznosc EBK miedzy r1 1e-10 i 1e-12: 2,0e-3 (logarytmiczna, patrz PO FAKCIE).
+  Kontakt silnika bez Coulomba: p-Ps sigma v 2,975586e-20 m^3/s = 0,994668 x 4 pi r_e^2 c; o-Ps 2,621893e-23 m^3/s; srednia po spinach
+  0,997298 x pi r_e^2 c.  Przekroje modelu (S_EBK) p-Ps / o-Ps / srednia [cm^2]: 0,5 eV 1,358e-20 / 1,197e-23 / 3,404e-21; 1 eV
+  6,811e-21 / 6,001e-24 / 1,707e-21; 10 eV 7,156e-22 / 6,305e-25 / 1,794e-22.  Tempa 1S silnika: p-Ps 7,9897 ns^-1 (-0,72 sigma
+  Al-Ramadhan i Gidley 1994), o-Ps 7,0400 us^-1 (-0,32 sigma Vallery i in. 2003).
+WERDYKTY.  R1 TAK, R2 NIE (+16,5 ... +19,8 % przy eta >= 1, prog 2 %), R3 TAK, R4 TAK (0,9973).
+PO FAKCIE (nie werdykt).  (a) diag1304.py: czysty WKB (granica r -> 0 analitycznie) daje S_WKB/S = 1,176725 (0,1 eV) -> 1,176005
+  (1e-5 eV) = e^2/(2 pi) = 1,1760048: blad wzoru Stirlinga dla Gamma(2l + 2) przy l = 0 (WKB z Langerem oddaje wykladnik r^{l+1},
+  ale amplitude w zerze przez Stirlinga, nu^nu e^-nu sqrt(2 pi nu) zamiast Gamma(nu + 1), nu = 2l + 1 = 1).  Przy wiekszej energii
+  odstepstwo rosnie do 1,33 (100 eV).  (b) Jednolita postac Airy'ego zbiega do tej granicy tylko logarytmicznie (poprawka Ai
+  ~ 5/(72 T), T ~ (1/2) ln(r1/r)); 1,165 przy r1 1e-12 to wartosc przejsciowa, nie inny wynik.  (c) Przez ciaglosc S przy eta -> inf
+  z gestoscia stanow zwiazanych ten sam czynnik e^2/(2 pi) dotyczy |psi_ns(0)|^2 z fali EBK (nie liczone tu); silnik bierze kontakt
+  zwiazany z tempa 1S (kontakt jako regula), wiec nie jest dotkniety.  (d) Teoria S ~ 23 przy 0,5 eV potwierdza szacunek z pytania.
+DECYZJA.  Wg prereg (R2 NIE): fala EBK modelu nie daje gestosci kontaktu pary swobodnej -- przesadza o czynnik Stirlinga e^2/(2 pi)
+  (+17,6 %) przy niskiej energii i wiecej przy wyzszej.  Kontakt w locie, jesli bedzie przenoszony, musi brac gestosc w zerze z
+  rozwiazania dokladnego (S teorii), jak kontakt stanow zwiazanych -- to bylby import, nie wyprowadzenie.  Kod bez zmian.  Bez pomiaru.

@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Anihilacja w locie: nasza fala przesadza o 18 procent (audyt 1304)
+
+Skoro klasyczny elektron nigdy nie dotyka pozytonu, to anihilacja w locie może zajść tylko przez kwantowe "rozmycie" -- przez to,
+z jakim prawdopodobieństwem fala względnego ruchu pary sięga zera. Przyciąganie ładunków to prawdopodobieństwo podbija (czynnik
+Sommerfelda: przy 1 eV około szesnastokrotnie). Najpierw poszukaliśmy pomiaru: dla swobodnego pozytonu i swobodnego elektronu przy
+tak małych energiach go nie ma, są tylko rachunki teoretyczne. Sprawdziliśmy więc, czy nasza półklasyczna fala, którą już opisujemy
+wychwyt fotonów, sama odtworzy ten czynnik. Nie odtwarza: przy niskich energiach daje wynik o 17,6 % za duży, a przy wyższych
+jeszcze więcej. Ta liczba to e²/2π, znany błąd przybliżenia Stirlinga -- fala półklasyczna dobrze wie, jak szybko maleje przy
+zerze, ale źle ocenia, jak wysoko zaczyna. Wniosek: jeśli kiedyś dodamy anihilację w locie, gęstość w punkcie styku trzeba będzie
+wziąć z rozwiązania dokładnego, tak jak dziś bierzemy ją dla pozytonium związanego. Kod się nie zmienia.
+
 #### Elektron przelatujący obok pozytonu, antymionu i protonu: odbicie, nie zderzenie (audyt 1303)
 
 Wystrzeliliśmy w silniku elektron o energii 1 eV w stronę spoczywającego pozytonu, antymionu i protonu, tak by minął każdy z nich

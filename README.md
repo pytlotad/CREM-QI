@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Anihilacja w locie jako prawdziwe zdarzenie w symulacji (audyt 1308)
+
+Po przełączeniu jednej opcji elektron i pozyton mogą teraz w silniku naprawdę anihilować w czasie przelotu, a nie tylko pojawić
+się na wydruku. W chwili największego zbliżenia silnik losuje -- z prawdopodobieństwem wynikającym z reguły styku i ze stanu
+spinów -- czy para zniknie. Jeśli tak, przelot kończy się nowym rodzajem zdarzenia, a w jego miejsce pojawiają się fotony: dwa po
+511 keV, gdy para była w stanie singletowym, albo trzy o różnych energiach (łącznie 1022 keV), gdy była w stanie trypletowym. Przy
+energii 1 eV zdarza się to mniej więcej raz na milion przelotów, więc do testu sztucznie zwiększyliśmy szansę: liczby anihilacji
+zgadzały się z oczekiwanymi, a fotony niosły dokładnie całą energię pary. Przy okazji zobaczyliśmy, że przy bardzo bliskich
+przelotach (poniżej około 24 pikometrów) para wcześniej trafia na granicę, poza którą nasz model punktowy przestaje działać, i
+kończy jako "zderzenie". Bez włączonej opcji silnik działa dokładnie tak jak wcześniej.
+
 #### Spin pary w chwili styku wybierany tak samo jak przy powstaniu pozytonium (audyt 1307)
 
 Lukę z audytu 1306 zamknęliśmy tą samą regułą, której silnik używa, gdy elektron i pozyton tworzą atom: w chwili styku losujemy,

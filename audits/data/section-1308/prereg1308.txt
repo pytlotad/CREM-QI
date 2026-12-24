@@ -29,3 +29,22 @@ LIMITS.  Tylko e+e-; tylko pasmo s; anihilacja w peryapsis (chwila kontaktu), be
   (tylko energie); skala != 1 to wzmacniacz sondy, nie fizyka; brak pomiaru (1304).
 UJAWNIENIE.  Kod napisany, sprawdzona skladnia (-fsyntax-only -Wall -Wextra), nie budowany do biegu; liczby oczekiwane policzone z
   danych 1307 przed preregiem; skrypty nie uruchomione.
+
+UZUPELNIENIE 1 (2026-12-24 22:22:56)
+CZASY.  Prereg, kod i skrypty: commit d439b5c5 (21:51).  runs/all.sh raz (uruchomiony w tle zwyklym '&' w tym samym wywolaniu co
+  commit -- commit i push przeszly przed budowa); budowa do 21:54, F_old 21:56, F_new 21:58, N0 22:04, S1 22:10, S5 22:16, S8 22:21;
+  rc 0 we wszystkich.  Potem ana1308.py.
+ODSTEPSTWA.  Brak w kodzie i biegach.
+WYNIKI (out/ana1308.txt, out/runs/S*/events.txt).  F bajtowo; S1: 0 anihilacji, CAPDUMP = N0.
+  S5 (1e5): 6 anihilacji, wszystkie singlet / 2 gamma (oczekiwane 6,44; singlet 6,42; -0,17 sqrt(E)); b 96-267 pm, r przy anihilacji
+  3,22-24,53 pm; P = min(1, S P_drawn) do 2,2e-16; fotony 2 x 510,9992 keV, W = 1021,998401 keV (= 2 m_e c^2 + 0,5 eV).
+  S8 (1e8): 45 anihilacji -- singlet / 2 gamma 22, tryplet / 3 gamma 23 (oczekiwane 42,98: 23 + 19,98; +0,31 sqrt(E)); 3 gamma: suma
+  energii = W do 1,1e-15, kazda <= W/2 (np. 439,0 / 350,2 / 232,8 keV).  Zdarzenia bez anihilacji w S5 i S8: CAPDUMP = N0.
+WERDYKTY.  R1 TAK, R2 TAK, R3 TAK, R4 TAK, R5 TAK.
+PO FAKCIE (nie werdykt).  (a) W S8 singletow 22 zamiast oczekiwanych na pewno 23: brakujace zdarzenie (b = 25,0 pm, P_drawn 1,9e-5,
+  P = 1) jest w N0 klasy Collision -- tor doszedl do granicy 0,193 pm (z promieniowaniem 16,4 eV) przed peryapsis; test granicy stoi w
+  petli przed testem anihilacji, wiec kolizja ja wyprzedza.  Przy b ponizej ok. 24 pm (1303) klasa Collision e+ e- obejmuje wiec
+  przeloty, ktore w regule kontaktu mialyby najwieksze P -- luka do opisu, nie blad.  (b) Uruchomienie biegu zwyklym '&' razem z
+  commitem bylo niezamierzone (bez wplywu na wynik); oczekiwanie na koniec przez osobne zadanie w tle.
+DECYZJA.  Wg prereg: anihilacja w locie jest zdarzeniem silnika za CREM_INFLIGHT_EVENT (domyslnie wylaczona, prognoza bez pomiaru);
+  CREM_INFLIGHT_SCALE tylko jako wzmacniacz sondy.  Kod zostaje; sciezka domyslna bez zmian.

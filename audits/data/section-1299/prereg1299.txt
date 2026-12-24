@@ -1,0 +1,30 @@
+PREREG 1299 2026-12-24 17:36:39 -- PRZEGLAD: KAT HANNAYA (KLASYCZNY) A FAZA BERRY'EGO Z POLOWKA MASLOWA (BEZ BIEGOW CREM, KOD BEZ ZMIAN).
+POLECENIE.  "Zrobmy 2" po 1298 (kandydat 2 odpowiedzi na uwage autora: "Berry + WKB (faza cykliczna = oint p dr + Maslow z
+  monodromii w r = 0) to czlon wytwarzajacy dyskretne wartosci zatrzasku").  Cel: zapisac formalnie, czy klasyczny odpowiednik
+  fazy geometrycznej moze wytwarzac dyskretnosc, i skad w fazie Berry'ego bierze sie polowka.
+TEZA DO SPRAWDZENIA.  (a) Klasycznym odpowiednikiem fazy Berry'ego jest kat Hannaya (Hannay, J. Phys. A 18, 221 (1985); Berry,
+  J. Phys. A 18, 15 (1985)): przesuniecie katu przy adiabatycznej petli parametrow, ciagle w dzialaniu I, przy zachowanym I
+  (niezmiennik adiabatyczny) -- nie przyciaga I do (n + 1/2) hbar.  (b) Kwantowa faza Berry'ego stanu n to gamma_n = -dth_H * I
+  z I = (n + 1/2) hbar: polowka Maslowa wchodzi do fazy geometrycznej dopiero przez kwantowanie I (wiez), nie wytwarza go.
+UKLAD.  Uogolniony oscylator H = (X q^2 + 2 Y q p + Z p^2)/2 (kanoniczny przyklad Berry'ego i Hannaya), petla X = 1 + a cos s,
+  Y = a sin s, Z = 1, a = 0,3, s = 2 pi t/T; hbar = 1.  Klasycznie: DOP853 (rtol 1e-11), dth_H = theta(T) - theta(0) - int omega dt,
+  srednia kolowa po 8 fazach startu, T = 100 / 200 / 400, I0 = 0,5 / 1,0 / 1,37 / 1,5 / 2,0.  Kwantowo: baza Focka N = 80,
+  2000 punktow petli, dyskretna faza Berry'ego -arg prod <n_k|n_k+1> dla n = 0..3.
+  Odniesienie analityczne (rachunek przed preregiem, Gauss w cechowaniu e^{-iYq^2/2Z}): gamma_n = (n + 1/2) G,
+  G = oint dY/(2 omega) = -0,076568; stad dth_H = -G = +0,076568, gamma_0..3 = -0,038284 / -0,114853 / -0,191421 / -0,267990.
+REGULY.
+ R1  dth_H (T 400) jednakowe dla wszystkich I0 do 1e-3 i rowne +0,076568 do 2e-3 (ciaglosc w I, wartosc geometryczna).
+     Przewidywanie: TAK.
+ R2  gamma_n (n = 0..3) = (n + 1/2) G do 1e-4 i |gamma_n| = (n + 1/2)|dth_H| do 1e-3.  Przewidywanie: TAK.
+ R3  (znak, relacja Berry 1985) gamma_n = -(n + 1/2) dth_H do 1e-3.  Przewidywanie: TAK.
+ R4  Zachowanie I po petli (T 400): max |I1/I0 - 1| <= 1e-3 dla wszystkich I0, takze I0 = 1,37 (brak przyciagania do n + 1/2).
+     Przewidywanie: TAK.
+ R5  |gamma_0| > 1e-2 (stan podstawowy ma faze geometryczna tylko dzieki I = hbar/2).  Przewidywanie: TAK.
+DECYZJA  R1-R5 TAK -> wiersz bilansu: "faza geometryczna (Berry / Hannay) nie wytwarza dyskretnosci: klasycznie ciagla w I,
+  kwantowo polowka Maslowa przez kwantowanie I"; watek Berry + WKB zamkniety bez zmiany kodu.  R1 lub R4 NIE -> raport i
+  analiza (ewentualny czlon wytwarzajacy dyskretnosc bylby nowym kandydatem).
+LIMITS.  Oscylator, nie Kepler: dla Keplera kat Hannaya moze zalezec od I, ale pozostaje ciagla funkcja I (teza ogolna Berry 1985);
+  monodromia w r = 0 (Langer) jest juz wyprowadzona w 748 i tu nie jest liczona.  Bez porownania z pomiarem (przeglad formalny);
+  kanaly H F = 0 / F = 1 i p-Ps / o-Ps nie dotyczy (brak spinu w ukladzie).
+UJAWNIENIE.  Przed preregiem: rachunek G (quad) i wartosci gamma_n powyzej; skrypt ana1299.py napisany, nie uruchomiony.
+  Faza Berry'ego spinu uzyta wczesniej w 729 (warunek Diraca, inny temat).  Model.md: 0 wystapien "Berry", 0 "Hannay".

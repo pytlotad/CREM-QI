@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Stany z m mniejszym od l to stożki orbit, nie pojedyncze orbity (audyt 1300)
+
+Sprawdziliśmy, czym w obrazie klasycznym są stany, w których rzut momentu pędu na wybraną oś jest mniejszy od jego największej
+wartości. Najpierw przejrzeliśmy wcześniejsze kroki: w polu magnetycznym silnik już obsługuje orbity nachylone do osi pola, a
+próby, by dynamika sama wybierała ten rzut, zakończyły się porażką. Bez pola wynik jest prosty: taki stan nie odpowiada jednej
+orbicie, tylko całej rodzinie orbit nachylonych pod tym samym kątem, ale z płaszczyznami obróconymi dookoła osi -- razem tworzą
+stożek. Średnie po takim stożku zgadzają się z mechaniką kwantową coraz lepiej przy większym l. Pojedyncza orbita silnika, z
+ustalonym kierunkiem momentu pędu, jest natomiast stanem "skierowanym", który względem dowolnej innej osi jest mieszaniną
+różnych rzutów. Ponieważ bez pola energia od rzutu nie zależy, w modelu jest on tylko etykietą orientacji. Kod się nie zmienia.
+
 #### Faza geometryczna nie wybiera orbit (audyt 1299)
 
 Autor zapytał, czy brakującym elementem zatrzasku nie jest faza geometryczna (Berry) razem z przybliżeniem WKB. Sprawdziliśmy to

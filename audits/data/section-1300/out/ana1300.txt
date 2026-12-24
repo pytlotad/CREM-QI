@@ -1,0 +1,65 @@
+R1: <cos^2 theta> QM (calka |Y_lm|^2) wobec wzoru 1/2 (L^2 - m^2 - 3/4)/(L^2 - 1), L = l + 1/2; stozek 1/2 (1 - m^2/L^2)
+  l 1 m 0: QM 0.6000000000 wzor 0.6000000000 stozek 0.500000 (stozek - QM -0.100000)
+  l 1 m 1: QM 0.2000000000 wzor 0.2000000000 stozek 0.277778 (stozek - QM +0.077778)
+  l 2 m 0: QM 0.5238095238 wzor 0.5238095238 stozek 0.500000 (stozek - QM -0.023810)
+  l 2 m 1: QM 0.4285714286 wzor 0.4285714286 stozek 0.420000 (stozek - QM -0.008571)
+  l 2 m 2: QM 0.1428571429 wzor 0.1428571429 stozek 0.180000 (stozek - QM +0.037143)
+  l 3 m 0: QM 0.5111111111 wzor 0.5111111111 stozek 0.500000 (stozek - QM -0.011111)
+  l 3 m 1: QM 0.4666666667 wzor 0.4666666667 stozek 0.459184 (stozek - QM -0.007483)
+  l 3 m 2: QM 0.3333333333 wzor 0.3333333333 stozek 0.336735 (stozek - QM +0.003401)
+  l 3 m 3: QM 0.1111111111 wzor 0.1111111111 stozek 0.132653 (stozek - QM +0.021542)
+  l 4 m 0: QM 0.5064935065 wzor 0.5064935065 stozek 0.500000 (stozek - QM -0.006494)
+  l 4 m 1: QM 0.4805194805 wzor 0.4805194805 stozek 0.475309 (stozek - QM -0.005211)
+  l 4 m 2: QM 0.4025974026 wzor 0.4025974026 stozek 0.401235 (stozek - QM -0.001363)
+  l 4 m 3: QM 0.2727272727 wzor 0.2727272727 stozek 0.277778 (stozek - QM +0.005051)
+  l 4 m 4: QM 0.0909090909 wzor 0.0909090909 stozek 0.104938 (stozek - QM +0.014029)
+  l 5 m 0: QM 0.5042735043 wzor 0.5042735043 stozek 0.500000 (stozek - QM -0.004274)
+  l 5 m 1: QM 0.4871794872 wzor 0.4871794872 stozek 0.483471 (stozek - QM -0.003708)
+  l 5 m 2: QM 0.4358974359 wzor 0.4358974359 stozek 0.433884 (stozek - QM -0.002013)
+  l 5 m 3: QM 0.3504273504 wzor 0.3504273504 stozek 0.351240 (stozek - QM +0.000812)
+  l 5 m 4: QM 0.2307692308 wzor 0.2307692308 stozek 0.235537 (stozek - QM +0.004768)
+  l 5 m 5: QM 0.0769230769 wzor 0.0769230769 stozek 0.086777 (stozek - QM +0.009854)
+  l 6 m 0: QM 0.5030303030 wzor 0.5030303030 stozek 0.500000 (stozek - QM -0.003030)
+  l 6 m 1: QM 0.4909090909 wzor 0.4909090909 stozek 0.488166 (stozek - QM -0.002743)
+  l 6 m 2: QM 0.4545454545 wzor 0.4545454545 stozek 0.452663 (stozek - QM -0.001883)
+  l 6 m 3: QM 0.3939393939 wzor 0.3939393939 stozek 0.393491 (stozek - QM -0.000448)
+  l 6 m 4: QM 0.3090909091 wzor 0.3090909091 stozek 0.310651 (stozek - QM +0.001560)
+  l 6 m 5: QM 0.2000000000 wzor 0.2000000000 stozek 0.204142 (stozek - QM +0.004142)
+  l 6 m 6: QM 0.0666666667 wzor 0.0666666667 stozek 0.073964 (stozek - QM +0.007298)
+  max |QM - wzor| 3.3e-16; max |stozek - QM| po l = 1..6: 0.1000 0.0371 0.0215 0.0140 0.0099 0.0073
+R2: pojedyncza orbita (stan koherentny wzdluz n^, nachylenie i) -> p_m = C(2l, l+m) x^(l+m) (1-x)^(l-m), x = cos^2(i/2)
+  l 1: m 0: max p_m 0.500000 przy cos i 0.0000 (m/l 0.0000, m/L 0.0000); m 1: max p_m 1.000000 przy cos i 1.0000 (m/l 1.0000, m/L 0.6667)
+  l 2: m 0: max p_m 0.375000 przy cos i 0.0000 (m/l 0.0000, m/L 0.0000); m 1: max p_m 0.421875 przy cos i 0.5000 (m/l 0.5000, m/L 0.4000); m 2: max p_m 1.000000 przy cos i 1.0000 (m/l 1.0000, m/L 0.8000)
+  l 3: m 0: max p_m 0.312500 przy cos i 0.0000 (m/l 0.0000, m/L 0.0000); m 1: max p_m 0.329218 przy cos i 0.3333 (m/l 0.3333, m/L 0.2857); m 2: max p_m 0.401878 przy cos i 0.6667 (m/l 0.6667, m/L 0.5714); m 3: max p_m 1.000000 przy cos i 1.0000 (m/l 1.0000, m/L 0.8571)
+  l 4: m 0: max p_m 0.273438 przy cos i 0.0000 (m/l 0.0000, m/L 0.0000); m 1: max p_m 0.281632 przy cos i 0.2500 (m/l 0.2500, m/L 0.2222); m 2: max p_m 0.311462 przy cos i 0.5000 (m/l 0.5000, m/L 0.4444); m 3: max p_m 0.392696 przy cos i 0.7500 (m/l 0.7500, m/L 0.6667); m 4: max p_m 1.000000 przy cos i 1.0000 (m/l 1.0000, m/L 0.8889)
+R3: udzial |Y_lm|^2 w obszarze klasycznym torusa sin(theta) >= |m|/L
+  l 1 (m = 0..l): 1.0000 0.9110
+  l 2 (m = 0..l): 1.0000 0.9546 0.8842
+  l 3 (m = 0..l): 1.0000 0.9687 0.9339 0.8724
+  l 4 (m = 0..l): 1.0000 0.9760 0.9517 0.9230 0.8658
+  l 5 (m = 0..l): 1.0000 0.9805 0.9616 0.9420 0.9164 0.8616
+  l 6 (m = 0..l): 1.0000 0.9836 0.9680 0.9528 0.9356 0.9119 0.8587
+  min 0.8587
+R4: udzial pi (q = 0) w przejsciu l -> l-1: QM (CG) wobec stozka orbit sigma+ nachylonych o cos i = c
+  l 1 m 0: QM 1.000000; stozek m/L 0.500000, m/l 0.500000, m/sqrt(l(l+1)) 0.500000
+  l 1 m 1: QM 0.000000; stozek m/L 0.277778, m/l 0.000000, m/sqrt(l(l+1)) 0.250000
+  l 2 m 0: QM 0.666667; stozek m/L 0.500000, m/l 0.500000, m/sqrt(l(l+1)) 0.500000
+  l 2 m 1: QM 0.500000; stozek m/L 0.420000, m/l 0.375000, m/sqrt(l(l+1)) 0.416667
+  l 2 m 2: QM 0.000000; stozek m/L 0.180000, m/l 0.000000, m/sqrt(l(l+1)) 0.166667
+  l 3 m 0: QM 0.600000; stozek m/L 0.500000, m/l 0.500000, m/sqrt(l(l+1)) 0.500000
+  l 3 m 1: QM 0.533333; stozek m/L 0.459184, m/l 0.444444, m/sqrt(l(l+1)) 0.458333
+  l 3 m 2: QM 0.333333; stozek m/L 0.336735, m/l 0.277778, m/sqrt(l(l+1)) 0.333333
+  l 3 m 3: QM 0.000000; stozek m/L 0.132653, m/l 0.000000, m/sqrt(l(l+1)) 0.125000
+  l 4 m 0: QM 0.571429; stozek m/L 0.500000, m/l 0.500000, m/sqrt(l(l+1)) 0.500000
+  l 4 m 1: QM 0.535714; stozek m/L 0.475309, m/l 0.468750, m/sqrt(l(l+1)) 0.475000
+  l 4 m 2: QM 0.428571; stozek m/L 0.401235, m/l 0.375000, m/sqrt(l(l+1)) 0.400000
+  l 4 m 3: QM 0.250000; stozek m/L 0.277778, m/l 0.218750, m/sqrt(l(l+1)) 0.275000
+  l 4 m 4: QM 0.000000; stozek m/L 0.104938, m/l 0.000000, m/sqrt(l(l+1)) 0.100000
+  max |stozek(m/L) - QM| po l = 1..4: 0.5000 0.1800 0.1327 0.1049
+R5: stan koherentny wzdluz n^ = |l, l> wzgledem n^: przejscie l -> l-1 tylko q = +1 (CG), orbita plaska sigma+ wzgledem n^
+  CG q = +1 / 0 / -1 dla m = l: 1 / 0 / 0 (l = 1..6); orbita plaska (c = 1): 1.000e+00 0.000e+00 0.000e+00
+R1 TAK
+R2 TAK
+R3 TAK
+R4 TAK
+R5 TAK

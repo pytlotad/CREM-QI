@@ -1,0 +1,33 @@
+PREREG 1300 2026-12-24 17:46:55 -- PRZEGLAD: STANY m_l < l BEZ POLA -- ORBITA NACHYLONA, TORUS EBK (STOZEK) I STAN QM |l, m> (BEZ BIEGOW, KOD BEZ ZMIAN).
+POLECENIE.  "Przeglad stanow z m_l < l" (autor, po 1299); grep bilansu (376 i pozniej) pokazal: w polu orbity nachylone sa w silniku
+  (505 import 20, 541/544, 661/685/688 Born blokow m_L); kwantowanie L_z z dynamiki zamkniete negatywnie (419/423, 444, 868/869);
+  726: faza jednoznaczna na nachylonej plaszczyznie dokladnie w EBK; 409b: orbita plaska = stan rozciagniety wzgledem wlasnej osi,
+  stanu nierozciagnietego model nie opisuje, m_l wzgledem stalej osi brak.  Wybor autora: "Formalny bez pola".
+PYTANIE.  Czy stan m_l < l jest dla klasycznej orbity czyms wiecej niz orbita nachylona, co znaczy przejscie pi i czy wagi CG wynikaja
+  z usrednienia po precesji plaszczyzny.
+TEZA.  (a) Pojedyncza orbita silnika (ustalony wektor L, ustalony wezel) odpowiada stanowi koherentnemu |l, l> wzgledem L^, czyli
+  wzgledem stalej osi z mieszaninie m z wagami dwumianowymi -- nie stanowi |l, m < l>.  (b) Stan |l, m> odpowiada torusowi EBK
+  (stozek orbit nachylonych o cos i = m/(l + 1/2) z dowolnym azymutem wezla): zgodnosc z QM z dokladnoscia do czlonow hbar^2.
+  (c) Przejscie pi istnieje tylko wzgledem osi innej niz L^; jego waga z usrednienia stozka rozni sie od CG o czlony hbar^2 (jak 505).
+  Bez pola energia nie zalezy od m, wiec m_l jest etykieta orientacji; pomiary zalezne od m wymagaja orientacji z wzbudzenia (1053).
+REGULY (ana1300.py; l = 1..6 albo 1..4; m = 0..l).
+ R1  <cos^2 theta>_QM (calka |Y_lm|^2) = 1/2 (L^2 - m^2 - 3/4)/(L^2 - 1), L = l + 1/2, do 1e-9 (tozsamosc, rachunek przed preregiem);
+     stozek 1/2 (1 - m^2/L^2) rozni sie, a max_m |stozek - QM| maleje monotonicznie z l (1..6).  Przewidywanie: TAK.
+ R2  Pojedyncza orbita nachylona o i (stan koherentny): p_m = C(2l, l+m) x^(l+m) (1-x)^(l-m), x = cos^2(i/2); max po i: p_m < 1 dla
+     m < l, = 1 dla m = l (i = 0); maksimum przy cos i = m/l (przewidywane l 1 m 0: 0,5; l 2 m 0: 0,375, m 1: 0,421875).  Przewidywanie: TAK.
+ R3  Udzial |Y_lm|^2 w obszarze klasycznym torusa sin theta >= |m|/(l + 1/2) >= 0,75 dla l = 1..6, wszystkich m (szacunek l 1 m 1 0,91,
+     l 6 m 6 ok. 0,83).  Przewidywanie: TAK.
+ R4  Udzial pi w przejsciu l -> l-1: stozek orbit sigma+ (wzgledem wlasnej osi) przy cos i = m/(l + 1/2) rozni sie od CG o > 1e-3 dla
+     kazdego (l, m), l = 1..4 (przewidywane l 1: m 0 QM 1 wobec 0,5, m 1 QM 0 wobec 0,278), a max_m |roznica| maleje z l.  Raport tez dla
+     cos i = m/l i m/sqrt(l(l+1)).  Przewidywanie: TAK.
+ R5  (spojnosc 409b) Dla m = l: CG daje tylko q = +1 (l = 1..6), orbita plaska wzgledem wlasnej osi (c = 1) tez tylko q = +1.
+     Przewidywanie: TAK.
+DECYZJA  R1-R5 TAK -> wiersz bilansu: "m_l < l to wlasnosc torusa (stozka orbit z dowolnym wezlem), nie pojedynczej orbity; orbita
+  silnika = stan koherentny; wagi m i pi z usrednienia stozka do hbar^2; bez pola m_l = etykieta orientacji" i opis 409b uzupelniony;
+  kod bez zmian.  R2 lub R5 NIE -> raport (teza a bledna).  R1, R3, R4 NIE -> raport rozmiaru czlonow hbar^2.
+LIMITS.  Bez pola, tylko czesc katowa (radialna bez zmian, energia niezalezna od m); bez spinu -- kanaly H F = 0 / F = 1 i p-Ps / o-Ps
+  nie dotycza (wynik ten sam dla obu, czesc orbitalna).  Bez porownania z pomiarem (przeglad formalny; pomiary polaryzacji zaleza od
+  wzbudzenia, 1053).
+UJAWNIENIE.  Przed preregiem: wzor R1 wyprowadzony recznie z <cos^2 theta>_lm = 1/3 + (2/3)(l(l+1) - 3m^2)/((2l+3)(2l-1)); maksimum R2
+  analitycznie (x = (l+m)/2l); szacunki R3 i R4 recznie; funkcja cone_weights sprawdzona raz dla c = 1 i c = 0 (konwencja skladowych:
+  1 / 0 / 0 i 0,25 / 0,5 / 0,25) po poprawce znaku -- reszta skryptu nie uruchomiona.  505 (wagi Lorentza wobec CG w basenach pola) znane.

@@ -1,0 +1,29 @@
+PREREG 1294 2026-12-24 07:15:11 -- TAON (tau, antitau) W LISCIE CZASTEK SILNIKA I PROGNOZA UKLADU e- tau+ (ZMIANA KODU: NOWE GATUNKI; g = 2).
+Zapisany PRZED zmiana kodu i PRZED sonda.  Drzewo 3f7b73a8.  Polecenie autora: "Wprowadzmy taon i uklad elektron-antytaon";
+  po moim pytaniu (g_tau mierzony tylko do kilku %; rozpad slaby zakrywa strukture) wybor: "g = 2 + prognoza".
+WEJSCIA (mierzone): masa tau 1776,93 +- 0,09 MeV (PDG 2024, Phys. Rev. D 110, 030001; srednia zdominowana przez Belle II 2023)
+  -> 1776,93 x 1,782661921e-30 kg = 3,16766544728e-27 kg (przeliczenie wlasne; CODATA 2022 w kg nie sprawdzona -- ujawnione);
+  ladunek -e (tau-), +e (antitau); g = 2 dokladnie: pomiar a_tau tylko przedzial -0,039 < a_tau < 0,032 (95 % CL, CMS PbPb,
+  gamma gamma -> tau tau), wiec g = 2 lezy w pomiarze, bez importu teorii SM (a_tau SM ok. 1,177e-3 -- NIE uzyte).
+  Czas zycia 290,3 +- 0,5 fs (PDG 2024) -- NIE wchodzi do silnika (oddzialywanie slabe poza modelem); szerokosc hbar/tau
+  2,2674 meV = 548,24 GHz -- granica.
+KOD: modules/particle_species.hpp -- gatunki tau, antitau; selectableSpecies 6 -> 8 (tylko wyszukiwanie po nazwie --pair);
+  komentarz configuration_panel.hpp.  Bramki importow #24 - #27 bez zmian (e- tau+ bez Lamba #25, bez teorii HFS #26).
+PRZEWIDYWANIA (skalowanie z mionium silnika p1290_Mu.txt, przed kodem):
+  wiazanie e- tau+ = wiazanie Mu x mu_red(e tau)/mu_red(e mu) = 3 288 896 159,07 MHz = 13,6017 eV;
+  HFS 1S silnika (kontakt bez #26, g_tau = 2): 268,72 - 268,77 MHz (Fermi skalowany z Mu 4463,30 / 4464,20 MHz; odrzut inny),
+    U(F = 1) = +1/4 HFS, U(F = 0) = -3/4 HFS;
+  Lamb 2S1/2 - 2P1/2 silnika bez #25: tylko wlasne czesci silnika (czesc anomalna g_e) -- rzad +70 MHz (szacunek, bez reguly);
+  para tau,positron = antitau,electron w kazdej liczbie (sprzezenie C, te same masy i |g|).
+REGULY.
+ R1  Regresja (runs/reg.sh, uklad 1290; stary = git archive commitu tego preregu, nowy; 6 biegow 1, 2, L2, 5Ps, 5H, 6):
+     nowy = stary bajt w bajt we wszystkich 6 (nowe gatunki nie zmieniaja istniejacych par).  Walidacja autora PASS.  Przewidywanie: TAK.
+ R2  Sonda p1160 (../section-1160/p1160.cpp bez zmian) dla "antitau,electron": wiazanie = przewidywane do 1e-9 wzglednie;
+     "tau,positron" = "antitau,electron" w kazdej linii poza nazwa (bajt w bajt).  Przewidywanie: TAK.
+ R3  HFS 1S silnika e- tau+ w przedziale 268,72 +- 0,5 % (267,4 - 270,1 MHz); F = 1 / F = 0 osobno.  Przewidywanie: TAK.
+ R4  (granica) szerokosc rozpadu slabego 548,24 GHz > 100 x HFS 1S i > 10 x (2P3/2 - 2P1/2) silnika; jedyna linia rozdzielona:
+     1S - 2S.  Przewidywanie: TAK.
+DECYZJA  R1, R2 TAK -> gatunki domyslnie dostepne (commit); R3 / R4 -- raport; ktorakolwiek z R1, R2 NIE -> kod cofniety.
+LIMITS.  Pomiaru e- tau+ brak (nie zaobserwowany); importy QED dla tau nie rozszerzane; rozpad slaby, a_tau, rozmiar -- poza silnikiem.
+  Kanaly F = 0 / F = 1 osobno.
+UJAWNIENIE.  Przed preregiem: masa i czas zycia z PDG (wyszukiwarka), przedzial a_tau (CMS); szacunki szerokosci i HFS liczone recznie.

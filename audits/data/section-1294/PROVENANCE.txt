@@ -1,0 +1,6 @@
+AUDYT 1294 -- PROVENANCE (TAON W LISCIE CZASTEK; PROGNOZA e- tau+; g = 2)
+Prereg prereg1294.txt (przed kodem).  Kod: modules/particle_species.hpp (tau, antitau, selectableSpecies 8), komentarz
+  modules/configuration_panel.hpp.  Sonda ../section-1160/p1160.cpp bez zmian -> out/p1294_etau.txt ("antitau,electron"),
+  out/p1294_taupos.txt ("tau,positron").  ana1294.py -> out/ana1294.txt.  Regresja runs/reg.sh -> out/regression1294.txt;
+  walidacja runs/val.sh (autor) -> out/validation1294.txt.
+Zrodla: PDG 2024 (masa, czas zycia tau), CMS gamma gamma -> tau tau PbPb (przedzial a_tau).

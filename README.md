@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Spin pary w chwili styku wybierany tak samo jak przy powstaniu pozytonium (audyt 1307)
+
+Lukę z audytu 1306 zamknęliśmy tą samą regułą, której silnik używa, gdy elektron i pozyton tworzą atom: w chwili styku losujemy,
+czy para jest w stanie singletowym (anihiluje w dwa fotony) czy trypletowym (w trzy), z prawdopodobieństwem zależnym od tego, jak
+ustawione są ich spiny. Przy zupełnie losowych spinach singlet wypada średnio w co czwartym przypadku -- tak jak w mechanice
+kwantowej -- i w naszej próbce wypadł w 48 przelotach na 200. Średnia anihilacja w dwa fotony nie jest już dwa razy za duża.
+Silnik wypisuje to na razie tylko na wydruku; ruch cząstek się nie zmienia.
+
 #### Silnik liczy już szansę anihilacji w locie -- na razie tylko na wydruku (audyt 1306)
 
 Regułę z audytu 1305 wpisaliśmy do silnika. Przy każdym przelocie elektronu obok pozytonu silnik wypisuje teraz, z jakim

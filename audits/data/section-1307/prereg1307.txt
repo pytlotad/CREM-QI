@@ -20,3 +20,25 @@ DECYZJA  R3 TAK -> wybor Borna przy kontakcie usuwa czynnik 1,92 z 1306; wydruk 
 LIMITS.  Tylko e+e-; pomiaru brak (1304); rzut na spinach startu (izotropowe z eksperymentu 5), bez precesji przed kontaktem.
 UJAWNIENIE.  Kod napisany, sprawdzona skladnia (-fsyntax-only), nie budowany do biegu; skrypty nie uruchomione; <P_S> = 1/4 dla
   spinow izotropowych policzone recznie.
+
+UZUPELNIENIE 1 (2026-12-24 21:45:27)
+CZASY.  Prereg, kod i skrypty: commit a3a96003 (21:20).  runs/all.sh raz: budowa do 21:23, F_old 21:25, F_new 21:27, A05 21:33,
+  A10 21:39, A50 21:45; rc 0 we wszystkich.  Potem ana1307.py.
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1307.txt).  F bajtowo rowne; wiersze INFLIGHT1306 jak w 1306.  <P_S> 0,2399, singletow wylosowanych 48/200 przy kazdej
+  energii.  Srednie po spinach z Borna (HT z probki) wobec kwadratury 1306 x 1/4 (2 gamma) i x 3/4 (3 gamma) [cm^2]:
+  0,5 eV 2 gamma 2,692e-21 +- 3,1e-22 / 2,908e-21, 3 gamma 7,437e-24 +- 7,1e-25 / 7,688e-24;
+  1 eV 1,343e-21 +- 1,6e-22 / 1,456e-21, 3,690e-24 +- 3,7e-25 / 3,848e-24;
+  5 eV 2,677e-22 +- 3,2e-23 / 2,945e-22, 7,363e-25 +- 7,5e-26 / 7,785e-25.
+  Ta sama probka z w silnika (1306): 2 gamma 5,383e-21 / 2,687e-21 / 5,354e-22; stosunek Born / w = 0,500 w kazdym zdarzeniu.
+  Przeliczenie P: max 8,0e-13 / 1,0e-12 / 7,0e-13.  Na 600: <P_S> 0,2399 +- 0,0058 (-1,73 SE), singlety 0,2400 +- 0,0177 (-0,57 SE).
+WERDYKTY.  R1 TAK, R2 TAK, R3 TAK, R4 NIE (1,0e-12 przy A10, prog 1e-12).
+PO FAKCIE (nie werdykt).  (a) R4: prog 1e-12 lezal na granicy precyzji wydruku %.12e (kazde pole zaokraglone do ~5e-13 wzglednie,
+  iloczyn trzech pol do ~1e-12) -- blad planu, nie kodu; wartosci 7e-13 - 1,0e-12 to zaokraglenie.  (b) Seed 1306 przy kazdej
+  energii daje te same spiny startu (<P_S> i 48 singletow identyczne) -- niezaleznych zdarzen jest 200, nie 600; przeliczone na 200:
+  <P_S> -1,01 SE, singlety -0,33 SE -- R3 bez zmian.  (c) Born / w = 1/2 dokladnie w kazdym zdarzeniu: dla e+ e- s1.s2 = -cos(mu1, mu2),
+  wiec P_S = (1 + cos)/4 = w/2 (to samo, co komentarz 420 w crem_collapse.hpp) -- czynnik 1,92 z 1306 to dokladnie 2 x <w>/(1/2).
+  (d) HT z Borna lezy 0,7-0,8 SE ponizej kwadratury przy kazdej energii (te same b w trzech biegach, wiec nie niezalezne).
+DECYZJA.  Wg prereg (R3 TAK): wybor Borna przy kontakcie usuwa czynnik 1,92 -- srednia po spinach 2 gamma i 3 gamma zgodna z singletem
+  1/4 i trypletem 3/4.  Wydruk CREM_INFLIGHT_BORN zostaje.  Przeniesienie anihilacji w locie do dynamiki (zdarzenie, fotony) osobnym
+  krokiem i decyzja autora.  Kod domyslny bez zmian.

@@ -1,0 +1,30 @@
+PREREG 1302 2026-12-24 20:11:07 -- ZESPOL ORBIT SILNIKA ZAMIAST JEDNEJ TRAJEKTORII: CZY DODATNI ZESPOL STANOW KOHERENTNYCH ODTWARZA POLARYZACJE
+KOLOWA LYMAN ALFA PO SPLATANIU SPIN-ORBITA (OFFLINE, KOD BEZ ZMIAN, BEZ WIERSZA CHI^2).
+POLECENIE.  "Zrobmy 3" po 1301 (zespol stanow zamiast pojedynczej trajektorii dla mieszaniny m po splataniu spin-orbita).  Przed
+  startem pytanie do autora: nierownosc (1 + c^2)/2 >= c zamyka kandydata z gory; wybor autora: "Zespol mimo to" -- policzyc
+  liczbowo, jak blisko podchodzi.
+UKLAD.  Jak 1301: 2p, m_L = +1 wzdluz osi obserwacji z, spiny nieuporzadkowane, foton wzdluz z, R = P3/L_perp; FS 10969,044328 MHz
+  (1298), Gamma/2pi 99,7 MHz.  Glownie sama FS, bo tam QM (teoria, nie odniesienie) daje ostro R = 1 przy <L_z> = 7/9.  Przy samej FS
+  ruch modelu to czysta precesja L i S wokol stalego J z czestoscia a|J|, L startuje wzdluz z: c(t) = cos^2 al + sin^2 al cos(wt);
+  srednie z waga Gamma e^{-Gamma t} analitycznie (bez ODE).  Foton z orbity: natezenie ~ 1 + c^2, czesc kolowa ~ 2c (1053b).
+  Zespoly: E1 -- S izotropowe (|S| = 1 Langera), bez wyboru j (kwadratura Gaussa 4000 wezlow); E2 -- |J| = j + 1/2 z reguly Borna
+  (1301), warianty A i B; E3 -- zespoly statyczne z populacjami m QM: E3a stozki 1300 (c = 2/3 dla m = +1, 0 dla m = 0), E3b orbita
+  c = 1 dla m = +1 i stozek c = 0 dla m = 0, E3c wszystkie orbity c = <L_z>_QM / l (optimum Jensena).
+  Twierdzenie (Jensen, czas i zespol): kazdy dodatni zespol orbit daje R <= 2<c>/(1 + <c>^2), rownosc tylko przy stalym c.
+REGULY (ana1302.py).
+ R1  Kontrola: E2 wariant A analitycznie = 0,902614 z ODE 1301 (do 1e-4).  Przewidywanie: TAK (recznie 0,90261).
+ R2  Nierownosc Jensena spelniona dla kazdego zespolu.  Przewidywanie: TAK.
+ R3  (glowna) najwiekszy R sposrod E1, E2A, E2B, E3a, E3b, E3c < 0,98 (QM: 1).  Przewidywanie: TAK.
+ R4  Granica Jensena przy <c> = <L_z>_QM (sama FS, 7/9) < 0,98: zaden dodatni zespol z poprawnym <L_z> nie daje R = 1.
+     Przewidywanie: TAK (recznie 0,9693).
+ R5  FS + hfs: granica Jensena przy <L_z>_QM (0,745152 z 1301) < R_QM (0,960776).  Przewidywanie: TAK (recznie 0,958, zapas maly).
+ Raport: R i <c> kazdego zespolu, kanaly j w E2; QM osobno dla 1S F = 0 i F = 1 oraz populacje p_m.
+DECYZJA  R3 i R4 TAK -> w bilansie: mieszanina m po splataniu spin-orbita nie wynika z zadnego dodatniego zespolu orbit silnika
+  (granica Jensena), kandydat zamkniety negatywnie; R3 lub R4 NIE -> opis zespolu, ktory podchodzi najblizej, jako kandydat na
+  regule zespolu.  Kod bez zmian w obu przypadkach.
+LIMITS.  Pozytonium nie liczone (p-Ps / o-Ps brak).  Bez pomiaru (1053; QM tylko teoria).  E1 i E2 bez hfs (hfs w zespole izotropowym
+  wymagalaby wyboru A bez j); FS + hfs tylko przez granice R5.  Dlugosci Langera; normalizacja c = L_z / l dla QM (stan koherentny
+  |1,1>: <L_z> = 1 <-> c = 1).
+UJAWNIENIE.  Przed preregiem znane: wyniki 1301 (QM 1,000000 / 0,960776, <L_z> 0,777796 / 0,745152, model E2A 0,902614); recznie
+  policzone: E2A 0,90261, E3a 84/109 = 0,7706, E3b 7/8 = 0,875, granice 0,9693 i ~0,958.  Skrypt napisany, sprawdzona tylko skladnia,
+  nie uruchomiony.

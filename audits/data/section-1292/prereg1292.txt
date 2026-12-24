@@ -1,0 +1,33 @@
+PREREG 1292 2026-12-24 07:03:26 -- PROTONIUM (p pbar): PROGNOZA SILNIKA I GRANICA MODELU WOBEC POMIAROW LEAR (SONDA, BEZ ZMIANY KODU).
+Zapisany PRZED uruchomieniem sondy dla pary proton,antiproton.  Drzewo 0143263e.  Polecenie autora: "Zrobmy protonium";
+  po moim ostrzezeniu (obserwable protonium zdominowane przez oddzialywanie silne, ktorego model nie ma) wybor: "Prognoza + granica".
+POMIARY (sprawdzone w zrodlach przed preregiem; tresc przez agenta pobierajacego i pdftotext):
+  1S (srednia po spinie): przesuniecie silne 712,5 +- 20,3 eV, szerokosc 1054 +- 65 eV; rozdzielenie "tentative": 3S1 785 +- 35 eV,
+    940 +- 80 eV; 1S0 440 +- 75 eV, 1200 +- 250 eV -- Augsburger et al., Nucl. Phys. A 658, 149 (1999), PS207, wg J.-M. Richard,
+    Front. Phys. 8, 6 (2020), arXiv:1912.07385, sekcja 5.  Charakter odpychajacy (Richard): poziom 1S wyzej, linia K alpha nizej;
+    P. Indelicato, Phys. Scr. T112, 20 (2004), physics/0409058: "-712.5+-25.3 eV", linia "around 8.7 keV" (niepewnosc 25,3 vs 20,3
+    -- rozbieznosc przegladow; przyjmuje 20,3 z Richarda, raportuje obie).
+  2P: Gotta et al., Nucl. Phys. A 660, 283 (1999), wg Richarda: 2(3P2, 1P1, 3P1) przesuniecie ~0, szerokosc 38 +- 9 meV; 2 3P0
+    przesuniecie -139 +- 28 meV (przyciagajace), szerokosc 489 +- 30 meV.
+  Teoria QED linii K alpha bez oddzialywania silnego: nie znalazlem wartosci w przeczytanych zrodlach -- czesc EM silnika bez
+    odniesienia (tylko spojnosc skalowania).
+PRZEWIDYWANIA (skalowanie z mas, liczone recznie przed sonda; m_p/m_e 1836,15267343, alpha^-1 137,035999177):
+  wiazanie 1S mu c^2 alpha^2 / 2 = 12 491,065 eV, a_B 57,640 fm; K alpha w rzedzie Bohra 9 368,30 eV (silnik: plus wlasne poprawki
+  alpha^4 rzedu eV, bez VP -- import #27 bramkowany do mu p i mu mu); tau para = tau Ps para (125,1614 ps) x m_e/m_p = 68,17 fs,
+  Gamma 9,66 meV; tau orto = 142,0457 ns x m_e/m_p = 77,36 ps, Gamma 8,51 ueV (czynniki QED #11 wziete z Ps, jak 1286); stany P:
+  szerokosc anihilacji 0 (kontakt tylko S).
+REGULY.
+ R1  (spojnosc) Sonda p1286 (../section-1286/p1286.cpp bez zmian) dla "proton,antiproton": wiazanie = 12 491,065 eV do 1e-6
+     wzglednie; tau para / orto = Ps (1286) x m_e/m_p do 1e-6 wzglednie.  Przewidywanie: TAK.
+ R2  (granica, glowna; osobno 1S0 / 3S1) Szerokosc anihilacji silnika / zmierzona < 1e-3 w obu kanalach (para wobec 1200(250),
+     orto wobec 940(80) eV; tez wobec sredniej 1054(65)); przesuniecie 1S silnika ponad EM = 0, wiec reszta wobec pomiaru
+     > 10 sigma w sredniej i w 3S1.  Przewidywanie: TAK (model nie ma oddzialywania silnego).
+ R3  (granica, 2P) Szerokosc anihilacji 2P silnika = 0 wobec 38(9) meV i 489(30) meV (3P0); przesuniecie 3P0 -139(28) meV -- brak.
+     Przewidywanie: TAK.
+DECYZJA  Bez zmiany kodu.  Wynik: zapis prognozy EM i granicy (oddzialywanie silne -- poza modelem) w Model.md, README, Artykul.
+  Zadnego importu epsilon / Gamma (tautologia: wejscie = pomiar).
+LIMITS.  Silnik bez VP dla p pbar (rzad 10 eV w K alpha przy lambda_e / a_B 6,7 -- szacunek, bez zrodla), bez rozmiaru p i pbar,
+  bez anihilacji na mezony; spin: HFS silnika z momentow magnetycznych p / pbar raportowana bez pomiaru (1S nierozdzielone w
+  pomiarze tylko "tentative").  1S0 / 3S1 osobno w kazdej regule.
+UJAWNIENIE.  Znalem przed preregiem rzad wielkosci pomiarow (1 keV) i to, ze silnik skaluje kontakt z masa (1286, 1290).  Wartosci
+  przewidywane policzone recznie przed sonda; sonda nie byla uruchamiana dla tej pary w tej sesji.

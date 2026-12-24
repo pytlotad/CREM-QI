@@ -1,0 +1,5 @@
+AUDYT 1292 -- PROVENANCE (PROTONIUM: PROGNOZA SILNIKA I GRANICA; BEZ ZMIANY KODU)
+Prereg prereg1292.txt (przed sonda).  Sonda ../section-1286/p1286.cpp bez zmian, argument "proton,antiproton", budowa
+  g++ -O2 -std=c++20 -I. $(root-config --cflags) ... $(root-config --libs) -> out/p1292_pp.txt (+ .err).
+ana1292.py -> out/ana1292.txt.  Pomiary: Augsburger et al. NPA 658, 149 (1999); Gotta et al. NPA 660, 283 (1999) -- wg Richard,
+  Front. Phys. 8, 6 (2020) arXiv:1912.07385 i Indelicato, Phys. Scr. T112, 20 (2004) physics/0409058.

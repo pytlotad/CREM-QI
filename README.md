@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Elektron przelatujący obok pozytonu, antymionu i protonu: odbicie, nie zderzenie (audyt 1303)
+
+Wystrzeliliśmy w silniku elektron o energii 1 eV w stronę spoczywającego pozytonu, antymionu i protonu, tak by minął każdy z nich
+o 0,1 nanometra. Pytanie brzmiało: czy przyciąganie ładunków przeciwnych ściągnie go do zderzenia? Nie ściągnęło -- w żadnym z 60
+przelotów. Elektron zakręcał ostro wokół celu i wracał prawie tam, skąd przyleciał (odchylenie o 172 stopnie przy pozytonie, 164
+przy antymionie i protonie), zbliżając się najwyżej na 3,5-7 pikometrów, a więc kilkanaście do kilkudziesięciu razy dalej niż
+granica, przy której nasz model punktowy przestaje działać. Powód jest prosty: im bliżej celu, tym szybciej elektron musi krążyć,
+a ten "odśrodkowy" opór rośnie szybciej niż przyciąganie. Żeby doszło do zderzenia, elektron musiałby celować około pięć razy
+dokładniej. Liczby zgadzają się z klasycznym wzorem Rutherforda do ułamka promila. Elektron ani razu nie wypromieniował fotonu i
+nie został złapany. Do eksperymentu dodaliśmy tylko przełącznik ustawiający stały parametr zderzenia; domyślnie nic się nie zmienia.
+
 #### Wiele orbit naraz też nie odtwarza tej polaryzacji (audyt 1302)
 
 Po audycie 1301 zostało pytanie, czy rozbieżność zniknie, jeśli zamiast jednej orbity weźmiemy całą ich rodzinę -- na przykład

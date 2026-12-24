@@ -1,0 +1,74 @@
+CREM attribution: publications based on this program or modified versions should cite https://github.com/pytlotad/CREM-QI and credit Tadeusz Slawomir Pytlos (tadeusz.slawomir.pytlos@gmail.com).
+External magnetic field: none.
+Charge radiation reaction: individual (reduced-order Landau-Lifshitz per particle).
+Trajectory integrator: adaptive symmetric second-order step.
+Pair: electron + antimuon (reduced mass 0.995187 m_e, Bohr radius 1.00484 a0, binding 13.5402 eV).
+Starting separation: a_n = 1 a_pair (n = 1) = 53.1736 pm -- an initial condition for the classical inspiral, not a claimed energy eigenstate.
+Charge radiation reaction switched to stochastic (photons) for experiment 5 -- one-photon capture with the forced estimator, the default since audit 552; --radiation-reaction individual keeps the classical capture of the continuous drag.
+Interaction experiment: EACH particle's lab kinetic energy ~ N(0.874184, 0) eV truncated at 0.0174837 eV, drawn independently, so the pair carries a net momentum and the centre of mass moves; K_CM below is the invariant derived from the two, and each trajectory is integrated in that COM frame.  (b_y,b_z) ~ N_2(0, sigma^2 I), hence b ~ Rayleigh(sigma = 100 pm), truncated by rejection at R_match/2; both dipoles isotropic.
+Start/escape separation 1329.34 pm; collision boundary 0.265868 pm; bound states observed for 8 orbits (capped at 0.2 fs).
+Running 20 interaction trajectories on 4 workers.
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877019e-12 Ecoul=9.951869e-01/9.951619e-01 Edd=-7.922443e-11/-4.201243e-11 Ecd=-7.120899e-09/-7.120646e-09 Edar=4.235321e-08/4.235249e-08 Econ=0.000000e+00/0.000000e+00 rad=1.936526e-03 L=5.098362e-01 t=2.338376e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877075e-12 Ecoul=9.951869e-01/9.960903e-01 Edd=-4.703852e-11/4.269397e-11 Ecd=1.622705e-08/1.622676e-08 Edar=4.235321e-08/4.237119e-08 Econ=0.000000e+00/0.000000e+00 rad=1.934580e-03 L=5.098391e-01 t=2.338193e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.876976e-12 Ecoul=9.951869e-01/9.951602e-01 Edd=1.076615e-10/1.811249e-10 Ecd=-8.636828e-09/-8.636515e-09 Edar=4.235321e-08/4.235247e-08 Econ=0.000000e+00/0.000000e+00 rad=1.935926e-03 L=5.098361e-01 t=2.338376e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.876968e-12 Ecoul=9.951869e-01/9.947457e-01 Edd=-2.145129e-11/4.760365e-11 Ecd=-1.884967e-08/-1.884901e-08 Edar=4.235321e-08/4.234412e-08 Econ=0.000000e+00/0.000000e+00 rad=1.937309e-03 L=5.098350e-01 t=2.338457e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877073e-12 Ecoul=9.951869e-01/9.961118e-01 Edd=5.187457e-11/-9.824840e-12 Ecd=1.724363e-08/1.724324e-08 Edar=4.235321e-08/4.237162e-08 Econ=0.000000e+00/0.000000e+00 rad=1.934596e-03 L=5.098392e-01 t=2.338189e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877079e-12 Ecoul=9.951869e-01/9.962789e-01 Edd=-3.766359e-12/-5.238494e-11 Ecd=2.153621e-08/2.153575e-08 Edar=4.235321e-08/4.237499e-08 Econ=0.000000e+00/0.000000e+00 rad=1.934156e-03 L=5.098398e-01 t=2.338156e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877026e-12 Ecoul=9.951869e-01/9.953453e-01 Edd=1.004436e-10/-2.151307e-11 Ecd=-2.197940e-09/-2.197855e-09 Edar=4.235321e-08/4.235618e-08 Econ=0.000000e+00/0.000000e+00 rad=1.935536e-03 L=5.098368e-01 t=2.338340e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877055e-12 Ecoul=9.951869e-01/9.960079e-01 Edd=-9.577228e-11/-1.419329e-10 Ecd=1.438749e-08/1.438718e-08 Edar=4.235321e-08/4.236953e-08 Econ=0.000000e+00/0.000000e+00 rad=1.935523e-03 L=5.098389e-01 t=2.338210e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.876976e-12 Ecoul=9.951869e-01/9.947296e-01 Edd=1.407325e-10/9.785318e-11 Ecd=-1.903380e-08/-1.903335e-08 Edar=4.235321e-08/4.234380e-08 Econ=0.000000e+00/0.000000e+00 rad=1.936493e-03 L=5.098349e-01 t=2.338460e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.876983e-12 Ecoul=9.951869e-01/9.952843e-01 Edd=1.389061e-10/4.271963e-11 Ecd=-4.614599e-09/-4.614357e-09 Edar=4.235321e-08/4.235496e-08 Econ=0.000000e+00/0.000000e+00 rad=2.416910e-03 L=5.098365e-01 t=2.338352e-15
+Interaction trajectories: 10/20
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877028e-12 Ecoul=9.951869e-01/9.952425e-01 Edd=5.547994e-11/-4.092924e-11 Ecd=-5.061804e-09/-5.061687e-09 Edar=4.235321e-08/4.235412e-08 Econ=0.000000e+00/0.000000e+00 rad=1.935730e-03 L=5.098365e-01 t=2.338360e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877050e-12 Ecoul=9.951869e-01/9.959742e-01 Edd=1.729297e-10/1.416218e-10 Ecd=1.397618e-08/1.397589e-08 Edar=4.235321e-08/4.236885e-08 Econ=0.000000e+00/0.000000e+00 rad=1.934350e-03 L=5.098388e-01 t=2.338216e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877052e-12 Ecoul=9.951869e-01/9.959352e-01 Edd=1.458998e-10/1.901510e-10 Ecd=1.214479e-08/1.214455e-08 Edar=4.235321e-08/4.236807e-08 Econ=0.000000e+00/0.000000e+00 rad=1.934487e-03 L=5.098386e-01 t=2.338224e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877058e-12 Ecoul=9.951869e-01/9.959448e-01 Edd=-1.871309e-11/-9.543809e-11 Ecd=1.319243e-08/1.319211e-08 Edar=4.235321e-08/4.236826e-08 Econ=0.000000e+00/0.000000e+00 rad=1.935054e-03 L=5.098387e-01 t=2.338222e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877052e-12 Ecoul=9.951869e-01/9.958843e-01 Edd=-7.214880e-11/7.018886e-13 Ecd=1.175791e-08/1.175766e-08 Edar=4.235321e-08/4.236704e-08 Econ=0.000000e+00/0.000000e+00 rad=1.934484e-03 L=5.098385e-01 t=2.338234e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.876998e-12 Ecoul=9.951869e-01/9.956257e-01 Edd=1.960435e-11/-2.327277e-12 Ecd=3.414616e-09/3.414584e-09 Edar=4.235321e-08/4.236185e-08 Econ=0.000000e+00/0.000000e+00 rad=1.935148e-03 L=5.098375e-01 t=2.338285e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877021e-12 Ecoul=9.951869e-01/9.954791e-01 Edd=-7.235559e-11/-1.529845e-10 Ecd=-2.158017e-10/-2.158344e-10 Edar=4.235321e-08/4.235889e-08 Econ=0.000000e+00/0.000000e+00 rad=1.935035e-03 L=5.098371e-01 t=2.338314e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.876946e-12 Ecoul=9.951869e-01/9.948686e-01 Edd=-2.040865e-11/6.215947e-11 Ecd=-1.613550e-08/-1.613495e-08 Edar=4.235321e-08/4.234660e-08 Econ=0.000000e+00/0.000000e+00 rad=1.936342e-03 L=5.098353e-01 t=2.338433e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877021e-12 Ecoul=9.951869e-01/9.957565e-01 Edd=8.688535e-11/9.009335e-11 Ecd=8.539871e-09/8.539677e-09 Edar=4.235321e-08/4.236446e-08 Econ=0.000000e+00/0.000000e+00 rad=1.935767e-03 L=5.098381e-01 t=2.338259e-15
+CAPDUMP out=Scattering K=9.951869e-01 b=1.000000e-10 rmin=6.877084e-12 Ecoul=9.951869e-01/9.960716e-01 Edd=-6.415843e-11/-7.169613e-11 Ecd=1.625180e-08/1.625143e-08 Edar=4.235321e-08/4.237081e-08 Econ=0.000000e+00/0.000000e+00 rad=1.934333e-03 L=5.098391e-01 t=2.338197e-15
+Interaction trajectories: 20/20
+
+Explicit outcome-censoring model:
+  physical outcome observed / administratively censored / numerical failure = 20 / 0 / 0
+  P(physical classification | K_CM,b): constant rate 1 (20/20); covariate effects not estimable
+  P(numerical failure | K_CM,b): constant rate 0 (0/20); covariate effects not estimable
+  IPCW positivity: min fitted completion probability=1, max clipped weight=1 (floor 0.05), effective N=20
+  IPCW assumption: physical classification is missing at random conditional on sampled (K_CM,b); NumericalFailure is modeled separately and is not called a physical event.
+
+Interaction outcome summary (20 trajectories):
+  Collision              0  (0.0%)
+  Scattering            20  (100.0%)
+  Para-Positronium       0  (0.0%)
+  Ortho-Positronium      0  (0.0%)
+Para = parallel magnetic moments (antiparallel spins, S=0); ortho = antiparallel moments (S=1).
+IPCW physical-class distribution under MAR(K_CM,b) (Hajek normalized):
+  Collision                0%
+  Scattering             100%
+  Para-Positronium         0%
+  Ortho-Positronium        0%
+This is a censoring-sensitivity estimate, not a replacement for the raw counts above.
+
+Sampled beam parameters:
+  all trajectories   <K_CM> = 0.995187 eV,  <b> = 100 pm
+  Scattering        <K_CM> = 0.995187 eV,  <b> = 100 pm
+Bookkeeping identity residual (not a conservation test): median 8.37256e-05; independent |dE_LL-vs-flux|/E_rad median 1.00956.
+Capture observables (audit 393): sigma_capture = 0 +/- 0 barn over 20 classified events (Horvitz-Thompson weights of the truncated Rayleigh b); Kramers total at <E_CM> = 0.995187 eV: 5462.29 barn (ratio 0); para:ortho = 0:0; classical radiative capture (Delta E_dipole > E) at <E_CM>: 2.57872e+07 barn (audit 394)
+  self-tests: HT weight over b < 2 sigma / (pi (2 sigma)^2) = 0.824361 +/- 0; Kramers sum / integral form at eta^2 = 1e4: 1.12533
+Saved plot: distributions/5_3_b_1_capture_cross_section.pdf
+Saved plot: distributions/5_3_b_2_captured_level_distribution.pdf
+Saved plot: distributions/5_3_b_3_captured_angular_momentum.pdf
+Saved plot: distributions/5_3_b_4_capture_spin_channels.pdf
+Saved plot: distributions/5_1_b_1_outcome_summary.pdf
+Saved plot: distributions/5_1_a_2_collision_energy.pdf
+Saved plot: distributions/5_1_a_3_impact_parameter.pdf
+Saved plot: distributions/5_1_a_4_dipole_alignment.pdf
+Saved plot: distributions/5_1_b_5_diagnostic_collapse_time_para.pdf
+Saved plot: distributions/5_1_b_6_diagnostic_collapse_time_ortho.pdf
+Saved plot: distributions/5_2_b_1_diagnostic_summary.pdf
+Saved plot: distributions/5_2_b_2_censoring_vs_energy.pdf
+Saved plot: distributions/5_2_b_3_censoring_vs_impact_parameter.pdf
+Saved plot: distributions/5_2_b_4_censoring_model_summary.pdf
+Saved scientific-reference catalogue: ScientificalReferences.txt

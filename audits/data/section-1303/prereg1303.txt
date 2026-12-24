@@ -32,3 +32,28 @@ LIMITS.  Klasyczny tor przy b = 100 pm jest ponizej dlugosci fali: lambda de Bro
   sensowny dla zespolu, ale pojedynczy tor o b = 0,1 nm nie ma odpowiednika pomiarowego.  Brak pomiaru dla pojedynczego b; Mott
   (nierozroznialnosc) nie dotyczy, bo czastki sa rozne.
 UJAWNIENIE.  Liczby Keplera policzone recznie przed preregiem; kod przelacznika napisany, nie budowany; skrypty nie uruchomione.
+
+UZUPELNIENIE 1 (2026-12-24 20:35:16)
+CZASY.  Prereg, kod i skrypty: commit 96154a06 (20:21).  Pierwsze uruchomienie runs/all.sh: budowa starego drzewa przerwana
+  ("BLAD stary": git archive kopiowal audits/ 3 GB, limit dysku w scratchpadzie), bez zadnego biegu.  Poprawka w commicie 122cdb72
+  (git archive bez audits/, jak rsync nowego drzewa); drugie uruchomienie: budowa do 20:28, F_old 20:30, F_new 20:32, P_pos 20:33,
+  P_amu 20:34, P_pro 20:35; rc 0 we wszystkich.
+ODSTEPSTWA.  Tylko procedura budowy starego drzewa (wykluczenie audits/ z archiwum); kod silnika, przelaczniki i biegi jak w preregu.
+WYNIKI (out/ana1303.txt, out/runs/P_*/).  Kontrola F stary = nowy bajtowo.  Wszystkie 60 zdarzen: Scattering.
+  e- + e+: K_CM 0,500000 eV; r_min 3,4595-3,4774 pm (Kepler 3,4681, odchylenia do 2,7e-3); chi 172,029-172,072 deg (Rutherford
+  172,055, do 1,5e-4); L 0,2562 hbar; czas przelotu 4,63 fs; fotony 0, dopuszczalny hazard fotonu na przelot srednio 3,6e-7 (max
+  5,4e-7), hazard wychwytu 0.  Klasyczna energia Larmora (licznik rad) 0,0301 eV na przelot -- nie odjeta, bo zaden foton nie
+  powstal; E koncowa srednio 0,500217 eV (sd 0,0016).  Wychwytu do p-Ps / o-Ps brak.
+  e- + mu+: K_CM 0,995187 eV; r_min 6,8770 pm (Kepler 6,8785, -2,1e-4); chi 164,25-164,27 deg (Rutherford 164,260); L 0,5098 hbar;
+  2,34 fs; fotony 0, hazard fotonu 5,7e-7; rad 0,00196 eV; E koncowa 0,995585 (sd 0,00049).
+  e- + p: K_CM 0,999455 eV; r_min 6,9064 pm (Kepler 6,9077, -1,9e-4); chi 164,186-164,198 deg (Rutherford 164,194); L 0,5120 hbar;
+  2,33 fs; fotony 0, hazard fotonu 5,6e-7; rad 0,00190 eV; E koncowa 0,999866 (sd 0,00049).  Wychwytu do H (F=0 / F=1) brak.
+WERDYKTY.  R1 TAK, R2 TAK, R3 TAK, R4 TAK, R5 TAK.
+PO FAKCIE (nie werdykt).  (a) Odpowiedz na polecenie: we wszystkich trzech parach silne rozpraszanie kulombowskie prawie wstecz
+  (172 / 164 / 164 deg), peryapsis 13-26 razy nad granica kolizji; przyciaganie nie prowadzi do kolizji, bo przy L > 0 bariera
+  odsrodkowa (1/r^2) wygrywa z 1/r; kolizja wymagalaby b < ok. 24 pm (e+) / 20 pm (mu+, p).  (b) Klasycznie ciagle promieniowanie
+  zabraloby 0,030 eV (6 % K) przy Ps i 0,002 eV przy mu+ / p; w silniku emisja jest kwantowa (hazard ~5e-7 na przelot), wiec energia
+  zostaje.  (c) Rozrzut energii koncowej (sd 0,33 % Ps, 0,05 % mu+ / p, srednia zgodna z K) nie wyjasniony w tym audycie; nie
+  wplywa na klase ani kat (do 1,5e-4).  (d) r_min e+ rozrzucone +-0,27 %, mu+ / p systematycznie -2e-4 (probkowanie peryapsis krokiem).
+DECYZJA.  Opis w bilansie; przelacznik CREM_FIXED_IMPACT_PM zostaje (domyslnie bez zmian) jako narzedzie sondy.  Kod domyslny bez
+  zmian dynamiki.

@@ -1,0 +1,34 @@
+PREREG 1295 2026-12-24 09:02:08 -- ROZKLAD RESZT WODORU MIONOWEGO mu- p (LAMB n = 2 -1,05 meV, HFS 2S +4,5 sigma) NA WYRAZY KOMPILACJI TEORII (OFFLINE, KOD BEZ ZMIAN).
+POLECENIE.  "Zgodnie z rekomendacja" po 1294 (kandydat: rozbieznosci mu- p z przegladu 1293, poz. C / D / E).
+CEL.  Ustalic, ktore wyrazy kompilacji teorii (Antognini i in., Ann. Phys. 331, 127 (2013), arXiv:1208.2637, tab. I-III, rown. 24-26, 33)
+  silnik juz niesie, a ktorych mu brak, i czy brakujace wyrazy wyjasniaja obie reszty wobec pomiaru.  Odniesienie = pomiar
+  (Antognini i in., Science 339, 417 (2013)): Lamb E(2P1/2) - E(2S1/2) = 202,3706(23) meV, HFS 2S = 22,8089(51) meV.
+  Wyrazy kompilacji to TEORIA, NIE ODNIESIENIE -- sluza wylacznie do ksiegowania brakujacych czesci.
+DANE SILNIKA (bez nowych biegow; sonda p1160 z 1289): out sekcji 1289 p1289_proton_muon.txt (z #27) i p1289_proton_muon_off.txt
+  (CREM_NO_MU_VP=1).  Czesc wlasna silnika (off): F_2P1/2 - F_2S; czesc Uehlinga: przyrost (on - off) Lamba plus czlon rozmiaru
+  (2/3) alpha hbar c R_p^2/(a^3 n^3), R_p = 0,84087 fm (import #25), wspolczynnik nierelatywistyczny -5,1975 r^2 (tab. II).
+REGULY.
+ R1  Czesc Uehlinga silnika (QM, nierelatywistyczna) = pozycja #1 tab. I (205,0074 meV) z dokladnoscia 1e-4 meV.  Przewidywanie: TAK.
+ R2  Czesc wlasna silnika (-0,011759 meV, 1287) = czlon anomalii g_mu w spin-orbicie 2P1/2,
+     dE = -a_mu (Z alpha)^4 m_r^3 / (24 m_mu^2) (a_mu silnika z g = 2,00233184123), z dokladnoscia 5e-4 meV -- tzn. silnik nie niesie
+     odrzutu Barkera-Glovera (#17, +0,05747) ani reszty #20 (mu SE + mu VP).  Przewidywanie: TAK.
+ R3  Lamb niekolowy: silnik (1289, z #27, r_p silnika) + brakujace wyrazy = [tab. I suma 206,03339 - #1 205,0074 - czlon a_mu z R2]
+     + [rozmiar: (-5,2275 + 5,1975) r^2 + 0,0332 + 0,0002] oraz przestawienie rozmiaru silnika z r = 0,84087 na r = 0,833(10) fm
+     (Bezginov i in., Science 365, 1007 (2019), wodor elektronowy, jak w 1288); |wynik - 202,3706| <= 1 sigma,
+     sigma = 2 x 5,2275 x 0,833 x 0,010 meV (niepewnosc r_p; pomiar 0,0023 pomijalny).  Przewidywanie: TAK.
+     Raport (kolowy, nie regula): to samo przy r = 0,84087 fm.
+ R4  HFS 2S silnika (22,832005 meV) = h1 + h4 tab. III (energia Fermiego z a_mu, 22,8320 meV wg Borie [77]) z dokladnoscia 1e-3 meV.
+     Przewidywanie: TAK.
+ R5  HFS niekolowy: teoria = h3 + h4 + reszta tab. III ("Our choice"), silnik ~ h1 + h4, wiec brakujace = suma stalych 22,9858
+     - h1 22,8054 - h4 0,02659 (= (h3 - h1) + pozostale stale) - 0,1621 r_Z - 0,0022 r_E^2, przy r_Z = 1,045 fm (Distler, Bernauer,
+     Walcher, PLB 696, 343 (2011), rozpraszanie elektronow; niepewnosc nie podana w zrodle kompilacji -- pominieta), r_E = 0,833 fm;
+     |silnik + brakujace - 22,8089| <= 2 x 0,0051 meV.  Kanaly 2S F = 1 (+1/4) i F = 0 (-3/4) osobno.  Przewidywanie: TAK.
+DECYZJA  R1-R5 TAK -> obie reszty mu- p rozlozone na nazwane wyrazy (dwupetlowa VP, QED mionu, odrzut, struktura protonu);
+  kod bez zmian; ewentualny import (#28 albo rozszerzenie #27) -- decyzja autora po raporcie.  R1 lub R2 NIE -> silnik niesie inne
+  wyrazy niz zakladam: raport rozbieznosci, bez zmian.  R3 lub R5 NIE -> brakujacy wyraz poza kompilacja: raport.
+LIMITS.  Offline, bez biegow; kompilacja z 2013 (pozniejsze przeliczenia TPE nieuwzgledniane); r_Z z jednego zrodla elektronowego.
+  Lamb bez spinu; HFS F = 0 / F = 1 osobno.
+UJAWNIENIE.  Przed preregiem przeczytalem tab. I-III kompilacji i wyniki 1287 / 1289 (Uehling silnika 205,007379 z 1288/1289 --
+  R1 praktycznie znany).  Policzylem w pamieci: czlon a_mu ~ -0,01135 meV (R2), teoria przy r = 0,833 ~ 202,4395 meV
+  (R3: -0,069 meV, ~0,8 sigma), HFS przy r_Z = 1,045 ~ 22,8149 meV (R5: ~ +1,2 sigma).  Reguly sa wiec ksiegowaniem
+  z przewidywalnym wynikiem; wartosc audytu = jawny rozklad reszt, nie test.

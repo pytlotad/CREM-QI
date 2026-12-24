@@ -2874,6 +2874,44 @@ InteractionEvent simulateInteractionEvent(
 
     const double reducedMass = firstMass*secondMass
                                  / (firstMass + secondMass);
+    // CREM_INFLIGHT_ANNIHILATION (audit 1306, print only): annihilation in
+    // flight from the engine's contact rule (import 10, audit 593) carried to
+    // the passage (audit 1305).  Only the s band (L < hbar, partial wave
+    // l = 0, as the capture rule of audit 579) has contact; its exposure on
+    // the Kepler hyperbola of this event is
+    //   X = mu [int V' dt + 2 p]/(2 pi hbar^2),  int V' dt = k mu (pi + chi)/L,
+    // chi = 2 asin(1/e), e^2 = 1 + 2 K L^2/(mu k^2), and the probabilities
+    // use the bound-state rate pieces: P_2g = C Q_p X w, P_3g = C Q_p X
+    // (1 - w) eps Q_o/Q_p, with w the start dipoles' 2 gamma weight.
+    // Nothing else reads it; unset, the run is bit-identical.
+    if (std::getenv("CREM_INFLIGHT_ANNIHILATION")) {
+        const double startAngularMomentum = reducedMass*cross(
+            startState.firstPosition - startState.secondPosition,
+            startState.firstVelocity - startState.secondVelocity).norm();
+        const double radialMomentum = std::sqrt(2.0*reducedMass*kineticEnergy);
+        double exposure = 0.0;
+        double deflection = std::numeric_limits<double>::quiet_NaN();
+        if (startAngularMomentum > 0.0 && startAngularMomentum < hbar) {
+            const double eccentricity = std::sqrt(1.0 + 2.0*kineticEnergy
+                *startAngularMomentum*startAngularMomentum
+                /(reducedMass*pairCoulombStrength*pairCoulombStrength));
+            deflection = 2.0*std::asin(1.0/eccentricity);
+            exposure = reducedMass*(pairCoulombStrength*reducedMass
+                    *(pi + deflection)/startAngularMomentum
+                + 2.0*radialMomentum)/(2.0*pi*hbar*hbar);
+        }
+        const double coefficient = geometricAnnihilationRateCoefficient()
+            *paraRateQedFactor();
+        const double weight = contactTwoPhotonWeight(startState.firstDipole,
+                                                     startState.secondDipole);
+        std::fprintf(stderr, "INFLIGHT1306 K=%.12e b=%.12e L=%.12e chi=%.12e "
+                     "X=%.12e C=%.12e eps=%.12e w=%.12e P2g=%.12e P3g=%.12e\n",
+                     kineticEnergy/eCharge, impactParameter,
+                     startAngularMomentum/hbar, deflection, exposure,
+                     coefficient, threePhotonRateRatio(), weight,
+                     coefficient*exposure*weight,
+                     coefficient*exposure*(1.0 - weight)*threePhotonRateRatio());
+    }
     const auto wallClockStart = std::chrono::steady_clock::now();
     long stepCounter = 0;
     // Photon process of the stochastic mode (audit 549): own stream, and a

@@ -1,0 +1,25 @@
+PREREG 1306 2026-12-24 20:51:20 -- ANIHILACJA W LOCIE e+ e- W SILNIKU (EKSPERYMENT 5): WYDRUK CREM_INFLIGHT_ANNIHILATION Z REGULY KONTAKTU
+SILNIKA NA PRZELOCIE (1305); p-Ps I o-Ps OSOBNO (TYLKO WYDRUK, DYNAMIKA BEZ ZMIAN).
+POLECENIE.  "Zrobmy 1" po 1305: hazard anihilacji w locie w silniku w eksperymencie 5, za przelacznikiem, kontakt S_QR x tempa kanalow.
+KOD.  crem_interactions.cpp, simulateInteractionEvent: za CREM_INFLIGHT_ANNIHILATION jeden wiersz INFLIGHT1306 na zdarzenie (stderr):
+  pasmo s (L < hbar, fala czastkowa l = 0 jak regula wychwytu 579) ma ekspozycje kontaktu X = mu [int V' dt + 2p]/(2 pi hbar^2) na
+  hiperboli Keplera zdarzenia (K, L), int V' dt = k mu (pi + chi)/L (1305, ale z L zdarzenia, jak regula zwiazana z L orbity);
+  P_2g = C Q_p X w, P_3g = C Q_p X (1 - w) eps Q_o/Q_p -- te same czynniki co tempo zwiazane (geometricAnnihilationRateCoefficient,
+  paraRateQedFactor, threePhotonRateRatio, contactTwoPhotonWeight dipoli startu).  Nic tego nie czyta: tylko wydruk, bez reg.sh i
+  walidacji (regula od 707), kontrola plikowa.
+BIEGI (runs/all.sh).  F: stary a6be334d i nowy bez przelacznika, faza 5, 50 zdarzen, seed 551.  A: e+e-, K_CM 0,5 / 1 / 5 eV
+  (rowne wiazki 0,25 / 0,5 / 2,5 eV), b ~ Rayleigh(sigma_b 300 / 220 / 100 pm), CREM_NO_FORCED_CAPTURE=1, 200 zdarzen, seed 1306.
+REGULY (ana1306.py).
+ R1  F stary = nowy bajtowo.  Przewidywanie: TAK.
+ R2  X, P_2g, P_3g z wydruku = przeliczenie z K, L, w do 1e-9 we wszystkich zdarzeniach.  Przewidywanie: TAK.
+ R3  (glowna) kwadratura pasma s (jednorodnie w b^2, b < 1/k) = wartosc Langera (pi/k^2) X(L = hbar/2) z 1305 do 3 % przy 0,5 i
+     1 eV (5 eV raport).  Przewidywanie: TAK (przy duzym eta X ~ 1/L, a <1/L> pasma = 2/hbar dokladnie).
+ R4  estymator Horvitza-Thompsona z probki = kwadratura w 3 bledach standardowych (kazda energia).  Przewidywanie: TAK.
+ Raport: przekroje p-Ps (singlet, 2 gamma) i o-Ps (tryplet, 3 gamma); srednia waga 2 gamma silnika <w> wobec 1/4 (singlet Borna):
+  dipole w eksperymencie 5 sa izotropowe, wiec spodziewam sie <w> = 1/2, czyli dwa razy za duzej sredniej 2 gamma niz w QM
+  (teoria) -- zapowiedziane przed biegiem.
+DECYZJA  Wydruk zostaje za przelacznikiem jako prognoza (pomiaru brak, 1304); hazard nie wchodzi do dynamiki.  Jesli <w> ~ 1/2:
+  w bilansie luka -- spin pary swobodnej w eksperymencie 5 nie ma rzutu Borna (singlet 1/4), osobny krok.  Kod domyslny bez zmian.
+LIMITS.  Tylko e+e- (inne pary maja C = 0); tylko pasmo s; bez wychwytu radiacyjnego (osobna klasa); brak pomiaru przekroju.
+UJAWNIENIE.  Kod napisany, sprawdzona skladnia kompilatora (-fsyntax-only), nie budowany do biegu; skrypty nie uruchomione;
+  <w> = 1/2 dla izotropowych dipoli policzone recznie.

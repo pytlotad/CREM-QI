@@ -1,0 +1,28 @@
+PREREG 1304 2026-12-24 20:41:02 -- CZYNNIK SOMMERFELDA Z FALI KONTINUUM EBK MODELU I ANIHILACJA W LOCIE PARY e+ e- (p-Ps I o-Ps OSOBNO;
+OFFLINE, KOD BEZ ZMIAN, BEZ POMIARU PRZEKROJU).
+POLECENIE.  "Zrobmy to: Kontaktowe procesy kwantowe w zderzeniu e+e-, np. anihilacja w locie z czynnikiem Sommerfelda.  Pomiar
+  przekroju trzeba by wyszukac."  Wyszukiwanie (3 zapytania): brak laboratoryjnego pomiaru anihilacji swobodnego e+ na swobodnym e- przy
+  eV; tylko teoria (Crannell i in. 1976; Gould, ApJ 344, 232 (1989)).  Pytanie do autora; wybor: "Sommerfeld z fali EBK".
+TEZA.  Klasyczny tor przy L > 0 nie dochodzi do kontaktu (1303).  Kontakt w modelu to gestosc fali w zerze: dla stanow zwiazanych
+  |psi_1s(0)|^2 (tempa p-Ps i o-Ps silnika), dla kontinuum -- fala EBK modelu (jednolita postac Airy'ego z poprawka Langera, 1003,
+  1006, 1007; L = l + 1/2).  Czy |psi_EBK(0)|^2 fali s o jednostkowej amplitudzie odtwarza czynnik Sommerfelda
+  S = 2 pi eta / (1 - e^{-2 pi eta}) (teoria, nie odniesienie), eta = sqrt(B_Ps / K_CM)?
+UKLAD.  Jednostki zredukowane (mu = 1, Z = 1, eta = 1/k); fala u = C (zeta/Q)^{1/4} Ai(-zeta), Q = 2E + 2/r - (1/2)^2/r^2,
+  C = sqrt(pi k) (amplituda 1 w nieskonczonosci); S_EBK = (u/(k r))^2 przy r = r1 10^-12 (zbieznosc wobec 10^-10 raportowana);
+  mpmath 30 cyfr.  K_CM = 0,1 / 0,5 / 1 / 2 / 5 / 10 / 30 / 100 eV (eta 8,25 ... 0,26).  Anihilacja w locie: sigma v = Gamma_kanalu(1S) /
+  |psi_1s(0)|^2 x S_EBK, Gamma z silnika (tau p-Ps 125,161509 ps, o-Ps 142,045781 ns; pomiary Al-Ramadhan i Gidley 1994, Vallery
+  i in. 2003); p-Ps = kanal singletowy (waga 1/4), o-Ps = trypletowy (3/4).
+REGULY (ana1304.py).
+ R1  Kontrola: mpmath coulombf F_0(-eta, rho)/rho -> sqrt(S) do 1e-8 we wszystkich punktach.  Przewidywanie: TAK.
+ R2  (glowna) |S_EBK/S - 1| <= 0,02 dla eta >= 1 (K_CM <= 6,8 eV).  Przewidywanie: TAK.
+ R3  Odstepstwo maleje z eta: |S_EBK/S - 1| przy 0,1 eV < przy 100 eV.  Przewidywanie: TAK.
+ R4  Kontakt silnika: srednia po spinach sigma v bez Coulomba = pi r_e^2 c do 1 % (poprawki radiacyjne tempa ~0,6 %).
+     Przewidywanie: TAK.
+ Raport: S_QM, S_EBK, przekroje p-Ps / o-Ps / srednia, tempo przy n_e = 1e8 cm^-3.
+DECYZJA  R2 TAK -> w bilansie: kontakt pary swobodnej w modelu = fala EBK, czynnik Sommerfelda wyprowadzony (prognoza bez pomiaru);
+  R2 NIE -> opis rozbieznosci.  Kod bez zmian w obu przypadkach (silnik nie ma anihilacji w locie; przeniesienie osobnym krokiem).
+LIMITS.  Brak pomiaru (wyszukiwanie 2026-12-24); S tylko teoria.  Bez wychwytu radiacyjnego do Ps (wg Goulda szybszy ponizej ~59 eV)
+  i bez poprawek relatywistycznych; tylko fala s (wyzsze l daja wklad rzedu (k a)^2 malejacy przy niskich energiach).  Wodor nie
+  dotyczy (brak anihilacji); mion nie liczony.
+UJAWNIENIE.  Przed preregiem: szacunek S = 23,2 i sigma ~ 3e-21 cm^2 przy 0,5 eV (pytanie do autora); skrypt napisany, sprawdzona
+  skladnia, nie uruchomiony.  Wynik WKB-Langera dla S nie byl liczony; spodziewam sie zgodnosci przy duzym eta, odstepstwa przy malym.

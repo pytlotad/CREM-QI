@@ -1614,6 +1614,42 @@ inline bool hydrogenAnomalousLeadingOnly(double semiMajorAxis,int l,double kHbar
     lead=-x*me*c*c*a*a*a*a/(2.0*n*n*n)*(1.0/k-1.0/(l+0.5));
     return true;
 }
+// SECOND-ORDER RECOIL IN THE P LEVELS (audit 1298; default).  Two terms the
+// Sommerfeld k = j + 1/2 level at the reduced mass (import 21) leaves out:
+// (A) the l-dependent Barker-Glover term (audit 1296): the two-body Breit
+//     spin-orbit of the lighter spin, 1/(2m^2) + 1/(mM), equals
+//     1/(2 m_r^2) - 1/(2 M^2), so the reduced-mass level carries an excess
+//     whose average is  alpha^4 m_r^3 c^2/(2 n^3 M^2) (1/(j + 1/2) - 1/(l + 1/2))
+//     (mu- p 2P1/2 +0.05747 meV = Antognini et al. 2013 #17; H +2.162 kHz).
+//     CREM_NO_BG_L=1 drops it.
+// (B) the off-diagonal hyperfine recoil (audit 1297; Yerokhin, Pachucki,
+//     Patkos, Ann. Phys. 531, 1800324 (2019) eq. 42, part of import 25):
+//     hfs mixing of nP1/2 and nP3/2 (F = 1 only, I = 1/2) shifts F = 1 by
+//     -/+ X, X = (4/3)(m/M)^2 (g_N/2)^2 alpha^4 m c^2/(54 n^3); as a level
+//     energy the (2F + 1) centroid: P1/2 -3X/4 (= eq. 42, H -1.876 kHz),
+//     P3/2 +3X/8.  Only behind qedNucleusGate (electron on proton / muon);
+//     for mu- p the mixing belongs to the 2P structure, not to the Lamb
+//     shift (CREMA).  CREM_NO_REC_HFS=1 drops it.
+inline double recoilSecondOrderLevel(double semiMajorAxis,int l,double k) {
+    static const bool noBG=std::getenv("CREM_NO_BG_L")!=nullptr;
+    static const bool noHfs=std::getenv("CREM_NO_REC_HFS")!=nullptr;
+    if(particleAntiparticlePair()||l<1||!(semiMajorAxis>0.0)||!(k>0.0)) return 0.0;
+    const double m1=firstMass, m2=secondMass, mu=m1*m2/(m1+m2);
+    const double heavy=std::max(m1,m2), light=std::min(m1,m2);
+    const double kc=pairCoulombStrength, a=kc/(hbar*c), a4=a*a*a*a;
+    const double n=std::sqrt(mu*kc*semiMajorAxis)/hbar, n3=n*n*n;
+    double e=0.0;
+    if(!noBG)
+        e+=a4*mu*mu*mu*c*c/(2.0*n3*heavy*heavy)*(hbar/k-1.0/(l+0.5));
+    bool pointNucleus=false;
+    if(!noHfs&&l==1&&qedNucleusGate(light,heavy,pointNucleus)) {
+        const double gN=std::abs(m1>m2?firstGFactor:secondGFactor);
+        const double r=light/heavy;
+        const double X=(4.0/3.0)*r*r*(gN/2.0)*(gN/2.0)*a4*light*c*c/(54.0*n3);
+        e+=(k<1.5*hbar)?-0.75*X:0.375*X;
+    }
+    return e;
+}
 // Level energy F with import 21 and the anomalous moment (audit 516,
 // default; CREM_SOMMERFELD_DIRAC_G=1 keeps g = 2).  F(L_l) at Langer's
 // L_l = (l + 1/2) hbar is the (2j + 1)-weighted mean of F(k = l) and
@@ -1649,16 +1685,19 @@ inline double sommerfeldLevelFineStructureEnergy(double semiMajorAxis,
     if(lsFromPrecessionEnabled()) {   // audit 763: j-dependent part from the spin precession
         double e=0.0;
         if(precessionSpinOrbitEnergy(semiMajorAxis,l,k,e))
-            return langer+e+hydrogenAlpha6JSplit(semiMajorAxis,l,k);   // audit 1027
+            return langer+e+hydrogenAlpha6JSplit(semiMajorAxis,l,k)   // audit 1027
+                +recoilSecondOrderLevel(semiMajorAxis,l,k);   // audit 1298
     }
     const double lamb=hydrogenLambShift(semiMajorAxis,(l+0.5)*hbar);
     const double so=levelFineStructureEnergy(semiMajorAxis,k)
         -hydrogenLambShift(semiMajorAxis,k)-(langer-lamb);
     double lead=0.0;
     if(!diracG&&!anomX1&&hydrogenAnomalousLeadingOnly(semiMajorAxis,l,k,lead))   // audit 1030
-        return langer+so+(gLight-2.0)*xReduced*lead+hydrogenAlpha6JSplit(semiMajorAxis,l,k);
+        return langer+so+(gLight-2.0)*xReduced*lead+hydrogenAlpha6JSplit(semiMajorAxis,l,k)
+            +recoilSecondOrderLevel(semiMajorAxis,l,k);   // audit 1298
     return langer+lambda*so
-        +hydrogenAlpha6JSplit(semiMajorAxis,l,k);   // audit 1027
+        +hydrogenAlpha6JSplit(semiMajorAxis,l,k)   // audit 1027
+        +recoilSecondOrderLevel(semiMajorAxis,l,k);   // audit 1298
 }
 // LEVEL ENERGY FROM THE TRANSPORT (audit 657; opt-in CREM_PS_TRANSPORT_LEVEL=1).
 // The Ps spin rule's rates are the gradient of F_tr (positroniumTransportEnergy),

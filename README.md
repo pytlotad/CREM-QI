@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Protonium: gdzie kończy się model (audyt 1292)
+
+Protonium to atom z protonu i antyprotonu. Silnik liczy go tak samo jak pozytonium, tylko z masą protonu: wiązanie wychodzi
+12,5 keV, a linia rentgenowska 2P → 1S przy 9,37 keV. Pomiary z akceleratora LEAR w CERN pokazują jednak coś, czego model nie ma:
+oddziaływanie silne. Stan podstawowy jest przesunięty o 712 eV i rozmyty na szerokość około 1 keV, bo proton i antyproton
+anihilują na mezony w czasie rzędu 10⁻²¹ sekundy. Silnik zna tylko anihilację na fotony; jest ona sto tysięcy razy za słaba w
+parapozytonium-podobnym stanie singletowym i sto milionów razy w stanie trypletowym. Stany 2P też anihilują (szerokości 38 i
+489 meV), a w silniku anihilacja zachodzi tylko w stanach S. Nie wpisujemy tych liczb jako importu, bo wejściem byłby sam pomiar.
+Protonium zaznacza więc wyraźnie granicę modelu: elektromagnetyzm tak, oddziaływanie silne nie.
+
 #### Ostatni odłożony import: logarytmy rzędu α⁷ w pozytonium (audyt 1291)
 
 Od audytu 1014 silnik liczył poziomy pozytonium do rzędu mα⁶ i świadomie odkładał rząd następny. Teraz dodaliśmy tę jego część,

@@ -1,0 +1,16 @@
+protonium engine (probe p1286 "proton,antiproton"):
+  binding 1S 12491.064898 eV (predicted 12491.065; rel 1.1e-09)
+  tau para 6.816505367e-14 s (pred 6.8165029e-14, rel 3.6e-07), tau ortho 7.736051114e-11 s (pred 7.7360506e-11, rel 6.6e-08)
+  F_1S -0.207864 eV, F_2P -0.026849 eV (2P1/2 = 2P3/2 in the probe), U_1S triplet +0.884979 eV, singlet -0.659440 eV, HFS 1S 1.544419 eV (no measurement)
+  K alpha 2P -> 3S1 (orto): 9367.5947 eV = 0.132354 nm = 2.265074e+12 MHz
+  K alpha 2P -> 1S0 (para): 9369.1391 eV = 0.132333 nm = 2.265448e+12 MHz
+  K alpha spin-averaged (3/4 triplet + 1/4 singlet): 9367.9808 eV; measured line "around 8.7 keV" (Indelicato 2004): engine - 8.7 keV = +668 eV (approximate)
+widths 1S (engine: annihilation to photons only, contact rule):
+  1S0 (para) engine Gamma 9.656150e-03 eV vs 1200(250) eV: ratio 8.05e-06; strong shift (repulsive, level up) engine 0 vs 440.0(75.0) eV: engine level -440.0 eV = -5.9 sigma (engine K alpha higher by 440.0 eV)
+  3S1 (orto) engine Gamma 8.508371e-06 eV vs 940(80) eV: ratio 9.05e-09; strong shift (repulsive, level up) engine 0 vs 785.0(35.0) eV: engine level -785.0 eV = -22.4 sigma (engine K alpha higher by 785.0 eV)
+  srednia    engine Gamma 2.420419e-03 eV vs 1054(65) eV: ratio 2.30e-06; strong shift (repulsive, level up) engine 0 vs 712.5(20.3) eV: engine level -712.5 eV = -35.1 sigma (engine K alpha higher by 712.5 eV)
+  (srednia z niepewnoscia Indelicato 25,3 eV: -28.2 sigma)
+2P: engine annihilation width 0 (contact S only) vs (3P2,1P1,3P1) 38(9) meV and 3P0 489(30) meV; 3P0 shift -139(28) meV missing (5.0 sigma)
+R1: binding and tau within 1e-6: True
+R2: widths < 1e-3 (para, orto, srednia) and shift residual > 10 sigma (srednia, 3S1): True
+R3: 2P annihilation width 0 in the engine (by construction of the contact rule): TAK

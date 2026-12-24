@@ -31,3 +31,21 @@ LIMITS.  Silnik bez VP dla p pbar (rzad 10 eV w K alpha przy lambda_e / a_B 6,7 
   pomiarze tylko "tentative").  1S0 / 3S1 osobno w kazdej regule.
 UJAWNIENIE.  Znalem przed preregiem rzad wielkosci pomiarow (1 keV) i to, ze silnik skaluje kontakt z masa (1286, 1290).  Wartosci
   przewidywane policzone recznie przed sonda; sonda nie byla uruchamiana dla tej pary w tej sesji.
+
+UZUPELNIENIE 1 (2026-12-24 07:04:35)
+CZASY: prereg 333ddac8 (07:03); sonda 07:03 (po push preregu); ana1292.py 07:04.
+ODSTEPSTWA: wydruk ana1292 mial przestawione argumenty formatu w linii przesuniecia silnego -- poprawione przed zapisem
+  out/ana1292.txt (liczby z sondy bez zmian).
+WYNIKI (out/p1292_pp.txt, out/ana1292.txt):
+  R1: wiazanie 12 491,064898 eV (rel 1,1e-9); tau para 6,816505e-14 s (rel 3,6e-7), tau orto 7,736051e-11 s (rel 6,6e-8).
+  Prognoza EM silnika (bez VP, bez rozmiaru): K alpha 2P -> 3S1 9 367,595 eV = 0,132354 nm = 2,265074e12 MHz; 2P -> 1S0
+    9 369,139 eV = 0,132333 nm = 2,265448e12 MHz; srednia po spinie 9 367,981 eV; HFS 1S silnika 1,544 eV (pomiaru brak).
+  R2: 1S0 (para): Gamma silnika 9,656 meV wobec 1200(250) eV -- 8,0e-6; przesuniecie silne 0 wobec 440(75) eV -- 5,9 sigma.
+      3S1 (orto): Gamma 8,51 ueV wobec 940(80) eV -- 9,1e-9; przesuniecie 0 wobec 785(35) eV -- 22,4 sigma.
+      srednia: Gamma 2,42 meV wobec 1054(65) eV -- 2,3e-6; przesuniecie 0 wobec 712,5(20,3) eV -- 35,1 sigma (25,3: 28,2 sigma).
+  R3: szerokosc anihilacji 2P silnika 0 wobec 38(9) meV i 489(30) meV (3P0); przesuniecie 3P0 -139(28) meV brak (5,0 sigma).
+WERDYKTY: R1 TAK, R2 TAK, R3 TAK.
+(PO FAKCIE, nie werdykt) Silnik minus linia "around 8.7 keV" = +668 eV, zgodne co do rzedu z brakiem przesuniecia silnego
+  (712,5 eV) pomniejszonym o brak VP (szacunek, bez zrodla teorii QED K alpha).  1S0 jest ponizej 10 sigma tylko z powodu
+  niepewnosci pomiaru (75 eV).
+DECYZJA: bez zmiany kodu; granica zapisana: oddzialywanie silne (przesuniecie, anihilacja na mezony) poza modelem.

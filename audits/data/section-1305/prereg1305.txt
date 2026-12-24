@@ -26,3 +26,24 @@ LIMITS.  Normalizacja na energie przez przeniesienie dn/dE = T/(2 pi hbar) na je
   tylko fala s (L = hbar/2); bez wychwytu radiacyjnego i poprawek relatywistycznych; wodor nie dotyczy (bez anihilacji).
 UJAWNIENIE.  Wzor S_QR i liczby R2 / R4 policzone recznie przed preregiem (w odpowiedzi do autora zapowiedziane granice); wyniki 1304
   znane.  Skrypt napisany, skladnia sprawdzona, nie uruchomiony.
+
+UZUPELNIENIE 1 (2026-12-24 20:46:46)
+CZASY.  ana1305.py uruchomiony raz po commicie d5dfedc1 (20:46), kilka sekund.
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1305.txt).  S teorii (nie odniesienie) / S_QR / QR/S - 1 / S_V/S - 1 / EBK1304/S - 1:
+  0,1 eV (eta 8,248) 51,8233 / 51,8245 / +2,4e-5 / -1,9 % / +16,5 %;  0,5 eV 23,1761 / 23,1822 / +2,6e-4 / -4,3 % / +16,8 %;
+  1 eV 16,3880 / 16,4000 / +7,3e-4 / -6,0 % / +17,1 %;  2 eV 11,5882 / 11,6115 / +2,0e-3 / -8,4 % / +17,8 %;
+  5 eV 7,3337 / 7,3842 / +6,9e-3 / -12,9 % / +19,8 %;  10 eV 5,2116 / 5,2833 / +1,38e-2 / -17,8 % / +22,4 %;
+  30 eV 3,1501 / 3,2208 / +2,24e-2 / -29,5 % / +27,6 %;  100 eV 2,0338 / 2,0702 / +1,79e-2 / -47,4 % / +31,8 %.
+  Granice: 1e-5 eV +2,4e-11; 1e7 eV +4,8e-7.  Kontrola kata: do 5e-29.  Przekroje z S_QR p-Ps / o-Ps / srednia [cm^2]: 0,5 eV
+  1,1631e-20 / 1,0248e-23 / 2,915e-21; 1 eV 5,818e-21 / 5,126e-24 / 1,458e-21; 10 eV 5,927e-22 / 5,223e-25 / 1,486e-22.
+WERDYKTY.  R1 TAK, R2 NIE (max +2,24 % przy 30 eV, prog 2 %; pozostale 7 energii w progu), R3 TAK, R4 TAK.
+PO FAKCIE (nie werdykt).  (a) Reczny szacunek w preregu (ok. 1,6 % przy 100 eV, ok. 1 % przy eta ~ 1) nie zauwazyl maksimum przy
+  eta ~ 0,5 (30 eV, +2,24 %); R2 przegrana o 0,24 punktu procentowego.  (b) Ponizej 5 eV (eta > 1,17) S_QR = S do 0,7 %, ponizej
+  1 eV do 0,07 %; obie granice dokladne (2 pi eta oraz 1 + pi eta).  S_QR nie ma czynnika 1/(1 - e^{-2 pi eta}), ale ten jest
+  znikomy przy eta > 1 -- odstepstwo w srodku pochodzi z ksztaltu arctan, nie z tego czynnika.  (c) Wobec fali EBK (1304, +16,5 ...
+  +31,8 %) regula kontaktu silnika jest 10-700 razy blizej teorii.  (d) Impuls radialny 2p jest konieczny (bez niego -47 % przy 100 eV).
+  (e) 1e7 eV to tylko granica matematyczna (poza zakresem nierelatywistycznym).
+DECYZJA.  Wg prereg (R2 NIE): opis -- regula kontaktu silnika (QR, import 10) na przelocie daje czynnik Sommerfelda do 2,24 % w 0,1-100
+  eV i dokladnie w obu granicach, bez nowego importu; prog 2 % przekroczony tylko przy 30 eV.  Wniosek 1304 (c) i "wymagaloby importu"
+  sprostowany (1304 UZUPELNIENIE 2).  Kod bez zmian; przeniesienie hazardu anihilacji w locie do silnika osobnym krokiem.

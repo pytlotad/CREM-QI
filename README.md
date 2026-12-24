@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Anihilacja w locie z tej samej reguły co w atomie (audyt 1305)
+
+Po audycie 1304 zauważyliśmy, że pomyliliśmy się co do własnego silnika: gęstości w punkcie styku dla związanego pozytonium nie
+bierzemy ani z gotowych temp rozpadu, ani z fali półklasycznej, tylko z prostej reguły klasycznej -- ze średniej siły przyciągania
+na orbicie. Zastosowaliśmy więc tę samą regułę do elektronu i pozytonu, które tylko przelatują obok siebie. Jedyna różnica: na
+przelocie para wraca z przeciwnym pędem radialnym, więc w bilansie sił pojawia się dodatkowy "odrzut", który odpowiada swobodnej
+fali. Wynik to prosty wzór na czynnik Sommerfelda, który przy niskich energiach zgadza się z rachunkiem kwantowym do kilku
+setnych procenta, a przy bardzo wysokich także dokładnie; w środku, przy około 30 eV, odchodzi o 2,2 procent -- odrobinę więcej,
+niż zapowiedzieliśmy (2 procent). To dziesiątki razy lepiej niż fala z audytu 1304 i bez żadnego nowego założenia. Pomiaru, z
+którym można by to porównać, wciąż nie ma. Kod się nie zmienia.
+
 #### Anihilacja w locie: nasza fala przesadza o 18 procent (audyt 1304)
 
 Skoro klasyczny elektron nigdy nie dotyka pozytonu, to anihilacja w locie może zajść tylko przez kwantowe "rozmycie" -- przez to,
@@ -12738,7 +12749,7 @@ tak małych energiach go nie ma, są tylko rachunki teoretyczne. Sprawdziliśmy 
 wychwyt fotonów, sama odtworzy ten czynnik. Nie odtwarza: przy niskich energiach daje wynik o 17,6 % za duży, a przy wyższych
 jeszcze więcej. Ta liczba to e²/2π, znany błąd przybliżenia Stirlinga -- fala półklasyczna dobrze wie, jak szybko maleje przy
 zerze, ale źle ocenia, jak wysoko zaczyna. Wniosek: jeśli kiedyś dodamy anihilację w locie, gęstość w punkcie styku trzeba będzie
-wziąć z rozwiązania dokładnego, tak jak dziś bierzemy ją dla pozytonium związanego. Kod się nie zmienia.
+wziąć z rozwiązania dokładnego, tak jak dziś bierzemy ją dla pozytonium związanego. Kod się nie zmienia. (Ten wniosek okazał się przedwczesny -- patrz audyt 1305.)
 
 #### Elektron przelatujący obok pozytonu, antymionu i protonu: odbicie, nie zderzenie (audyt 1303)
 

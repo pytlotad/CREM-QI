@@ -50,3 +50,9 @@ PO FAKCIE (nie werdykt).  (a) diag1304.py: czysty WKB (granica r -> 0 analityczn
 DECYZJA.  Wg prereg (R2 NIE): fala EBK modelu nie daje gestosci kontaktu pary swobodnej -- przesadza o czynnik Stirlinga e^2/(2 pi)
   (+17,6 %) przy niskiej energii i wiecej przy wyzszej.  Kontakt w locie, jesli bedzie przenoszony, musi brac gestosc w zerze z
   rozwiazania dokladnego (S teorii), jak kontakt stanow zwiazanych -- to bylby import, nie wyprowadzenie.  Kod bez zmian.  Bez pomiaru.
+
+UZUPELNIENIE 2 (2026-12-24 20:46:46)
+SPROSTOWANIE (po audycie 1305).  PO FAKCIE (c) bylo bledne: silnik nie bierze kontaktu zwiazanego "z temp 1S", lecz z reguly
+  kontaktu (import 10; 350, 361, 593): n = mu <V'>/(2 pi hbar^2) na orbicie Langera L = hbar/2, = |psi_ns(0)|^2 do 2e-16; fala EBK
+  nie jest jego zrodlem.  Wniosek DECYZJI "kontakt w locie ... bylby import" byl przedwczesny: ta sama regula na przelocie
+  (1305) daje czynnik Sommerfelda do 2,24 % w 0,1-100 eV bez nowego importu.  Werdykty 1304 bez zmian (dotycza fali EBK).

@@ -1,0 +1,34 @@
+PREREG 1309 2026-12-24 22:35:21 -- KOLIZJA e+ e- A KONTAKT: ANIHILACJA W LOCIE TAKZE NA GRANICY CZASTKI PUNKTOWEJ (CREM_INFLIGHT_EVENT, DOMYSLNIE
+WYLACZONY; p-Ps / o-Ps OSOBNO).
+POLECENIE.  "Zrobmy kolizje e+ e- a kontakt" (kandydat 2 po 1308).
+PROBLEM.  W 1308 test granicy kolizji (r* = 193,30 fm dla e+ e-) stoi w petli przed testem anihilacji w peryapsis, wiec przelot,
+  ktory dochodzi do r*, konczy sie klasa Collision nawet, gdy regula kontaktu wylosowala anihilacje (S8: pewny singlet b = 25,0 pm).
+  Granica: r_p = r* przy b_c^2 = r*^2 + k r*/K, czyli L_c = p b_c = hbar sqrt(alpha g/4) = 0,0604 hbar (niezalezne od K, diag1309).
+  Ekspozycja X ~ 1/L, wiec dla fali plaskiej ulamek reguly kontaktu w L < L_c = 0,0604 (0,5 eV), 0,0604 (1 eV), 0,0597 (5 eV) --
+  tyle anihilacji w locie 1308 gubi na rzecz Collision przy kazdej energii.
+KOD (crem_interactions.cpp).  Tylko za CREM_INFLIGHT_EVENT: decyzja reguly kontaktu (bez zmian, 1308) obejmuje cale pasmo s.  Gdy
+  niezwiazany pierwszy przelot dochodzi do r* i decyzja = anihilacja, para anihiluje na granicy (stan interpolowany na r*) zamiast
+  Collision: ta sama klasa InflightAnnihilation, te same fotony (2 gamma W/2, 3 gamma Ore-Powell) i wiersz INFLIGHTEVENT1308 z r = r*.
+  Gdy decyzja = brak anihilacji, Collision jak dotad.  Wydruk fotonow przeniesiony do wspolnej lambdy (bez zmiany formatu).
+PRZYPADEK REGULY 707.  Dynamika za przelacznikiem (domyslnie wylaczonym); sciezka domyslna liczy to samo -> kontrola plikowa
+  bajtowa zamiast reg.sh i walidacji.
+BIEGI (runs/all.sh).  F: stary 1fa36af9 i nowy bez przelacznikow, faza 5, 50 zdarzen, seed 551.  B: e+e- K_CM 0,5 eV, b = 10 pm
+  stale (CREM_FIXED_IMPACT_PM, L = 0,026 hbar < L_c), CREM_NO_FORCED_CAPTURE=1, CREM_CAPTURE_DUMP=1, 50 zdarzen, seed 1309: B0 bez
+  przelacznika, B1 skala 1, B8 skala 1e8 (+ wydruki 1306/1307 dla kanalu).  S5 / S8: biegi 1308 (sigma_b 300 pm, 200 zdarzen,
+  seed 1306) na nowej budowie.  Oczekiwane: B1 E ~ 6e-4 (P_drawn singletu przy 10 pm ~ 5e-5, tryplet x eps); B8 wszystkie P = 1.
+REGULY (ana1309.py).
+ R1  F stary = nowy bajtowo.  Przewidywanie: TAK.
+ R2  B0: 50/50 Collision.  Przewidywanie: TAK.
+ R3  (glowna) B8: 50 anihilacji, kazda na r* (do 1e-6 wzgl.), P = 1, liczba kanalow = wydruk 1307 (singlet / 2 gamma, tryplet /
+     3 gamma), fotony jak R4 1308 (do 1e-12); wiersze CAPDUMP = B0 poza polem out.  Przewidywanie: TAK.
+ R4  B1: zero anihilacji, CAPDUMP = B0.  Przewidywanie: TAK.
+ R5  S5 / S8 = zdarzenia 1308 plus dokladnie jedno: b = 25,01 pm, singlet, r = r* (S5 7 zdarzen, S8 46, singletow 7 / 23); CAPDUMP
+     rozni sie od 1308 tylko w tym zdarzeniu i tylko polem out (Collision -> InflightAnnihilation).  Przewidywanie: TAK.
+ Raport: p-Ps (singlet, 2 gamma) / o-Ps (tryplet, 3 gamma) osobno; udzial zdarzen Collision w sumie P Borna (1307, 0,5 eV).
+DECYZJA  R1-R5 TAK -> regula kontaktu obejmuje cale pasmo s takze pod granica kolizji (za przelacznikiem; prognoza, pomiaru brak);
+  domyslnie bez zmian.  Ktorakolwiek NIE -> kod cofniety lub poprawiony w kolejnym audycie.
+LIMITS.  Tylko e+ e-, tylko pierwszy niezwiazany przelot; przelot pod granica bez anihilacji dalej Collision (klasyczna porazka
+  punktu, poza zakresem); miejsce anihilacji r* zamiast peryapsis -- obraz, energia fotonow ta sama; brak pomiaru (1304).
+UJAWNIENIE.  Znane przed preregiem: zdarzenie b = 25,01 pm (N0 1308: Collision, L startu 0,0641, L przy granicy 0,0558, P_drawn
+  1,9e-5) i ulamki z diag1309.py (policzone przed preregiem).  Kod: sprawdzona skladnia (-fsyntax-only -Wall -Wextra, ROOT),
+  nie budowany; skrypty nie uruchomione.

@@ -3054,6 +3054,29 @@ InteractionEvent simulateInteractionEvent(
         }
         return result;
     };
+    // Audit 1308: annihilation at the periapsis (or, from 1309, at the
+    // point-particle boundary).  Photons in the centre-of-momentum frame share
+    // W = (m1 + m2) c^2 + K: 2 gamma back to back with W/2 each, 3 gamma with
+    // Ore-Powell fractions x_i (sum 2) of W/2 from a third own stream.
+    auto annihilateInFlight = [&](const State& at, double radius) {
+        const double total = (firstMass + secondMass)*speedOfLight*speedOfLight
+            + kineticEnergy;
+        double fractions[3] = {1.0, 1.0, 0.0};
+        if (!inflightSinglet) {
+            std::uint64_t photonStream = splitMix64(seed ^ 0x1308f07011ULL);
+            drawOrePowellEnergyFractions(photonStream, fractions);
+        }
+        std::fprintf(stderr, "INFLIGHTEVENT1308 b=%.12e P=%.12e ch=%s "
+                     "r=%.12e t=%.12e W_keV=%.12f E1_keV=%.12f E2_keV=%.12f "
+                     "E3_keV=%.12f\n",
+                     impactParameter, inflightProbability,
+                     inflightSinglet ? "singlet" : "triplet",
+                     radius, at.time, total/eCharge*1.0e-3,
+                     fractions[0]*0.5*total/eCharge*1.0e-3,
+                     fractions[1]*0.5*total/eCharge*1.0e-3,
+                     fractions[2]*0.5*total/eCharge*1.0e-3);
+        return finish(InteractionOutcome::InflightAnnihilation, at);
+    };
 
     while (state.time < maximumFlightTime) {
         const double radius = separation(state);
@@ -3385,32 +3408,20 @@ InteractionEvent simulateInteractionEvent(
                 beforeStep, state, crossingFraction);
             minimumSeparation = std::min(minimumSeparation,
                                           configuration.collisionRadius);
+            // Audit 1309: the contact rule's decision covers the whole s band.
+            // An unbound first approach that reaches the point-particle
+            // boundary (e+e-: L below about hbar sqrt(alpha/2)) annihilates
+            // there if the rule said so, instead of ending as Collision.
+            if (inflightAnnihilate && !bound && !passedClosestApproach) {
+                return annihilateInFlight(cutoffState,
+                                          configuration.collisionRadius);
+            }
             return finish(InteractionOutcome::Collision, cutoffState);
         }
 
         if (inflightAnnihilate && !bound && !passedClosestApproach
             && dot(relative, state.firstVelocity - state.secondVelocity) > 0.0) {
-            // Audit 1308: annihilation at the periapsis.  Photons in the
-            // centre-of-momentum frame share W = (m1 + m2) c^2 + K: 2 gamma
-            // back to back with W/2 each, 3 gamma with Ore-Powell fractions
-            // x_i (sum 2) of W/2 from a third own stream.
-            const double total = (firstMass + secondMass)*speedOfLight*speedOfLight
-                + kineticEnergy;
-            double fractions[3] = {1.0, 1.0, 0.0};
-            if (!inflightSinglet) {
-                std::uint64_t photonStream = splitMix64(seed ^ 0x1308f07011ULL);
-                drawOrePowellEnergyFractions(photonStream, fractions);
-            }
-            std::fprintf(stderr, "INFLIGHTEVENT1308 b=%.12e P=%.12e ch=%s "
-                         "r=%.12e t=%.12e W_keV=%.12f E1_keV=%.12f E2_keV=%.12f "
-                         "E3_keV=%.12f\n",
-                         impactParameter, inflightProbability,
-                         inflightSinglet ? "singlet" : "triplet",
-                         currentRadius, state.time, total/eCharge*1.0e-3,
-                         fractions[0]*0.5*total/eCharge*1.0e-3,
-                         fractions[1]*0.5*total/eCharge*1.0e-3,
-                         fractions[2]*0.5*total/eCharge*1.0e-3);
-            return finish(InteractionOutcome::InflightAnnihilation, state);
+            return annihilateInFlight(state, currentRadius);
         }
         if (dot(relative, state.firstVelocity - state.secondVelocity) > 0.0) {
             passedClosestApproach = true;

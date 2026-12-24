@@ -32,3 +32,25 @@ LIMITS.  Tylko e+ e-, tylko pierwszy niezwiazany przelot; przelot pod granica be
 UJAWNIENIE.  Znane przed preregiem: zdarzenie b = 25,01 pm (N0 1308: Collision, L startu 0,0641, L przy granicy 0,0558, P_drawn
   1,9e-5) i ulamki z diag1309.py (policzone przed preregiem).  Kod: sprawdzona skladnia (-fsyntax-only -Wall -Wextra, ROOT),
   nie budowany; skrypty nie uruchomione.
+
+UZUPELNIENIE 1 (2026-12-24 22:59:23)
+CZASY.  Prereg, kod, skrypty: commit 9fd2943c.  runs/all.sh raz w tle: budowa 22:38, F_old 22:40, F_new 22:42, B0 22:44, B1 22:46,
+  B8 22:47, S5 22:53, S8 22:58; rc 0 wszedzie; F BAJTOWO TAK.  Potem ana1309.py, potem post1309.py (po fakcie).
+ODSTEPSTWA.  Brak w kodzie i biegach.  Skrypt analizy ma r* zaokraglone do 193,30 fm; silnik drukuje r = 193,3035 fm (wzgl. 1,8e-5,
+  powyzej progu 1e-6 z R3/R5) -- blad stalej skryptu, nie silnika (jak 1306).
+WYNIKI (out/ana1309.txt).  B0 (b = 10 pm, bez przelacznika): Collision 49, Scattering 1 (rmin 0,19388 pm, tuz nad r*).
+  B8 (1e8): 50/50 InflightAnnihilation -- singlet / 2 gamma 8, tryplet / 3 gamma 42, kanaly = wydruk 1307; 49 na granicy, 1 (tryplet,
+  zdarzenie Scattering z B0) w peryapsis 0,19388 pm; fotony: 2 gamma W/2, 3 gamma suma W do 1,0e-15 (np. 495,34 / 67,00 / 459,66 keV).
+  B1 (skala 1): 0 anihilacji, CAPDUMP = B0.  S5: 7 anihilacji (7 singlet), S8: 46 (23 singlet, 23 tryplet) -- zdarzenia 1308 plus
+  jedno: b = 25,01 pm, singlet, r = r*; CAPDUMP rozni sie od 1308 tylko tym zdarzeniem i tylko polem out (Collision ->
+  InflightAnnihilation).  Rayleigh 0,5 eV: zdarzenie Collision niesie 0,082 sumy P Borna (fala plaska, diag1309: 0,060; jedno zdarzenie).
+WERDYKTY.  R1 TAK, R2 NIE (49/50, nie 50/50), R3 NIE (r/r* - 1 = 3,0e-3 przez zdarzenie w peryapsis i 1,8e-5 przez stala skryptu;
+  CAPDUMP tego zdarzenia rozni sie od B0, bo konczy sie w peryapsis, nie rozproszeniem), R4 TAK, R5 NIE (stala r* skryptu).
+PO FAKCIE (nie werdykt; out/post1309.txt).  Ze stala r* z wydruku silnika: 49 zdarzen B8 na r* do 1e-9 (kanaly 8 singlet / 41
+  tryplet), jedno w peryapsis zgodnie z projektem (anihilacja w peryapsis, gdy granica nie jest osiagnieta); S5 i S8 dokladnie jak
+  przewidziano w R5.  Przyczyny NIE: przewidywanie R2 (bliskie przeloty nie zawsze dochodza do r* -- sily dipolowe przy r*) i
+  zaokraglona stala w skrypcie; nie kod.  Anomalia: zdarzenie Scattering w B0 konczy z energia Coulomba pary 52,9 eV (start 0,5 eV,
+  rad 14,9 eV) -- zysk ~52 eV w przelocie tuz nad r*; poza zakresem tego audytu, do zbadania.
+DECYZJA.  Wg prereg (ktorakolwiek NIE) kod do cofniecia lub poprawy w kolejnym audycie.  Poniewaz przyczyny NIE leza w
+  przewidywaniu i stalej skryptu, a nie w kodzie, kod zostaje za przelacznikiem (domyslnie wylaczony, sciezka domyslna bajtowo bez
+  zmian), bez statusu potwierdzonego; potwierdzenie wymaga osobnego audytu z r* silnika w preregu.  Decyzja do zmiany przez autora.

@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Najbliższe przeloty też mogą anihilować (audyt 1309)
+
+W poprzednim kroku para, która podeszła bardzo blisko -- bliżej niż około 24 pikometry przy 0,5 eV -- trafiała na granicę, poza
+którą nasz model cząstek punktowych nie działa, i kończyła jako "zderzenie", zanim zdążyła anihilować. A to właśnie takie przeloty
+najczęściej anihilują. Policzyliśmy, że ta granica odpowiada zawsze tej samej, bardzo małej wartości momentu pędu (około 6 % kwantu
+ħ), niezależnie od energii, i że przypada na nią około 6 % wszystkich anihilacji w locie. Teraz, gdy reguła styku zdecyduje o
+anihilacji, para znika na tej granicy, a fotony są te same co wcześniej. Test przy stałym zbliżeniu 10 pm: wszystkie 50 przelotów
+anihilowało (8 razy dwa fotony, 42 razy trzy). Nasze przewidywania nie sprawdziły się w dwóch drobnych punktach: jeden z 50 przelotów
+minął granicę o włos, a w skrypcie sprawdzającym wpisaliśmy zaokrągloną wartość granicy. Formalnie wynik jest więc "nie", choć sam
+kod działa jak zamierzono. Przy okazji wypłynęła zagadka: ten jeden przelot tuż nad granicą zyskał 52 eV energii, czego nie
+rozumiemy. Bez włączonej opcji silnik działa dokładnie tak jak wcześniej.
+
 #### Anihilacja w locie jako prawdziwe zdarzenie w symulacji (audyt 1308)
 
 Po przełączeniu jednej opcji elektron i pozyton mogą teraz w silniku naprawdę anihilować w czasie przelotu, a nie tylko pojawić

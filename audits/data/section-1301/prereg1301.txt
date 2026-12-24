@@ -26,3 +26,27 @@ LIMITS.  Pozytonium nie liczone (struktura 2P Ps inna; osobny krok) -- p-Ps / o-
   niediagonalnej hfs (kHz), bez kaskad i bez poprawek rozmiaru apertury detektora.
 UJAWNIENIE.  Przed preregiem: wartosci reczne w R2; skrypt napisany, nie uruchomiony.  Wynik Percivala-Seatona (1958) dla tego
   wspolczynnika znany z literatury jakosciowo (hfs czesciowo rozdzielona obniza polaryzacje), liczby nie pamietam.
+
+UZUPELNIENIE 1 (2026-12-24 20:05:25)
+CZASY.  ana1301.py uruchomiony raz po commicie 3af2680c (17:54), koniec 20:04; real 130 min 56 s (jeden rdzen; 512 trajektorii ze
+  sprzezeniami po ok. 26,6 s, pomiar jednej trajektorii w kopii w scratchpadzie w trakcie biegu, bez wplywu na wynik).
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1301.txt).  Gamma = 626,566 /us.  QM (teoria, nie odniesienie): R bez sprzezen 1,000000; tylko FS 1,000000;
+  FS + hfs 0,960776 (1S F = 0: 1,000000; 1S F = 1: 0,947651; udzial intensywnosci F = 0 0,2507).  <L_z> calkowane QM: 1 / 0,777796 /
+  0,745152.  Model: bez sprzezen 1,000000; tylko FS A 0,902614, B 0,902607; FS + hfs A 0,864772, B 0,868369.  Kanaly modelu (Born,
+  R A / R B / tylko FS A): (1/2, 0) 0,0833: 0,744030 / 0,617029 / 0,796742; (1/2, 1) 0,2500: 0,658662 / 0,716978 / 0,796742;
+  (3/2, 1) 0,2500: 0,945588 / 0,943028 / 0,948941; (3/2, 2) 0,4167: 0,943438 / 0,945355 / 0,948941.
+WERDYKTY.  R1 TAK.  R2 TAK (|0,9026 - 1,0000| = 0,097 <= 0,1).  R3 NIE (obnizenie 0,0392 < 0,05).  R4 TAK (|0,8648 - 0,9608| = 0,096
+  <= 0,1).  R5 raport jak wyzej.
+PO FAKCIE (nie werdykt).  (a) Zgodnosc R2 i R4 jest na granicy tolerancji (zapas 0,003 i 0,004) i ma zly mechanizm: w QM sama FS nie
+  obniza stopnia polaryzacji kolowej wcale (R = 1 dokladnie) -- FS przenosi m_L = +1 w m_L = 0 splatane ze spinem, a m_L = 0 nie swieci
+  wzdluz z; spada tylko natezenie (<L_z> 7/9).  m_L = -1 (jedyne zrodlo P3 < 1) wymaga obu spinow (m_F zachowane), stad R < 1 dopiero z
+  hfs i tylko w kanale 1S F = 1.  Model depolaryzuje juz przez sama FS: L Langera precesuje wokol J pod katem, c < 1 w kazdej
+  trajektorii, a regula 2c/(1 + c^2) (poprawna dla czystego stanu koherentnego, 1053b, 1300) daje swiatlo eliptyczne.  Srednia po
+  azymutach nie odtwarza mieszaniny m (splatanie ze spinem), co jest ta sama granica co w 1300 (orbita silnika = stan koherentny).
+  (b) Reczne porownanie w R2 (<L_z> 7/9 wobec <c> 0,698) bylo zla wielkoscia: <L_z> mierzy natezenie, nie R.  (c) Kanaly modelu
+  (j, F) 2P i kanaly QM (F 1S) nie sa jedna klasyfikacja; porownanie per kanal tylko jakosciowe: w QM depolaryzacja w F = 1, w modelu
+  glownie w j = 1/2.  (d) Warianty A i B roznia sie o 0,004 w sumie, do 0,13 w kanale (1/2, 0).
+DECYZJA.  Wg prereg (R4 TAK): prognoza modelu P3 = 0,865 L_perp (wariant A; B 0,868) w bilansie Model.md jako wynik bez pomiaru, z
+  zastrzezeniem (a): liczba w tolerancji, mechanizm nie (QM 0,961 z hfs, 1 bez hfs).  Kod bez zmian.  Etap zamkniety (gate then move
+  on); opis mieszaniny m po splataniu spin-orbita wymaga zespolu stanow, nie pojedynczej trajektorii -- nie ciagne w tym watku.

@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Ile polaryzacji kołowej Lyman alfa gubi się przez spiny (audyt 1301)
+
+Gdy wzbudzony atom wodoru ma orbitę skierowaną wzdłuż osi obserwacji, światło Lyman alfa wysyłane wzdłuż tej osi jest w pełni
+spolaryzowane kołowo -- dopóki spiny elektronu i protonu nie zaczną obracać orbity. Policzyliśmy, ile tej polaryzacji zostaje,
+osobno w mechanice kwantowej (jako teorię, nie pomiar -- pomiar w tej sprawie byłby kołowy) i w naszym obrazie klasycznym, w którym
+moment orbitalny i spiny są wektorami precesującymi wokół siebie. Liczby wyszły bliskie: model zostawia 86,5 % polaryzacji,
+mechanika kwantowa 96,1 %, mieści się to w zapowiedzianej tolerancji. Ale droga jest inna. W mechanice kwantowej oddziaływanie z
+samym spinem elektronu nie psuje polaryzacji wcale -- przenosi atom w stan, który wzdłuż osi po prostu nie świeci; polaryzację
+psuje dopiero spin protonu. W modelu już spin elektronu przechyla orbitę i światło robi się eliptyczne. Pojedyncza orbita nie umie
+być mieszaniną orientacji, którą tworzy splątanie ze spinem -- to ta sama granica, którą opisaliśmy przy stożkach orbit. Kod się nie
+zmienia.
+
 #### Stany z m mniejszym od l to stożki orbit, nie pojedyncze orbity (audyt 1300)
 
 Sprawdziliśmy, czym w obrazie klasycznym są stany, w których rzut momentu pędu na wybraną oś jest mniejszy od jego największej

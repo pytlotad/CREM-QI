@@ -43,3 +43,22 @@ LIMITS.  Bez czesci m alpha^7 bez logarytmu (szacunek przegladu: niepewnosc = po
 UJAWNIENIE.  Znalem przed preregiem rzad wielkosci (1014: ln^2 1S - 2S +1,2, HFS -0,9 MHz) i wartosc teorii HFS 203,39169 GHz
   (Kniehl-Penin).  Sonda przed, ana1291 i przewidywania policzone przed preregiem (dlatego uwaga przy R3).  Wiersze [W] Ps przejrzane
   w maxwell_validation.hpp przed preregiem.
+
+UZUPELNIENIE 1 (2026-12-24 03:34:15)
+CZASY: prereg f9fcbb40 (01:52); kod, wiersze [W], reg.sh, val.sh 5fffd34c; sonda po zmianie przed commitem kodu (ten sam kod);
+  regresja 01:55 - 03:33:44 (xargs -P 1); 0 OOM (journalctl).
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1291.txt, out/p1291_after.txt, out/p1291_off.txt, out/regression1291.txt, out/regdiff1291.txt):
+  R1: 6 stanow S = import do 5,3e-7 MHz (1^3S1 -1,401090, 1^1S0 -0,159621, 2^3S1 -0,165029, 2^1S0 -0,050274, 3^3S1 -0,048897,
+      3^1S0 -0,014896 MHz); 8 stanow P bez zmian (0,0); CREM_NO_PS_LAMB7=1 = przed bajt w bajt.
+  R2: new_off = old w 6/6; new = old w 5H (i 5Ps, 6); new rozni sie w 1, 2, L2 tylko wierszem "terminal dipole-dipole"
+      (1: -3,59179e-7 -> -3,59175e-7 keV, p-Ps reszta spinowa singletu +0,93 MHz; 2, L2: 4,81987e-7 -> 4,81986e-7 keV, o-Ps -0,31 MHz)
+      i odchyleniami standardowymi na poziomie 1e-13 keV / 1e-12 fs (jak 1014).
+  R3: chi^2 po 9 pomiarach 52,35 -> 42,59; HFS 1S 203 391,6880 MHz: Ritter +3,50 sigma (< 4), Ishida -1,22; o-Ps 1S - 2S
+      1 233 607 222,2000 MHz Fee +1,81; nu0 Gurung -4,55, nu1 Hagena -0,01, nu2 Sheldon -1,30; p-Ps 2^3S1 - 2^1P1 Ley +0,84 sigma.
+  (kontrola przepisania, teoria) linie = Phys. Rep. 975 tabela 2 do 0,004 MHz; 1S - 2S +0,080 MHz ponad tabele (jak przewidziane).
+WERDYKTY: R1 TAK, R2 TAK, R3 TAK, R4 -- czeka na walidacje autora.
+(PO FAKCIE, nie werdykt) Logarytmy pogarszaja 1S - 2S (Fee) i nu0 (Gurung) o ok. 0,3 sigma, a HFS przesuwaja z Rittera ku srodkowi
+  miedzy Ritterem i Ishida; spadek chi^2 pochodzi niemal w calosci z Rittera.  Import jest teoria pelnego rzedu logarytmow, nie
+  dopasowaniem -- znak zmian wynika ze zrodla.
+DECYZJA: logarytmy m alpha^7 domyslne po walidacji autora.

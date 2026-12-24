@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Ostatni odłożony import: logarytmy rzędu α⁷ w pozytonium (audyt 1291)
+
+Od audytu 1014 silnik liczył poziomy pozytonium do rzędu mα⁶ i świadomie odkładał rząd następny. Teraz dodaliśmy tę jego część,
+którą fizycy policzyli do końca: człony z kwadratem logarytmu stałej struktury subtelnej we wszystkich stanach S oraz człon z
+pojedynczym logarytmem w rozszczepieniu nadsubtelnym stanu podstawowego. Parapozytonium i ortopozytonium przesuwają się różnie:
+stan podstawowy orto obniża się o 1,4 MHz, para o 0,16 MHz. Rozszczepienie nadsubtelne spada o 1,24 MHz i zbliża się do starego
+pomiaru Rittera (z 5,2 do 3,5 odchylenia), ale oddala od nowszego pomiaru Ishidy (z 0,6 do 1,2 odchylenia) — te dwa pomiary
+nie zgadzają się ze sobą. Przejście 1S–2S rośnie o 1,24 MHz i odchodzi trochę od pomiaru Fee (z 1,4 do 1,8 odchylenia), a
+struktura n = 2 przesuwa się o 0,17 MHz. Łącznie zgodność z dziewięcioma pomiarami się poprawia. Części tego rzędu bez logarytmu
+w literaturze nie domknięto, więc jej nie dodajemy; to teraz jedyna znana luka w poziomach pozytonium.
+
 #### Prognoza dla prawdziwego mionium z polaryzacją próżni (audyt 1290)
 
 Ten sam import, który dał poprawne przesunięcie Lamba w wodorze mionowym, włączyliśmy dla prawdziwego mionium. Poziomy

@@ -32,3 +32,27 @@ UJAWNIENIE.  Przed preregiem przeczytalem tab. I-III kompilacji i wyniki 1287 / 
   R1 praktycznie znany).  Policzylem w pamieci: czlon a_mu ~ -0,01135 meV (R2), teoria przy r = 0,833 ~ 202,4395 meV
   (R3: -0,069 meV, ~0,8 sigma), HFS przy r_Z = 1,045 ~ 22,8149 meV (R5: ~ +1,2 sigma).  Reguly sa wiec ksiegowaniem
   z przewidywalnym wynikiem; wartosc audytu = jawny rozklad reszt, nie test.
+
+UZUPELNIENIE 1 (2026-12-24 09:03:43)
+CZASY.  Prereg commit 85ca8ad8 (09:02:23); ana1295.py pisany i uruchomiony po commicie; bez biegow silnika (dane 1289).
+ODSTEPSTWA.  (a) R5 przeredagowany przed commitem preregu (ta sama tresc liczbowa, jasniejsze sformulowanie).
+  (b) Po pierwszym uruchomieniu dopisalem do ana1295 dwie linie "po fakcie" (dwucialowy czlon a_mu i wariant R3 z czescia wlasna
+  silnika); werdykty liczone wg litery preregu.  (c) Szacunek w UJAWNIENIU (-0,01135 meV) byl bledny arytmetycznie; wzor R2 daje -0,010568.
+WYNIKI (meV; out/ana1295.txt).
+  R1  Uehling silnika 205,007379 wobec #1 205,0074: -0,000021 -> TAK.
+  R2  czesc wlasna -0,011759 wobec wzoru preregu -a_mu (Z alpha)^4 m_r^3/(24 m_mu^2) = -0,010568: roznica -0,001191 > 5e-4 -> NIE.
+  R3  silnik + brakujace przy r_p 0,833: 202,4383 meV = 48 949 357 MHz = 6,1245 um wobec 202,3706(23): +0,0677 meV = +0,78 sigma(r_p) -> TAK.
+      (raport, kolowe, r_p 0,84087: 202,3694, -0,0012 meV).  Brakujace stale +1,03656 meV: Kallen-Sabry +1,50810, mu SE + mu VP
+      bez czesci a_mu -0,657, eVP w dwoch liniach Coulomba +0,15102, rel. eVP +0,0208, odrzut +0,0128, proton SE -0,0108,
+      hadronowa VP +0,0112; rozmiar ponad silnik +0,0126 (w tym TPE +0,0332).
+  R4  HFS 2S silnika 22,832005 wobec h1 + h4 22,8320: +0,000005 -> TAK.
+  R5  brakujace HFS -0,017111 (stale +0,15381, Zemach -0,16939 przy r_Z 1,045, r_E -0,00153); silnik + brakujace 22,81489 meV
+      = 5 516 617 MHz = 54,3435 um wobec 22,8089(51): +6,0 ueV = +1,18 sigma -> TAK.  Kanaly 2S: F = 1 U +5,708001 -> +5,703724
+      (-4,28 ueV); F = 0 U -17,124004 -> -17,111171 (+12,83 ueV).
+WERDYKTY.  R1 TAK, R2 NIE, R3 TAK, R4 TAK, R5 TAK.
+(PO FAKCIE, nie werdykt)  Wzor R2 byl niepelny: w dwucialowym spin-orbicie Breita czesc anomalii to a/(m_mu m_r), nie a/m_mu^2;
+  z tym wzorem -0,011758 meV, czesc wlasna silnika - wzor = 0,000000 meV (< 1e-6).  Silnik niesie wiec dokladnie czlon a_mu
+  z odrzutem i nic wiecej -- bez odrzutu Barkera-Glovera (#17 +0,05747) i #22 (-0,04497).  Wariant R3 z czescia wlasna silnika:
+  202,4395 (+0,0689).  r_Z zamykajace HFS dokladnie: 1,0820 fm.
+DECYZJA.  Wg reguly R2 NIE -> raport rozbieznosci, kod bez zmian.  Rozbieznosc lezy w moim wzorze, nie w silniku (po fakcie).
+  Obie reszty mu- p rozlozone na nazwane wyrazy kompilacji (R3, R5 TAK); import -- decyzja autora.

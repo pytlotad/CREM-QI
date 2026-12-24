@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd biorą się różnice w wodorze mionowym (audyt 1295)
+
+W wodorze mionowym silnik mylił się o 1,05 meV w przesunięciu Lamba i o 4,5 odchylenia w rozszczepieniu nadsubtelnym 2S.
+Rozłożyliśmy obie różnice na wyrazy z opublikowanej kompilacji teorii (Antognini i in. 2013), używając jej tylko jako listy
+brakujących kawałków — porównanie robimy dalej z pomiarem. Okazało się, że silnik ma dokładnie wiodącą polaryzację próżni
+i poprawkę od anomalii momentu magnetycznego mionu, a brakuje mu dwupętlowej polaryzacji próżni (+1,51 meV), własnej
+elektrodynamiki mionu (−0,66 meV), kilku mniejszych wyrazów i poprawek od kształtu protonu. Po ich dodaniu i przy promieniu
+protonu z wodoru elektronowego Lamb wychodzi 202,438 meV wobec zmierzonych 202,371 meV (0,8 niepewności promienia),
+a rozszczepienie nadsubtelne 22,815 meV wobec 22,809 meV (1,2 odchylenia). Ciekawostka: wcześniejsza zgoda nadsubtelnej do
+0,1 % była przypadkiem — brakujące poprawki QED i rozmiar magnetyczny protonu prawie się znoszą. Kodu nie zmieniliśmy.
+
 #### Taon w silniku i atom elektron–antytaon (audyt 1294)
 
 Dodaliśmy do silnika trzeci i najcięższy lepton, taon, razem z jego antycząstką. Masę bierzemy z pomiaru (1776,93 MeV), ale

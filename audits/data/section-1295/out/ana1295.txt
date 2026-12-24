@@ -1,0 +1,16 @@
+engine: Lamb on 201.320697 meV, off (own) -0.011759 meV, size(0.84087) 3.674924 meV (coef 5.19745 r^2)
+R1: Uehling engine 205.007379 meV vs #1 205.0074: -0.000021 -> TAK
+R2: own part -0.011759 meV vs a_mu spin-orbit 2P1/2 -0.010568 (a_mu 0.001165920615): diff -0.001191 -> NIE
+    (po fakcie, nie werdykt) two-body Breit a_mu term a/(m_mu m_r) (not a/m_mu^2): -0.011758 meV; own - it = -0.000000 meV
+    not in engine: Barker-Glover #17 +0.05747, rel RC #22 -0.04497 (sum +0.01250)
+R3 r_p 0.833(10) Bezginov 2019: engine+missing 202.4383 meV = 48949356.9 MHz = 6.1245 um; vs 202.3706(23): +0.0677 meV = +0.78 sigma(r_p 0.0871)
+raport, kolowe r_p 0.84087: engine+missing 202.3694 meV = 48932705.7 MHz = 6.1266 um; vs 202.3706(23): -0.0012 meV
+R3: TAK
+   (po fakcie) with engine own part instead of the R2 formula: 202.4395 meV (+0.0689); circular 202.3706 (+0.0000)
+  missing Lamb terms (theory, not reference), meV: Kallen-Sabry #4 +1.50810; eVP 2-Coulomb #5 +0.15102; rel eVP #3-#1 +0.02081; #19 -0.00208; mu SE+VP #20 -0.66761 (minus a_mu part -0.01057 in engine -> -0.65704); recoil #17+#22+#23 +0.01275; proton SE #24 -0.01080; hadronic VP #14-16 +0.01124; rest (#6,#7,#9,#10,LBL,#11,#21,#13) +0.00177
+  constant missing +1.03656; finite size beyond engine at 0.833: +0.01255 (incl. TPE +0.0332)
+R4: engine HFS 2S 22.832005 meV vs h1+h4 22.8320 (Borie): +0.000005 -> TAK
+R5: missing HFS -0.017111 meV (consts +0.15381, Zemach -0.16939, r_E -0.00153); engine+missing 22.81489 meV = 5516616.9 MHz = 54.3435 um vs 22.8089(51): +6.0 ueV = +1.18 sigma -> TAK
+   2S F = 1: U engine +5.708001 meV, + +0.25 x missing -> +5.703724 meV (shift -4.28 ueV = -1034.4 MHz)
+   2S F = 0: U engine -17.124004 meV, + -0.75 x missing -> -17.111171 meV (shift +12.83 ueV = +3103.1 MHz)
+   r_Z that closes HFS exactly (po fakcie): 1.0820 fm

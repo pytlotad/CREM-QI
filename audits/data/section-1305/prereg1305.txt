@@ -1,0 +1,28 @@
+PREREG 1305 2026-12-24 20:46:07 -- KONTAKT PARY SWOBODNEJ Z REGULY KONTAKTU SILNIKA (QUIGG-ROSNER, IMPORT 10 / 593): CZYNNIK SOMMERFELDA
+I ANIHILACJA W LOCIE e+ e- (p-Ps I o-Ps OSOBNO; OFFLINE, KOD BEZ ZMIAN, BEZ POMIARU PRZEKROJU).
+POLECENIE.  "Zrobmy 3" po 1304 (|psi_ns(0)|^2 ze zwiazanej fali EBK).  Przed startem pytanie do autora: kandydat opieral sie na
+  zdaniu 1304(c), ze silnik bierze kontakt zwiazany z temp 1S; bilans (import 10; 350, 361, 593) mowi, ze gestosc kontaktu silnika to
+  klasyczna regula n = mu <V'>/(2 pi hbar^2) na orbicie Langera L = hbar/2 (= |psi_ns(0)|^2 do 2e-16), nie fala EBK.  Wybor autora:
+  "Kontakt w locie z QR" -- ta sama regula na torze swobodnym; sprostowanie 1304(c) w tym samym commicie co wyniki.
+TEZA.  Kontakt stanu s = granica l -> 0 czlonu odsrodkowego reguly B z gestoscia 1/(2 pi) (593).  Dla stanu zwiazanego bilans sil
+  radialnych daje <L^2/(mu r^3)> = <V'>.  Dla przelotu (normalizacja na energie, dn/dE = T/(2 pi hbar) przeniesione na jeden przelot)
+  bilans ma impuls radialny: int L^2/(mu r^3) dt = int V' dt + 2p.  Fala plaska: rho_E(0) = mu k S/(2 pi^2 hbar^2), wiec
+  S_QR = 1 + int V' dt/(2p) przy L = hbar/2; na hiperboli Keplera int V' dt = k_c mu (pi + chi)/L, chi = 2 arctan(2 eta):
+  S_QR = 1 + eta (pi + 2 arctan 2 eta).  Granice: eta -> inf 2 pi eta (ciaglosc z n^-3), eta -> 0 1 + pi eta (jak teoria).
+  Teoria (nie odniesienie): S = 2 pi eta/(1 - e^{-2 pi eta}).
+UKLAD.  mpmath 30 cyfr, jednostki zredukowane; K_CM = 0,1 / 0,5 / 1 / 2 / 5 / 10 / 30 / 100 eV (jak 1304) oraz 1e-5 i 1e7 eV (granice);
+  wariant S_V = int V' dt/(2p) (bez impulsu radialnego) jako kontrast; przekroje p-Ps (singlet) i o-Ps (tryplet) jak 1304, z S_QR.
+REGULY (ana1305.py).
+ R1  Kontrola: zakres kata na hiperboli z kwadratury = pi + chi do 1e-10 (kontrola slaba: calka V' dt / dphi jest stala 1/L) oraz
+     S_QR/S - 1 < 1e-5 przy 1e7 eV.  Przewidywanie: TAK.
+ R2  (glowna) |S_QR/S - 1| <= 0,02 przy wszystkich 8 energiach 0,1-100 eV.  Przewidywanie: TAK (recznie: +0,03 % przy 0,5 eV,
+     ok. +1 % przy eta ~ 1, ok. +1,6 % przy 100 eV).
+ R3  Granica niskiej energii: |S_QR/S - 1| < 1e-4 przy 1e-5 eV.  Przewidywanie: TAK.
+ R4  Bez impulsu radialnego S_V odstaje o > 20 % przy 100 eV.  Przewidywanie: TAK (recznie ok. -48 %).
+DECYZJA  R2 TAK -> w bilansie: kontakt pary swobodnej (czynnik Sommerfelda do 2 %) wynika z reguly kontaktu silnika bez nowego importu;
+  wniosek 1304 ("wymagaloby importu") poprawiony; przeniesienie do silnika (hazard anihilacji w locie) osobnym krokiem.  R2 NIE -> opis.
+  Kod bez zmian.  Bez pomiaru (wyszukiwanie 1304).
+LIMITS.  Normalizacja na energie przez przeniesienie dn/dE = T/(2 pi hbar) na jeden przelot (krok reguly, nie wyprowadzenie);
+  tylko fala s (L = hbar/2); bez wychwytu radiacyjnego i poprawek relatywistycznych; wodor nie dotyczy (bez anihilacji).
+UJAWNIENIE.  Wzor S_QR i liczby R2 / R4 policzone recznie przed preregiem (w odpowiedzi do autora zapowiedziane granice); wyniki 1304
+  znane.  Skrypt napisany, skladnia sprawdzona, nie uruchomiony.

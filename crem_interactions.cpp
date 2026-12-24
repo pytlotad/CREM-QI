@@ -2911,6 +2911,32 @@ InteractionEvent simulateInteractionEvent(
                      coefficient, threePhotonRateRatio(), weight,
                      coefficient*exposure*weight,
                      coefficient*exposure*(1.0 - weight)*threePhotonRateRatio());
+        // CREM_INFLIGHT_BORN (audit 1307, print only): the spin channel at
+        // contact chosen as at formation (#5, rule III, audit 619 in
+        // crem_collapse.hpp): P_S = (1 - s1.s2)/4 from the start spins (moment
+        // directions signed by charge), one uniform from its own stream (no
+        // other draw moves); singlet -> w = 1 (2 gamma), triplet -> w = 0
+        // (3 gamma).  Printed: P_S, the Born expectations and the drawn channel.
+        if (std::getenv("CREM_INFLIGHT_BORN")
+            && startState.firstDipole.norm() > 0.0
+            && startState.secondDipole.norm() > 0.0) {
+            const Vec3 s1 = startState.firstDipole
+                *((firstCharge < 0.0 ? -1.0 : 1.0)/startState.firstDipole.norm());
+            const Vec3 s2 = startState.secondDipole
+                *((secondCharge < 0.0 ? -1.0 : 1.0)/startState.secondDipole.norm());
+            const double singletProbability = 0.25*(1.0 - dot(s1, s2));
+            std::uint64_t bornStream = splitMix64(seed ^ 0x13070b0124c4ULL);
+            const double u = drawUniformUnit(bornStream);
+            const bool singlet = u < singletProbability;
+            const double p2 = coefficient*exposure;
+            const double p3 = coefficient*exposure*threePhotonRateRatio();
+            std::fprintf(stderr, "INFLIGHT1307 b=%.12e X=%.12e PS=%.12e u=%.12e "
+                         "ch=%s P2gBorn=%.12e P3gBorn=%.12e Pdrawn=%.12e\n",
+                         impactParameter, exposure, singletProbability, u,
+                         singlet ? "singlet" : "triplet",
+                         p2*singletProbability, p3*(1.0 - singletProbability),
+                         singlet ? p2 : p3);
+        }
     }
     const auto wallClockStart = std::chrono::steady_clock::now();
     long stepCounter = 0;

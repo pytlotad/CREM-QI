@@ -1,0 +1,22 @@
+PREREG 1307 2026-12-24 21:20:06 -- WYBOR KANALU SPINOWEGO BORNA PRZY KONTAKCIE W LOCIE e+ e- (EKSPERYMENT 5; WYDRUK CREM_INFLIGHT_BORN,
+DYNAMIKA BEZ ZMIAN; p-Ps / o-Ps OSOBNO).
+POLECENIE.  "Zrobmy wybor spinu Borna przy kontakcie w locie" (kandydat 1 po 1306: luka <w> = 0,48 zamiast singletu 1/4).
+KOD.  crem_interactions.cpp, w bloku 1306: za CREM_INFLIGHT_BORN (razem z CREM_INFLIGHT_ANNIHILATION) wiersz INFLIGHT1307 --
+  rzut Borna jak przy powstaniu (#5, zasada III, 619; crem_collapse.hpp): P_S = (1 - s1.s2)/4 ze spinow startu (kierunki momentow ze
+  znakiem ladunku), jedna liczba jednostajna z wlasnego strumienia (splitMix64(seed ^ 0x13070b0124c4)); singlet -> w = 1 (2 gamma),
+  tryplet -> w = 0 (3 gamma).  Wydruk: P_S, oczekiwania Borna P_2g = C X P_S, P_3g = C X eps (1 - P_S), kanal wylosowany i jego P.
+  Tylko wydruk (regula od 707): kontrola plikowa, bez reg.sh i walidacji.
+BIEGI (runs/all.sh).  F: stary 90ad1c15 i nowy bez przelacznikow, faza 5, 50 zdarzen, seed 551.  A: jak 1306 (K_CM 0,5 / 1 / 5 eV,
+  sigma_b 300 / 220 / 100 pm, CREM_NO_FORCED_CAPTURE=1, 200 zdarzen) z tym samym seed 1306 -- te same zdarzenia co 1306.
+REGULY (ana1307.py).
+ R1  F stary = nowy bajtowo.  Przewidywanie: TAK.
+ R2  Wiersze INFLIGHT1306 bajtowo jak w 1306 (jako multizbiory).  Przewidywanie: TAK.
+ R3  (glowna) na 600 zdarzeniach: <P_S> = 1/4 w 3 SE i udzial wylosowanych singletow = 1/4 w 3 SE (dwumianowo).  Przewidywanie: TAK
+     (izotropowe spiny: <(1 - cos)/4> = 1/4).
+ R4  P2gBorn, P3gBorn, Pdrawn = przeliczenie z C, X (wiersz 1306) i P_S do 1e-12.  Przewidywanie: TAK.
+ Raport: srednie po spinach 2 gamma / 3 gamma z Borna (estymator HT) wobec kwadratury 1306 x 1/4 i 3/4 oraz wobec w silnika (1306).
+DECYZJA  R3 TAK -> wybor Borna przy kontakcie usuwa czynnik 1,92 z 1306; wydruk zostaje; przeniesienie anihilacji w locie do dynamiki
+  (zdarzenie z fotonami) osobnym krokiem i decyzja autora.  Kod domyslny bez zmian.
+LIMITS.  Tylko e+e-; pomiaru brak (1304); rzut na spinach startu (izotropowe z eksperymentu 5), bez precesji przed kontaktem.
+UJAWNIENIE.  Kod napisany, sprawdzona skladnia (-fsyntax-only), nie budowany do biegu; skrypty nie uruchomione; <P_S> = 1/4 dla
+  spinow izotropowych policzone recznie.

@@ -16,3 +16,21 @@ REGULY (para = S 0, orto = S 1: VP bez spinu -- przesuniecie jednakowe, raport o
   R4 (walidacja): autor, runs/val.sh.  Przewidywanie: TAK.
 ZNACZENIE.  R1-R4 TAK -> prognoza mu+ mu- zawiera dominujacy efekt poziomow, ktorego brakowalo w 1286 (VP e+ e-); dalej bez kanalu
   orto -> e+ e- i bez wyzszych poprawek QED.
+
+UZUPELNIENIE 1 (2026-12-24 01:34:42)
+CZASY: prereg 2507bcaa; kod, ana1290.py, reg.sh, val.sh w e1eacfe3 (push przed regresja); sondy na drzewie roboczym przed commitem
+  kodu (kod identyczny z uzytym; ujawnione); regresja 23:5x-01:34:27.
+ODSTEPSTWA: brak w regulach.  Sondy przed commitem kodu (jak 1289).
+WYNIKI (out/ana1290.txt, out/regression1290.txt, out/p1290_*.txt):
+  R1: przyrosty F_1S -485,142870 (QM -485,142872), F_2S -58,239129, F_2P1/2 -1,429694 meV; max wzgl. 4,6e-9.
+  R2: regresja 12/12 SAME (stary 2507bcaa / nowy / nowy z CREM_NO_MUMU_VP=1); sondy Ps (= p1286_electron), mu- p (= p1289), Mu, H
+     bajtowo; mu+ mu- z wylacznikiem bajtowo = p1286_muon.
+  R3 (prognoza): 1S-2S orto 1055,316642 eV = 1,174853 nm, para 1055,468819 eV = 1,174684 nm, srodek 1055,354687 eV (+0,4269 eV
+     wobec 1286); 2P - 2S 52,9082 meV = 23,4338 um; HFS 1S 0,173916 eV i tau 0,6053 ps / 0,6870 ns bez zmian.
+WERDYKTY: R1 TAK, R2 TAK, R3 zapisane, R4 -- czeka na walidacje autora.
+(PO FAKCIE, nie werdykt; po pytaniu autora) "tau bez zmian" w R2 / R3 to skutek konstrukcji, nie kontrola: gestosc kontaktu (Quigga-
+  Rosnera z polosia z energii newtonowskiej, w sondzie z a_B pary) nie czyta energii poziomu, wiec VP nie zmienia |psi(0)|^2 w silniku.
+  Spojnosc spinu z C (pytanie autora): bez pola singlet <-> tryplet tylko przez M1 (operator gamma (s1 - s2), C dozwolone; tempo fali
+  spinu 736: Ps 3,38e-8 1/s, mu+ mu- ~7e-6 1/s ze skalowania, szacunek); E1 dS = 0 (475); klasyczne sprzezenia pary czastka-
+  antyczastka symetryczne -> s1.s2 stale.  Dopisane do wiersza 1283 w Model.md.
+DECYZJA: import #27 dla mu+ mu- domyslny po walidacji autora.

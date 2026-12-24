@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Prognoza dla prawdziwego mionium z polaryzacją próżni (audyt 1290)
+
+Ten sam import, który dał poprawne przesunięcie Lamba w wodorze mionowym, włączyliśmy dla prawdziwego mionium. Poziomy
+przesunęły się znacznie: przejście 1S–2S wzrosło o 0,43 elektronowolta, a stan 2P leży teraz 53 milielektronowolty nad 2S.
+Czasy życia się nie zmieniły, ale nie dlatego, że to sprawdziliśmy: w silniku gęstość w punkcie styku liczona jest osobno i nie
+widzi poprawek do energii poziomów. To kolejna luka obok braku rozpadu na parę elektron–pozyton. Przy okazji sprawdziliśmy, że
+spin w pozytonium i prawdziwym mionium zachowuje się zgodnie z parzystością ładunkową: singlet i tryplet łączy tylko bardzo
+słabe przejście magnetyczne, a klasyczny ruch spinów bez pola nie zmienia ich wzajemnego ustawienia.
+
 #### Wodór mionowy dostaje polaryzację próżni jako import (audyt 1289)
 
 Skoro orbita modelu nie potrafi sama dać polaryzacji próżni w wodorze mionowym, dodaliśmy ją do silnika jako jawny import,

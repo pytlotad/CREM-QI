@@ -23,3 +23,25 @@ DECYZJA  Wydruk zostaje za przelacznikiem jako prognoza (pomiaru brak, 1304); ha
 LIMITS.  Tylko e+e- (inne pary maja C = 0); tylko pasmo s; bez wychwytu radiacyjnego (osobna klasa); brak pomiaru przekroju.
 UJAWNIENIE.  Kod napisany, sprawdzona skladnia kompilatora (-fsyntax-only), nie budowany do biegu; skrypty nie uruchomione;
   <w> = 1/2 dla izotropowych dipoli policzone recznie.
+
+UZUPELNIENIE 1 (2026-12-24 21:16:57)
+CZASY.  Prereg, kod i skrypty: commit 09daeaf9 (20:51).  runs/all.sh raz: budowa do 20:54, F_old 20:56, F_new 20:58, A05 21:04,
+  A10 21:10, A50 21:16; rc 0 we wszystkich.  Potem ana1306.py i diagnostyka po fakcie diag1306.py.
+ODSTEPSTWA.  Brak w biegach.  diag1306.py dopisany po wyniku R2.
+WYNIKI (out/ana1306.txt, out/runs/A*/inflight.txt).  F bajtowo rowne.  Pasmo s: 110 / 104 / 100 z 200 zdarzen.
+  K_CM 0,5 eV (eta 3,689, 1/k 390,4 pm): kwadratura pasma sigma_X 3,909647e-5 s/m wobec Langera 3,908661e-5 (+2,5e-4); HT 3,7409e-5
+  +- 3,39e-6 (-0,50 SE).  Przekroje p-Ps (singlet, 2 gamma) 1,163349e-20 cm^2, o-Ps (tryplet, 3 gamma) 1,025068e-23 cm^2.
+  K_CM 1 eV (eta 2,608, 276,0 pm): 1,956581e-5 wobec 1,955249e-5 (+6,8e-4); HT -0,55 SE; p-Ps 5,821979e-21, o-Ps 5,129949e-24 cm^2.
+  K_CM 5 eV (eta 1,166, 123,5 pm): 3,958991e-6 wobec 3,937110e-6 (+5,6e-3); HT -0,69 SE; p-Ps 1,178032e-21, o-Ps 1,038006e-24 cm^2.
+  Waga 2 gamma silnika <w> = 0,4798 (te same dipole startu przy kazdej energii, seed 1306); srednia po spinach 2 gamma silnik / Born
+  (singlet 1/4) = 1,919; 3 gamma silnik 0,694 x Born.  Max odchylenie przeliczenia X i P: 2,4e-9.
+WERDYKTY.  R1 TAK, R2 NIE (2,4e-9 > 1e-9), R3 TAK, R4 TAK.
+PO FAKCIE (nie werdykt).  (a) R2: odchylenie 2,4e-9 jest identyczne we wszystkich zdarzeniach -- ana1306.py mial stale CODATA 2018
+  (eps0 8,8541878128e-12, hbar 1,054571817e-34), silnik od 723-724 ma CODATA 2022 i hbar = h/(2 pi); diag1306.py ze stalymi silnika:
+  5,1-5,5e-13.  Blad skryptu analizy, nie silnika.  (b) Regula z L zdarzenia (jak regula zwiazana z L orbity) usredniona po pasmie s
+  daje wartosc Langera L = hbar/2 do 2,5e-4 / 6,8e-4 / 5,6e-3 -- <1/L> pasma = 2/hbar dokladnie, reszta z chi(L).  (c) Zapowiedziane
+  przed biegiem: dipole eksperymentu 5 sa izotropowe, <w> = 0,48 (oczekiwane 1/2) zamiast singletu Borna 1/4 -- srednia po spinach
+  2 gamma silnika 1,92 x za duza wobec QM (teoria); kanaly p-Ps / o-Ps osobno (przekroje wyzej) nie zaleza od tej wagi.
+DECYZJA.  Wydruk CREM_INFLIGHT_ANNIHILATION zostaje (tylko wydruk, prognoza bez pomiaru).  W bilansie luka: spin pary swobodnej w
+  eksperymencie 5 nie ma rzutu Borna (singlet 1/4), wiec srednia 2 gamma po spinach jest x1,92; poprawka osobnym krokiem.  Kod
+  domyslny bez zmian.

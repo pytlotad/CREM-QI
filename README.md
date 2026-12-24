@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Silnik liczy już szansę anihilacji w locie -- na razie tylko na wydruku (audyt 1306)
+
+Regułę z audytu 1305 wpisaliśmy do silnika. Przy każdym przelocie elektronu obok pozytonu silnik wypisuje teraz, z jakim
+prawdopodobieństwem para by anihilowała -- osobno w dwa fotony (para w stanie singletowym, jak para-pozytonium) i w trzy (stan
+trypletowy, jak orto-pozytonium). Liczy to z tych samych składników, z których liczy czas życia związanego pozytonium. Przelotów,
+które mogą anihilować, jest tylko część: te, w których elektron mija pozyton na tyle blisko, że kwantowo jest to "fala s". Średnio
+po nich wychodzi dokładnie to, co wyznaczyliśmy na papierze w audycie 1305. Przy 1 eV szansa jest znikoma: przekrój dla stanu
+singletowego to około 6·10⁻²¹ cm². Przy okazji wyszła luka: w tym eksperymencie spiny elektronu i pozytonu są ustawione zupełnie
+losowo, a w mechanice kwantowej tylko co czwarta para jest w stanie singletowym. Przez to średnia anihilacja w dwa fotony jest u
+nas prawie dwa razy za duża. Na razie to tylko wydruk -- ruch cząstek się nie zmienia.
+
 #### Anihilacja w locie z tej samej reguły co w atomie (audyt 1305)
 
 Po audycie 1304 zauważyliśmy, że pomyliliśmy się co do własnego silnika: gęstości w punkcie styku dla związanego pozytonium nie

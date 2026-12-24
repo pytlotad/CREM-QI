@@ -1,0 +1,28 @@
+PREREG 1301 2026-12-24 17:53:54 -- PROGNOZA DEPOLARYZACJI POLARYZACJI KOLOWEJ LYMAN ALFA WODORU: P3 / L_perp Z ORIENTACJA 2p JAKO WEJSCIEM (OFFLINE,
+KOD BEZ ZMIAN, BEZ WIERSZA CHI^2).
+POLECENIE.  "Zrobmy 3" po 1300 (orientacja z wzbudzenia jako wejscie); 1053 zablokowalo porownanie (orientacja w pomiarach wyznaczana
+  z samej polaryzacji); wybor autora po pytaniu: "Prognoza depolaryzacji" -- porownanie tylko z teoria, oznaczone "teoria, nie odniesienie".
+UKLAD.  Stan 2p z m_L = +1 wzgledem osi obserwacji z (L_perp = 1), spiny elektronu i protonu nieuporzadkowane; foton wzdluz z;
+  R = P3/L_perp (dla mieszaniny m_L = +-1 P3 liniowe w L_perp, bo czesci rangi 0 i 2 sa jednakowe dla +-1).  Liczby silnika: FS 2P
+  10969,044328 MHz (1298), hfs 2P1/2 59,18 i 2P3/2 23,67 MHz (1298, hfsmix), tau(2p) 1,596 ns (Gamma/2pi 99,7 MHz).
+  QM (teoria, nie odniesienie): macierz gestosci |m_L m_S m_I> (12), H = FS + A_J J.I w kazdym J, rho calkowane z Gamma e^{-Gamma t}
+  analitycznie; kanaly wg stanu koncowego 1S: F = 0 (singlet e-p) i F = 1 (tryplet).
+  Model: klasyczne wektory L, S, I o dlugosciach Langera (1,5 / 1 / 1; 1218), |J| = j + 1/2, |F| = F + 1/2 z reguly Borna
+  (P(j) = (2j + 1)/6, P(F|j) = (2F + 1)/(2(2j + 1))); start L || z (orbita silnika = stan koherentny, 1300), S i I na stozkach trojkata,
+  azymut I 32 wartosci; precesja dL/dt = (aS + AI) x L, dS/dt = (aL + AI) x S, dI/dt = A(L + S) x I (DOP853), wariant A: a, A z
+  energii Langera (czestosc precesji = dE/d|J|, dE/d|F|), wariant B: czestosci = roznice poziomow; foton: 2c / (1 + c^2), c = cos(L, z)
+  (regula 1053b); kanaly modelu wg torusa (j, F) 2P.
+REGULY (ana1301.py).
+ R1  Kontrola: bez sprzezen QM R = 1 (do 1e-9) i model R = 1 (do 1e-6).  Przewidywanie: TAK.
+ R2  Tylko FS (hfs wylaczona): |R_model(A) - R_QM| <= 0,1.  Przewidywanie: TAK (recznie: <L_z> QM przy rozdzielonej FS 7/9 = 0,778,
+     klasyczne <c> Langera 0,698; R zalezy tez od mianownika).
+ R3  hfs (59 / 24 MHz wobec Gamma/2pi 99,7 MHz) obniza R_QM o > 0,05 wzgledem samej FS.  Przewidywanie: TAK.
+ R4  (glowna) FS + hfs: |R_model(A) - R_QM| <= 0,1.  Przewidywanie: TAK.
+ R5  (raport) R_QM osobno dla 1S F = 0 i F = 1; model osobno dla (j, F) = (1/2, 0), (1/2, 1), (3/2, 1), (3/2, 2); wariant B.
+DECYZJA  R4 TAK -> prognoza P3 = R L_perp dla modelu w bilansie (wynik bez pomiaru; orientacja nadal z wzbudzenia), kod bez zmian;
+  R4 NIE -> raport: klasyczna depolaryzacja z dlugosciami Langera odbiega od QM, opis rozbieznosci; kod bez zmian w obu przypadkach.
+LIMITS.  Pozytonium nie liczone (struktura 2P Ps inna; osobny krok) -- p-Ps / o-Ps brak w tym audycie.  Bez pomiaru: R to wspolczynnik,
+  ktory w koincydencjach e-foton sluzy do wyznaczenia L_perp z P3 -- porownanie z pomiarem P3 byloby kolowe (1053).  Bez
+  niediagonalnej hfs (kHz), bez kaskad i bez poprawek rozmiaru apertury detektora.
+UJAWNIENIE.  Przed preregiem: wartosci reczne w R2; skrypt napisany, nie uruchomiony.  Wynik Percivala-Seatona (1958) dla tego
+  wspolczynnika znany z literatury jakosciowo (hfs czesciowo rozdzielona obniza polaryzacje), liczby nie pamietam.

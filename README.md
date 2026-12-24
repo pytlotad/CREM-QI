@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dwa brakujące wyrazy wchodzą do silnika (audyt 1298)
+
+Wprowadziliśmy do silnika oba wyrazy znalezione w poprzednich krokach. Pierwszy to pełna spin-orbita dwóch ciał: poziomy P
+liczone przez masę zredukowaną miały o jeden mały wyraz za dużo, związany z masą cięższego partnera; teraz go odejmujemy dla
+wszystkich par, w których partnerzy są różni (wodór, muonium, wodór mionowy, atom z taonem). Drugi to lekkie mieszanie poziomów
+2P₁/₂ i 2P₃/₂ przez oddziaływanie nadsubtelne, wzięte z literatury tam, gdzie silnik już korzysta z teorii QED wodoru. W wodorze
+oba wyrazy prawie się znoszą: przesunięcie Lamba zmienia się o 0,3 kHz i zgadza się z teorią co do 0,03 kHz, a od pomiaru odstaje
+o 1,34 odchylenia (wcześniej 1,43). W wodorze mionowym przesunięcie Lamba rośnie o 0,057 meV, a struktura subtelna 2P maleje o
+0,086 meV. Każdy wyraz ma swój przełącznik, a stare zachowanie wraca bajt w bajt.
+
 #### Kompensacja w wodorze ma nazwę (audyt 1297)
 
 W poprzednim kroku zgodność wodoru z pełną teorią okazała się kompensacją: brakowało jednego wyrazu, a coś innego prawie

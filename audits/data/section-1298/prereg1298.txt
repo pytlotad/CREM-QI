@@ -30,3 +30,19 @@ UJAWNIENIE.  Liczby R1 policzone przed preregiem z wzorow 1296 / 1297 (ana1296, 
   (hfsmix.py: plik ze scratchpadu zaginal, odtworzony w tej sekcji przed commitem preregu i uruchomiony ponownie, out/hfsmix.txt:
   F = 1 -2,5015 / +2,5015 kHz, srodek 2P1/2 -1,876 = rown. 42 YPP; kontrola: hfs 2P1/2 59,18, 2P3/2 23,67 MHz).  Rownanie 42 YPP czytane doslownie
   daje dla P3/2 +1,876 (ten sam modul); przyjmuje +0,938 z rachunku macierzowego (YPP tabelaryzuja tylko 2P1/2).
+UZUPELNIENIE 1 (2026-12-24 17:16:51)
+CZASY.  Kod 3fa72ccc (po commicie preregu 0c32fdea).  Sondy p1298 (stary z git archive 25598081, nowy z drzewa, nowy z
+  wylacznikami) uruchomione po edycji kodu, przed commitem kodu (kod w commicie bez zmian wzgledem biegow sond).
+  Regresja runs/reg.sh 15:39-17:16 (out/reg1298.log, out/regression1298.txt).
+ODSTEPSTWA.  (1) hfsmix.py odtworzony (ujawnione w preregu).  (2) ana1298.py podaje Lamb H dwiema drogami: z liczby
+  silnika 1030 (1057,8344) minus przyrost (+4,31 kHz, +1,35 sigma, jak w preregu) oraz wprost z sondy (1057,834086 MHz:
+  +4,29 kHz = +1,34 sigma).  Za wynik przyjmuje wartosc wprost z sondy; roznica 0,02 kHz z zaokraglenia liczby 1030.
+WYNIKI.  R1: przyrosty (MHz) H +0,000285 / -0,000143; Mu +0,149268 / -0,074634; mu- p +13896,336234 / -6948,168117
+  (+0,057471 / -0,028735 meV); e- tau+ +0,000603 / -0,000301; stany S: max |d| = 0 (F = 0 i F = 1 bez zmian).
+  R2: wylaczniki = stary bajt w bajt (4 pary).  R3: 12/12 SAME (stary / nowy / nowy z wylacznikami; 1, 2, L2, 5Ps, 5H, 6).
+  R5: H Lamb 1057,834086 MHz = 283,4021 mm = 4,374850 ueV (Bezginov +4,29 kHz = +1,34 sigma; YPP -0,03 kHz, teoria);
+  2P3/2 - 2S1/2 9911,210242 MHz (Hagley-Pipkin +0,85 sigma); 2P3/2 - 2P1/2 10969,044328 MHz = 27,33077 mm = 45,364322 ueV;
+  mu- p Lamb 201,3782 meV = 48693025 MHz = 6,1568 um wobec 202,3706(23): -0,9924 meV; FS mu- p 8,347068 meV (bylo 8,433274).
+WERDYKTY.  R1 TAK, R2 TAK, R3 TAK, R5 TAK; R4 czeka na walidacje autora.
+(PO FAKCIE, nie werdykt)  Zgodnosc H z YPP nie opiera sie juz na kompensacji: oba brakujace wyrazy sa w silniku jawnie.
+DECYZJA.  Zmiana domyslna zostaje (R1-R3 TAK); ostatecznie po R4.

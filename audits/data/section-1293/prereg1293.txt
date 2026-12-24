@@ -1,0 +1,26 @@
+PREREG 1293 2026-12-24 07:08:56 -- przeglad otwartych watkow silnika i prototypu po seriach 1272-1292 + spojnosc Artykul.md (bez biegow; wzor 992 /
+  1251 / 1271).
+POLECENIE AUTORA: "Zgodnie z rekomendacja" po 1292 (kandydat 1: zamkniecie fazy).  Drzewo bazowe d53ce530.
+ZAKRES: (A) silnik -- zmiany kodu od 1271 (git log modules: 1289 import #27 mu- p, 1290 #27 mu+ mu-, 1291 logarytmy m alpha^7 Ps
+  w #24), importy odlozone; (B) prototyp -- pozycje przegladu 1271 ze statusem po 1272-1285 + pozycje nowe (basen n 1273-1275,
+  watek fazy 1276-1282, szum punktu zerowego 1279, orbita radialna 1281, echo Comptona 1285); (C) pary egzotyczne 1286-1292
+  (mu+ mu-, mu- p, p pbar); (D) obserwable z reszta > 1 sigma (silnik); (E) kryterium; (F) Artykul.md -- zdania stanu niezgodne
+  z 1283-1292, z poprawkami.
+ZNANE PRZED PREREGIEM (ujawnione; z czytania Model.md i Artykul.md w tej sesji): Artykul.md -- streszczenie i 5.4 "silnik ma siedem
+  osobnych importow" / "7 osobnych importow" (od 1289 import #27, wiec osiem); 5.4 wiersz "#24-#26" bez #27 i bez m alpha^6 /
+  m alpha^7; 4.3 "HFS 1s Ps: jedna petla (czlon alpha^6 ln alpha, +0,019 GHz, pominiety)" -- nieaktualne od 1014; 4.3 poziomy Ps bez
+  m alpha^6 [1014] i logarytmow m alpha^7 [1291]; wnioski "HFS 1s do 6e-6" (od 1291 1,2e-5 wobec Ishida); 6 granice -- brak
+  oddzialywania silnego (1292) i VP par lzejszych (1287-1290).  Model.md 1287: HFS 2S mu- p +4,5 sigma "wpisany do granic dziedziny";
+  1289: reszta Lamba mu- p -1,05 meV "wyrazy, ktorych import nie ma (Kallen-Sabry, QED mionu, wyzszy odrzut)" -- nie zadeklarowane
+  jako odlozony import.
+KRYTERIUM NASTEPNEGO ETAPU (z gory, jak 992 / 1251 / 1271): pozycja w zakresie modelu, niezamknieta, dotykajaca obserwabli z reszta
+  > 1 sigma albo zadeklarowanego importu; gdy brak -- rekomendacja to decyzja autora (nowy import albo koniec fazy).  Reszty w
+  dziedzinie importow QED, ktorych import nie byl zadeklarowany (mu- p), raportowane osobno, poza kryterium, z propozycja dla autora.
+REGULY: R1: kazda pozycja przegladu ma audyt zrodlowy istniejacy w Model.md (chk1293.py jak chk1271), status sprawdzony wobec
+  pozniejszych audytow.  R2: wynik kryterium jawnie (lista albo "brak").  R3: kazda poprawka Artykul.md ma audyt zrodlowy; po
+  poprawce w Artykul.md brak "siedem osobnych importow" i "7 osobnych importow" w streszczeniu i 5.4, brak "6\cdot10^{-6}" w zdaniu
+  wnioskow, brak "pominiety" przy alpha^6 ln alpha w 4.3, granice 6 zawieraja oddzialywanie silne [1292] (grep w chk1293.py).
+PRZEWIDYWANIE: R1, R2, R3 TAK; kryterium: brak (80 %); poza kryterium: mu- p Lamb (-1,05 meV) i HFS 2S (+4,5 sigma) jako kandydat
+  importu dla autora.
+DECYZJA (z gory): wg kryterium; przeglad do out/przeglad1293.md; sekcja 10 Model.md odswiezona (wpis "Przeglad 1293").
+KANALY: pozycje z kanalem (H F = 0 / F = 1, p-Ps / o-Ps, 1S0 / 3S1) tam, gdzie dotyczy.

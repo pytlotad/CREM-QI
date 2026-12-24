@@ -1,0 +1,28 @@
+PREREG 1296 2026-12-24 09:23:34 -- ODRZUT #17 W mu- p: CZLON BARKERA-GLOVERA ZALEZNY OD l -- CZY LEZY W DZIEDZINIE MODELU (OFFLINE, KOD BEZ ZMIAN).
+POLECENIE.  "Zgodnie z rekomendacja" po 1295 (kandydat 1: odrzut #17 kompilacji Antognini 2013, +0,05747 meV w Lambie mu- p).
+CEL.  Ustalic (a) jaki wyraz to #17, (b) czy silnik go nie ma, (c) czy wynika z klasycznej dynamiki spinu dwoch cial (dziedzina modelu)
+  czy tylko z QED, (d) co znaczy dla par z importem #25 (H, Mu).  Bez biegow; dane: ../section-1289/out (mu- p, H, Mu),
+  ../section-1028/out (H przy g = 2 bez importu).
+REGULY.
+ R1  Czlon Barkera-Glovera zalezny od l, dE = (Z alpha)^4 m_r^3 c^2/(2 n^3 M^2) (1/(j+1/2) - 1/(l+1/2)) (1 - delta_l0), dla mu- p 2P1/2
+     (z masami silnika) = #17 kompilacji 0,05747 meV z dokladnoscia 1e-4 meV.  Przewidywanie: TAK.
+ R2  Tozsamosc (sympy, dokladnie): wspolczynnik spin-orbity spinu lzejszej czastki w dwucialowym hamiltonianie Breita
+     1/(2 m^2) + 1/(m M) = 1/(2 m_r^2) - 1/(2 M^2), a <-Z alpha hbar^2 L.s/(2 M^2 r^3)> w stanie (n, l, j) = dE z R1
+     (oba wyrazenia rowne symbolicznie).  Przewidywanie: TAK.
+ R3  Silnik mu- p bez #27 (CREM_NO_MU_VP=1, 1289): 2S1/2 - 2P1/2 = tylko czlon a_mu (1295: do 1e-6 meV) ORAZ 2P3/2 - 2P1/2 =
+     [Dirac(m_r) + czlon j-zalezny Barkera-Glovera -(f-1)^2 m_r^2 c^2/(2M) + czlon a_mu dwucialowy] z dokladnoscia 1e-4 meV, czyli
+     bez czlonu z R1 (ktory dalby -0,0862 meV w 2P3/2 - 2P1/2).  Przewidywanie: TAK.
+ R4  Wodor przy g = 2 bez importu (1028, p1028_g2_nolamb.txt): 2S1/2 = 2P1/2 z dokladnoscia 1e-4 MHz (czlon z R1 dalby 2P1/2 +2,16 kHz).
+     Przewidywanie: TAK.
+RAPORT (bez reguly).  Wodor z importem: Lamb silnika 1057,8344 MHz wobec Bezginov 1057,8298(32) (+1,43 sigma) i wobec teorii YPP
+  1057,83412 (+0,25 kHz; teoria, nie odniesienie).  YPP (arXiv:1809.00462, rown. 5 i tekst) przenosza czlon (m/M)^2 (Z alpha)^4 do E_L
+  (REC(ho)); jesli silnik go nie ma, zgodnosc z YPP do 0,25 kHz musi wynikac z kompensacji -- policzyc, gdzie (wiersze 1028).
+  Co dalby czlon R1 dla H, Mu, mu- p, e- tau+ w Lambie i 2P3/2 - 2P1/2 (MHz, meV).
+DECYZJA  R1-R4 TAK -> czlon lezy w klasycznej spin-orbicie dwoch cial (dziedzina modelu), silnik go gubi przez k = j + 1/2 z masa
+  zredukowana (import 21); kandydat: zmiana kodu (osobny prereg) z warunkiem spojnosci wodoru z RAPORTU.  R2 NIE -> czlon nie ma
+  klasycznej postaci: mu- p zamkniety jako granica.  R3 lub R4 NIE -> silnik ma czlon w innej postaci: raport.
+LIMITS.  Offline; wodor sprzezony z importem #25 (YPP przenosi czlon do E_L); spin jadra (czlon zalezy od spinu jadra, YPP) --
+  tu jadro ze spinem 1/2 (proton, mion, taon); Ps poza zakresem (inna sciezka, 844).  Lamb niezalezny od F; F = 0 / F = 1 jednakowo.
+UJAWNIENIE.  Przed preregiem policzylem R1 w pamieci (0,05747 meV -- zgodnie z #17), zauwazylem tozsamosc R2 (1/(2 m_r^2) =
+  1/(2m^2) + 1/(mM) + 1/(2M^2)), dla H oszacowalem 2,16 kHz w 2P1/2; przeczytalem 1028 (degeneracja 2S1/2 = 2P1/2 przy g = 2,
+  "relatywistyka z odrzutem = E_D + E_M - 1,574 kHz w obu poziomach") i streszczenie YPP (agent web-fetch; rown. 41-42 nieprzeczytane).

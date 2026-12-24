@@ -3696,9 +3696,36 @@ std::vector<InteractionEvent> runInteractionExperiment(
             ClassicalTrajectoryEngine::Accuracy usedAccuracy{
                 .relativeTolerance=1.0e-3,.maximumDepth=8,
                 .reactionModel=gRadiationReactionModel};
+            // CREM_INTERACTION_TOLERANCE=<tol> (audit 1310, probe; default
+            // unset = unchanged): relative tolerance of BOTH passes of this
+            // experiment (first pass depth CREM_INTERACTION_DEPTH, default 14;
+            // the retry keeps the same tolerance at depth + 4), so that an
+            // energy-balance scan is not confounded by the 1e-5 retry ladder.
+            static const char* toleranceOverride =
+                std::getenv("CREM_INTERACTION_TOLERANCE");
+            static const int depthOverride = std::getenv("CREM_INTERACTION_DEPTH")
+                ? std::atoi(std::getenv("CREM_INTERACTION_DEPTH")) : 14;
+            if (toleranceOverride) {
+                usedAccuracy.relativeTolerance = std::atof(toleranceOverride);
+                usedAccuracy.maximumDepth = depthOverride;
+            }
             InteractionEvent event = simulateInteractionEvent(
                 eventSeed, configuration, usedAccuracy, passLevel);
-            if (event.outcome == InteractionOutcome::NumericalFailure) {
+            int accuracyRetry = 0;
+            if (toleranceOverride
+                && event.outcome == InteractionOutcome::NumericalFailure) {
+                usedAccuracy.maximumDepth = depthOverride + 4;
+                accuracyRetry = 1;
+                event = simulateInteractionEvent(
+                    eventSeed, configuration, usedAccuracy, passLevel);
+            }
+            if (toleranceOverride)
+                std::fprintf(stderr, "ACC1310 tol=%.3e depth=%d retry=%d out=%s\n",
+                             usedAccuracy.relativeTolerance,
+                             usedAccuracy.maximumDepth, accuracyRetry,
+                             interactionOutcomeName(event.outcome));
+            if (!toleranceOverride
+                && event.outcome == InteractionOutcome::NumericalFailure) {
                 // Tried raising this to 18 on the strength of a same-seed
                 // N=20 probe that recovered one previously-masked "Collision"
                 // answer for zero eventWallClockBudget cutoffs.  A same-seed

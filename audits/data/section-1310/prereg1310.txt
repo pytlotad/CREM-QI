@@ -1,0 +1,31 @@
+PREREG 1310 2026-12-24 23:05:04 -- BILANS ENERGII PRZELOTOW e+ e- TUZ NAD r* W EKSPERYMENCIE 5: SKAN TOLERANCJI CALKOWANIA (PRZELACZNIK SONDY
+CREM_INTERACTION_TOLERANCE, DOMYSLNIE BEZ ZMIAN).
+POLECENIE.  "Zgodnie z rekomendacja" (kandydat 1 po 1309: skad +52 eV w przelocie Scattering tuz nad r*).
+WIEDZA PRZED PREREGIEM (ujawniona).  CAPDUMP z 1308 N0 i 1309 B0 (e+e-, 0,5 eV): dE = koncowa - poczatkowa energia Coulomba pary
+  (rad nie jest odejmowane -- tylko ksiegowanie): rmin 3,2-3,4 pm -> |dE| ~ 1e-3 eV; 2,1 pm -2,5e-3; 1,01 pm +0,26 eV; 0,626 pm
+  +3,75 eV; 0,1939 pm +52,4 eV (1303: sd 0,33 % energii koncowej przy 3,47 pm, niewyjasnione).  Odczyt kodu: eksperyment 5 calkuje
+  pierwszy przebieg z tolerancja wzgledna 1e-3 i glebokoscia 8 (powtorka 1e-5 / 12 tylko przy NumericalFailure); sila miedzy
+  fotonami Coulomb-Darwin bez opoznienia (domyslnie od 288).  Energia Coulomba przy r_p = 0,3 pm to ~4,8 keV, v ~ 0,2 c.
+HIPOTEZA.  Zysk to blad calkowania przy luznej tolerancji w peryapsis (blad 1e-3 na krok x keV = eV), nie fizyka modelu.
+  Alternatywa: obciecie modelu Darwina O(v^4/c^4) (przy v ~ 0,2 c rzad 1e-3 x keV) -- zostalaby podloga przy ciasnej tolerancji.
+KOD (crem_interactions.cpp).  CREM_INTERACTION_TOLERANCE=<tol> (sonda, domyslnie nieustawiona = bez zmian): tolerancja obu
+  przebiegow eksperymentu 5, glebokosc CREM_INTERACTION_DEPTH (domyslnie 14), powtorka przy NumericalFailure ta sama tolerancja,
+  glebokosc + 4; wiersz ACC1310.  Bez przelacznika kod jak dotad (regula 707: kontrola plikowa bajtowa).
+BIEGI (runs/all.sh).  F stary 635f56b6 / nowy.  e+e- K_CM 0,5 eV, b stale 25 / 30 / 40 / 60 / 100 pm (Kepler r_p 0,217 / 0,313 /
+  0,555 / 1,25 / 3,47 pm), CREM_NO_FORCED_CAPTURE=1, CREM_CAPTURE_DUMP=1, 20 zdarzen, seed 1310 (te same dipole przy kazdej
+  tolerancji): T3 domyslnie, T5 1e-5, T7 1e-7 (limit 300 s na zdarzenie); R3 = CREM_RETARDED_BETWEEN_PHOTONS=1 przy domyslnej
+  tolerancji, b = 30 / 60 pm.  Miara: mediana |dE| zdarzen Scattering w biegu.
+REGULY (ana1310.py).
+ R1  F stary = nowy bajtowo.  Przewidywanie: TAK.
+ R2  T3 przy b = 30 pm: mediana |dE| > 1 eV (efekt odtworzony).  Przewidywanie: TAK.
+ R3  (glowna) mediana |dE| T5 <= 0,1 x T3 przy b = 30 i 40 pm (blad calkowania).  Przewidywanie: TAK.
+ R4  T7: mediana |dE| < 0,01 eV przy kazdym b (bez podlogi modelu).  Przewidywanie: TAK (niska pewnosc).
+ R5  R3 (sily opoznione): mediana |dE| w granicach czynnika 2 od T3 przy b = 30 i 60 pm (sila nie jest zrodlem).  Przewidywanie: TAK.
+ Raport: klasy zdarzen (Scattering / Collision / inne), rmin, max / min dE, ilorazy T3/T5, T5/T7.
+KANALY.  Przelot swobodny nie ma kanalu p-Ps / o-Ps (spin ustala sie dopiero przy kontakcie lub wychwycie); dipole losowe.
+DECYZJA  R3 TAK -> zysk to blad calkowania; w kolejnym audycie zmiana domyslnej tolerancji eksperymentu 5 (z kosztem czasu i
+  rejestrem przed / po).  R3 NIE i R5 NIE -> zrodlo w silach; R4 NIE -> podloga modelu do opisania.  Domyslnie nic sie nie zmienia.
+LIMITS.  Tylko e+e- przy 0,5 eV; 20 zdarzen na punkt; tylko energia Coulomba pary na koncu (skladniki dipolowe, Darwin, wiez
+  znikaja na duzej odleglosci, drukowane); budzet 300 s moze cenzurowac T7 (Unresolved raportowane).
+UJAWNIENIE.  Kod: skladnia sprawdzona (ROOT, -Wall -Wextra; jedno stare ostrzezenie w crem_collapse.hpp), nie budowany; skrypty
+  nie uruchomione; bez biegow probnych.

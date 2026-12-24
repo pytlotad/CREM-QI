@@ -2754,12 +2754,21 @@ InteractionEvent simulateInteractionEvent(
     const IsotropicGaussianImpactSample impact=
         sampleIsotropicGaussianImpact(random,impactSigma,0.5*matchingRadius);
     if (!impact.valid(0.5*matchingRadius)) return result;
-    const double impactParameter=impact.impactParameter;
+    // CREM_FIXED_IMPACT_PM=<b in pm> (audit 1303, single-event probes): the
+    // Rayleigh draw is kept (draw order unchanged), only its radius is
+    // replaced by the fixed value; the transverse direction stays the drawn
+    // one.  Unset: bit-identical to before.
+    static const char* fixedImpactPm = std::getenv("CREM_FIXED_IMPACT_PM");
+    const double impactParameter = fixedImpactPm
+        ? std::atof(fixedImpactPm)*1.0e-12 : impact.impactParameter;
+    if (fixedImpactPm && !(impactParameter >= 0.0
+            && impactParameter < 0.5*matchingRadius)) return result;
     result.impactParameter = impactParameter;
 
-    const Vec3 impactDirection=impactParameter>0.0
-        ? Vec3{0.0,impact.transverseY/impactParameter,
-                    impact.transverseZ/impactParameter}
+    const double drawnImpact = impact.impactParameter;
+    const Vec3 impactDirection=drawnImpact>0.0
+        ? Vec3{0.0,impact.transverseY/drawnImpact,
+                    impact.transverseZ/drawnImpact}
         : Vec3{0.0,1.0,0.0};
     const Vec3 beamDirection{1.0, 0.0, 0.0};
     const double longitudinalDistance = std::sqrt(

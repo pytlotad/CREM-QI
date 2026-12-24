@@ -1,0 +1,34 @@
+PREREG 1303 2026-12-24 20:20:39 -- ELEKTRON 1 eV NA SPOCZYWAJACY POZYTON, ANTYMION I PROTON PRZY PARAMETRZE ZDERZENIA 0,1 nm:
+ROZPRASZANIE KULOMBOWSKIE CZY KOLIZJA (SILNIK, EKSPERYMENT 5; PRZELACZNIK SONDY CREM_FIXED_IMPACT_PM, DOMYSLNIE BEZ ZMIAN).
+POLECENIE.  "Pusmy w silniku elektron o energii kinetycznej 1 eV w kierunku spoczywajacego raz pozytonu, dwa antymionu i trzy protonu
+  z parametrem zderzenia 0,1n.  Opiszmy co sie stanie -- rozpraszanie kulombowskie czy kolizja."  "0,1n" czytam jako 0,1 nm = 100 pm.
+KOD.  Eksperyment 5 losuje b z rozkladu Rayleigha i energie obu czastek osobno.  Nowy przelacznik CREM_FIXED_IMPACT_PM=<b w pm>
+  (crem_interactions.cpp, simulateInteractionEvent): losowanie zostaje (kolejnosc losowan bez zmian), promien b zastapiony stala,
+  kierunek poprzeczny z losowania.  Bez przelacznika kod liczy to samo (kontrola plikowa R1).  Zmienia tylko warunek poczatkowy
+  sondy, wiec bez reg.sh i bez walidacji (regula od 707).
+UKLAD.  Silnik calkuje w ukladzie srodka masy; K_CM i b sa niezmiennicze, wiec cel w spoczynku zastepuje rownowazna wiazka
+  przeciwbiezna o tej samej energii kazdej czastki E = 1/(1 + sqrt(m_e/m_2))^2 eV, dajaca K_CM = m_2/(m_e + m_2) eV jak elektron 1 eV na
+  spoczywajacy cel: e+ E 0,25 eV (K_CM 0,5 eV); mu+ E 0,874184 eV (K_CM 0,995187 eV); p E 0,954910 eV (K_CM 0,999456 eV).
+  --interaction-energy-sigma-ev 0, --interaction-bsigma-pm 100, CREM_FIXED_IMPACT_PM=100; promieniowanie domyslne (stochastic), ale
+  bez wymuszonego estymatora wychwytu (CREM_NO_FORCED_CAPTURE=1: proces Poissona, wychwyt tylko naturalny); wydruki CREM_CAPTURE_DUMP
+  (klasa, K, b, r_min, energie, L, czas) i CREM_DEBUG_PHOTON5 (fotony, hazard wychwytu).  20 zdarzen na pare (spiny i kierunek b
+  losowe), seed 1303.  Kontrola F: faza 5, 50 zdarzen, seed 551, stary 3e47c9df i nowy bez przelacznika.
+PRZEWIDYWANIE RECZNE (Kepler, a = k/(2 K_CM), r_min = sqrt(a^2 + b^2) - a, tan(chi/2) = a/b):  e+ a 1440 pm, r_min 3,47 pm, chi
+  172,1 deg; mu+ a 723,5 pm, r_min 6,88 pm, chi 164,3 deg; p a 720,4 pm, r_min 6,91 pm, chi 164,2 deg.  Granica kolizji silnika:
+  e+e- 0,193 pm (bariera Comptona), e-mu+ i e-p 0,005 a_pary = 0,266 / 0,265 pm -- r_min 13-26 razy wieksze, wiec rozpraszanie
+  kulombowskie (silne, prawie wsteczne), bez kolizji; wychwyt radiacyjny przy 1 eV malo prawdopodobny.
+REGULY (ana1303.py).
+ R1  Kontrola: F stary = nowy bajtowo (stdout i stderr).  Przewidywanie: TAK.
+ R2  (glowna) wszystkie 20 zdarzen kazdej pary w klasie Scattering (brak Collision, brak wychwytu).  Przewidywanie: TAK.
+ R3  r_min silnika = r_min Keplera do 2 % w kazdym zdarzeniu.  Przewidywanie: TAK.
+ R4  kat odchylenia z koncowych E i L silnika = Rutherford do 1 % w kazdym zdarzeniu.  Przewidywanie: TAK.
+ R5  K_CM silnika = cel do 1e-4.  Przewidywanie: TAK.
+ Raport: dla e+ kanaly p-Ps / o-Ps (wychwyt), dla H F=0 / F=1 -- tylko jesli wystapia; liczba fotonow, energia wypromieniowana,
+  hazard wychwytu.
+DECYZJA  Opis zdarzen w odpowiedzi i w bilansie; przelacznik zostaje w kodzie (wylaczony domyslnie) jako narzedzie sondy; R2 NIE ->
+  opis zdarzen nie-Scattering (klasa, r_min, energia).
+LIMITS.  Klasyczny tor przy b = 100 pm jest ponizej dlugosci fali: lambda de Broglie'a ruchu wzglednego 1,23 nm, k b = 0,51
+  (fala czastkowa l ~ 0); parametr Sommerfelda eta = alpha c / v_wzgl = 3,7 > 1, wiec przekroj Rutherforda (dokladny w QM) jest
+  sensowny dla zespolu, ale pojedynczy tor o b = 0,1 nm nie ma odpowiednika pomiarowego.  Brak pomiaru dla pojedynczego b; Mott
+  (nierozroznialnosc) nie dotyczy, bo czastki sa rozne.
+UJAWNIENIE.  Liczby Keplera policzone recznie przed preregiem; kod przelacznika napisany, nie budowany; skrypty nie uruchomione.

@@ -958,6 +958,22 @@ inline double qedHyperfineShiftPerDensity() {
 // n = 2 factor: no source for D31 was read (approximation, sub-kHz on E_F/n^3).  Electron-proton masses only (H and anti-H),
 // like hydrogenLambShift.  The factor scales the contact for both F, whose <s1.s2>_F weights average to zero: the F centroid
 // and every line without F splitting stay unchanged.  Audits 1145 - 1148.
+// ZEMACH TERM FROM THE PROTON'S MEASURED ZEMACH RADIUS (audit 1330; default, CREM_H_ZEMACH_EIDES=1 restores the Eides
+// -60.2 kHz of 1148).  The magnetostatic convolution of the proton's charge and magnetisation densities with the electron's
+// spin density at the nucleus (Zemach, Phys. Rev. 104, 1771 (1956)) gives, to leading order, Delta E = -2 alpha (m_r c/hbar)
+// r_Z E_F, the same relative shift for every nS.  r_Z = 1.045(4) fm from electron-proton scattering (Mainz A1 form factors
+// with Arrington et al. above Q = 0.7 GeV/c: Distler, Bernauer, Walcher, Phys. Lett. B 696, 343 (2011), Table 2); chosen by
+// the author before the run (audit 1330) as the most precise scattering value, Friar and Sick 1.086(12) fm (world e-p data)
+// as the variant: CREM_H_ZEMACH_RZ_FM=<fm>.  Not the 1.045(16) fm of Volotka et al. (2005), which is taken from the
+// hydrogen hyperfine splitting itself.
+inline double hydrogenZemachKHz1330(double fermiKHz) {
+    static const bool eides=std::getenv("CREM_H_ZEMACH_EIDES")!=nullptr;
+    if(eides) return -60.2;
+    static const double rZ=std::getenv("CREM_H_ZEMACH_RZ_FM")
+        ? std::atof(std::getenv("CREM_H_ZEMACH_RZ_FM")) : 1.045;   // fm
+    const double me=electronMass, mp=1.67262192595e-27, mr=me*mp/(me+mp);
+    return -2.0*fineStructureConstant*(mr*speedOfLight/hbar)*(rZ*1.0e-15)*fermiKHz;
+}
 inline double hydrogenHyperfineTheoryFactor(double semiMajorAxis) {
     static const bool off=std::getenv("CREM_NO_H_HFS_QED")!=nullptr;
     if(off||particleAntiparticlePair()||!(semiMajorAxis>0.0)) return 1.0;
@@ -981,8 +997,10 @@ inline double hydrogenHyperfineTheoryFactor(double semiMajorAxis) {
        ||std::abs(mp-1.67262192595e-27)>1.0e-6*mp) return 1.0;
     const int n=std::max(1,static_cast<int>(std::lround(
         std::sqrt(semiMajorAxis/pairBohrRadius(activePair)))));
-    constexpr double fermiKHz=1418840.11, theory1sKHz=1420399.3, d21KHz=48.953;
-    const double ratio=(theory1sKHz+(n>=2?d21KHz:0.0))/fermiKHz;
+    constexpr double fermiKHz=1418840.11, theory1sKHz=1420399.3, d21KHz=48.953, eidesZemachKHz=-60.2;
+    // audit 1330: the Eides Zemach term (-60.2 kHz) is replaced by the formula with the measured r_Z.
+    const double ratio=(theory1sKHz-eidesZemachKHz+hydrogenZemachKHz1330(fermiKHz)
+                        +(n>=2?d21KHz:0.0))/fermiKHz;
     return ratio/(0.5*electronGFactor);
 }
 inline double spinCouplingEnergy(double semiMajorAxis,double eccentricity,

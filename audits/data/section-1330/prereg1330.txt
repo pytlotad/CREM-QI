@@ -1,0 +1,30 @@
+PREREG 1330 2026-12-25 22:34:21 -- CZESC ZEMACHA IMPORTU #26 (NADSUBTELNA S WODORU) ZE WZORU -2 alpha (m_r c / hbar) r_Z E_F Z ZMIERZONYM
+PROMIENIEM ZEMACHA r_Z = 1,045(4) fm (ZMIANA DOMYSLNA; CREM_H_ZEMACH_EIDES=1 PRZYWRACA -60,2 kHz).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1329: czesc Zemacha #26 jako wzor klasyczny, najwyzej w rankingu 1326).
+CYTATY SPRAWDZONE PRZED PREREGIEM (web, ujawnione).  Distler, Bernauer, Walcher, Phys. Lett. B 696, 343 (2011), arXiv:1011.1861, tab. 2:
+  <r>(2),em = 1,045(4) fm z czynnikow ksztaltu Mainz A1 + Arrington (rozpraszanie e p).  Friar, Sick, nucl-th/0310043 (PLB 579, 285 (2004)
+  wg cytowan wtornych, strony czasopisma nie czytalem): <r>(2) = 1,086 +/- 0,012 fm, tylko dane rozpraszania e p, e d.  Volotka i in.,
+  EPJ D 33, 23 (2005): 1,045(16) fm -- Z NADSUBTELNEJ WODORU (tautologia, nieuzyte).  Ranking 1326 podal 1,045 fm jako wartosc z
+  rozpraszania bez zrodla -- teraz zrodlem jest Distler i in.  Wybor 1,045(4) fm (najdokladniejsza z rozpraszania; Friar-Sick jako wariant)
+  -- decyzja autora przed preregiem (pytanie, odpowiedz: "Mainz 1,045(4) fm").
+ZMIANA (modules/crem_collapse.hpp, hydrogenHyperfineTheoryFactor, tylko H i anty-H; muonium, mu- p, Ps bez zmian).  Teoria 1S 1148
+  (1 420 399,3 kHz, w tym Zemach Eidesa -60,2) -> 1 420 399,3 + 60,2 + Z, Z = -2 alpha (m_r c / hbar) r_Z E_F, E_F = 1 418 840,11 kHz (stala
+  importu); ten sam wzgledny czlon dla n = 2 (D21 bez zmian; Zemach w rzedzie wiodacym n-niezalezny wzgledem E_F / n^3).
+  CREM_H_ZEMACH_RZ_FM=<fm> -- wariant r_Z.  Mechanizm: magnetostatyka rozciaglego protonu (splot gestosci ladunku i magnetyzacji z gestoscia
+  spinowa elektronu w jadrze, Zemach 1956); gestosc elektronu w jadrze nadal z importu #10.  Wartosc Eidesa -60,2 kHz (-42,4 ppm E_F)
+  odpowiada formalnie r_Z ~ 1,12 fm w tym wzorze -- moze zawierac poprawki ponad rzad wiodacy, ktorych wzor nie ma (nie sprawdzalem; ujawnione).
+  -fsyntax-only: 1 ostrzezenie (istniejace).
+OCZEKIWANIA (rachunek przed biegami): Z(1,045) = -56,007 kHz, Z(1,086) = -58,204 kHz; 1S = 1 420 403,47 kHz (r_Z 1,045), 1 420 401,28 (1,086);
+  2S = 177 556,029 + 4,193 / 8 = 177 556,55 kHz.
+BIEGI (runs/reg.sh, kolejno).  Sonda p1330 (= p1148 + wydruk Z): new, CREM_H_ZEMACH_EIDES=1, CREM_H_ZEMACH_RZ_FM=1.086.  Regresja uklad 1298:
+  old = 6b2ff8c3 (kod 1329), new, new_off (EIDES=1); fenomeny 1, 2, L2, 5Ps, 5H, 6.
+REGULY (ana1330.py).
+ R1 (GLOWNA)  sonda: 1S = 1 420 403,47 +/- 0,05 kHz, 2S = 177 556,55 +/- 0,02 kHz; EIDES = 1148 dokladnie (1 420 399,280851, 177 556,029231);
+     r_Z 1,086: 1S = 1 420 401,28 +/- 0,05; srodek ciezkosci |c| < 1e-6 kHz (n = 1, 2, 3).
+ R2  regresja new i new_off = old bajtowo (12 / 12; 1148: energia F stanu S nie wchodzi do fenomenow regresji).
+ R3  walidacja autora: PASS 72 / 72.
+ Raport: reszty od pomiarow -- 1S Hellwig i in. 1970 (1 420 405,751768 kHz), 2S Kolachevsky i in. 2009 (177 556,8343(67) kHz) -- w kHz, ueV,
+     ppm, sigma; jednostki linii 1S (cm, ueV).
+PRZEWIDYWANIA.  R1, R2, R3 TAK.  1S - Hellwig -6,47 -> -2,28 kHz; 2S - Kolachevsky -0,805 -> -0,28 kHz; reszta 1S nadal ujemna (polaryzowalnosc
+  protonu nieuwzgledniona).  F = 0 / F = 1: srodek ciezkosci bez zmian, F = 1 w gore o 1/4, F = 0 w dol o 3/4 zmiany.
+UJAWNIENIE.  Bez proby dymnej (sonda dopiero w reg.sh).  Drzewo 6b2ff8c3 + ta zmiana.

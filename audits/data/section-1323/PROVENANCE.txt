@@ -1,0 +1,6 @@
+Section 1323 -- same-seed reproducibility of experiment 5 (fixed-width beam mode and default); engine unchanged
+prereg1323.txt   pre-registration (ASCII), supplement appended after the runs.
+runs/all.sh      scratch build of HEAD; X1-X4 (CREM_FIXED_IMPACT_SIGMA=1, 20 events, seed 551), W1-W2 (same, 200 s budget),
+                 D1-D2 (default, 50 events, seed 551); CAPDUMP lines, summary and stderr copied.
+ana1323.py       rules R1-R4; events keyed by (K, b).
+out/runs/        per run: rc.txt, capdump.txt, summary.txt, err.txt; runs1323.log, ana1323.txt.

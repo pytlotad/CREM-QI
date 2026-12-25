@@ -1,0 +1,24 @@
+PREREG 1323 2026-12-25 14:26:01 -- POWTARZALNOSC EKSPERYMENTU 5 PRZY TYM SAMYM ZIARNIE (TRYB STALEJ SZEROKOSCI WIAZKI I
+DOMYSLNY; SILNIK BEZ ZMIAN).
+POLECENIE.  "Zgodnie z rekomendacja" (kandydat 1 po 1322).  Pytanie o zgode na odstepstwo 1322 (R3) pozostaje bez odpowiedzi.
+WIEDZA PRZED PREREGIEM.  1322: CREM_FIXED_IMPACT_SIGMA=1, 20 zdarzen, seed 551 -- dwa biegi tego samego starego programu
+  roznia sie linia sigma_capture (111,40 / 110,79 b) i para:ortho (waga o-Ps 0,3069 / 0,3049); domyslny eksp. 5 (50 zdarzen)
+  stary = nowy bajtowo poza naglowkiem; 1314 / 1320 (200 zdarzen) linia wynikow identyczna.  Odczyt kodu: zdarzenia liczone
+  w watkach (hardware_concurrency), budzet zegara sciennego 20 s na zdarzenie sprawdzany co 8 krokow (steady_clock), po
+  przekroczeniu wynik Unresolved; CREM_INTERACTION_WALLCLOCK_S podnosi budzet (495).
+HIPOTEZA.  Niedeterminizm to budzet czasu: jedno zdarzenie (przebieg bez fotonu albo powtorka wymuszona) konczy sie raz
+  przed, raz po limicie, zaleznie od obciazenia maszyny.
+PLAN.  runs/all.sh (silnik HEAD w scratch, biegi kolejno w scratch, CREM_CAPTURE_DUMP=1): X1-X4 jak 1322 X; W1-W2 to samo z
+  CREM_INTERACTION_WALLCLOCK_S=200; D1-D2 domyslny eksp. 5, 50 zdarzen, seed 551.
+REGULY (ana1323.py; zdarzenia identyfikowane przez (K, b) wierszy CAPDUMP).
+ R1  X1-X4 nie sa powtarzalne: co najmniej dwie rozne linie "Capture observables".  Przewidywanie: TAK (niska pewnosc -- moze
+     sie nie powtorzyc w 4 biegach).
+ R2  (glowna) Kazde zdarzenie rozniace sie miedzy X1-X4 ma w ktoryms biegu wynik Unresolved (budzet czasu).  Przewidywanie: TAK.
+ R3  W1 = W2 bajtowo (podsumowanie, CAPDUMP, stderr).  Przewidywanie: TAK.
+ R4  D1 = D2 bajtowo.  Przewidywanie: TAK.
+ Raport: rozniace sie zdarzenia z wynikami w kazdym biegu (p-Ps / o-Ps osobno); czasy biegow.
+DECYZJA  R2 i R3 TAK -> niedeterminizm = budzet czasu (zalezny od obciazenia); kontrole plikowe w trybie stalej szerokosci
+  wymagaja wiekszego budzetu albo porownania bez zdarzen granicznych; wpis w Model.md.  R2 NIE -> inne zrodlo (np. kolejnosc
+  watkow), do zbadania.  Kod bez zmian.
+LIMITS.  4 powtorzenia moga nie trafic w roznice (wtedy R1 NIE i R2 bez materialu); obciazenie maszyny niekontrolowane.
+UJAWNIENIE.  Skrypty napisane przed preregiem, nie uruchomione.

@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Nie, to nie przez rzadko zapisaną przeszłość (audyt 1318)
+
+Sprawdziliśmy podejrzenie z poprzedniego audytu: że silnik zapisuje przeszłość ruchu zbyt rzadko. Podejrzeliśmy jego pamięć w
+trakcie prawdziwego przelotu — w oknie, z którego czyta opóźnione pola, ma od kilkunastu do kilkudziesięciu punktów, a im
+bliżej przelotu, tym więcej. Potem daliśmy sondzie przeszłość zapisaną w 4, 8, … 256 punktach. Wynik prawie się nie zmienia: wciąż
+około jednej tysięcznej wymienianej energii, a nie trzy procent. Rzadki zapis przeszłości odpada. Spokojne, nieruchome
+sprawdzenia mamy już wyczerpane: błąd z audytu 1313 musi powstawać dopiero w ruchu, gdy spiny obracają się w trakcie przelotu.
+
 #### Opóźnienie sygnału to też nie cała historia (audyt 1317)
 
 Skoro siły liczone bez opóźnienia są w porządku, sprawdziliśmy wersję z opóźnieniem, której silnik używa naprawdę. Daliśmy mu

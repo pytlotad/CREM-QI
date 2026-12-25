@@ -26,3 +26,28 @@ LIMITS.  (A) wezly jednorodne, analityczna orbita i momenty liniowe w czasie -- 
   (0,31 / 1,25 pm wobec r_min 0,30 / 1,25 pm w 1310-1313; energie przelotow w 1313 i tutaj wg tej samej opcji).
 UJAWNIENIE.  d1318.cpp napisany i sprawdzony skladniowo, nie uruchomiony; p1317 uruchomiony w 1317 tylko przy NH 256 / 512 /
   1024 / 2048; ana1318.py i runs/all.sh nie uruchomione.
+
+UZUPELNIENIE 1 (2026-12-25 12:44:45)
+CZASY.  Kompilacja 12:39:16, zrzuty 12:39-12:42 (9 procesow, wszystkie z zrzutem), skan NH 12:42-12:44; ana1318.py 12:44.
+ODSTEPSTWA.  Brak.  distributions/ czyste.
+WYNIKI.  (B) Wezly prawdziwej historii w oknie 4 r/c (jedno zdarzenie, b 30 pm): r 9,93 / 2,99 / 1,00 / 0,494 / 0,348 pm ->
+  12 / 21 / 33 / 46 / 64 wezly (krok 0,15 / 0,08 / 0,05 / 0,033 / 0,025 okna, najwieksza przerwa 0,09 ... 0,03 okna); b 60 pm:
+  r 9,83 / 2,98 / 1,50 / 1,30 pm -> 12 / 21 / 31 / 35.  NH_eng(b 30, r <= 1 pm) = 46,5 -> siatka 64; NH_eng(b 60, r <= 3 pm)
+  = 31,1 -> siatka 32.  Im blizej peryapsis, tym gesciej (krok maleje szybciej niz okno).
+  (A) Praca netto wzgledem wymiany przy NH 4 / 8 / 16 / 32 / 64 / 128 / 256:
+    s 1  losowe |W| 6,61 / 6,12 / 6,03 / 6,03 / 6,05 / 6,07 / 6,07 e-4; o-Ps +6,10 / 8,26 / 8,82 / 9,02 / 9,09 / 9,11 / 9,10 e-4;
+         p-Ps -4,80 / 4,86 / 4,90 / 4,93 / 4,94 / 4,94 / 4,94 e-4; RB 1,064e-2 ... 1,065e-2 (bez zmiany).
+    s 2  losowe 1,49 ... 1,45 e-4; o-Ps +0,66 / 1,65 / 1,86 / 1,93 / 1,96 / 1,96 / 1,96 e-4; p-Ps -1,07 ... -1,11 e-4.
+    s 4  losowe 2,91 ... 2,92 e-5; o-Ps -3,3e-5 (NH 4), +1,3 / 2,1 / 2,4 / 2,5 / 2,5 / 2,5 e-5; p-Ps -1,20 ... -1,28 e-5.
+WERDYKTY.  R1 TAK (3,5e-3).  R2 NIE (glowna: |W|(s 1, NH 64) = 6,05e-4 < 1e-2).  R3 NIE (|W|(s 4, NH 32) = 2,85e-5 < 2e-3).
+  R4 NIE (NH_eng 46,5 >= 32; przewidywano TAK).  R5 NIE (NH 8 / NH 256 = 1,01).
+PO FAKCIE (nie werdykt).  (a) Rzadkosc wezlow w zakresie silnika (12-64 w oknie) nie zmienia pracy netto: nawet 4 wezly
+  daja te sama prace co 256 (losowe pary), tylko o-Ps przy NH <= 8 odchodzi o 10-60 %.  Szkodliwa byla w 1317 nadmierna
+  gestosc (2048), ktorej silnik nie osiaga (cel 128).  (b) Statyczne sondy (1316, 1317, 1318) wyczerpaly ciagla fizyke i
+  dyskretyzacje historii: wszystkie daja ~1e-3 lub mniej.  3 % z 1313 musi powstawac dynamicznie -- w sprzezeniu precesji z
+  sila wzdluz prawdziwego toru albo w ksiegowaniu (porownanie pracy sily opoznionej z natychmiastowa U_dd przy obracajacych
+  sie momentach).  (c) Przelacznik CREM_SPIN_PART_INSTANT (832) dziala globalnie w retardedExternalForces (odczyt kodu po
+  biegach), wiec ksiega 1313 z czesciami podmienionymi na natychmiastowe jest wykonalna w eksp. 5 bez zmiany kodu.
+DECYZJA.  Gestosc wezlow historii nie jest zrodlem defektu 1313 (wykluczone).  Jezeli watek ma byc kontynuowany: ksiega 1313
+  dynamicznie z CREM_SPIN_PART_INSTANT (po jednej czesci i wszystkie), zeby wskazac czesc, ktorej postac opozniona daje 3 %.
+  Dla eksp. 5 niepilne (1314).  Silnik bez zmian.

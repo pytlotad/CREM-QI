@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Ile kroków potrzebuje zdarzenie przy różnych energiach? (audyt 1328)
+
+Zanim zamienimy sekundy na kroki na stałe, zmierzyliśmy, ilu kroków potrzebuje jedno zdarzenie eksperymentu 5 przy
+energiach wiązki od 3 eV do 0,0001 eV. Od 3 eV do 0,01 eV każde zdarzenie kończy się w mniej niż 2000 krokach (poniżej
+20 sekund). Przy 0,001 eV i 0,0001 eV para leci tak wolno, że ruch trzeba śledzić ponad 10 000 kroków po jednej
+femtosekundzie — prawie żadne zdarzenie nie kończy się nawet w dwie minuty, a przy domyślnych 20 sekundach wszystkie są
+dziś odrzucane jako nierozstrzygnięte. Jedna liczba kroków nie pasuje więc do wszystkich energii. Dla wiązki domyślnej i
+wszystkich energii od 0,01 eV w górę limit 2000 kroków rozstrzyga każde zmierzone zdarzenie bez patrzenia na zegar. Przy
+okazji okazało się, że limit czasu dotyczy tylko eksperymentu 5, nie 3–5, jak było opisane; poprawiliśmy opis.
+
 #### Wynik niezależny od szybkości komputera: budżet w krokach (audyt 1327)
 
 W audycie 1323 okazało się, że jedno zdarzenie eksperymentu 5 kończy się różnie zależnie od tego, czy komputer zdąży je

@@ -16256,6 +16256,10 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
        79,6 kroku/s -> N* 1600; S1 = S2 = S3a = S3b (pod obciazeniem), DS1 = DS2 co do kroku (H1327 TAK); zdarzenie graniczne ciete w kroku 1601
        (wall 18,8 - 34,8 s), bez limitu o-Ps po 1953; inne <= 1039.
 1327b. DECYZJA.  Przelacznik zostaje (domyslnie wylaczony); zmiana domyslna i wartosc N -- do decyzji autora (reg.sh, walidacja).
+1328.  Kroki zdarzenia eksp. 5 vs energia (bez limitu, bezpiecznik 120 s; nowy: z przelacznikiem kroku zegar tylko przy jawnym
+       CREM_INTERACTION_WALLCLOCK_S, gate=2): max 755 / 728 / 767 / 1890 krokow przy 3 / 0,6 / 0,1 / 0,01 eV; 1e-3 eV: 29 / 31 uciete (9 104 -
+       17 776), 1e-4 eV: 23 / 23; krok 1 fs; K1, K2 TAK, H1328 NIE.  Bramka 20 s tylko w eksp. 5 (opis "3-5" poprawiony).
+1328b. DECYZJA.  Jeden budzet krokowy nie pokrywa 1e-4 - 3 eV; N 2000 pokrywa K >= 0,01 eV (po fakcie); zmiana domyslna -- do autora.
 1143b. DECYZJA (autor).  Czynnik L / (L - MS2) wyprowadzony we wszystkich stanach (proton skonczony); a_e import.
 1142. Poprawka mu -> mu^2 i proba g = 1 przy k 1,0 (section-1142; 5 biegow).
 1142a. WYNIK.  H1142c TAK, H1142p TAK (2P1/2 -4,174 / -4,113, 2P3/2 +2,142 / +2,153 MHz wobec -4,273 / +2,048), H1142f NIE (przewidziane).

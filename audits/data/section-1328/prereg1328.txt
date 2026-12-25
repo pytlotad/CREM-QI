@@ -24,3 +24,25 @@ PRZEWIDYWANIA.  K1, K2 TAK.  Kroki rosna przy malej energii (dluzszy przelot, ma
   1e-4 eV przebiegi albo powyzej 10000 krokow, albo uciete bezpiecznikiem wczesniej).  Bez mocnego przewidywania dla 3 eV.
 UJAWNIENIE.  Bez proby dymnej.  Wiedza z 1327: przy domyslnej konfiguracji max 1039 krokow (poza zdarzeniem granicznym 1953), 79,6 krokow/s.
   Drzewo 6dc2845b + ta zmiana.
+
+UZUPELNIENIE 1 (2026-12-25 20:51:33) -- WYNIKI (out/ana1328.txt, out/runs1328.log).
+CZASY.  Kompilacja 20:12:57; K1 124 s, K2 100 s; E_3 64 s, E_0.6 52 s, E_0.1 48 s, E_0.01 130 s, E_0.001 1055 s, E_0.0001 728 s; ALLDONE 20:51:18.
+ODSTEPSTWA.  Brak.  Uwaga do opisu: pole K w liniach STEP1327 / CAPDUMP to energia wzgledna pary (2 x K wiazki: K 0,001 eV -> 2e-3).
+WYNIKI.
+ K1  = 1327 K1 (rc, summary, stderr, CAPDUMP jako zbior, brak STEP1327).  K2  = 1327 S1 (takze STEP1327 bez wall).
+ K 3 eV     40 przebiegow, wszystkie zakonczone; kroki mediana 435, 90 % 662, max 755; 82 kroki/s; max wall 10,0 s; o-Ps 7, p-Ps 10, rozpr. 23.
+ K 0,6 eV   40, wszystkie; 365 / 634 / 728; 90 kr/s; 9,0 s; o-Ps 8, p-Ps 10, rozpr. 22.
+ K 0,1 eV   40, wszystkie; 339 / 583 / 767; 99 kr/s; 8,4 s; o-Ps 10, p-Ps 10, rozpr. 20.
+ K 0,01 eV  38, wszystkie; 1509 / 1711 / 1890 (10 powyzej 1600, 0 powyzej 2000); 103 kr/s; 19,3 s; o-Ps 9, p-Ps 9, rozpr. 20.
+ K 0,001 eV 31 przebiegow, zakonczone 2 (pass2: p-Ps 12 964 kroki, o-Ps 12 862, ~88 s), bezpiecznik 29 przy 9 104 - 17 776 krokach;
+            zaden pass1 nie zakonczony; sigma_capture 0 / 0 zdarzen sklasyfikowanych.
+ K 0,0001 eV 23 przebiegi, zakonczone 0, bezpiecznik 23 przy 8 000 - 15 832 krokach.
+ N_rec: max zakonczonych 12 964 > 10 000 -> brak N_rec z listy; 52 przebiegi z bezpiecznikiem ponizej kazdej wartosci listy.
+WERDYKTY.  K1 TAK.  K2 TAK.  H1328 (GLOWNA) NIE.  Przewidywanie (NIE) trafione.
+PO FAKCIE (nie werdykt).  Przy K <= 0,001 eV liczba krokow = t / 1 fs (np. 10 176 krokow przy t 1,0175e-11 s): krok jest ograniczony z gory
+  do ~1 fs, wiec budzet krokowy jest tam budzetem czasu symulacji, a przelot wymaga > 1e-11 s (> 1e4 krokow, > 120 s na przebieg).
+  Przy K >= 0,01 eV wszystkie przebiegi (z 1327 lacznie) mieszcza sie w 2000 krokow (max 1953 zdarzenie graniczne 1323, 1890 przy 0,01 eV).
+  Wolne wiazki (<= 0,001 eV) sa juz przy domyslnych 20 s calkowicie cenzurowane (zgodnie z 495) -- niezaleznie od rodzaju budzetu.
+DECYZJA.  Jeden budzet krokowy z listy nie pokrywa 1e-4 - 3 eV; w zakresie K >= 0,01 eV (w tym domyslna wiazka 0,6 +/- 0,4 eV) N = 2000
+  rozstrzyga kazdy zmierzony przebieg bez zegara (po fakcie).  Zmiana domyslna (N 2000 + bezpiecznik zegarowy dla wolnych wiazek) -- do decyzji
+  autora; przelacznik i bezpiecznik zostaja, domyslnie bez zmian.

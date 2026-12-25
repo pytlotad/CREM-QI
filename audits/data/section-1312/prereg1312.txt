@@ -23,3 +23,21 @@ DECYZJA  Czlon z TAK = cel poprawki w kolejnym audycie (z rejestrem przed / po i
   Kilka TAK albo zadne -> efekt wspolny, dalsza analiza (np. praca czlonow wzdluz toru).  Domyslnie nic sie nie zmienia.
 LIMITS.  Tylko e+e- 0,5 eV, 2 x 20 zdarzen; usuniecie czlonu zmienia tor; zdarzenia Unresolved zaleza od zegara (1311).
 UJAWNIENIE.  Kod: skladnia sprawdzona (ROOT), nie budowany; skrypty nie uruchomione; bez biegow probnych.
+
+UZUPELNIENIE 1 (2026-12-25 02:12:37)
+CZASY.  Commit 6c284ff7.  runs/all.sh raz w tle: budowa 01:55, F 01:59, b 30 02:01-02:06, b 60 02:07-02:12; rc 0; F BAJTOWO TAK.
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1312.txt; mediana |dE| Scattering; iloraz do A0; wiazania bez fotonu przy b 30).
+  b 30 pm: A0 17,6 eV (o-Ps 5) | bez Mq 12,0 (0,68; o-Ps 6) | bez qM 10,9 (0,62; o-Ps 5) | bez MM 5,19 (0,30; o-Ps 3, p-Ps 1) |
+    bez T 7,26 (0,41; o-Ps 5) | bez wszystkich 0,01278 (7,3e-4; 20/20 Scattering, dE jednakowe).
+  b 60 pm: A0 0,0578 | bez Mq 0,0649 (1,12) | bez qM 0,0583 (1,01) | bez MM 0,0515 (0,89) | bez T 0,0169 (0,29) | bez wszystkich
+    0,00701 (0,12, jednakowe).
+  OALL = 1311 AD w kazdym zdarzeniu (-0,0127787 / +0,0070138 eV).
+WERDYKTY.  R1 TAK, R2 TAK, R3 NIE, R4 NIE, R5 NIE, R6 NIE.
+PO FAKCIE (nie werdykt).  Zaden czlon sam nie niesie efektu: usuniecie dowolnego zmniejsza mediane przy b 30 tylko 1,5-3,4x, a
+  przy b 60 istotnie tylko T (3,4x); efekt znika dopiero bez wszystkich czterech.  Wiazania bez fotonu zostaja w kazdym ramieniu
+  z jednym czlonem (3-6 o-Ps), najmniej bez MM.  Wniosek roboczy: niezachowanie jest wlasnoscia calego sektora (sila na orbite z
+  dipoli nie jest spojna z precesja momentow i energia dipolowa), nie bledem jednego czlonu; potrzebna ksiega pracy: moc F.v
+  kazdego czlonu wzdluz toru wobec zmiany energii dipolowej i precesji.
+DECYZJA.  Wg prereg (zadne TAK) efekt wspolny -> dalsza analiza (ksiega pracy czlonow wzdluz toru) w kolejnym audycie.  Sonda
+  CREM_SPIN_PART_OFF zostaje; domyslnie bez zmian.

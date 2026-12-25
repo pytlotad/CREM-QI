@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Żaden pojedynczy kawałek sił spinowych nie jest winny (audyt 1312)
+
+Siły, którymi spiny elektronu i pozytonu działają na ich ruch, składają się w naszym modelu z czterech części: pole magnetyczne
+spinu działające na ładunek partnera, pole ładunku działające na spin, oddziaływanie dwóch spinów i poprawka Thomasa. Wyłączaliśmy je
+po jednej. Spodziewaliśmy się, że winna jest jedna z nich (oddziaływanie spinu z polem ładunku), ale tak nie jest: każde wyłączenie
+zmniejsza problem tylko 1,5-3,5 raza, a pary dalej wiążą się bez fotonu. Problem znika dopiero, gdy wyłączymy wszystkie cztery naraz.
+To znaczy, że cały zestaw tych sił nie jest ze sobą zgodny w bilansie energii, a nie że jeden wzór jest zły. Następny krok:
+policzyć wzdłuż toru, ile pracy wykonuje każda część i dokąd ta energia znika albo skąd przychodzi.
+
 #### Winne są spiny (audyt 1311)
 
 Żeby znaleźć źródło niezachowania energii, powtórzyliśmy te same przeloty, za każdym razem wyłączając jeden składnik sił. Gdy

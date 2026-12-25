@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Wynik, który zależy od szybkości komputera (audyt 1323)
+
+Zbadaliśmy, dlaczego dwa identyczne biegi dały nieco inny przekrój na wychwyt. Każde zdarzenie ma limit 20 sekund
+prawdziwego czasu. Jedno zdarzenie potrzebuje niemal dokładnie tyle: gdy komputer zdąży, para wiąże się w ortopozytonium i
+liczy się do wyniku; gdy nie zdąży, zdarzenie jest odrzucane jako nierozstrzygnięte. Stąd 111,4 albo 110,8 barna — różnica
+dużo mniejsza od błędu statystycznego, ale zależna od maszyny. Fizyka i nasze zmiany nie mają z tym nic wspólnego. Wniosek
+praktyczny: przy porównaniach trzeba dawać zapas czasu i porównywać zbiory zdarzeń, a nie kolejność wierszy w plikach.
+
 #### Program mówi teraz prawdę o wiązce (audyt 1322)
 
 Poprawiliśmy opis w wynikach eksperymentu zderzeń: podsumowanie i wykresy podają teraz faktyczną szerokość wiązki, dobieraną

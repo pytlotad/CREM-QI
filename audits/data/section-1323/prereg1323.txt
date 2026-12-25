@@ -22,3 +22,26 @@ DECYZJA  R2 i R3 TAK -> niedeterminizm = budzet czasu (zalezny od obciazenia); k
   watkow), do zbadania.  Kod bez zmian.
 LIMITS.  4 powtorzenia moga nie trafic w roznice (wtedy R1 NIE i R2 bez materialu); obciazenie maszyny niekontrolowane.
 UJAWNIENIE.  Skrypty napisane przed preregiem, nie uruchomione.
+
+UZUPELNIENIE 1 (2026-12-25 14:42:36)
+CZASY.  Budowa 14:27:49; X1-X4 po 103-104 s, W1-W2 po 103-104 s, D1-D2 po 123-124 s (rc 0); ana1323.py 14:42.
+ODSTEPSTWA.  Brak w biegach.  Po fakcie porownanie W1/W2 i D1/D2 zdarzenie po zdarzeniu (multizbior), nie w preregu.
+WYNIKI.  X1-X4: linia wynikow identyczna we wszystkich (sigma_capture 110,79 +- 54,09 b, 20 zdarzen); stderr identyczny;
+  CAPDUMP rozni sie w jednym zdarzeniu (K 1,3152 eV, b 41,09 pm, r_min 1,54 pm): przebieg bez fotonu identyczny (Scattering),
+  powtorka wymuszona konczy sie Unresolved (budzet 20 s) w czasie symulacji 2,0384 / 2,0384 / 2,0384 / 2,0535 fs -- za kazdym
+  razem w innym miejscu.  W1-W2 (budzet 200 s): to samo zdarzenie w powtorce wymuszonej konczy sie o-Ps (2,0781 fs, energia
+  -16,53 eV), linia wynikow 111,396 +- 54,03 b -- dokladnie wartosc pierwszego biegu X_old z 1322.  W1 = W2 i D1 = D2 jako
+  multizbiory zdarzen i w liniach wynikow oraz stderr; pliki CAPDUMP roznia sie tylko kolejnoscia wierszy (watki).
+WERDYKTY.  R1 NIE (wszystkie 4 biegi X tak samo -- 110,79).  R2 TAK (glowna: jedyne rozniace sie zdarzenie ma Unresolved
+  z budzetu).  R3 NIE i R4 NIE -- tylko z powodu porownania bajtowego plikow CAPDUMP, ktorych kolejnosc wierszy zalezy od
+  watkow (ten sam blad reguly co w 1321); merytorycznie W i D sa powtarzalne.
+PO FAKCIE (nie werdykt).  (a) Mechanizm: powtorka wymuszona zdarzenia K 1,315 eV, b 41 pm potrzebuje ~2,08 fs czasu symulacji,
+  co na tej maszynie trwa okolo 20 s; jesli zdazy -- o-Ps z waga P, jesli nie -- Unresolved i waga wypada.  Wynik zalezy od
+  szybkosci / obciazenia maszyny (1322 X_old zdazyl, X_old2 i X1-X4 nie): sigma_capture 111,40 lub 110,79 b, waga o-Ps
+  0,3069 lub 0,3049; p-Ps bez zmian.  (b) Ten sam mechanizm jest w trybie domyslnym: w 1314 / 1320 powtorka wymuszona ma 1
+  Unresolved na 200; wyniki byly powtarzalne na tej maszynie, ale nie musza byc na innej.  (c) Zmiana z 1322 nie ma z tym
+  zwiazku -- odstepstwo z 1322 potwierdzone jako slusznie przypisane.
+DECYZJA.  Niedeterminizm = budzet zegara sciennego na zdarzenie (wynik zalezy od szybkosci maszyny), nie watki ani kod
+  fizyczny.  Kontrole plikowe: porownywac linie wynikow i multizbiory zdarzen, nie bajty CAPDUMP; przy zdarzeniach granicznych
+  podnosic CREM_INTERACTION_WALLCLOCK_S.  Mozliwa poprawka (budzet liczony w krokach zamiast sekund, albo zapis zdarzen
+  Unresolved z budzetu w podsumowaniu) -- osobny audyt na polecenie.  Kod bez zmian.

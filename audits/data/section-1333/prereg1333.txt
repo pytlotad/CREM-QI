@@ -1,0 +1,22 @@
+PREREG 1333 2026-12-25 23:00:24 -- RYSUNKI DO SZKICU Artykul-prototyp.md Z ZAPISANYCH BIEGOW 1273, 1275, 1325 (BEZ NOWYCH BIEGOW, KOD BEZ ZMIAN).
+Polecenie autora: "Zrobmy 3" (kandydat 3 po 1332: rysunki do szkicu z zapisanych biegow).
+USTALENIE PRZED PREREGIEM (ujawnione).  Biegi basenu 1273 i 1275 sa z programu local878 (MODE 0, CLOCK 3, C 137 -- naglowki "# 871 MODE 0 ..."),
+  nie z toru 1116 (Model.md: "basen n (1273, program 878, C 137)").  Szkic 1332, punkt 3.1, podaje je bez nazwy programu -- poprawka w tym
+  audycie: dopisac "program local878 (MODE 0), linia blokady Bohra, nie tor 1116".  Rysunki 1 i 2 maja to w podpisie.
+RYSUNKI (fig1333.py, numpy + reczny SVG, bez matplotlib -- brak w srodowisku; podglad PNG przez magick).
+ Rys. 1  tempo dryfu v(J_phi) [1/j.a.] w funkcji J startu: 1275 G30, G50, G80, G90 i 1273 G140, G145, G150, G155, G160; dwie serie (wodor F = 0,
+         Ps o-Ps); linie pionowe n = 1, n = 2 i J_b (zero interpolowane liniowo miedzy 1,50 i 1,55); podpis: F = 1 = F = 0, p-Ps = o-Ps (z ana1273/1275).
+ Rys. 2  J_phi(t) w biegach L95 (start 0,95): wodor F = 0 i Ps o-Ps; znacznik chwili wychwytu |J_phi - 1| < 0,005.
+ Rys. 3  <J>(t) - 1 po skoku 2P -> 1S (1325): cztery panele (H F = 0, H F = 1, p-Ps, o-Ps), w kazdym bieg J (pole 2P) i R (puste pole); J jak
+         ana1325 (J_tot + Lcm (dtheta - 2 pi) / 2 pi).
+ Kolory: sloty 1 i 2 palety domyslnej skilla dataviz (#257de0, #f47230; zwalidowane w references/palette.md; walidatora nie uruchamiam --
+   brak node); etykiety bezposrednie przy seriach (regula ulgi dla slotu 2).
+REGULY (fig1333.py -> out/fig1333.txt).
+ R1 (GLOWNA)  liczby na rysunkach / w podpisach z danych, zgodne z zapisanymi analizami: v(J) = ana1273 / ana1275 do 4 cyfr znaczacych; J_b
+     wodor 1,5422, Ps 1,5425 (+-0,0001); chwile wychwytu L95 384 367 (H F0) i 193 325 j.a. (o-Ps) (+-1 krok zapisu); <J> - 1 w oknie 1e5 - 3e5
+     dla 1325 = ana1325 (H F0 +2,058e-08, H F1 +1,015e-07, p-Ps J +1,565e-08 / R +2,245e-08, o-Ps J +6,224e-05 / R +6,227e-05) do 3 cyfr.
+ R2  kazdy rysunek ma podpis z programem, biegami i kanalami; jedna os y na panel; legenda lub etykiety bezposrednie.
+ R3  podglad PNG obejrzany (kolizje etykiet, os, zakresy) -- poprawki ujawnione.
+ Szkic: Artykul-prototyp.md dostaje odwolania do rysunkow (pliki SVG w figures/) i poprawke 3.1.
+PRZEWIDYWANIE.  R1 - R3 TAK (R3 po co najwyzej dwoch poprawkach ukladu).
+UJAWNIENIE.  Przeczytane przed preregiem: out/ana1273.txt i out/ana1275.txt (wartosci v, J_b, chwile wychwytu), naglowki biegow L95.  Drzewo 80dfc203.

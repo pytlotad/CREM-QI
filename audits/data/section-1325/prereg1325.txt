@@ -1,0 +1,29 @@
+PREREG 1325 2026-12-25 16:21:10 -- SKOK FOTONOWY 2P -> 1S W PROTOTYPIE (TOR 1116): CZY ORBITA WSTAWIONA NA TORUS 1S W POLU ZOSTAWIONYM PRZEZ 2P TRZYMA
+BLOKADE n = 1 (OFFLINE local1325 = local1215 + BOXF / DUMPF / LOADF; SILNIK NIETKNIETY).
+Polecenie autora: "Zrobmy 2" (kandydat 2 po 1324: prototyp ze skokiem fotonowym jako test blokad J).
+PYTANIE.  Silnik po fotonie stawia torus z definicji (zatrzask fali).  W prototypie blokade J trzyma pole prowadzace psi / chi zapisane przez sama
+  orbite; po skoku stara orbita zostawia slad (GAM = 1/(2 tau), pamiec ~1e8 j.a.), a sila postaci P (FORM 1) nie zalezy od amplitudy pola -- gdzie stary
+  slad jest, wyznacza kierunek sily.  Czy nowa orbita trzyma blokade n = 1 jak ta sama orbita w pustym polu?
+SKOK.  Wzorem JUMP 878 (orbita zastapiona, pole i fazy czastek zostaja): bieg A (2P do 2e5 j.a.) zapisuje na koncu pola psi, chi (wartosci w chwili konca),
+  phi, phr, THX (DUMPF); bieg J startuje torus 1S (perycentrum wzdluz +x w lab., jak kazdy start) z tym polem i fazami (LOADF); bieg R -- ten sam start
+  z pustym polem.  Wszystko inne w J = R (swiezy start: historia LW, Pc, Cb, SAVG, TAUEX = TAUF T(1S), MTOL).  Zapisy z ostatniego TAUEX biegu A (jeszcze
+  w kolejce) odrzucone, liczba w naglowku.  Ta sama siatka (BOXF = BOX biegu A).  Faza ciagla (phi, phr z A) -- wybor konstrukcji, zapisany tu.
+KANALY (runs/jobs1325.py).  Wodor (ustawienia 1157 / 1163: SPHI 1, AEPSI 2, WAUTO 1, U0 2e-7 Ha, SRET 1 XRET 1 wg 1255): 2P3/2 = okrag n 2, L 2 ->
+  1S = okrag n 1, L 1 (1126; regula 1125 L - MS2 = l + 1/2 daje MS2 = +1/2 w obu, spin elektronu bez zmiany jak w E1); F = 0 (MS1 -1/2), F = 1 (+1/2).
+  Ps (ustawienia 1214: 2P (2, 3/2), SOQ 1, SSD 1; 1217: 1S Langera (1, 1/2), DARW DSEL HFC ANN SPS; KAPPA 4e-6, SPHI 0): o-Ps (+1/2, +1/2), p-Ps (+1/2,
+  -1/2).  12 biegow: 4 x A (2e5), 4 x J, 4 x R (3e5).  Wodor 2P1/2 -> 1S wymagalby w tej konwencji zmiany MS2 albo odwrocenia L -- poza zakresem.
+REGULY (ana1325.py).
+ K1  local1325 bez nowych przelacznikow = local1215 bajtowo (2 biegi po 1000 j.a.: A_H_F0, A_Ps_o bez DUMPF).
+ V   (waznosc) A: END bez STOP, |<J> - 2| <= 1e-4 (okno 1e5 - 2e5); R: END bez STOP, |<J> - 1| <= 1e-4 (okno 1e5 - 3e5); wszystkie 4 kanaly.  V NIE ->
+     J nieinterpretowalne w danym kanale.
+ H1325j (GLOWNA)  J: END bez STOP i |<J> - 1| <= 1e-4 w oknie 1e5 - 3e5, wszystkie 4 kanaly (prog jak H1217h).
+ H1325e  |E(J) - E(R)| <= 0,05 MHz poziomu 1S w kazdym kanale (E jak ana1217, sin^4 w oknie).
+ H1325o  zaklad starego pola na nowej orbicie (z pliku zrzutu): wodor 0 (okrag r 1 lezy poza sladem okregu r 4, odciecie jadra 3W = 1,5); Ps > 1e-3
+     (elipsa 1S r 0,27 - 3,73 wobec sladu 2P r 2,7 - 13,3, W = 1).
+ Raport: max |J - n| w oknie, ostatnia chwila |J - 1| > 1e-4 (czas przejscia), zaklad chi, THX zrzutu.
+PRZEWIDYWANIA.  K1 TAK, V TAK, H1325o TAK (geometria).  Wodor: J = R do szumu (stare pole nie siega orbity 1S), H1325j, e TAK.  Ps: bez mocnego
+  przewidywania; zgaduje j TAK (nowy slad przewaza po kilku tysiacach obiegow 1S), e niepewne.
+UJAWNIENIE.  Przed preregiem: proba dymna (2P wodoru 300 j.a. z DUMPF, 1S 300 j.a. z LOADF; tylko czy sciezka dziala; 300 j.a. ~ 1 s) i test funkcji
+  analizy na niej (zaklad 0 dla okregu r 1, 1 dla okregu r 4).  Odczyt dziennika: 878 (JUMP MODE 0, ramie B bez prowadzenia), 881 - 888 (przejscie
+  2 -> 1 oporem konczy sie blokada n = 1, MODE 0), 883 (po skoku na J 1,865 pole bez pierscienia n = 1, czastka stoi), 1273 - 1275 (basen n).
+  Zaden z nich nie mierzyl skoku na torus 1S w torze 1116 (MODE 1, postac P) z zachowanym polem 2P.  Drzewo e7fc4353.

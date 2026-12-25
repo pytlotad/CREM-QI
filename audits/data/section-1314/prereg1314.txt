@@ -22,3 +22,20 @@ DECYZJA  R1 TAK -> defekt zmienia klasy eksperymentu 5 (falszywy kanal wychwytu)
 LIMITS.  200 zdarzen (blad Poissona); DN zmienia tez spinowa czesc wychwytu wymuszonego (nie tylko falszywe wiazania), wiec R3
   nie rozdziela czysto obu efektow; tylko e+e-; bez pomiaru (wewnetrzna spojnosc).
 UJAWNIENIE.  Skrypty nie uruchomione; bez biegow probnych.
+
+UZUPELNIENIE 1 (2026-12-25 11:12:44)
+CZASY.  Commit bf3cec8d.  runs/all.sh raz w tle: budowa 11:01, D 11:08, DN 11:12; rc 0.
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1314.txt, summary.txt).  Pierwszy przebieg: D 200/200 Scattering, DN 200/200 Scattering -- zadnego wiazania
+  bezfotonowego.  Powtorka wymuszona: D o-Ps 150, p-Ps 46, Scattering 3, Unresolved 1; DN o-Ps 151, p-Ps 46, Scattering 3.
+  Podsumowanie: sigma_capture 8333,21 +- 772,52 b (D) wobec 8334,44 +- 772,46 b (DN) -- roznica 0,015 % (0,0016 sigma); para:ortho
+  43,598 : 140,646 (D) wobec 43,598 : 140,714 (DN); <sigma/sigma_Kramers> 0,9212 wobec 0,9216.  Rozklad zblizen: K_CM 0,32-2,63 eV
+  (mediana 1,23), b mediana 522 pm (min 13 pm), rmin mediana 208 pm, 1 % 14 pm, 5 % 26 pm; rmin < 1 pm (i < 3 pm) tylko 1/200
+  zdarzen (0,318 pm; |dE| 14,2 eV w D, 0,80 eV w DN -- przelot rozproszony, nie zwiazany).
+WERDYKTY.  R1 NIE, R2 TAK, R3 NIE, R4 NIE.
+PO FAKCIE (nie werdykt).  Moje oszacowanie z preregu (P(b < 50 pm) ~ 29 % z sigma_b 60 pm) bylo bledne: w domyslnym biegu b ma
+  mediane 522 pm (rozklad b pochodzi z geometrii zdarzenia, nie z samej wartosci 60 pm z panelu -- do sprawdzenia w kodzie), a
+  przy K ~ 1,2 eV peryapsis jest ~2,5x wiekszy niz przy 0,5 eV.  Bliskie przeloty z 1310-1313 sa w domyslnym eksperymencie 5
+  rzadkie (0,5 %) i zaden nie wiaze sie bez fotonu; wplyw defektu na publikowane liczby: 0,015 % sigma_capture, 0,05 % o-Ps.
+DECYZJA.  Wg prereg R1 NIE -> waga mala, poprawka sektora spinowego niepilna dla eksperymentu 5 w ustawieniach domyslnych;
+  defekt dotyczy biegow celowo bliskich (sonda stalego b, niskie K) i poza tym zostaje opisany (1310-1313).  Kod bez zmian.

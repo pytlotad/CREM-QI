@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy ten błąd psuje nasze wyniki? Prawie wcale (audyt 1314)
+
+Skoro wiemy, że siły spinowe przy bardzo bliskich przelotach nie zachowują energii, sprawdziliśmy, ile to zmienia w zwykłym,
+domyślnym eksperymencie zderzeń elektronu z pozytonem. Odpowiedź: niemal nic. W 200 zdarzeniach tylko jedno zbliżyło się na mniej
+niż pikometr, żadne nie związało się w pozytonium bez fotonu, a przekrój na wychwyt zmienił się o 0,015 % po wyłączeniu sił
+spinowych -- dużo mniej niż jego niepewność statystyczna. Spodziewaliśmy się większego wpływu, bo źle oszacowaliśmy, jak blisko
+przelatują pary w domyślnym ustawieniu. Błąd zostaje opisany, ale jego naprawa nie jest pilna.
+
 #### Księga pracy: spiny pożyczają energię i oddają ją z błędem kilku procent (audyt 1313)
 
 Dodaliśmy do silnika "księgowego", który na każdym kroku przelotu liczy, ile pracy wykonuje każda część sił spinowych, i porównuje

@@ -1,0 +1,40 @@
+PREREG 1317 2026-12-25 12:24:36 -- RZEDY OPOZNIONEGO SEKTORA SPINOWEGO WOBEC NATYCHMIASTOWEGO (SONDA STATYCZNA p1317 Z ANALITYCZNA
+PRZESZLOSCIA; SILNIK BEZ ZMIAN).
+POLECENIE.  "Zrobmy 2" (kandydat 2 po 1316) zawezony wyborem autora "Rozklad rzedow": opoznienie zostaje, odejmuje sie znana
+  roznice postaci Thomasa (Tulczyjew w sumie opoznionej wobec L_T w natychmiastowej, 834-838).
+WIEDZA PRZED PREREGIEM.  1313: opozniony sektor spinowy zwraca wymiane dipolowa z defektem netto 3,2 % / 0,61 % (b 30 / 60 pm,
+  r_p 0,31 / 1,25 pm; iloraz 5,2 przy 4x r_p -- szybciej niz v/c).  1316: natychmiastowy sektor = Barker-O'Connell w c^-2.
+  830: opoznienie w silach ladunek-moment przesuwa tempo apsyd o-Ps o +2,5 MHz (wzglednie 2,3e-4); 832-838: roznica postaci
+  Tulczyjewa i L_T w c^-2 to przesuniecie wspolrzednych xi = S x v/(2 m c^2); 846-847: decyzja o postaci zamknieta.
+  Analitycznie: wyraz 1/c rozwiniecia opoznienia znika dla ladunkow i dipoli magnetycznych; roznica pol opoznionych i
+  symetrycznych w czasie ma tylko rzedy nieparzyste (1251).  Uwaga: skalowanie s zmienia v/c ~ s^-1/2 i lambda_C/r ~ s^-1, a oba
+  sa rzedu c^-1 -- wykladnik w s nie jest jednoznacznie rzedem w c.
+SONDA (p1317.cpp).  Hiperbola Coulomba przelotu e+e- (K0 0,5 eV, b0 30 pm), skalowana jak w 1316 (s = 1..32), parametr czasu =
+  anomalia hiperboliczna, N = 401 punktow r <= 30 r_p.  W kazdym punkcie analityczna przeszlosc: NH = 512 probek na 4 r/c
+  (polozenia, predkosci, przyspieszenia z hiperboli; momenty m - mdot tau, mdot z Thomasa-BMT), stan obecny na koncu.  Czesc
+  spinowa = sila(momenty) - sila(bez momentow) na tej samej orbicie i historii.  RET = retardedExternalForces (domyslna droga
+  eksp. 5), INB = allExternalForces z Thomasem w postaci Tulczyjewa (gThomasTulczyjewInstant, 834), INA = allExternalForces
+  domyslnie (L_T).  Miary: RB = rms|a_RET - a_INB| / rms|a_INB| (przyspieszenia wzgledne), RA tak samo wobec INA; praca netto
+  wzdluz luku W = int F.v dt (RET - INB, RET, INB) / X0, X0 = (1/2) int |grad U_dd . v| dt (wymiana jak w 1313); rozbicie mocy
+  roznicy na czesc parzysta i nieparzysta w czasie.  Konfiguracje: 20 losowych par (seed 1317), rownolegle (jak o-Ps) i
+  antyrownolegle (jak p-Ps) wzdluz normalnej orbity -- te sa symetryczne wobec T o odbicie, wiec sila zachowawcza daje moc
+  nieparzysta i prace netto zero; parzysta moc niosa tylko czlony nieparzyste w czasie (rzedy nieparzyste opoznienia).
+REGULY (ana1317.py; mediany |.| po 20 losowych parach).
+ R1  Kontrola symetrii: |W_INB| <= 1e-8 dla spinow rownoleglych i antyrownoleglych, wszystkie s.  Przewidywanie: TAK.
+ R2  RET -> INB punktowo: RB(32) <= 0,1 RB(1).  Przewidywanie: TAK.
+ R3  Znana roznica postaci dominuje nad opoznieniem przy s 32: RA(32) >= 3 RB(32).  Przewidywanie: TAK.
+ R4  (glowna) Opozniony sektor spinowy wykonuje prace netto ponad natychmiastowy przy spinach wzdluz normalnej:
+     |W_diff(s 1)| >= 1e-4 w obu kanalach.  Przewidywanie: TAK.
+ R5  Wykladnik pracy netto p = log2 W(16)/W(32) w [0,25; 0,75] (losowe, rownolegle, antyrownolegle) -- zachowanie jak v/c.
+     Przewidywanie: NIE (1313 sugeruje szybciej).
+ R6  Historia: NH 1024 wobec 512 zmienia RB i W_diff o <= 1e-2 (s 1 i 32).  Przewidywanie: TAK.
+ Raport: kanaly rownolegly (o-Ps) i antyrownolegly (p-Ps) osobno; wykladnik punktowy RB; porownanie W_diff przy s 1 z defektem
+  1313 (3,2 %), z zastrzezeniem: tu spiny statyczne, tam precesuja i maja losowe orientacje.
+DECYZJA  R4 TAK -> defekt 1313 ma zrodlo w czlonach nieparzystych opoznienia (dysypacyjnych / promienistych) w sektorze
+  spinowym; wykladnik wskaze rzad; ewentualna poprawka dopiero po porownaniu z mocy promieniowania pary (osobny audyt).
+  R4 NIE -> defekt 1313 nie pochodzi z opoznienia przy spinach statycznych; zostaje precesja w historii.  Silnik bez zmian.
+LIMITS.  Statycznie; orbita newtonowska (bez Darwina i sil spinowych w historii -- blad rzedu c^-2 w historii); momenty w
+  historii liniowe w tau; historia gesta (silnik w biegu ma probki co krok i interpolacje liniowa -- tej dyskretyzacji sonda nie
+  mierzy); dwa ciala e+e-.
+UJAWNIENIE.  p1317.cpp napisany i sprawdzony skladniowo przed preregiem, nie uruchomiony; ana1317.py i runs/all.sh nie
+  uruchomione.

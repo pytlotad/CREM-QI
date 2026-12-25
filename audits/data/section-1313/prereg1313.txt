@@ -25,3 +25,28 @@ DECYZJA  Ksiega pokazuje, gdzie i w ktorym bilansie powstaje defekt; na tej pods
 LIMITS.  Moc liczona w stanach zaakceptowanych (trapez), bez polkrokow; czesc ruchu w pierwszym kroku pominieta (daleko); sila
   integratora moze miec skladniki poza retardedExternalForces (reakcja) -- stad R3; precesja momentow nie ma osobnej mocy.
 UJAWNIENIE.  Kod: skladnia sprawdzona (ROOT), nie budowany; skrypty nie uruchomione; bez biegow probnych.
+
+UZUPELNIENIE 1 (2026-12-25 07:23:00)
+CZASY.  Commit 68476fbc.  runs/all.sh raz w tle: budowa 02:20, F 02:24; uspienie komputera (pokrywa zamknieta 02:24:50, wznowienie
+  07:17:41, journalctl) w trakcie N_b30; potem N_b30 07:18, L_b30 07:20, N_b60 07:21, L_b60 07:22; rc 0; F BAJTOWO TAK.
+ODSTEPSTWA.  Przerwa przez uspienie.  Limit 20 s na zdarzenie liczy steady_clock (CLOCK_MONOTONIC, stoi w uspieniu); N_b60 =
+  1312 A0_b60 jako multizbior, N_b30 rozni sie od 1312 A0_b30 tylko dwoma wierszami Unresolved (zalezne od zegara jak w 1311).
+WYNIKI (out/ana1313.txt, out/post1313.txt; zdarzenia Scattering).
+  Ksiega nie rusza toru (R2).  Addytywnosc czlonow do 2e-10 (b 30) / 7e-10 (b 60).
+  b 30 pm (12 Scattering, o-Ps 5): do peryapsis sektor spinowy wykonuje prace |W_spin| mediana 678 eV (do 2,1 keV) i niemal
+  dokladnie tyle zmienia sie energia dipolowa U_cd + U_dd -- defekt |W_spin + dU| / |W_spin| mediana 3,2 % (max 17 %); netto po
+  przelocie |W_spin| mediana 16 eV, a dE = W_spin z dokladnoscia 11 % (mediana).  Wklady czlonow netto rzedu eV-dziesiatek eV, z
+  roznymi znakami (np. Mq +1,2 qM +1,0 MM -7,2 T +8,2 eV).  Wiazania o-Ps bez fotonu: dE -2,4 ... -16,1 eV, W_spin -2,6 ... -15,5 eV.
+  b 60 pm (20 Scattering): wymiana do peryapsis 21,6 eV (mediana), defekt 0,61 % (max 4,4 %); netto 0,069 eV.
+  Czesc samych ladunkow ponad Coulomba W_q: -6,3 eV (b 30) / -0,18 eV (b 60) netto -- nie pojawia sie w dE (stad R3 NIE): rownowazy ja
+  cos poza suma opozniona (np. reakcja lub energia Darwina), w biegu bez dipoli (1311) dE calkowite 0,013 / 0,007 eV.
+WERDYKTY.  R1 TAK, R2 TAK, R3 NIE (0,39 / 3,2), R4 TAK, R5 NIE (|D_in| / |D| 1,47), R6 NIE (0,63), R7 NIE (0,67).
+PO FAKCIE (nie werdykt).  Obraz: sektor spinowy jest prawie zachowawczy -- w peryapsis wymienia z orbita setki eV energii
+  dipolowej (przy 0,3 pm energia dipolowa to ~0,5-2 keV, ~40 % Coulomba 4,8 keV) i zwraca je z bledem kilku procent; ten blad
+  rosnie od 0,6 % (v ~ 0,1 c, 1,25 pm) do 3 % (v ~ 0,2 c, 0,3 pm), czyli rzedu v/c -- zgodne z opoznieniem: sila liczona z
+  opoznionej pozycji i momentu partnera wobec natychmiastowej energii dipolowej.  Dlatego zaden czlon sam (1312) i dlatego sily
+  natychmiastowe (1311 AC) zmniejszaja efekt.  Defekt powstaje w obu polowach przelotu (R5 NIE), nie tylko po peryapsis.  Falszywe
+  wiazania o-Ps to ten sam defekt z ujemnym znakiem (dE = W_spin).
+DECYZJA.  Wg prereg ksiega wskazala bilans: praca sektora spinowego wobec energii dipolowej, defekt ~v/c wymiany.  Propozycja na
+  kolejny audyt: spojna energia sektora (np. energia dipolowa z opoznionych zrodel albo sila z jednego lagranzjanu do O(v/c)) i
+  pomiar udzialu falszywych wychwytow.  Ksiega zostaje za przelacznikiem; domyslnie bez zmian.

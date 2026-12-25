@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Księga pracy: spiny pożyczają energię i oddają ją z błędem kilku procent (audyt 1313)
+
+Dodaliśmy do silnika "księgowego", który na każdym kroku przelotu liczy, ile pracy wykonuje każda część sił spinowych, i porównuje
+to ze zmianą energii magnetycznej spinów. Obraz jest wyraźny. Gdy elektron i pozyton zbliżają się na 0,3 pikometra, siły spinowe
+przenoszą między spinami a ruchem pary setki elektronowoltów (nawet 2000 eV) -- a potem, po minięciu, oddają je z powrotem. Oddają
+jednak nie co do grosza: brakuje albo zostaje około 3 % (przy 1,25 pikometra około 0,6 %). Ten błąd rośnie z prędkością cząstek,
+jak to bywa, gdy siła liczona jest z opóźnionego położenia partnera, a energia z obecnego. Stąd 17 eV "z niczego" i stąd fałszywe
+pozytonium bez fotonu. Wiemy więc, co naprawić: siły i energia spinów muszą pochodzić z jednego spójnego opisu.
+
 #### Żaden pojedynczy kawałek sił spinowych nie jest winny (audyt 1312)
 
 Siły, którymi spiny elektronu i pozytonu działają na ich ruch, składają się w naszym modelu z czterech części: pole magnetyczne

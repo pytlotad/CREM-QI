@@ -1,0 +1,23 @@
+PREREG 1320 2026-12-25 13:33:53 -- WPLYW NATYCHMIASTOWEGO CZLONU THOMASA (CREM_SPIN_PART_INSTANT=T) NA DOMYSLNY EKSPERYMENT 5
+(POMIAR PRZED DECYZJA O DOMYSLNOSCI; SILNIK BEZ ZMIAN).
+POLECENIE.  "Zrobmy 2" (po 1319: Thomas natychmiastowy w eksp. 5).  Zastrzezenie: przelacznik juz istnieje (832, globalny),
+  zmiana domyslna zmienia dynamike i wymaga walidacji, postac Tulczyjewa w sumie opoznionej wybrano w 570 (kowariancja,
+  568-569), 847 zamknal podobna decyzje z NIE.  Autor wybral "Najpierw pomiar wplywu".
+WIEDZA PRZED PREREGIEM.  1314 (D, ten sam seed i ustawienia): sigma_capture 8333,21 +- 772,52 b, para:ortho 43,598 : 140,646,
+  <sigma/sigma_K> 0,9212; pierwszy przebieg 200/200 Scattering (zero wiazan bez fotonu); powtorka wymuszona o-Ps 150, p-Ps 46,
+  Scattering 3, Unresolved 1; bez sil dipolowych sigma zmienia sie o 0,015 %; r_min < 1 pm w 1/200 zdarzen (|dE| 14,2 eV).
+  1319: T natychmiastowe obniza |dE| bliskich przelotow do 0,32 / 0,45 bazowego (b 30 / 60 pm), wszystkie czesci do 0,056 / 0,135.
+PLAN.  Silnik HEAD w scratch, biegi w scratch (wykresy poza distributions/); eksp. 5 domyslny, 200 zdarzen, seed 1314,
+  CREM_CAPTURE_DUMP=1: D (bez zmian), T (CREM_SPIN_PART_INSTANT=T), ALL (Mq,qM,MM,T).
+REGULY (ana1320.py).
+ R1  D odtwarza 1314 D (linia "Capture observables" identyczna).  Przewidywanie: TAK.
+ R2  (glowna) T zmienia sigma_capture o <= 0,1 bledu (<= 77 b).  Przewidywanie: TAK.
+ R3  T nie zmienia kanalow powtorki wymuszonej: |z| <= 2 dla p-Ps i o-Ps.  Przewidywanie: TAK.
+ R4  T: zero wiazan bez fotonu w pierwszym przebiegu (p-Ps i o-Ps).  Przewidywanie: TAK.
+ R5  ALL zmienia sigma_capture o <= 0,1 bledu.  Przewidywanie: TAK.
+ Raport: para:ortho, <sigma/sigma_K>, |dE| bliskich przelotow (r_min < 1 pm) w kazdym wariancie; p-Ps i o-Ps osobno.
+DECYZJA  R2-R4 TAK -> zmiana domyslna nieuzasadniona (brak mierzalnego wplywu na eksp. 5, argument kowariancji 570 zostaje);
+  przelacznik 832 zostaje do biegow bliskich.  R2 lub R3 NIE -> propozycja zmiany domyslnej w eksp. 5 z kontrola 814 / 832 /
+  844 / 847 i walidacja autora.  Silnik bez zmian.
+LIMITS.  200 zdarzen; jedno ziarno; tylko e+ e- w eksp. 5.
+UJAWNIENIE.  Skrypty napisane przed preregiem, nie uruchomione.

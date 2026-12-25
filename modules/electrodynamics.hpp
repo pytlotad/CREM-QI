@@ -4960,6 +4960,8 @@ inline int spinPartOffMask() {
         return m; }();
     return mask;
 }
+// Audit 1313 (print only): the work ledger evaluates the retarded sum with single parts removed; -1 = use CREM_SPIN_PART_OFF.
+inline thread_local int gSpinPartOffOverride=-1;
 inline thread_local bool gSpinFieldNoCharge=false, gSpinFieldNoDipole=false, gSpinNoThomas=false;   // audit 832
 
 inline ElectromagneticField fieldFromOtherParticleAt(
@@ -5851,7 +5853,8 @@ inline MutualForces retardedExternalForces(const State& s,
     // leaving it in meant the moments still steered the orbit while the
     // ablation claimed they did not.
     const int instantParts=gDipoleForceEnabled?spinPartInstantMask():0;   // audit 832, 0 unless CREM_SPIN_PART_INSTANT
-    const int silencedParts=instantParts|(gDipoleForceEnabled?spinPartOffMask():0);   // audit 1312, = instantParts unless CREM_SPIN_PART_OFF
+    const int silencedParts=instantParts|(gDipoleForceEnabled
+        ?(gSpinPartOffOverride>=0?gSpinPartOffOverride:spinPartOffMask()):0);   // audit 1312 / 1313 (ledger override), = instantParts by default
     const ElectromagneticField secondDipoleField=(gDipoleForceEnabled&&!(silencedParts&1))
         ?retardedMagneticDipoleField(s.firstPosition,s.time,history,s,false)
         :ElectromagneticField{};

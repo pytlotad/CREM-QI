@@ -3010,8 +3010,102 @@ InteractionEvent simulateInteractionEvent(
     double previousRadialProduct = std::numeric_limits<double>::quiet_NaN();
     long firedAll = 0, firedThinned = 0, firedRefused = 0, firedKicked = 0, firedBand = 0;
     double e2PowerRatioMax = 0.0;   // diagnostic (CREM_DEBUG_PHOTON5): max P_E2/P_E1 in the capture band
+    // CREM_WORK_LEDGER=1 (audit 1313, print only): along the trajectory, the
+    // power F.v of each part of the retarded spin sector (Mq, qM, MM, T; part
+    // X = full sum minus the sum with X removed), of the whole sector (full
+    // minus all four removed) and of the charge-only retarded sum beyond the
+    // instantaneous Coulomb force, trapezoid-integrated over accepted steps;
+    // the spin sector energies U_cd, U_dd and the Darwin energy alongside.
+    // dE_Coulomb = W_spin + W_charge + (reaction, photon kicks) closes the
+    // ledger.  Forces are only evaluated, never fed back.
+    static const bool workLedgerOn = std::getenv("CREM_WORK_LEDGER") != nullptr;
+    static const long ledgerStride = std::getenv("CREM_WORK_LEDGER_STRIDE")
+        ? std::max(1L, std::atol(std::getenv("CREM_WORK_LEDGER_STRIDE"))) : 1L;
+    double ledgerPrevT = std::numeric_limits<double>::quiet_NaN();
+    double ledgerPrev[6] = {0,0,0,0,0,0}, ledgerW[6] = {0,0,0,0,0,0};
+    double ledgerWin[6] = {0,0,0,0,0,0};   // accumulated while approaching
+    double ledgerU0[3] = {0,0,0}, ledgerE0 = 0.0;
+    double ledgerRmin = std::numeric_limits<double>::infinity();
+    double ledgerAtPeri[6] = {0,0,0,0,0,0}, ledgerUperi[3] = {0,0,0}, ledgerEperi = 0.0;
+    bool ledgerOutbound = false;
+    long ledgerCount = 0;
+    auto ledgerStep = [&](const State& at, bool closing) {
+        if (!closing) {
+            const StateHistory& h = trajectory.history();
+            auto power = [&](int off) {
+                gSpinPartOffOverride = off;
+                const MutualForces f = retardedExternalForces(at, h);
+                gSpinPartOffOverride = -1;
+                return dot(f.first, at.firstVelocity) + dot(f.second, at.secondVelocity);
+            };
+            const double full = power(0), none = power(15);
+            const double pMq = full - power(1), pqM = full - power(2);
+            const double pMM = full - power(4), pT = full - power(8);
+            const Vec3 rel = at.firstPosition - at.secondPosition;
+            const double rr = rel.norm();
+            const double coulombPower = -pairCoulombStrength/(rr*rr)
+                *dot(rel/rr, at.firstVelocity - at.secondVelocity);
+            const double p[6] = {pMq, pqM, pMM, pT, full - none, none - coulombPower};
+            const double U[3] = {chargeDipoleInteractionEnergy(at),
+                pairDipoleInteractionEnergy(rel, at.firstDipole, at.secondDipole),
+                darwinInteractionEnergy(at)};
+            const double E = coulombPairEnergy(at);
+            if (std::isfinite(ledgerPrevT)) {
+                const double dtl = at.time - ledgerPrevT;
+                for (int i = 0; i < 6; ++i) {
+                    const double w = 0.5*(p[i] + ledgerPrev[i])*dtl;
+                    ledgerW[i] += w;
+                    if (!ledgerOutbound) ledgerWin[i] += w;
+                }
+            } else {
+                for (int i = 0; i < 3; ++i) ledgerU0[i] = U[i];
+                ledgerE0 = E;
+            }
+            const bool outbound = dot(rel, at.firstVelocity - at.secondVelocity) > 0.0;
+            if (outbound && !ledgerOutbound) {
+                ledgerOutbound = true;
+                for (int i = 0; i < 6; ++i) ledgerAtPeri[i] = ledgerW[i];
+                for (int i = 0; i < 3; ++i) ledgerUperi[i] = U[i];
+                ledgerEperi = E;
+            }
+            ledgerRmin = std::min(ledgerRmin, rr);
+            for (int i = 0; i < 6; ++i) ledgerPrev[i] = p[i];
+            ledgerPrevT = at.time;
+            if ((ledgerCount++ % ledgerStride) == 0)
+                std::fprintf(stderr, "WORK1313 seed=%llu t=%.9e r=%.9e dE=%.9e Ucd=%.9e Udd=%.9e "
+                    "Udar=%.9e WMq=%.9e WqM=%.9e WMM=%.9e WT=%.9e Wspin=%.9e Wq=%.9e\n",
+                    static_cast<unsigned long long>(seed), at.time, rr,
+                    (E - ledgerE0)/eCharge, U[0]/eCharge, U[1]/eCharge, U[2]/eCharge,
+                    ledgerW[0]/eCharge, ledgerW[1]/eCharge, ledgerW[2]/eCharge,
+                    ledgerW[3]/eCharge, ledgerW[4]/eCharge, ledgerW[5]/eCharge);
+        } else {
+            const Vec3 rel = at.firstPosition - at.secondPosition;
+            const double U[3] = {chargeDipoleInteractionEnergy(at),
+                pairDipoleInteractionEnergy(rel, at.firstDipole, at.secondDipole),
+                darwinInteractionEnergy(at)};
+            const double E = coulombPairEnergy(at);
+            std::fprintf(stderr, "WORKSUM1313 seed=%llu b=%.6e rmin=%.6e out=%s dE=%.9e "
+                "WMq=%.9e WqM=%.9e WMM=%.9e WT=%.9e Wspin=%.9e Wq=%.9e "
+                "dUcd=%.9e dUdd=%.9e dUdar=%.9e peri=%d dEin=%.9e Wspin_in=%.9e Wq_in=%.9e "
+                "WMq_in=%.9e WqM_in=%.9e WMM_in=%.9e WT_in=%.9e dUcd_in=%.9e dUdd_in=%.9e steps=%ld\n",
+                static_cast<unsigned long long>(seed), impactParameter, ledgerRmin,
+                interactionOutcomeName(result.outcome), (E - ledgerE0)/eCharge,
+                ledgerW[0]/eCharge, ledgerW[1]/eCharge, ledgerW[2]/eCharge,
+                ledgerW[3]/eCharge, ledgerW[4]/eCharge, ledgerW[5]/eCharge,
+                (U[0]-ledgerU0[0])/eCharge, (U[1]-ledgerU0[1])/eCharge,
+                (U[2]-ledgerU0[2])/eCharge, ledgerOutbound ? 1 : 0,
+                ((ledgerOutbound ? ledgerEperi : E) - ledgerE0)/eCharge,
+                ledgerWin[4]/eCharge, ledgerWin[5]/eCharge,
+                ledgerWin[0]/eCharge, ledgerWin[1]/eCharge, ledgerWin[2]/eCharge,
+                ledgerWin[3]/eCharge,
+                ((ledgerOutbound ? ledgerUperi[0] : U[0]) - ledgerU0[0])/eCharge,
+                ((ledgerOutbound ? ledgerUperi[1] : U[1]) - ledgerU0[1])/eCharge,
+                ledgerCount);
+        }
+    };
     const auto finish = [&](InteractionOutcome outcome, const State& endpoint) {
         result.outcome = outcome;
+        if (workLedgerOn) ledgerStep(endpoint, true);
         result.captureHazard = captureHazardAccumulated;
         if (std::getenv("CREM_DEBUG_PHOTON5"))
             std::fprintf(stderr,"PHOTON5 b=%.6e K=%.6e allowedHazard=%.6e fired %ld band %ld thinned %ld refused %ld kicked %ld captureHazard %.6e maxE2/E1 %.3e\n",
@@ -3132,6 +3226,7 @@ InteractionEvent simulateInteractionEvent(
         const State beforeStep = state;
         if (!trajectory.advance(state, dt)) return finish(
             InteractionOutcome::NumericalFailure, beforeStep);
+        if (workLedgerOn) ledgerStep(state, false);
         // ONE-PHOTON CAPTURE (audit 549).  With --radiation-reaction
         // stochastic the continuous reaction is only -M (audit 395), so this
         // loop used to radiate nothing: the photons of that mode live in

@@ -1,0 +1,27 @@
+PREREG 1313 2026-12-25 02:17:03 -- KSIEGA PRACY OPOZNIONEGO SEKTORA SPINOWEGO WZDLUZ BLISKICH PRZELOTOW e+ e- (WYDRUK CREM_WORK_LEDGER, TYLKO
+WYDRUK).
+POLECENIE.  "Zrobmy 1" (kandydat 1 po 1312: ksiega pracy czlonow wzdluz toru).
+WIEDZA PRZED PREREGIEM.  1310-1312: mediana |dE| pary 17,6 eV (b 30 pm) / 0,058 eV (60 pm); bez calego sektora spinowego 0,0128 /
+  0,0070 eV (jednakowe), bez pojedynczego czlonu Mq / qM / MM / T 0,30-0,68 bazowej (b 30); wiazania bez fotonu zostaja.
+KOD.  crem_interactions.cpp: CREM_WORK_LEDGER=1 (tylko wydruk; CREM_WORK_LEDGER_STRIDE co ktory krok drukowac): po kazdym
+  zaakceptowanym kroku sila sumy opoznionej (retardedExternalForces z historia toru) liczona szesc razy -- pelna, bez Mq, bez qM, bez
+  MM, bez T, bez wszystkich; moc czlonu X = (pelna - bez X).v, sektora = (pelna - bez wszystkich).v, ladunkow ponad Coulomba
+  natychmiastowego = (bez wszystkich).v - P_Coulomb; calki trapezem; obok U_cd, U_dd, U_Darwin, E_Coulomb; wiersze WORK1313 i
+  WORKSUM1313 (takze sumy do peryapsis).  modules/electrodynamics.hpp: thread_local gSpinPartOffOverride (-1 = CREM_SPIN_PART_OFF jak
+  dotad) -- tylko dla ksiegi.  Sily nie wracaja do toru.  Regula 707: kontrola plikowa bajtowa.
+BIEGI (runs/all.sh).  F stary bbc0101b / nowy.  e+e- 0,5 eV, b 30 / 60 pm, 20 zdarzen, seed 1310: N bez ksiegi, L z ksiega.
+REGULY (ana1313.py; zdarzenia Scattering, mediany, b 30 pm o ile nie napisano inaczej).
+ R1  F stary = nowy bajtowo.  Przewidywanie: TAK.
+ R2  L = N (CAPDUMP jako multizbior, bez Unresolved zaleznych od zegara), b 30 i 60: ksiega nie rusza toru.  Przewidywanie: TAK.
+ R3  Domkniecie: |dE - (W_spin + W_q)| / |dE| <= 0,1 (reszta = reakcja, fotony, kwadratura).  Przewidywanie: TAK (niska pewnosc).
+ R4  Addytywnosc: |W_spin - (W_Mq + W_qM + W_MM + W_T)| / |W_spin| <= 0,1.  Przewidywanie: TAK.
+ R5  (glowna) Defekt sektora D = W_spin + dU_cd + dU_dd (dla sektora zachowawczego 0) powstaje glownie po peryapsis:
+     |D do peryapsis| / |D| <= 0,5.  Przewidywanie: TAK (niska pewnosc; sily opoznione sledza opozniona pozycje partnera).
+ R6  Moment-moment zachowawczy: |W_MM + dU_dd| / |W_spin| <= 0,1.  Przewidywanie: TAK.
+ R7  Ladunek-moment zachowawczy: |W_Mq + W_qM + W_T + dU_cd| / |W_spin| <= 0,1.  Przewidywanie: NIE.
+ Raport: b 60 te same miary; zdarzenia zwiazane bez fotonu (p-Ps / o-Ps osobno) z ich praca.
+DECYZJA  Ksiega pokazuje, gdzie i w ktorym bilansie powstaje defekt; na tej podstawie propozycja poprawki (lagranzjan / brakujacy
+  czlon) w kolejnym audycie.  Kod ksiegi zostaje za przelacznikiem.  Domyslnie nic sie nie zmienia.
+LIMITS.  Moc liczona w stanach zaakceptowanych (trapez), bez polkrokow; czesc ruchu w pierwszym kroku pominieta (daleko); sila
+  integratora moze miec skladniki poza retardedExternalForces (reakcja) -- stad R3; precesja momentow nie ma osobnej mocy.
+UJAWNIENIE.  Kod: skladnia sprawdzona (ROOT), nie budowany; skrypty nie uruchomione; bez biegow probnych.

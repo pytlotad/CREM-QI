@@ -1,0 +1,27 @@
+PREREG 1324 2026-12-25 16:09:06 -- PONOWNY PRZEGLAD: CZY PROTOTYP POLA LOKALNEGO MOZNA WDROZYC W SILNIKU (KRYTERIUM 987, STAN PO 988 - 1323)
+(BEZ BIEGOW, BEZ ZMIANY KODU; SILNIK NIETKNIETY).
+Polecenie autora: "Sprawdzmy ponownie czy mozemy wdrozyc prototyp".
+POPRZEDNIE ROZSTRZYGNIECIA.  987 / 988 (L8 bez przeniesienia, d10), 1134 (prowadzenie 1104 - 1134 bez przeniesienia: silnik promieniuje
+  tylko fotonami, 328), 1138 (silnik nie przechodzi na orbity L = |kappa|, K1 - K7), 1150 - 1152 (328 zostaje), 1197 (FSEG = tozsamosc),
+  przeglady 1251 / 1271 / 1293 ("prototyp bez wplywu na linie").  Od 1134 nie bylo przegladu wdrozenia wg kryterium 987 calego prototypu.
+ZRODLA.  Model.md: tabela "Bilans prototypu pola lokalnego" (21 wierszy), tabela "Importy prototypu w najmniejszej postaci", lista importow
+  silnika (sekcja 5), wiersze silnika tau 2p / 1S - 2S / Lamb; dziennik audytow (decyzje 988 - 1323).  Bez ponownej analizy archiwow.
+PYTANIA (jak 987, dla kazdego wiersza tabeli stanu i dla elementow prototypu spoza tabeli po 991: FSEG 1196, basen n 1273 - 1275,
+  kontakt w locie z reguly QR 1305):
+ Q1  co prototyp wyprowadza / importuje / co jest wyborem konstrukcji; liczba wobec pomiaru (cytowanego).
+ Q2  co dzis robi silnik dla tej obserwabli i z jaka zgodnoscia z pomiarem.
+ Q3  odpowiednik w architekturze silnika -- TAK / CZESCIOWO / NIE.
+ Q4  zaleznosc od otwartego wyboru konstrukcji albo decyzji warunkowej.
+KRYTERIUM (bez zmian z 987).  Kandydat, jesli naraz: (a) zastepuje import silnika wyprowadzeniem i przeniesienie zmienia liczbe albo
+  usuwa import (tozsamosc algebraiczna z importem, jak 988, NIE spelnia (a) -- lekcja 988); (b) zgodnosc z pomiarem nie gorsza od silnika
+  o wiecej niz rzad wielkosci (stosunek odchylek < 10); (c) nie zalezy od otwartego wyboru konstrukcji; (d) odpowiednik w architekturze
+  silnika TAK lub CZESCIOWO.
+REGULY.
+ R1  kazdy z 21 wierszy tabeli stanu i 3 elementy spoza tabeli dostaja ocene a / b / c / d z uzasadnieniem (24 pozycje).
+ R2  wykaz zmian wobec 987 (ktora litera zmienila ocene i dlaczego).
+ R3  H1324 (GLOWNA): zaden element nie spelnia (a) - (d) naraz -> rekomendacja "bez przeniesienia"; jesli spelnia choc jeden -> kandydat
+     opisany jak 987 (wylacznik domyslnie wylaczony, bajt w bajt, walidacja autora 72/72), decyzja do autora.
+UJAWNIENIE.  Przed tym preregiem przeczytalem: prereg i przeglad 987, decyzje 988, 1134, 1138, 1150 - 1152, 1196 - 1197, 1251, 1271,
+  1293, 1305 - 1309 z dziennika, obie tabele prototypu w Model.md, wiersze silnika tau 2p (1,59572 ns od 738), import 21 z czlonem BG.
+  Oczekuje H1324 TAK; jedyna znana mi zmiana litery wobec 987: L7 (b) -- przy W = a0/(2 mu) (1156) tau 2p 0,976 x pomiaru, odchylka
+  -2,4 % wobec -0,27 % silnika (stosunek ok. 9 < 10), w 987 6 - 8 % (NIE).  Drzewo d679d03a.

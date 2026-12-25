@@ -45,3 +45,12 @@ PO FAKCIE (nie werdykt).  PH: ten przebieg wodoru konczy sie wychwytem F = 0 (et
   cenzuruja go jednakowo; roznica tylko w tym, ze teraz deterministycznie.
 DECYZJA (warunkowa, do walidacji).  N = 2000 domyslnie zostaje: wiazka domyslna Ps i wodoru bez zmiany wyniku, tryb stalej szerokosci
   powtarzalny pod obciazeniem i rozstrzyga zdarzenie graniczne 1323.  Ostateczna decyzja po walidacji autora (R5).
+
+UZUPELNIENIE 2 (2026-12-25 22:30:20) -- WALIDACJA AUTORA.
+CZASY.  runs/val.sh uruchomiony przez autora na kopii drzewa r1329/new (HEAD e4a66ac5); plik r1329/validation.txt 2026-12-25 22:29:43, kopia
+  out/validation1329.txt.
+ODSTEPSTWA.  Brak.
+WYNIKI.  R5: PASS 72/72 (tozsamosci 30/30, regresje liczbowe 25/25, zbieznosc 10/10, bilanse 2/2, granice dziedziny 5/5), EXIT 0 -- jak 1298.
+WERDYKTY.  R5 TAK.
+PO FAKCIE (nie werdykt).  Brak.
+DECYZJA.  N = 2000 krokow domyslnie w eksp. 5 zostaje (R1, R3, R4, R5 TAK; R2 NIE tylko przez linie diagnostyczna).  Watek 1323 zamkniety.

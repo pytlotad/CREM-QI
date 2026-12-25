@@ -1,0 +1,37 @@
+AUDYT 1326 -- PRZEGLAD IMPORTOW KWANTOWYCH WG KRYTERIUM L1 - L5 (prereg1326.txt).  Zrodla: Model.md (tabela importow), dziennik 369 - 1324.
+L1 mechanizm klasyczny / polklasyczny nazwany; L2 droga nie zamknieta negatywnie; L3 offline bez nowej dynamiki; L4 usuwa liczbe / postac z importu
+albo zmienia wynik (tozsamosc NIE); L5 bez nowego wejscia kwantowego tej samej wagi.  Wynik = liczba TAK (CZESC = 1/2).
+
+IMPORT | co zostaje wpisane | L1 L2 L3 L4 L5 | wynik | kanaly
+#1 foton = kwant hbar modu, chwila bez pamieci | sam kwant i Exp(1) | NIE (brak klasycznego kwantu; chwila z dynamiki: 1257 T2/T3 NIE) NIE (328,
+   1150 - 1153, 1257 - 1259; pamiec "zanik polklasyczny") TAK - - | 1 | wszystkie
+#5 regula Q / Born / stany wlasne pola | orientacja spinow, kanal, rzut Borna | NIE (602: chaos, brak torusow EBK na 25 - 87 % przestrzeni w polu)
+   NIE (602, 1054, 1279, 1302) TAK - - | 1 | wszystkie; kanal p/o i F wybiera wlasnie ten import
+#10 gestosc w r = 0 | granica l -> 0 dziala w r = 0, liczba 1/(2 pi) | TAK (bilans sil radialnych 593, int dt/r^2 1184, FSEG 1196, orbita L = 0
+   1281) NIE (wszystkie postaci okazaly sie tozsamosciami: 1197, 1281 "inny zapis sigma v rho(0)") TAK NIE TAK | 3 | kontakt S: H F = 0 / F = 1,
+   p-Ps / o-Ps (anihilacja)
+#11 (+ #12, #13, #16) liczby QED anihilacji i HFS | a_e, eps_OP, 1 - cos^2/3, 1/(2 alpha), (-1)^n | NIE (pamieci a_e, Ore-Powell, anihilacja w
+   locie; (-1)^n -- liczba fotonow, 1283; (-1)^S juz z geometrii) NIE TAK - - | 1 | Ps p / o; a_e takze H F
+#24 / #25 Lamb Ps / wodoru, wiodacy logarytm | wspolczynnik i stala pod logarytmem | TAK (Welton, Phys. Rev. 74, 1157 (1948); audyt 373: Ps 1S
+   5,72 GHz, 2S 0,86 GHz) TAK (373 -- opcja, nie zamknieta) TAK NIE (wspolczynnik 4 alpha^5 m_r^3 c^2/(3 pi n^3) = wspolczynnik A41 importu --
+   tozsamosc; stala pod logarytmem nie wychodzi: wodor 1S z naturalnym pasmem [Ry; mc^2] 11 411,9 MHz wobec wiodacego QED 8 114,2 MHz, x 1,406;
+   logarytm Bethego, 19/30, VP zostaja importem) NIE (widmo ZPF hbar omega/2 = #14, wejscie kwantowe tej samej wagi) | 3 | wodor i Ps, niezalezne od
+   F i od p/o
+#26 HFS S wodoru: czesc struktury protonu (Zemach) | czynnik teoria / nu_F (Eides) | TAK (Zemach, Phys. Rev. 104, 1771 (1956): splot rozkladow
+   ladunku i magnetyzacji protonu z gestoscia spinowa elektronu -- magnetostatyka rozciaglego zrodla) TAK (1145: wariant b "Zemach + odrzut"
+   do decyzji autora, wybrano a -- pelna teorie, 1148; droga nie zamknieta) TAK TAK (czesc -42,4 ppm czynnika (1145) staje sie wzorem
+   -2 alpha m_r r_Z E_F z promieniem Zemacha jako wejsciem mierzonym z rozpraszania e p; r_Z 1,045 fm daje -39,47 ppm = -56,07 kHz w 1S)
+   CZESC (potrzebny spadek |psi|^2 przy r = 0 -- warunek ostrza gestosci QM, jak gestosc #10 juz uzywana w czlonie R_p; orbita jej nie niesie,
+   1288) | 4,5 | wodor F = 0 / F = 1 (rozszczepienie); Ps bez struktury -- nie dotyczy
+#26 czesc QED (-23,6 ppm), odrzut (+5,8), polaryzowalnosc | liczby QED | NIE NIE (pamiec a_e) TAK - - | 1 | wodor
+#27 Uehling w mu- p | potencjal VP z gestoscia QM | NIE (polaryzacja prozni) NIE (1288: orbita nie niesie |psi|^2) TAK - - | 1 | mu- p
+#25 / #27 rozmiar protonu R_p^2 | -- | juz klasyczny wzor (2/3) alpha hbar c R_p^2 rho(0) (crem_collapse.hpp) | 0 (nic do zastapienia) |
+zasada I (J = n hbar, Maslow) | regula S / hbar | NIE NIE (1018, 1178, 1180, 1276 - 1282: import niesiony przez fale materii) TAK - - | 1 | wszystkie
+zasada II (ksztalt modu, E1 z fali EBK) | funkcja modu | NIE (990: przekrycie 0,69 / 0,17 / 0,61) NIE TAK - - | 1 | wszystkie
+regula k = L + m_s (Keppeler) | -- | juz polklasyczna (Keppeler 2003, alpha_r = 2 pi wyprowadzone, 1137 - 1138) | 0 (zrobione) | H F, Ps p/o
+
+RANKING.  1. Zemach (czesc #26): 4,5.  2. Welton (#24 / #25) i reszta #10: po 3 -- obie bez L4.  Reszta: 1 (drogi zamkniete) lub 0 (juz klasyczne).
+UWAGA.  Zemach to poprawka struktury protonu, a nie efekt kwantowy pola: "import kwantowy" w scislym sensie (QED, kwant, Born) nie ma drogi latwej.
+  Najmniej zamknieta droga scisle kwantowa to Welton -- zamienia liczbe QED na widmo ZPF i nie daje stalej pod logarytmem.
+WARTOSC r_Z.  Do wdrozenia potrzebny pomiar z cytowaniem sprawdzonym w zrodle (rozpraszanie e p; w literaturze ok. 1,045 i 1,086 fm -- do
+  sprawdzenia przed preregiem wdrozenia); przy 1,086 fm czesc Zemacha -41,0 ppm.

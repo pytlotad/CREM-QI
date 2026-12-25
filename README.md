@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Który import kwantowy najłatwiej zastąpić klasyczną fizyką? (audyt 1326)
+
+Przejrzeliśmy wszystkie wielkości, które model bierze z mechaniki kwantowej i elektrodynamiki kwantowej, i oceniliśmy każdą
+według pięciu warunków ustalonych z góry: czy znany jest mechanizm klasyczny, czy nie sprawdziliśmy go już z wynikiem
+negatywnym, czy da się go policzyć bez nowej dynamiki, czy naprawdę coś usuwa z importu i czy nie wnosi w zamian innej
+wielkości kwantowej. Prawdziwie kwantowe składniki — sam kwant światła, reguła Borna, poprawki elektrodynamiki kwantowej —
+nie mają łatwej drogi: każdą już sprawdzaliśmy. Najlepiej wypada coś mniej oczywistego: część poprawki do nadsubtelnej wodoru,
+która bierze się z tego, że proton nie jest punktem. To zwykła magnetostatyka rozciągłego magnesu (Zemach, 1956), liczona
+z promieniem protonu zmierzonym w rozpraszaniu elektronów — około 40 części na milion rozszczepienia. Drugie miejsce zajmuje
+klasyczny obraz przesunięcia Lamba (Welton): daje dobry kształt, ale wymaga pola punktu zerowego, które samo jest wielkością
+kwantową, i jest o 40 % za duży w stanie 1S.
+
 #### Czy prototyp można już przenieść do silnika? Nadal nie (audyt 1324)
 
 Sprawdziliśmy od nowa, według tych samych czterech warunków co w audycie 987, każdą rzecz, którą prototyp pola lokalnego

@@ -74,6 +74,7 @@ struct CaptureSample {
     double para=0.0, ortho=0.0;                  // counts, or weights (550)
     bool forced=false;
     int residualClassical=0;                     // 550: classical captures, excluded
+    std::vector<double> eventSigma;              // 1322: per-event sigma_b of the 551 beam, m (description only)
 };
 
 inline CaptureSample collectCaptures(const std::vector<InteractionEvent>& events,
@@ -104,6 +105,7 @@ inline CaptureSample collectCaptures(const std::vector<InteractionEvent>& events
         // Audit 551: the event's own sigma_b and R when the beam width is
         // energy-scaled.
         const double sigmaE=std::isfinite(e.impactSigma)?e.impactSigma:sigma;
+        if(std::isfinite(e.impactSigma)) s.eventSigma.push_back(e.impactSigma);   // audit 1322
         const double halfE=std::isfinite(e.matchingRadiusUsed)
             ?0.5*e.matchingRadiusUsed:half;
         const double zE=(sigmaE==sigma&&halfE==half)?z
@@ -216,9 +218,18 @@ inline void drawCaptureCrossSection(TVirtualPad* pad,LabPlotKeepAlive& keep,
     double bmax=0.0;
     for(double b: s.capturedImpact) bmax=std::max(bmax,b);
     char buffer[200];
-    std::snprintf(buffer,sizeof buffer,"captures %zu of %zu; max captured b %.3g pm; #sigma_{b} %.3g pm",
-                  s.capturedImpact.size(),s.energyEv.size(),bmax*1e12,
-                  configuration.impactParameterSigma*1e12);
+    if(s.eventSigma.empty()) {
+        std::snprintf(buffer,sizeof buffer,"captures %zu of %zu; max captured b %.3g pm; #sigma_{b} %.3g pm",
+                      s.capturedImpact.size(),s.energyEv.size(),bmax*1e12,
+                      configuration.impactParameterSigma*1e12);
+    } else {   // audit 1322: the 551 beam has a per-event width; name it instead of the unused configured one
+        std::vector<double> sorted=s.eventSigma;
+        std::sort(sorted.begin(),sorted.end());
+        const std::size_t m=sorted.size()/2;
+        const double median=sorted.size()%2?sorted[m]:0.5*(sorted[m-1]+sorted[m]);
+        std::snprintf(buffer,sizeof buffer,"captures %zu of %zu; max captured b %.3g pm; #sigma_{b} = b_{max}(K)/2, median %.3g pm",
+                      s.capturedImpact.size(),s.energyEv.size(),bmax*1e12,median*1e12);
+    }
     labNote(keep,0.14,0.66,0.98,0.90,{buffer,
         "solid: classical radiative capture #DeltaE_{dipole} > E (audit 394)",
         "dashed: Kramers, one photon above E (a_{Ps}, Ry_{Ps})",

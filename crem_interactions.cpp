@@ -5208,6 +5208,16 @@ int showBeamStatistics(std::uint64_t seed, int selectedPhenomenon, int runCount,
 // Needs InteractionEvent/InteractionConfiguration above (audit 393).
 #include "modules/interaction_capture_plots.hpp"
 
+// Audit 1322 (description only): the condition under which the sampler uses the audit 551 energy-scaled beam,
+// sigma_b = b_max(K)/2 per event, instead of the configured width.  The sampler keeps its own static copy of the same
+// condition; this one only chooses the printed text, which until 1322 always named the configured (unused) width.
+inline bool energyScaledImpactDescribed() {
+    return gRadiationReactionModel==ChargeRadiationReactionModel::stochasticElectricDipole
+        && std::getenv("CREM_NO_FORCED_CAPTURE")==nullptr
+        && std::getenv("CREM_MECHANICAL_HAZARD_SCALE")==nullptr
+        && std::getenv("CREM_FIXED_IMPACT_SIGMA")==nullptr;
+}
+
 int showInteractionStatistics(std::uint64_t seed, int runCount,
                               double meanEnergyEv, double energySigmaEv,
                               double impactSigmaPm) {
@@ -5221,12 +5231,21 @@ int showInteractionStatistics(std::uint64_t seed, int runCount,
                  "and the centre of mass moves; K_CM below is the invariant "
                  "derived from the two, and each trajectory is integrated in "
                  "that COM frame.  (b_y,b_z) ~ N_2(0, sigma^2 I), hence "
-                 "b ~ Rayleigh(sigma = "
-              << configuration.impactParameterSigma*1.0e12
-              << " pm), truncated by rejection at R_match/2; both dipoles "
+                 "b ~ Rayleigh(sigma = ";
+    const bool scaledBeam = energyScaledImpactDescribed();   // audit 1322
+    if (scaledBeam)
+        std::cout << "sigma_b per event = b_max(K)/2, b_max^2 = r_K (r_K + k/K), "
+                     "hbar omega(r_K) = K -- the forced one-photon capture beam of "
+                     "audit 551; the configured "
+                  << configuration.impactParameterSigma*1.0e12
+                  << " pm is not used, CREM_FIXED_IMPACT_SIGMA=1 restores it)";
+    else
+        std::cout << configuration.impactParameterSigma*1.0e12 << " pm)";
+    std::cout << ", truncated by rejection at R_match/2; both dipoles "
                  "isotropic.\n"
               << "Start/escape separation " << configuration.matchingRadius*1.0e12
-              << " pm; collision boundary "
+              << (scaledBeam ? " pm (per event at least 10 sigma_b)" : " pm")
+              << "; collision boundary "
               << configuration.collisionRadius*1.0e12
               << " pm; bound states observed for "
               << configuration.boundObservationOrbits << " orbits (capped at "
@@ -5279,6 +5298,7 @@ int showInteractionStatistics(std::uint64_t seed, int runCount,
     const std::vector<std::size_t> boundSlotsOnly{2, 3};
     std::array<int,6> outcomeCounts{};
     std::vector<double> allEnergies, allImpacts;
+    std::vector<double> eventSigmasPm;   // audit 1322: the per-event audit 551 beam widths (description only)
     std::vector<double> boundEnergies, boundImpacts, boundAlignments;
     std::vector<double> boundAlignmentSpreads;
     std::vector<double> identityResiduals, reactionFractions;
@@ -5320,6 +5340,9 @@ int showInteractionStatistics(std::uint64_t seed, int runCount,
         }
         if (std::isfinite(event.impactParameter)) {
             allImpacts.push_back(event.impactParameter*1.0e12);
+        }
+        if (std::isfinite(event.impactSigma)) {   // audit 1322, description only
+            eventSigmasPm.push_back(event.impactSigma*1.0e12);
         }
         positronium::statistics::ObservationDisposition disposition=
             positronium::statistics::ObservationDisposition::Observed;
@@ -5823,10 +5846,16 @@ int showInteractionStatistics(std::uint64_t seed, int runCount,
     styleBinCounts(impactHistogram);
     impactHistogram.Draw("HIST SAME TEXT0");
     drawClassLegend(0.13, 0.75, 0.40, 0.91, allSixSlots);
+    const double eventSigmaMedianPm = eventSigmasPm.empty()   // audit 1322
+        ? std::numeric_limits<double>::quiet_NaN() : sampleQuantile(eventSigmasPm, 0.5);
     drawAnalysisBox(analysisBoxes, 0.48, 0.58, 0.95, 0.91, {
         AnalysisLine("Sampled: N = " + std::to_string(allImpacts.size()),
             plot_style::sampled()),
-        AnalysisLine("b #sim Rayleigh(#sigma = " + compactNumber(
+        // Audit 1322: name the per-event width of the audit 551 beam when it is the one sampled.
+        AnalysisLine(scaledBeam
+            ? "b #sim Rayleigh(#sigma_{b} = b_{max}(K)/2), median #sigma_{b} = "
+              + compactNumber(eventSigmaMedianPm, 4) + " pm (audit 551)"
+            : "b #sim Rayleigh(#sigma = " + compactNumber(
             configuration.impactParameterSigma*1.0e12, 4) + " pm)"
             + (impactSigmaPm > 0.0 ? "" : " (auto = l_{C})"), plot_style::sampled()),
         AnalysisLine("isotropic 2D Gaussian transverse beam",

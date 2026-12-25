@@ -1,0 +1,19 @@
+PREREG 1322 2026-12-25 14:06:01 -- OPIS WIAZKI 551 W EKSPERYMENCIE 5 (TYLKO WYDRUK; KONTROLA PLIKOWA WG REGULY 707).
+POLECENIE.  "Zgodnie z rekomendacja" (kandydat 1 po 1321: poprawka opisu).
+WIEDZA PRZED PREREGIEM.  1321: w domyslnym eksp. 5 b ~ Rayleigh(b_max(K)/2) wg reguly 551, a naglowek podsumowania, ramka
+  wykresu 5_1_a_3 i notka wykresu przekroju (interaction_capture_plots.hpp) drukuja nieuzywana szerokosc z konfiguracji (60 pm).
+ZMIANA (napisana i sprawdzona skladniowo przed preregiem, nie uruchomiona).  crem_interactions.cpp: energyScaledImpactDescribed()
+  -- ten sam warunek co w losowaniu (reakcja stochastyczna, brak CREM_NO_FORCED_CAPTURE / CREM_MECHANICAL_HAZARD_SCALE /
+  CREM_FIXED_IMPACT_SIGMA), uzywany tylko do wyboru tekstu; naglowek: "sigma_b per event = b_max(K)/2 ... the configured 60 pm
+  is not used"; linia promienia startu: "(per event at least 10 sigma_b)"; ramka wykresu b: "Rayleigh(sigma_b = b_max(K)/2),
+  median sigma_b = ... pm"; notka wykresu przekroju: "sigma_b = b_max(K)/2, median ... pm" gdy zdarzenia maja wlasne sigma_b.
+  Losowanie, wagi i wszystkie liczby bez zmian.
+KONTROLA (runs/all.sh, stary 6c096b41 / nowy HEAD w scratch, biegi w scratch).
+ R1  Eksp. 5 domyslny (50 zdarzen, seed 551): out.txt rozni sie dokladnie dwiema liniami (naglowek, promien startu).
+     Przewidywanie: TAK.
+ R2  Tamze err.txt bajtowo identyczny.  Przewidywanie: TAK.
+ R3  CREM_FIXED_IMPACT_SIGMA=1 (20 zdarzen): out.txt i err.txt bajtowo identyczne (stary opis zostaje).  Przewidywanie: TAK.
+ R4  Nowy naglowek zawiera "b_max(K)/2" i "is not used".  Przewidywanie: TAK.
+ Bez reg.sh i walidacji (zmiana tylko wydruku, regula 707).  Wykresy PDF nie porownywane (skompresowane); ich tekst sprawdzony
+ tylko kompilacja i odczytem kodu -- ujawnione.
+DECYZJA  R1-R4 TAK -> opis zgodny z losowaniem; commit z dokumentacja.  Ktorakolwiek NIE -> poprawka cofnieta.

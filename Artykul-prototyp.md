@@ -1,6 +1,6 @@
 # Kwantowanie przez atraktory samozapisanego pola w atomie Coulomba dwóch ciał ze spinem
 
-*Szkic (audyt 1332; rysunki audyt 1333, `figures/prototyp/`). Wszystkie liczby pochodzą z audytów projektu CREM-QI; numery w nawiasach [NNN] odsyłają do
+*Szkic (audyt 1332; rysunki audyt 1333, `figures/prototyp/`; metody audyt 1334, punkt 2.1). Wszystkie liczby pochodzą z audytów projektu CREM-QI; numery w nawiasach [NNN] odsyłają do
 `audits/2026-09-10-para-ortho-after-dipole-fix.txt` i `audits/data/section-NNN/`. Program prototypu jest offline
 (`audits/data/section-878/local878.cpp` dla basenów i wychwytu oraz `audits/data/section-NNN/local9xx.cpp`–`local13xx.cpp`); silnik modelu (`Model.md`, `Artykul.md`) nie jest tu używany.*
 
@@ -54,6 +54,67 @@ dają wodór o $J=n\cdot1{,}000544617$ i pozytonium bez stanu $n=1$, wbrew pomia
 **Prowadzenie.** Orbita odczuwa potencjał $V=U_0\cos(\arg\psi-\varphi)$, gdzie $\varphi$ to faza zegara cząstki
 (postać P, tor 1116). Siła nie zależy od amplitudy pola, tylko od fazy, a wynik nie zależy od $U_0$ w oknie
 $[10^{-8};10^{-6}]$ Ha [1158, 1163].
+
+### 2.1. Metody numeryczne
+
+**Jednostki i całkowanie.** Jednostki atomowe ($\hbar=e^2=1$, masy w $m_e$), prędkość światła $C=137$ j.a. (przełącznik
+`C`; w pierwszych testach rdzenia $C=10$). Ruch obu cząstek i fazy zegarów całkuje metoda Rungego–Kutty 4. rzędu ze
+stałym krokiem `H` (0,005 j.a. w linii A, 0,0025 j.a. w biegach postaci P). Ruch jest płaski, w układzie środka masy;
+pola $\psi$, $\chi$ żyją na siatce kwadratowej o kroku `DX` w przestrzeni $\mathbf r=\mathbf x_2-\mathbf x_1$. Każdy zapis
+ma jądro gaussowskie o szerokości `W`, dociera do pola z opóźnieniem `TAUEX` i gaśnie z tłumieniem `GAM`. Jeden wiersz
+wyjścia programu to jeden cykl orbity (perycentrum lub pełny obrót).
+
+**Dwie linie programów.** Wszystkie wyniki pochodzą z programów offline `audits/data/section-NNN/localNNN.cpp`; każdy
+kolejny to poprzedni plus jeden przełącznik, który przy wartości domyślnej daje wyjście identyczne bajtowo z
+poprzednikiem (sprawdzane przed każdym biegiem).
+
+- *Linia A* (`local871.cpp` → `local878.cpp`, audyty 871–888): `MODE 0` — nierelatywistyczny Coulomb bez retardacji;
+  prowadzenie siłą $\mathbf F=\kappa\nabla\,\mathrm{Re}[\psi(\mathbf r)e^{-i\varphi_s}]$, zależną od amplitudy pola;
+  zegar `CLOCK 3`, $d\varphi/dt=\sum_i\mathbf p_i\cdot\mathbf v_i$, ze spinem faza minus $\sum_i m_{s,i}\Omega_{z,i}$ (rzuty spinów $m_{s,i}$)
+  (Thomas–BMT). Z tej linii są baseny i wychwyt (rys. 1, 2): `W=2.0`, `DX=0.4000` (wodór), `W=4.0`, `DX=0.8000` (Ps),
+  `H=0.005`, `C=137`.
+- *Linia B, postać P (tor 1116)*: `local1104.cpp` z `FORM 1` — potencjał $V=U_0\cos(\arg\psi-\varphi)$ i to samo dla $\chi$
+  z fazą radialną ($U_0=-\kappa$), siła niezależna od amplitudy — dalej `local1107.cpp` (`BETA`, w użyciu `BETA=0`),
+  `local1159.cpp` (`WAUTO 1`: $W=a_0/(2\mu)$, $DX=W/5$), `local1214.cpp` (`SSD`, pole dipola partnera w BMT),
+  `local1215.cpp` (`ANN`, faza wirtualnej anihilacji, tylko Ps), `local1325.cpp` (`DUMPF` / `LOADF`, skok z zachowaniem
+  pól i faz); odgałęzienie `local1244.cpp` (`RCAN`, kanoniczny pęd Darwina w zegarze $\chi$). Program bazowy `MODE 1`:
+  pola Liénarda–Wiecherta partnera w chwili opóźnionej (`XRET 1`), reakcja Landaua–Lifszyca (`LL 1`) i jej jawny zwrot
+  uśredniony po orbicie (`SRET 1`, `SAVG 1`); zegar $\chi$ to działanie radialne (`RCLK 1`) ze skokiem $-\pi/2$ w każdym
+  punkcie zwrotnym (`MAS 1`).
+
+Parametry biegów postaci P w audycie 1325: wodór `GAM=7.559e-9` ($=1/(2\tau_{2p})$), `KAPPA=-2e-07` ($U_0=2\cdot10^{-7}$ Ha);
+Ps `GAM=3.781558e-09`, `KAPPA=-4e-06` ($U_0=4\cdot10^{-6}$ Ha, poza oknem niezależności od $U_0$ sprawdzonym dla wodoru);
+`H=0.0025`; kanały przez `MS1`, `MS2` (wodór $F=0$: $-\tfrac12,+\tfrac12$; $F=1$: $+\tfrac12,+\tfrac12$; dla Ps p-Ps
+i o-Ps tak samo).
+
+**Odczyty.** Działanie cyklu $J$ to $\frac1{2\pi}\oint\mathbf p\cdot d\mathbf x$ z poprawką na ruch środka masy
+$J_{orb}=J_{tot}+L_{cm}\,p$ (od audytu 1112; $p$ — obrót perycentrum na cykl); w linii A działanie orbitalne
+$J_\varphi=J_{tot}-(m_{s,1}\Phi_1+m_{s,2}\Phi_2)/2\pi$ (fazy spinów $\Phi_i$). Poziom energii to średnia czasowa energii po cyklu
+`EJs` (z $\gamma-1$ liczonym bez kasowania cyfr, przełącznik `CMD 1`). Linie to różnice poziomów z okien czasu, z
+błędem odczytu 0,01–0,02 MHz dla $2P$ wodoru [1114]. Tempo dryfu na rys. 1 to dopasowanie liniowe $J_\varphi(t)$ od
+$t=5\cdot10^3$ j.a.
+
+**Przypisanie wyników do programów.** „Offline” oznacza analizę zapisanych wyników bez nowego biegu.
+
+| punkt | wynik | audyty | program |
+|---|---|---|---|
+| 3.1 | blokada $J=n$ we wszystkich kanałach | 949; 1055; 1056 | `local947.cpp`; offline (archiwa 871–891); `local878.cpp` |
+| 3.1 | baseny, $J_b$, wychwyt (rys. 1, 2) | 1273, 1275; 1274 | `local878.cpp`; offline (model pierścienia) |
+| 3.1 | $E=$ Bohr($J$); stan ciemny | 954; 876, 877 | `local952.cpp`; `local876.cpp`, `local877.cpp` |
+| 3.1 | $L$ i $J_r$ jako atraktory | 1017; 953; 1018 | `local1017.cpp`; `local952.cpp`; `lock744.cpp` |
+| 3.2 | Sommerfeld, precesja apsyd | 906–945 | `local904.cpp`, `local923.cpp` |
+| 3.2 | odrzut = Darwin dwóch ciał | 1169; 1263 | `local1159.cpp`; `local1244.cpp` |
+| 3.2 | precesja spinu BMT | 904; 959–961 | `local904.cpp`; `local952.cpp`, `local961.cpp` |
+| 3.3 | linia $2P$ wodoru | 1163; 1173 | `local1159.cpp`; offline |
+| 3.3 | struktura Diraca z kształtu orbity | 1064–1068; 1125 | `local888.cpp`, `local1065.cpp`; `local1107.cpp` |
+| 3.3 | kontakt i anihilacja Ps $=$ LO | 1222; 1229; 1231 | offline; `local1215.cpp`; offline |
+| 3.3 | linie Ps tor + QED | 1266, 1270; 1267 | offline; `local1159.cpp`, `local1214.cpp` |
+| 3.4 | częstość i bilans przejścia | 882–888; 971–980 | `local882.cpp`–`local888.cpp`; `local971.cpp`, `local979.cpp` |
+| 3.4 | czas życia $2p$ | 979; 984; 1156 | `local979.cpp`; `local984.cpp`; `local1153.cpp` |
+| 3.4 | skok $2P\to1S$ (rys. 3) | 1325 | `local1325.cpp` |
+
+Każdy bieg ma prerejestrację zapisaną w repozytorium przed uruchomieniem (`preregNNN.txt`), skrypt biegów i
+`PROVENANCE.txt`; archiwa wyjść leżą w `audits/data/section-NNN/runs/`.
 
 ---
 

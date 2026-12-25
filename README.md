@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Rozdział o metodach w szkicu o samoprowadzącym się atomie (audyt 1334)
+
+Szkic `Artykul-prototyp.md` ma teraz rozdział, który mówi, jak dokładnie liczyliśmy: w jakich jednostkach, jaką metodą krok po kroku przesuwamy cząstki w czasie, jak wygląda siatka, na której zapisuje się pole pamięci, i jak z ruchu odczytujemy działanie, energię i linie widmowe. Najważniejsza jest tabela: przy każdym wyniku stoi numer audytu i nazwa programu, który go dał. Okazało się, że programy tworzą dwie rodziny — prostszą, z której są baseny przyciągania, i pełną „postać P”, z której są linie i skok fotonowy. Program sprawdził, że każda para wynik–program i każda podana wartość przełącznika naprawdę występuje w zapisanych plikach. Przy okazji zauważyliśmy, że biegi pozytonium w skoku używały silniejszego prowadzenia niż zakres, w którym niezależność od jego siły sprawdzono dla wodoru; rozdział mówi to wprost.
+
 #### Rysunki do szkicu o samoprowadzącym się atomie (audyt 1333)
 
 Do szkicu `Artykul-prototyp.md` dołożyliśmy trzy rysunki, narysowane wprost z zapisanych wcześniej biegów, bez liczenia czegokolwiek od nowa. Pierwszy pokazuje, jak szybko i w którą stronę orbita „spływa” do najbliższego dozwolonego poziomu, zależnie od tego, gdzie zaczęła — i gdzie leży granica między poziomem pierwszym a drugim. Drugi pokazuje jeden taki spływ w czasie, dla wodoru i pozytonium. Trzeci pokazuje, że po skoku z wyższego stanu do podstawowego orbita trzyma się poziomu tak samo, jak w pustym polu; w pozytonium stary ślad pola tylko trochę rozkołysuje jej działanie. Program sprawdził, że każda liczba na rysunkach zgadza się z wcześniejszymi analizami. Przy okazji poprawiliśmy w szkicu, którym programem liczono baseny.

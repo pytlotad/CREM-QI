@@ -22,3 +22,24 @@ REGULY (doc1334.py -> out/doc1334.txt).
 PRZEWIDYWANIE.  R1 - R4 TAK; mozliwa 1 - 2 poprawki pary audyt-program przed sprawdzeniem (ujawnione).
 UJAWNIENIE.  Przeczytane przed preregiem: naglowki local878, local1107, local1112, local1153, local1159, local1214, local1215, local1244, local1325;
   jobs1273 / jobs1275 / jobs1325; listy programow w PROVENANCE / preregach cytowanych audytow.  Drzewo 70f82585.
+
+UZUPELNIENIE 1 (2026-12-25 23:12:17)
+CZASY.  doc1334.py i doc1332.py: sekundy.  Bez biegow.
+ODSTEPSTWA.  (a) Punkt nazwany "2.1. Metody numeryczne" (podpunkt "2. Model"), nie "2a".  (b) R3: odwolanie [1333] w punkcie 3.1 / 3.4 pominiete
+  w pokryciu -- odsyla do rysunkow, nie do wyniku.  (c) R4: doc1332.py uruchomiony z wyjsciem do out/doc1332_po1334.txt; nadpisany przy tym
+  ../section-1332/out/doc1332.txt przywrocony z gita (byl bajtowo ten sam).  (d) Przed sprawdzeniem jedna poprawka tresci: rzuty spinow
+  oznaczone m_{s,i} zamiast m_i (kolizja z masami m_1, m_2 z punktu 2).
+WYNIKI (out/doc1334.txt).
+  Tabela 14 wierszy, 3.1 - 3.4; 43 pary audyt-program / offline sprawdzone.  Linia A: local871 -> local878 (baseny, wychwyt, 1056).
+  Linia B: local1104 FORM 1 -> local1107 -> local1159 -> local1214 -> local1215 -> local1325, odgalezienie local1244.  Inne: local904, local923,
+  local947, local952, local961, local971, local979, local984, local1017, local1065, local1107, local1153, local882-888, local876, local877, lock744.
+  Offline: 1055, 1173, 1222, 1231, 1266, 1270, 1274.
+WERDYKTY.
+  R1 TAK (kazdy program istnieje i jest wymieniony w zrodlach co najmniej jednego audytu z grupy; offline bez runs/ i bez local*.cpp).
+  R2 TAK 48 / 48 (przelaczniki i wartosci doslownie w naglowkach local878 / local1325 / local1244, w jobs1273 / 1275 / 1325, w logu).
+  R3 TAK (34 odwolania punktow 3.1 - 3.4 w tabeli).
+  R4 TAK (doc1332: 52 / 52).
+PO FAKCIE (nie werdykt).  Biegi Ps w 1325 maja U0 = 4e-6 Ha, poza oknem [1e-8; 1e-6] Ha, w ktorym niezaleznosc od U0 sprawdzono dla wodoru
+  (1158, 1163) -- zaznaczone w metodach; szkic w punkcie 2 mowi o tym oknie ogolnie.  Baseny (linia A) maja W 2,0 / 4,0 j.a., nie W = a0/(2 mu)
+  postaci P -- to inna geometria jadra niz tor 1116.
+DECYZJA.  Rozdzial metod w szkicu; do czasopisma zostaje przeklad.  Kod bez zmian.

@@ -1,0 +1,25 @@
+PREREG 1335 2026-12-25 23:17:21 -- BASENY I WYCHWYT (LINIA A, 1273-1275) POWTORZONE W TORZE 1116: local1325 Z USTAWIENIAMI POSTACI P.
+Polecenie autora: "Czy mozemy przeliczyc wyniki do local1325 i poprawic artykul o prototypie"; wybor autora (pytanie): "Linia A w torze 1116".
+USTALENIA PRZED PREREGIEM (ujawnione).  Wiekszosc programow szkicu to przodkowie local1325 (naglowek: 871 ... 878 ... 1215) -- przeliczenie przy tych
+  samych przelacznikach jest tozsamoscia.  Baseny / J_b / wychwyt (1273-1275) liczyla linia A: MODE 0, sila zalezna od amplitudy, W 2,0 / 4,0 j.a.;
+  tor 1116 = MODE 1, FORM 1 (V = U0 cos(arg psi - phi)), WAUTO 1, U0 2e-7 Ha (H) / 4e-6 Ha (Ps, jak 1204-1325).
+TESTY PRZED PREREGIEM (scratch s1335, ujawnione):
+  K1: local1325 i local878 przy ustawieniach G150_H_F0 z 1273 (TEND 3000): wyjscie identyczne bajtowo (143 linie) -- local1325 zawiera linie A.
+  S1: local1325, ustawienia H z jobs1325 (HB), MS1 -0,5 MS2 0,5, N0 0,95 E0 0, TEND 2000: 45 s, 19 MB; J_tot 0,9499986 (t 16) -> 0,9501996 (t 1623),
+      tj. tempo ok. +1,25e-7 / j.a. ku 1 (szybciej niz linia A przy 0,95).  Innych biegow nie bylo.
+UKLAD (runs/jobs1335.py, runs/all.sh; local1325.cpp bez zmian; xargs -P 3, nice 5, ulimit -v 2500000).
+  Kanaly: H F = 0 (MS1 -0,5 MS2 +0,5), H F = 1 (+0,5 +0,5) -- ustawienia HB z jobs1325 (SPHI 1, AEPSI 2, KAPPA -2e-07, GAM 7.559e-9);
+          o-Ps (+0,5 +0,5), p-Ps (+0,5 -0,5) -- ustawienia PB z jobs1325 + SOQ 1 SSD 1 (jak 2P; KAPPA -4e-06, GAM 3.781558e-09).
+  Orbity kolowe E0 0 (jak 1273, dla porownywalnosci z linia A; Ps 1S toru 1116 = Langer L 1/2 -- tu NIE).
+  G: starty N0 0,80 0,90 1,40 1,50 1,55 1,60, TEND 5e4 (24 biegi).  L95: N0 0,95, TEND 3e5 (4 biegi).  Razem 28.
+ODCZYT (ana1335.py).  J = J_tot + Lcm (dtheta - 2 pi) / 2 pi na cykl (jak ana1325).  v = nachylenie dopasowania liniowego J(t) dla t >= 5e3
+  (dla L95 takze na oknie 5e3 - 5e4, porownywalnym z G).  J_b = zero v interpolowane liniowo miedzy sasiednimi startami ze zmiana znaku > 1.
+  Wychwyt L95: pierwsza chwila |J - 1| < 0,005 (jak 1275); brak -> czas ekstrapolowany 0,05 / v (raport).
+HIPOTEZY.
+  H1335s (GLOWNA): w torze 1116 poziomy sa atraktorami jak w linii A -- w kazdym z 4 kanalow v > 0 dla 0,80, 0,90, 0,95, v < 0 dla 1,40 i
+     v > 0 dla 1,60 (zmiana znaku miedzy 1,40 i 1,60).  NIE, jesli w ktorymkolwiek kanale ktorys znak inny.
+  H1335b (raport + przewidywanie): J_b w (1,40; 1,60); przewiduje |J_b - 1,542| < 0,05 (H) -- niepewne.
+  H1335c: wychwyt L95 w H do 3e5: przewiduje NIE (0,05 / 1,25e-7 = 4e5 > 3e5); w Ps raport.
+  H1335k: F = 1 rowne F = 0 i p-Ps rowne o-Ps w v do 1 % (w linii A do 4 cyfr) -- raport, nie przewiduje (tor 1116 ma spin w zegarze: SPHI 1 H).
+POPRAWKA SZKICU (po wynikach, w tym audycie): punkt 3.1, rys. 1 - 2 i tabela metod -- wyniki toru 1116 obok (albo zamiast) linii A,
+  z oboma kolumnami; rysunki z fig1335.py (ta sama klasa SVG co fig1333).

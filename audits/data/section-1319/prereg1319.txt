@@ -1,0 +1,26 @@
+PREREG 1319 2026-12-25 13:14:37 -- BLISKIE PRZELOTY e+ e- (USTAWIENIE 1313) Z CZESCIAMI OPOZNIONEGO SEKTORA SPINOWEGO
+PODMIENIONYMI NA NATYCHMIASTOWE (CREM_SPIN_PART_INSTANT, 832; SILNIK BEZ ZMIAN).
+POLECENIE.  "Zrobmy 1" (kandydat 1 po 1318).
+WIEDZA PRZED PREREGIEM.  1313 (te same biegi N): Scattering b 30 pm mediana |dE| 17,61 eV (12 zdarzen; 5 o-Ps, 2 Unresolved,
+  1 Collision), b 60 pm 0,0578 eV (20); wymiana do peryapsis 677,8 / 21,64 eV; defekt W_spin + dU w peryapsis 3,2 % / 0,61 %,
+  netto |W_spin| 16,1 / 0,069 eV (2,4 % / 0,32 % wymiany -- w odpowiedzi do 1317 / 1318 cytowalem 3,2 % jako netto; to byl
+  defekt w peryapsis; porownanie ze statycznymi ~6e-4 zostaje ~40x).  1312: wylaczenie pojedynczej czesci (Mq / qM / MM / T)
+  obniza mediane tylko do 0,68 / 0,62 / 0,30 / 0,41 bazowej (b 30).  1315: caly zestaw natychmiastowy (takze ladunki
+  natychmiastowe + Darwin) netto 0,284 eV przy b 30 (1,6 % bazowej).  1316-1318: statycznie wszystko <= 1e-3 wymiany.
+  Odczyt kodu: CREM_SPIN_PART_INSTANT podmienia w retardedExternalForces wybrane czesci na postacie natychmiastowe
+  allExternalForces (T = L_T), tempa BMT z prawdziwej historii; pola ladunkow zostaja opoznione.
+PLAN.  runs/all.sh: silnik HEAD w scratch (bez zmian kodu -- kontrola plikowa zbedna), eksp. 5 jak 1313 (0,25 eV opcji, b 30 /
+  60 pm, 20 zdarzen, seed 1310, CREM_NO_FORCED_CAPTURE=1): N, Mq, qM, MM, T, ALL.  Miara: mediana |dE| zdarzen Scattering
+  (energia Coulomba pary koniec - poczatek, jak 1311); wyniki kanalow (o-Ps / p-Ps) z CAPDUMP osobno.
+REGULY (ana1319.py).
+ R1  N odtwarza 1313 N (multizbior CAPDUMP bez Unresolved, b 30 i 60).  Przewidywanie: TAK (mozliwe roznice zegarowe Unresolved).
+ R2  Jedna czesc natychmiastowa wystarcza: min po Mq / qM / MM / T mediany |dE|(b 30) <= 0,2 bazowej.  Przewidywanie: NIE.
+ R3  (glowna) Wszystkie czesci natychmiastowe: mediana |dE|(b 30) <= 0,1 bazowej.  Przewidywanie: TAK.
+ R4  To samo przy b 60.  Przewidywanie: TAK.
+ Raport: iloraz kazdej czesci do bazowej przy b 30 i 60; liczby o-Ps / p-Ps / Collision / Scattering w kazdym wariancie.
+DECYZJA  R3 TAK, R2 NIE -> 3 % to wspolna wlasnosc postaci opoznionych w dynamice (zadna czesc z osobna), statycznie
+  niewidoczna; R3 NIE -> defekt nie siedzi w postaciach czesci spinowych (zostaja pola ladunkow opoznione z momentami albo
+  ksiegowanie).  Watek konczy sie na tym audycie niezaleznie od wyniku (bramka 1314); poprawka tylko na wyrazne polecenie.
+  Silnik bez zmian.
+LIMITS.  20 zdarzen; limit 20 s na zdarzenie (Unresolved zalezne od zegara); jedno ustawienie energii.
+UJAWNIENIE.  Skrypty napisane przed preregiem, nie uruchomione.

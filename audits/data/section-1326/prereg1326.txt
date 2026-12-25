@@ -1,0 +1,22 @@
+PREREG 1326 2026-12-25 17:23:23 -- PRZEGLAD IMPORTOW KWANTOWYCH: KTORY NAJLATWIEJ ZASTAPIC ROZWIAZANIEM KLASYCZNYM (BEZ BIEGOW, KOD BEZ ZMIAN).
+Polecenie autora: "Zrobmy przeglad importow kwantowych - ktory z nich najlatwiej zastapic klasycznym rozwiazaniem".
+POPRZEDNIE.  369 (lista importow, "co najlatwiej" -- stan sprzed 590), 1019 (importy prototypu), 1177 (7 importow w dzialaniu), 1324 (wdrozenie
+  prototypu: 0 / 24).  Od 369 zmienila sie lista (590 - 593 scalenia, #24 - #27 dopisane) i zamknieto wiele prob -- ranking nieaktualny.
+ZAKRES.  Importy silnika w dzialaniu (Model.md, tabela importow): #1 (foton = kwant hbar jednego modu, chwila bez pamieci), #5 (regula Q i Born:
+  orientacja spinow, kanal, stany wlasne pola), #10 (gestosc w r = 0: granica l -> 0 reguly B i liczba 1/(2 pi)), #11 z czesciami #12, #13, #16
+  (liczby QED anihilacji i HFS, parzystosc (-1)^n), #24 / #25 (bloki Lamba Ps / wodoru), #26 (teoria HFS S), #27 (Uehling i rozmiar protonu w mu- p);
+  oraz reguly zasad I - IV wpisane bez numeru: kwant dzialania J = n hbar z Maslowem (I), ksztalt modu i element E1 z fali EBK (II), regula k = L + m_s
+  (Keppeler, 1137 - 1138).  #14 (ZPF) -- opcja, oceniana jako mozliwe narzedzie, nie cel.
+KRYTERIUM LATWOSCI (z gory).  Dla kazdego importu: (L1) istnieje nazwany mechanizm klasyczny lub polklasyczny (z cytowanym zrodlem albo audytem
+  modelu), ktory daje wpisana liczbe lub postac; (L2) poprzednie proby w modelu NIE zamknely tej drogi negatywnie (dziennik, pamiec "nie szukac
+  ponownie"); (L3) sprawdzenie da sie zrobic offline bez nowej dynamiki silnika; (L4) zastapienie usuwa liczbe lub postac z importu albo zmienia
+  wynik (tozsamosc algebraiczna nie wystarcza -- lekcja 988); (L5) mechanizm nie wprowadza nowego wejscia kwantowego tej samej wagi (np. widmo
+  hbar omega / 2 zamiast liczby QED liczy sie jako zamiana importu, nie usuniecie).  Ranking: liczba spelnionych L1 - L5, remis -- mniej liczb
+  wpisanych po zastapieniu.  Rekomendacja: import z najwyzszym wynikiem; jesli zaden nie ma L1 i L2 naraz -- "brak drogi latwej", z nazwaniem
+  najmniej zamknietej.
+REGULY.  R1 kazdy import z zakresu ma ocene L1 - L5 z odwolaniem do audytu / zrodla; R2 ranking i rekomendacja wg kryterium; R3 kanaly
+  (wodor F = 0 / F = 1, p-Ps / o-Ps): przy kazdym imporcie zaznaczone, ktorych kanalow dotyczy.
+UJAWNIENIE.  Przed preregiem przeczytalem: tabele importow Model.md (wiersze #1, #10 w calosci), dziennik 373 (Welton: 1S 5,72 GHz, 2S 0,86 GHz,
+  znak i skala alpha^5 ln), 593, 1184, 1281, 1283, 1288, oraz pamieci: a_e, Ore-Powell, zanik polklasyczny, torus spinu dwoch cial, anihilacja
+  w locie -- "nie szukac ponownie".  Oczekiwanie: najwyzej wypadnie wiodacy logarytm Lamba (#24 / #25) przez Weltona, ale z L5 NIE (ZPF to tez
+  wejscie kwantowe) i L4 watpliwym (stala pod logarytmem -- logarytm Bethego -- zostaje importem).  Drzewo 6782f91c (biegi 1325 w toku).

@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Znaleźliśmy winowajcę: postać poprawki Thomasa w ruchu (audyt 1319)
+
+Skoro nieruchome sprawdzenia nic nie dały, wróciliśmy do prawdziwych przelotów z audytu 1313 i po kolei zamienialiśmy
+części sił spinowych z wersji z opóźnieniem na wersję bez opóźnienia. Dwie części (siła pola momentu na ładunek i pola ładunku
+na moment) nic nie zmieniają. Oddziaływanie dwóch magnesików zmniejsza błąd o jedną trzecią, a poprawka Thomasa — w wersji
+opóźnionej zapisana inaczej niż w natychmiastowej — o dwie trzecie. Wszystkie naraz zbijają błąd około dwudziestokrotnie przy
+najbliższym przelocie, do poziomu, jaki znamy z wersji bez opóźnienia. Wniosek: błąd bilansu energii bierze się głównie z tego,
+jak zapisana jest poprawka Thomasa, gdy spiny obracają się w trakcie przelotu. Dla zwykłych wyników to bez znaczenia, więc
+na tym wątek zamykamy; ewentualną poprawkę zrobimy tylko wtedy, gdy będzie potrzebna.
+
 #### Nie, to nie przez rzadko zapisaną przeszłość (audyt 1318)
 
 Sprawdziliśmy podejrzenie z poprzedniego audytu: że silnik zapisuje przeszłość ruchu zbyt rzadko. Podejrzeliśmy jego pamięć w

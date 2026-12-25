@@ -24,3 +24,26 @@ DECYZJA  R3 TAK, R2 NIE -> 3 % to wspolna wlasnosc postaci opoznionych w dynamic
   Silnik bez zmian.
 LIMITS.  20 zdarzen; limit 20 s na zdarzenie (Unresolved zalezne od zegara); jedno ustawienie energii.
 UJAWNIENIE.  Skrypty napisane przed preregiem, nie uruchomione.
+
+UZUPELNIENIE 1 (2026-12-25 13:29:33)
+CZASY.  Kompilacja 13:16:27, biegi 13:16-13:29 (12 x rc 0); ana1319.py 13:29.
+ODSTEPSTWA.  Brak.  distributions/ czyste.
+WYNIKI (mediana |dE| zdarzen Scattering, w nawiasie wzgledem wymiany 1313 i iloraz do N):
+  b 30 pm: N 17,61 eV (2,6e-2); Mq 17,09 (0,971); qM 17,35 (0,985); MM 11,07 (0,629); T 5,70 (0,324); ALL 0,990 eV (1,5e-3; 0,056).
+  b 60 pm: N 0,0578 eV (2,7e-3); Mq 0,0618 (1,069); qM 0,0588 (1,017); MM 0,0495 (0,856); T 0,0257 (0,445); ALL 0,00779 (3,6e-4;
+  0,135).
+  Kanaly b 30 (20 zdarzen): o-Ps N 5, Mq 5, qM 5, MM 7, T 5, ALL 7; p-Ps 0 we wszystkich; Unresolved N 2, MM 2, T 1, ALL 0;
+  Collision 1 wszedzie.  b 60: 20 Scattering we wszystkich.  Przy b 30 dE > 0 we wszystkich wariantach poza ALL (min -0,042 eV).
+WERDYKTY.  R1 TAK.  R2 NIE (najlepsza pojedyncza T 0,324 > 0,2; przewidziane).  R3 TAK (glowna: 0,056 <= 0,1).  R4 NIE
+  (0,135 > 0,1; przewidywano TAK).
+PO FAKCIE (nie werdykt).  (a) Najwiekszy pojedynczy udzial ma czlon Thomasa (T: opozniona postac Tulczyjewa wobec natychmiastowej
+  L_T) -- to roznica postaci znana z 835 / 838 (przesuniecie xi = S x v/(2 m c^2)); statycznie (1317) byla ~1e3 razy wieksza
+  od opoznienia punktowo, a praca netto zera przy spinach statycznych; w dynamice z precesja daje ~2/3 defektu.  Drugi MM
+  (dipol-dipol opozniony, 0,63 / 0,86); Mq i qM bez znaczenia.  Czesci nie sa addytywne (iloczyn T x MM 0,20 wobec ALL 0,056).
+  (b) Po podmianie wszystkich czesci zostaje 0,99 eV / 0,0078 eV (1,5e-3 / 3,6e-4 wymiany) -- poziom 1315 (0,284 eV) i sond
+  statycznych (~6e-4 przy s 1, ~3e-5 przy s 4); pola ladunkow nadal opoznione.  (c) Odpowiedz na pytanie 1313: defekt to
+  dynamiczna wlasnosc postaci opoznionych, glownie postaci Thomasa Tulczyjewa przy obracajacych sie spinach, nie opoznienie
+  samo w sobie ani dyskretyzacja.
+DECYZJA.  Watek 1310-1319 zamkniety (bramka 1314: wplyw na eksp. 5 pomijalny).  Zrodlo zlokalizowane: postac Thomasa
+  (Tulczyjew) w sumie opoznionej w dynamice, w drugiej kolejnosci MM.  Poprawka (np. T natychmiastowe w eksp. 5 za
+  przelacznikiem jako domyslne) tylko na wyrazne polecenie autora, z kontrola 814 / 832 / 844 / 847.  Silnik bez zmian.

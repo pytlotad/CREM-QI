@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Siły bez opóźnienia: sto razy lepiej, ale wciąż nie idealnie (audyt 1315)
+
+Powtórzyliśmy księgę pracy dla prostszej wersji sił, liczonych bez opóźnienia sygnału między cząstkami. Tu błąd bilansu energii jest
+około sto razy mniejszy: przy wymianie kilkuset elektronowoltów zostaje około 0,3 eV. To znaczy, że większość kłopotu z poprzednich
+audytów bierze się z opóźnienia. Resztę rozłożyliśmy na części i znaleźliśmy trzy źródła, które się częściowo znoszą: obracające się
+spiny zmieniają swoją energię magnetyczną bez rozliczenia, siła spin-orbita wykonuje pracę, choć według dawnego uzasadnienia nie
+powinna, i to samo robi poprawka Darwina. Wniosek: siły spinów i ruchu nie pochodzą z jednego wspólnego opisu energii; tak trzeba
+by je kiedyś przebudować, choć dla zwykłych wyników nie jest to pilne.
+
 #### Czy ten błąd psuje nasze wyniki? Prawie wcale (audyt 1314)
 
 Skoro wiemy, że siły spinowe przy bardzo bliskich przelotach nie zachowują energii, sprawdziliśmy, ile to zmienia w zwykłym,

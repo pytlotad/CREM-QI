@@ -27,3 +27,26 @@ DECYZJA  R5 NIE -> twierdzenie "spin-orbita nie wykonuje pracy" falszywe dla bli
 LIMITS.  Zestaw natychmiastowy to sonda (eksp. 5 domyslnie liczy pola opoznione); moc w stanach zaakceptowanych (trapez); reakcja
   wylaczona tylko w IR; 2 x 20 zdarzen.
 UJAWNIENIE.  Kod: skladnia sprawdzona (ROOT), nie budowany; skrypty nie uruchomione; bez biegow probnych.
+
+UZUPELNIENIE 1 (2026-12-25 11:59:39)
+CZASY.  Commit 64ecf852.  runs/all.sh raz w tle: budowa 11:52, F 11:56, I_b30 11:57, IR_b30 11:58, I_b60 11:58, IR_b60 11:59; rc 0;
+  F BAJTOWO TAK.
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1315.txt, out/post1315.txt; IR = bez reakcji; Scattering).
+  dE pary = dE conservedParticleEnergy co do 1e-4 eV (U_cd i U_D znikaja na koncu).  Reakcja bez znaczenia (I ~ IR).
+  b 30 pm (13 Scattering, o-Ps 5, p-Ps 1): mediana |dE| 0,284 eV; do peryapsis sila dipol-dipol wymienia 400-1600 eV (mediana 520)
+  z U_dd i zwraca; netto W_dd mediana +0,70 eV, W_D -0,17 eV, W_cd -0,22 eV, przy czym pojedyncze zdarzenia maja W_cd do +-2,6 eV i
+  W_D do +-1,3 eV.  Tozsamosc gradientu dipol-dipol 3,8e-4.  Domkniecie 0,112.
+  b 60 pm (20 Scattering): mediana |dE| 0,0115 eV; |W_cd| / |dE| 3,2, |W_D + dU_D| / |dE| 1,1, domkniecie 0,181.
+  Wiazania o-Ps (b 30): dE -0,78 ... -1,83 eV; W_dd -6,5 ... +1,6, W_D -1,3 ... +1,5, W_cd -1,6 ... +3,2 eV.
+WERDYKTY.  R1 TAK, R2 TAK, R3 NIE (0,112), R4 TAK (3,8e-4), R5 NIE (|W_cd| / |dE| 1,51), R6 NIE (0,78).
+PO FAKCIE (nie werdykt; out/post1315.txt).  (a) Netto praca dipol-dipol = zmiana U_dd od obrotu momentow (W_dd / dU_dd_obr mediana
+  ~1; sila sama jest gradientem): energie dipol-dipol zmienia precesja, a nikt jej nie oddaje.  (b) W_cd i W_D maja ten sam znak i
+  stosunek ~2-3 zdarzenie w zdarzenie: obie zaleza od tych samych predkosci / przyspieszen, czyli od sily z dipoli -- spin-orbita
+  wykonuje prace, wbrew komentarzowi z 145 (jednorodnosc w predkosciach orbitalnych nie obejmuje obrotu spinow ani pedu ukrytego).
+  (c) Zestaw natychmiastowy jest ~100x blizszy zachowania niz opozniony: netto 0,28 eV wobec wymiany ~500 eV (5e-4), w 1313 3 %.
+  Wiekszosc defektu z 1310-1313 to wiec opoznienie; reszta to trzy niezerowe, czesciowo znoszace sie prace (precesja U_dd,
+  spin-orbita, Darwin) -- brak jednego hamiltonianu dla spinow i orbity.
+DECYZJA.  Wg prereg R5 NIE -> twierdzenie "sila ladunek-dipol nie wykonuje pracy" falszywe w bliskich przelotach; kolejny krok:
+  sektor spinowy z jednego hamiltonianu (energia spin-orbita jako funkcja spinow i precesja z tego samego hamiltonianu).  Ksiega
+  zostaje za przelacznikiem; domyslnie bez zmian.

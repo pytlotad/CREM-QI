@@ -30,3 +30,35 @@ LIMITS.  Statycznie (punkty toru Coulomba, bez dynamiki); dwa ciala e+e-; odnies
   wolny, kasuje sie w roznicy); historia jednego stanu (ruch jednostajny) dla pol precesji; L mechaniczne w H_SO.
 UJAWNIENIE.  p1316.cpp napisany i sprawdzony skladniowo przed preregiem, nie uruchomiony; ana1316.py i runs/all.sh nie
   uruchomione.
+
+UZUPELNIENIE 1 (2026-12-25 12:13:20)
+CZASY.  Kompilacja 12:12:13, biegi do 12:12:25 (132 + 44 stany, N 801 / 1601); ana1316.py 12:13.
+ODSTEPSTWA.  Brak.  Konfiguracje 20 / 21 (spiny wzdluz normalnej): S'_odn = S'_silnik = 0, blad precesji 0/0 = nan (nie wchodzi do
+  regul -- mediany po losowych parach).
+WYNIKI (mediany po 20 losowych parach; normy rms po punktach r <= 30 r_p; def wzgledem rms(grad U_dd . v)):
+   s   r_p pm   precesja   sila       def        def_sila   def_wyrown  sredni def  tozsamosc
+   1   0,3125   5,16e-1    6,27e-1    5,16e-1    5,15e-1    6,9e-3      2,0e-2      1,4e-16
+   2   0,6249   1,84e-1    2,48e-1    1,83e-1    1,83e-1    9,7e-4      6,4e-3      1,4e-16
+   4   1,2499   5,05e-2    7,28e-2    5,05e-2    5,06e-2    9,9e-5      1,7e-3      1,4e-16
+   8   2,4998   1,25e-2    1,99e-2    1,28e-2    1,28e-2    1,1e-5      4,2e-4      1,4e-16
+  16   4,9996   2,92e-3    5,14e-3    3,10e-3    3,11e-3    1,3e-6      9,9e-5      1,4e-16
+  32   9,9992   6,22e-4    1,28e-3    7,16e-4    7,17e-4    1,5e-7      2,2e-5      1,5e-16
+  Iloraz def przy podwojeniu s: 2,83 / 3,61 / 3,95 / 4,12 / 4,33 -> def ~ s^-2.  Rownolegle (o-Ps) i antyrownolegle (p-Ps):
+  precesja zerowa w obu opisach, def = def_sila = 1,025 / 0,421 / 0,121 / 0,0310 / 0,00759 / 0,00178 (identyczne w obu kanalach),
+  blad sily 1,10 -> 2,77e-3 (rownolegle) i 1,10 -> 2,25e-3 (antyrownolegle), sredni def < 1e-16.
+  Kwadratura: max |def(1601)/def(801) - 1| = 1,7e-10.  Rozklad P_def = P_sila + P_wyrownanie: reszta <= 1e-16.
+WERDYKTY.  R1 TAK (1,5e-16).  R2 TAK (6,2e-4 / 5,2e-1 = 1,2e-3, przewidziane).  R3 TAK (1,3e-3 / 6,3e-1 = 2,0e-3; przewidywano NIE).
+  R4 NIE (glowna; def(32)/def(1) = 1,4e-3, przewidywano TAK).  R5 TAK.
+PO FAKCIE (nie werdykt).  (a) Przy s = 1: r_p = 0,81 kreski Comptona (0,386 pm), v_p/c ~ 0,19 -- oba parametry rozwiniecia rzedu 1;
+  skalowanie e = const zmienia oba (lambda_C/r ~ 1/s, v^2/c^2 ~ 1/s), wiec s^-2 nie rozroznia (lambda_C/r)^2 od (v/c)^4; obie
+  mozliwosci to rzad wyzszy niz c^-2 wzgledem U_dd.  (b) W odniesieniu energia K + V_C + U_dd (bez H_SO, bo v.A liniowe w v) jest
+  zachowana dzieki czlonowi -dA/dt|spiny w sile: sila ladunek-dipol wykonuje prace rowna -dH_SO/dS.S'.  To, ze w 1315 sila
+  ladunek-dipol wykonuje prace, nie jest wiec samo w sobie niezgodnoscia z hamiltonianem -- myli sie tylko uzasadnienie z 145.
+  (c) Stosunek netto 1315 (4,3e-4 / 5,0e-4 przy b 30 / 60 pm) to wielkosc dynamiczna (netto po przelocie z precesja), nie rms
+  punktowe; jego staly wzrost/spadek z b nie przenosi sie na te sonde.  (d) L/hbar = 0,08 (s 1) ... 0,44 (s 32): spin-orbita jest
+  slabsza od dipol-dipol w calym zakresie; zgodnosc czesci SO sprawdzona slabiej (P_wyrownanie, sila losowych par).
+DECYZJA.  Natychmiastowy sektor spinowy silnika jest w rzedzie c^-2 punktowo rownowazny hamiltonianowi Barkera-O'Connella:
+  sila, precesja i bilans mocy zgodne, defekt maleje jak s^-2.  Niezachowanie 1315 pochodzi z rzedu wyzszego, istotnego tylko
+  przy r ~ lambda_C (periapsis ponizej 1 pm).  Prototyp hamiltonianu c^-2 za przelacznikiem jest zbedny -- silnik juz nim jest;
+  kontrola struktury subtelnej (844) zostaje wazna.  Watek bilansu energii przelotow e+ e- (1310-1316) zamkniety: bramka
+  spelniona, wplyw na eksp. 5 pomijalny (1314).  Silnik bez zmian.

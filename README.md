@@ -12729,6 +12729,18 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Siły spinów są już zgodne z jednym opisem energii (audyt 1316)
+
+Po poprzednim audycie podejrzewaliśmy, że siły między spinami i ruchem orbitalnym nie pochodzą z jednej wspólnej funkcji energii.
+Sprawdziliśmy to wprost. Wzięliśmy punkty toru bliskiego przelotu elektronu obok pozytonu i porównaliśmy, co silnik liczy w każdym
+z nich (siłę od spinów, obrót spinów i tempo zmiany energii), ze wzorcowym opisem z podręcznika, w którym siły i obrót spinów wynikają
+z tej samej energii. Potem powiększaliśmy tor, żeby cząstki były wolniejsze i dalej od siebie. Różnica maleje jak kwadrat skali:
+przy największym zbliżeniu (0,3 pm, mniej niż długość fali Comptona elektronu) wynosi połowę, przy dziesięciokrotnie dalszym — siedem
+dziesięciotysięcznych. Wniosek: w rzędzie, w którym model ma działać, silnik już jest takim wspólnym opisem, łącznie z obrotem
+spinów. Niedokładność z poprzedniego audytu to efekt wyższego rzędu, ważny tylko przy zbliżeniach rzędu długości fali Comptona.
+Spiny ustawione równolegle (jak w ortopozytonium) i przeciwnie (jak w parapozytonium) zachowują się tak samo. Przebudowa nie
+jest potrzebna; ten wątek zamykamy.
+
 #### Siły bez opóźnienia: sto razy lepiej, ale wciąż nie idealnie (audyt 1315)
 
 Powtórzyliśmy księgę pracy dla prostszej wersji sił, liczonych bez opóźnienia sygnału między cząstkami. Tu błąd bilansu energii jest

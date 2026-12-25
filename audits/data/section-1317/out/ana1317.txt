@@ -1,0 +1,30 @@
+random spin pairs (20), medians of |.|:
+   s    rp pm          RB          RA       Wdiff        Wret        Winb        even         odd
+   1   0.3125  1.0649e-02  1.2360e-01  6.0739e-04  5.9520e-04  7.2228e-04  9.0792e-03  7.9113e-03
+   2   0.6249  4.1880e-03  1.0134e-01  1.4435e-04  7.5163e-04  1.1444e-03  6.3680e-03  5.5540e-03
+   4   1.2499  1.9901e-03  1.2051e-01  2.9865e-05  7.5813e-04  8.1047e-04  3.4396e-03  3.0009e-03
+   8   2.4998  9.9806e-04  1.6063e-01  5.2447e-06  4.4459e-04  4.5479e-04  1.7516e-03  1.4718e-03
+  16   4.9996  4.8294e-04  2.0911e-01  4.1025e-06  2.3791e-04  2.4616e-04  8.7975e-04  7.5426e-04
+  32   9.9992  2.2851e-04  2.6507e-01  2.1600e-06  1.3839e-04  1.3773e-04  4.4058e-04  4.0024e-04
+parallel (o-Ps-like):
+  s    1 RB 5.4558e-03 RA 6.4491e-01 Wdiff +9.1203e-04 Wret +9.1203e-04 Winb -5.224e-17 even 9.1544e-04 odd 4.7937e-03
+  s    2 RB 5.8612e-03 RA 1.1897e+00 Wdiff +1.9442e-04 Wret +1.9442e-04 Winb +6.944e-18 even 1.9337e-04 odd 3.1390e-03
+  s    4 RB 2.9091e-03 RA 1.1236e+00 Wdiff +2.6273e-05 Wret +2.6273e-05 Winb +4.312e-17 even 2.8548e-05 odd 2.1742e-03
+  s    8 RB 4.4224e-03 RA 4.1363e+00 Wdiff +1.1842e-05 Wret +1.1842e-05 Winb -1.732e-17 even 1.7721e-05 odd 7.1912e-04
+  s   16 RB 1.3337e-03 RA 2.7412e+00 Wdiff +1.4058e-05 Wret +1.4058e-05 Winb -3.318e-17 even 3.1708e-05 odd 6.3008e-05
+  s   32 RB 3.1342e-04 RA 1.2216e+00 Wdiff -8.4950e-06 Wret -8.4950e-06 Winb -6.512e-17 even 6.3374e-05 odd 3.0845e-04
+antiparallel (p-Ps-like):
+  s    1 RB 6.5004e-03 RA 6.5004e-03 Wdiff -4.9397e-04 Wret -4.9397e-04 Winb +1.603e-17 even 3.4095e-04 odd 2.4396e-03
+  s    2 RB 3.1489e-03 RA 3.1489e-03 Wdiff -1.1134e-04 Wret -1.1134e-04 Winb -1.201e-16 even 8.1646e-05 odd 6.5679e-03
+  s    4 RB 1.4224e-03 RA 1.4224e-03 Wdiff -1.2706e-05 Wret -1.2706e-05 Winb -1.574e-16 even 9.5375e-06 odd 4.8819e-03
+  s    8 RB 6.9652e-04 RA 6.9652e-04 Wdiff -1.2351e-06 Wret -1.2351e-06 Winb -2.183e-16 even 1.2385e-06 odd 2.6807e-03
+  s   16 RB 3.4645e-04 RA 3.4645e-04 Wdiff -1.1006e-07 Wret -1.1006e-07 Winb -8.091e-17 even 9.5613e-07 odd 1.3709e-03
+  s   32 RB 1.7292e-04 RA 1.7292e-04 Wdiff +3.4972e-07 Wret +3.4972e-07 Winb -2.206e-16 even 9.7131e-07 odd 6.8907e-04
+exponent p = log2 W(16)/W(32): random 0.925 parallel 0.727 antiparallel -1.668; pointwise RB 1.080
+history: max |X(NH 1024)/X(NH 512) - 1| (RB, Wdiff) = 3.152e+01
+R1 TAK
+R2 TAK
+R3 TAK
+R4 TAK
+R5 NIE
+R6 NIE

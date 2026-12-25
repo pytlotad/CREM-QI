@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Opóźnienie sygnału to też nie cała historia (audyt 1317)
+
+Skoro siły liczone bez opóźnienia są w porządku, sprawdziliśmy wersję z opóźnieniem, której silnik używa naprawdę. Daliśmy mu
+dokładnie znaną przeszłość ruchu cząstek i porównaliśmy jego siły spinowe z wersją bez opóźnienia. Opóźnienie wykonuje
+pracę netto, ale małą: około jednej tysięcznej energii wymienianej przez spiny przy najbliższym przelocie, z przeciwnym znakiem
+dla spinów równoległych (jak w ortopozytonium) i przeciwnych (jak w parapozytonium), i szybko maleje z odległością. To około
+trzydzieści razy za mało, żeby wyjaśnić trzyprocentowy błąd z audytu 1313. Przy okazji okazało się, że wynik zależy od tego,
+jak gęsto zapisana jest przeszłość — więc podejrzanym jest teraz sposób, w jaki silnik w trakcie biegu przechowuje i odczytuje
+historię ruchu. Dla zwykłych wyników sprawa nie jest pilna.
+
 #### Siły spinów są już zgodne z jednym opisem energii (audyt 1316)
 
 Po poprzednim audycie podejrzewaliśmy, że siły między spinami i ruchem orbitalnym nie pochodzą z jednej wspólnej funkcji energii.

@@ -38,3 +38,36 @@ LIMITS.  Statycznie; orbita newtonowska (bez Darwina i sil spinowych w historii 
   mierzy); dwa ciala e+e-.
 UJAWNIENIE.  p1317.cpp napisany i sprawdzony skladniowo przed preregiem, nie uruchomiony; ana1317.py i runs/all.sh nie
   uruchomione.
+
+UZUPELNIENIE 1 (2026-12-25 12:30:13)
+CZASY.  Kompilacja 12:25:20, biegi NH 512 do 12:27:20, NH 1024 do 12:28:35; ana1317.py 12:29; kontrola po fakcie NH 256 / 2048
+  (s 1, 4, 32; konfiguracje 0, 1, 2, 20, 21; out/post1317_NH.txt) 12:29-12:30.
+ODSTEPSTWA.  Brak w biegach preregu.  Kontrola NH 256 / 2048 dodana po fakcie (nie werdykt).
+WYNIKI (NH 512; mediany |.| po 20 losowych parach; W wzgledem wymiany X0):
+   s   r_p pm   RB         RA         W_diff     W_RET      W_INB
+   1   0,3125   1,06e-2    1,24e-1    6,07e-4    5,95e-4    7,22e-4
+   2   0,6249   4,19e-3    1,01e-1    1,44e-4    7,52e-4    1,14e-3
+   4   1,2499   1,99e-3    1,21e-1    2,99e-5    7,58e-4    8,10e-4
+   8   2,4998   9,98e-4    1,61e-1    5,24e-6    4,45e-4    4,55e-4
+  16   4,9996   4,83e-4    2,09e-1    4,10e-6    2,38e-4    2,46e-4
+  32   9,9992   2,29e-4    2,65e-1    2,16e-6    1,38e-4    1,38e-4
+  Rownolegle (o-Ps): W_diff +9,12e-4 / +1,94e-4 / +2,63e-5 / +1,18e-5 / +1,41e-5 / -8,5e-6 (s 1..32), W_INB < 1e-16, RB 5,5e-3 ->
+  3,1e-4.  Antyrownolegle (p-Ps): W_diff -4,94e-4 / -1,11e-4 / -1,27e-5 / -1,24e-6 / -1,1e-7 / +3,5e-7, W_INB < 3e-16, RB 6,5e-3 ->
+  1,7e-4 (RA = RB: bez momentu wypadkowego postac Thomasa nie gra).  Wykladniki s 16 -> 32: W losowe 0,93, rownolegle 0,73,
+  antyrownolegle -1,67; RB 1,08.  Historia NH 1024 / 512: s 1 mediana zmiany RB 1,7e-4, W 3,2e-3; s 32 RB 0,32, W 10,3
+  (max 31,5).
+WERDYKTY.  R1 TAK (|W_INB| <= 2,2e-16).  R2 TAK (2,29e-4 / 1,06e-2 = 0,022).  R3 TAK (0,265 / 2,29e-4 ~ 1e3).  R4 TAK (glowna:
+  o-Ps +9,1e-4, p-Ps -4,9e-4 >= 1e-4).  R5 NIE (przewidziane, ale niemiarodajne -- patrz PO FAKCIE).  R6 NIE (s 32).
+PO FAKCIE (nie werdykt).  (a) NH 2048 rozbija wynik takze przy s 1 (RB 0,013 -> 0,075 dla losowych par), a NH 256 i 512 zgadzaja
+  sie (s 1: RB do 1e-4, W do 1 %; s 4: RB do 2e-4, W do 12 %; s 32: RB do 2 %, W 10x rozne) -- to szum roznic skonczonych na
+  gestej historii (krok pochodnej z odstepu probek), nie brak zbieznosci; plateau 256-512.  Przy s 32 W ~ 1e-6 lezy w szumie,
+  wiec wykladnik R5 z s 16 / 32 nie znaczy nic.  (b) Z punktow zbieznych s 1 -> 4 (r_p x4): W spada 40x (losowa para 0),
+  35x (rownolegle), 39x (antyrownolegle) -- ~s^-2,6, znacznie szybciej niz v/c (s^-0,5); RB ~ s^-1,2.  (c) Przy s 1 praca
+  netto opoznienia ~1e-3 wymiany, a defekt 1313 przy tym samym b 30 pm to 3,2 % -- ~30x wiecej; iloraz 1313 b 30 / 60 (5,2)
+  tez nie pasuje do ~40 tutaj.  Analityczne opoznienie przy spinach statycznych nie tlumaczy defektu 1313.  (d) Czulosc na
+  odstep probek (a) wskazuje kandydata: dyskretna historia silnika (probki co krok adaptacyjny, interpolacja liniowa,
+  pochodne momentow z roznic) albo precesja momentow w historii.
+DECYZJA.  Opozniony sektor spinowy z dokladna historia wykonuje prace netto ~1e-3 wymiany przy r_p ~ lambda_C, malejaca ~s^-2,6
+  (wyzszy rzad, nie v/c); o-Ps i p-Ps przeciwnych znakow.  To nie jest zrodlo defektu 3 % z 1313.  Nastepny krok (jesli
+  watek ma byc kontynuowany): ta sama sonda z historia o odstepach i interpolacji jak w biegu silnika oraz z precesja momentow;
+  dla eksp. 5 niepilne (1314).  Silnik bez zmian.

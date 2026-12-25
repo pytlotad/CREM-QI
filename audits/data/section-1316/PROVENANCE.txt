@@ -1,0 +1,7 @@
+Section 1316 -- is the engine's instantaneous spin sector Hamiltonian at order c^-2? (static probe, engine untouched)
+prereg1316.txt   pre-registration (ASCII), supplements appended after the runs.
+p1316.cpp        static probe on the engine headers (states on the scaled Coulomb hyperbola of an e+e- pass; Barker-O'Connell c^-2
+                 reference as written out in prereg844.txt plus spin equations from the same Hamiltonian).
+runs/all.sh      compiles p1316 in scratch, runs s = 1..32 x 22 spin configurations (N = 801; N = 1601 at s = 1, 32).
+ana1316.py       rules R1-R5.
+out/             ham1316.txt, ham1316_N2.txt, runs1316.log, ana1316.txt.

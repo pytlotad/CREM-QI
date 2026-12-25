@@ -1,0 +1,32 @@
+PREREG 1316 2026-12-25 12:10:11 -- CZY NATYCHMIASTOWY SEKTOR SPINOWY SILNIKA JEST HAMILTONOWSKI W RZEDZIE c^-2 (SONDA STATYCZNA p1316 NA
+NAGLOWKACH SILNIKA; SILNIK BEZ ZMIAN).
+POLECENIE.  "Zrobmy 2" (kandydat 2 po 1315: prototyp hamiltonianu sektora spinowego, najpierw bilans w zestawie natychmiastowym).
+WIEDZA PRZED PREREGIEM.  1315: zestaw natychmiastowy -- netto |dE| 4,3e-4 / 5,0e-4 wymiany dipol-dipol przy b 30 / 60 pm (stosunek
+  niezalezny od v^2/c^2, ktore spada 4x -- przemawia za defektem rzedu c^-2, nie wyzszym); praca dipol-dipol = dU_dd od obrotu
+  momentow, sila ladunek-dipol i Darwin wykonuja prace.  844: rzad c^-2 obrotu ORBITY (srednia po orbicie, spiny stale) silnika
+  = Barker-O'Connell; precesji spinow ani mocy chwilowej 844 nie sprawdzal.  Odczyt kodu: precesja momentow w kroku
+  (applyDipolePrecession) = Thomas-BMT z polami lokalnymi partnera (localRelativisticFields), sila = allExternalForces.
+ODNIESIENIE (c^-2, jak prereg844, plus rownania spinu z tego samego hamiltonianu): H_spin = H_SO + U_dd, H_SO = -(k q1 q2/(c^2
+  r^3)) L.W, W = sum sigma_p S_p, sigma_p = (g_p - 1)/(2 m_p^2) + g_p/(2 m1 m2); dS_p/dt = (dH/dS_p) x S_p; orbita z lagranzjanu
+  v.A - U_dd, A = (C x d)/r^3: mu a = v x rot A - dA/dt|spiny - grad U_dd.  Dla takiego sektora E = K + V_C + U_dd (+ Darwin)
+  jest zachowana punktowo.
+SONDA (p1316.cpp).  Stany na hiperboli Coulomba przelotu e+e- (K0 0,5 eV, b0 30 pm), skalowanej b -> s b0, K -> K0/s (e stale,
+  v^2/c^2 ~ 1/s), s = 1, 2, 4, 8, 16, 32, punkty r <= 30 r_p (N = 801), 22 konfiguracje spinow: 20 losowych par, rownolegle
+  (jak o-Ps) i antyrownolegle (jak p-Ps) wzdluz normalnej orbity.  Miary (rms po punktach): blad precesji |S'_silnik - S'_odn| /
+  |S'_odn|; blad sily |a_silnik - a_odn[S'_silnik]| / |a_odn|; defekt mocy silnika P_def = P_F + grad U.v + dU/dS.S'_silnik,
+  rozbity na P_sila + P_wyrownanie (precesja nie wokol dH/dS), znormalizowany przez rms(grad U_dd . v); tozsamosc odniesienia.
+REGULY (ana1316.py; mediany po 20 losowych parach).
+ R1  Odniesienie zachowawcze punktowo: tozsamosc <= 1e-8 wszedzie.  Przewidywanie: TAK.
+ R2  Precesja silnika = odniesienie w rzedzie c^-2: blad(s 32) <= 0,1 blad(s 1).  Przewidywanie: TAK.
+ R3  Sila silnika = odniesienie w rzedzie c^-2: blad(32) <= 0,1 blad(1).  Przewidywanie: NIE.
+ R4  (glowna) Defekt mocy silnika jest rzedu c^-2 (nie maleje z s): def(32) >= 0,5 def(1) i def(1) >= 1e-4.  Przewidywanie: TAK.
+ R5  Rozklad P_def = P_sila + P_wyrownanie do 1e-8.  Przewidywanie: TAK.
+ Raport: konfiguracje rownolegla (o-Ps) i antyrownolegla (p-Ps) osobno; udzialy P_sila / P_wyrownanie; sredni (nie rms) defekt;
+  kontrola N x 2.
+DECYZJA  R4 TAK -> sektor natychmiastowy niehamiltonowski w c^-2; czesc dominujaca (sila / precesja) = cel poprawki w kolejnym
+  audycie (za przelacznikiem, z kontrola 814/832/844).  R4 NIE -> niezachowanie 1315 to wyzszy rzad; hamiltonowski c^-2 juz jest.
+  Silnik bez zmian.
+LIMITS.  Statycznie (punkty toru Coulomba, bez dynamiki); dwa ciala e+e-; odniesienie bez kontaktu i bez Darwina (spinowo
+  wolny, kasuje sie w roznicy); historia jednego stanu (ruch jednostajny) dla pol precesji; L mechaniczne w H_SO.
+UJAWNIENIE.  p1316.cpp napisany i sprawdzony skladniowo przed preregiem, nie uruchomiony; ana1316.py i runs/all.sh nie
+  uruchomione.

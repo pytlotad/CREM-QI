@@ -1,0 +1,7 @@
+Section 1318 -- retarded spin sector with a coarse history: does the engine's node density explain the 3 % of audit 1313?
+prereg1318.txt   pre-registration (ASCII), supplements appended after the runs.
+d1318.cpp        reader of the engine step dump (CREM_DUMP_BELOW_R / CREM_DUMP_FAIL): node density of the real history.
+runs/all.sh      builds the engine of HEAD (unchanged) and p1317 (section-1317) in scratch; dumps of one 1313-setting event
+                 (b 30 / 60 pm) at several separations; p1317 with NH = 4..256 at s = 1, 2, 4.
+ana1318.py       rules R1-R5.
+out/             coarse1318.txt, dump1318.txt, runs1318.log, ana1318.txt.

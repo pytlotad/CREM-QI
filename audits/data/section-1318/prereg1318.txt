@@ -1,0 +1,28 @@
+PREREG 1318 2026-12-25 12:36:50 -- OPOZNIONY SEKTOR SPINOWY PRZY RZADKIEJ HISTORII: CZY GESTOSC WEZLOW SILNIKA TLUMACZY 3 % Z 1313
+(SONDA p1317 Z NH = 4..256 + ZRZUTY PRAWDZIWEJ HISTORII; SILNIK BEZ ZMIAN).
+POLECENIE.  "Zgodnie z rekomendacja" (kandydat 1 po 1317: historia jak w biegu).
+WIEDZA PRZED PREREGIEM.  1317: z dokladna (gesta) historia praca netto opoznienia ~1e-3 wymiany przy s 1, ~30x mniej niz defekt
+  1313 (3,2 % przy b 30 pm, r_min 0,30 pm; 0,61 % przy b 60 pm, r_min 1,25 pm); wynik zalezy od odstepu probek (NH 2048 psuje).
+  Odczyt kodu (appendStateHistory, electrodynamics.hpp): silnik dopisuje wezel co zaakceptowany krok, ale nie gesciej niz
+  4 r/c / 128 (okno retencji 4 r/c, docelowo 128 wezlow); krok pochodnych historii = 2 x sredni odstep (historyDerivativeStep);
+  interpolacja zrodel liniowa.  Przy krokach dluzszych od 4 r/c / 128 wezlow w oknie jest mniej -- ile, nie wiem.
+PLAN.  (A) p1317 bez zmian (section-1317) z NH = 4, 8, 16, 32, 64, 128, 256 (jednorodne wezly na 4 r/c), s = 1, 2, 4,
+  22 konfiguracje, N = 401.  (B) Jedno zdarzenie ustawienia 1313 (e+e-, --interaction-energy-ev 0.25, b staly 30 / 60 pm, seed
+  1310, CREM_NO_FORCED_CAPTURE=1), jeden proces na prog CREM_DUMP_BELOW_R (b 30: 10, 3, 1, 0,5, 0,35 pm; b 60: 10, 3, 1,5,
+  1,3 pm): zrzut historii pierwszego kroku ponizej progu, d1318 liczy wezly w oknie 4 r/c i NH_eff = (4 r/c) / sredni odstep.
+  NH_eng = mediana NH_eff przy r <= 1 pm (b 30) i r <= 3 pm (b 60), dopasowana do najblizszego NH siatki (log).
+REGULY (ana1318.py; mediany |W| po 20 losowych parach; W wzgledem wymiany X0 jak w 1317).
+ R1  Kontrola: W(NH 256, s 1) = W(NH 512, 1317) do 2 % (22 konfiguracje).  Przewidywanie: TAK.
+ R2  (glowna) Przy gestosci silnika rzadka historia daje prace rzedu defektu 1313: |W|(s 1, NH_eng b30) >= 1e-2 (1/3 z 3,2 %).
+     Przewidywanie: TAK (niska pewnosc).
+ R3  To samo przy s 4 (r_p 1,25 pm jak b 60 w 1313): |W|(s 4, NH_eng b60) >= 2e-3 (1/3 z 0,61 %).  Przewidywanie: TAK.
+ R4  Silnik ma przy r <= 1 pm mniej niz 32 wezly na oknie: NH_eng(b30) < 32.  Przewidywanie: TAK.
+ R5  Praca rosnie z rzadkoscia: |W|(s 1, NH 8) >= 10 |W|(s 1, NH 256).  Przewidywanie: TAK.
+ Raport: o-Ps (rownolegle) i p-Ps (antyrownolegle) osobno; RB w funkcji NH; wezly w oknie przy kazdym progu.
+DECYZJA  R2 i R3 TAK -> defekt 1313 to dyskretyzacja historii; poprawka (gestsze wezly albo interpolacja Hermite'a w oknie) za
+  przelacznikiem w kolejnym audycie, z kontrola biegow.  R2 NIE -> zostaje precesja w historii albo inna droga.  Silnik bez zmian.
+LIMITS.  (A) wezly jednorodne, analityczna orbita i momenty liniowe w czasie -- nie odtwarza nierownych odstepow ani bledow
+  calkowania; (B) jedno zdarzenie, wezly tylko w chwili zrzutu; przyporzadkowanie s 1 <-> b 30, s 4 <-> b 60 przez r_p
+  (0,31 / 1,25 pm wobec r_min 0,30 / 1,25 pm w 1310-1313; energie przelotow w 1313 i tutaj wg tej samej opcji).
+UJAWNIENIE.  d1318.cpp napisany i sprawdzony skladniowo, nie uruchomiony; p1317 uruchomiony w 1317 tylko przy NH 256 / 512 /
+  1024 / 2048; ana1318.py i runs/all.sh nie uruchomione.

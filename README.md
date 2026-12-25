@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd tak szeroka wiązka? Z reguły, nie z przypadku (audyt 1321)
+
+W domyślnym eksperymencie zderzeń panel podaje szerokość wiązki 60 pm, a typowa odległość mijania w zdarzeniach wynosiła
+ponad 500 pm. Sprawdziliśmy w kodzie, dlaczego. Od dawna (audyt 551) szerokość wiązki dobierana jest w każdym zdarzeniu do
+jego energii: tak, żeby objąć wszystkie przeloty, przy których para w ogóle może się złapać przez wysłanie jednego fotonu. Przy
+energii około 1,2 eV to około pół nanometra. Rozkład odległości z poprzednich biegów zgadza się z tą regułą bardzo dobrze.
+Usterka jest tylko w opisie: podsumowanie i wykres nadal piszą o 60 pm, których program w tym trybie nie używa.
+
 #### Czy warto to poprawiać? Nie (audyt 1320)
 
 Sprawdziliśmy, co by się stało, gdybyśmy w zwykłym eksperymencie zderzeń elektronu z pozytonem użyli tej drugiej postaci

@@ -23,3 +23,16 @@ DECYZJA  R1, R2 TAK -> rozklad b to zaprojektowana regula 551; blad jest tylko w
 LIMITS.  K z CAPDUMP (result.kineticEnergyEv) przyjete jako to samo K, ktore wchodzi do sigma_b (early head-on kinematics);
   obciecie na 5 sigma_b pominiete (3,7e-6).
 UJAWNIENIE.  ana1321.py napisany przed preregiem, nie uruchomiony.
+
+UZUPELNIENIE 1 (2026-12-25 14:02:40)
+CZASY.  Commit preregu b4093ce3; ana1321.py 14:02.
+ODSTEPSTWA.  Kontrola tozsamosci 1320 D drukuje False: porownuje wiersze w kolejnosci; jako multizbior (K, b) sa identyczne
+  (20 wierszy w innej kolejnosci -- zdarzenia konczone rownolegle).  Sprawdzone po fakcie osobnym poleceniem.
+WYNIKI.  200 zdarzen, mediana K 1,229 eV, mediana b 521,6 pm (13,0-3741 pm).  sigma_b(K) mediana 472,3 pm (261,8-1377,9);
+  b / sigma_b mediana 1,153 (Rayleigh 1,177).  KS u wobec Exp(1): D 0,059, p 0,48.  Przewidywana mediana b z wylosowanych K
+  570,0 pm (95 %: 514,0-628,2), obserwowana 521,6.  Stale 60 pm: D 0,928.
+WERDYKTY.  R1 TAK.  R2 TAK.  R3 TAK.
+DECYZJA.  Rozklad b w domyslnym eksp. 5 to zaprojektowana regula 551 (sigma_b = b_max(K)/2), zgodna z danymi; punkt otwarty
+  z 1314 zamkniety, a moje zdanie z 1314 ("geometria zdarzenia") sprostowane.  Blad jest tylko w opisie: naglowek
+  podsumowania i ramka wykresu 5_1_a_3 drukuja nieuzywane 60 pm.  Poprawka opisu -- osobny audyt na polecenie (zmiana tylko
+  wydruku, kontrola plikowa, wykres sledzony zmieni tekst).  Kod bez zmian.

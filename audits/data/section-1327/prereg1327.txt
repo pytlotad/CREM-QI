@@ -1,0 +1,27 @@
+PREREG 1327 2026-12-25 19:49:55 -- BUDZET ZDARZENIA W KROKACH ZAMIAST SEKUND (EKSP. 5): CZY PRZELACZNIK CREM_INTERACTION_STEP_BUDGET USUWA
+ZALEZNOSC WYNIKU OD SZYBKOSCI I OBCIAZENIA MASZYNY (SILNIK: NOWY PRZELACZNIK, DOMYSLNIE BEZ ZMIAN).
+Polecenie autora: "Zrobmy 3" (kandydat 3 po 1325: budzet zdarzenia liczony w krokach, z 1323).
+TLO.  1323: jedno zdarzenie eksp. 5 (K 1,315 eV, b 41 pm, powtorka wymuszona) konczy sie Unresolved przy 20 s budzetu zegara sciennego (rozne
+  t 2,038 - 2,054 fs i rad w czterech biegach), a o-Ps przy 200 s; linia sigma_capture 110,79 albo 111,396 b zalezy od maszyny.
+ZMIANA (crem_interactions.cpp, simulateInteractionEvent).  CREM_INTERACTION_STEP_BUDGET=<N>: zdarzenie (kazdy przebieg: pierwszy i powtorka
+  wymuszona) konczy sie Unresolved po N krokach najwyzszego poziomu trajectory.advance; bramka zegara (20 s, co 8 krokow) wtedy wylaczona.
+  Z przelacznikiem jedna linia stderr na przebieg: STEP1327 pass1|pass2 K b steps gate wall out t.  Bez przelacznika kod jak dotad
+  (licznik krokow zwiekszany tak samo, bramka zegara ta sama).  Regula 707: zmiana za przelacznikiem, domyslnie bajtowo bez zmian ->
+  kontrola plikow (K1) i budowa sondy; bez reg.sh i walidacji.  Kompilacja -fsyntax-only: 1 ostrzezenie (istniejace, crem_collapse.hpp).
+BIEGI (runs/all.sh; HEAD w scratchpad s1327; konfiguracje jak 1323: X = CREM_FIXED_IMPACT_SIGMA=1, 20 zdarzen, seed 551; D = domyslnie,
+  50 zdarzen, seed 551; wszystkie z CREM_CAPTURE_DUMP=1).
+  K1  D bez przelacznika.
+  C1  X z N = 1e12 (bez bramki) -- kalibracja.  N* = 2 cyfry znaczace z (suma krokow / suma wall po wszystkich przebiegach C1) x 20 s
+      (rownowaznik 20 s na tej maszynie, liczony w skrypcie).
+  S1, S2  X z N*, kolejno.  S3a + S3b  X z N*, jednoczesnie (obciazenie).  DS1 + DS2  D z N*, jednoczesnie.
+REGULY (ana1327.py).
+ K1  K1 = 1323 D1: rc, summary i stderr bajtowo, CAPDUMP jako zbior (multizbior; kolejnosc zalezy od watkow, lekcja 1323); brak linii STEP1327.
+ K2  C1 = 1323 W1 (budzet 200 s, nie osiagniety): to samo porownanie; zadne gate=1 w C1.
+ H1327 (GLOWNA)  S1 = S2 = S3a = S3b oraz DS1 = DS2: rc, summary, stderr bez linii STEP1327 bajtowo; CAPDUMP i linie STEP1327 bez pola wall
+     jako multizbiory (liczba krokow kazdego przebiegu identyczna).
+ Raport: N*, kroki/s, 5 najdluzszych przebiegow C1, przebiegi z gate=1 przy N* (S1, DS1), summary S1 wobec C1, DS1 wobec K1.
+PRZEWIDYWANIA.  K1 TAK, K2 TAK, H1327 TAK.  Zdarzenie graniczne z 1323 przy N* (rownowaznik 20 s) -- zgaduje gate=1 (Unresolved) w kazdym biegu
+  w tym samym kroku; S1 = C1 niepewne.
+UJAWNIENIE.  Bez proby dymnej; budowa w all.sh jest pierwsza kompilacja z przelacznikiem.  Wiedza z 1323 (biegi X ~104 s, D ~123 s; W1 o-Ps
+  dla zdarzenia granicznego).  Inne budzety zegarowe silnika (--crem-wallclock-budget-s, sciezka zapadania 90 s) poza zakresem.
+  Drzewo b8aa8623 + ta zmiana.

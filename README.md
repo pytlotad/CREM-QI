@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Bardzo bliskie przeloty nie zachowują energii (audyt 1310)
+
+Sprawdziliśmy, skąd wziął się przelot, w którym para zyskała 52 eV. Okazało się, że to nie wyjątek: im bliżej elektron i pozyton
+przechodzą obok siebie, tym bardziej zmienia się ich energia po przelocie -- o tysięczne części elektronowolta przy odległości 3,5
+pikometra, o dziesiątki elektronowoltów przy 0,2-0,3 pikometra. Zmiana bywa dodatnia albo ujemna; kiedy jest ujemna, para zostaje
+związana w pozytonium, choć nie wysłała żadnego fotonu. Podejrzewaliśmy zbyt mało dokładne liczenie kroków ruchu, więc
+powtórzyliśmy te same przeloty z dokładnością sto i dziesięć tysięcy razy większą -- wynik się nie zmienił. To nie jest więc błąd
+rachunku, tylko coś w samych siłach, prawdopodobnie w siłach magnetycznych zależnych od prędkości i od spinów. Następny krok to
+wyłączanie tych sił po kolei.
+
 #### Najbliższe przeloty też mogą anihilować (audyt 1309)
 
 W poprzednim kroku para, która podeszła bardzo blisko -- bliżej niż około 24 pikometry przy 0,5 eV -- trafiała na granicę, poza

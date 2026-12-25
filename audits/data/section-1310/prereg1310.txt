@@ -29,3 +29,27 @@ LIMITS.  Tylko e+e- przy 0,5 eV; 20 zdarzen na punkt; tylko energia Coulomba par
   znikaja na duzej odleglosci, drukowane); budzet 300 s moze cenzurowac T7 (Unresolved raportowane).
 UJAWNIENIE.  Kod: skladnia sprawdzona (ROOT, -Wall -Wextra; jedno stare ostrzezenie w crem_collapse.hpp), nie budowany; skrypty
   nie uruchomione; bez biegow probnych.
+
+UZUPELNIENIE 1 (2026-12-25 01:10:53)
+CZASY.  Commit c63678d6.  runs/all.sh raz w tle: budowa 23:08, F 23:12, T3/T5/T7 b = 25 do 01:07, R3 01:10; rc 0 wszedzie;
+  F BAJTOWO TAK.  T7 przy b = 25 / 30 / 40 pm trwal po ~30 min (limit 300 s na zdarzenie).
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1310.txt; mediana |dE| zdarzen Scattering, rmin mediana).
+  b 25 pm (rmin 0,224): T3 31,7 eV, T5 37,4 eV, T7 20/20 Unresolved.  Klasy T3: 6 Scattering, 5 Collision, 6 o-Ps, 3 Unresolved.
+  b 30 (0,304):  T3 17,6 eV (max +58,8), T5 16,4, T7 20/20 Unresolved; T3 5 o-Ps bez wymuszonego wychwytu.
+  b 40 (0,558):  T3 0,681 eV (max +5,39), T5 0,698, T7 20/20 Unresolved; T3 6 o-Ps + 2 p-Ps.
+  b 60 (1,254):  T3 0,0578, T5 0,0578, T7 0,0688 eV (dE od -0,23 do +0,15).
+  b 100 (3,469): T3 1,15e-3, T5 1,15e-3, T7 0,95e-3 eV.
+  Ilorazy T3/T5: 1,07 (30 pm), 0,98 (40), 1,00 (60).  R3 (sily opoznione): dE zdarzenie w zdarzenie = T3 (roznica 0).
+WERDYKTY.  R1 TAK, R2 TAK, R3 NIE, R4 NIE (b 60: 0,069 eV; b <= 40 pm T7 cenzurowane), R5 TAK.
+PO FAKCIE (nie werdykt).  (a) Hipoteza bledu calkowania obalona: mediana |dE| nie zalezy od tolerancji 1e-3 / 1e-5 / 1e-7, choc
+  pojedyncze zdarzenia zmieniaja dE o tyle, ile ono wynosi (b 60: do 0,14 eV, b 40: 0,40 eV) -- zachowanie chaotyczne, nie zbiezne
+  do zera.  (b) Zmiana energii jest dwukierunkowa i stroma: ~rmin^-4..-5 (1e-3 eV przy 3,5 pm, 0,06 przy 1,25, 0,7 przy 0,56, 17
+  przy 0,30); przy b <= 40 pm czesc przelotow konczy sie zwiazana (o-Ps, p-Ps) bez wymuszonego fotonu -- ta sama niezachowawczosc
+  z ujemnym znakiem.  (c) Skala zgodna z energia spin-orbita / ladunek-dipol przy rmin (keV przy 0,3 pm, r^-3), wiec podejrzane
+  sa sily zalezne od predkosci i od dipoli (albo ciagla reakcja trybu stochastycznego), nie calkowanie.  (d) CREM_RETARDED_BETWEEN_
+  PHOTONS nie zmienil energii zadnego zdarzenia -- w tym biegu nie dziala (R5 TAK trywialnie).
+DECYZJA.  Wg prereg: R3 NIE i R5 TAK -> nie blad calkowania i nie sila opozniona; zrodlo do znalezienia ablacja (dipole, Darwin,
+  reakcja) w kolejnym audycie.  Sonda CREM_INTERACTION_TOLERANCE zostaje (domyslnie bez zmian).  Uwaga dla sciezki domyslnej:
+  w eksperymencie 5 e+e- przeloty z rmin < ~1 pm (b < ~50 pm przy 0,5 eV) nie zachowuja energii pary, a czesc z nich wiaze sie
+  bez fotonu.

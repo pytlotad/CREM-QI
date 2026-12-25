@@ -27,3 +27,27 @@ UJAWNIENIE.  Przed preregiem: proba dymna (2P wodoru 300 j.a. z DUMPF, 1S 300 j.
   analizy na niej (zaklad 0 dla okregu r 1, 1 dla okregu r 4).  Odczyt dziennika: 878 (JUMP MODE 0, ramie B bez prowadzenia), 881 - 888 (przejscie
   2 -> 1 oporem konczy sie blokada n = 1, MODE 0), 883 (po skoku na J 1,865 pole bez pierscienia n = 1, czastka stoi), 1273 - 1275 (basen n).
   Zaden z nich nie mierzyl skoku na torus 1S w torze 1116 (MODE 1, postac P) z zachowanym polem 2P.  Drzewo e7fc4353.
+
+UZUPELNIENIE 1 (2026-12-25 19:21:16) -- WYNIKI (out/ana1325.txt; biegi w runs/runs1325_H.tar.xz i runs1325_Ps.tar.xz).
+CZASY.  Kompilacja 16:21:54; etap A 16:22 - 17:04:43 (4 biegi 2e5 j.a.); etap B 17:04 - 19:20:10 (wodor ~1 h, Ps ~2 h 15 min); ALLDONE 19:20:10.
+ODSTEPSTWA.  Brak.  Pliki zrzutu (*.bin) w scratchpad s1325 zgodnie z PROVENANCE.
+WYNIKI (okno J, R 1e5 - 3e5; A 1e5 - 2e5).
+ K1  A_H_F0, A_Ps_o: identyczne bajtowo.
+ H_F0  A <J>-2 -2,8e-9; R <J>-1 +2,06e-8 (max 1,49e-7); J <J>-1 +2,06e-8 (max 1,49e-7); E(J)-E(R) +0,0055 MHz; zaklad psi/chi 0.
+ H_F1  A <J>-2 +1,7e-8; R <J>-1 +1,015e-7 (max 2,39e-7); J +1,015e-7 (max 2,39e-7); E(J)-E(R) -0,0074 MHz; zaklad 0.
+ Ps_o  A <J>-2 +8,9e-6; R <J>-1 +6,23e-5 (max 8,8e-5, ostatnie |J-1| > 1e-4 przy t 45 370); J +6,22e-5 (max 1,04e-4, ostatnie przy
+       t 121 015); E(J)-E(R) -3,076 MHz; zaklad psi 5,13e-2 (69,8 % punktow orbity), chi 4,98e-2; THX zrzutu +0,1331.
+ Ps_p  A +1,1e-6; R +2,2e-8 (max 2,96e-5, ostatnie przy t 7 603); J +1,6e-8 (max 4,09e-5, ostatnie przy t 14 200);
+       E(J)-E(R) -2,799 MHz; zaklad jak Ps_o (te same orbity).
+ Wszystkie biegi END bez STOP.
+WERDYKTY.  K1 TAK.  V TAK (4 kanaly).  H1325j (GLOWNA) TAK (4 kanaly).  H1325e NIE (wodor TAK: +0,0055 / -0,0074 MHz; Ps NIE: -3,08 /
+  -2,80 MHz wobec progu 0,05).  H1325o TAK.
+  Przewidywania: K1, V, o, wodor j/e -- trafione; Ps j TAK -- trafione (zgadywane); Ps e -- bylo niepewne, wyszlo NIE.
+PO FAKCIE (nie werdykt).  Polowki okna: Ps_o J-R -5,12 MHz (1e5-2e5), -1,94 MHz (2e5-3e5); Ps_p -4,80 / -1,72 MHz -- roznica maleje,
+  stary slad traci udzial wobec nowego.  Ale sam R dryfuje miedzy polowkami o -198 MHz (Ps) i -0,39 / -0,40 MHz (wodor): poziom 1S
+  w oknie 3e5 nie jest ustalony, wiec 3 MHz to ~1,5 % dryfu biegu bez skoku.  Wodor: J-R w polowkach -0,0003 / +0,037 (F0), -0,007 /
+  -0,013 MHz (F1), przy zakladzie 0 to szum toru calkowania (J i R startuja z roznych faz phi, phr).
+DECYZJA.  Blokada n = 1 przezywa skok fotonowy we wszystkich 4 kanalach -- stare pole 2P nie wybija orbity z torusa 1S ani w wodorze
+  (brak zakladu), ani w Ps (zaklad 5 %).  W Ps stary slad przesuwa poziom 1S o ~3 MHz (malejaco w czasie), co jest ponizej dryfu samego
+  poziomu w oknie; prototyp nie podaje poziomu 1S Ps do 0,05 MHz po 3e5 j.a. niezaleznie od skoku.  Silnik bez zmian; prototyp bez
+  przeniesienia (kryterium 987 bez zmian po 1324).  Zamkniete.

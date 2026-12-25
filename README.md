@@ -12741,6 +12741,17 @@ z promieniem protonu zmierzonym w rozpraszaniu elektronów — około 40 częśc
 klasyczny obraz przesunięcia Lamba (Welton): daje dobry kształt, ale wymaga pola punktu zerowego, które samo jest wielkością
 kwantową, i jest o 40 % za duży w stanie 1S.
 
+#### Czy orbita po skoku fotonowym trzyma się nowego stanu bez pomocy? Tak (audyt 1325)
+
+W silniku po wysłaniu fotonu orbita jest ustawiana na nowy stan z definicji. W prototypie pola lokalnego stan trzyma pole,
+które orbita sama za sobą zostawia, więc po skoku stary ślad stanu 2P nadal tam jest i mógłby ściągać orbitę z nowego stanu.
+Sprawdziliśmy to wprost: zapisaliśmy pole po długim biegu w stanie 2P, postawiliśmy w nim orbitę stanu podstawowego i
+porównaliśmy z tą samą orbitą w pustym polu. We wszystkich czterech kanałach (wodór F = 0 i F = 1, para- i ortopozytonium)
+orbita trzyma stan podstawowy. W wodorze stary ślad nie sięga nowej orbity i oba biegi są takie same. W pozytonium ślad
+zachodzi na nową orbitę, ale tylko przesuwa jej poziom o około 3 MHz, coraz mniej z czasem, a to mniej niż samo pływanie
+poziomu w biegu bez skoku. Wniosek: ustawianie stanu po fotonie w silniku nie zastępuje niczego, czego ruch w polu nie dałby sam.
+Silnik się nie zmienia.
+
 #### Czy prototyp można już przenieść do silnika? Nadal nie (audyt 1324)
 
 Sprawdziliśmy od nowa, według tych samych czterech warunków co w audycie 987, każdą rzecz, którą prototyp pola lokalnego

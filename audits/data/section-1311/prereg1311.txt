@@ -25,3 +25,25 @@ DECYZJA  Ramie (ramiona) z TAK wskazuje zrodlo; poprawka sil w kolejnym audycie 
   poza tymi skladnikami (np. Darwin natychmiastowy, precesja), kolejna ablacja.  Domyslnie nic sie nie zmienia.
 LIMITS.  Tylko e+e- 0,5 eV, 2 x 20 zdarzen; ablacja zmienia trajektorie (rmin raportowane); AR wylacza tez fotony Poissona.
 UJAWNIENIE.  Kod: skladnia sprawdzona (ROOT), nie budowany; skrypty nie uruchomione; bez biegow probnych.
+
+UZUPELNIENIE 1 (2026-12-25 01:48:55)
+CZASY.  Commit ac62b37b.  runs/all.sh raz w tle: budowa 01:36, F 01:40, ramiona b 30 01:41-01:44, b 60 01:45-01:48; rc 0;
+  F BAJTOWO TAK.
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1311.txt; mediana |dE| Scattering; klasy z 20).
+  b 30 pm: A0 17,6 eV (o-Ps 5, Coll 1, Unres 2) | AC 0,286 (o-Ps 5, p-Ps 1, Coll 1) | AD 0,0128 -- wszystkie 20 zdarzen dE = -0,01278
+    eV, 20/20 Scattering | AR 13,5 (o-Ps 7) | ACD 1,14 (o-Ps 6, p-Ps 1).
+  b 60 pm: A0 0,0578 | AC 0,0115 | AD 0,00701 -- wszystkie 20 dE = +0,00701 eV | AR 0,199 | ACD 0,0396; wszedzie 20/20 Scattering.
+  Ilorazy do A0 (b 30 / b 60): AC 0,016 / 0,199; AD 0,00073 / 0,121; AR 0,77 / 3,4; ACD 0,065 / 0,68.
+WERDYKTY.  R1 TAK; R2 NIE; R3 NIE; R4 NIE; R5 NIE; R6 NIE.
+PO FAKCIE (nie werdykt).  (a) R2: jako multizbior A0 = 1310 T3 poza jednym zdarzeniem Unresolved (b 30; cenzura zegarem 20 s, wiec
+  stan konca zalezy od czasu sciennego), a przy b 60 rozni sie tylko kolejnosc wierszy -- nie zmiana kodu.  (b) Zrodlem sa dipole:
+  bez sil dipolowych (AD) rozrzut znika -- dE jednakowe we wszystkich zdarzeniach (dipole losowe przestaja grac), wiazania bez fotonu
+  znikaja, |dE| spada 1380x przy b 30 i 8x przy b 60 (R4 NIE tylko przy b 60, 0,121 wobec progu 0,1).  Zostaje deterministyczna reszta
+  samych ladunkow opoznionych: -0,0128 eV (b 30), +0,0070 eV (b 60).  (c) Natychmiastowy zestaw (AC) zmniejsza efekt 60x / 5x, ale go
+  nie usuwa; ACD nie jest "bez dipoli": w allExternalForces CREM_NO_DIPOLE_FORCE wylacza sile ladunek-dipol tylko w trybie pomiaru
+  814 (gMeasurementConservativeForce), wiec ACD = Coulomb + Darwin + ladunek-dipol bez dipol-dipol -- i daje 1,14 eV z wiazaniami.
+  Sila ladunek-dipol nie zachowuje energii pary takze w postaci natychmiastowej.  (d) Reakcja nie jest zrodlem (AR 0,77 / 3,4).
+DECYZJA.  Wg prereg zadne ramie nie przeszlo progu przy obu b.  Po fakcie zrodlo wskazane: sprzezenie momentow z ruchem ladunkow
+  (dipol w polu opoznionym i natychmiastowa sila ladunek-dipol); kolejny audyt rozdzieli trzy drogi dipoli (pole dipola na ladunek,
+  gradient tensora, dipol-dipol) i zmierzy udzial wiazan bez fotonu w eksperymencie 5.  Sonda zostaje; domyslnie bez zmian.

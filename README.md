@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Winne są spiny (audyt 1311)
+
+Żeby znaleźć źródło niezachowania energii, powtórzyliśmy te same przeloty, za każdym razem wyłączając jeden składnik sił. Gdy
+wyłączyliśmy siły pochodzące od magnetyzmu spinów elektronu i pozytonu, problem praktycznie zniknął: zmiana energii spadła z 17,6
+eV do setnych części elektronowolta, była taka sama w każdym przelocie i żadna para nie związała się bez wysłania fotonu.
+Wyłączenie promieniowania niczego nie poprawiło, a liczenie sił bez opóźnienia pomogło tylko częściowo. Nasze progi w preregu były
+ustawione tak, że formalnie żadne ramię ich nie przeszło przy obu odległościach, ale obraz jest jasny: przy bardzo bliskich
+przelotach sposób, w jaki spiny działają na ruch ładunków, tworzy albo zabiera energię. Teraz rozdzielimy te siły na części.
+
 #### Bardzo bliskie przeloty nie zachowują energii (audyt 1310)
 
 Sprawdziliśmy, skąd wziął się przelot, w którym para zyskała 52 eV. Okazało się, że to nie wyjątek: im bliżej elektron i pozyton

@@ -1,0 +1,17 @@
+PREREG 1332 2026-12-25 22:55:01 -- SZKIC ARTYKULU O PROTOTYPIE POLA LOKALNEGO (TOR 1116): KWANTOWANIE PRZEZ ATRAKTORY SAMOZAPISANEGO POLA
+(BEZ BIEGOW, KOD BEZ ZMIAN; NOWY PLIK Artykul-prototyp.md).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 2 po 1331: zebrac wyniki 871-990, 1116, 1204-1267, 1325 w jeden tekst z zastrzezeniem
+  o wpisanej skali i tabela C1-C6).  Audyt 1330 w toku (regresja), niezalezny.
+ZRODLA.  Model.md (tabela "Bilans prototypu pola lokalnego", wiersze audytow 1325, 1331, tabela importow prototypu), Artykul.md 5.3 i 5.4,
+  audits/data/section-1331/out/review1331.txt.  Bez nowych rachunkow: kazda liczba szkicu przepisana ze zrodla.
+REGULY (doc1332.py w katalogu sekcji).
+ R1 (GLOWNA)  kazda liczba szkicu z lista kontrolna (ciag, plik): ciag wystepuje doslownie w podanym pliku zrodlowym (Model.md, dziennik,
+     review1331.txt, Artykul.md); lista obejmuje wszystkie liczby wynikowe szkicu (poziomy, reszty, linie, czasy, progi), nie numery audytow.
+ R2  kazdy wynik w szkicu ma odwolanie [NNN] do audytu; kanaly H F = 0 / F = 1 i p-Ps / o-Ps nazwane tam, gdzie liczby sa osobne.
+ R3  sekcja ograniczen wymienia wszystkie importy prototypu z tabeli Artykul.md 5.4 (cel 2 pi n, poslizg pi, 9/8 i pi/C^2, <S1.S2>, 2 wirtualnej
+     anihilacji, algebra katowa reguly Q, regula singletu, SPS / Delta l / ksztalt stanu) i mowi wprost, ze skala kwantowania jest wpisana.
+ R4  tabela C1-C6 zgodna z review1331 (te same prace i oceny).
+ Porownania tylko z pomiarami (cytowanie jak w Model.md); linie w MHz + dlugosc fali + eV / ueV.
+PRZEWIDYWANIE.  R1 - R4 TAK po co najwyzej jednej poprawce szkicu (ujawnie liczbe poprawek).
+UJAWNIENIE.  Przed preregiem sprawdzilem grep-em obecnosc kilku ciagow w Model.md (0,9983-0,9998; 15 / 15; 1,542; 4,6e-6; -2,23e-3;
+  +4,662 MHz; linia 2P; 0,976; -342,1674; kappa0 -0,7401).  Szkic pisany po preregu.  Drzewo 7d015510.

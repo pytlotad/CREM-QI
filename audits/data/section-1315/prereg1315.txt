@@ -1,0 +1,29 @@
+PREREG 1315 2026-12-25 11:49:21 -- KSIEGA PRACY NATYCHMIASTOWEGO ZESTAWU SIL (allExternalForces) W BLISKICH PRZELOTACH e+ e- (WYDRUK
+CREM_WORK_LEDGER_INSTANT, TYLKO WYDRUK).
+POLECENIE.  "Zrobmy 3" (kandydat 3 po 1314); po moim zastrzezeniu (energia z opoznionych zrodel nie usunie niezachowania netto,
+  bo energia dipolowa znika po przelocie) wybor autora: "Bilans sil natychmiastowych".
+WIEDZA PRZED PREREGIEM.  1311 AC (sily natychmiastowe, CREM_INTERACTION_CONSERVATIVE): mediana |dE| 0,286 / 0,0115 eV (b 30 / 60
+  pm), wiazania o-Ps 5, p-Ps 1 przy b 30; ACD (bez dipol-dipol, sila ladunek-dipol zostaje) 1,14 / 0,040 eV.  1313: sektor
+  opozniony prawie zachowawczy z defektem ~v/c.  Odczyt kodu: dla zestawu natychmiastowego silnik uznaje za zachowana energie
+  conservedParticleEnergy = K + V_C + U_dd + U_Darwin + wiez (bez U_cd), z komentarzem (audyt 145): sila ladunek-dipol (spin-orbita,
+  88 % sektora momentow) "nie wykonuje pracy", bo -p.E jest jednorodne stopnia 1 w predkosciach.
+KOD (crem_interactions.cpp).  CREM_WORK_LEDGER_INSTANT=1 (tylko wydruk): po kazdym zaakceptowanym kroku moc F.v czterech czesci
+  allExternalForces -- Coulomb, dipol-dipol (pairDipoleForce), Darwin (darwinForces), ladunek-dipol (reszta) -- calki trapezem;
+  obok U_dd, czesc zmiany U_dd od obrotu momentow, U_Darwin, U_cd, E_Coulomb, conservedParticleEnergy; wiersz WORKISUM1315 (takze do
+  peryapsis).  Sily nie wracaja do toru.  Regula 707: kontrola plikowa bajtowa.
+BIEGI (runs/all.sh).  F stary 2ec1b382 / nowy.  e+e- 0,5 eV, b 30 / 60 pm, 20 zdarzen, seed 1310, CREM_INTERACTION_CONSERVATIVE=1:
+  I z ksiega, IR z ksiega i --radiation-reaction disabled.
+REGULY (ana1315.py; zdarzenia Scattering, mediany; R3-R6 na IR przy b 30 pm).
+ R1  F stary = nowy bajtowo.  Przewidywanie: TAK.
+ R2  I = 1311 AC (CAPDUMP jako multizbior bez Unresolved), b 30 i 60.  Przewidywanie: TAK.
+ R3  Domkniecie: |dE - (W_dd + W_D + W_cd)| / |dE| <= 0,1.  Przewidywanie: TAK.
+ R4  Tozsamosc gradientu dipol-dipol do peryapsis: |W_dd + (dU_dd - dU_dd od obrotu)| / |W_dd| <= 0,05.  Przewidywanie: TAK.
+ R5  (glowna) Sila ladunek-dipol nie wykonuje pracy netto: |W_cd| / |dE| <= 0,1.  Przewidywanie: NIE.
+ R6  Darwin zachowawczy netto: |W_D + dU_D| / |dE| <= 0,1.  Przewidywanie: TAK.
+ Raport: I i IR przy b 30 / 60 te same miary; prace czlonow do peryapsis; wiazania bez fotonu p-Ps / o-Ps osobno z ich praca.
+DECYZJA  R5 NIE -> twierdzenie "spin-orbita nie wykonuje pracy" falszywe dla bliskich przelotow; kolejny krok: postac sily
+  ladunek-dipol z lagranzjanu (z energia, ktora ja generuje).  R5 TAK -> zrodlo w obrocie momentow (dU_dd od obrotu) albo Darwinie.
+  Ksiega zostaje za przelacznikiem; domyslnie bez zmian.
+LIMITS.  Zestaw natychmiastowy to sonda (eksp. 5 domyslnie liczy pola opoznione); moc w stanach zaakceptowanych (trapez); reakcja
+  wylaczona tylko w IR; 2 x 20 zdarzen.
+UJAWNIENIE.  Kod: skladnia sprawdzona (ROOT), nie budowany; skrypty nie uruchomione; bez biegow probnych.

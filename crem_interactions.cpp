@@ -3010,6 +3010,72 @@ InteractionEvent simulateInteractionEvent(
     double previousRadialProduct = std::numeric_limits<double>::quiet_NaN();
     long firedAll = 0, firedThinned = 0, firedRefused = 0, firedKicked = 0, firedBand = 0;
     double e2PowerRatioMax = 0.0;   // diagnostic (CREM_DEBUG_PHOTON5): max P_E2/P_E1 in the capture band
+    // CREM_WORK_LEDGER_INSTANT=1 (audit 1315, print only; meant together with
+    // CREM_INTERACTION_CONSERVATIVE=1): the work ledger of the INSTANTANEOUS
+    // force set allExternalForces = Coulomb + dipole-dipole + Darwin +
+    // charge-dipole (the last as the remainder), each power F.v trapezoid-
+    // integrated over accepted steps, beside the energy the model calls
+    // conserved for this set (conservedParticleEnergy: K + V_C + U_dd +
+    // U_Darwin + constraint, without U_cd, audit 145: the charge-dipole force
+    // "does no work") and the part of the U_dd change made by the moments
+    // turning (U_dd(r, mu_now) - U_dd(r, mu_before) per step).
+    static const bool instantLedgerOn =
+        std::getenv("CREM_WORK_LEDGER_INSTANT") != nullptr;
+    double iPrevT = std::numeric_limits<double>::quiet_NaN();
+    double iPrev[4] = {0,0,0,0}, iW[4] = {0,0,0,0}, iWin[4] = {0,0,0,0};
+    double iMom = 0.0, iMomIn = 0.0;
+    Vec3 iPrevMu1, iPrevMu2;
+    double iE0 = 0.0, iC0 = 0.0, iU0[3] = {0,0,0}, iEperi = 0.0, iCperi = 0.0, iUperi[3] = {0,0,0};
+    double iRmin = std::numeric_limits<double>::infinity();
+    bool iOut = false;
+    auto instantLedger = [&](const State& at, bool closing) {
+        const Vec3 rel = at.firstPosition - at.secondPosition;
+        const double U[3] = {pairDipoleInteractionEnergy(rel, at.firstDipole, at.secondDipole),
+            darwinInteractionEnergy(at), chargeDipoleInteractionEnergy(at)};
+        const double E = coulombPairEnergy(at), C = conservedParticleEnergy(at);
+        if (closing) {
+            std::fprintf(stderr, "WORKISUM1315 seed=%llu b=%.6e rmin=%.6e out=%s dE=%.9e dEcons=%.9e "
+                "WC=%.9e Wdd=%.9e WD=%.9e Wcd=%.9e dUdd=%.9e dUdd_mom=%.9e dUD=%.9e dUcd=%.9e peri=%d "
+                "dE_in=%.9e dEcons_in=%.9e Wdd_in=%.9e WD_in=%.9e Wcd_in=%.9e dUdd_in=%.9e dUdd_mom_in=%.9e "
+                "dUD_in=%.9e dUcd_in=%.9e\n",
+                static_cast<unsigned long long>(seed), impactParameter, iRmin,
+                interactionOutcomeName(result.outcome), (E - iE0)/eCharge, (C - iC0)/eCharge,
+                iW[0]/eCharge, iW[1]/eCharge, iW[2]/eCharge, iW[3]/eCharge,
+                (U[0]-iU0[0])/eCharge, iMom/eCharge, (U[1]-iU0[1])/eCharge, (U[2]-iU0[2])/eCharge,
+                iOut ? 1 : 0, ((iOut ? iEperi : E) - iE0)/eCharge, ((iOut ? iCperi : C) - iC0)/eCharge,
+                iWin[1]/eCharge, iWin[2]/eCharge, iWin[3]/eCharge,
+                ((iOut ? iUperi[0] : U[0]) - iU0[0])/eCharge, iMomIn/eCharge,
+                ((iOut ? iUperi[1] : U[1]) - iU0[1])/eCharge, ((iOut ? iUperi[2] : U[2]) - iU0[2])/eCharge);
+            return;
+        }
+        const MutualForces fc = coulombForces(at);
+        const Vec3 dd = gDipoleForceEnabled
+            ? pairDipoleForce(rel, at.firstDipole, at.secondDipole) : Vec3{};
+        const MutualForces fD = darwinForces(at);
+        const MutualForces full = allExternalForces(at);
+        auto pw = [&](const Vec3& a, const Vec3& b) {
+            return dot(a, at.firstVelocity) + dot(b, at.secondVelocity); };
+        const double pC = pw(fc.first, fc.second), pdd = pw(dd, dd*-1.0);
+        const double pD = pw(fD.first, fD.second);
+        const double p[4] = {pC, pdd, pD, pw(full.first, full.second) - pC - pdd - pD};
+        if (std::isfinite(iPrevT)) {
+            const double dtl = at.time - iPrevT;
+            for (int i = 0; i < 4; ++i) {
+                const double w = 0.5*(p[i] + iPrev[i])*dtl;
+                iW[i] += w; if (!iOut) iWin[i] += w;
+            }
+            const double m = U[0] - pairDipoleInteractionEnergy(rel, iPrevMu1, iPrevMu2);
+            iMom += m; if (!iOut) iMomIn += m;
+        } else {
+            iE0 = E; iC0 = C; for (int i = 0; i < 3; ++i) iU0[i] = U[i];
+        }
+        if (!iOut && dot(rel, at.firstVelocity - at.secondVelocity) > 0.0) {
+            iOut = true; iEperi = E; iCperi = C; for (int i = 0; i < 3; ++i) iUperi[i] = U[i];
+        }
+        iRmin = std::min(iRmin, rel.norm());
+        for (int i = 0; i < 4; ++i) iPrev[i] = p[i];
+        iPrevMu1 = at.firstDipole; iPrevMu2 = at.secondDipole; iPrevT = at.time;
+    };
     // CREM_WORK_LEDGER=1 (audit 1313, print only): along the trajectory, the
     // power F.v of each part of the retarded spin sector (Mq, qM, MM, T; part
     // X = full sum minus the sum with X removed), of the whole sector (full
@@ -3106,6 +3172,7 @@ InteractionEvent simulateInteractionEvent(
     const auto finish = [&](InteractionOutcome outcome, const State& endpoint) {
         result.outcome = outcome;
         if (workLedgerOn) ledgerStep(endpoint, true);
+        if (instantLedgerOn) instantLedger(endpoint, true);
         result.captureHazard = captureHazardAccumulated;
         if (std::getenv("CREM_DEBUG_PHOTON5"))
             std::fprintf(stderr,"PHOTON5 b=%.6e K=%.6e allowedHazard=%.6e fired %ld band %ld thinned %ld refused %ld kicked %ld captureHazard %.6e maxE2/E1 %.3e\n",
@@ -3227,6 +3294,7 @@ InteractionEvent simulateInteractionEvent(
         if (!trajectory.advance(state, dt)) return finish(
             InteractionOutcome::NumericalFailure, beforeStep);
         if (workLedgerOn) ledgerStep(state, false);
+        if (instantLedgerOn) instantLedger(state, false);
         // ONE-PHOTON CAPTURE (audit 549).  With --radiation-reaction
         // stochastic the continuous reaction is only -M (audit 395), so this
         // loop used to radiate nothing: the photons of that mode live in

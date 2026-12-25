@@ -1,8 +1,8 @@
 # Kwantowanie przez atraktory samozapisanego pola w atomie Coulomba dwóch ciał ze spinem
 
-*Szkic (audyt 1332). Wszystkie liczby pochodzą z audytów projektu CREM-QI; numery w nawiasach [NNN] odsyłają do
+*Szkic (audyt 1332; rysunki audyt 1333, `figures/prototyp/`). Wszystkie liczby pochodzą z audytów projektu CREM-QI; numery w nawiasach [NNN] odsyłają do
 `audits/2026-09-10-para-ortho-after-dipole-fix.txt` i `audits/data/section-NNN/`. Program prototypu jest offline
-(`audits/data/section-NNN/local9xx.cpp`–`local13xx.cpp`); silnik modelu (`Model.md`, `Artykul.md`) nie jest tu używany.*
+(`audits/data/section-878/local878.cpp` dla basenów i wychwytu oraz `audits/data/section-NNN/local9xx.cpp`–`local13xx.cpp`); silnik modelu (`Model.md`, `Artykul.md`) nie jest tu używany.*
 
 ---
 
@@ -65,8 +65,21 @@ Blokada $J=n$ trzyma się z dokładnością $J-n\le2{,}4\cdot10^{-5}$ we wszystk
 pozytonium p-Ps i o-Ps [949, 1055, 1056]. Start z $J$ między poziomami dryfuje ku najbliższemu; granica basenów
 między $n=1$ i $n=2$ leży przy $J_b\approx1{,}542$, dla wodoru i Ps jednakowo [1273, 1274]. Od dołu poziom $n=1$
 przyciąga od ~0,38 w górę, a wychwyt $0{,}95\to1$ trwa $3{,}84\cdot10^5$ j.a. w wodorze i $1{,}93\cdot10^5$ j.a. w Ps,
-zgodnie z prostym modelem pierścienia [1275]. Energia równa się energii Bohra przy danym $J$ do $4{,}6\cdot10^{-6}$,
+zgodnie z prostym modelem pierścienia [1275]. Baseny i wychwyt mierzono programem local878 (MODE 0, linia
+blokady Bohra, $C=137$), nie torem 1116; tempo dryfu w funkcji startu pokazuje rys. 1, a przebieg wychwytu rys. 2
+[1333]. Energia równa się energii Bohra przy danym $J$ do $4{,}6\cdot10^{-6}$,
 niezależnie od $L$ [954]. Stan zablokowany jest ciemny, z czynnikiem $R=(\Gamma T/\pi)^2$ [876, 877].
+
+![Rys. 1. Tempo dryfu dJ/dt w funkcji J startu, wodór F = 0 i Ps o-Ps; F = 1 i p-Ps jednakowo do 4 cyfr](figures/prototyp/fig1_dryf.svg)
+
+*Rys. 1.* Tempo dryfu $dJ/dt$ (dopasowanie liniowe od $t=5\cdot10^3$ j.a.) dla startów $J$ 0,30–0,90 [1275] i
+1,40–1,60 [1273]; program local878, MODE 0, $C=137$. Zero między 1,50 i 1,55 wyznacza $J_b$ = 1,5422 (wodór) i
+1,5425 (Ps). Wodór $F=1$ równa się $F=0$, p-Ps równa się o-Ps do 4 cyfr; rysunek pokazuje $F=0$ i o-Ps.
+
+![Rys. 2. J(t) w wychwycie ze startu 0,95, wodór F = 0 i Ps o-Ps](figures/prototyp/fig2_wychwyt.svg)
+
+*Rys. 2.* Wychwyt $0{,}95\to1$ [1275]: pierwsza chwila $|J-1|<0{,}005$ przy 384 367 j.a. (wodór $F=0$; $F=1$
+384 374) i 193 325 j.a. (o-Ps; p-Ps 193 175).
 
 Moment pędu $L=l+\tfrac12$ i działanie radialne $J_r=n_r+\tfrac12$ też są atraktorami, jeśli zegar $\chi$ dostaje
 poślizg fazy $\pi$ na okres radialny: z poślizgiem ciągłym 15 / 15 startów trafia w stan [1017], ze skokiem
@@ -118,7 +131,14 @@ czterech kanałach: $\langle J\rangle-1$ wynosi dla wodoru $F=0$ $+2{,}1\cdot10^
 orbitę). W pozytonium stary ślad przesuwa poziom 1S o $-3{,}08$ MHz $=-0{,}0127$ µeV (o-Ps) i $-2{,}80$ MHz
 $=-0{,}0116$ µeV (p-Ps), malejąco w czasie, mniej niż dryf poziomu w biegu bez skoku ($-198$ MHz między połówkami
 okna). Ustawienie stanu po fotonie, które silnik modelu robi z definicji, nie zastępuje więc niczego, czego ruch w
-polu nie dałby sam.
+polu nie dałby sam. Przebieg $J-1$ w czterech kanałach pokazuje rys. 3 [1333].
+
+![Rys. 3. J − 1 po skoku 2P → 1S, cztery kanały, skok wobec pustego pola](figures/prototyp/fig3_skok.svg)
+
+*Rys. 3.* $J-1$ po skoku $2P\to1S$ (tor 1116) w polu zostawionym przez $2P$ (linia ciągła) i w pustym polu (linia
+przerywana), średnie w 300 przedziałach czasu [1325]. W wodorze krzywe się pokrywają; w Ps ślad pola $2P$ zmienia
+amplitudę oscylacji, a średnia z okna $1$–$3\cdot10^5$ j.a. zostaje przy $1{,}6\cdot10^{-8}$ (p-Ps) i
+$6{,}2\cdot10^{-5}$ (o-Ps).
 
 ---
 

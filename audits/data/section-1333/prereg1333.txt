@@ -20,3 +20,27 @@ REGULY (fig1333.py -> out/fig1333.txt).
  Szkic: Artykul-prototyp.md dostaje odwolania do rysunkow (pliki SVG w figures/) i poprawke 3.1.
 PRZEWIDYWANIE.  R1 - R3 TAK (R3 po co najwyzej dwoch poprawkach ukladu).
 UJAWNIENIE.  Przeczytane przed preregiem: out/ana1273.txt i out/ana1275.txt (wartosci v, J_b, chwile wychwytu), naglowki biegow L95.  Drzewo 80dfc203.
+
+UZUPELNIENIE 1 (2026-12-25 23:06:40)
+CZASY.  fig1333.py: kilka sekund na przebieg (wczytanie 9 x 4 biegow 1273/1275, 4 biegow L95, 8 biegow 1325).  Bez nowych biegow.
+ODSTEPSTWA.  (a) Rysunki zapisane w figures/prototyp/ (repozytorium), nie w figures/ wprost -- jak w PROVENANCE.  (b) Rys. 1 pokazuje J od 0,2 do 1,7;
+  pionowa linia n = 2 poza zakresem (granica J_b i dryf ku n = 2 opisane w podpisie).  (c) Rys. 3 pokazuje srednie J - 1 w 300 przedzialach
+  czasu, nie srednia kroczaca okna 1e5 - 3e5; srednie okna sa w out/fig1333.txt i w tekscie szkicu.  (d) Pierwszy przebieg dal SVG rys. 2
+  niepoprawny (znak "<" w podpisie bez escapowania) -- poprawione w klasie Svg (& i < escapowane).
+WYNIKI (out/fig1333.txt).
+  v(J) wszystkie 9 startow x 4 kanaly: F = 1 identyczne z F = 0 (wszystkie cyfry), p-Ps = o-Ps do 4 cyfr (np. 1,40: -4,9436e-08 / -4,9440e-08).
+  J_b: H F0 1,5422, H F1 1,5422, o-Ps 1,5425, p-Ps 1,5425.
+  Wychwyt L95 (|J - 1| < 0,005): H F0 384 367, H F1 384 374, o-Ps 193 325, p-Ps 193 175 j.a.
+  1325 okno 1e5 - 3e5, <J> - 1: H F0 J +2,058e-08 R +2,058e-08; H F1 J +1,015e-07 R +1,015e-07; p-Ps J +1,565e-08 R +2,245e-08;
+  o-Ps J +6,224e-05 R +6,227e-05.
+WERDYKTY.
+  R1 TAK: 18 wartosci v(J) = ana1273/1275 do 4 cyfr, J_b w tolerancji, chwile wychwytu dokladnie 384 367 i 193 325, srednie 1325 = ana1325 do 3 cyfr.
+  R2 TAK: kazdy rysunek ma tytul z programem i audytem, podpis z kanalami; jedna os y na panel (rys. 3: wlasna skala w kazdym panelu,
+     zaznaczone); dwie serie -> legenda (rys. 3) lub etykiety bezposrednie (rys. 1, 2).
+  R3 TAK po dwoch poprawkach ukladu (zgodnie z przewidywaniem "co najwyzej dwie"): (1) rys. 3: krzywa R niewidoczna pod J w wodorze ->
+     R przerywana na wierzchu, podzialki y "ladne" i odsuniety opis osi, wykladniki w indeksie gornym; (2) rys. 1: uciety podpis -> dwie linie,
+     etykieta J_b z obu kanalow.
+PO FAKCIE (nie werdykt).  Rys. 3 pokazuje cos, czego srednie nie mowia: w Ps slad pola 2P zwieksza amplitude oscylacji J (p-Ps i o-Ps;
+  krzywa ciagla wystaje poza przerywana), choc srednia okna prawie sie nie zmienia; w wodorze J i R nierozroznialne.  Szkic, punkt 3.1, dostal poprawke:
+  baseny i wychwyt z programu local878 (MODE 0, C 137), nie z toru 1116; naglowek szkicu wymienia local878.cpp.
+DECYZJA.  Rysunki przyjete do szkicu Artykul-prototyp.md (rys. 1 - 3, punkty 3.1 i 3.4).  Kod modelu bez zmian.

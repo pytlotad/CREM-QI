@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Rysunki do szkicu o samoprowadzącym się atomie (audyt 1333)
+
+Do szkicu `Artykul-prototyp.md` dołożyliśmy trzy rysunki, narysowane wprost z zapisanych wcześniej biegów, bez liczenia czegokolwiek od nowa. Pierwszy pokazuje, jak szybko i w którą stronę orbita „spływa” do najbliższego dozwolonego poziomu, zależnie od tego, gdzie zaczęła — i gdzie leży granica między poziomem pierwszym a drugim. Drugi pokazuje jeden taki spływ w czasie, dla wodoru i pozytonium. Trzeci pokazuje, że po skoku z wyższego stanu do podstawowego orbita trzyma się poziomu tak samo, jak w pustym polu; w pozytonium stary ślad pola tylko trochę rozkołysuje jej działanie. Program sprawdził, że każda liczba na rysunkach zgadza się z wcześniejszymi analizami. Przy okazji poprawiliśmy w szkicu, którym programem liczono baseny.
+
 #### Szkic osobnego artykułu o samoprowadzącym się atomie (audyt 1332)
 
 Zebraliśmy wyniki prototypu pola lokalnego w jeden tekst, `Artykul-prototyp.md`. Opisuje on, jak orbita zapisująca swoją

@@ -12729,6 +12729,16 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Wynik niezależny od szybkości komputera: budżet w krokach (audyt 1327)
+
+W audycie 1323 okazało się, że jedno zdarzenie eksperymentu 5 kończy się różnie zależnie od tego, czy komputer zdąży je
+policzyć w 20 sekund. Dodaliśmy przełącznik, który zamiast sekund liczy kroki ruchu: zdarzenie przerywa się po ustalonej
+liczbie kroków, a ta nie zależy od maszyny. Zmierzyliśmy, że 20 sekund na naszym komputerze to około 1600 kroków, i
+puściliśmy z tym limitem kilka biegów, także dwa naraz, gdy komputer był wyraźnie wolniejszy. Wszystkie dały co do bajtu ten
+sam wynik, łącznie z liczbą kroków każdego zdarzenia. Zdarzenie graniczne zawsze zatrzymuje się w tym samym kroku 1601, choć
+zegar pokazywał raz 19, a raz 35 sekund; bez limitu kończy się ortopozytonium po 1953 krokach. Domyślnie silnik nadal liczy
+sekundy — przejście na kroki zmieni wydruk eksperymentów 3–5, więc decyzję o nim i o wartości limitu zostawiamy autorowi.
+
 #### Który import kwantowy najłatwiej zastąpić klasyczną fizyką? (audyt 1326)
 
 Przejrzeliśmy wszystkie wielkości, które model bierze z mechaniki kwantowej i elektrodynamiki kwantowej, i oceniliśmy każdą

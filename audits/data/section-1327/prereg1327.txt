@@ -25,3 +25,23 @@ PRZEWIDYWANIA.  K1 TAK, K2 TAK, H1327 TAK.  Zdarzenie graniczne z 1323 przy N* (
 UJAWNIENIE.  Bez proby dymnej; budowa w all.sh jest pierwsza kompilacja z przelacznikiem.  Wiedza z 1323 (biegi X ~104 s, D ~123 s; W1 o-Ps
   dla zdarzenia granicznego).  Inne budzety zegarowe silnika (--crem-wallclock-budget-s, sciezka zapadania 90 s) poza zakresem.
   Drzewo b8aa8623 + ta zmiana.
+
+UZUPELNIENIE 1 (2026-12-25 20:07:12) -- WYNIKI (out/ana1327.txt, out/runs1327.log).
+CZASY.  Kompilacja 19:52:33; K1 123 s; C1 104 s; N* 19:56:21; S1, S2 po 102 s; S3a + S3b razem 195 s; DS1 + DS2 razem 239 s; ALLDONE 20:07:00.
+ODSTEPSTWA.  Brak.
+WYNIKI.
+ K1  = 1323 D1 (rc, summary, stderr bajtowo; CAPDUMP jako zbior); sigma_capture 7160,3 +/- 1342,55 b; brak STEP1327.
+ K2  C1 = 1323 W1 (to samo porownanie); sigma_capture 111,396 +/- 54,0272 b; gate=1: 0.
+ Kalibracja C1: 40 przebiegow, 28 939 krokow, 363,6 s, 79,60 krokow/s -> N* = 1600.  Najdluzsze: zdarzenie graniczne K 1,315249 eV, b 41,09 pm,
+   pass2: 1953 kroki, 20,5 s, o-Ps przy t 2,078 fs; nastepne 1016, 998, 980, 967 krokow (13 - 14 s).
+ H1327  S1 = S2 = S3a = S3b (sigma_capture 110,79 +/- 54,086 b) i DS1 = DS2 (7160,3 +/- 1342,55 b): rc, summary, stderr bajtowo, CAPDUMP
+   i STEP1327 (bez wall) jako zbiory -- wszystkie rowne.
+ Raport.  Przy N* jedyny przebieg z gate=1: zdarzenie graniczne pass2, krok 1601, t 2,038154 fs, Unresolved -- ten sam krok i t w S1, S2, S3a,
+   S3b; wall 18,8 / 19,4 s (S1, S2) i 34,2 / 34,8 s (S3a, S3b pod obciazeniem).  DS1 gate=1: 0 (max 1039 krokow); DS1 = K1 (summary).
+   S1 != C1 (110,79 wobec 111,396 b -- zdarzenie graniczne).
+WERDYKTY.  K1 TAK.  K2 TAK.  H1327 (GLOWNA) TAK.  Przewidywania trafione (gate=1 zdarzenia granicznego w tym samym kroku w kazdym biegu).
+PO FAKCIE (nie werdykt).  Pod obciazeniem (S3) 1601 krokow trwalo 34 s: bramka 20 s ucielaby zdarzenie okolo kroku 940, w innym miejscu niz
+  bez obciazenia -- to mechanizm 1323.  Zdarzenia poza granicznym koncza sie po <= 1039 krokach (D i X); graniczne potrzebuje 1953.
+DECYZJA.  Budzet w krokach usuwa zaleznosc wyniku eksp. 5 od szybkosci i obciazenia maszyny (H1327 TAK, takze w trybie domyslnym).
+  Przelacznik zostaje domyslnie wylaczony (regula 707); zmiana domyslna (budzet krokowy zamiast 20 s; wartosc do wyboru, np. N* 1600 =
+  dzisiejsze 20 s albo wieksza, ktora domyka zdarzenie graniczne) -- do decyzji autora, z reg.sh i walidacja.

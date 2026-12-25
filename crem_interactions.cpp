@@ -2995,7 +2995,11 @@ InteractionEvent simulateInteractionEvent(
     long stepCounter = 0;
     static const long stepBudget1327 = std::getenv("CREM_INTERACTION_STEP_BUDGET")
         ? std::atol(std::getenv("CREM_INTERACTION_STEP_BUDGET")) : 0;   // audit 1327
-    bool stepGate1327 = false;
+    int stepGate1327 = 0;   // 1: step budget, 2: wall-clock fuse (audit 1328)
+    // Audit 1328: with the step switch the wall-clock gate stays on as a fuse
+    // only when CREM_INTERACTION_WALLCLOCK_S is set explicitly.
+    static const bool wallFuse1328 = stepBudget1327 > 0
+        && std::getenv("CREM_INTERACTION_WALLCLOCK_S") != nullptr;
     // Photon process of the stochastic mode (audit 549): own stream, and a
     // Poisson threshold whatever --emission says -- a pass radiates a small
     // fraction of one quantum, so the deterministic threshold (fire when the
@@ -3179,7 +3183,7 @@ InteractionEvent simulateInteractionEvent(
                          "wall=%.3f out=%s t=%.6e\n",
                          std::isfinite(forcedHazardLevel) ? "pass2" : "pass1",
                          result.kineticEnergyEv, result.impactParameter,
-                         stepCounter, stepGate1327 ? 1 : 0,
+                         stepCounter, stepGate1327,
                          std::chrono::duration<double>(
                              std::chrono::steady_clock::now() - wallClockStart).count(),
                          interactionOutcomeName(outcome), endpoint.time);
@@ -3299,18 +3303,21 @@ InteractionEvent simulateInteractionEvent(
         // top-level trajectory steps instead of seconds, so that the outcome
         // no longer depends on the machine's speed or load (audit 1323: one
         // boundary event of experiment 5 flips between Unresolved and o-Ps at
-        // 20 s).  With the switch the wall-clock gate is off.
+        // 20 s).  With the switch the wall-clock gate is off, unless
+        // CREM_INTERACTION_WALLCLOCK_S is set explicitly (audit 1328: fuse,
+        // gate=2 in the STEP1327 line).
         ++stepCounter;
-        if (stepBudget1327 > 0) {
-            if (stepCounter > stepBudget1327) {
-                stepGate1327 = true;
-                return finish(InteractionOutcome::Unresolved, state);
-            }
-        } else if ((stepCounter & 0x7) == 0
+        if (stepBudget1327 > 0 && stepCounter > stepBudget1327) {
+            stepGate1327 = 1;
+            return finish(InteractionOutcome::Unresolved, state);
+        }
+        if ((stepBudget1327 <= 0 || wallFuse1328)
+            && (stepCounter & 0x7) == 0
             && configuration.eventWallClockBudgetSeconds > 0.0) {
             const double spent = std::chrono::duration<double>(
                 std::chrono::steady_clock::now() - wallClockStart).count();
             if (spent > configuration.eventWallClockBudgetSeconds) {
+                if (stepBudget1327 > 0) stepGate1327 = 2;
                 return finish(InteractionOutcome::Unresolved, state);
             }
         }

@@ -1,0 +1,26 @@
+PREREG 1328 2026-12-25 20:10:39 -- LICZBA KROKOW ZDARZENIA EKSP. 5 W FUNKCJI ENERGII WIAZKI: CZY JEDEN BUDZET KROKOWY WYSTARCZA OD 1e-4 eV DO 3 eV
+(SILNIK: BEZPIECZNIK ZEGAROWY DO PRZELACZNIKA 1327, DOMYSLNIE BEZ ZMIAN).
+Polecenie autora: "Zgodnie z rekomendacja" (po 1327: najpierw pomiar krokow, potem ewentualna zmiana domyslna).
+USTALENIE PRZED PREREGIEM.  Bramka zdarzenia (20 s) i przelacznik 1327 dzialaja tylko w eksp. 5 (runInteractionExperiment, jedyny wywolujacy
+  simulateInteractionEvent); eksp. 3 - 4 (showBeamStatistics) ich nie uzywaja.  Wiersz tabeli przelacznikow Model.md dla
+  CREM_INTERACTION_WALLCLOCK_S ("eksp. 3-5", od 495) i skopiowany z niego wiersz 1327 sa bledne -- poprawka na "eksp. 5" w tym audycie.
+ZMIANA (crem_interactions.cpp).  Z CREM_INTERACTION_STEP_BUDGET bramka zegara jest nadal wylaczona, chyba ze CREM_INTERACTION_WALLCLOCK_S jest
+  ustawione jawnie -- wtedy dziala jako bezpiecznik (gate=2 w linii STEP1327).  Bez przelacznika kroku kod jak dotad; z samym przelacznikiem
+  jak w 1327.  Regula 707 (przelacznik, domyslnie bez zmian): kontrola plikow K1, K2; bez reg.sh i walidacji.  -fsyntax-only: 1 ostrzezenie
+  (istniejace).
+BIEGI (runs/all.sh, HEAD w scratchpad s1328, kolejno).
+  K1  domyslnie, 50 zdarzen, seed 551 (= 1327 K1).  K2  CREM_FIXED_IMPACT_SIGMA=1, N 1600, bez WALLCLOCK, 20 zdarzen (= 1327 S1).
+  E_K  K = 3, 0,6, 0,1, 0,01, 0,001, 0,0001 eV, --interaction-energy-sigma-ev 0 (wiazka jednoenergetyczna; b domyslnie Rayleigh 60 pm),
+       20 zdarzen, seed 551, N 1e12, bezpiecznik 120 s.
+REGULY (ana1328.py).
+ K1  K1 = 1327 K1: rc, summary, stderr bajtowo, CAPDUMP jako zbior, brak STEP1327.
+ K2  K2 = 1327 S1: to samo plus linie STEP1327 bez wall jako zbior.
+ H1328 (GLOWNA)  N_rec = najmniejsze z {1600, 2000, 4000, 10000} >= max krokow wszystkich przebiegow zakonczonych (gate 0) w E_K oraz
+     1327 C1 i DS1; TAK, gdy N_rec istnieje i zaden przebieg z bezpiecznikiem (gate=2) nie ma krokow < N_rec (tzn. przy N_rec o kazdym
+     przebiegu skanu rozstrzyga licznik krokow, nie zegar 120 s).
+ Raport na energie: przebiegi, pass2, zakonczone, gate=2, kroki (mediana, 90 %, max), kroki/s, max wall, wyniki przebiegow, liczba
+     zakonczonych powyzej 1600 / 2000 / 4000 / 10000, linia sigma_capture.
+PRZEWIDYWANIA.  K1, K2 TAK.  Kroki rosna przy malej energii (dluzszy przelot, maximumFlightTime ~ 1 / predkosc); zgaduje H1328 NIE (przy
+  1e-4 eV przebiegi albo powyzej 10000 krokow, albo uciete bezpiecznikiem wczesniej).  Bez mocnego przewidywania dla 3 eV.
+UJAWNIENIE.  Bez proby dymnej.  Wiedza z 1327: przy domyslnej konfiguracji max 1039 krokow (poza zdarzeniem granicznym 1953), 79,6 krokow/s.
+  Drzewo 6dc2845b + ta zmiana.

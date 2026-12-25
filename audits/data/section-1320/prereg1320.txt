@@ -21,3 +21,16 @@ DECYZJA  R2-R4 TAK -> zmiana domyslna nieuzasadniona (brak mierzalnego wplywu na
   844 / 847 i walidacja autora.  Silnik bez zmian.
 LIMITS.  200 zdarzen; jedno ziarno; tylko e+ e- w eksp. 5.
 UJAWNIENIE.  Skrypty napisane przed preregiem, nie uruchomione.
+
+UZUPELNIENIE 1 (2026-12-25 13:54:14)
+CZASY.  Kompilacja 13:35:39, D 13:42:56, T 13:49:51, ALL 13:54:10 (rc 0); ana1320.py 13:54.
+ODSTEPSTWA.  Brak.  distributions/ czyste.
+WYNIKI.  D = T = ALL w linii "Capture observables" znak w znak: sigma_capture 8333,21 +- 772,52 b, para:ortho 43,5984 : 140,646,
+  <sigma/sigma_K> 0,9212.  Pierwszy przebieg 200/200 Scattering we wszystkich; powtorka wymuszona o-Ps 150, p-Ps 46, Scattering 3,
+  Unresolved 1 we wszystkich (z = 0).  Przelacznik dziala: wszystkie 400 wierszy CAPDUMP rozni sie w dalszych cyfrach, a jedyny
+  bliski przelot (r_min 0,318 pm) ma |dE| 14,2 eV (D), 5,98 eV (T), 2,19 eV (ALL).
+WERDYKTY.  R1 TAK (linia identyczna z 1314 D).  R2 TAK (dsigma 0).  R3 TAK (z 0 / 0).  R4 TAK.  R5 TAK.
+PO FAKCIE (nie werdykt).  Wplyw postaci czesci sektora spinowego na wyniki eksp. 5 jest ponizej drukowanej dokladnosci
+  (6 cyfr sigma, 6 cyfr para:ortho); zmienia sie tylko bilans energii jedynego bliskiego przelotu (0,5 % zdarzen).
+DECYZJA.  Zmiana domyslna nieuzasadniona: brak mierzalnego wplywu na eksp. 5, argument kowariancji z 570 zostaje.  Przelacznik
+  CREM_SPIN_PART_INSTANT (832) zostaje do biegow celowo bliskich (opisany w Model.md).  Watek 1310-1320 zamkniety.  Silnik bez zmian.

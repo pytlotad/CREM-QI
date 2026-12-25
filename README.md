@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy warto to poprawiać? Nie (audyt 1320)
+
+Sprawdziliśmy, co by się stało, gdybyśmy w zwykłym eksperymencie zderzeń elektronu z pozytonem użyli tej drugiej postaci
+poprawki Thomasa, przy której bilans energii w bliskich przelotach jest lepszy. Wynik: przekrój na wychwyt i proporcje
+parapozytonium do ortopozytonium wychodzą identyczne do ostatniej drukowanej cyfry. Bliskie przeloty są w tym eksperymencie
+zbyt rzadkie, żeby cokolwiek zmienić. Zostawiamy więc silnik tak, jak jest; przełącznik zostaje do specjalnych biegów.
+
 #### Znaleźliśmy winowajcę: postać poprawki Thomasa w ruchu (audyt 1319)
 
 Skoro nieruchome sprawdzenia nic nie dały, wróciliśmy do prawdziwych przelotów z audytu 1313 i po kolei zamienialiśmy

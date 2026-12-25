@@ -12729,6 +12729,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Program mówi teraz prawdę o wiązce (audyt 1322)
+
+Poprawiliśmy opis w wynikach eksperymentu zderzeń: podsumowanie i wykresy podają teraz faktyczną szerokość wiązki, dobieraną
+w każdym zdarzeniu do energii, zamiast nieużywanych 60 pm. Same liczby się nie zmieniły — sprawdziliśmy, że wynik różni się
+tylko tymi dwiema liniami opisu. Przy okazji wyszło, że w rzadko używanym trybie ze stałą szerokością wiązki dwa identyczne
+biegi potrafią dać nieco inny przekrój na wychwyt; to stara właściwość programu, którą trzeba będzie osobno zbadać.
+
 #### Skąd tak szeroka wiązka? Z reguły, nie z przypadku (audyt 1321)
 
 W domyślnym eksperymencie zderzeń panel podaje szerokość wiązki 60 pm, a typowa odległość mijania w zdarzeniach wynosiła

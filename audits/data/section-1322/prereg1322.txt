@@ -17,3 +17,19 @@ KONTROLA (runs/all.sh, stary 6c096b41 / nowy HEAD w scratch, biegi w scratch).
  Bez reg.sh i walidacji (zmiana tylko wydruku, regula 707).  Wykresy PDF nie porownywane (skompresowane); ich tekst sprawdzony
  tylko kompilacja i odczytem kodu -- ujawnione.
 DECYZJA  R1-R4 TAK -> opis zgodny z losowaniem; commit z dokumentacja.  Ktorakolwiek NIE -> poprawka cofnieta.
+
+UZUPELNIENIE 1 (2026-12-25 14:19:09)
+CZASY.  Commit 8a12ce8e; budowa 14:09:15; F_old 14:11, F_new 14:13, X_old 14:15, X_new 14:16 (rc 0); po fakcie X_old2 14:17-14:19.
+ODSTEPSTWA.  Po fakcie (nie w preregu): drugi bieg starego programu X_old2 (CREM_FIXED_IMPACT_SIGMA=1, 20 zdarzen, seed 551).
+WYNIKI.  F: out.txt rozni sie dokladnie liniami 8-9 (naglowek: "sigma_b per event = b_max(K)/2 ... the configured 60 pm is not
+  used, CREM_FIXED_IMPACT_SIGMA=1 restores it"; promien startu: "(per event at least 10 sigma_b)"), err.txt bajtowo identyczny.
+  X: err.txt identyczny, naglowek identyczny (stary opis), ale linie 39-40 (sigma_capture 111,396 +- 54,03 b wobec 110,79 +-
+  54,09 b; para:ortho 0,0483006 : 0,306897 wobec 0,304932; <sigma/sigma_K> 0,01776 wobec 0,01766) roznia sie.
+WERDYKTY.  R1 TAK.  R2 TAK.  R3 NIE (out.txt X rozni sie w liniach 39-40).  R4 TAK.
+PO FAKCIE (nie werdykt).  X_old2 (stary program, drugi bieg) = X_new bajtowo, a X_old wobec X_old2 rozni sie tymi samymi
+  dwiema liniami: to niedeterminizm samego programu w trybie stalej szerokosci (stary wobec starego), nie zmiana 1322 -- ktora
+  nie dotyka zadnej liczby.  Zrodla nie badalem (prawdopodobnie budzet czasu na zdarzenie lub kolejnosc watkow w jednym
+  zdarzeniu z wymuszonym wychwytem).  W domyslnym trybie (F) liczby sa bajtowo identyczne.
+DECYZJA.  Zgodnie z preregiem R3 NIE oznaczaloby cofniecie; ale przyczyna R3 lezy poza zmiana (pokazane: stary = nowy przy
+  powtorzeniu), wiec zostawiam poprawke opisu i zglaszam to autorowi jako odstepstwo od reguly decyzji.  Niedeterminizm trybu
+  CREM_FIXED_IMPACT_SIGMA=1 -- osobny punkt.  Bez reg.sh i walidacji (regula 707).

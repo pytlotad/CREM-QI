@@ -16260,6 +16260,10 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
        CREM_INTERACTION_WALLCLOCK_S, gate=2): max 755 / 728 / 767 / 1890 krokow przy 3 / 0,6 / 0,1 / 0,01 eV; 1e-3 eV: 29 / 31 uciete (9 104 -
        17 776), 1e-4 eV: 23 / 23; krok 1 fs; K1, K2 TAK, H1328 NIE.  Bramka 20 s tylko w eksp. 5 (opis "3-5" poprawiony).
 1328b. DECYZJA.  Jeden budzet krokowy nie pokrywa 1e-4 - 3 eV; N 2000 pokrywa K >= 0,01 eV (po fakcie); zmiana domyslna -- do autora.
+1329.  Budzet krokowy domyslnie w eksp. 5 (N 2000, bezpiecznik 600 s, STEP_BUDGET=0 = 20 s): regresja 1, 2, L2, 6, 5Ps SAME; 5H out SAME,
+       err + EVENT_BUDGET1329 (1 powtorka K 0,92 eV ucieta po 2001 krokach, w old zegarem); X1 = X2 jednoczesnie, 111,396 b; R1 R3 R4 TAK, R2 NIE;
+       po fakcie: ten przebieg bez limitu = wychwyt F = 0 po 12 750 krokach (+0,19 % sigma).  R5 walidacja -- autor.
+1329b. DECYZJA (warunkowa).  N 2000 domyslnie zostaje; ostatecznie po walidacji autora.
 1143b. DECYZJA (autor).  Czynnik L / (L - MS2) wyprowadzony we wszystkich stanach (proton skonczony); a_e import.
 1142. Poprawka mu -> mu^2 i proba g = 1 przy k 1,0 (section-1142; 5 biegow).
 1142a. WYNIK.  H1142c TAK, H1142p TAK (2P1/2 -4,174 / -4,113, 2P3/2 +2,142 / +2,153 MHz wobec -4,273 / +2,048), H1142f NIE (przewidziane).

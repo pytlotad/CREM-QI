@@ -12729,6 +12729,15 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Wynik eksperymentu 5 już nie zależy od komputera (audyt 1329)
+
+Od teraz każde zdarzenie eksperymentu 5 ma limit 2000 kroków ruchu zamiast 20 sekund. Zegar został tylko jako bezpiecznik
+na 10 minut, na wypadek bardzo wolnej maszyny. Sprawdziliśmy starą i nową wersję na tych samych biegach: wszystkie wyniki
+są takie same, a w eksperymencie 5 dla wodoru pojawia się tylko nowa linia informująca, że jedna powtórka zdarzenia została
+przerwana — dokładnie ta, którą stary limit 20 sekund też przerywał. Zdarzenie, które w audycie 1323 kończyło się różnie
+zależnie od komputera, teraz zawsze kończy się ortopozytonium, także gdy dwa biegi idą naraz. Kto chce starego zachowania,
+ustawia `CREM_INTERACTION_STEP_BUDGET=0`.
+
 #### Ile kroków potrzebuje zdarzenie przy różnych energiach? (audyt 1328)
 
 Zanim zamienimy sekundy na kroki na stałe, zmierzyliśmy, ilu kroków potrzebuje jedno zdarzenie eksperymentu 5 przy

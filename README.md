@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy prototyp można już przenieść do silnika? Nadal nie (audyt 1324)
+
+Sprawdziliśmy od nowa, według tych samych czterech warunków co w audycie 987, każdą rzecz, którą prototyp pola lokalnego
+umie dziś policzyć — 24 pozycje. Żadna nie przechodzi. Tam, gdzie prototyp wyprowadza coś, co silnik wpisuje z zewnątrz,
+robi to mniej dokładnie, często o wiele rzędów. W kilku miejscach daje dokładnie tę samą liczbę co silnik, więc przeniesienie
+niczego by nie zmieniło. Dwie rzeczy wypadają blisko pomiaru: czas życia stanu 2p wodoru (o 2,4 % za krótki, silnik o 0,27 %)
+i linia 2P (dwa razy dalej od pomiaru niż silnik). Obie działają jednak tylko dzięki polu, które w prototypie promieniuje
+w sposób ciągły, a silnik promieniuje wyłącznie pojedynczymi fotonami. Żeby je przenieść, trzeba by najpierw zmienić tę
+podstawową decyzję, a wcześniejsze próby pokazały, że byłoby to tysiące razy wolniejsze i nie dałoby poprawnego zaniku.
+Prototyp zostaje więc tym, czym był: dowodem, że część wpisanych reguł da się otrzymać z ruchu.
+
 #### Wynik, który zależy od szybkości komputera (audyt 1323)
 
 Zbadaliśmy, dlaczego dwa identyczne biegi dały nieco inny przekrój na wychwyt. Każde zdarzenie ma limit 20 sekund

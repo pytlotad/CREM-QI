@@ -1,0 +1,67 @@
+AUDYT 1324 -- PONOWNY PRZEGLAD WDROZENIA PROTOTYPU (KRYTERIUM 987).  Zrodla: Model.md (tabela stanu 21 wierszy, tabela importow prototypu,
+lista importow silnika), dziennik 987 - 1323.  Pomiary: tau 2p 1,600(4) ns (Bickel i Goodman 1966); 2P3/2 - 2P1/2 10 969,045 MHz (Hagley
+i Pipkin 1994); 1S - 2S H (Parthey i in. 2011); HFS 1S H (Hellwig i in. 1970); Ps 1S HFS (Ritter i in. 1984), 1S - 2S (Fee i in. 1993),
+n = 2 (Gurung 2020, Hagena 1993, Sheldon 2023).
+(a) zastepuje import i zmienia liczbe / usuwa import (tozsamosc = NIE, lekcja 988); (b) stosunek odchylek prototyp / silnik < 10;
+(c) bez otwartego wyboru konstrukcji; (d) odpowiednik w silniku TAK / CZESC.
+
+NR WIERSZ | Q1 prototyp | Q2 silnik | a b c d -> wynik
+ 1 blokada J (poziom n) | przyciaganie wyprowadzone, cel 2 pi n import (S3) | zasada I, torus z zatrzasku fali | a NIE (cel importem
+   w obu) b TAK (J - n <= 2,4e-5) c TAK d CZESC -> NIE
+ 2 energia = Bohr(J) | wyprowadzone, 4,6e-6 | poziom z regul, 1S - 2S -0,0038 MHz = 1,6e-12 (1141) | a NIE b NIE (x ~3e6) -> NIE
+ 3 blokada L, J_r | przyciaganie wyprowadzone, cel = SLIP pi import | #6 (Maslow) | a NIE (ta sama liczba) -> NIE
+ 4 Sommerfeld | wyprowadzone; H 2S 1,00005, reszta -1,8 MHz (1210) | #21 wzor dokladny; 1S - 2S 1,6e-12 | a NIE (wzor silnika jest
+   dokladny -- przeniesienie tylko pogorszy) b NIE (7e-10 wobec 1,6e-12, x ~470; w 987 x 60 -- silnik poprawil sie od 1013) -> NIE
+ 5 precesja BMT | wyprowadzone, 6,6e-4 | BMT w 3D (7.3) | a NIE (juz w silniku) -> NIE
+ 6 ciemnosc stanu zablokowanego | R = (Gamma T / pi)^2 | silnik promieniuje tylko fotonami (328) | a NIE (brak importu do zastapienia)
+   d NIE -> NIE
+ 7 2P3/2 - 2P1/2 (SPHI, L = |kappa|) | Dirac z ksztaltu orbity, n 2 -2,23e-3 (1068) | k = L + sigma (#17/#21, zasada Keppelera 9.6),
+   10 969,0644 MHz (+1,8e-6, +1,3 sigma) | a NIE (tozsamosc z Keppelerem, 1138) b NIE (x ~1200) c NIE (SPHI/CHISP 0, warunkowo) d NIE
+   (K1 - K7, 1138) -> NIE
+ 8 Darwin stanow S | skok -pi/C^2 = import 17 (988); L = |kappa| = 1: reszty do 0,38 MHz (1129) | #17 | a NIE (tozsamosc) b NIE (0,38 wobec
+   0,0038 MHz) c NIE d NIE (1138) -> NIE
+ 9 HFS S wodoru | import <S1.S2> + Fermi (2/3 klasyczne od 1179 = ta sama liczba); 1S +1,6e-4 | E_F(1 + a_e) + #26, reszta -4,56e-6 |
+   a NIE (tozsamosc 2/3) b NIE (x 35) -> NIE
+10 Ps 1S, 1S - 2S | tor 1116 + QED (wariant A) = LO do 1e-5; HFS = silnik -0,014 MHz (1270) | #10, #11, #16, #24 | a NIE (wspolczynniki
+   importem w obu; liczba = silnik) b TAK -> NIE
+11 Ps n = 2 nu_J | regula Q (import), tor + QED = silnik do 0,06 MHz (1267) | #18 regula Q | a NIE (tozsamosc) b TAK -> NIE
+12 przejscie 2 -> 1: czestosc | dudnienie kopii = E2 - E1 do 1e-5 | foton = roznica poziomow z regul | a NIE (silnik dokladny z
+   konstrukcji, bez importu liczby) d NIE (brak pola kopii) -> NIE
+13 skalowanie tempa w C | wykladnik 1,07 / 1,02 | tempo E1 z fali EBK (zasada II) | a NIE (nie usuwa zasady II) d NIE -> NIE
+14 tau 2p (L7) | W = a0/(2 mu) (1156): 0,976 x 1,600 ns = 1,5616 ns (-2,4 %, -9,6 sigma), F = 0 = F = 1; Ps 0,983 x QM (teoria, nie
+   odniesienie) | 1,59572 ns (-0,27 %, -1,07 sigma; fala EBK hbar^2, 738) | a NIE (L7 nadal wymaga modu -- zasada II, reguly Delta l #3,
+   zarodka DELTA / eps (1153), Borna -- zaden import silnika nie znika) b TAK (stosunek 8,97 < 10; w 987 NIE przy 6 - 8 %) c NIE
+   (konstrukcja kopii warunkowa, W warunkowo) d NIE (pola lokalnego brak; 328, 1150 - 1152) -> NIE
+15 regula Delta l | import (symetria stanu s) | #3 | a NIE -> NIE
+16 ksztalt stanu (mod) | import (zasada II), przekrycie 0,69 / 0,17 / 0,61 | zasada II | a NIE -> NIE
+17 regula Borna | import (zasada III) | zasada III | a NIE -> NIE
+18 prowadzenie 1116, linia 2P | 10 969,0888 MHz = 2,733066 cm = 45,364506 ueV (+0,0438 MHz, +2,9 sigma) = dynamika +0,0196 + odczyt
+   bez QED 2P +0,0244 (1173) | 10 969,0644 MHz = 2,733072 cm = 45,364405 ueV (+0,0194, +1,3 sigma) | a NIE (linia = silnik w
+   granicy odczytu; regula k = L + sigma w silniku jest ta sama zasada) b TAK (x 2,3) c NIE (decyzja warunkowa 1116, okno U0) d NIE
+   (1134 P1: silnik bez ciaglego promieniowania, F1 zbedne; orbity L = k != Langer, 1138) -> NIE
+19 odrzut Barkera - Glovera w torze 1116 | wyprowadzone (1074; biegi 1128, 1129, 1167 - 1169), 2P3/2 -0,0007 MHz | #21 z czlonem
+   odrzutu, od 1298 takze czlon l BG | a NIE (wzor = wzor silnika, tozsamosc; nic do zmiany) b TAK c TAK d TAK -> NIE (tylko a)
+20 przestrzen pol konfiguracyjna | wyprowadzone (1170): wariant fizyczny daje 1S - 2S -2 683 900 MHz | silnik w zmiennych wzglednych |
+   a NIE (wynik strukturalny, bez importu) -> NIE
+21 prowadzenie 1133 (Langer, CHISP 0) | warunkowe, od 1136 lamie zasade I; bez linii | -- | a NIE (bez linii) c NIE d CZESC (orbity
+   Langera), ale 1134 P1 -> NIE
+22 FSEG (1196 - 1197) | kontakt raz na okres stanu S; tempo 1,00003 - 1,00014; stala 2 Z mu^2 import | QR = 2 mu^2 / T przy L Langera |
+   a NIE (tozsamosc, 1197) b TAK c TAK d TAK -> NIE (tylko a)
+23 basen n (1273 - 1275) | wybor n z dynamiki warunkowo; granica J_b 1,542 = cecha konstrukcji TAUF (1274); wychwyt 0,95 -> 1 w 3,8e5 j.a.
+   (H) / 1,9e5 j.a. (Ps) | zatrzask fali wybiera torus od razu (zasada I, bez numeru) | a NIE (cel 2 pi n i regula S / hbar zostaja
+   importem, 1282) c NIE (TAUF, KAPPA) d CZESC -> NIE
+24 kontakt w locie z reguly QR (1305) | to regula silnika, nie prototypu | juz w silniku: wydruk 1306 - 1307, zdarzenie za
+   przelacznikiem CREM_INFLIGHT_EVENT (1308 - 1309) | a NIE (nic do przeniesienia) -> NIE
+
+WYNIK KRYTERIUM.  0 / 24 pozycji spelnia (a) - (d) naraz.  Pozycje spelniajace b, c, d i padajace tylko na (a) (tozsamosc): 19 (odrzut BG),
+  22 (FSEG).  Pozycje z (b) TAK, ale c / d NIE: 14 (tau 2p), 18 (linia 2P toru 1116).
+ZMIANY WOBEC 987.  L7 (wiersz 14): b NIE -> TAK (W = a0/(2 mu), 1156), a, c, d bez zmian.  L3 / L1 (wiersze 2, 4): b jeszcze dalej od
+  progu, bo silnik poprawil 1S - 2S (1,3e-9 -> 1,6e-12).  L4 / L5a (wiersze 7, 8): (a) TAK w 987 dla L5a odpadlo w 988 (tozsamosc); SPHI
+  daje strukture Diraca bez 9/8, ale to ta sama zasada co import silnika (Keppeler, 1137 - 1138), b NIE, d NIE.  Nowe pozycje po 987
+  (18 - 24): wszystkie NIE; dwie (19, 22) to tozsamosci juz zapisane w Model.md.
+KANALY.  Wodor F = 0 / F = 1 i p-Ps / o-Ps: zaden wynik kryterium nie zalezy od kanalu (wiersze 9 - 11, 14, 18 oceniane jednakowo w obu
+  kanalach; tau 2p F = 0 = F = 1, linia 2P: dynamika F = 0 +0,0160 / F = 1 +0,0232 MHz, 1163).
+OGOLNIE.  Prototyp nadal nie ma niczego do wdrozenia: tam, gdzie wyprowadza to, co silnik importuje, robi to slabiej (wiersze 2, 4, 7, 8, 9)
+  albo daje dokladnie te sama liczbe (10, 11, 19, 22); tam, gdzie jest blisko pomiaru (14, 18), zalezy od konstrukcji, ktorej silnik nie ma
+  (pole lokalne, ciagle promieniowanie -- 328).  Wdrozenie wymagaloby najpierw odwrocenia 328 (silnik promieniuje polem, nie fotonami),
+  czego 1150 - 1152 nie uzasadnily.

@@ -25,3 +25,16 @@ UJAWNIENIE.  Przed tym preregiem przeczytalem: prereg i przeglad 987, decyzje 98
   1293, 1305 - 1309 z dziennika, obie tabele prototypu w Model.md, wiersze silnika tau 2p (1,59572 ns od 738), import 21 z czlonem BG.
   Oczekuje H1324 TAK; jedyna znana mi zmiana litery wobec 987: L7 (b) -- przy W = a0/(2 mu) (1156) tau 2p 0,976 x pomiaru, odchylka
   -2,4 % wobec -0,27 % silnika (stosunek ok. 9 < 10), w 987 6 - 8 % (NIE).  Drzewo d679d03a.
+
+UZUPELNIENIE 1 (2026-12-25 16:10:42, po przegladzie).
+CZASY.  Przeglad -> out/review1324.txt (16:10); bez biegow.
+ODSTEPSTWA.  Pozycja 23 (basen n) pokrywa sie czesciowo z wierszem 1 tabeli (ten wiersz cytuje 1273 - 1275); oceniona osobno, jak w preregu.
+WYNIKI.  R1 TAK (24 / 24 pozycji z ocena a - d).  R2 TAK (zmiany wobec 987: L7 b NIE -> TAK przy W = a0/(2 mu), stosunek 8,97; wiersze 2, 4
+  dalej od progu po poprawie silnika 1S - 2S; nowe pozycje 18 - 24 wszystkie NIE).  Pozycje padajace tylko na (a) -- tozsamosc: 19 (odrzut
+  BG), 22 (FSEG); z (b) TAK, ale c / d NIE: 14 (tau 2p 1,5616 ns, -9,6 sigma, wobec silnika 1,59572 ns, -1,07 sigma), 18 (linia 2P
+  10 969,0888 MHz, +2,9 sigma, wobec silnika 10 969,0644 MHz, +1,3 sigma).
+WERDYKTY.  H1324 (GLOWNA) TAK: zaden element nie spelnia (a) - (d) naraz.
+PO FAKCIE (nie werdykt).  Jedyna droga do wdrozenia to odwrocenie 328 (promieniowanie polem zamiast fotonow), bo wszystkie pozycje blisko
+  pomiaru (14, 18) zaleza od pola lokalnego / ciaglego promieniowania; 1150 - 1152 pokazaly, ze to kosztuje 1e3 - 1e6 x czasu i nie daje
+  zaniku wykladniczego z dynamiki.
+DECYZJA.  Bez przeniesienia (jak 988 i 1134); prototyp zostaje dowodem offline.  Silnik bez zmian.

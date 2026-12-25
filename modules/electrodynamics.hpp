@@ -4946,6 +4946,20 @@ inline int spinPartInstantMask() {
         return m; }();
     return mask;
 }
+// Audit 1312 (probe): CREM_SPIN_PART_OFF=<list of Mq, qM, MM, T> REMOVES the named parts of the retarded spin sector (same
+// letters as CREM_SPIN_PART_INSTANT above, no instantaneous replacement).  Unset: bit for bit unchanged.
+inline int spinPartOffMask() {
+    static const int mask=[]{
+        const char* e=std::getenv("CREM_SPIN_PART_OFF");
+        if(!e) return 0;
+        const std::string s(e); int m=0;
+        if(s.find("Mq")!=std::string::npos) m|=1;
+        if(s.find("qM")!=std::string::npos) m|=2;
+        if(s.find("MM")!=std::string::npos) m|=4;
+        if(s.find('T')!=std::string::npos) m|=8;
+        return m; }();
+    return mask;
+}
 inline thread_local bool gSpinFieldNoCharge=false, gSpinFieldNoDipole=false, gSpinNoThomas=false;   // audit 832
 
 inline ElectromagneticField fieldFromOtherParticleAt(
@@ -5837,10 +5851,11 @@ inline MutualForces retardedExternalForces(const State& s,
     // leaving it in meant the moments still steered the orbit while the
     // ablation claimed they did not.
     const int instantParts=gDipoleForceEnabled?spinPartInstantMask():0;   // audit 832, 0 unless CREM_SPIN_PART_INSTANT
-    const ElectromagneticField secondDipoleField=(gDipoleForceEnabled&&!(instantParts&1))
+    const int silencedParts=instantParts|(gDipoleForceEnabled?spinPartOffMask():0);   // audit 1312, = instantParts unless CREM_SPIN_PART_OFF
+    const ElectromagneticField secondDipoleField=(gDipoleForceEnabled&&!(silencedParts&1))
         ?retardedMagneticDipoleField(s.firstPosition,s.time,history,s,false)
         :ElectromagneticField{};
-    const ElectromagneticField firstDipoleField=(gDipoleForceEnabled&&!(instantParts&1))
+    const ElectromagneticField firstDipoleField=(gDipoleForceEnabled&&!(silencedParts&1))
         ?retardedMagneticDipoleField(s.secondPosition,s.time,history,s,true)
         :ElectromagneticField{};
     if(std::getenv("POSITRONIUM_DEBUG_FIELDS")) {
@@ -5869,8 +5884,8 @@ inline MutualForces retardedExternalForces(const State& s,
 
     // Third and last path by which the moments steer the orbit, gated with
     // the other two so that CREM_NO_DIPOLE_FORCE means what it says.
-    gSpinFieldNoCharge=(instantParts&2)!=0; gSpinFieldNoDipole=(instantParts&4)!=0;   // audit 832
-    MutualForces tensorGradient=(gDipoleForceEnabled&&(instantParts&6)!=6)
+    gSpinFieldNoCharge=(silencedParts&2)!=0; gSpinFieldNoDipole=(silencedParts&4)!=0;   // audit 832 / 1312
+    MutualForces tensorGradient=(gDipoleForceEnabled&&(silencedParts&6)!=6)
         ?MutualForces{covariantDipoleGradientForce(s,history,true),
                       covariantDipoleGradientForce(s,history,false)}
         :MutualForces{};
@@ -5952,7 +5967,7 @@ inline MutualForces retardedExternalForces(const State& s,
         std::getenv("CREM_LAB_SPIN_MOMENTA")!=nullptr;
     MutualForces hiddenRate;
     if(!labSpinMomenta&&hiddenMomentumForce&&gDipoleForceEnabled) {
-        gSpinFieldNoCharge=(instantParts&2)!=0; gSpinFieldNoDipole=(instantParts&4)!=0; gSpinNoThomas=(instantParts&8)!=0;   // audit 832
+        gSpinFieldNoCharge=(silencedParts&2)!=0; gSpinFieldNoDipole=(silencedParts&4)!=0; gSpinNoThomas=(silencedParts&8)!=0;   // audit 832 / 1312
         hiddenRate={covariantSpinMomentumForce(s,history,true),
                     covariantSpinMomentumForce(s,history,false)};
         gSpinFieldNoCharge=gSpinFieldNoDipole=gSpinNoThomas=false;

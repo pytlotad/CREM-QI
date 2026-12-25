@@ -1,0 +1,25 @@
+PREREG 1312 2026-12-25 01:52:04 -- KTORY CZLON OPOZNIONEGO SEKTORA SPINOWEGO LAMIE ENERGIE PARY W BLISKICH PRZELOTACH e+ e- (SONDA
+CREM_SPIN_PART_OFF, DOMYSLNIE BEZ ZMIAN).
+POLECENIE.  "Zgodnie z rekomendacja" (kandydat 1 po 1311: rozdzielic drogi dipoli).
+WIEDZA PRZED PREREGIEM.  1311: bez sil dipolowych (CREM_NO_DIPOLE_FORCE) |dE| 0,0128 / 0,0070 eV (b 30 / 60 pm), jednakowe w
+  zdarzeniach, bez wiazan; bazowe 17,6 / 0,058 eV; natychmiastowe Coulomb + Darwin + ladunek-dipol 1,14 / 0,040 eV.  Odczyt kodu:
+  sektor spinowy sumy opoznionej (retardedExternalForces) ma cztery czlony, nazwane w audycie 832 (CREM_SPIN_PART_INSTANT podmienia
+  je na postac natychmiastowa): Mq pole momentu na ladunek, qM pole ladunku na nosnik momentu (gradient + ped ukryty, spin-orbita),
+  MM moment-moment, T odrzut Thomasa.  Komentarz w kodzie (sekcja audytu 58, przy CREM_DIPOLE_INSTANTANEOUS_BELOW): w glebokim
+  przelocie zwiazanym opozniona sila gradientu sledzi opozniona pozycje i moment partnera; jej praca dawala bledy energii 40-400
+  k/r0 -- "wybor modelowy, przelacznik, nie poprawka".  Ten opis dotyczy przelotow zwiazanych; dla swobodnych nie mierzony.
+KOD (modules/electrodynamics.hpp).  CREM_SPIN_PART_OFF=<Mq,qM,MM,T> (sonda): USUWA wymienione czlony (te same flagi co 832, bez
+  natychmiastowego zastepstwa).  Bez przelacznika bit w bit (regula 707: kontrola plikowa bajtowa).
+BIEGI (runs/all.sh).  F stary 9afb04d4 / nowy.  e+e- 0,5 eV, b 30 / 60 pm, 20 zdarzen, seed 1310: A0, OMq, OqM, OMM, OT, OALL.
+REGULY (ana1312.py; mediana |dE| zdarzen Scattering).
+ R1  F stary = nowy bajtowo.  Przewidywanie: TAK.
+ R2  OALL: kazde zdarzenie dE = 1311 AD do 1e-4 eV (b 30 i 60).  Przewidywanie: TAK.
+ R3  (glowna) OqM: mediana <= 0,1 x A0 przy b 30 (spin-orbita / gradient ladunku).  Przewidywanie: TAK.
+ R4  OMq: <= 0,1 x A0 przy b 30.  Przewidywanie: NIE.
+ R5  OMM: <= 0,1 x A0 przy b 30.  Przewidywanie: NIE.
+ R6  OT:  <= 0,1 x A0 przy b 30.  Przewidywanie: NIE.
+ Raport: b 60, klasy (wiazania bez fotonu p-Ps / o-Ps osobno), ilorazy do A0.
+DECYZJA  Czlon z TAK = cel poprawki w kolejnym audycie (z rejestrem przed / po i zachowaniem 814/832 dla struktury subtelnej).
+  Kilka TAK albo zadne -> efekt wspolny, dalsza analiza (np. praca czlonow wzdluz toru).  Domyslnie nic sie nie zmienia.
+LIMITS.  Tylko e+e- 0,5 eV, 2 x 20 zdarzen; usuniecie czlonu zmienia tor; zdarzenia Unresolved zaleza od zegara (1311).
+UJAWNIENIE.  Kod: skladnia sprawdzona (ROOT), nie budowany; skrypty nie uruchomione; bez biegow probnych.

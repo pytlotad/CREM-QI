@@ -33,3 +33,9 @@ PO FAKCIE (nie werdykt).  X_old2 (stary program, drugi bieg) = X_new bajtowo, a 
 DECYZJA.  Zgodnie z preregiem R3 NIE oznaczaloby cofniecie; ale przyczyna R3 lezy poza zmiana (pokazane: stary = nowy przy
   powtorzeniu), wiec zostawiam poprawke opisu i zglaszam to autorowi jako odstepstwo od reguly decyzji.  Niedeterminizm trybu
   CREM_FIXED_IMPACT_SIGMA=1 -- osobny punkt.  Bez reg.sh i walidacji (regula 707).
+
+UZUPELNIENIE 2 (2026-12-25 17:32:35, decyzja autora).
+DECYZJA AUTORA.  "zatwierdzam pozostawienie zmiany bez dodatkowej kontroli" -- odstepstwo od reguly decyzji (R3 NIE -> wycofanie) zatwierdzone.
+  Podstawa: audyt 1323 -- roznica w trybie CREM_FIXED_IMPACT_SIGMA=1 pochodzi z budzetu zegara sciennego 20 s na zdarzenie (to samo zdarzenie
+  K 1,315 eV, b 41 pm: Unresolved 110,79 b / o-Ps 111,40 b), wystepuje miedzy dwoma biegami starego programu; tryb domyslny rozni sie tylko
+  dwiema liniami naglowka.  Kontroli R3 z budzetem 200 s nie powtarzano (decyzja autora).  Zmiana 1322 zostaje ostatecznie; kod bez zmian.

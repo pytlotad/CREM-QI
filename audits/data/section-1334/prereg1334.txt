@@ -1,0 +1,24 @@
+PREREG 1334 2026-12-25 23:09:47 -- ROZDZIAL "METODY" DO SZKICU Artykul-prototyp.md (BEZ BIEGOW, KOD BEZ ZMIAN).
+Polecenie autora: "Zgodnie z rekomendacja" po 1333 (kandydat 1: rozdzial metod; 1332b i 1333b: "do czasopisma przeklad i metody").
+Sprawdzone przed preregiem: Model.md i log nie maja zamknietego etapu "metody szkicu" (grep "Metody", "rozdzial metod": tylko 1332b, 1333b).
+CEL.  Nowy punkt szkicu "2a. Metody numeryczne" (miedzy "2. Model" a "3. Wyniki"): jednostki i calkowanie, dwie linie programow prototypu,
+  odczyty (J, poziom, linie), parametry biegow i TABELA: wynik szkicu -> audyt -> program (plik) -> kluczowe przelaczniki.
+USTALENIA PRZED PREREGIEM (ujawnione; z naglowkow programow i skryptow, bez biegow).
+  Linia A: local871 -> local878 (MODE 0 nierelatywistyczny Coulomb, prowadzenie F = KAPPA grad Re[psi e^{-i phi_s}] -- zalezne od amplitudy pola,
+    CLOCK 3 d phi/dt = sum p_i.v_i, spin: faza minus sum m_i Omega_z,i).  Uzyta w 871-888, 1056, 1273, 1275 (baseny: W 2,0 / 4,0 j.a. H / Ps,
+    DX = W / 5, H 0,005, C 137).
+  Linia B (postac P, tor 1116): local1104 FORM 1 (V = U0 cos(arg psi - phi), to samo dla chi) -> local1107 (BETA) -> local1159 (WAUTO: W = a0/(2 mu),
+    DX = W/5) -> local1214 (SSD) -> local1215 (ANN) -> local1325 (DUMPF/LOADF); odgalezienie local1244 (RCAN).  MODE 1 (Lienard-Wiechert,
+    retardacja), RK4, H 0,0025 w 1325.
+  Inne programy cytowanych wynikow: local904 (906-945), local947 / local952 (949, 953, 954, 959-961), local955, local961, local971, local979
+    (980, 1054), local981, local984 (990), local1017, local1153 (1156), local888 (1064), local1065.  Audyty bez programu = analizy offline.
+REGULY (doc1334.py -> out/doc1334.txt).
+  R1 (GLOWNA) kazda para (audyt, program) w tabeli metod jest prawdziwa: plik programu istnieje w audits/data/section-*/ i nazwa programu
+     wystepuje w skrypcie biegow, preregu, PROVENANCE lub analizie tego audytu (lub audyt jest wlasnym programem); audyty "offline" nie maja
+     wlasnego localNNN.cpp ani skryptu biegow z programem.
+  R2  kazda nazwa przelacznika i wartosc domyslna/biegowa podana w metodach wystepuje doslownie w zrodle (naglowek programu albo jobs/skrypt).
+  R3  kazdy wynik z punktu 3 szkicu (3.1-3.4) ma w tabeli wiersz z programem lub oznaczeniem "offline" (pokrycie odwolan [NNN] z punktow 3.1-3.4).
+  R4  szkic nadal spelnia R1 audytu 1332 (doc1332.py: 52 / 52 liczb) -- dopisanie nie psuje istniejacych liczb.
+PRZEWIDYWANIE.  R1 - R4 TAK; mozliwa 1 - 2 poprawki pary audyt-program przed sprawdzeniem (ujawnione).
+UJAWNIENIE.  Przeczytane przed preregiem: naglowki local878, local1107, local1112, local1153, local1159, local1214, local1215, local1244, local1325;
+  jobs1273 / jobs1275 / jobs1325; listy programow w PROVENANCE / preregach cytowanych audytow.  Drzewo 70f82585.

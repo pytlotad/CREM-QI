@@ -12729,6 +12729,14 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Szkic osobnego artykułu o samoprowadzącym się atomie (audyt 1332)
+
+Zebraliśmy wyniki prototypu pola lokalnego w jeden tekst, `Artykul-prototyp.md`. Opisuje on, jak orbita zapisująca swoją
+fazę w polu sama znajduje dozwolone poziomy, jak ta sama dynamika daje poprawki relatywistyczne i odrzut jądra, jakie
+linie widmowe wychodzą z pełnego ruchu i że stan po skoku fotonowym utrzymuje się bez pomocy. Osobny rozdział uczciwie
+wylicza, co wpisujemy ręcznie — przede wszystkim samą skalę poziomów — a tabela porównuje model z najbliższymi pracami o
+„chodzących kroplach”. Każdą liczbę w szkicu sprawdził program: wszystkie 52 występują dosłownie w zapisanych wynikach.
+
 #### Czy samoprowadzący się atom z prototypu jest czymś nowym? Według przeglądu literatury tak (audyt 1331)
 
 Sprawdziliśmy, czy ktoś już zrobił to, co robi prototyp pola lokalnego: atom, w którym orbita sama zapisuje swoją fazę w

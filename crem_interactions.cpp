@@ -2594,6 +2594,16 @@ inline bool captureEbkActive() {   // audit 1010: default; CREM_CAPTURE_EBK_LEGA
     static const bool on=std::getenv("CREM_CAPTURE_EBK")!=nullptr||std::getenv("CREM_CAPTURE_EBK_LEGACY")==nullptr;
     return on;
 }
+// Audit 1329: passes of experiment 5 cut by the step budget / by the wall-clock fuse, printed at exit when nonzero.
+struct EventBudgetCuts1329 {
+    std::atomic<long> steps{0}, fuse{0};
+    ~EventBudgetCuts1329() {
+        if(steps.load()>0||fuse.load()>0)
+            std::fprintf(stderr,"EVENT_BUDGET1329 passes cut as Unresolved: step budget %ld, wall-clock fuse %ld\n",
+                         steps.load(),fuse.load());
+    }
+};
+inline EventBudgetCuts1329 eventBudgetCuts1329;
 struct CaptureEbkFallback1008 {
     std::atomic<long> count{0}, calls{0};
     ~CaptureEbkFallback1008() {
@@ -2993,13 +3003,24 @@ InteractionEvent simulateInteractionEvent(
     }
     const auto wallClockStart = std::chrono::steady_clock::now();
     long stepCounter = 0;
-    static const long stepBudget1327 = std::getenv("CREM_INTERACTION_STEP_BUDGET")
-        ? std::atol(std::getenv("CREM_INTERACTION_STEP_BUDGET")) : 0;   // audit 1327
+    // EVENT BUDGET IN STEPS (audits 1327-1329).  DEFAULT since 1329: 2000
+    // top-level steps per pass (1328: every measured pass at K >= 0.01 eV ends
+    // within 1953 steps; below 1e-3 eV the step is capped at ~1 fs and a pass
+    // needs > 1e4), so the outcome no longer depends on the machine's speed or
+    // load (1323).  CREM_INTERACTION_STEP_BUDGET=<N> sets N (and prints one
+    // STEP1327 line per pass); =0 restores the 20 s wall-clock gate of 1323.
+    // With a step budget the wall clock is only a fuse: 600 s by default,
+    // CREM_INTERACTION_WALLCLOCK_S=<s> sets it; an explicit step budget
+    // without CREM_INTERACTION_WALLCLOCK_S has no fuse (1327 probe semantics).
+    // Cuts by either gate are counted and printed at exit when nonzero.
+    static const char* stepEnv1327 = std::getenv("CREM_INTERACTION_STEP_BUDGET");
+    static const bool wallEnv1328 = std::getenv("CREM_INTERACTION_WALLCLOCK_S") != nullptr;
+    static const long stepBudget1327 = stepEnv1327 ? std::atol(stepEnv1327) : 2000;
     int stepGate1327 = 0;   // 1: step budget, 2: wall-clock fuse (audit 1328)
-    // Audit 1328: with the step switch the wall-clock gate stays on as a fuse
-    // only when CREM_INTERACTION_WALLCLOCK_S is set explicitly.
     static const bool wallFuse1328 = stepBudget1327 > 0
-        && std::getenv("CREM_INTERACTION_WALLCLOCK_S") != nullptr;
+        && (wallEnv1328 || stepEnv1327 == nullptr);
+    const double wallLimit1329 = (stepBudget1327 > 0 && !wallEnv1328)
+        ? 600.0 : configuration.eventWallClockBudgetSeconds;
     // Photon process of the stochastic mode (audit 549): own stream, and a
     // Poisson threshold whatever --emission says -- a pass radiates a small
     // fraction of one quantum, so the deterministic threshold (fire when the
@@ -3178,7 +3199,7 @@ InteractionEvent simulateInteractionEvent(
     };
     const auto finish = [&](InteractionOutcome outcome, const State& endpoint) {
         result.outcome = outcome;
-        if (stepBudget1327 > 0)   // audit 1327: one line per pass, only with the switch
+        if (stepEnv1327 && stepBudget1327 > 0)   // audit 1327: one line per pass, only with the switch set
             std::fprintf(stderr, "STEP1327 %s K=%.6e b=%.6e steps=%ld gate=%d "
                          "wall=%.3f out=%s t=%.6e\n",
                          std::isfinite(forcedHazardLevel) ? "pass2" : "pass1",
@@ -3309,15 +3330,19 @@ InteractionEvent simulateInteractionEvent(
         ++stepCounter;
         if (stepBudget1327 > 0 && stepCounter > stepBudget1327) {
             stepGate1327 = 1;
+            eventBudgetCuts1329.steps.fetch_add(1);
             return finish(InteractionOutcome::Unresolved, state);
         }
         if ((stepBudget1327 <= 0 || wallFuse1328)
             && (stepCounter & 0x7) == 0
-            && configuration.eventWallClockBudgetSeconds > 0.0) {
+            && wallLimit1329 > 0.0) {
             const double spent = std::chrono::duration<double>(
                 std::chrono::steady_clock::now() - wallClockStart).count();
-            if (spent > configuration.eventWallClockBudgetSeconds) {
-                if (stepBudget1327 > 0) stepGate1327 = 2;
+            if (spent > wallLimit1329) {
+                if (stepBudget1327 > 0) {
+                    stepGate1327 = 2;
+                    eventBudgetCuts1329.fuse.fetch_add(1);
+                }
                 return finish(InteractionOutcome::Unresolved, state);
             }
         }

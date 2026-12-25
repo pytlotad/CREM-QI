@@ -1,0 +1,25 @@
+PREREG 1329 2026-12-25 20:57:15 -- BUDZET ZDARZENIA EKSP. 5 W KROKACH DOMYSLNIE: N = 2000 + BEZPIECZNIK ZEGAROWY 600 S
+(ZMIANA DOMYSLNA; CREM_INTERACTION_STEP_BUDGET=0 PRZYWRACA 20 S ZEGARA).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1328).
+PODSTAWA.  1323: wynik eksp. 5 zalezy od szybkosci maszyny przez bramke 20 s.  1327: budzet w krokach daje wyniki identyczne co do kroku
+  niezaleznie od obciazenia.  1328: przy K >= 0,01 eV kazdy zmierzony przebieg Ps konczy sie w <= 1953 krokach; przy <= 1e-3 eV > 1e4 (krok
+  1 fs) -- takie wiazki sa juz dzis cenzurowane przy 20 s.  N = 2000 wybrane po fakcie w 1328 (najmniejsze z listy >= 1953).
+ZMIANA (crem_interactions.cpp, simulateInteractionEvent; tylko eksp. 5).
+  Domyslnie: N = 2000 krokow najwyzszego poziomu na przebieg (pierwszy i powtorka wymuszona); zegar tylko jako bezpiecznik 600 s
+  (CREM_INTERACTION_WALLCLOCK_S=<s> ustawia bezpiecznik).  CREM_INTERACTION_STEP_BUDGET=<N> ustawia N i drukuje linie STEP1327 (bez
+  CREM_INTERACTION_WALLCLOCK_S -- bez bezpiecznika, jak 1327); =0 przywraca bramke 20 s (kod jak w 1328).  Przebiegi uciete licznikiem albo
+  bezpiecznikiem liczone; na wyjsciu linia stderr EVENT_BUDGET1329 tylko gdy ktorykolwiek licznik > 0.  -fsyntax-only: 1 ostrzezenie (istn.).
+BIEGI (runs/reg.sh, kolejno -P 1; uklad 1298).  old = 9e641339 (kod 1328), new = HEAD z 1329.  Fenomeny 1, 2, L2 (16 biegow, seed 466),
+  5Ps i 5H (50 zdarzen, seed 551), 6 (200, seed 42).  Dodatkowo new: X1 + X2 jednoczesnie (CREM_FIXED_IMPACT_SIGMA=1, 20 zdarzen, seed 551,
+  CAPDUMP), LEG (5Ps z CREM_INTERACTION_STEP_BUDGET=0), P5H (5H z jawnym N 2000 -> linie STEP1327).
+REGULY (ana1329.py).
+ R1  old = new bajtowo (out, err) dla 1, 2, L2, 6 (zmiana tylko w eksp. 5).
+ R2  old = new bajtowo dla 5Ps i 5H (wiazka domyslna: zadne zdarzenie nie ucinane ani zegarem 20 s, ani przy 2000 krokach).
+ R3 (GLOWNA)  X1 = X2 (summary, err, rc bajtowo; CAPDUMP jako multizbior) i linia sigma_capture = 111.396 +/- 54.0272 b (zdarzenie graniczne
+     1323 rozstrzygniete jako o-Ps po 1953 krokach, jak 1323 W1 i 1327 C1) -- mimo jednoczesnego biegu.
+ R4  LEG = old 5Ps bajtowo (przelacznik wsteczny).
+ R5  walidacja autora (runs/val.sh): PASS bez zmian liczby testow wzgledem 1298 (72/72), chyba ze walidacja nie dotyka eksp. 5.
+ Raport: P5H -- liczba przebiegow, gate=1, mediana i max krokow wodoru; roznice 5Ps / 5H, jesli sa.
+PRZEWIDYWANIA.  R1, R3, R4 TAK.  R2: 5Ps TAK (1327: max 1039 krokow, 0 ciec), 5H bez pomiaru krokow -- zgaduje TAK.  R5 TAK.
+UJAWNIENIE.  Bez proby dymnej.  Wartosc N i bezpiecznik 600 s wybrane przeze mnie (N z 1328 po fakcie; 600 s = 30 x dawny limit, przy ~80 - 100
+  krokach/s 2000 krokow trwa ~20 - 25 s, wiec bezpiecznik dziala tylko na maszynie > 25 x wolniejszej).  Drzewo 9e641339 + ta zmiana.

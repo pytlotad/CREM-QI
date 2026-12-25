@@ -1,0 +1,24 @@
+PREREG 1314 2026-12-25 10:59:03 -- UDZIAL FALSZYWYCH (BEZFOTONOWYCH) WIAZAN W DOMYSLNYM EKSPERYMENCIE 5 e+ e- (p-Ps / o-Ps OSOBNO); BEZ ZMIANY
+KODU.
+POLECENIE.  "Zrobmy 1" (kandydat 1 po 1313: czy defekt sektora spinowego zmienia liczby eksperymentu 5).
+WIEDZA PRZED PREREGIEM.  1310-1313: przeloty z rmin <~ 1 pm (b <~ 50 pm przy 0,5 eV) zmieniaja energie pary przez defekt sektora
+  spinowego (~v/c wymiany dipolowej); przy b 25-40 pm 5-8 z 20 przelotow konczy jako o-Ps / p-Ps bez fotonu (biegi z
+  CREM_NO_FORCED_CAPTURE).  Odczyt kodu: domyslny eksperyment 5 (K 0,6 +- 0,4 eV, Rayleigh sigma_b 60 pm -- P(b < 50 pm) ~ 29 %)
+  liczy wychwyt estymatorem wymuszonym: pierwszy przebieg z poziomem +inf (zaden foton, CAPDUMP), potem powtorka z fotonem
+  wymuszonym (CAPDUMP2).  Wynik zwiazany w pierwszym przebiegu jest wiec z definicji bezfotonowy.
+BIEGI (runs/all.sh).  Jedna budowa HEAD 15286550 (kod bez zmian).  Domyslny eksperyment 5 (e+e-), 200 zdarzen, seed 1314:
+  D domyslnie, DN z CREM_NO_DIPOLE_FORCE=1; oba CREM_CAPTURE_DUMP=1.
+REGULY (ana1314.py).
+ R1  (glowna) D: wiazania bezfotonowe w pierwszym przebiegu (p-Ps + o-Ps) >= 5 % zdarzen.  Przewidywanie: TAK.
+ R2  DN: zero wiazan bezfotonowych.  Przewidywanie: TAK.
+ R3  Powtorka wymuszona: udzial p-Ps lub o-Ps wsrod wychwytow D vs DN rozni sie o |z| > 2.  Przewidywanie: NIE (falszywe wiazania
+     sa w pierwszym przebiegu; wymuszony foton ma wlasny poziom) -- niska pewnosc.
+ R4  D: wiazania bezfotonowe w obu kanalach (p-Ps > 0 i o-Ps > 0).  Przewidywanie: TAK.
+ Raport: klasy pierwszego przebiegu i powtorki w D i DN, b / rmin / dE falszywych wiazan, |dE| przelotow z rmin < 1 pm,
+  podsumowanie stdout D vs DN (te same pola).
+KANALY.  p-Ps i o-Ps osobno w kazdej liczbie.
+DECYZJA  R1 TAK -> defekt zmienia klasy eksperymentu 5 (falszywy kanal wychwytu); w kolejnym audycie poprawka sektora spinowego
+  albo co najmniej oznaczenie / wykluczenie wiazan bezfotonowych.  R1 NIE -> waga mala, poprawka mniej pilna.  Kod bez zmian.
+LIMITS.  200 zdarzen (blad Poissona); DN zmienia tez spinowa czesc wychwytu wymuszonego (nie tylko falszywe wiazania), wiec R3
+  nie rozdziela czysto obu efektow; tylko e+e-; bez pomiaru (wewnetrzna spojnosc).
+UJAWNIENIE.  Skrypty nie uruchomione; bez biegow probnych.

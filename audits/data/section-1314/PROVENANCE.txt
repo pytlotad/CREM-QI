@@ -1,0 +1,5 @@
+Section 1314 -- share of photonless (spurious) bindings in default experiment 5 (e+e-), with and without dipole forces.
+prereg1314.txt   pre-registration (ASCII), supplements appended after the runs.
+runs/all.sh      builds HEAD 15286550 in scratch (no code change); D default, DN CREM_NO_DIPOLE_FORCE=1; 200 events, seed 1314.
+ana1314.py       rules R1-R4 from CAPDUMP (first pass) and CAPDUMP2 (forced replay).
+out/             rc, CAPDUMP lines and the rest of stdout (summary) per run, runs1314.log, ana1314.txt.

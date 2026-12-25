@@ -1,0 +1,25 @@
+PREREG 1321 2026-12-25 14:02:05 -- PARAMETR ZDERZENIA b W DOMYSLNYM EKSPERYMENCIE 5: SKAD MEDIANA 522 pm PRZY PANELOWYM 60 pm
+(ODCZYT KODU + ISTNIEJACE DANE 1314 / 1320; BEZ BIEGOW, KOD BEZ ZMIAN).
+POLECENIE.  "Zgodnie z rekomendacja" (kandydat 1 po 1320; punkt otwarty z 1314 "do sprawdzenia w kodzie").
+WIEDZA PRZED PREREGIEM (odczyt kodu przed preregiem, ujawniony).  crem_interactions.cpp, energyScaledImpact: przy reakcji
+  stochastycznej z estymatorem wymuszonego wychwytu (domyslnie; wylaczane CREM_NO_FORCED_CAPTURE, CREM_MECHANICAL_HAZARD_SCALE,
+  CREM_FIXED_IMPACT_SIGMA) kazde zdarzenie ma sigma_b = b_max(K)/2, b_max^2 = r_K (r_K + k/K), r_K = (hbar^2 k/(mu K^2))^(1/3)
+  (warunek jednofotonowego wychwytu: peryapsis wewnatrz r_K), promien dopasowania >= 10 sigma_b; b ~ Rayleigh(sigma_b)
+  obciety na R/2.  Model.md: domyslne od audytu 551 (wiersz przelacznika CREM_FIXED_IMPACT_SIGMA).  Panelowe 60 pm wchodzi
+  tylko do konfiguracji -- a linia naglowka podsumowania ("b ~ Rayleigh(sigma = 60 pm)") i ramka wykresu
+  5_1_a_3_impact_parameter ("b ~ Rayleigh(sigma = 60 pm)") drukuja wartosc konfiguracji (sprawdzone grepem w summary 1314 / 1320
+  D przed preregiem).  Rachunek przed preregiem: K 1,23 eV -> sigma_b 472 pm, mediana Rayleigha 556 pm.  W 1314 napisalem, ze
+  rozklad b "pochodzi z geometrii zdarzenia" -- to bylo zle: pochodzi z reguly 551.
+PLAN.  ana1321.py na pierwszym przebiegu CAPDUMP 1314 D (200 zdarzen; K, b): u = b^2/(2 sigma_b(K)^2) ma byc Exp(1); mediana
+  b przewidziana z wylosowanych K (2000 powtorzen Rayleigha) wobec obserwowanej; ten sam test ze stalym 60 pm; 1320 D jako
+  kontrola tozsamosci (K, b).
+REGULY.
+ R1  (glowna) KS u wobec Exp(1): p >= 0,01.  Przewidywanie: TAK.
+ R2  Obserwowana mediana b w 95 % przedziale przewidywania z K.  Przewidywanie: TAK.
+ R3  Stale 60 pm niezgodne: KS D >= 0,5.  Przewidywanie: TAK.
+DECYZJA  R1, R2 TAK -> rozklad b to zaprojektowana regula 551; blad jest tylko w opisie (naglowek i ramka wykresu drukuja
+  nieuzywane 60 pm) -- poprawka opisu jako osobny audyt (zmiana tylko wydruku, kontrola plikowa: roznia sie tylko te linie,
+  wykres sledzony w distributions/ zmieni tekst ramki).  R1 NIE -> rozbieznosc kodu z regula do zbadania.
+LIMITS.  K z CAPDUMP (result.kineticEnergyEv) przyjete jako to samo K, ktore wchodzi do sigma_b (early head-on kinematics);
+  obciecie na 5 sigma_b pominiete (3,7e-6).
+UJAWNIENIE.  ana1321.py napisany przed preregiem, nie uruchomiony.

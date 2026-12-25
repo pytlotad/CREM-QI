@@ -12729,6 +12729,17 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy samoprowadzący się atom z prototypu jest czymś nowym? Według przeglądu literatury tak (audyt 1331)
+
+Sprawdziliśmy, czy ktoś już zrobił to, co robi prototyp pola lokalnego: atom, w którym orbita sama zapisuje swoją fazę w
+polu, a to pole przyciąga ją do dozwolonych poziomów. Najbliżej są słynne „chodzące krople” na drgającej cieczy — tam też
+kropla prowadzi się falą, którą sama zostawia, i ląduje na skwantowanych orbitach. Ale wszystko to dzieje się na płaskiej
+powierzchni, w siłach innych niż przyciąganie jądra (raz w dwuwymiarowym odpowiedniku Coulomba, bez poziomów atomu wodoru).
+Inny zespół zbudował analog atomu Bohra w trzech wymiarach, ale tam fala jest zadana z góry, a nie zapisywana przez cząstkę.
+Nikt nie łączy obu rzeczy, a tym bardziej z dwoma ruchomymi ciałami, spinem, opóźnieniem pola, skokiem fotonowym i
+porównaniem z pomiarami. To dobry temat na osobny artykuł — z uczciwym zastrzeżeniem, że samą skalę poziomów wpisujemy, a
+dynamika dostarcza przyciągania do nich.
+
 #### Wynik eksperymentu 5 już nie zależy od komputera (audyt 1329)
 
 Od teraz każde zdarzenie eksperymentu 5 ma limit 2000 kroków ruchu zamiast 20 sekund. Zegar został tylko jako bezpiecznik

@@ -18,3 +18,21 @@ KRYTERIUM (z gory).  Dla kazdej znalezionej pracy: ktore z C1 - C6 ma (TAK / CZE
 PRZEWIDYWANIE.  H1331 NOWE (zgaduje: kropele maja C2 w potencjale harmonicznym / sile Coriolisa w 2D, bez C1); C3 - C6 wylacznie w CREM.
   Ryzyko: istnieja symulacje "hydrodynamicznego wodoru" (kropla w sile centralnej 1/r) -- wtedy C1 czesciowo.
 UJAWNIENIE.  Bez biegow; zadnych liczb modelu nie przeliczam.  Wynik w out/review1331.txt.  Drzewo a542561b (audyt 1330 w toku, niezalezny).
+
+UZUPELNIENIE 1 (2026-12-25 22:48:39) -- WYNIK (out/review1331.txt).
+CZASY.  Prereg 22:45:14 (commit 8422f03e); 7 zapytan web, 2 odczyty tekstu (agent web-fetch; PDF Tambasco i in. i Jamet-Drezet zapisane
+  przez narzedzie, tekst wyciagniety pdftotext w osobnym katalogu scratchpad).
+ODSTEPSTWA.  (1) Jamet-Drezet: czesc tekstu (poza pierwszymi ~40k znakow HTML) tylko w streszczeniu agenta -- oznaczone w review.
+  (2) Tambasco i in.: sprawdzona tylko sekcja V (2D Coulomb) i wstep.
+WYNIKI.  8 pozycji (prace i grupy).  C2 (samozapisane pole z pamiecia, orbity skwantowane jako stany stabilne / atraktory) maja krople:
+  Fort i in. 2010 (Coriolis), Perrard i in. 2014 (harmoniczny), Tambasco i in. 2016 (takze 2D "Coulomb" od naladowanej linii -- C1 czesciowo),
+  Lopez-Valani 2024/25 (megastabilne atraktory); C1 czesciowo + C3 czesciowo: Jamet-Drezet 2021 (atom Coulomba 3D relatywistyczny, ale pole
+  odsprzezone od zrodla, kwantyzacja z ciaglosci fali, stabilnosc i przejscia otwarte).  HQFT (Dagan, Durey, Darrow, Bush): C2 czesciowo, C3 TAK,
+  bez orbit atomowych.
+WERDYKTY.  H1331 (GLOWNA): NOWE -- zadna praca nie ma naraz C1 i C2.  Wylacznie w CREM (w przeszukanym zbiorze): C1 w pelni (dwa ciala,
+  odrzut), retardacja, C4 (spin, BMT, Maslow spinu), C5 (pomiary atomowe), C6 (przejscie z dynamiki, blokada po skoku).  Przewidywanie trafione;
+  ryzyko z preregu czesciowo sie zmaterializowalo (Tambasco 2016: 2D sila 1/r, bez poziomow Bohra).
+PO FAKCIE (nie werdykt).  Wspolna granica z kroplami: skala kwantyzacji jest wpisana (dlugosc fali Faradaya / cel 2 pi n); w artykule trzeba
+  to powiedziec wprost i cytowac Tambasco 2016 oraz Jamet-Drezet 2021 jako najblizsze prace.
+DECYZJA.  Prototyp (tor 1116) jako "kwantyzacja przez atraktory samozapisanego pola w atomie Coulomba 3D dwoch cial ze spinem i retardacja"
+  jest nowy wobec znalezionej literatury; kandydat na osobny tekst.  Kod bez zmian.

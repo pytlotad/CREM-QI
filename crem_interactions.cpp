@@ -2840,6 +2840,14 @@ InteractionEvent simulateInteractionEvent(
     state.firstDipole = randomDirection()*firstMagneticMoment;
     state.secondDipole = randomDirection()*secondMagneticMoment;
 
+    // CREM_INTERACTION_CONSERVATIVE=1 (audit 1311, probe; default unset =
+    // unchanged): integrate this event with the instantaneous Coulomb-Darwin
+    // set (allExternalForces) instead of the retarded Lienard-Wiechert fields
+    // of the charges and moments, to locate the energy the pair gains or
+    // loses in close passes (1310).
+    static const bool conservativeProbe =
+        std::getenv("CREM_INTERACTION_CONSERVATIVE") != nullptr;
+    if (conservativeProbe) accuracy.useRetardedExternalForces = false;
     ClassicalTrajectoryEngine trajectory(state, accuracy);
     result.initialDiagnostics = endpointDiagnostics(state);
     // CREM_CAPTURE_DUMP (audit 394, measurement): one line per event with

@@ -1,0 +1,27 @@
+PREREG 1311 2026-12-25 01:32:49 -- ABLACJA NIEZACHOWANIA ENERGII BLISKICH PRZELOTOW e+ e- (1310) W EKSPERYMENCIE 5 (SONDA
+CREM_INTERACTION_CONSERVATIVE, DOMYSLNIE BEZ ZMIAN).
+POLECENIE.  "Zgodnie z rekomendacja" (kandydat 1 po 1310: ablacja zrodla).
+WIEDZA PRZED PREREGIEM.  1310: mediana |dE| pary 17,6 eV (b 30 pm, rmin 0,30 pm) i 0,058 eV (b 60 pm, 1,25 pm), niezalezna od
+  tolerancji.  Odczyt kodu po 1310: eksperyment 5 buduje Accuracy z useRetardedExternalForces = true, wiec calkuje pelne pola
+  opoznione Lienarda-Wiecherta ladunkow i momentow (retardedExternalForces: pole ladunku, pole dipola, sila gradientu tensora
+  dipola) -- nie zachowawczy zestaw Coulomb-Darwin; dlatego CREM_RETARDED_BETWEEN_PHOTONS (tylko sciezka mechaniczna) w 1310
+  niczego nie zmienil.  CREM_NO_DIPOLE_FORCE wylacza wszystkie trzy drogi dipoli w silach opoznionych.  Tryb reakcji domyslny
+  (stochastyczny).
+KOD (crem_interactions.cpp).  CREM_INTERACTION_CONSERVATIVE=1 (sonda): zdarzenie eksperymentu 5 calkowane z
+  useRetardedExternalForces = false (natychmiastowy Coulomb + Darwin + ladunek-dipol + dipol-dipol, allExternalForces).  Bez
+  przelacznika bez zmian (regula 707: kontrola plikowa bajtowa).
+BIEGI (runs/all.sh).  F stary 119ec541 / nowy.  e+e- 0,5 eV, b 30 / 60 pm, 20 zdarzen, seed 1310 (= 1310 T3), tolerancja
+  domyslna: A0 bazowy; AC sily natychmiastowe; AD CREM_NO_DIPOLE_FORCE=1; AR --radiation-reaction disabled; ACD = AC + AD.
+REGULY (ana1311.py; mediana |dE| zdarzen Scattering).
+ R1  F stary = nowy bajtowo.  Przewidywanie: TAK.
+ R2  A0 CAPDUMP = 1310 T3 bajtowo (b 30, 60).  Przewidywanie: TAK.
+ R3  (glowna) AC: mediana <= 0,1 x A0 przy b 30 i 60 (zrodlem pola opoznione).  Przewidywanie: TAK (niska pewnosc).
+ R4  AD: <= 0,1 x A0 przy obu b (zrodlem dipole).  Przewidywanie: NIE.
+ R5  AR: <= 0,1 x A0 przy obu b (zrodlem reakcja).  Przewidywanie: NIE.
+ R6  ACD: <= 0,1 x A0 przy obu b.  Przewidywanie: TAK.
+ Raport: klasy (Scattering / Collision / p-Ps / o-Ps / Unresolved) w kazdym ramieniu, max / min dE, ilorazy do A0.
+KANALY.  Przelot swobodny bez kanalu; wiazania bez fotonu raportowane osobno p-Ps / o-Ps.
+DECYZJA  Ramie (ramiona) z TAK wskazuje zrodlo; poprawka sil w kolejnym audycie z rejestrem przed / po.  Wszystkie NIE -> zrodlo
+  poza tymi skladnikami (np. Darwin natychmiastowy, precesja), kolejna ablacja.  Domyslnie nic sie nie zmienia.
+LIMITS.  Tylko e+e- 0,5 eV, 2 x 20 zdarzen; ablacja zmienia trajektorie (rmin raportowane); AR wylacza tez fotony Poissona.
+UJAWNIENIE.  Kod: skladnia sprawdzona (ROOT), nie budowany; skrypty nie uruchomione; bez biegow probnych.

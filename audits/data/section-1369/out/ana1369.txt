@@ -1,0 +1,12 @@
+  W60_Ps_o.txt cykle 23961 END True STOP False: L_end 0.50005 J_r+L 1.00004 dpr -0.00000 cch 0.8916 dL/(U0 dt) okna 5-10 -0.0000; zgodnosc z 1361 na 4865 wierszach: True
+     L w oknach: 0.5906 0.5809 0.5549 0.5217 0.5001 0.5000 0.5000 0.5000 0.5000 0.5000
+  W60_Ps_p.txt cykle 23966 END True STOP False: L_end 0.49997 J_r+L 0.99996 dpr -0.00000 cch 0.8916 dL/(U0 dt) okna 5-10 +0.0000; zgodnosc z 1361 na 4866 wierszach: True
+     L w oknach: 0.5903 0.5805 0.5544 0.5210 0.5000 0.5000 0.5000 0.5000 0.5000 0.5000
+  W75_Ps_o.txt cykle 23964 END True STOP False: L_end 0.69928 J_r+L 1.00002 dpr -0.19926 cch 0.9338 dL/(U0 dt) okna 5-10 -0.0551; zgodnosc z 1361 na 4867 wierszach: True
+     L w oknach: 0.7406 0.7471 0.7424 0.7376 0.7325 0.7269 0.7209 0.7144 0.7072 0.6993
+  W75_Ps_p.txt cykle 23967 END True STOP False: L_end 0.70068 J_r+L 0.99998 dpr -0.20070 cch 0.9312 dL/(U0 dt) okna 5-10 -0.0539; zgodnosc z 1361 na 4867 wierszach: True
+     L w oknach: 0.7406 0.7476 0.7429 0.7382 0.7331 0.7278 0.7220 0.7156 0.7085 0.7007
+V1 (GLOWNA): TAK (Ps W60 o i p: |L_end - 1/2| <= 0,02)
+V2: NIE (Ps W75 o i p: |L_end - 1/2| <= 0,02)
+V3: TAK (wiersze z t <= 60000 identyczne z archiwum 1361)
+kanaly: o-Ps, p-Ps -- kazdy osobno

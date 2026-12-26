@@ -22,3 +22,23 @@ NIEROZSTRZYGNIETA: brak pliku, brak '# END', STOP, albo < 100 cykli w ostatnich 
 TEST SKRYPTU (przed commitem, ujawniony): ana1369.py na archiwum 1361 (NOWRITE): V3 TAK trywialnie; trajektoria L w 10 oknach 1361:
   W60 o 0,5750 ... 0,5994 (okno 3) ... 0,5708, tempo okien 5-10 -0,187; W75 o 0,7187 ... 0,7510 (okno 4) ... 0,7451, tempo -0,040 (W75 nie stoi,
   opada wolno).  Reguly i przewidywania bez zmian.
+
+UZUPELNIENIE 1 (2026-12-26 23:11:25)
+CZASY: prereg 21:22:23 (commit 5ff8f668); biegi 21:23:49 - 23:10:02 (4 / 4 z '# END', bez STOP); analiza 23:10:09 (out/ana1369.txt; drugi raz
+  23:11 tylko do zapisu pliku, ten sam wynik).  W trakcie biegow nie czytano plikow wynikowych.
+ODSTEPSTWA: brak.  Biegi: runs/runs1369.tar.xz (out/runs usuniete); scratch s1369 usuniety.
+WYNIKI (kazdy kanal osobno; okno = 1/10 cykli, ok. 30000 j.a.):
+  W60 o-Ps: L_end 0.50005, J_r + L 1.00004, dpr -0.00000, cch 0.8916; L w oknach 0.5906 0.5809 0.5549 0.5217 0.5001 0.5000 0.5000 0.5000 0.5000 0.5000
+  W60 p-Ps: L_end 0.49997, J_r + L 0.99996, dpr -0.00000, cch 0.8916; L w oknach 0.5903 0.5805 0.5544 0.5210 0.5000 0.5000 0.5000 0.5000 0.5000 0.5000
+  W75 o-Ps: L_end 0.69928, J_r + L 1.00002, dpr -0.19926, cch 0.9338, tempo okien 5-10 -0.0551; L 0.7406 0.7471 0.7424 0.7376 0.7325 0.7269 0.7209 0.7144 0.7072 0.6993
+  W75 p-Ps: L_end 0.70068, J_r + L 0.99998, dpr -0.20070, cch 0.9312, tempo -0.0539; L 0.7406 0.7476 0.7429 0.7382 0.7331 0.7278 0.7220 0.7156 0.7085 0.7007
+WERDYKTY: V1 (GLOWNA) TAK; V2 NIE (W75 L_end 0,699 / 0,701); V3 TAK (pierwsze 4865 - 4867 wierszy identyczne z 1361).
+PO FAKCIE (nie werdykt):
+  - W60: dryf przyspiesza w drodze do 1/2 (spadek na okno 0,010, 0,026, 0,033, 0,022) i konczy sie zatrzaskiem w oknie 5 (t ~ 1,5e5 j.a.); od tej chwili
+    L 0,5000 i dpr 0,00000 -- faza chi na obieg calkowita (spojne chi, jak 1357).  cch 0,89 na elipsie (1358: cch nie jest miara na elipsie).
+  - W75: nie stoi -- L opada coraz szybciej (spadek na okno 0,005 -> 0,008); "stoi" z 1361 bylo artefaktem krotkiego biegu.  V2 NIE oznacza "jeszcze
+    nie dotarl w 3e5 j.a.", nie "nie dotrze"; przewidywanie V2 NIE trafione z innego powodu niz zapisany (tempo, nie punkt staly).
+  - o-Ps i p-Ps: te same trajektorie do 1,4e-3 w L.
+DECYZJA: Elipsa Langera L = 1/2 jest atraktorem Ps co najmniej ze startu L/J 0,6 (zatrzask chi w ~1,5e5 j.a.), a start 0,75 dryfuje ku niej z
+  przyspieszeniem; decyzja 1361 ("torus 1S Ps = warunek stanu poczatkowego") zawezona: warunkiem jest tylko basen (start ponizej ok. 0,9 -- W90 z 1361
+  stal przez 6e4 j.a., niezbadany dluzej).  Kod bez zmian.

@@ -26,3 +26,24 @@ UJAWNIENIE.  Znane przed preregiem: 1339, 1341 (moment / (Tc U0) w przedzialach,
 DECYZJA (z gory).  g i t TAK -> dJ/dt = U0 J sin D wyprowadzone (K1, K2 dokladnie z kodu; G, T sprawdzone do 0,5 %); mapa 1342 bez wejscia
   z obserwacji, stala 0,052 / U0 (dla startu 0,95) wyprowadzona z budowy pola.  p TAK dodatkowo: odchylka g od J wyjasniona dryfem.
   g NIE -> gradient fazy rozny od J (raport); t NIE -> inne sily zmieniaja J.  Kod bez zmian.
+
+UZUPELNIENIE 1 (2026-12-26 10:50:35)
+CZASY.  Prereg bb96218c (10:47); analiza 10:47 - 10:50 (offline, pliki w scratch u1343).  Bez biegow.
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1343.txt; przedzialy J 0,9575 ... 0,9925).
+  g_pomiar / J - 1: H F0 -0,00257 -0,00137 -0,00092 -0,00062 -0,00045 -0,00028 -0,00017 -0,00008 (H F1 to samo do 1e-5);
+    o-Ps -0,00400 -0,00123 -0,00060 -0,00000 -0,00135 -0,00019 +0,00014 -0,00039; p-Ps -0,00409 ... -0,00036.  Znak g + we wszystkich.
+  dJ / (Nps + Nch) - 1: H F0 / F1 <= 5e-5; o-Ps / p-Ps <= 0,0021 (pierwszy przedzial), dalej <= 3e-4.  Udzial Nch: H ~ -5e-9, Ps ~ 1e-6.
+  g z sumy sladow / J - 1: H <= 3e-5; Ps -0,0012 ... +0,0013 (bez zwiazku z pomiarem).
+WERDYKTY.  H1343g (GLOWNA) TAK (max 0,0026 H, 0,0041 Ps).  H1343t TAK (max 5e-5 H, 0,0021 Ps).  H1343p NIE (suma sladow daje g = J do 3e-5 w
+  wodorze, pomiar odchyla sie do -0,26 %; w Ps rozrzut sumy bez zwiazku z pomiarem).  Przewidywania g, t trafione; p bylo niepewne -- NIE.
+PO FAKCIE (nie werdykt).  (a) Odchylka g od J nie pochodzi z dryfu J miedzy sladami (poprawka sumy ~1e-5).  W wodorze maleje ku poziomowi
+  w przyblizeniu jak (1 - J)^2 (g / J - 1 = -(0,8 ... 1,4) (1 - J)^2); przyczyna niesprawdzona (kandydaci: srednia cyklu wobec chwilowej,
+  ruch radialny, siatka).  W Ps mniej cykli (960) -- rozrzut przedzialow 1e-3.  (b) Kroki K1, K2 wynikaja z kodu dokladnie; G (gradient fazy
+  = J) i T (dJ = moment psi; chi < 1e-6) sprawdzone do 0,41 %.  (c) Szkic 3.1: "obserwacja po fakcie" o momencie zastapiona wyprowadzeniem;
+  wiersz tabeli; doc1332 / doc1334 -- out/doc1332_po1343.txt, out/doc1334_po1343.txt.
+DECYZJA (wg preregu, galaz g i t TAK, p NIE).  dJ/dt = U0 J sin D wyprowadzone: postac sily z kodu (dokladnie), gradient fazy pola = J
+  i dJ = moment psi (do 0,41 %); mapa 1342 nie ma juz wejscia z obserwacji -- stala 0,052 / U0 dla startu 0,95 wyprowadzona z budowy pola.
+  Odchylka g od J (<= 0,41 %) nie wynika z dryfu; przyczyna otwarta.  Kod bez zmian.
+DOPISEK (dokumentacja).  Pierwsza wersja wiersza tabeli w szkicu ("`local1325.cpp` (linie ...); offline") dala w doc1334 R1 NIE (dwie grupy
+  programow na jedna grupe audytow) i R3 NIE; wiersz zmieniony na "offline (`local1325.cpp`, linie 275 - 277, 319 - 320)" -- R1 - R3 TAK.

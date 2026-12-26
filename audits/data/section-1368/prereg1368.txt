@@ -1,0 +1,7 @@
+PREREG 1368 2026-12-26 21:08:13 -- poprawka wiersza 1005 w Model.md: "kandydat na fale EBK" bez dopisku, ze od 1010 hazard wychwytu z fali EBK jest
+domyslny w eksperymencie 5.  Tylko dokumentacja; bez biegow, kod bez zmian.
+POLECENIE AUTORA: "Zrobmy 2" (hazard wychwytu z fali EBK); po pytaniu (zrobione w 1008 / 1010) wybor "Poprawic wiersz 1005 w Model.md".
+PRZYCZYNA: rekomendacja po pytaniu o fotony opierala sie na wierszu 1005 bez sprawdzenia 1008 / 1010 (ujawnione).
+ZMIANA: dopisek w komorce wniosku wiersza 1005 (Model.md, linia 853): "od 1008 przelacznik CREM_CAPTURE_EBK, od 1010 domyslnie (CREM_CAPTURE_EBK_LEGACY=1
+przywraca 579)".  Inne pliki: wyrazenie wystepuje tylko w Model.md (grep).
+REGULY: E1 (GLOWNA) dopisek obecny, wyrazenie "kandydat na fale EBK" ma odsylacz do 1010; E2 doc1332, doc1334, doc1349, doc1350 TAK.

@@ -1,0 +1,25 @@
+PREREG 1361 2026-12-26 19:28:11 -- wybor torusu 1S z dynamiki: starty miedzy elipsa Langera a kolem (L/J 0,6 / 0,75 / 0,9) dla wodoru F = 0 / F = 1 (SPHI)
+i Ps o / p w local1325 (kod bez zmian); czy kazda para sama idzie na swoj spojny torus (wodor -> kolo L = 1, Ps -> elipsa L = 1/2)?
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" po 1360 (kandydat 1: wybor torusu z dynamiki).
+
+PRZEGLAD PRZED PREREGIEM (ujawniony): 948-953, 1017 (local947 / local952, bez SPHI): zegar chi sciaga L do l + 1/2 we wszystkich kanalach, takze w wodorze;
+952: orbita kolowa stoi (bez punktow zwrotnych chi nie ma fazy) -- dlatego start Ps z kola nie jest testem (1335 L95 Ps: L 0,9956 / 0,99999 do konca);
+950: dryf L bez chi = moment sily psi z wlasnym punktem rownowagi; 1125 / 1126 (tor 1116, SPHI): kolo L = 1 wodoru trzyma, chi tam zbedne.  Znane punkty
+koncowe: 1357 (start L/J 1/2): Ps L 0,50008 / 0,49999, wodor L 0,528 / 0,531 po t 1,5e5 (dryf w gore, dpr +0,47); 1335 L95 (kolo).  Starty 0,6 / 0,75 / 0,9
+w local1325 nie byly liczone; brak prob dymnych.
+
+USTAWIENIA: linie jobs1357.py (te same przelaczniki, U0: wodor 1e-6, Ps 4e-6 Ha; TEND wodor 150000, Ps 60000; N0 0,95), zmieniony tylko E0:
+L/J = sqrt(1 - E0^2): W60 E0 0.8, W75 E0 0.6614378278, W90 E0 0.4358898944.  12 biegow (3 starty x 4 kanaly), xargs -P 3, nice 5, ulimit -v 2500000.
+Kompilacja do scratch s1361 (usuwana po audycie).
+
+ANALIZA (ana1361.py): L_mid = srednia L w cyklach 20-40 %, L_end = srednia w ostatnich 20 %; dL = L_end - L_mid; J_r, dpr, cch, rmin, rmax w ostatnich 20 %;
+wychwyt i R jak w 1357.
+
+REGULY:
+W1 (GLOWNA): Ps o i Ps p ze wszystkich trzech startow (6 biegow): |L_end - 1/2| < |L_end - 1| (para wybiera elipse Langera).  Przewidywanie wg reguly
+z 1358 TAK; niepewne przy starcie 0,9 (blisko kola chi slabnie, 952).
+W2: wodor F = 0 i F = 1 ze wszystkich trzech startow (6 biegow): dL > +1e-3 albo |L_end - 1| <= 0,02 (wodor idzie ku kolu).  Przewidywanie TAK.
+W3: kazdy bieg Ps z |L_end - 1/2| <= 0,02 ma |dpr - round(dpr)| <= 0,05 (chi spojne tam, gdzie dotarl).  Przewidywanie TAK.
+RAPORT (nie werdykt): tabela L_start, L_mid, L_end, dL, J_r, dpr, cch, R dla kazdego kanalu osobno; tempo dL / (U0 dt).
+NIEROZSTRZYGNIETA: brak pliku, brak '# END', STOP, albo < 100 cykli w oknie.

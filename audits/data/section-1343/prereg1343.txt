@@ -1,0 +1,28 @@
+PREREG 1343 2026-12-26 10:47:07 -- WYPROWADZENIE dJ/dt = U0 J sin D (WEJSCIE MAPY WYCHWYTU 1342): GRADIENT FAZY POLA = J I dJ = MOMENT PSI (OFFLINE)
+Polecenie autora: "Zrobmy 2" (kandydat 2 po 1342: wyprowadzenie zwiazku dJ/dt = U0 J sin D z postaci sily).  Drzewo 0049f054.
+PRZEGLAD.  Zwiazek nie byl wyprowadzany: 1341 -- obserwacja po fakcie (moment / (Tc U0) = |sin D| J do 0,15 % w przedzialach); 1342 -- wejscie
+  mapy zamknietej (stala 0,052 / U0 warunkowa wzgledem niego).  Wyprowadzenie z kodu local1325 (bez zmian):
+  (K1) phaseF (linie 275 - 277): grad cos D = (Re[grad f e^{-i phi}] - c Re[conj(u) grad f e^{-i phi}]) / |f|; z grad f / f = grad ln|f| + i grad arg f
+       i u = e^{iD}: grad cos D = -sin D grad arg psi (czlon amplitudy znika) -- sila nie zalezy od amplitudy pola.
+  (K2) linia 319: Fg = KAPPA grad cos D = U0 sin D grad arg psi (U0 = -KAPPA); linia 320: Nps = r x Fg = U0 sin D d(arg psi)/d theta (dokladnie).
+  (G) Krok fizyczny: pole = suma sladow poprzednich obiegow (1342).  Slad pelnego obiegu o promieniu r_j z faza rosnaca liniowo dps_j na radian
+       daje z symetrii obrotowej pole e^{i dps_j theta} F_j(r), wiec d(arg)/d theta = dps_j dokladnie; suma S: g = d(arg S)/d theta =
+       Re[sum dps_j T_j / S].  dps = J do 2e-5 (1342), dryf J miedzy sladami maly -> g = J z poprawka ujemna (starsze slady maja mniejsze J).
+  (T) Krok dynamiczny: J zmienia sie tylko przez moment psi (i chi); sily LW i reszta nie zmieniaja J w cyklu.
+  Stad dJ/dt = U0 sin D g = U0 J sin D (1 + O(poprawka G)).
+DANE.  Archiwum 1335 L95 przy U0 bazowym (H F0, H F1 2e-7; o-Ps, p-Ps 4e-6); kolumny thps, Nps, Nch, dps, rmin, rmax.  W kazdym cyklu
+  g_pomiar = Nps / (Tc U0 sin thps).  Przedzialy J 0,955 - 0,995 (8, jak 1339).
+ANALIZA ana1343.py -> out/ana1343.txt (pliki w scratch u1343).
+REGULY.
+ H1343g (GLOWNA)  |srednie (g_pomiar / J) - 1| <= 0,005 w kazdym z 8 przedzialow, 4 kanaly.
+ H1343t  |suma dJ / suma (Nps + Nch) - 1| <= 0,005 w kazdym przedziale, 4 kanaly.
+ H1343p  g z sumy sladow (G, historia dps / r / t z biegu, bez parametrow) blizej g_pomiar niz g = J w kazdym przedziale, 4 kanaly.
+ Raport: znak g, udzial Nch.
+PRZEWIDYWANIA.  g TAK (1341: iloczyn |sin D| J zgadzal sie do 0,15 % na poziomie przedzialow); t TAK (1339 r = moment / (Tc U0) z 1341 na 3 - 4
+  cyfrach); p NIEPEWNE (poprawka G rzedu dryfu J na dlugosci pamieci, ~1e-3, porownywalna ze srednia cyklu i siatka).
+UJAWNIENIE.  Znane przed preregiem: 1339, 1341 (moment / (Tc U0) w przedzialach, |sin D| w przedzialach), 1342 (suma sladow).  Test kodu:
+  pliki syntetyczne z wbudowanym g / J = 1,001 i dJ = moment -- analiza odzyskala +0,00100 (H) / +0,00096 (Ps, schodkowe J) i 0; czesc p
+  w tescie wylaczona.  Kolumny archiwow nieodczytane w tym audycie.
+DECYZJA (z gory).  g i t TAK -> dJ/dt = U0 J sin D wyprowadzone (K1, K2 dokladnie z kodu; G, T sprawdzone do 0,5 %); mapa 1342 bez wejscia
+  z obserwacji, stala 0,052 / U0 (dla startu 0,95) wyprowadzona z budowy pola.  p TAK dodatkowo: odchylka g od J wyjasniona dryfem.
+  g NIE -> gradient fazy rozny od J (raport); t NIE -> inne sily zmieniaja J.  Kod bez zmian.

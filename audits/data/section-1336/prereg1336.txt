@@ -1,0 +1,24 @@
+PREREG 1336 2026-12-26 06:04:33 -- OKNA U0 W SZKICU ARTYKULU O PROTOTYPIE: CO SPRAWDZONO DLA WODORU, A CO DLA Ps (BEZ BIEGOW, KOD BEZ ZMIAN)
+Polecenie autora: "Zgodnie z rekomendacja" po 1335 (kandydat 1: zaleznosc od U0 w Ps).  Przed preregiem przeglad zamknietych audytow pokazal, ze
+  Ps w torze 1116 sprawdzano juz przy dwoch U0 (1204, 1205, 1214: 2e-6 / 4e-6 Ha; 1207, 1217: 4e-6 / 8e-6 Ha), a wodor (stan S bez spinu) przy
+  2e-6 / 4e-6 Ha (1204).  Zdanie szkicu (punkt 2.1) "U0 = 4e-6 Ha, poza oknem niezaleznosci od U0 sprawdzonym dla wodoru" jest mylace.
+  Pytanie do autora; wybor: "Poprawic szkic, bez biegow (Recommended)".  Drzewo b4583959.
+ZMIANA SZKICU (Artykul-prototyp.md):
+  (a) punkt 2 "Prowadzenie": okno [1e-8; 1e-6] Ha przypisane linii 2P wodoru; dla Ps zakres 2e-6 - 8e-6 Ha z odwolaniem do 2.1;
+  (b) punkt 2.1, parametry 1325: "poza oknem ... dla wodoru" -> "w oknie sprawdzonym dla Ps";
+  (c) punkt 2.1, nowy akapit "Niezaleznosc od U0": lista sprawdzen z 1158, 1163, 1204, 1205, 1207, 1214, 1217 z liczbami z ich preregow,
+      roznice przy zmianie U0 w MHz i ueV, kanaly osobno (wodor: linia 2P F = 0 i F = 1; stan S bez spinu; Ps: o-Ps czesc spinowa M_S = +1,
+      kontakt i anihilacja o-Ps; p-Ps -- kazda wielkosc przy jednym U0, zaleznosci nie sprawdzano), braki (Ps ponizej 2e-6 Ha bez biegow);
+  (d) tabela przypisania: wiersz "| 2 | niezaleznosc od U0 | ... |" (programy local1107, local1159, local1214, local1215).
+REGULY (doc1336.py -> out/doc1336.txt).
+ R1 (GLOWNA)  kazda liczba nowego tekstu doslownie w preregu / skrypcie zadan zrodla (lista CHK) i roznice / przeliczenia na ueV zgodne
+     z liczbami zrodel (h = 4,135667696e-15 eV s), wszystkie TAK.
+ R2  stare sformulowanie usuniete; wiersz "| 2 |" jeden; kazdy program wiersza istnieje i jest wymieniony w plikach swoich audytow.
+ R3  wczesniejsze kontrole szkicu nadal TAK: doc1332 52 / 52, doc1334 R1, R2 48 / 48, R3 (wyniki do out/doc1332_po1336.txt,
+     out/doc1334_po1336.txt; pliki out 1332 / 1334 przywracane przez skrypt).
+PRZEWIDYWANIA.  R1, R2, R3 TAK (liczby przepisane z preregow).
+UJAWNIENIE.  Wszystkie liczby znane przed preregiem (odczyt preregow 1158, 1163, 1204, 1205, 1207, 1214, 1217 w tej sesji).  Skrypt
+  napisany przed edycja szkicu; nie uruchamiany na szkicu po zmianie przed commitem preregu.  Spostrzezenie poza regulami: czas wychwytu
+  1335 razy U0 jest w wodorze i Ps prawie rowny (259 161 x 2e-7 wobec 12 977 x 4e-6) -- nie trafia do szkicu jako wynik, bo to dwa uklady,
+  nie zmiana U0 w jednym.
+DECYZJA (z gory).  R1, R2, R3 TAK -> poprawka zostaje; NIE -> poprawka tekstu do zgodnosci ze zrodlami, raport.

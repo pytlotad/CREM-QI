@@ -636,6 +636,17 @@ Logarytm Bethego z widma orbity wychodzi $2{,}62/2{,}49$ wobec $2{,}984/2{,}812$
 niedoborem $\approx0{,}34$ niezależnym od $n$. Wersja z różnicami reguły B nie ma
 kontinuum, które dominuje [621].
 
+**Anihilacja: co wyprowadzone, co importem.** Model daje czasy życia obu kanałów Ps w granicach 1σ od pomiarów, ale z trzech rodzajów składników. Dynamika wyznacza, gdzie i jak często para dochodzi do styku oraz ile fotonów może powstać. Wierzchołek rzędu wiodącego jest regułą geometryczną z jedną liczbą ustaloną pomiarem. Poprawki QED, czynnik trzech fotonów i chwila rozpadu są importem. Klasyczne drogi do liczby $\kappa=4\pi$ w $\sigma v=\kappa r_e^2c$ są wyczerpane: kinematyka zachowawcza daje czynnik strumienia 0,882349 [1174], a spadek ze świeceniem (moc Liénarda) 0,859027 [1363].
+
+| część | status | wynik | audyty |
+|---|---|---|---|
+| gęstość kontaktu | wyprowadzona: pełna na torusie Langera złapanym w prototypie; w silniku tożsamość z regułą QR | $\rho$ 1,000073 (p-Ps), 0,999906 (o-Ps); na kole połowa | [1184, 1360] |
+| prawdopodobieństwo na przejście przez styk | reguła prawdopodobieństwa, nie zderzenie | $2\pi\alpha^3$ (p-Ps), $(8/9)(\pi^2-9)\alpha^4$ (o-Ps); zderzenie przy każdym przejściu 4,117·10⁵ i 4,6728·10⁸ razy za szybko | [1281] |
+| liczba fotonów | wyprowadzona: parzystość C z klasycznej geometrii momentów magnetycznych | p-Ps → 3γ w silniku 0 (pomiar < 2,6e-6, Mills i Berko 1967) | [1283] |
+| wierzchołek rzędu wiodącego | przeformułowany: kontakt $r_1+r_2=e^2/(\mu c^2)$, strumień $c$; $\kappa=4\pi$ z pomiaru | $\kappa/4\pi$ 1,000149(0,000213) (p-Ps), 1,000061(0,000182) (o-Ps) | [1050, 1174, 1175, 1363] |
+| poprawki QED, czynnik Ore–Powella | import #11 | $\tau$ p-Ps 125,157876 ps, o-Ps 142,041658 ns (pomiary 125,142(27) ps i 142,037(26) ns); stosunek $\tau_o/\tau_p$ 1134,451 wobec 1135,049 | [1192, 1227] |
+| chwila rozpadu, singlet i tryplet | zasada III | — | [475, 561] |
+
 ### 5.3. Prototyp pola lokalnego: co wynika z dynamiki
 
 Obok silnika zbudowaliśmy prototyp, w którym orbita zapisuje swoją fazę w polu o skończonej pamięci, a pole prowadzi orbitę (zegar fazy $\oint\mathbf p\cdot d\mathbf x$) [871–990]. Klasyfikacja wyników [991]: *wyprowadzone* — bez współczynnika policzonego ze znanego wyniku; *warunkowe* — zależne od konstrukcji, której dynamika nie narzuca; *import* — wpisane, także w postaci fazy.

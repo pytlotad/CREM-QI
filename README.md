@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Anihilacja w jednej tabeli (audyt 1364)
+
+W artykule zebraliśmy w jednym miejscu, skąd model bierze każdą część anihilacji pozytonium. Z ruchu wynika, jak często elektron i pozyton się stykają i ile fotonów może powstać. Rozmiar „strefy zderzenia” jest regułą geometryczną z jedną liczbą wziętą z pomiaru. Drobne poprawki elektrodynamiki kwantowej i rozkład na trzy fotony bierzemy z teorii, a to, kiedy dokładnie para zniknie, jest losowane jak w mechanice kwantowej. Czasy życia obu odmian pozytonium zgadzają się przy tym z pomiarami.
+
 #### Czy wielkość „strefy zderzenia” przy anihilacji wynika z ruchu (audyt 1363)
 
 Tempo anihilacji pozytonium zależy w modelu od jednej liczby: rozmiaru strefy, w której elektron i pozyton się „zderzają”, pomnożonego przez prędkość. Pomiar ustala ją bardzo dokładnie, ale nie wiemy, skąd się bierze. Wcześniej sprawdziliśmy, że zwykłe spadanie pary na siebie daje złą prędkość. Teraz dodaliśmy to, że spadająca para świeci i traci energię. To tylko spowalnia parę i oddala wynik od pomiaru, a klasyczny opis „odrzutu od własnego światła” w tak małej odległości przestaje mieć sens. Ta liczba zostaje więc wzięta z pomiaru.

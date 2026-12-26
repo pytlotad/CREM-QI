@@ -12,3 +12,13 @@ D1 (GLOWNA): kazda liczba nowego akapitu z listy TAB jest doslownie (po zamianie
 D2: odwolania [1050], [1174], [1175], [1184], [1192], [1227], [1281], [1283], [1360], [1363] obecne w nowym akapicie Artykul.md; [1360], [1363] w nowym
   zdaniu szkicu PL i EN.
 D3: doc1332, doc1334, doc1349, doc1350 TAK po edycji.
+
+UZUPELNIENIE 1 (2026-12-26 20:33:37)
+CZASY: prereg 20:32:09 (commit 0ea063d0); edycja i kontrole 20:32-20:33.
+ODSTEPSTWA: (1) skrypt edycji bez surowego napisu zamienil w Artykul.md \tau, \alpha i \rho na znaki sterujace (\r przy zapisie stal sie koncem linii
+i rozcial wiersz tabeli); naprawione przed kontrolami, w plikach 0 znakow sterujacych.  (2) Pierwszy przebieg chk1364 D1 NIE: liczby 4,117e5 i 4,6728e8
+zapisane w akapicie jako LaTeX, ktorego skrypt nie normalizuje; zmienione na zapis "4,117·10^5 i 4,6728·10^8" (tekst akapitu, nie skrypt).
+WYNIKI: out/chk1364.txt -- D1 15 / 15 liczb w zrodlach i w akapicie; D2 odwolania 1050, 1174, 1175, 1184, 1192, 1227, 1281, 1283, 1360, 1363 w akapicie,
+1360 i 1363 w szkicu PL i EN.  doc1332 52 / 52, doc1334 R1-R3, doc1349 R1-R4, doc1350 B1 / B2 TAK.
+WERDYKTY: D1 (GLOWNA) TAK; D2 TAK; D3 TAK.
+DECYZJA: akapit przyjety (Artykul.md 5.2, po "Punkt r = 0 (IV)"); zdanie w szkicu (rozdzial 4); Model.md, README, log.  Kod bez zmian.

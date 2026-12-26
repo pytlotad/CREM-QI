@@ -22,3 +22,16 @@ D3: na torusie Langera (1357) wg dpr: Ps spojne (o, p), wodor z SPHI niespojny (
 DECYZJA: D1 TAK -> wnioski 1354-1356 stoja; od teraz spojnosc chi raportowana wg dpr (cch tylko pomocniczo).  D1 NIE -> poprawic wnioski.
 
 PLIKI: prereg1358.txt, PROVENANCE.txt, ana1358.py, out/ana1358.txt.  Kod modelu bez zmian.
+
+UZUPELNIENIE 1 (2026-12-26 19:16:14)
+CZASY: prereg 19:14:59 (commit 8acbbe98); analiza 19:15-19:16 (22 biegi z 7 archiwow).
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1358.txt): kolo (14 biegow): z SPHI (wodor F0 / F1 w 1347 i 1338, muonium S F0 / F1) dpr -0,000013, d 0,00001; bez SPHI (Ps o / p
+w 1347 i 1335, muonium C F0 / F1, mionium o / p) dpr -0,4956 ... -0,5000, d 0,4956-0,5000.  Archiwum 1164 n = 2 (4): MN (Jr 1, MS2 -0,5) dpr +0,000004,
+MP (Jr 0, MS2 +0,5) -0,000003.  Langer 1357 (4): Ps dpr -0,00003, wodor +0,4723 / +0,4689.  |dpr - pred| <= 1,3e-5 we wszystkich 22.
+WERDYKTY: D1 (GLOWNA) TAK (18/18 biegow kola i n = 2: dpr i cch daja ten sam podzial); D2 TAK (22/22, max 1,3e-5); D3 TAK (Ps o / p spojne, wodor F0 / F1
+niespojne wg dpr).
+PO FAKCIE (nie werdykt): jedyna roznica dpr / cch to 1357 wodor (cch 0,838 / 0,847 przy d 0,47); wnioski 1354-1356 bez zmian.  Reszta 1,3e-5 w biegach
+z SPHI to czesc -MS2 Omega_2 (precesja Thomasa-BMT elektronu, rzad 1/C^2) w zegarze chi, nieuwzgledniona w arytmetyce.
+DECYZJA: spojnosc chi raportowana wg dpr (d <= 0,05); cch pomocniczo.  Regula spojnosci dpr = J_r - nT/4 + suma m_s spinow na rozecie = 0 mod 1
+potwierdzona na 22 biegach (wodor, muonium, Ps, mionium; kolo, elipsa L 1 przy n 2, elipsa Langera).  Szkic 3.1 PL / EN.  Kod bez zmian.

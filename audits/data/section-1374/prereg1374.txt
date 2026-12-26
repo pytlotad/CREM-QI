@@ -24,3 +24,26 @@ F3: kazdy bieg / sekwencja z >= 20 trafieniami w oknie po wychwycie ma CV odstep
 RAPORT: u i v na koncu biegu w 20 biegach (rozrzut "fazy przygotowania" po startach; KS z 20 punktow -- starty deterministyczne, nie zespol).
 NIEROZSTRZYGNIETA: brak archiwum, brak kolumn dps / dpr, okno < 50 cykli.
 Kanaly: wodor F = 0, F = 1; Ps o-Ps, p-Ps -- kazdy osobno.
+
+UZUPELNIENIE 1 (2026-12-26 23:36:17)
+CZASY: prereg 23:34:34 (commit 21c0d36e); ana1374.py 23:35:14 (out/ana1374.txt).
+ODSTEPSTWA: brak.  W preregu zdanie o doborze biegow ("z 1361 W60 / W75 Ps tylko gdy brak 1369? NIE") -- uzyto wszystkich 20, jak zapisano.
+WYNIKI (R = |sr. exp(2 pi i przyrost)|; u = faza zegara zrodla / 2 pi, v = faza chi / 2 pi w chwilach cykli):
+  Po wychwycie: u -- R 1,0000 we wszystkich 20 biegach, dps = 1,000000 (wodor, Ps): faza zrodla STOI (KS 0,49 - 0,95, zero trafien w okno
+    poza Ps W90, gdzie u stoi przy 0,01 / 0,04 -> trafienia ciagle, CV 4,9 / 3,2).
+    v -- R >= 0,9996: wodor dpr +0,47 / +0,38 / +0,23 / +0,10 (stale), v obraca sie o staly kat -- rownomiernie rozlozona (KS 0,002 - 0,014),
+    ale w pelni skorelowana; Ps na elipsie Langera (1357, 1369 W60) dpr 0,00000 -> v stoi (KS 0,64 - 0,89); Ps W90 dpr -0,40 -> okresowe
+    trafienia (CV 0,000).
+  Przed wychwytem: u R 0,9964 - 0,9967 (przyrost J ~ 0,95 -> 1, frac maleje do 0: obrot z malejacym katem), v R 0,9989 - 1,0000.
+  Raport: fazy na koncu w 20 biegach -- Ps grupuja sie wg startu (u W60 0,10 - 0,16, W75 0,51 - 0,56, W90 0,01 - 0,04); KS z 20 punktow u 0,338,
+    v 0,231 (starty deterministyczne).
+WERDYKTY: F1 (GLOWNA) TAK; F2 TAK; F3 NIE (CV odstepow 0,28 - 1,78 przy >= 20 trafieniach; wodor W60 F0 1,53, Ps W75 1,13 - 1,78 w 1369).
+PO FAKCIE (nie werdykt):
+  - F3 NIE nie oznacza mieszania: R >= 0,9996 we wszystkich tych sekwencjach; zmienne odstepy biora sie z powoli dryfujacego kata obrotu
+    (dpr zalezy od L, a L dryfuje -- 1361, 1369); czysty obrot o staly kat (Ps W90) daje CV 0,000.  Kryterium CV bylo zle dobrane.
+  - Przed wychwytem CV odstepow u ~1,0 - 1,2 (jak geometryczny), ale to obrot o malejacy kat (odstepy rosna systematycznie), nie losowosc.
+  - Kwantowanie = stacjonarnosc fazy: dps = n po wychwycie dokladnie tak, jak warunek fazy D = 0 (1342, 1367).
+DECYZJA: zadna faza dynamiczna prototypu nie miesza sie; regula "zdarzenie, gdy faza w oknie" daje czasy deterministyczne lub quasi-okresowe,
+  nie wykladnicze.  Wykladnik wymaga progu u spoza dynamiki: jedyna kandydatka to faza globalna (symetria phi -> phi + a zachowuje miare
+  jednostajna), ale jej jednostajnosc trzeba zalozyc przy przygotowaniu -- to import Exp(1) w innym zapisie (jak hipoteza rownowagi kwantowej
+  Bohma).  Chwila zdarzenia zostaje importem (zasada III).  Kod bez zmian.

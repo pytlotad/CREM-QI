@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy moment rozpadu może wynikać z ukrytej fazy (audyt 1374)
+
+W modelu moment emisji fotonu albo rozpadu losujemy. Sprawdziliśmy, czy zamiast losowania mogłaby go wyznaczać jakaś faza, która w symulacji zmienia się tak chaotycznie, że wygląda na losową. Przejrzeliśmy fazy obu „zegarów” w 20 zapisanych symulacjach. Żadna nie zachowuje się chaotycznie: po wciągnięciu na orbitę jedna stoi w miejscu, a druga obraca się o stały kąt albo też stoi. To właśnie stanie fazy jest w prototypie warunkiem kwantowania. Moment wyznaczony przez taką fazę byłby regularny, a nie przypadkowy. Przypadkowość dałaby tylko faza, którą każda para dostaje przy powstaniu z równym prawdopodobieństwem, ale to trzeba założyć, czyli jest to to samo losowanie zapisane inaczej. Moment zdarzenia zostaje więc w modelu regułą kwantową.
+
 #### Dlaczego model nie rozstrzygnie pojedynczego zdarzenia (audyt 1373)
 
 Zostały trzy rzeczy, które model bierze z mechaniki kwantowej: który stan wybiera jedna konkretna para, kiedy zdarzy się emisja albo rozpad i jak skorelowane są dwa fotony. Każdą z nich sprawdzaliśmy już wcześniej osobno. Teraz zapisaliśmy, co je łączy. Teoria, w której wszystko jest z góry rozstrzygnięte przez ukryte szczegóły, może dać kwantową statystykę tylko wtedy, gdy jej ruch nie zagęszcza ani nie rozrzedza zbioru możliwych stanów. W naszym prototypie jest odwrotnie: poziomy kwantowe powstają właśnie dlatego, że ruch ściąga orbity do wybranych kształtów. Z zapisanych symulacji policzyliśmy, jak szybko to się dzieje: w pozytonium przy jego orbicie podstawowej bardzo szybko, w wodorze wolniej. Kwantowanie przez przyciąganie i statystyka kwantowa z samego ruchu wykluczają się więc nawzajem, a korelacja dwóch fotonów wymagałaby jeszcze zależności na odległość, której lokalne pola nie mają. Te trzy rzeczy zostają w modelu regułą kwantową.

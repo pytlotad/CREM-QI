@@ -1,0 +1,22 @@
+PREREG 1340 2026-12-26 08:35:12 -- GRANICA BASENOW n = 2 / 3 W TORZE 1116 I GRANICA n = 1 / 2 WODORU PRZY INNYM U0: CZY J_b = n + 1/2 (local1325 BEZ ZMIAN)
+Polecenie autora: "Zrobmy 2" (kandydat 2 po 1339: sprawdzenie J_b = n + 1/2).  Drzewo 7671bc7c.
+PRZEGLAD.  Granicy n = 2 / 3 nie liczono ani w linii A (1273 - 1275: n = 1 / 2, J_b ~ 1,54), ani w torze 1116 (1335: n = 1 / 2, J_b 1,5001
+  (H F0, F1, o-Ps), 1,5002 (p-Ps)).  1335 zapisal interpretacje (nie sprawdzona): prowadzenie postaci P zalezy tylko od fazy, przy J = n + 1/2
+  roznica faz na obieg wobec obu sasiednich poziomow wynosi pi -- granica w polowie niezaleznie od n i U0.  Tego wlasnie dotycza testy.
+BIEGI (runs/jobs1340.py z linii G 1335, runs/all.sh; local1325 bez zmian, kompilacja do s1340; xargs -P 3, nice -n 5, ulimit -v 2500000;
+  CPU poza tym wolne).  (1) n = 2 / 3: starty kolowe N0 = 2,40, 2,50, 2,55, 2,60 (E0 0, TEND 5e4), H F0, H F1 (U0 2e-7), o-Ps, p-Ps (4e-6)
+  -- 16 biegow.  (2) n = 1 / 2, wodor F0, F1 przy U0 1e-6 Ha (KAPPA = KAPR = -1e-6): starty 1,40, 1,50, 1,55, 1,60 -- 8 biegow.  Razem 24.
+ANALIZA ana1340.py (metoda ana1335: tempo = nachylenie J(t) od t = 5e3; J_b = zero tempa, interpolacja liniowa miedzy sasiednimi startami
+  ze zmiana znaku - -> +).
+REGULY.
+ H1340s  n = 2 / 3: start 2,40 dryfuje ku 2 (v < 0), 2,60 ku 3 (v > 0), wszystkie 4 kanaly, END bez STOP.
+ H1340b (GLOWNA)  |J_b(2 / 3) - 2,5| <= 0,01 w kazdym z 4 kanalow.
+ H1340u  wodor F0 i F1 przy 1e-6: |J_b - 1,5| <= 0,01 i |J_b - J_b(1335, 2e-7)| <= 0,005.
+ Raport: v(2,40) / v(1,40), v(2,60) / v(1,60) (1335); v(1e-6) / v(2e-7) przy kazdym starcie.
+PRZEWIDYWANIA.  s TAK; b TAK (interpretacja fazowa: J_b nie zalezy od n); u TAK (1337 - 1339: U0 skaluje tylko czas).  Tempo przy n 2 / 3
+  bez przewidywania liczbowego.
+UJAWNIENIE.  Przed preregiem: test kodu analizy na plikach podstawionych (biegi G 1335 pod nazwami G240 ... i _u10) -- tylko przejscie kodu,
+  wartosci odrzucone.  Wyniki 1335 znane.
+DECYZJA (z gory).  b i u TAK -> J_b = n + 1/2 w torze 1116 dla n = 1 / 2 i 2 / 3, niezaleznie od U0 (szkic 3.1: zdanie zamiast
+  "interpretacja, nie sprawdzona" -- interpretacja fazowa pozostaje interpretacja, sprawdzony jest jej skutek).  b NIE -> raport J_b(2 / 3),
+  granica zalezy od n.  u NIE -> granica zalezy od U0.  Kod bez zmian.

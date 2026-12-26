@@ -1,0 +1,29 @@
+PREREG 1363 2026-12-26 20:27:47 -- kappa = 4 pi z dynamiki: klasyczny spadek pary e+e- od energii wiazania Ps 1S do kontaktu d = r1 + r2 = e^2/(mu c^2)
+z promieniowaniem; czy czynnik strumienia u/c przy kontakcie = 1 (sigma v = pi d^2 u = 4 pi r_e^2 c).  Offline, bez biegow, silnik bez zmian.
+
+POLECENIE AUTORA: "Zrobmy szukanie kappa = 4 pi z dynamiki"; po pytaniu (1174 / 1175 zamknely kinematyke zachowawcza) wybor "Waska kontrola offline".
+
+WIEDZA PRZED PREREGIEM (ujawniona): 1174: spadek zachowawczy z spoczynku do kontaktu daje gamma 1,25 kazdej czastki, predkosc wzgledna 0,8824 c
+(relatywistycznie) albo 1,2 c (2v); nierelatywistycznie sqrt(2) c (1281); kazdy taki czynnik wykluczony o >= 628 sigma.  1175: d = e^2/(mu c^2)
+tozsamosciowo.  Pomiar: kappa / 4 pi = u/c = 1,000149(213) p-Ps (Al-Ramadhan, Gidley 1994), 1,000061(182) o-Ps (Vallery i in. 2003) -- ten sam
+kontakt i ten sam czynnik w obu kanalach (spin nie wchodzi do spadku).  Rachunek w glowie przed preregiem: V1 (Larmor koherentny, bez reakcji na tor,
+nierelatywistycznie) traci do kontaktu ulamek f = 4/(15 sqrt 2) = 0,1886 energii mu c^2, czyli u = sqrt(2 (1 - f)) c = 1,274 c.  Promieniowanie tylko
+odbiera energie, wiec wariant relatywistyczny bedzie ponizej 0,8824 c.  Wydruk liczbowy nie byl robiony.
+
+JEDNOSTKI: d = e^2/(mu c^2) = 1, c = 1, mu = 1 (wzgledny ruch radialny, L = 0).  Start r0 = a_Ps / d = 1/alpha^2 (alpha CODATA 2018), energia
+E0 = -alpha^2/2 (mu c^2).  Dipol pary p = e r, promieniowanie koherentne P = (2/3) e^2 |r''|^2 / c^3 -> w jednostkach P = (2/3) |r''|^2.
+WARIANTY (ana1363.py, scipy solve_ivp, rtol 1e-11):
+V1: nierelatywistycznie, strata Larmora z toru zachowawczego (bez reakcji na tor): u = sqrt(2 (1/d - W(d) + E0)) przy d = 1; W = calka P dt.
+V2: nierelatywistycznie, tor z reakcja Landaua-Lifszyca (F_rr = (2/3) dF/dt, koherentnie): r'' = -1/r^2 + (4/3) r'/r^3; u = |r'(1)|; czlon Schotta
+  przy kontakcie S = (2/3) r'' . r' (energia Schotta) wzgledem mu c^2.
+V3: relatywistycznie, uklad srodka masy, dwie rowne masy (kazda m = 2 mu), predkosc v kazdej, energia 2 gamma m - 1/r = 2 m + E0 - W(r),
+  P = (2/3) gamma^6 |p''|^2 z p'' = 2 a (a = dv/dt kazdej czastki, Lienard dla ruchu wspolliniowego, sumowanie koherentne); u = 2v/(1 + v^2).
+  Kontrola V3 bez promieniowania: u = 0,8824 (1174).
+
+REGULY:
+K1 (GLOWNA): ktorykolwiek wariant V1-V3 daje u/c w oknie 1,000149 +- 3 x 0,000213 (p-Ps) albo 1,000061 +- 3 x 0,000182 (o-Ps) -> TAK (kappa
+  z dynamiki).  Przewidywanie NIE.
+K2: V1 liczbowo = 4/(15 sqrt 2) z poprawka startu (r0 skonczone, E0) do 1e-6 (kontrola rachunku); V3 bez promieniowania = 0,8824 do 1e-4.
+K3: |S(d)| / (mu c^2) > 1e-3 w V2 (bilans energii z reakcja Landaua-Lifszyca przy kontakcie niejednoznaczny o czlon Schotta).  Przewidywanie TAK.
+RAPORT (nie werdykt): u/c i kappa = pi (d/r_e)^2 u/c = 4 pi u/c dla kazdego wariantu; p-Ps i o-Ps osobno wobec swoich pomiarow (ten sam u).
+Wodor: bez anihilacji, poza audytem.

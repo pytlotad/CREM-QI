@@ -1,0 +1,34 @@
+PREREG 1355 2026-12-26 17:17:47 -- muonium w torze 1116: wychwyt n = 1 i spojnosc pola chi z faza spinora (SPHI) i bez niej
+
+CEL
+Kandydat 3 po 1354 ("Zrobmy 3"): muonium ma jeden spin zwiazany z rozeta (elektron), wiec wg arytmetyki 1354 (przyrost fazy chi na obieg kola
+= -pi + 2 pi m_s) powinno miec chi spojne jak wodor przy SPHI 1, a bez SPHI -- niespojne jak Ps.  Do tego wychwyt 0,95 -> 1 i czynnik R (1351).
+
+WIEDZA PRZED PREREGIEM (ujawnienie)
+- 1354: chi po wychwycie spojne w wodorze (cch 0,885-0,887, dpr ~ 0), niespojne w Ps (0,51-0,64, dpr -0,50); 1353: R z konstrukcji ~ rowne dla
+  wszystkich par (skalowanie mu), roznice rzedu 1/C^2 i z czesci nieprzeskalowanych.  R wodoru przy U0 1e-6: 1,1196-1,1197 (1338, 1347).
+- Muonium bylo liczone w torze 1116 na n = 2 (1164: MP kolowa L 2, MN eliptyczna L 1, e 0,866; 1166, 1172); archiwum runs1164.tar.xz zawiera
+  kolumny PHD.  Widzialem tylko liste plikow archiwum i linie jobs1164 (ustawienia); kolumn cch / dpr nie czytalem.
+- Brak smoke testu (test kodu ana1355.py otworzylby archiwum 1164); brak wyszukiwania w sieci.  Biegi 1352 trwaja; wynikow nie widzialem.
+OCZEKIWANIE: M1 TAK, M2 TAK, M3 TAK, M4 TAK.
+
+BIEGI (runs/jobs1355.py, runs/all.sh; start po ALLDONE biegow 1352, xargs -P 3, nice 5, ulimit -v 2500000)
+local1325 bez zmian; linie L95 wodoru z ../section-1335/runs/jobs1335.py z M1 = 206,768282702 (CODATA 2022 m_mu/m_e), G1 = 2,00233184123 (g mionu),
+GAM = 7,526715e-9 (GAM ~ mu, jak 1164), U0 = 1e-6 Ha (KAPPA = KAPR = -1e-06), start N0 0,95 E0 0, TEND 80000.
+S_Mu_F0 / S_Mu_F1: SPHI 1, AEPSI 2 (jak wodor); C_Mu_F0 / C_Mu_F1: SPHI 0, AEPSI 0 (spin ciagly w psi, jak Ps).  F = 0: MS1 -0,5, MS2 +0,5;
+F = 1: MS1 +0,5, MS2 +0,5 (MS1 = mion).  Archiwum runs/runs1355.tar.xz, potem rm out/runs.
+
+DEFINICJE: J jak 1351; wychwyt = pierwszy cykl |J - 1| < 0,005; R = U0 (t_cap - t0) / ln(J_cap / J0).  cch, dpr, nT: srednie z ostatnich 20 % cykli
+biegu (kolumny PHD i RCLK).  Archiwum 1164: te same srednie przy poziomie n = 2.
+
+REGULY (kazdy kanal osobno)
+M1 (GLOWNA): S_Mu F = 0 i F = 1: cch >= 0,8 (chi spojne).
+M2: C_Mu F = 0 i F = 1: cch < 0,8 i dpr na obieg w [-0,55, -0,45] (chi niespojne, krok Maslowa bez kompensacji).
+M3: S_Mu F = 0 i F = 1: wychwyt w biegu i |R - 1,1196| <= 0,002.
+M4: archiwum 1164 MP_F0, MP_F1, MN_F0, MN_F1: cch >= 0,8.
+Brak biegu lub wychwytu -> regula NIEROZSTRZYGNIETA.
+
+INTERPRETACJA: M1 i M2 TAK -> spojnosc chi zalezy od liczby spinow zwiazanych z rozeta, nie od masy (wodor = muonium != Ps), a SPHI jest regula
+dla kazdej pary z jednym lekkim spinem na orbicie wokol ciezszego partnera.  M1 NIE -> arytmetyka 1354 nie opisuje chi.
+
+PLIKI: prereg1355.txt, PROVENANCE.txt, ana1355.py -> out/ana1355.txt, runs/jobs1355.py, runs/all.sh, out/runs1355.log.

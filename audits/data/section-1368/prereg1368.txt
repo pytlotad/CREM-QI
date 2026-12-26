@@ -5,3 +5,10 @@ PRZYCZYNA: rekomendacja po pytaniu o fotony opierala sie na wierszu 1005 bez spr
 ZMIANA: dopisek w komorce wniosku wiersza 1005 (Model.md, linia 853): "od 1008 przelacznik CREM_CAPTURE_EBK, od 1010 domyslnie (CREM_CAPTURE_EBK_LEGACY=1
 przywraca 579)".  Inne pliki: wyrazenie wystepuje tylko w Model.md (grep).
 REGULY: E1 (GLOWNA) dopisek obecny, wyrazenie "kandydat na fale EBK" ma odsylacz do 1010; E2 doc1332, doc1334, doc1349, doc1350 TAK.
+
+UZUPELNIENIE 1 (2026-12-26 21:08:41)
+CZASY: prereg 21:08:13 (commit e4afdb18); edycja i kontrole 21:08.
+ODSTEPSTWA: brak.
+WYNIKI: dopisek w wierszu 1005 obecny (wyrazenie z odsylaczem do 1008 / 1010); doc1332, doc1334, doc1349, doc1350 TAK.
+WERDYKTY: E1 (GLOWNA) TAK; E2 TAK.
+DECYZJA: tylko dokumentacja; kod bez zmian.

@@ -28,3 +28,31 @@ REGULY (ana1330.py).
 PRZEWIDYWANIA.  R1, R2, R3 TAK.  1S - Hellwig -6,47 -> -2,28 kHz; 2S - Kolachevsky -0,805 -> -0,28 kHz; reszta 1S nadal ujemna (polaryzowalnosc
   protonu nieuwzgledniona).  F = 0 / F = 1: srodek ciezkosci bez zmian, F = 1 w gore o 1/4, F = 0 w dol o 3/4 zmiany.
 UJAWNIENIE.  Bez proby dymnej (sonda dopiero w reg.sh).  Drzewo 6b2ff8c3 + ta zmiana.
+
+UZUPELNIENIE 1 (2026-12-26 03:06:52)
+CZASY.  reg.sh: sonda 22:36, old 22:39 - 23:11, new 23:11 - 23:58, new_off 23:58 - 00:52 (xargs -P 1).  Powtorka runs/rerun12.sh (eksp. 1, 2;
+  skrypt wypchniety przed biegiem, e8105829): 02:33:46 - 03:06:35.
+ODSTEPSTWA.  (a) Od 23:17 rownolegle szly 3 biegi audytu 1335 (moje) -- eksp. 1 i 2 new / new_off liczone pod obciazeniem CPU: drugi bieg kazdego
+  ziarna przerwany budzetem czasu sciennego (eksp. 1 new 5 / 16 obserwowanych, new_off 0 / 16; old przed obciazeniem 16 / 16).  (b) Powtorka
+  eksp. 1, 2 dla old / new / new_off po zakonczeniu 1335: w niej old eksp. 1 cenzurowany 4 / 16 (02:36 - 02:40 kompresja xz archiwow 1335 --
+  znow moje obciazenie), new i new_off 16 / 16.  (c) R2 oceniony dodatkowo na przebiegach bez cenzury: eksp. 1 old z pierwszego przebiegu
+  (16 / 16) wobec new i new_off z powtorki (16 / 16); eksp. 2 z powtorki (wszystkie 16 / 16).  Wniosek procesowy: biegi statystyczne silnika
+  tylko przy wolnym CPU (pamiec "Wall-clock budget is not a result").
+WYNIKI.
+  Sonda (r_Z 1,045 fm, domyslnie): Zemach -56,006979 kHz; 1S 1 420 403,473871 kHz = 21,106148 cm = 5,874317 ueV; 2S 177 556,553359 kHz
+    = 168,843364 cm = 0,734315 ueV; 3S 52 609,349143 kHz; srodek ciezkosci 0 (n = 1, 2, 3).
+  EIDES: 1S 1 420 399,280851, 2S 177 556,029231 kHz (= 1148 dokladnie).  r_Z 1,086: Zemach -58,2044; 1S 1 420 401,276468, 2S 177 556,278683 kHz.
+  Od pomiaru (H, srodek nadsubtelnej; F = 1 / F = 0 -- skladowe +1/4 / -3/4 zmiany, srodek bez zmian):
+    1S - Hellwig 1970: r_Z 1,045 -2,2779 kHz = -9,42e-6 ueV = -1,604 ppm; EIDES -6,4709 kHz (-4,556 ppm); r_Z 1,086 -4,4753 kHz (-3,151 ppm).
+    2S - Kolachevsky 2009: r_Z 1,045 -0,2809 kHz (-41,9 sigma, -1,582 ppm); EIDES -0,8051 (-120,2 sigma); r_Z 1,086 -0,5556 (-82,9 sigma).
+  Regresja pierwszy przebieg: 8 / 12 SAME (L2, 5Ps, 5H, 6 w obu wariantach); eksp. 1, 2 DIFF (cenzura, patrz a).
+  Powtorka: eksp. 2 new = old, new_off = old (SAME); eksp. 1 przebiegi bez cenzury: old(pierwszy) = new(powtorka) = new_off(powtorka) bajtowo
+    (out.txt i err.txt).
+WERDYKTY.
+  R1 (GLOWNA) TAK (wszystkie wartosci sondy jak przewidziano, EIDES = 1148 dokladnie, centroid 0).
+  R2 wg literalnej reguly na pierwszym przebiegu NIE (8 / 12); na przebiegach bez cenzury (odstepstwo b, c) 12 / 12 bajtowo -- zmiana nie dotyka
+     fenomenow regresji, roznice pierwszego przebiegu to cenzura czasu sciennego, nie kod.
+  R3 -- walidacja autora (runs/val.sh).
+PO FAKCIE (nie werdykt).  Przewidywania liczbowe trafione: 1S -6,47 -> -2,28 kHz, 2S -0,805 -> -0,28 kHz; reszta nadal ujemna i w 2S
+  -41,9 sigma -- import #26 bez polaryzowalnosci protonu i wyzszych rzedow.
+DECYZJA.  Zmiana zostaje (r_Z 1,045 fm domyslnie, EIDES i RZ_FM jako przelaczniki); po walidacji autora -- UZUPELNIENIE 2.

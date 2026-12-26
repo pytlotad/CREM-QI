@@ -12760,6 +12760,10 @@ Nikt nie łączy obu rzeczy, a tym bardziej z dwoma ruchomymi ciałami, spinem, 
 porównaniem z pomiarami. To dobry temat na osobny artykuł — z uczciwym zastrzeżeniem, że samą skalę poziomów wpisujemy, a
 dynamika dostarcza przyciągania do nich.
 
+#### Rozmiar protonu z pomiaru zamiast z tabeli teorii (audyt 1330)
+
+Rozszczepienie nadsubtelne wodoru — słynna linia 21 cm — zależy odrobinę od tego, że proton nie jest punktem: jego ładunek i magnetyzm są rozmyte na obszarze około femtometra. Dotąd tę poprawkę braliśmy gotową z tabeli prac teoretycznych. Teraz liczymy ją sami z prostego wzoru magnetostatyki rozmytego protonu, a jedyną liczbą z zewnątrz jest tzw. promień Zemacha zmierzony w doświadczeniach rozpraszania elektronów na protonach w Moguncji. Pilnowaliśmy, by nie użyć wartości wyznaczonej z samej linii wodoru, bo wtedy zgodność byłaby oszukana. Wynik: odchylenie od pomiaru linii 21 cm zmalało prawie trzykrotnie (z 6,5 do 2,3 kHz), podobnie dla stanu 2S. Pozostałe przewidywania modelu się nie zmieniły.
+
 #### Wynik eksperymentu 5 już nie zależy od komputera (audyt 1329)
 
 Od teraz każde zdarzenie eksperymentu 5 ma limit 2000 kroków ruchu zamiast 20 sekund. Zegar został tylko jako bezpiecznik

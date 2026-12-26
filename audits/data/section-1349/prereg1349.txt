@@ -14,3 +14,15 @@ PRZEWIDYWANIA.  R1 - R4 TAK (po ewentualnych poprawkach tlumaczenia przed zapise
 UJAWNIENIE.  Test doc1349.py na dwoch malych plikach syntetycznych (TAK; po zmianie liczby R1 NIE).
 DECYZJA (z gory).  R1 - R4 TAK -> Artykul-prototyp-en.md jako wersja angielska szkicu; wzmianka w Model.md, README, Artykul.md, log.  Ktorakolwiek NIE ->
   poprawic tlumaczenie i powtorzyc kontrole (ujawnione).  Kod bez zmian.
+UZUPELNIENIE 1 (2026-12-26 16:20:51)
+CZASY.  Tlumaczenie 16:18 - 16:20; kontrola 16:20 (przebieg 1), 16:20 (przebieg 2).
+ODSTEPSTWA.  Blad skryptu kontroli: R2 w przebiegu 1 nie zamienial przecinka dziesietnego w PL, wiec podpis rysunku "[... granica basenow przy
+  1,500]" dal falszywy numer "500" (w EN "1.500" poprawnie pominiete).  Poprawka w doc1349.py (komentarz "1349 przebieg 2": ta sama zamiana co
+  w R1); tlumaczenie bez zmian miedzy przebiegami.  Wyjscie przebiegu 1 zachowane: out/doc1349_przebieg1.txt.
+WYNIKI (out/doc1349.txt, przebieg 2).  R1: 1171 wystapien liczb w PL (363 roznych), brakujacych w EN 0; w EN dodatkowo tylko "1349" (numer tego
+  audytu w naglowku wersji EN).  R2: 118 / 118 numerow w nawiasach, roznica pusta.  R3: 44 / 44 wiersze tabel, komorki i sredniki zgodne.
+  R4: naglowki i 5 sciezek rysunkow zgodne.  Przebieg 1: R1 TAK, R2 NIE (falszywe "500"), R3 TAK, R4 TAK.
+WERDYKTY.  R1 (GLOWNA) TAK; R2 TAK (przebieg 2, po bledzie skryptu); R3 TAK; R4 TAK.
+PO FAKCIE (nie werdykt).  Kontrola sprawdza zgodnosc liczb, odwolan i struktury, nie jakosc jezyka; tekst angielski do przeczytania przez autora.
+DECYZJA.  Artykul-prototyp-en.md jako wersja angielska szkicu (340 linii, jak PL); wzmianka w Model.md, README, Artykul.md, log.  Wersja PL bez zmian
+  (doc1332 / doc1334 niepotrzebne).  Przy kazdej przyszlej zmianie szkicu PL trzeba poprawic EN i powtorzyc doc1349.  Kod bez zmian.

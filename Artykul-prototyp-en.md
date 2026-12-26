@@ -1,0 +1,340 @@
+# Quantization by attractors of a self-written field in a two-body Coulomb atom with spin
+
+*Draft (English translation of `Artykul-prototyp.md`, audit 1349; draft audit 1332; figures audits 1333 and 1335, `figures/prototyp/`; methods audit 1334, Section 2.1). All numbers come from audits of the CREM-QI project; numbers in brackets [NNN] refer to
+`audits/2026-09-10-para-ortho-after-dipole-fix.txt` and `audits/data/section-NNN/`. The prototype program is offline
+(`audits/data/section-878/local878.cpp` for basins and capture, and `audits/data/section-NNN/local9xx.cpp`–`local13xx.cpp`); the model engine (`Model.md`, `Artykul.md`) is not used here.*
+
+---
+
+## Abstract
+
+We study a classical model of the hydrogen atom and of positronium in which the relative orbit of two bodies writes its action phase
+into a field with finite memory, and this field guides the orbit. The dynamics is relativistic, with retardation, with the magnetic
+moments and BMT precession of both particles. The levels $J=n$ are **attractors** of this system: an orbit started between
+levels drifts towards the nearest one, holds the lock to $J-n\le2.4\cdot10^{-5}$, and its energy equals the
+Bohr energy at the given $J$ to $4.6\cdot10^{-6}$, independently of the angular momentum. The same dynamics yields
+Sommerfeld relativity with recoil, the exact two-body Darwin term, BMT precession, the frequency and energy balance of the
+$2\to1$ transition, and the $n=1$ lock survives a photon jump in the field left by the $2P$ state without any latch.
+The quantization scale does not follow from the dynamics: the target $2\pi n$, the Maslov half and the contact coefficients are put in by hand. Compared with
+known pilot-wave work — walking droplets on a vibrated bath, which have a self-written field with orbits
+quantized only in two-dimensional settings, and a relativistic analogue of the Bohr atom with an imposed field — the combination of
+self-written-field attractors with a two-body Coulomb atom, spin, retardation and comparison with measurements is new.
+
+---
+
+## 1. Introduction
+
+A droplet bouncing on a vibrated bath is guided by the wave it leaves behind, and in an external force field it settles on
+orbits with quantized radius and angular momentum: in a rotating frame [Fort et al. 2010], in a harmonic
+potential [Perrard et al. 2014], and in a stroboscopic model it forms a set of many coexisting attractors
+[López, Valani 2024]. Closest to an atom is a numerical droplet in a two-dimensional $1/r$ force from a charged line
+[Tambasco et al. 2016]: circular orbits are quantized and become chaotic through period doubling, but without Bohr
+levels. On the other side, a relativistic analogue of the Bohr atom in a three-dimensional Coulomb field [Jamet, Drezet 2021]
+reproduces the Bohr–Sommerfeld formula, but there the field is decoupled from the source and quantization follows from continuity of the wave —
+stability and transitions were left open. A literature review [1331] found no work that combines both elements.
+
+We show that in a two-body Coulomb atom the field written by the orbit itself produces the levels as attractors of the dynamics, and
+we measure how far this dynamics reaches quantitatively: to relativity, recoil, spin, transitions and the photon jump.
+Equally important is what it does not give — the quantization scale — and we say so explicitly.
+
+---
+
+## 2. Model
+
+**Dynamics.** Two point particles with masses $m_1$, $m_2$ and opposite charges interact through retarded
+Liénard–Wiechert fields; each carries a magnetic moment whose size follows from the measured $g$, and a spin precessing according to BMT. Continuous
+radiation is compensated explicitly (switch SRET), so the orbit does not collapse [1116, 1255].
+
+**Memory field.** The relative motion writes two complex fields in the configuration space $\mathbf r=\mathbf x_2-\mathbf x_1$:
+$\psi$ with the action phase $\oint\mathbf p\cdot d\mathbf x$ and $\chi$ with the phase of the radial clock. The source has
+width $W=a_0/(2\mu)$, and the memory has damping $\Gamma=1/(2\tau)$ [1156, 1157]. The field lives in configuration space,
+not in physical space: fields in physical space carrying the phase of each particle separately share the action in the proportion $m_j/M$ and
+give hydrogen with $J=n\cdot1.000544617$ and positronium without an $n=1$ state, contrary to measurements [1170].
+
+**Guidance.** The orbit feels the potential $V=U_0\cos(\arg\psi-\varphi)$, where $\varphi$ is the phase of the particle clock
+(form P, track 1116). The force does not depend on the field amplitude, only on its phase. The hydrogen $2P$ line does not depend on $U_0$ in the window
+$[10^{-8};10^{-6}]$ Ha [1158, 1163]; Ps levels were checked at $U_0$ from $2\cdot10^{-6}$ to $8\cdot10^{-6}$ Ha (Section 2.1).
+
+### 2.1. Numerical methods
+
+**Units and integration.** Atomic units ($\hbar=e^2=1$, masses in $m_e$), speed of light $C=137$ a.u. (switch
+`C`; in the first core tests $C=10$). The motion of both particles and the clock phases are integrated with a 4th-order Runge–Kutta method with a
+fixed step `H` (0.005 a.u. in line A, 0.0025 a.u. in the form-P runs). The motion is planar, in the centre-of-mass frame;
+the fields $\psi$, $\chi$ live on a square grid with spacing `DX` in the space $\mathbf r=\mathbf x_2-\mathbf x_1$. Each deposit
+has a Gaussian kernel of width `W`, reaches the field with a delay `TAUEX` and decays with damping `GAM`. One row
+of program output is one cycle of the orbit (pericentre or full revolution).
+
+**Two lines of programs.** All results come from offline programs `audits/data/section-NNN/localNNN.cpp`; each
+next one is the previous one plus one switch which, at its default value, gives output byte-identical to the
+predecessor (checked before every run).
+
+- *Line A* (`local871.cpp` → `local878.cpp`, audits 871–888): `MODE 0` — non-relativistic Coulomb without retardation;
+  guidance by the force $\mathbf F=\kappa\nabla\,\mathrm{Re}[\psi(\mathbf r)e^{-i\varphi_s}]$, which depends on the field amplitude;
+  clock `CLOCK 3`, $d\varphi/dt=\sum_i\mathbf p_i\cdot\mathbf v_i$, with spin the phase minus $\sum_i m_{s,i}\Omega_{z,i}$ (spin projections $m_{s,i}$)
+  (Thomas–BMT). Basins and capture come from this line (Figs. 1, 2): `W=2.0`, `DX=0.4000` (hydrogen), `W=4.0`, `DX=0.8000` (Ps),
+  `H=0.005`, `C=137`.
+- *Line B, form P (track 1116)*: `local1104.cpp` with `FORM 1` — the potential $V=U_0\cos(\arg\psi-\varphi)$ and the same for $\chi$
+  with the radial phase ($U_0=-\kappa$), a force independent of the amplitude — followed by `local1107.cpp` (`BETA`, in use `BETA=0`),
+  `local1159.cpp` (`WAUTO 1`: $W=a_0/(2\mu)$, $DX=W/5$), `local1214.cpp` (`SSD`, the partner's dipole field in BMT),
+  `local1215.cpp` (`ANN`, phase of virtual annihilation, Ps only), `local1325.cpp` (`DUMPF` / `LOADF`, a jump that keeps
+  the fields and phases); branch `local1244.cpp` (`RCAN`, canonical Darwin momentum in the $\chi$ clock). Base program `MODE 1`:
+  Liénard–Wiechert fields of the partner at the retarded time (`XRET 1`), Landau–Lifshitz reaction (`LL 1`) and its explicit return
+  averaged over the orbit (`SRET 1`, `SAVG 1`); the $\chi$ clock is the radial action (`RCLK 1`) with a jump of $-\pi/2$ at every
+  turning point (`MAS 1`). Basins and capture on track 1116 also come from this line (Figs. 1b, 2b): run settings of 1325,
+  circular orbits, `TEND=50000` (starts 0.80–1.60) and `TEND=300000` (start 0.95).
+
+Parameters of the form-P runs in audit 1325: hydrogen `GAM=7.559e-9` ($=1/(2\tau_{2p})$), `KAPPA=-2e-07` ($U_0=2\cdot10^{-7}$ Ha);
+Ps `GAM=3.781558e-09`, `KAPPA=-4e-06` ($U_0=4\cdot10^{-6}$ Ha, inside the window checked for Ps, see below);
+`H=0.0025`; channels via `MS1`, `MS2` (hydrogen $F=0$: $-\tfrac12,+\tfrac12$; $F=1$: $+\tfrac12,+\tfrac12$; for Ps p-Ps
+and o-Ps likewise).
+
+**Independence of $U_0$.** The window was checked separately for each quantity, by comparing runs that differ only in $U_0$:
+
+- the hydrogen $2P$ line ($F=0$ and $F=1$): $U_0=10^{-8}$, $10^{-7}$, $2\cdot10^{-7}$ and $10^{-6}$ Ha, the line residual changes
+  by at most 0.0062 MHz $=2.6\cdot10^{-5}$ µeV (0.0002 MHz at $10^{-8}$ Ha); without guidance ($U_0=0$) by 0.0318 MHz
+  $=1.3\cdot10^{-4}$ µeV, against a window scatter of 0.1965 MHz [1158, 1163];
+- the $S$ level $(n,L)=(2,\tfrac12)$ without spin: $U_0=2\cdot10^{-6}$ and $4\cdot10^{-6}$ Ha, $Q=D/T$ 1.00005 and 1.00006 (hydrogen),
+  1.00008 and 1.00010 (Ps); doubling $U_0$ shifts the level by $-0.346$ MHz $=-1.43\cdot10^{-3}$ µeV (hydrogen) and
+  $-0.365$ MHz $=-1.51\cdot10^{-3}$ µeV (Ps) [1204];
+- the Ps $P$ level $(2,\tfrac32)$ without spin, the same $U_0$: $-0.033$ and $-0.109$ MHz from the target, change $-0.076$ MHz
+  $=-3.1\cdot10^{-4}$ µeV [1205];
+- the Ps 1S level without spin: $4\cdot10^{-6}$ and $8\cdot10^{-6}$ Ha, $-6.988$ and $-6.825$ MHz from the target, change $+0.163$ MHz
+  $=+6.7\cdot10^{-4}$ µeV [1207];
+- the spin part of $2^3P$ o-Ps ($M_S=+1$): $2\cdot10^{-6}$ and $4\cdot10^{-6}$ Ha, $+3655.151$ and $+3655.221$ MHz, change
+  $+0.070$ MHz $=+2.9\cdot10^{-4}$ µeV [1214];
+- contact and annihilation in 1S o-Ps: $4\cdot10^{-6}$ and $8\cdot10^{-6}$ Ha, ratio $1+5.8\cdot10^{-7}$ [1217];
+- contact in 1S p-Ps: the same $U_0$, $-87\,811.053$ and $-87\,811.070$ MHz (ratio $1+1.9\cdot10^{-7}$); the 1S hyperfine splitting
+  changes by $+0.094$ MHz $=+3.9\cdot10^{-4}$ µeV [1337].
+
+Ps is therefore checked in the window $[2\cdot10^{-6};8\cdot10^{-6}]$ Ha, which contains its runs 1325 and 1335 ($4\cdot10^{-6}$ Ha);
+the hydrogen and Ps windows overlap only for the $S$ level without spin [1204]. For p-Ps the 1S contact was checked [1337];
+the spin part of $2^1P$ p-Ps was not computed at two values of $U_0$, and there are no Ps levels below $2\cdot10^{-6}$ Ha. The level shifts on
+doubling $U_0$ (up to 0.37 MHz) are small compared with the Ps lines, but larger than the readout error of the hydrogen $2P$ line.
+
+**Readouts.** The cycle action $J$ is $\frac1{2\pi}\oint\mathbf p\cdot d\mathbf x$ with a correction for the centre-of-mass motion
+$J_{orb}=J_{tot}+L_{cm}\,p$ (since audit 1112; $p$ — pericentre rotation per cycle); in line A the orbital action is
+$J_\varphi=J_{tot}-(m_{s,1}\Phi_1+m_{s,2}\Phi_2)/2\pi$ (spin phases $\Phi_i$). The energy level is the time average of the energy over a cycle,
+`EJs` (with $\gamma-1$ computed without cancellation of digits, switch `CMD 1`). Lines are differences of levels from time windows, with
+a readout error of 0.01–0.02 MHz for the hydrogen $2P$ [1114]. The drift rate in Fig. 1 is a linear fit of $J_\varphi(t)$ from
+$t=5\cdot10^3$ a.u.
+
+**Assignment of results to programs.** “Offline” means analysis of stored output without a new run.
+
+| section | result | audits | program |
+|---|---|---|---|
+| 2 | independence of $U_0$ | 1158; 1163, 1204, 1205, 1207; 1214; 1217, 1337 | `local1107.cpp`; `local1159.cpp`; `local1214.cpp`; `local1215.cpp` |
+| 3.1 | lock $J=n$ in all channels | 949; 1055; 1056 | `local947.cpp`; offline (archives 871–891); `local878.cpp` |
+| 3.1 | basins, $J_b$, capture (Figs. 1, 2) | 1273, 1275; 1274 | `local878.cpp`; offline (ring model) |
+| 3.1 | basins and capture on track 1116 (Figs. 1b, 2b) | 1335 | `local1325.cpp` |
+| 3.1 | capture time $\propto1/U_0$; rate curve | 1337, 1338; 1339 | `local1325.cpp`; offline |
+| 3.1 | boundary $J_b=n+\tfrac12$ at $n=2/3$ and another $U_0$ | 1340 | `local1325.cpp` |
+| 3.1 | phase lag $D$ at the level and at the boundary | 1341 | offline (PHD columns of `local1325.cpp`) |
+| 3.1 | $D$ as a sum of traces; capture map | 1342 | offline (PHD columns of `local1325.cpp`) |
+| 3.1 | $dJ/dt=U_0J\sin D$ from the form of the force | 1343 | offline (`local1325.cpp`, lines 275–277, 319–320) |
+| 3.1 | capture in a field loaded from a $J=1$ orbit | 1344 | `local1325.cpp` |
+| 3.1 | capture delay versus field length $N$ | 1345 | `local1325.cpp` |
+| 3.1 | gradient deviation and the spread of $D$ within a cycle | 1346 | offline (PHD columns of `local1325.cpp`) |
+| 3.1 | gradient deviation and the grid ($DX=W/7.5$, $W/10$) | 1347 | `local1325.cpp` |
+| 3.1 | gradient deviation and radial motion | 1348 | offline (columns `rmin`, `rmax`, PHD of `local1325.cpp`) |
+| 3.1 | $E=$ Bohr($J$); dark state | 954; 876, 877 | `local952.cpp`; `local876.cpp`, `local877.cpp` |
+| 3.1 | $L$ and $J_r$ as attractors | 1017; 953; 1018 | `local1017.cpp`; `local952.cpp`; `lock744.cpp` |
+| 3.2 | Sommerfeld, apsidal precession | 906–945 | `local904.cpp`, `local923.cpp` |
+| 3.2 | recoil = two-body Darwin | 1169; 1263 | `local1159.cpp`; `local1244.cpp` |
+| 3.2 | BMT spin precession | 904; 959–961 | `local904.cpp`; `local952.cpp`, `local961.cpp` |
+| 3.3 | hydrogen $2P$ line | 1163; 1173 | `local1159.cpp`; offline |
+| 3.3 | Dirac structure from the orbit shape | 1064–1068; 1125 | `local888.cpp`, `local1065.cpp`; `local1107.cpp` |
+| 3.3 | Ps contact and annihilation $=$ LO | 1222; 1229; 1231 | offline; `local1215.cpp`; offline |
+| 3.3 | Ps lines, track + QED | 1266, 1270; 1267 | offline; `local1159.cpp`, `local1214.cpp` |
+| 3.4 | transition frequency and balance | 882–888; 971–980 | `local882.cpp`–`local888.cpp`; `local971.cpp`, `local979.cpp` |
+| 3.4 | $2p$ lifetime | 979; 984; 1156 | `local979.cpp`; `local984.cpp`; `local1153.cpp` |
+| 3.4 | jump $2P\to1S$ (Fig. 3) | 1325 | `local1325.cpp` |
+
+Every run has a pre-registration committed to the repository before it was started (`preregNNN.txt`), a run script and
+`PROVENANCE.txt`; output archives are in `audits/data/section-NNN/runs/`.
+
+---
+
+## 3. Results
+
+### 3.1. Levels as attractors
+
+The lock $J=n$ holds to $J-n\le2.4\cdot10^{-5}$ in all channels — hydrogen $F=0$ and $F=1$,
+positronium p-Ps and o-Ps [949, 1055, 1056]. A start with $J$ between levels drifts towards the nearest one. On track 1116
+(local1325, form P) the basin boundary between $n=1$ and $n=2$ lies halfway, at $J_b=1.500$: the zero of the drift rate
+between the starts 1.50 and 1.55 falls at 1.5001 for hydrogen $F=0$ and $F=1$ and for o-Ps, and at 1.5002 for p-Ps. The capture
+$0.95\to1$ takes there 259 161 a.u. in hydrogen ($F=0$ and $F=1$) and 12 977 a.u. (o-Ps) and 12 965 a.u. (p-Ps) at a $U_0$
+20 times larger [1335; Fig. 1b, 2b]. In Ps the capture time is inversely proportional to $U_0$: at $2\cdot10^{-6}$,
+$4\cdot10^{-6}$ and $8\cdot10^{-6}$ Ha the product $t\,U_0$ equals 0.05183, 0.05191 and 0.05196 (o-Ps; p-Ps 0.05183, 0.05186,
+0.05196; atomic units), exponent 0.998 [1337]. In hydrogen at $2\cdot10^{-7}$, $5\cdot10^{-7}$ and $10^{-6}$ Ha the product is 0.05183, 0.05183 and
+0.05184 ($F=0$ and $F=1$ alike, exponent 1.0000), on average 0.11 % less than in Ps [1338]: the capture time from the start 0.95
+is about $0.052/U_0$ a.u. despite a different reduced mass and trace width. $U_0$ does not affect the levels, but it sets the time scale
+of approaching them. The rate $(dJ/dt)/U_0$ as a function of $J$ is a single curve for hydrogen and Ps, both spin channels and
+all $U_0$ (to 1 %): it rises from 0.77 at $J=0.9575$ to 0.99 at $J=0.9925$ and does not have the form
+$\sin2\pi(1-J)$ [1339]. The constant 0.052 is the integral of this curve from 0.95 to 0.995. The rate tends to $U_0$ because the phase lag of the field
+$D=\arg\psi-\varphi$ tends to $\pm\pi/2$, i.e. to the largest torque of the potential $V=U_0\cos D$: the mean $|\sin D|$ over a cycle rises
+from 0.805 at $J=0.9575$ to 0.996 (hydrogen, $F=0$ and $F=1$), 0.987 (o-Ps) and 0.988 (p-Ps) at $J=0.9925$, and the whole torque comes from the field $\psi$ [1341].
+The torque on the orbit is, from the form of the force alone, exactly $U_0\sin D\,\partial_\theta\arg\psi$ (the amplitude term vanishes), and the phase gradient of the field along the orbit equals $J$ to 0.41 % (hydrogen $F=0$ and $F=1$ to 0.26 %, o-Ps and p-Ps to 0.41 %); $J$ changes only through this torque (to $5\cdot10^{-5}$ in hydrogen and 0.21 % in Ps), hence $dJ/dt=U_0J\sin D$ [1341, 1343]. The deviation of the gradient from $J$ does not come from the drift of $J$ between traces; its cause is unknown [1343]. The spread of $D$ within a cycle ($|\langle e^{iD}\rangle|=1-0.34(1-J)^2$, the same in hydrogen and Ps) explains only 25–30 % of it in hydrogen and less in Ps; the remainder, $-(0.6$–$1.1)(1-J)^2$, is a real difference of the gradient at the particle position [1346]. It is not produced by the grid: at $DX=W/7.5$ and $W/10$ the remainder in hydrogen ($F=0$, $F=1$) is −0.00200 and −0.00204 against −0.00193 at $W/5$, in o-Ps and p-Ps −0.0033 and −0.0034 against −0.0032 and −0.0033, and it does not depend on $U_0$ [1347]. Nor is it produced by radial motion: the relative amplitude of the radius oscillation within a cycle changes with $U_0$ by a factor of 2.6–2.75 in hydrogen and 0.3–0.4 in Ps, while the mean remainder changes by only 1 % and 18 % [1348]. The cause of the remainder is unknown; it affects the capture time by less than 0.3 %. $D$ itself follows without parameters
+from the construction of the field: a trace is deposited with a delay of 0.3 of a revolution, so the field at the particle is the sum of traces from previous revolutions,
+each with the source phase of its own moment. This sum, computed from the phase history of the runs, reproduces $D$ per cycle with a median difference of 0.010 rad and $|\sin D|$
+in bins to 0.013 in all four channels [1342]. The closed map (the same sum plus the derived $dJ/dt=U_0J\sin D$, start 0.95, empty field)
+gives $t\,U_0=0.0523$ against the measured 0.0518 (hydrogen) and 0.0519 (o-Ps), the rate curve to 1.4 % and independence of $U_0$ [1342].
+The curve and the constant 0.052 do, however, depend on the start: from the start 0.90 $t\,U_0=0.114$, from the start 0.97 0.029, because the field is empty at the start
+and the traces of the first revolutions do not decay. Hydrogen and Ps share the curve because at $W=a_0/2\mu$ the weights of the traces depend only on $J$ [1342]. The constant 0.052 refers to an empty field at the start: in the field left by a $J=1$ orbit (5·10⁴ a.u.) a start from 0.95 is not captured within the run — $J$ stays at 0.9500 ± 0.0001 in hydrogen ($F=0$, $F=1$, up to 3·10⁵ a.u.) and 0.9499–0.9504 in o-Ps and p-Ps (up to 5·10⁴ a.u.), as predicted by the same sum of traces, because the phase of the old field slips relative to the orbit by $2\pi(1-J)$ per revolution and $D$ rotates uniformly ($|\sin D|=0.637=2/\pi$) [1344]. This is not a permanent block but a delay without a threshold: a field from $N=5$, 10, 20 revolutions gives capture after $t\,U_0=0.0961$, 0.1475, 0.2536 in hydrogen ($F=0$ and $F=1$) and 0.0963–0.0962, 0.1474–0.1473, 0.2542–0.2541 in o-Ps and p-Ps, i.e. $t\,U_0\approx0.048+0.0102\,N$, as predicted by the same sum of traces (slope 0.0103–0.0107); for the field of 1344 this would give $t\,U_0\sim81$ in hydrogen and $\sim41$ in Ps [1345]. The halfway boundary depends neither on $n$ nor on $U_0$:
+between $n=2$ and $n=3$ the zero of the rate falls at $J_b=2.4999$ and $2.5009$ (hydrogen $F=0$, $F=1$) and $2.5006$ (o-Ps) and $2.4992$ (p-Ps), and in hydrogen
+at $U_0=10^{-6}$ Ha the $n=1/2$ boundary lies at 1.4998 ($F=0$) and 1.5001 ($F=1$) [1340]. The torque does not vanish there in every cycle: at the boundary the mean $|\sin D|$ is 0.45–0.49
+(we predicted $\le0.1$), while the mean $\sin D$ is close to zero ($|\cdot|\le0.014$), because cycles alternate between $\sin D\approx0$ and $\sin D\approx\pm1$
+(observation after the fact) [1341]; this alternation is reproduced by the same sum of traces
+(sign-change frequency to 0.009) [1342]. That this pattern, repeating every two revolutions, follows from a phase difference of $\pi$ per revolution relative to both neighbouring levels is
+our interpretation; what has been checked is its consequence $J_b=n+\tfrac12$ [1340].
+In the simpler line A (program local878, MODE 0, force depending on the field amplitude, $C=137$) the boundary lies at
+$J_b\approx1.542$, equally for hydrogen and Ps [1273, 1274]. From below, the level $n=1$
+attracts from ~0.38 upwards, and the capture $0.95\to1$ takes $3.84\cdot10^5$ a.u. in hydrogen and $1.93\cdot10^5$ a.u. in Ps,
+in agreement with a simple ring model [1275]; the drift rate of line A is shown in Fig. 1 and the course of capture in Fig. 2
+[1333]. The energy equals the Bohr energy at the given $J$ to $4.6\cdot10^{-6}$,
+independently of $L$ [954]. The locked state is dark, with the factor $R=(\Gamma T/\pi)^2$ [876, 877].
+
+![Fig. 1. Drift rate dJ/dt versus starting J, hydrogen F = 0 and Ps o-Ps; F = 1 and p-Ps identical to 4 digits](figures/prototyp/fig1_dryf.svg)
+
+*Fig. 1.* Drift rate $dJ/dt$ (linear fit from $t=5\cdot10^3$ a.u.) for starts $J$ 0.30–0.90 [1275] and
+1.40–1.60 [1273]; program local878, MODE 0, $C=137$. The zero between 1.50 and 1.55 gives $J_b$ = 1.5422 (hydrogen) and
+1.5425 (Ps). Hydrogen $F=1$ equals $F=0$, and p-Ps equals o-Ps, to 4 digits; the figure shows $F=0$ and o-Ps.
+
+![Fig. 2. J(t) during capture from the start 0.95, hydrogen F = 0 and Ps o-Ps](figures/prototyp/fig2_wychwyt.svg)
+
+*Fig. 2.* Capture $0.95\to1$ [1275]: the first instant with $|J-1|<0.005$ at 384 367 a.u. (hydrogen $F=0$; $F=1$
+384 374) and 193 325 a.u. (o-Ps; p-Ps 193 175).
+
+![Fig. 1b. Drift rate dJ/dt on track 1116, hydrogen F = 0 and o-Ps, basin boundary at 1.500](figures/prototyp/fig1b_dryf_tor1116.svg)
+
+*Fig. 1b.* Drift rate on track 1116 (local1325, form P, MODE 1; circular orbits; fit from $t=5\cdot10^3$ a.u.,
+runs to $5\cdot10^4$ a.u., start 0.95 on the window $5\cdot10^3$–$5\cdot10^4$) [1335]. Hydrogen at $U_0=2\cdot10^{-7}$ Ha, Ps at
+$4\cdot10^{-6}$ Ha; separate scales. Dotted line: $J_b$ of line A. $F=1$ as $F=0$ and p-Ps as o-Ps to 0.5 % (except
+the start 1.50, where the rate is close to zero).
+
+![Fig. 2b. J(t) during capture from the start 0.95 on track 1116, hydrogen F = 0 and o-Ps](figures/prototyp/fig2b_wychwyt_tor1116.svg)
+
+*Fig. 2b.* Capture $0.95\to1$ on track 1116 [1335]: the first instant with $|J-1|<0.005$ at 259 161 a.u. (hydrogen, $F=0$
+and $F=1$) and 12 977 a.u. (o-Ps; p-Ps 12 965).
+
+The angular momentum $L=l+\tfrac12$ and the radial action $J_r=n_r+\tfrac12$ are attractors too, if the $\chi$ clock receives
+a phase slip of $\pi$ per radial period: with a continuous slip 15 / 15 starts reach the state [1017], with a Maslov
+jump 11 / 12 starts in each channel [953]. The memory field does not supply the number $\pi$ itself with the required accuracy of
+$10^{-3}$ rad [1018].
+
+### 3.2. Relativity, recoil and the Darwin term
+
+The energy of locked orbits reproduces the Sommerfeld formula at a ratio of 0.9983–0.9998, the apsidal precession at 1.0007–1.0012,
+equally for $F=0$ and $F=1$ [906–945]. The recoil of a level is the average of the classical two-body Darwin term over the torus:
+in positronium without spin the Barker–Glover term $-342.1674$ MHz is reproduced with a residual of $+0.0021$ MHz [1169]. The part
+without spin on track 1116 is the exact two-body Darwin term: 1S $\kappa_0$ $-0.7401$ against Darwin $-0.744$, 2S
+$-0.645$ with a residual of $+0.041$ [1263]. The precession of spin and of the orbital plane according to BMT agrees to $6.6\cdot10^{-4}$
+(hydrogen and Ps) [904, 959–961].
+
+### 3.3. Lines from the full dynamics
+
+The mean hydrogen line $2P_{3/2}-2P_{1/2}$ over the $F$ components from the dynamics of track 1116 is
+10 969.0888 MHz = 2.733066 cm = 45.364506 µeV, $+0.0438$ MHz ($2.9\sigma$) from the measurement of Hagley and Pipkin (1994)
+[1163, 1173]. If the spinor phase enters the $\chi$ clock (conditionally, switch SPHI), the orbit $L=|\kappa|=j+\tfrac12$
+gives the Dirac structure from the shape of the orbit alone: $n=2$ $-2.23\cdot10^{-3}$ from measurement [1064–1068, 1125].
+
+In positronium the leading order of contact and of virtual annihilation (p-Ps and o-Ps separately) follows from the dynamics of the track as
+phase shifts $=$ LO to $10^{-5}$, spin–orbit and tensor to $10^{-3}$ [1222, 1229, 1231]. With the same
+QED imports as the engine and without a classical deviation of the track [1266, 1267, 1270]:
+
+| line | track + QED | from measurement |
+|---|---|---|
+| 1S–2S o-Ps | 1 233 607 221.062 MHz = 243.020998 nm = 5.10178953 eV | $+4.662$ MHz, $+1.5\sigma$ (Fee et al. 1993) |
+| HFS 1S | 203 392.916 MHz = 1.4740 mm = 841.1655 µeV | $+3.816$ MHz, $+5.2\sigma$ (Ritter et al. 1984); $-1.284$ MHz, $-0.6\sigma$ (Ishida et al. 2014) |
+| $\nu_0$ o-Ps $n=2$ | 18 498.422 MHz = 16.2064 mm = 76.5033 µeV | $-2.60$ MHz (Gurung et al. 2020) |
+| $\nu_1$ | 13 012.628 MHz = 23.0386 mm = 53.8159 µeV | $+0.21$ MHz (Hagena et al. 1993) |
+| $\nu_2$ | 8 626.925 MHz = 34.7508 mm = 35.6781 µeV | $-1.02$ MHz (Sheldon et al. 2023) |
+
+The prototype lines are then equal to the engine lines to 0.06 MHz [1267, 1270]: the track dynamics carries the whole classical part
+of order $\alpha^4$, and the higher orders remain imports.
+
+### 3.4. Transition and photon jump
+
+The beat of the field copies of two levels gives a $2\to1$ transition frequency equal to $E_2-E_1$ to $10^{-5}$, and the photon energy
+equals $|\Delta E|$ to $2\cdot10^{-5}$ [882–888, 971–980]. The hydrogen $2p$ lifetime depends on the construction of the copy
+(seven constructions give 0.34–2.27 × the measurement); at $W=a_0/(2\mu)$ with a common guiding field it is
+0.976 × 1.600 ns (F = 0 = F = 1), Ps 0.983 × 3.19 ns (QM) — this is a conditional result [979, 984, 1156].
+
+In audit [1325] we performed the jump $2P\to1S$ without a latch: the 1S orbit starts in the field and with the phases left by
+a long run in the $2P$ state, and it is compared with the same orbit in an empty field. The $n=1$ lock holds in all
+four channels: $\langle J\rangle-1$ is $+2.1\cdot10^{-8}$ for hydrogen $F=0$, $+1.0\cdot10^{-7}$ for $F=1$
+(the old trace does not reach the 1S orbit), $+1.6\cdot10^{-8}$ for p-Ps and $+6.2\cdot10^{-5}$ for o-Ps (the trace overlaps the
+orbit). In positronium the old trace shifts the 1S level by $-3.08$ MHz $=-0.0127$ µeV (o-Ps) and $-2.80$ MHz
+$=-0.0116$ µeV (p-Ps), decreasing in time, less than the level drift in a run without a jump ($-198$ MHz between the halves
+of the window). Setting the state after the photon, which the model engine does by definition, therefore replaces nothing that motion in the
+field would not give by itself. The course of $J-1$ in the four channels is shown in Fig. 3 [1333].
+
+![Fig. 3. J − 1 after the jump 2P → 1S, four channels, jump versus empty field](figures/prototyp/fig3_skok.svg)
+
+*Fig. 3.* $J-1$ after the jump $2P\to1S$ (track 1116) in the field left by $2P$ (solid line) and in an empty field (dashed
+line), means over 300 time bins [1325]. In hydrogen the curves coincide; in Ps the trace of the $2P$ field changes
+the oscillation amplitude, while the mean over the window $1$–$3\cdot10^5$ a.u. stays at $1.6\cdot10^{-8}$ (p-Ps) and
+$6.2\cdot10^{-5}$ (o-Ps).
+
+---
+
+## 4. What the dynamics does not give
+
+The quantization scale is put in by hand, just as in droplets the Faraday wavelength sets the orbit radii. The prototype has
+6 numbers (8 with the guidance variant), 5 rules, one function and one form of guidance [1181]:
+
+- the target $2\pi n$ (principle I) — the dynamics gives attraction to the target, not the target itself [871, 872];
+- the slip $\pi$ per radial period — a number from the wave equation, its transfer to the source is put in [1018, 1178, 1180];
+- $9/8$ and $\pi/C^2$ — conditionally from orbits $L=|\kappa|$, without transfer to the engine [1125–1135, 1138];
+- $\langle\mathbf S_1\cdot\mathbf S_2\rangle=+\tfrac14,-\tfrac34$ — the spin length; $2/3$ of the contact is classical [955, 1179];
+- the 2 of virtual annihilation (o-Ps only) — QED [427, 1019];
+- angular algebra of rule Q with quantum lengths — o-Ps $n=2$ only [1222, 1238];
+- the singlet rule $S=0$ — p-Ps $2^1P_1$ only [1211–1213];
+- SPS, the $\Delta l$ rule and the shape of the state — principle II [955, 981–984, 990].
+
+The Born rule (principle III) does not follow from the field either: in the two-dimensional prototype the winner among the start modes matches
+Born in 4 of 24 trials [1054]. The $2p$ lifetime is conditional (construction of the copy), and the guidance form P was chosen by the
+author [1116].
+
+---
+
+## 5. Place among pilot-wave work
+
+Features: C1 3D two-body Coulomb atom; C2 self-written field with memory and levels as attractors; C3 relativity and
+retardation; C4 spin and BMT; C5 comparison with atomic measurements; C6 transitions and the photon jump [1331].
+
+| work | C1 | C2 | C3 | C4 | C5 | C6 |
+|---|---|---|---|---|---|---|
+| Fort et al., PNAS 2010 (Coriolis, 2D) | NO | YES | NO | NO | NO | NO |
+| Perrard et al., Nat. Commun. 2014 (harmonic, 2D) | NO | YES | NO | NO | NO | NO |
+| Tambasco et al., Chaos 2016 (2D $1/r$ force) | partly | YES | NO | NO | NO | NO |
+| López, Valani 2024/25 (megastable attractors, 2D) | NO | YES | NO | NO | NO | NO |
+| HQFT: Dagan, Durey, Darrow, Bush 2020–2024 | NO | partly | YES | NO | NO | NO |
+| Jamet, Drezet, Chaos 2021 (Bohr atom, imposed field) | partly | NO | partly | NO | NO | NO |
+| this model (track 1116) | YES | YES | YES | YES | YES | YES |
+
+---
+
+## 6. Conclusions
+
+A field written by the orbit itself turns the levels of a two-body Coulomb atom into attractors of the dynamics. The same dynamics
+carries the whole classical part of the structure of order $\alpha^4$ — relativity with recoil, the exact two-body Darwin term,
+spin precession — as well as the transition frequency, and the state after a photon jump holds without a latch. The quantum numbers that
+have to be put in are exactly those which in droplets are set by the external wave scale: the target $2\pi n$, the Maslov half,
+the contact coefficients and the shape of the state. The model thus shows where the boundary runs between what, in the quantization of
+an atom, is dynamics of phase memory, and what remains a rule.
+
+---
+
+## References (measurements and comparison work)
+
+- Bickel W. S., Goodman A. S., 1966 — hydrogen 2p lifetime 1.600(4) ns.
+- Fee M. S. et al., Phys. Rev. Lett. 70, 1397 (1993) — positronium 1S–2S.
+- Fort E., Eddi A., Boudaoud A., Moukhtar J., Couder Y., PNAS 107, 17515 (2010).
+- Gurung L. et al., 2020 — positronium $\nu_0$; Hagena D. et al., 1993 — $\nu_1$; Sheldon R. E. et al., 2023 — $\nu_2$.
+- Hagley E. W., Pipkin F. M., 1994 — hydrogen $2P_{3/2}-2P_{1/2}$.
+- Ishida A. et al., 2014; Ritter M. W. et al., 1984 — positronium 1S HFS.
+- Jamet P., Drezet A., Chaos 31, 103120 (2021), arXiv:2106.08997.
+- López Á. G., Valani R. N., arXiv:2410.12849.
+- Perrard S., Labousse M., Miskin M., Fort E., Couder Y., Nat. Commun. 5, 3219 (2014).
+- Tambasco L. D., Harris D. M., Oza A. U., Rosales R. R., Bush J. W. M., Chaos 26, 103107 (2016).
+- Darrow D., Bush J. W. M., Symmetry 16, 149 (2024); Durey M., Bush J. W. M., Front. Phys. (2020).

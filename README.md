@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Szkic o prototypie po angielsku (audyt 1349)
+
+Przetłumaczyliśmy szkic artykułu o prototypie na angielski, żeby mogli go przeczytać recenzenci i redakcje. Angielska wersja leży w pliku `Artykul-prototyp-en.md`, a polska się nie zmieniła. Żeby w tłumaczeniu nic się nie zgubiło, napisaliśmy z góry automatyczną kontrolę: każda z 1171 liczb polskiej wersji musi się znaleźć w angielskiej, tak samo każde odwołanie do audytu, każdy wiersz tabel i każdy rysunek. Wszystko się zgadza. Za pierwszym razem kontrola zgłosiła jeden brak, ale to był błąd samej kontroli: liczbę „1,500” z polskiego podpisu rysunku wzięła za numer audytu. Poprawiliśmy kontrolę i to opisaliśmy. Kontrola nie ocenia jakości języka, więc tekst angielski trzeba jeszcze przeczytać.
+
 #### To też nie drgania orbity (audyt 1348)
 
 Ostatnim podejrzanym o resztę odchyłki było drobne drganie promienia orbity w trakcie obiegu. Zanim cokolwiek policzyliśmy, oszacowaliśmy, że taki efekt byłby tysiące razy za mały. Potem sprawdziliśmy to na zapisanych biegach przy trzech różnych siłach prowadzenia. W wodorze (oba stany spinu) drgania rosną prawie trzykrotnie przy silniejszym prowadzeniu, a w pozytonium (para i orto) maleją mniej więcej trzykrotnie. Reszta odchyłki prawie się przy tym nie zmienia: w wodorze o 1 %, w pozytonium o 18 %. Drgania orbity nie są więc przyczyną. Wykluczyliśmy już trzy wyjaśnienia: sposób liczenia, siatkę i drgania. Reszta to cecha samego pola, której nie umiemy jeszcze wyjaśnić, ale wpływa na czas wciągania na orbitę o mniej niż 0,2–0,3 %. Uznajemy wątek wciągania na orbitę za zamknięty.

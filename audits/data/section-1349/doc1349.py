@@ -14,8 +14,10 @@ miss = {k: v - ne[k] for k, v in np_.items() if ne[k] < v}
 P(f'R1 (GLOWNA): liczby -- {sum(np_.values())} wystapien w PL ({len(np_)} roznych); brakujace w EN: {sum(miss.values())} {dict(sorted(miss.items())[:40])}')
 P(f'R1 {"TAK" if not miss else "NIE"}')
 P(f'   raport: liczby w EN, ktorych nie ma w PL: {dict(sorted({k: v - np_[k] for k, v in ne.items() if v > np_[k]}.items())[:40])}')
-def refs(s): return collections.Counter(n for g in re.findall(r'\[([^\]]*\d[^\]]*)\]', s) for n in re.findall(r'(?<![\d.])\d{3,4}(?![\d.])', g))
-rp, re_ = refs(PL), refs(EN); ok2 = rp == re_
+def refs(s, pl):   # 1349 przebieg 2: decimal comma -> point also here (PL caption '[... 1,500]' gave a false '500' in przebieg 1)
+    if pl: s = re.sub(r'(?<=\d),(?=\d)', '.', s.replace('{,}', '.'))
+    return collections.Counter(n for g in re.findall(r'\[([^\]]*\d[^\]]*)\]', s) for n in re.findall(r'(?<![\d.])\d{3,4}(?![\d.])', g))
+rp, re_ = refs(PL, True), refs(EN, False); ok2 = rp == re_
 P(f'R2 {"TAK" if ok2 else "NIE"} (numery w nawiasach [..]: PL {sum(rp.values())}, EN {sum(re_.values())}; roznica PL-EN {dict(rp - re_)}, EN-PL {dict(re_ - rp)})')
 def tables(s): return [[c.strip() for c in l.strip().strip('|').split('|')] for l in s.splitlines() if l.lstrip().startswith('|')]
 tp, te = tables(PL), tables(EN); ok3 = len(tp) == len(te) and all(len(a) == len(b) and all(x.count(';') == y.count(';') for x, y in zip(a, b)) for a, b in zip(tp, te))

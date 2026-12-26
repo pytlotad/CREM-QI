@@ -25,3 +25,27 @@ UJAWNIENIE.  Przed preregiem: test kodu analizy na plikach podstawionych (k8 := 
 DECYZJA (z gory).  p i f TAK -> p-Ps ma sprawdzenie U0 (4e-6 / 8e-6) jak o-Ps; szkic 2.1: zdanie o braku dla p-Ps zastapione wynikiem.
   p NIE -> czesc kontaktowa p-Ps zalezy od U0: raport nachylenia, szkic z zastrzezeniem.  c TAK -> czas wychwytu ~ 1/U0 w Ps (zdanie w 3.1);
   c NIE -> raport wykladnika t ~ U0^-a z trzech punktow.  Kod bez zmian w kazdym wypadku.
+
+UZUPELNIENIE 1 (2026-12-26 06:53:53)
+CZASY.  Kompilacja 06:11:09; K 06:14:27; B 06:24 - 06:45; A 06:51:16 / 06:53:03; ALLDONE 06:53:03 (7 / 7 done, .err puste).  CPU poza
+  biegami wolne.  Biegi w runs/runs1337.tar.xz (out/runs usuniete; ana1337.py czyta out/runs -- rozpakowac archiwum do out/).
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1337.txt).
+  K1: 1687 / 1687 wierszy t <= 2e4 identycznych z archiwum 1335.
+  A: B1_k8 J - 1 +2,69e-5, x -5,8e-6; P1_k8 J - 1 +1,8e-7, x -3,3e-5; kontakty = zdarzenia (15 915 / 15 916).
+    p-Ps C(p) = P1 - B1: k4 -87 811,053, k8 -87 811,070 MHz (k8 / k4 - 1 +1,94e-7; roznica -0,017 MHz = -7,0e-5 ueV).
+    nadsubtelna 1S O1 - P1: k4 204 678,173, k8 204 678,267 MHz = 1,4647 mm = 846,4813 ueV (k8 / k4 - 1 +4,59e-7; +0,094 MHz = +3,9e-4 ueV);
+    wobec Ritter 1984 +1 289,167 MHz (+1742 sigma), bez zmiany wobec k4.  o-Ps C(o) k8 / k4 - 1 +6,6e-7; Darwin B k4 87 607,705, k8
+    87 607,747 MHz; C(p) / C(o) -0,75138 / -0,75137.
+  B: wychwyt 0,95 -> 1 (t, j.a.) i t x U0:
+    o-Ps: 2e-6 25 916,4 (0,05183); 4e-6 12 977,1 (0,05191); 8e-6 6 494,6 (0,05196).
+    p-Ps: 2e-6 25 916,7 (0,05183); 4e-6 12 964,7 (0,05186); 8e-6 6 494,6 (0,05196).
+WERDYKTY.  K1 TAK.  H1337h TAK.  H1337p (GLOWNA) TAK (1,9e-7).  H1337f TAK (4,6e-7).  H1337c TAK (o-Ps -0,001 / +0,001; p-Ps -0,000 / +0,002).
+  Przewidywania trafione (c bylo slabe).
+PO FAKCIE (nie werdykt).  (a) Wykladnik t ~ U0^-a z punktow 2e-6 / 8e-6: a = 0,9983 (o-Ps i p-Ps).  (b) Wodor 1335 przy 2e-7: t x U0 =
+  259 161 x 2e-7 = 0,05183 -- ta sama stala co Ps, przy innej masie zredukowanej, W i U0 20 razy mniejszym: czas wychwytu ze startu 0,95
+  wydaje sie zalezec tylko od U0 (~ 0,052 / U0 j.a.), ale wodor przy drugim U0 nie byl liczony.  (c) Szkic: punkt 2.1 (kontakt p-Ps przy
+  dwoch U0, wiersze tabeli 2 i 3.1), 3.1 (czas wychwytu ~ 1/U0); kontrole doc1332 / doc1334 po zmianie -- out/doc1332_po1337.txt,
+  out/doc1334_po1337.txt.
+DECYZJA (wg preregu, galaz p, f, c TAK).  p-Ps ma sprawdzenie U0 (4e-6 / 8e-6) jak o-Ps; czas wychwytu ~ 1/U0 w Ps; zdania w szkicu.
+  Kod bez zmian.

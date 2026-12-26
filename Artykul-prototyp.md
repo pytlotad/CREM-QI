@@ -102,11 +102,13 @@ i o-Ps tak samo).
   $=+6{,}7\cdot10^{-4}$ µeV [1207];
 - część spinowa $2^3P$ o-Ps ($M_S=+1$): $2\cdot10^{-6}$ i $4\cdot10^{-6}$ Ha, $+3655{,}151$ i $+3655{,}221$ MHz, zmiana
   $+0{,}070$ MHz $=+2{,}9\cdot10^{-4}$ µeV [1214];
-- kontakt i anihilacja 1S o-Ps: $4\cdot10^{-6}$ i $8\cdot10^{-6}$ Ha, stosunek $1+5{,}8\cdot10^{-7}$ [1217].
+- kontakt i anihilacja 1S o-Ps: $4\cdot10^{-6}$ i $8\cdot10^{-6}$ Ha, stosunek $1+5{,}8\cdot10^{-7}$ [1217];
+- kontakt 1S p-Ps: te same $U_0$, $-87\,811{,}053$ i $-87\,811{,}070$ MHz (stosunek $1+1{,}9\cdot10^{-7}$); nadsubtelna 1S
+  zmienia się o $+0{,}094$ MHz $=+3{,}9\cdot10^{-4}$ µeV [1337].
 
 Ps jest więc sprawdzone w oknie $[2\cdot10^{-6};8\cdot10^{-6}]$ Ha, w którym leżą jego biegi 1325 i 1335 ($4\cdot10^{-6}$ Ha);
-okna wodoru i Ps pokrywają się tylko dla poziomu $S$ bez spinu [1204]. Dla p-Ps zależności od $U_0$ nie sprawdzano
-(każdą wielkość p-Ps liczono przy jednym $U_0$), a Ps poniżej $2\cdot10^{-6}$ Ha nie ma biegów. Przesunięcia poziomów przy
+okna wodoru i Ps pokrywają się tylko dla poziomu $S$ bez spinu [1204]. Dla p-Ps sprawdzono kontakt 1S [1337];
+części spinowej $2^1P$ p-Ps przy dwóch $U_0$ nie liczono, a poziomów Ps poniżej $2\cdot10^{-6}$ Ha nie ma. Przesunięcia poziomów przy
 podwojeniu $U_0$ (do 0,37 MHz) są małe wobec linii Ps, ale większe od błędu odczytu linii $2P$ wodoru.
 
 **Odczyty.** Działanie cyklu $J$ to $\frac1{2\pi}\oint\mathbf p\cdot d\mathbf x$ z poprawką na ruch środka masy
@@ -120,10 +122,11 @@ $t=5\cdot10^3$ j.a.
 
 | punkt | wynik | audyty | program |
 |---|---|---|---|
-| 2 | niezależność od $U_0$ | 1158; 1163, 1204, 1205, 1207; 1214; 1217 | `local1107.cpp`; `local1159.cpp`; `local1214.cpp`; `local1215.cpp` |
+| 2 | niezależność od $U_0$ | 1158; 1163, 1204, 1205, 1207; 1214; 1217, 1337 | `local1107.cpp`; `local1159.cpp`; `local1214.cpp`; `local1215.cpp` |
 | 3.1 | blokada $J=n$ we wszystkich kanałach | 949; 1055; 1056 | `local947.cpp`; offline (archiwa 871–891); `local878.cpp` |
 | 3.1 | baseny, $J_b$, wychwyt (rys. 1, 2) | 1273, 1275; 1274 | `local878.cpp`; offline (model pierścienia) |
 | 3.1 | baseny i wychwyt w torze 1116 (rys. 1b, 2b) | 1335 | `local1325.cpp` |
+| 3.1 | czas wychwytu $\propto1/U_0$ | 1337 | `local1325.cpp` |
 | 3.1 | $E=$ Bohr($J$); stan ciemny | 954; 876, 877 | `local952.cpp`; `local876.cpp`, `local877.cpp` |
 | 3.1 | $L$ i $J_r$ jako atraktory | 1017; 953; 1018 | `local1017.cpp`; `local952.cpp`; `lock744.cpp` |
 | 3.2 | Sommerfeld, precesja apsyd | 906–945 | `local904.cpp`, `local923.cpp` |
@@ -151,7 +154,10 @@ pozytonium p-Ps i o-Ps [949, 1055, 1056]. Start z $J$ między poziomami dryfuje 
 (local1325, postać P) granica basenów między $n=1$ i $n=2$ leży w połowie, przy $J_b=1{,}500$: zero tempa dryfu
 między startami 1,50 i 1,55 wypada przy 1,5001 dla wodoru $F=0$ i $F=1$ oraz o-Ps i przy 1,5002 dla p-Ps. Wychwyt
 $0{,}95\to1$ trwa tam 259 161 j.a. w wodorze ($F=0$ i $F=1$) oraz 12 977 j.a. (o-Ps) i 12 965 j.a. (p-Ps) przy $U_0$
-20 razy większym [1335; rys. 1b, 2b]. Prowadzenie postaci P zależy tylko od fazy, a przy $J=n+\tfrac12$ różnica faz
+20 razy większym [1335; rys. 1b, 2b]. W Ps czas wychwytu jest odwrotnie proporcjonalny do $U_0$: przy $2\cdot10^{-6}$,
+$4\cdot10^{-6}$ i $8\cdot10^{-6}$ Ha iloczyn $t\,U_0$ wynosi 0,05183, 0,05191 i 0,05196 (o-Ps; p-Ps 0,05183, 0,05186,
+0,05196; jednostki atomowe), wykładnik 0,998 [1337]. Wodór przy $2\cdot10^{-7}$ Ha daje tę samą wartość, 0,05183 —
+przy innej masie i szerokości śladu; wodoru przy drugim $U_0$ nie liczyliśmy. Prowadzenie postaci P zależy tylko od fazy, a przy $J=n+\tfrac12$ różnica faz
 na obieg wynosi $\pi$ wobec obu sąsiednich poziomów — to nasza interpretacja położenia granicy, nie sprawdzona osobno.
 W prostszej linii A (program local878, MODE 0, siła zależna od amplitudy pola, $C=137$) granica leży przy
 $J_b\approx1{,}542$, dla wodoru i Ps jednakowo [1273, 1274]. Od dołu poziom $n=1$

@@ -1,0 +1,19 @@
+K1: TAK (1687 / 1687 wierszy t <= 2e4 identycznych: True)
+  B1_k8: END bez STOP True, J - 1 +2.687e-05, x -5.830e-06, kontakty / zdarzenia ['15915', '15915']; E - E(S1_ZP_k8) +87607.747 MHz
+  P1_k8: END bez STOP True, J - 1 +1.770e-07, x -3.253e-05, kontakty / zdarzenia ['15916', '15916']; E - E(S1_ZP_k8) -203.323 MHz
+H1337h: TAK
+H1337p (GLOWNA): TAK (p-Ps C(p) = P1 - B1: k4 -87811.053, k8 -87811.070 MHz; k8 / k4 - 1 = +1.94e-07, prog 0,01; roznica -0.017 MHz = -7.040e-05 ueV)
+H1337f: TAK (nadsubtelna 1S O1 - P1: k4 +204678.173, k8 +204678.267 MHz; k8 / k4 - 1 = +4.59e-07; roznica +0.094 MHz = +3.888e-04 ueV)
+  raport: o-Ps C(o) = O1 - B1 k4 +116867.120, k8 +116867.197 (k8 / k4 - 1 +6.59e-07); B (Darwin) k4 +87607.705, k8 +87607.747 MHz; C(p) / C(o) k4 -0.75138, k8 -0.75137 (LO -3/4)
+  nadsubtelna k4: 204678.173 MHz = 1.4647 mm = 846.4809 ueV; - Ritter 1984 203 389,1(0,74): +1289.073 MHz = +5.331e+00 ueV (+1742 sigma)
+  nadsubtelna k8: 204678.267 MHz = 1.4647 mm = 846.4813 ueV; - Ritter 1984 203 389,1(0,74): +1289.167 MHz = +5.332e+00 ueV (+1742 sigma)
+  Ps_o U0 2e-06: wychwyt 25916.4275 (koniec 59993, STOP False); t x U0 = 0.05183
+  Ps_o U0 4e-06: wychwyt 12977.1011 (koniec 299994, STOP False); t x U0 = 0.05191
+  Ps_o U0 8e-06: wychwyt 6494.6125 (koniec 29993, STOP False); t x U0 = 0.05196
+  H1337c Ps_o: TAK (t U0 / (t U0)_4e-6 - 1: 2e-6 -0.001, 8e-6 +0.001; prog 0,1)
+  Ps_p U0 2e-06: wychwyt 25916.7388 (koniec 59992, STOP False); t x U0 = 0.05183
+  Ps_p U0 4e-06: wychwyt 12964.654 (koniec 299991, STOP False); t x U0 = 0.05186
+  Ps_p U0 8e-06: wychwyt 6494.6058 (koniec 29992, STOP False); t x U0 = 0.05196
+  H1337c Ps_p: TAK (t U0 / (t U0)_4e-6 - 1: 2e-6 -0.000, 8e-6 +0.002; prog 0,1)
+H1337c: TAK
+kanaly: p-Ps -- P1 (+1/2, -1/2), L95_Ps_p (MS2 -1/2); o-Ps -- O1 (+1/2, +1/2), L95_Ps_o; B1 bez spinu wspolne; nadsubtelna = o-Ps - p-Ps

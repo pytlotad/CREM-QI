@@ -1,0 +1,27 @@
+PREREG 1360 2026-12-26 19:23:39 -- gestosc kontaktu na torusie 1S zlapanym w 1357 (Ps o / p na elipsie Langera) i w 1335 (kolo L = 1): rho = 1/(2 L) z orbity
+Keplera z rmin / rmax kazdego cyklu i czasy zycia p-Ps / o-Ps z tego rho.  Offline, bez biegow, kod bez zmian.
+
+POLECENIE AUTORA: "Zrobmy 2" po 1359, a po pytaniu (kandydat powtarza zamkniete 1184 / 1281 / 1227) wybor "Krotka kontrola offline 1357".
+
+WIEDZA PRZED PREREGIEM (ujawniona): (1) 1184: na orbicie Keplera int dt / r^2 po okresie = 2 pi mu / L dokladnie, wiec waga kontaktu prototypu
+(mu / 2 pi) int dt / r^2 = mu^2 / L, a wzgledem Quigga-Rosnera (2 mu^2 przy L = 1/2) rho = 1/(2 L); na kole L = 1 rho = 1/2.  To tozsamosc -- regula K1
+sprawdza tylko, ze orbita zlapana w 1357 ma L = 1/2 do 1e-3, czyli scislejsza wersje E3 z 1357 (prog 0,02).  (2) Srednie kolumny L z 1357 znane:
+Ps o 0,50008, Ps p 0,49999 (ostatnie 20 % cykli); srednie rmin / rmax z 1357 sa w out/ana1357.txt i mogly byc widziane w raporcie 1357.  (3) Biegi L95
+z 1335 (kolo, n = 1): L bliskie 1 znane z 1335 / 1358.  (4) Czasy silnika przy rho = 1 i pomiary z section-1227/out/ana1227.txt.  Liczby rho i tau
+z tego audytu nie byly liczone przed preregiem.
+
+DANE: section-1357/runs/runs1357.tar.xz (E_Ps_o, E_Ps_p, E_H_F0, E_H_F1; start elipsa Langera, wychwyt 0,95 -> 1);
+section-1335/runs/runs1335_Ps.tar.xz (L95_Ps_o, L95_Ps_p) i runs1335_H.tar.xz (L95_H_F0, L95_H_F1) -- kolo L = 1.
+
+METODA (ana1360.py): w kazdym cyklu z ostatnich 20 % cykli: mu = M1 M2 / (M1 + M2) z naglowka "# 871"; L_kep^2 = 2 mu rmin rmax / (rmin + rmax)
+(orbita Keplera, potencjal -1/r, jednostki atomowe); rho = 1/(2 L_kep); srednie po cyklach.  Czasy: tau = tau_silnik(rho = 1) / rho, z
+tau_silnik(rho = 1) p-Ps 125,161446 ps, o-Ps 142,045709 ns (ana1227.txt); pomiary p-Ps 125,142349(26623) ps (Al-Ramadhan, Gidley, PRL 72, 1632 (1994)),
+o-Ps 142,037384(25836) ns (Vallery i in., PRL 90, 203402 (2003)).
+
+REGULY:
+K1 (GLOWNA): Ps o i Ps p na torusie Langera (1357): |rho - 1| <= 1e-3.  Przewidywanie TAK.
+K2: we wszystkich 8 biegach (1357: 4, 1335 L95: 4): |L_kep / L_kolumna - 1| <= 1e-3 (orbita jest Keplerowska, jednostki zgodne).  Przewidywanie TAK.
+K3: Ps o i Ps p na kole (1335 L95): |rho - 1/2| <= 1e-3.  Przewidywanie TAK (= 1184).
+RAPORT (nie werdykt): tau p-Ps i o-Ps z rho na elipsie i na kole wobec pomiarow (z); wodor F = 0 / F = 1: rho na kole i na elipsie (wodor nie anihiluje;
+rho skaluje kontakt Fermiego 1S, czyli nadsubtelna 1S z orbity -- tylko informacyjnie).  Kazdy kanal osobno.
+NIEROZSTRZYGNIETA: brak pliku, brak '# END' albo mniej niz 100 cykli w ostatnich 20 %.

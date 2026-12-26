@@ -1,0 +1,31 @@
+PREREG 1344 2026-12-26 11:09:45 -- WYCHWYT 0,95 -> 1 W POLU WCZYTANYM Z ORBITY J = 1 ZAMIAST PUSTEGO (local1325 BEZ ZMIAN, DUMPF / LOADF)
+Polecenie autora: "Zrobmy 2" (kandydat 2 po 1343: wychwyt przy polu wczytanym z orbity, zaleznosc od historii pola).  Drzewo 86fab882.
+PRZEGLAD.  1325 uzyl DUMPF / LOADF do innego pytania: torus 1S startowal NA poziomie (J = 1) w polu orbity 2P -- blokada przetrwala.  Wychwytu
+  ze startu 0,95 w polu z historia nie liczono.  1342 / 1343: D = suma sladow poprzednich obiegow, dJ/dt = U0 J sin D; pole na starcie puste ->
+  t U0 = 0,052 (start 0,95), zalezne od startu.
+PRZEWIDYWANIE Z TEORII (map1344.py, przed preregiem, bez danych z biegow).  Mapa 1342 w rekurencji O(N) (nakladanie radialne pominiete,
+  >= 0,98), pole poczatkowe = N_old spojnych obiegow J = 1, 8 faz poczatkowych D0: N_old 0 -> t U0 0,0523 (H i Ps, jak 1342); N_old 30 ->
+  brak wychwytu, J po oknie 0,953 (H) / 0,962 - 0,965 (Ps); N_old 300 -> 0,9503 / 0,951; N_old jak w biegach A (H 7960, Ps 3980) -> J
+  0,9500 / 0,9498 - 0,9503.  Mechanizm: stary slad ma staly wzor fazy (2 pi na obieg), wiec D dla J = 0,95 obraca sie o 2 pi 0,05 na obieg
+  i moment usrednia sie do zera; wlasne slady nowej orbity sa ograniczone (~1 / 2 pi 0,05 ~ 3 obiegi) i nie przewaza.  Przewidywanie:
+  pamiec pola poziomu n = 1 BLOKUJE wychwyt na ten poziom.
+BIEGI (runs/jobs1344.py z linii L95 1335; runs/all.sh; local1325 bez zmian, kompilacja do s1344; xargs -P 3, nice 5, ulimit -v 2500000).
+  A (4): orbita kolowa N0 1,00, TEND 5e4, DUMPF (pole psi, chi, fazy, THX); H F0, H F1 (U0 2e-7), o-Ps, p-Ps (4e-6).
+  L (4): N0 0,95, LOADF z A (pole i fazy zostaja, orbita nowa -- jak JUMP 878 / 1325), TEND H 3e5 (t U0 0,06 = 1,16 x wychwyt w pustym
+    polu), Ps 5e4 (0,2 = 3,9 x).
+  R (2): wodor N0 0,95, pole puste, BOXF 5, TEND 3e5 -- kontrola siatki (BOX L95 wodoru auto 4, orbity J = 1 -- 5; LOADF wymaga tej samej).
+  K (1): o-Ps L95 z BOXF 6 (= BOX auto obu), TEND 2e4 -- musi rownac sie archiwum 1335 bajtowo.
+ANALIZA ana1344.py -> out/ana1344.txt.  J = J_tot + Lcm (dtheta-2pi) / 2 pi; wychwyt = pierwsze |J - 1| < 0,005.
+REGULY.
+ K1  K_Ps_o: wszystkie wiersze t <= 2e4 identyczne z archiwum L95_Ps_o.
+ H1344a (bramka)  A: |<J> - 1| <= 1e-3 i max |J - 1| <= 5e-3 dla t 1e4 - 5e4, END bez STOP, 4 kanaly.  NIE -> pole A nie jest polem poziomu.
+ H1344r  R wodoru: t U0 wychwytu w 1 % od 0,05183 (1335) -- BOXF 5 nie zmienia wyniku.
+ H1344b (GLOWNA)  L: brak wychwytu (|J - 1| < 0,005 nie osiagniete) i max J <= 0,96 w oknie, 4 kanaly.
+ Raport: J min / max / koniec, srednie polowek, nachylenie / U0, srednie sin D, |sin D|, zmiana znaku, cps.
+PRZEWIDYWANIA.  K1 TAK; a TAK; r TAK (siatka ta sama co do sasiedztwa, przesunieta o ulamek DX); b TAK (mapa).
+UJAWNIENIE.  Znane: 1325 (LOADF dziala, blokada w polu 2P), 1335 - 1343.  Przed preregiem: mapa map1344.py (wyzej); proba dymna sciezki DUMPF /
+  LOADF (o-Ps, A i L po 300 j.a.: zrzut wczytany, faza phi zgodna; wartosci odrzucone); test ana1344.py na plikach syntetycznych (K1 na kopii
+  archiwum; R syntetyczne liniowe -- NIE z konstrukcji rampy, kod poprawny).
+DECYZJA (z gory).  b TAK -> w prototypie wychwyt zalezy od historii pola: spojny slad poziomu n = 1 blokuje wychwyt na ten poziom ze startu 0,95
+  (szkic 3.1: zdanie o warunku pustego pola; czas 0,052 / U0 tylko dla pola pustego).  b NIE -> mapa (liniowa suma sladow) nie opisuje pola
+  wczytanego; raport przebiegu.  a NIE -> wynik L bez interpretacji.  Kod bez zmian.

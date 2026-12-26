@@ -34,3 +34,31 @@ RAPORT (nie werdykt): mapa (L, tempo) per kanal; tau_B per kanal; <p^4> przy tau
 NIEROZSTRZYGNIETA: brak archiwum, brak wychwytu w ktoryms biegu (T2 dla tego biegu NIEROZSTRZYGNIETA).
 TEST KODU (przed commitem, ujawniony): ana1370.py z SKIP1369=1, NOWRITE=1, stdout do /dev/null -- sprawdzony tylko kod wyjscia (0) i pusty stderr;
 wynikow nie ogladano.
+
+UZUPELNIENIE 1 (2026-12-26 23:14:58)
+CZASY: prereg 21:58:54 (commit 80536464); odczyt 1369 23:10 - 23:11 (UZUPELNIENIE 1 w prereg1369.txt); ana1370.py 23:11:46 (out/ana1370.txt; ponownie
+  23:14 do zapisu, ten sam wynik -- ziarna stale).
+ODSTEPSTWA: brak w regulach.  Raport tau_B wadliwy z konstrukcji (ponizej) -- poprawiony po fakcie w post1370.py (out/post1370.txt), nie werdykt.
+WYNIKI:
+  T1: KS zespolu L^2 jednorodnego od rozkladu 1s 6,2e-4 (N = 1e6); samo kolo 0,7122; sam Langer L = 1/2 0,2051.
+  T2: |L_cap - start| we wszystkich 20 biegach <= 0,016 (najwiecej wodor przy L/J 1/2: F0 +0,0158, F1 +0,0160; wodor 0,6 +0,012; Ps <= 0,0032).
+  Mapa dryfu po wychwycie (tempo dL/dtau, tau = U0 t): wodor F0 +0,12 ... +0,15 przy L 0,52 - 0,62, +0,08 ... +0,11 przy 0,76, +0,004 ... +0,03 przy 0,90;
+    F1 +0,16 ... +0,20 / +0,07 ... +0,09 / +0,07 ... +0,09 / +0,01 ... +0,04; Ps o i p: ~0 przy 0,500 (+-0,005), -0,12 / -0,24 przy 0,514 / 0,555,
+    -0,04 ... -0,06 przy 0,71 - 0,74, ~0 przy 0,900 (+-0,007).
+  <p^4> zespolu przy tau 0,1 / 0,5 / 1 / 2: F0 4,51 / 3,53 / 2,83 / 2,06; F1 4,50 / 3,52 / 2,84 / 2,09; o-Ps 4,959 / 5,014 / 5,046 / 5,035; p-Ps 4,959 / 5,014 / 5,045 / 5,032.
+  KS przy tau 2: F0 0,163, F1 0,146, o-Ps 0,057, p-Ps 0,057.
+  tau_B wg preregu: 0,001 we wszystkich kanalach -- ARTEFAKT: siatka kwantyli (N = 2000) zaniza <1/L> (ogon L^-1), <p^4>(tau 0) = 4,9459, juz 1,1 %
+    od 5; regula |<p^4> - 5| / 5 > 0,01 zadzialala w pierwszym kroku.
+WERDYKTY: T1 (kontrola) TAK; T2 (GLOWNA) TAK.
+PO FAKCIE (nie werdykt):
+  - post1370.py: tau_B od wlasnej linii bazowej siatki: wodor F0 0,010, F1 0,009; o-Ps 0,353, p-Ps 0,355 (KS przy tau_B 0,0017 / 0,0017 / 0,0188 / 0,0189).
+    Dla porownania wychwyt J 0,95 -> 1 trwa tau ~ R ln(1/0,95) = 0,056 (R ~ 1,09, 1357 / 1361): w wodorze okno Borna jest krotsze niz sam wychwyt,
+    w Ps ok. 6 razy dluzsze.
+  - Wodor: zespol splywa ku kolu (<p^4> 5 -> 2,1 przy tau 2; samo kolo daje 1).  Ps: zespol splywa ku elipsie Langera, ktora ma to samo <p^4> = 5,
+    wiec <p^4> slabo widzi zmiane; KS rosnie do 0,057 (sam Langer 0,205).
+  - Mapa nie ma punktow ponizej L 0,5 (25 % zespolu; ekstrapolacja stala, dla Ps +0,011 z fazy wychwytu przy 0,4998 -- niepewne) ani wodoru ponizej 0,52.
+  - Porownanie z pomiarem niemozliwe (brak liczb profilu (e,2e) wodoru); rozklad 1s tylko jako teoria.
+DECYZJA: Wychwyt zachowuje ksztalt orbity (L/J), wiec zespol startow jednorodny w L^2 daje na rodzinie J = 1 rozklad pedu 1s w chwili wychwytu
+  (tozsamosc mikrokanoniczna).  Dryf po wychwycie, ten sam, ktory wybiera torus 1S (wodor -> kolo, Ps -> Langer), niszczy te miare: przeplyw w L
+  jest sciagajacy, nie zachowuje objetosci.  Statystyka Borna z rodziny J = 1 i wybor torusu sa wiec w prototypie w konflikcie; regula Borna
+  zostaje importem (zasada III), z wyjatkiem chwili wychwytu.  Kod bez zmian.

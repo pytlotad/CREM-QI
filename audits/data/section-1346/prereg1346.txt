@@ -20,3 +20,23 @@ UJAWNIENIE.  Znane: 1335 - 1345 (1345 w toku, wynikow nie ogladano).  Wartosci c
 DECYZJA (z gory).  c TAK -> odchylka g od J z 1343 to artefakt estymatora (rozrzut D w cyklu, cps < 1): gradient pola rowna sie J w granicy
   dokladnosci; dJ/dt = U0 J <sin D> = U0 J cps sin thps; sprostowac zdanie "przyczyna otwarta" w 1343 (Model.md, README, Artykul, szkic 3.1).
   c NIE -> gradient pola naprawde rozni sie od J; nastepny krok: ruch radialny / siatka.  e -- opis ksztaltu cps (raport do szkicu).  Kod bez zmian.
+UZUPELNIENIE 1 (2026-12-26 14:26:25)
+CZASY.  Analiza 14:25 - 14:26 (archiwum rozpakowane do scratch u1346).
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1346.txt; przedzialy J 0,9575 ... 0,9925).
+  H F = 0: g / J - 1 -0,00257 ... -0,00008; cps - 1 -0,00078 -0,00040 -0,00025 -0,00017 -0,00012 -0,00008 -0,00005 -0,00002;
+    g / (J cps) - 1 -0,00185 -0,00099 -0,00068 -0,00045 -0,00033 -0,00020 -0,00012 -0,00006.  H F = 1: to samo do 1e-5.
+  o-Ps: g / J - 1 -0,00400 ... -0,00039; cps - 1 -0,00084 ... -0,00002; g / (J cps) - 1 -0,00322 -0,00086 -0,00036 +0,00016 -0,00123 -0,00010
+    +0,00019 -0,00037.  p-Ps: -0,00330 -0,00084 -0,00034 +0,00019 -0,00118 -0,00006 +0,00016 -0,00034.
+  cps - 1 = -k (1 - J)^2: k 0,335 (H F = 0 / F = 1), 0,348 / 0,350 (o-Ps / p-Ps); max reszta 0,00017 (H, prog 0,00019), 0,00022 (Ps, prog 0,00021).
+  Na cykl mediana |g / J - 1| 0,61 % (wszystkie kanaly) -- rozrzut cykl do cyklu ~ 2 x wiekszy niz srednia odchylka; (rmax - rmin) / (rmax + rmin)
+  1,0 - 1,6e-4 (H), 2,6 - 3,8e-4 (Ps).
+WERDYKTY.  H1346c (GLOWNA) NIE we wszystkich 4 kanalach (H 0,00185 wobec progu 0,00064; Ps 0,0032 - 0,0033 wobec 0,0010).  H1346e: TAK w H F = 0
+  i F = 1, NIE w o-Ps i p-Ps (reszta 0,00022 wobec 0,00021) -- razem NIE.
+PO FAKCIE (nie werdykt).  W wodorze rozrzut D w cyklu (cps < 1) wyjasnia staly ulamek odchylki: (cps - 1) / (g / J - 1) = 0,25 - 0,30 we wszystkich
+  8 przedzialach; reszta g / (J cps) - 1 = -(0,6 - 1,1)(1 - J)^2.  cps - 1 jest gladkie i jednakowe dla H i Ps (k 0,34 - 0,35), wiec rozrzut D
+  w cyklu ma wspolne zrodlo w budowie pola (wagi zaleza tylko od J).  Pozostale ~70 % musi pochodzic z prawdziwego gradientu w miejscu czastki
+  (g(t) rozne od J albo skorelowane z D w cyklu) -- rozne od sumy sladow 1343 (ta daje J do 3e-5).
+DECYZJA.  Zgodnie z DECYZJA z gory dla c NIE: gradient pola w miejscu czastki naprawde rozni sie od J o -(0,6 - 1,1)(1 - J)^2 (po odjeciu czesci
+  z rozrzutu D, 25 - 30 %); nastepny krok: ruch radialny / siatka (interpolacja Catmull-Rom zwinietej fazy).  Opis 1343 "przyczyna otwarta"
+  zostaje, z dopiskiem o czesci z cps.  Kod bez zmian.

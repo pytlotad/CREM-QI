@@ -16321,6 +16321,10 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
        0,94990 - 0,95027 (o-Ps), 0,95002 - 0,95038 (p-Ps, do 5e4) -- H1344b glowna TAK (mapa 0,9500); H1344a TAK, H1344r TAK (t U0 0,05183), K1 TAK.
        Po fakcie: |sin D| = 0,637 = 2 / pi, zmiana znaku 0,100 na obieg = 2 (1 - J).
 1344b. DECYZJA.  Wychwyt zalezy od historii pola; slad n = 1 blokuje wychwyt ze startu 0,95; 0,052 / U0 tylko dla pustego pola; szkic 3.1; kod bez zmian.
+1346.  Przyczyna odchylki g / J - 1 z 1343 (offline, L95 1335): z kodu g_1343 = g cps przy stalym gradiencie; cps - 1 -0,00078 ... -0,00002 (H F = 0 / F = 1),
+       -0,00084 ... -0,00002 (o-Ps / p-Ps); g / (J cps) - 1 zostaje -0,00185 ... (H), do -0,0033 (Ps) -- H1346c glowna NIE; H1346e NIE (Ps tuz nad progiem).
+       Po fakcie: cps wyjasnia 25 - 30 % odchylki w H; reszta -(0,6 - 1,1)(1 - J)^2.
+1346b. DECYZJA.  Odchylka w wiekszosci to prawdziwy gradient w miejscu czastki (nie estymator); nastepny krok ruch radialny / siatka; szkic 3.1; kod bez zmian.
 1143b. DECYZJA (autor).  Czynnik L / (L - MS2) wyprowadzony we wszystkich stanach (proton skonczony); a_e import.
 1142. Poprawka mu -> mu^2 i proba g = 1 przy k 1,0 (section-1142; 5 biegow).
 1142a. WYNIK.  H1142c TAK, H1142p TAK (2P1/2 -4,174 / -4,113, 2P3/2 +2,142 / +2,153 MHz wobec -4,273 / +2,048), H1142f NIE (przewidziane).

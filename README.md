@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pełna bibliografia szkicu (audyt 1350)
+
+W spisie literatury szkicu o prototypie kilka pozycji z pomiarami miało tylko nazwisko i rok, bez czasopisma, tomu i strony. Uzupełniliśmy je w obu wersjach, polskiej i angielskiej, głównie z danych, które już były w projekcie. Trzy rzeczy sprawdziliśmy w sieci. Przy okazji wyszło, że w bibliografii głównego artykułu był zły inicjał jednego autora (R. zamiast D. Hagena), więc go poprawiliśmy. Jedna z porównywanych prac jest dotąd tylko w arXiv, więc podajemy ją z tytułem. Dodaliśmy też brakującą pozycję dla pracy, którą wymienia tabela porównawcza. Automatyczna kontrola potwierdza, że teraz każda pozycja ma komplet danych, każde cytowane nazwisko ma pozycję, a wersja angielska nadal zgadza się z polską.
+
 #### Szkic o prototypie po angielsku (audyt 1349)
 
 Przetłumaczyliśmy szkic artykułu o prototypie na angielski, żeby mogli go przeczytać recenzenci i redakcje. Angielska wersja leży w pliku `Artykul-prototyp-en.md`, a polska się nie zmieniła. Żeby w tłumaczeniu nic się nie zgubiło, napisaliśmy z góry automatyczną kontrolę: każda z 1171 liczb polskiej wersji musi się znaleźć w angielskiej, tak samo każde odwołanie do audytu, każdy wiersz tabel i każdy rysunek. Wszystko się zgadza. Za pierwszym razem kontrola zgłosiła jeden brak, ale to był błąd samej kontroli: liczbę „1,500” z polskiego podpisu rysunku wzięła za numer audytu. Poprawiliśmy kontrolę i to opisaliśmy. Kontrola nie ocenia jakości języka, więc tekst angielski trzeba jeszcze przeczytać.

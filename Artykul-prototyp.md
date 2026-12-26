@@ -327,14 +327,15 @@ atomu jest dynamiką pamięci fazy, a tym, co pozostaje regułą.
 
 ## Literatura (pomiary i prace porównawcze)
 
-- Bickel W. S., Goodman A. S., 1966 — czas życia 2p wodoru 1,600(4) ns.
+- Bickel W. S., Goodman A. S., Phys. Rev. 148, 1 (1966) — czas życia 2p wodoru 1,600(4) ns.
 - Fee M. S. i in., Phys. Rev. Lett. 70, 1397 (1993) — 1S–2S pozytonium.
 - Fort E., Eddi A., Boudaoud A., Moukhtar J., Couder Y., PNAS 107, 17515 (2010).
-- Gurung L. i in., 2020 — $\nu_0$ pozytonium; Hagena D. i in., 1993 — $\nu_1$; Sheldon R. E. i in., 2023 — $\nu_2$.
-- Hagley E. W., Pipkin F. M., 1994 — $2P_{3/2}-2P_{1/2}$ wodoru.
-- Ishida A. i in., 2014; Ritter M. W. i in., 1984 — HFS 1S pozytonium.
+- Gurung L. i in., Phys. Rev. Lett. 125, 073002 (2020) — $\nu_0$ pozytonium; Hagena D. i in., Phys. Rev. Lett. 71, 2887 (1993) — $\nu_1$; Sheldon R. E. i in., Phys. Rev. Lett. 131, 043001 (2023) — $\nu_2$.
+- Hagley E. W., Pipkin F. M., Phys. Rev. Lett. 72, 1172 (1994) — $2P_{3/2}-2P_{1/2}$ wodoru.
+- Ishida A. i in., Phys. Lett. B 734, 338 (2014); Ritter M. W. i in., Phys. Rev. A 30, 1331 (1984) — HFS 1S pozytonium.
 - Jamet P., Drezet A., Chaos 31, 103120 (2021), arXiv:2106.08997.
-- López Á. G., Valani R. N., arXiv:2410.12849.
+- López Á. G., Valani R. N., „Megastable quantization in generalized pilot-wave hydrodynamics”, arXiv:2410.12849 (2024).
 - Perrard S., Labousse M., Miskin M., Fort E., Couder Y., Nat. Commun. 5, 3219 (2014).
 - Tambasco L. D., Harris D. M., Oza A. U., Rosales R. R., Bush J. W. M., Chaos 26, 103107 (2016).
-- Darrow D., Bush J. W. M., Symmetry 16, 149 (2024); Durey M., Bush J. W. M., Front. Phys. (2020).
+- Dagan Y., Bush J. W. M., C. R. Mécanique 348, 555 (2020).
+- Darrow D., Bush J. W. M., Symmetry 16, 149 (2024); Durey M., Bush J. W. M., Front. Phys. 8, 300 (2020).

@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Najkrótszy możliwy czas wciągania na orbitę (audyt 1351)
+
+Ze wzoru na tempo zmiany orbity, wyprowadzonego wcześniej, wynika prosta granica: orbita nie może zbliżać się do poziomu szybciej, niż pozwala największa siła prowadzenia. Dla startu z 0,95 daje to najkrótszy czas 0,0463/U₀. Ta granica nie zależy od masy, szerokości śladu ani spinu. Sprawdziliśmy ją na wszystkich 82 zapisanych symulacjach prototypu, bez nowych biegów. Każde z 34 wciągnięć w wodorze (oba stany spinu) i pozytonium (para i orto) trwało dłużej niż ta granica. Gdy pole na starcie jest puste, czas zawsze wychodzi o 12 % dłuższy od granicy, niezależnie od siły prowadzenia, rodzaju atomu, stanu spinu, gęstości siatki i miejsca startu. Gdy w polu został ślad poprzedniej orbity, wciąganie trwa od dwóch do pięciu i pół raza dłużej niż granica.
+
 #### Pełna bibliografia szkicu (audyt 1350)
 
 W spisie literatury szkicu o prototypie kilka pozycji z pomiarami miało tylko nazwisko i rok, bez czasopisma, tomu i strony. Uzupełniliśmy je w obu wersjach, polskiej i angielskiej, głównie z danych, które już były w projekcie. Trzy rzeczy sprawdziliśmy w sieci. Przy okazji wyszło, że w bibliografii głównego artykułu był zły inicjał jednego autora (R. zamiast D. Hagena), więc go poprawiliśmy. Jedna z porównywanych prac jest dotąd tylko w arXiv, więc podajemy ją z tytułem. Dodaliśmy też brakującą pozycję dla pracy, którą wymienia tabela porównawcza. Automatyczna kontrola potwierdza, że teraz każda pozycja ma komplet danych, każde cytowane nazwisko ma pozycję, a wersja angielska nadal zgadza się z polską.

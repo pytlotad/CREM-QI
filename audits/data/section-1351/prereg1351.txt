@@ -20,3 +20,18 @@ UJAWNIENIE.  Znane: 1335 - 1350 (czasy wychwytu L95, 1337, 1338, 1345 i krzywa r
   archiwow (nazwy).  Test ana1351.py na archiwum syntetycznym (tempo 0,9 i 1,05 U0 J; A i K pomijane; kod poprawny).
 DECYZJA (z gory).  i TAK -> granica U0 t >= |ln(J_cap / J0)| potwierdzona na wszystkich biegach; do szkicu 3.1 (PL i EN) zdanie o granicy (0,0463 dla 0,95 -> 0,995)
   zamiast "t U0 >= 0,045".  i NIE -> wskazac biegi z R < 0,99 (g > J albo inny moment); raport.  Kod bez zmian.
+UZUPELNIENIE 1 (2026-12-26 16:30:50)
+CZASY.  Analiza 16:29 - 16:30 (82 biegi z 8 archiwow, czytane w pamieci).
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1351.txt).  Biegi z wychwytem: H F = 0 9, H F = 1 9, o-Ps 8, p-Ps 8.  R = U0 t / |ln(J_cap / J0)|:
+  puste pole, start 0,95: H F = 0 / F = 1 1,1196 - 1,1198 (U0 2e-7, 5e-7, 1e-6; DX W/5, W/7,5, W/10; BOXF 5), o-Ps 1,1186 - 1,1191, p-Ps 1,1187 - 1,1190
+  (U0 2e-6, 4e-6, 8e-6; DX W/10);  start 0,90 (G90 Ps): o-Ps 1,1197, p-Ps 1,1196 (t U0 0,11236 / 0,11237, granica 0,1004).
+  Pole wczytane (1345, N 5 / 10 / 20): R 2,07 / 3,18 / 5,48 (wszystkie kanaly).  Min R po kanalach 1,1196 (H F = 0, F = 1), 1,1186 (o-Ps), 1,1187 (p-Ps).
+  Okna 20 cykli: max |dJ| / (U0 J dt) 1,0003 (H), 1,0006 (o-Ps), 1,0011 (p-Ps); na pojedynczy cykl do 1,52 (G80 H F = 1; szum odczytu J).
+  Bez wychwytu w biegu: G80 - G160, G240 - G260 (t U0 = 0,01 - 0,2 za krotkie na granice z dalekich startow), 1344 L (pole J = 1).
+WERDYKTY.  H1351i (GLOWNA) TAK we wszystkich 4 kanalach (min R 1,119); H1351w TAK (max okna 1,0011).
+PO FAKCIE (nie werdykt).  W pustym polu R = 1,119 - 1,120 przy kazdym U0, gatunku, kanale, siatce i przy startach 0,90 i 0,95: wychwyt trwa 12 % dluzej
+  niz minimum ln(J_cap / J0) / U0 (mapa 1342: start 0,97 0,029 / 0,0254 = 1,14).  Granica ln(0,995 / 0,95) = 0,0463, nie 0,045.  Okna przy samym poziomie
+  dochodza do 1,000 - 1,001: tempo osiaga U0 J (|sin D| -> 1, g -> J), przekroczenie <= 0,11 % w granicach odchylki g i szumu.
+DECYZJA.  Zgodnie z DECYZJA z gory: granica U0 t >= |ln(J_cap / J0)| potwierdzona na wszystkich biegach; szkic 3.1 (PL i EN): zdanie o granicy i R = 1,12.
+  Kod bez zmian.

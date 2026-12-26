@@ -1,0 +1,24 @@
+PREREG 1348 2026-12-26 16:13:36 -- RUCH RADIALNY JAKO PRZYCZYNA RESZTY ODCHYLKI GRADIENTU g / (J cps) - 1 (OFFLINE, ARCHIWA 1335 / 1337 / 1338)
+Polecenie autora: "Zrobmy 2" po 1347 (kandydat 2: ruch radialny jako przyczyna reszty, offline).  Drzewo a1c96795.
+PRZEGLAD.  Reszta g / (J cps) - 1 (estymator 1343 podzielony przez cps, 1346): wodor -0,00185 (2e-7) / -0,00193 (1e-6) przy J 0,9575, malejaca ku
+  poziomowi; Ps do -0,0032 / -0,0033 (4e-6); siatka wykluczona (1347).  Drgania promienia w cyklu e = (rmax - rmin) / (rmax + rmin): 1,0 - 1,6e-4 (H 2e-7),
+  2,6 - 3,8e-4 (Ps 4e-6) (raport 1346).
+OSZACOWANIE (przed preregiem, bez danych).  Moment = U0 sin D d(arg psi)/d theta; drgania promienia zmieniaja wagi radialne sladow
+  exp(-(r - r_k)^2 / 2 W^2) o ~ (r - r_k) dr / W^2; r - r_k ~ (2 J / mu) dJ z kilku - kilkunastu obiegow (dJ ~ U0 T J na obieg ~ 1e-6 w H 2e-7),
+  dr ~ e r ~ 1e-4 -> zmiana fazy / gradientu rzedu 1e-8 - 1e-6, o 3 - 5 rzedow za malo na 2e-3.  Przewidywanie: ruch radialny NIE jest przyczyna.
+TEST (ana1348.py -> out/ana1348.txt; te same przedzialy J 0,955 - 0,995 i estymator co 1346 / 1347; kazdy kanal osobno).
+  Biegi z archiwow (bez nowych biegow): wodor F = 0 / F = 1 przy U0 2e-7 (1335 L95), 5e-7 i 1e-6 (1338 u5 / u10); o-Ps / p-Ps przy 2e-6 i 8e-6
+  (1337 u2 / u8) i 4e-6 (1335 L95).
+  H1348u (GLOWNA): ruch radialny wykluczony przez skalowanie z U0: w kanale srednie e (po 8 przedzialach) przy najwiekszym U0 rozni sie od
+  najmniejszego >= 2 x (w gore lub w dol), a srednia reszta zmienia sie o <= 25 % (stosunek 0,8 - 1,25).  TAK we wszystkich 4 kanalach -> wykluczony.
+  H1348c: regresja reszty na cykl wzgledem e w obrebie przedzialow (odchylenia od srednich przedzialu, zbiorczo) przy U0 odniesienia (H 2e-7, Ps 4e-6):
+  ulamek sredniej reszty wyjasniony = nachylenie x srednie e / srednia reszta; TAK (ruch radialny wyjasnia), gdy >= 0,5 w kazdym kanale.
+  Raporty (nie werdykt): profile reszty i e po przedzialach dla kazdego U0; korelacja w przedzialach.
+PRZEWIDYWANIA.  u: TAK, jesli e skaluje sie z U0 (sila prowadzenia pobudza ruch radialny) -- tego nie wiem; jesli e nie zalezy od U0, u NIE
+  (test nierozstrzygajacy, nie dowod ruchu radialnego).  c NIE (oszacowanie).
+UJAWNIENIE.  Znane: 1335 - 1347.  Widziane wczesniej: reszta H przy 2e-7 i 1e-6 (1346, 1347), e przy H 2e-7 i Ps 4e-6 (raport 1346), reszta Ps 4e-6.
+  Nie ogladane: e przy 5e-7 / 1e-6 (H) i 2e-6 / 8e-6 (Ps), reszta przy 5e-7 (H) i 2e-6 / 8e-6 (Ps).  Test ana1348.py na plikach syntetycznych
+  (e ~ U0; reszta wstawiona niezalezna od e w H i skorelowana z e w Ps; kod poprawny).
+DECYZJA (z gory).  u TAK i c NIE -> ruch radialny wykluczony; reszta (-(0,6 - 1,1)(1 - J)^2) zostaje cecha ciaglego pola sladow bez znanej przyczyny;
+  watek wychwytu zamkniety (gate-then-move-on), szkic 3.1: zdanie.  c TAK -> ruch radialny wyjasnia reszte; opisac mechanizm.  u NIE i c NIE ->
+  brak dowodu w obie strony z dostepnych danych; zamknac watek z opisem.  Kod bez zmian.

@@ -22,3 +22,22 @@ UJAWNIENIE.  Znane: 1335 - 1347.  Widziane wczesniej: reszta H przy 2e-7 i 1e-6 
 DECYZJA (z gory).  u TAK i c NIE -> ruch radialny wykluczony; reszta (-(0,6 - 1,1)(1 - J)^2) zostaje cecha ciaglego pola sladow bez znanej przyczyny;
   watek wychwytu zamkniety (gate-then-move-on), szkic 3.1: zdanie.  c TAK -> ruch radialny wyjasnia reszte; opisac mechanizm.  u NIE i c NIE ->
   brak dowodu w obie strony z dostepnych danych; zamknac watek z opisem.  Kod bez zmian.
+UZUPELNIENIE 1 (2026-12-26 16:14:35)
+CZASY.  Analiza 16:13 - 16:14 (archiwa rozpakowane do scratch u1348).
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1348.txt).  Srednie e / srednia reszta (8 przedzialow):
+  H F = 0: 2e-7 1,25e-4 / -0,00058; 5e-7 2,74e-4 / -0,00058; 1e-6 3,42e-4 / -0,00058 (e x2,75, reszta x0,990).
+  H F = 1: 1,26e-4 / -0,00059; 2,74e-4 / -0,00058; 3,29e-4 / -0,00058 (e x2,61, reszta x0,990).  Profile reszty przy trzech U0 zgodne do 1e-4
+  (J 0,9575: -0,00185 / -0,00186 / -0,00193).
+  o-Ps: 2e-6 5,10e-4 / -0,00067; 4e-6 3,42e-4 / -0,00072; 8e-6 1,48e-4 / -0,00078 (e x0,291, reszta x1,175).
+  p-Ps: 4,68e-4 / -0,00065; 3,38e-4 / -0,00071; 1,82e-4 / -0,00078 (e x0,388, reszta x1,186).
+  Regresja w przedzialach przy U0 odniesienia: korelacja +0,0056 (H F = 0), +0,0055 (H F = 1), -0,0275 (o-Ps), -0,0248 (p-Ps); "ulamek" -3,31 / -3,28
+  (H), +15,1 / +13,8 (Ps).
+WERDYKTY.  H1348u (GLOWNA) TAK we wszystkich 4 kanalach.  H1348c: NIE w H F = 0 i F = 1, TAK wg reguly w o-Ps i p-Ps (ulamek >= 0,5) -- razem NIE.
+PO FAKCIE (nie werdykt).  Miara "ulamek" w H1348c okazala sie zle uwarunkowana: przy korelacji |r| <= 0,03 (r^2 <= 8e-4) nachylenie jest szumem
+  rozrzutu na cykl (0,6 %), a ulamek wychodzi > 1 lub < 0 (+15, -3,3) -- "TAK" w Ps nie oznacza wyjasnienia; znak korelacji w Ps zmienia sie z U0
+  (+0,013 przy 2e-6, -0,027 przy 4e-6, -0,044 przy 8e-6), przy rosnacym szumie (1918 / 960 / 480 cykli).  Reguly nie zmieniam.  e rosnie z U0 w wodorze,
+  a maleje w Ps -- w obu przypadkach reszta stoi; w wodorze reszta nie zalezy od U0 do 1 % przy e zmienionym 2,6 - 2,75 x.
+DECYZJA.  Zgodnie z DECYZJA z gory dla u TAK (c razem NIE; czastkowe TAK w Ps uznane po fakcie za artefakt miary, bez zmiany werdyktu):
+  ruch radialny wykluczony; reszta -(0,6 - 1,1)(1 - J)^2 zostaje cecha ciaglego pola sladow bez znanej przyczyny; watek wychwytu zamkniety;
+  szkic 3.1: zdanie.  Kod bez zmian.

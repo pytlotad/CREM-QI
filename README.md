@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### To też nie drgania orbity (audyt 1348)
+
+Ostatnim podejrzanym o resztę odchyłki było drobne drganie promienia orbity w trakcie obiegu. Zanim cokolwiek policzyliśmy, oszacowaliśmy, że taki efekt byłby tysiące razy za mały. Potem sprawdziliśmy to na zapisanych biegach przy trzech różnych siłach prowadzenia. W wodorze (oba stany spinu) drgania rosną prawie trzykrotnie przy silniejszym prowadzeniu, a w pozytonium (para i orto) maleją mniej więcej trzykrotnie. Reszta odchyłki prawie się przy tym nie zmienia: w wodorze o 1 %, w pozytonium o 18 %. Drgania orbity nie są więc przyczyną. Wykluczyliśmy już trzy wyjaśnienia: sposób liczenia, siatkę i drgania. Reszta to cecha samego pola, której nie umiemy jeszcze wyjaśnić, ale wpływa na czas wciągania na orbitę o mniej niż 0,2–0,3 %. Uznajemy wątek wciągania na orbitę za zamknięty.
+
 #### To nie siatka (audyt 1347)
 
 Pole w prototypie jest zapisane na siatce punktów i odczytywane między nimi przez interpolację. Sprawdziliśmy, czy to właśnie ten odczyt tworzy niewyjaśnioną resztę odchyłki z poprzedniego kroku. Powtórzyliśmy wciąganie na orbitę przy siatce półtora i dwa razy gęstszej, bez zmiany programu, w wodorze (oba stany spinu) i w pozytonium (para i orto). Najpierw upewniliśmy się, że ręczne podanie rozmiaru siatki daje dokładnie to samo co ustawienie automatyczne. Reszta się nie zmniejszyła: przy gęstszej siatce wyszła nawet o kilka procent większa i przestaje się zmieniać. Siatka nie jest więc przyczyną. Odchyłka to cecha samego pola w miejscu cząstki i nie zależy od siły prowadzenia. Zostało do sprawdzenia drobne drganie promienia orbity.

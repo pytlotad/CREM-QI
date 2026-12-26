@@ -20,3 +20,21 @@ UJAWNIENIE.  Przed preregiem: test kodu analizy na plikach podstawionych (u5 / u
 DECYZJA (z gory).  c i u TAK -> czas wychwytu ze startu 0,95 = ok. 0,052 / U0 w H i Ps (stala wspolna, zdanie w szkicu 3.1 zamiast "po
   fakcie").  c TAK, u NIE -> t ~ 1/U0 w kazdym ukladzie, stale rozne: raport stosunku.  c NIE -> raport wykladnika; zgodnosc 1335 / 1337
   zbiegiem.  Kod bez zmian.
+
+UZUPELNIENIE 1 (2026-12-26 08:23:24)
+CZASY.  Kompilacja 07:54:13; biegi 07:54 - 08:23:14 (5 / 5 done, .err puste).  CPU poza biegami wolne.  Biegi w runs/runs1338.tar.xz
+  (out/runs usuniete; ana1338.py czyta out/runs -- rozpakowac archiwum do out/).
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1338.txt).
+  K1: 3694 / 3694 wierszy t <= 2e4 identycznych z archiwum 1335.
+  Wychwyt 0,95 -> 1 (t, j.a.; t x U0):
+    F = 0: 2e-7 259 161,14 (0,05183); 5e-7 103 669,54 (0,05183); 1e-6 51 835,15 (0,05184); wykladnik 2e-7 / 1e-6 1,0000.
+    F = 1: 2e-7 259 161,08 (0,05183); 5e-7 103 669,54 (0,05183); 1e-6 51 835,16 (0,05184); wykladnik 1,0000.
+  Ps (1337): 0,05183 - 0,05196, srednia 0,05189.  Wodor / Ps - 1 = -0,0011 (F = 0 i F = 1).
+WERDYKTY.  K1 TAK.  H1338c (GLOWNA) TAK (odchylenie <= 1e-4).  H1338u TAK (-0,11 %).  Przewidywania trafione.
+PO FAKCIE (nie werdykt).  (a) W wodorze t ~ 1/U0 dokladniej niz w Ps (1e-4 wobec 2e-3); Ps rozni sie od wodoru o +0,1 - +0,25 % i rosnie
+  z U0.  (b) Zastrzezenie z preregu (rozne v(5e3 - 5e4) / U0) nie przeszkadza: rozne przebiegi J(t) daja te sama calke do 0,995.
+  Interpretacji stalej 0,0518 nie podaje (nie sprawdzana).  (c) Szkic 3.1: zdanie o wychwycie z wodorem przy trzech U0, wiersz tabeli
+  3.1 z 1338; kontrole doc1332 / doc1334 po zmianie -- out/doc1332_po1338.txt, out/doc1334_po1338.txt.
+DECYZJA (wg preregu, galaz c i u TAK).  Czas wychwytu ze startu 0,95 = ok. 0,052 / U0 w wodorze (F = 0 i F = 1) i Ps (o-Ps i p-Ps); stala
+  wspolna do 0,25 %.  Kod bez zmian.

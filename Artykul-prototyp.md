@@ -126,7 +126,7 @@ $t=5\cdot10^3$ j.a.
 | 3.1 | blokada $J=n$ we wszystkich kanałach | 949; 1055; 1056 | `local947.cpp`; offline (archiwa 871–891); `local878.cpp` |
 | 3.1 | baseny, $J_b$, wychwyt (rys. 1, 2) | 1273, 1275; 1274 | `local878.cpp`; offline (model pierścienia) |
 | 3.1 | baseny i wychwyt w torze 1116 (rys. 1b, 2b) | 1335 | `local1325.cpp` |
-| 3.1 | czas wychwytu $\propto1/U_0$ | 1337 | `local1325.cpp` |
+| 3.1 | czas wychwytu $\propto1/U_0$ | 1337, 1338 | `local1325.cpp` |
 | 3.1 | $E=$ Bohr($J$); stan ciemny | 954; 876, 877 | `local952.cpp`; `local876.cpp`, `local877.cpp` |
 | 3.1 | $L$ i $J_r$ jako atraktory | 1017; 953; 1018 | `local1017.cpp`; `local952.cpp`; `lock744.cpp` |
 | 3.2 | Sommerfeld, precesja apsyd | 906–945 | `local904.cpp`, `local923.cpp` |
@@ -156,8 +156,10 @@ między startami 1,50 i 1,55 wypada przy 1,5001 dla wodoru $F=0$ i $F=1$ oraz o-
 $0{,}95\to1$ trwa tam 259 161 j.a. w wodorze ($F=0$ i $F=1$) oraz 12 977 j.a. (o-Ps) i 12 965 j.a. (p-Ps) przy $U_0$
 20 razy większym [1335; rys. 1b, 2b]. W Ps czas wychwytu jest odwrotnie proporcjonalny do $U_0$: przy $2\cdot10^{-6}$,
 $4\cdot10^{-6}$ i $8\cdot10^{-6}$ Ha iloczyn $t\,U_0$ wynosi 0,05183, 0,05191 i 0,05196 (o-Ps; p-Ps 0,05183, 0,05186,
-0,05196; jednostki atomowe), wykładnik 0,998 [1337]. Wodór przy $2\cdot10^{-7}$ Ha daje tę samą wartość, 0,05183 —
-przy innej masie i szerokości śladu; wodoru przy drugim $U_0$ nie liczyliśmy. Prowadzenie postaci P zależy tylko od fazy, a przy $J=n+\tfrac12$ różnica faz
+0,05196; jednostki atomowe), wykładnik 0,998 [1337]. W wodorze przy $2\cdot10^{-7}$, $5\cdot10^{-7}$ i $10^{-6}$ Ha iloczyn wynosi 0,05183, 0,05183 i
+0,05184 ($F=0$ i $F=1$ jednakowo, wykładnik 1,0000), średnio 0,11 % mniej niż w Ps [1338]: czas wychwytu ze startu 0,95
+to ok. $0{,}052/U_0$ j.a. przy innej masie zredukowanej i szerokości śladu. $U_0$ nie wpływa na poziomy, ale ustala skalę czasu
+dochodzenia do nich. Prowadzenie postaci P zależy tylko od fazy, a przy $J=n+\tfrac12$ różnica faz
 na obieg wynosi $\pi$ wobec obu sąsiednich poziomów — to nasza interpretacja położenia granicy, nie sprawdzona osobno.
 W prostszej linii A (program local878, MODE 0, siła zależna od amplitudy pola, $C=137$) granica leży przy
 $J_b\approx1{,}542$, dla wodoru i Ps jednakowo [1273, 1274]. Od dołu poziom $n=1$

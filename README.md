@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Jeden zegar wychwytu dla wodoru i pozytonium (audyt 1338)
+
+W poprzednim kroku zauważyliśmy, że wodór i pozytonium mają ten sam iloczyn czasu wciągnięcia na orbitę i siły prowadzenia U₀ — ale wodór mieliśmy policzony tylko przy jednej sile, więc mógł to być zbieg okoliczności. Policzyliśmy wodór przy sile 2,5 i 5 razy większej, w obu stanach spinowych. Czas skrócił się dokładnie 2,5 i 5 razy (do 0,01 %), a iloczyn wyszedł 0,0518 — o 0,1 % mniej niż w pozytonium. Ten sam „zegar” działa więc w obu atomach, choć różnią się masą prawie tysiąc razy. Położenia poziomów od U₀ nie zależą, ale czas dochodzenia do nich zależy tylko od U₀ — żeby podać prawdziwy czas, trzeba będzie U₀ wyznaczyć z czegoś innego.
+
 #### Para-pozytonium też nie zależy od siły prowadzenia, ale tempo przyciągania tak (audyt 1337)
 
 Po poprzednim przeglądzie została jedna luka: para-pozytonium nigdy nie było liczone przy dwóch wartościach umownej siły prowadzenia U₀. Policzyliśmy je teraz przy dwukrotnie większej sile. Oddziaływanie kontaktowe w stanie podstawowym zmieniło się o 0,017 MHz na 87 811 MHz, a rozszczepienie nadsubtelne o 0,094 MHz na 204 678 MHz — czyli praktycznie wcale. Druga część sprawdzała, jak szybko orbita startująca nieco poniżej dozwolonego poziomu zostaje do niego wciągnięta. Przy sile dwa razy mniejszej trwa to dwa razy dłużej, przy dwa razy większej — dwa razy krócej, z dokładnością do 0,2 %, w obu odmianach pozytonium. Co ciekawe, wodór przy swojej, dwadzieścia razy mniejszej sile daje dokładnie ten sam iloczyn czasu i siły. Wniosek: położenia poziomów nie zależą od U₀, ale czas dochodzenia do nich zależy — więc prototyp nie mówi jeszcze, jak szybko atom „wskakuje” na orbitę w rzeczywistości.

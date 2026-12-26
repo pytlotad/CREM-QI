@@ -1,0 +1,22 @@
+PREREG 1338 2026-12-26 07:53:43 -- CZAS WYCHWYTU WODORU PRZY DRUGIM I TRZECIM U0 (5e-7, 1e-6 Ha; TOR 1116): CZY t x U0 = 0,0518 JEST WSPOLNE DLA H I Ps
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1337).  Drzewo a839d488.
+TLO.  1337: w Ps (o-Ps i p-Ps osobno) wychwyt 0,95 -> 1 ma t x U0 = 0,05183 - 0,05196 przy U0 2e-6, 4e-6, 8e-6 Ha (wykladnik 0,998).
+  Po fakcie: wodor 1335 przy U0 2e-7 Ha ma t x U0 = 259 161 x 2e-7 = 0,05183 -- ta sama stala przy innej masie zredukowanej i W.
+  Wodoru przy drugim U0 nie liczono.  Okno U0 linii 2P wodoru: [1e-8; 1e-6] Ha (1158, 1163) -- oba nowe U0 w nim.
+BIEGI (runs/jobs1338.py z jobs1335.py, runs/all.sh; local1325 bez zmian, kompilacja do s1338; xargs -P 3, nice -n 5, ulimit -v 2500000; CPU
+  poza tym wolne).  L95_H_F0 / H_F1 (orbita kolowa, start J 0,95, ustawienia 1335) z KAPPA = KAPR = -5e-7 (TEND 1,5e5) i -1e-6 (TEND 8e4);
+  K: L95_H_F0 z 1335 (2e-7) do TEND 2e4.  Razem 5 biegow.
+ANALIZA ana1338.py: wychwyt = pierwsze |J - 1| < 0,005 (jak ana1335 / ana1337); odniesienie 2e-7 z archiwum 1335 (runs1335_H.tar.xz);
+  Ps z ../section-1337/out/ana1337.txt (6 wartosci t x U0, srednia 0,05189).
+REGULY.
+ K1  K_L95_H_F0 = archiwum 1335 w wierszach danych t <= 2e4.
+ H1338c (GLOWNA)  osobno F = 0 i F = 1: |t(U0) U0 / (t(2e-7) 2e-7) - 1| <= 0,1 dla U0 = 5e-7 i 1e-6; wszystkie biegi z wychwytem, bez STOP.
+ H1338u  osobno F = 0 i F = 1: |srednia t U0 wodoru (3 U0) / srednia Ps (1337) - 1| <= 0,02.
+ Raport: wykladnik t ~ U0^-a z 2e-7 / 1e-6.
+PRZEWIDYWANIA.  K1 TAK; c TAK (jak Ps); u TAK (po fakcie 1337: 0,05183 / 0,05189).  Niepewnosc: w 1335 tempo wodoru rosnie w trakcie
+  wychwytu (v(5e3 - 5e4) / U0 w H 0,71, w Ps 0,11 j.a.), wiec jednakowy t U0 moze byc zbiegiem calek po roznych przebiegach.
+UJAWNIENIE.  Przed preregiem: test kodu analizy na plikach podstawionych (u5 / u10 / K := kopie L95_H z 1335) -- tylko przejscie kodu,
+  wartosci odrzucone.  Liczby 1335 i 1337 znane.
+DECYZJA (z gory).  c i u TAK -> czas wychwytu ze startu 0,95 = ok. 0,052 / U0 w H i Ps (stala wspolna, zdanie w szkicu 3.1 zamiast "po
+  fakcie").  c TAK, u NIE -> t ~ 1/U0 w kazdym ukladzie, stale rozne: raport stosunku.  c NIE -> raport wykladnika; zgodnosc 1335 / 1337
+  zbiegiem.  Kod bez zmian.

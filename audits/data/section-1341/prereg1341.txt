@@ -1,0 +1,29 @@
+PREREG 1341 2026-12-26 10:07:07 -- OPOZNIENIE FAZY D = arg psi - phi PROWADZENIA POSTACI P W TORZE 1116: CZY |sin D| -> 1 PRZY POZIOMIE I sin D -> 0 NA GRANICY (OFFLINE)
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1340: bezposredni pomiar roznicy faz).  Drzewo 264e2c58.
+PRZEGLAD.  1102 liczyl postac P na mapie obiegow (orbita kolowa, samo J), bez pomiaru D w pelnej dynamice.  1335 / 1339 / 1340 zapisaly
+  dwie interpretacje (niesprawdzone): (I1) tempo wychwytu (dJ/dt) / U0 -> 1, bo przy poziomie moment sily U0 sin D jest najwiekszy
+  (|sin D| -> 1); (I2) granica J_b = n + 1/2, bo przy niej roznica faz na obieg wobec obu sasiednich poziomow wynosi pi (sin D -> 0).
+  Wszystkie biegi 1325 - 1340 maja PHD = 1 (audyt 919): kolumny thps = arg sredniej z cyklu psi(r) e^{-i phi} / |psi| (= D cyklu), cps = jej
+  modul, Nps / Nch = calki momentow psi / chi w cyklu.  Dlatego offline, bez biegow i bez zmian kodu.
+DANE (archiwa): 1335 L95 i G80 / G90 / G140 / G150 / G155 / G160 (H F0, H F1 przy U0 2e-7; o-Ps, p-Ps przy 4e-6); 1340 G240 / G250 / G255 / G260
+  (te same 4 kanaly) i G140 ... G160 _u10 (wodor przy 1e-6); 1337 / 1338 L95 przy innych U0 (raport).  J = J_tot + Lcm (dtheta-2pi) / 2 pi.
+ANALIZA ana1341.py -> out/ana1341.txt.  L95: srednie |sin thps| w 8 przedzialach J 0,955 - 0,995 (jak 1339).  G: cykle t >= 5e3, srednie sin, |sin|.
+REGULY.
+ H1341c  jakosc: cps >= 0,9 we wszystkich cyklach L95 (J >= 0,955) i G (t >= 5e3) -- D cyklu jest jedna faza.  NIE -> pozostale reguly z zastrzezeniem.
+ H1341n (GLOWNA 1, I1)  L95 przy U0 bazowym: srednie |sin D| w przedziale J 0,990 - 0,995 >= 0,95 w kazdym z 4 kanalow.
+ H1341b (GLOWNA 2, I2)  |sin D| <= 0,1 w G150 (1335, 4 kanaly), G250 (1340, 4 kanaly), G150_u10 (wodor F0, F1) -- 10 biegow.
+ H1341s  znak sredniego sin D przeciwny po obu stronach poziomu n = 1 (L95 / G140, G90 / G140) i granic (G140 / G160, G240 / G260), ten sam
+         po tej samej stronie (L95, G90) -- 4 kanaly.
+ H1341t  ksztalt z sumy przejsc (pole w punkcie orbity = czlon lokalny rzeczywisty + suma po poprzednich obiegach exp(-i 2 pi k (J - n))):
+         e^{iD} ~ a - i s cot(pi (J - n)), czyli |sin D| = |cot| / sqrt(a^2 + cot^2); jedno a na kanal dopasowane do 8 przedzialow L95;
+         max |model - pomiar| <= 0,03 w kazdym kanale.
+ Raport: udzial psi w momencie Nps / (Nps + Nch), moment / (Tc U0) w przedzialach (porownanie z r(J) z 1339), cos D, L95 przy innych U0.
+PRZEWIDYWANIA.  c TAK (orbity kolowe, faza wolno zmienna); n TAK (r z 1339 0,988 przy J 0,9925 -- jesli moment pochodzi z psi przy gradiencie
+  fazy ~ 1); b TAK; s TAK; t NIEPEWNE: z r(J) 1339 przy zalozeniu r = |sin D| wychodzi a ~ 6, ale model daje wtedy w G160 / G140 tempo
+  ok. 0,05 - 0,08 U0, a 1335 / 1340 maja ok. 0,3 U0 -- model sumy przejsc moze nie opisywac D z dala od poziomu (dlatego t nie jest glowna).
+UJAWNIENIE.  Wartosci thps / cps / Nps / Nch z archiwow nieznane przed preregiem.  Znane: r(J) 1339, tempa G 1335 / 1340 (szacunek wyzej
+  z tych liczb, nie z kolumn fazy).  Test kodu: pliki z archiwow z thps / cps zastapionymi modelem (a = 5) -- analiza odzyskala a = 5,01,
+  reguly zgodne z modelem; kolumny Nps / Nch byly w plikach testu, ich wiersze wydruku odfiltrowane przed odczytem (nie widziane).
+DECYZJA (z gory).  n i b TAK -> szkic 3.1: obie interpretacje dostaja sprawdzony mechanizm (przy poziomie D -> +-pi/2, najwiekszy moment;
+  na granicy D -> 0 lub pi); t TAK dodatkowo: ksztalt krzywej tempa z sumy przejsc (a do podania).  n NIE -> I1 odrzucona lub moment z innego
+  zrodla (udzial chi z raportu); b NIE -> granica w polowie z innej przyczyny niz zerowy moment psi.  Kod bez zmian.

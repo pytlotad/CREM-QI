@@ -1,0 +1,34 @@
+PREREG 1342 2026-12-26 10:25:14 -- OPOZNIENIE FAZY D JAKO SUMA PRZEJSC BEZ PARAMETROW: CZY ODTWARZA D Z BIEGOW, CZAS WYCHWYTU 0,052 / U0 I a ~ 5,1 (OFFLINE)
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1341: wyprowadzic a ~ 5,1).  Drzewo 8579d85f.
+PRZEGLAD.  1341: |sin D|(J) w L95 opisuje dopasowany wzor jednoparametrowy (a = 5,06 - 5,11); moment = U0 |sin D| J (po fakcie); na granicy
+  cykle naprzemienne.  Wzor z a zakladal czlon lokalny (biezacy obieg) i nieskonczona stacjonarna sume.  Kod local1325 (deposit, TAUF = 0,3
+  domyslnie): slad jest nanoszony z opoznieniem TAUEX = 0,3 T0, wiec biezacy obieg nie wnosi pola w miejscu czastki (cieciwa 1,62 r > 3 W
+  przy n = 1, H i Ps) -- czlonu lokalnego nie ma; pole = suma po poprzednich obiegach od poczatku biegu (pole puste na starcie, GAM T ~ 5e-8,
+  brak zaniku) -- wyraz brzegowy od poczatku biegu nie znika.  Hipoteza robocza: a nie jest stala, tylko srednia z oscylacji wnoszonych
+  przez ten wyraz (zalezna od startu 0,95).
+MODEL (bez parametrow).  Pole w punkcie orbity w cyklu k: S_k = sum_{j<k} w_jk exp(-i (M_k - M_j)), M = faza zrodla w polowie cyklu
+  (M_k = 2 pi sum_{m<k} dps_m + pi dps_k), w_jk = exp(-J_j^2 W^2 / 2 r_j^2) (gradient fazy wzdluz obiegu j) x exp(-(r_k - r_j)^2 / 2 W^2)
+  (nakladanie radialne) x exp(-GAM (t_k - t_j)); D_k = arg S_k.  Pierwszy obieg (nie drukowany) = kopia obiegu 1.  W = a0 / 2 mu (WAUTO).
+  (A) z historii biegow: dps, r = (rmin + rmax) / 2, t z archiwum 1335 / 1340.  (B) mapa zamknieta, bez danych z archiwum: J0 = 0,95, puste
+  pole, dps = J, r = J^2 / mu, T = 2 pi J^3 / mu, dJ = U0 T J sin D (zwiazek z 1341 po fakcie -- wejscie mapy, nie wynik).
+ANALIZA ana1342.py -> out/ana1342.txt (pliki z archiwow w scratch u1342).
+REGULY.
+ H1342a (GLOWNA 1)  A w L95 przy U0 bazowym, 4 kanaly: |sin D| suma vs pomiar (thps) w 8 przedzialach J 0,955 - 0,995 do 0,02 i mediana
+         |D_suma - D_pomiar| w cyklach przedzialow <= 0,05 rad.
+ H1342b  A na granicy (G150, G250, G150_u10; t >= 5e3; 10 biegow): czestosc zmiany znaku sin D miedzy cyklami i srednie |sin D| -- suma
+         vs pomiar do 0,05.
+ H1342m (GLOWNA 2)  B dla H (mu wodoru, U0 2e-7) i Ps (mu 1/2, U0 4e-6): t U0 do |J - 1| < 0,005 w 2 % od pomiaru (0,05183 H; 0,05191 o-Ps)
+         i r(J) / U0 w 8 przedzialach w 3 % od 1339 (0,770 ... 0,988).  Mapa nie zawiera spinu: jeden przebieg na uklad, oba kanaly.
+ H1342f  a dopasowane do |sin D| mapy B: |a_mapa - a_1341| <= 0,3 (H 5,10, Ps 5,06).
+ Raport: dps - J; mapa przy U0 1e-6 (H), 8e-6 (Ps); mapa Ps ze startu 0,90 i 0,97 (zaleznosc od startu).
+PRZEWIDYWANIA.  a TAK (model wprost z depozytu; niepewnosc: siatka DX = W / 5, Catmull-Rom, srednia cyklu vs polowa cyklu); b TAK (wyraz
+  brzegowy przy pi na obieg daje naprzemiennosc 0 / +-1); m NIEPEWNE; f NIEPEWNE (jesli a pochodzi z oscylacji, zalezy od startu i U0 T).
+UJAWNIENIE.  Znane: wyniki 1335 - 1341.  Test kodu przed preregiem: (1) mapa B przy U0 4e-5 (Ps, wartosc testowa poza regulami) zapisana jako
+  pliki w formacie archiwum; A odtwarza D tej mapy do 0,0000 rad (Ps; H 0,002 rad przez inne W) -- to test zgodnosci A z B.  Przy tym tescie
+  widziane: mapa przy 4e-5 lapie w 117 obiegach, t U0 ok. 0,054, |sin D| w przedzialach 0,75 0,84 0,89 0,97 0,95 0,92 0,90 0,91 (niemonotoniczne).
+  (2) Pierwsze uruchomienie testu doszlo do czesci B na wartosciach z regul; zadanie zatrzymane, zanim wydruk B powstal (wyjscie obciete
+  przed "== B") -- wartosci B z regul nieznane.  (3) Poprawka kodu przed preregiem: zakres cykli A, gdy J nie przekracza 0,995 (test).
+  Kolumny dps / rmin / rmax z archiwow nieodczytane.
+DECYZJA (z gory).  a TAK -> D w biegach jest suma sladow z poprzednich obiegow (bez czlonu lokalnego); m TAK -> czas wychwytu 0,052 / U0
+  wyprowadzony z budowy pola (z wejsciem dJ = U0 T J sin D); f NIE przy m TAK -> a jest opisem, nie stala.  a NIE -> model pola niepelny
+  (siatka, opoznienie, ruch radialny) -- raport roznic.  Kod bez zmian.

@@ -56,3 +56,13 @@ WERDYKTY.
 PO FAKCIE (nie werdykt).  Przewidywania liczbowe trafione: 1S -6,47 -> -2,28 kHz, 2S -0,805 -> -0,28 kHz; reszta nadal ujemna i w 2S
   -41,9 sigma -- import #26 bez polaryzowalnosci protonu i wyzszych rzedow.
 DECYZJA.  Zmiana zostaje (r_Z 1,045 fm domyslnie, EIDES i RZ_FM jako przelaczniki); po walidacji autora -- UZUPELNIENIE 2.
+
+UZUPELNIENIE 2 (2026-12-26 06:00:53)
+CZASY.  Walidacja autora (runs/val.sh) zakonczona 05:59 (plik validation.txt), CPU wolne (zadnych moich biegow).
+ODSTEPSTWA.  Brak.
+WYNIKI.  validation verdict: PASS; Enforced checks 72 / 72 (algebraic 30 / 30, numerical regressions 25 / 25, convergence 10 / 10,
+  balances 2 / 2, domain guards 5 / 5); EXIT 0.  Kopia: out/validation1330.txt.
+WERDYKTY.  R3 TAK (72 / 72).
+PO FAKCIE (nie werdykt).  Walidacja nie zawiera pozycji z nadsubtelna 1S wodoru (sa HFS 1s Ps i H 2P1/2 -- niezalezne od Zemacha),
+  wiec R3 swiadczy o braku skutkow ubocznych, nie o samej wartosci 1S (ta -- R1).
+DECYZJA.  Audyt 1330 zamkniety: R1 TAK, R2 12 / 12 bez cenzury (pierwszy przebieg NIE przez cenzure), R3 TAK.  Zmiana domyslna zostaje.

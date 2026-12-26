@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Muonium zachowuje się jak wodór (audyt 1355)
+
+Muonium to atom, w którym zamiast protonu jest dodatni mion, około 207 razy cięższy od elektronu. Puściliśmy cztery symulacje wciągania muonium na orbitę: dwie z fazą spinu elektronu w drugim polu, tak jak w wodorze, i dwie bez niej, tak jak w pozytonium. Z fazą spinu drugie pole jest spójne z obiegu na obieg dokładnie tak jak w wodorze. Bez niej ślady z kolejnych obiegów mają przeciwne znaki, jak w pozytonium. Czas wciągania w obu przypadkach jest taki sam jak w wodorze. Liczy się więc to, czy na orbicie krąży jeden lekki spin wokół cięższego partnera, a nie masa partnera. Daje to prostą regułę: wodór, antywodór i muonium dostają fazę spinu w drugim polu, a pozytonium i prawdziwe mionium, gdzie oba spiny są równorzędne, ciągłą precesję w pierwszym polu.
+
 #### Czy pozytonium powinno mieć tę samą fazę spinu co wodór? (audyt 1354)
 
 W wodorze faza spinu elektronu wchodzi do drugiego pola prototypu i daje strukturę subtelną bez zapożyczeń z teorii kwantowej. Sprawdziliśmy ponownie, czy od czasu, gdy odrzuciliśmy tę regułę dla pozytonium, pojawiło się coś, co zmienia ocenę. Nie pojawiło się. Spin pozytonium działa dobrze inną drogą: jako ciągła precesja w pierwszym polu daje obie stałe spinowe z dokładnością do jednej tysięcznej. Odczytaliśmy też zapisane symulacje. Drugie pole jest w wodorze spójne z obiegu na obieg, a w pozytonium nie: ślady z kolejnych obiegów mają przeciwne znaki. Faza spinu obu cząstek tego nie naprawia, bo dwa spiny połówkowe dają razem całkowity obrót, a brakuje właśnie połowy. Wynika z tego, że orbita kołowa n = 1 odpowiada stanowi podstawowemu wodoru, ale nie stanowi podstawowemu pozytonium, który w modelu leży na innej orbicie. Wyniki wciągania się przez to nie zmieniają, ale trzeba to powiedzieć wprost.

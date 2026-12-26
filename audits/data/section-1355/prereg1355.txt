@@ -32,3 +32,23 @@ INTERPRETACJA: M1 i M2 TAK -> spojnosc chi zalezy od liczby spinow zwiazanych z 
 dla kazdej pary z jednym lekkim spinem na orbicie wokol ciezszego partnera.  M1 NIE -> arytmetyka 1354 nie opisuje chi.
 
 PLIKI: prereg1355.txt, PROVENANCE.txt, ana1355.py -> out/ana1355.txt, runs/jobs1355.py, runs/all.sh, out/runs1355.log.
+
+UZUPELNIENIE 1 (2026-12-26 18:04:44)
+CZASY: prereg 17:17:47 (commit 7a4173d1); biegi 17:40:10-18:03:53 (4/4 do TEND 80000, bez STOP, puste .err); analiza 18:04; archiwum runs/runs1355.tar.xz
+(12 MB), out/runs usuniete.
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1355.txt), ostatnie 20 % cykli:
+  S_Mu_F0 / S_Mu_F1 (SPHI 1): wychwyt w cyklu 8975, R 1,1196 / 1,1196; cch 0,8866 / 0,8866; dpr na obieg -0,00001; L 1,00002.
+  C_Mu_F0 / C_Mu_F1 (SPHI 0): wychwyt w cyklu 8975, R 1,1196 / 1,1196; cch 0,5146 / 0,5154; dpr na obieg -0,50000; L 1,00004.
+  archiwum 1164 (n = 2): MP_F0 / MP_F1 (kolo L 2) cch 0,9245 / 0,9248; MN_F0 / MN_F1 (L 1, e 0,866) cch 0,9812 / 0,9812; dpr ~ 0.
+WERDYKTY: M1 (GLOWNA) TAK (F = 0 i F = 1); M2 TAK (F = 0 i F = 1); M3 TAK (F = 0 i F = 1); M4 TAK (4/4).
+PO FAKCIE (nie werdykt):
+- Muonium = wodor w polu chi: cch 0,8866 wobec wodoru 0,8854-0,8874 (1354); bez SPHI = Ps: dpr -0,5, cch 0,515 wobec Ps 0,51-0,64.
+  Spojnosc chi zalezy od fazy spinora jednego spinu zwiazanego z rozeta, nie od masy (M1 / m_e 1836 i 207 daja to samo).
+- R jest identyczne z SPHI i bez (1,1196 w obu, ten sam cykl wychwytu 8975) -- bezposrednie potwierdzenie 1353: chi nie wplywa na wychwyt
+  na kole.  R muonium = R wodoru przy tym samym U0 (skalowanie mu, 1353).
+DECYZJA: regula przypisania spinu: SPHI (faza spinora w chi) dla par z jednym lekkim spinem na orbicie wokol ciezszego partnera (wodor,
+antywodor, muonium); ciagly czlon BMT w psi + SSD dla par z dwoma rownorzednymi spinami (Ps, prawdziwe mionium).  Ustawienia bez zmian
+(muonium juz w 1164 mialo SPHI 1).  Model.md, README, Artykul.md, szkic 3.1 PL / EN.  Kod bez zmian.
+DOPISEK (dokumenty, nie werdykt): pierwszy przebieg doc1349 dal R1 NIE (EN "206{.}768", "1{.}1196" -- moj zapis, EN uzywa kropki bez nawiasow);
+poprawione, drugi przebieg R1-R4 TAK; wynik pierwszego w out/doc1349_po1355_przebieg1.txt.

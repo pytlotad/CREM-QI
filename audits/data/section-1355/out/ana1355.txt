@@ -1,0 +1,15 @@
+== biegi 1355 (runs); wodor u10 R = 1.1196
+  C_Mu_F0.txt  J0 0.9500 J koniec 0.99990 cykle 13443; wychwyt w cyklu 8975, R 1.1196; ostatnie 20 %: cch 0.5146, dpr/obieg -0.50000, nT 2.00, L 1.00004
+  C_Mu_F1.txt  J0 0.9500 J koniec 0.99990 cykle 13443; wychwyt w cyklu 8975, R 1.1196; ostatnie 20 %: cch 0.5154, dpr/obieg -0.50000, nT 2.00, L 1.00004
+  S_Mu_F0.txt  J0 0.9500 J koniec 0.99988 cykle 13443; wychwyt w cyklu 8975, R 1.1196; ostatnie 20 %: cch 0.8866, dpr/obieg -0.00001, nT 2.00, L 1.00002
+  S_Mu_F1.txt  J0 0.9500 J koniec 0.99988 cykle 13443; wychwyt w cyklu 8975, R 1.1196; ostatnie 20 %: cch 0.8866, dpr/obieg -0.00001, nT 2.00, L 1.00002
+== archiwum 1164 (muonium n = 2, SPHI 1, AEPSI 2; tylko odczyt)
+  MN_F0.txt    J0 1.99937 J koniec 2.00002 cykle 19798; ostatnie 20 %: cch 0.9812, dpr/obieg +0.00000, nT 2.00, L 1.00038
+  MN_F1.txt    J0 1.99937 J koniec 2.00002 cykle 19798; ostatnie 20 %: cch 0.9812, dpr/obieg +0.00000, nT 2.00, L 1.00038
+  MP_F1.txt    J0 2.00000 J koniec 2.00000 cykle 19797; ostatnie 20 %: cch 0.9248, dpr/obieg -0.00000, nT 2.00, L 2.00000
+  MP_F0.txt    J0 2.00000 J koniec 2.00000 cykle 19797; ostatnie 20 %: cch 0.9245, dpr/obieg -0.00000, nT 2.00, L 2.00000
+M1 (GLOWNA): TAK (S_Mu F = 0 i F = 1: cch >= 0,8 -- chi spojne jak w wodorze)
+M2: TAK (C_Mu F = 0 i F = 1: cch < 0,8 i dpr/obieg w [-0,55, -0,45] -- bez spinora chi niespojne jak w Ps)
+M3: TAK (S_Mu F = 0 i F = 1: wychwyt i |R - 1.1196| <= 0,002)
+M4: TAK (archiwum 1164 MP_F0, MP_F1, MN_F0, MN_F1: cch >= 0,8)
+kanaly: muonium F = 0, F = 1 -- kazdy osobno

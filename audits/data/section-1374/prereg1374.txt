@@ -1,0 +1,26 @@
+PREREG 1374 2026-12-26 23:34:34 -- chwila zdarzenia z ukrytej fazy: czy fazy zegarow prototypu (zrodla phi, chi phr) w chwilach cykli mieszaja sie
+(rozklad jednostajny, przyrosty bez korelacji), czy obracaja sie / stoja (zatrzask) -- offline z archiwow 1357, 1361, 1369; bez biegow, kod bez zmian.
+
+POLECENIE AUTORA: "Moze sprobujmy to: Nowa proba: chwila z ukrytej fazy ..." -> pytanie (wykladnik z -ln(u) z konstrukcji; fazy dynamiczne staja
+po zatrzasku; faza globalna = jedyna zmienna z niezmiennicza miara jednostajna, zalozenie przy przygotowaniu) -> "Offline z archiwow".
+
+PRZEGLAD PRZED PREREGIEM (ujawniony): local1325.cpp:72-75 (PHD 1: dps, dpr = przyrosty zegara zrodla i zegara chi na cykl / 2 pi, dpr z krokami
+Maslowa; thps, thch = arg sredniej z cyklu psi e^{-i phi_s} i chi e^{-i phi_r} -- fazy wzgledne D); linia 245: s.phi = 0, s.phr = 0 na starcie
+(start w perycentrum, faza globalna bez rozrzutu).  Znane: 1342 (D -> 0 przy zatrzasku), 1357 / 1369 (dpr = 0,00000 na elipsie Langera Ps),
+1358 (dpr = J_r - n_T/4 + sum m_s do 1,3e-5).  Kolumn dps i sum dps nie ogladalem.  Symetria: dynamika niezmiennicza wzgledem phi -> phi + a,
+psi -> psi e^{i a} (zapis pola z e^{i phi_s}), wiec jednostajna miara a jest zachowana; prototyp jej nie probkuje (start phi = 0).
+1361 / 1369: J lapane w ~1100 (Ps) / ~8900 (wodor) cyklach.
+
+RACHUNEK (ana1374.py): dla kazdego biegu (1357: 4, 1361: 12, 1369: 4 -- z 1361 W60 / W75 Ps tylko gdy brak 1369? NIE: wszystkie 20, kazdy osobno):
+  u_k = frac(sum_{j<=k} dps_j) (faza zrodla / 2 pi w chwili cyklu k), v_k = frac(sum dpr_j) (faza chi / 2 pi).
+  Okna: przed wychwytem (cykle 0 .. ic - 1, ic = pierwszy |J - 1| < 0,005) i po wychwycie (ostatnie 20 % cykli).
+  R = |srednia exp(2 pi i Delta_k)|, Delta_k = dps_k (dla u) albo dpr_k (dla v): R ~ 1 -> obrot / postoj (brak mieszania), R ~ 0 -> mieszanie.
+  KS(u) i KS(v) od rozkladu jednostajnego; czasy powrotu do okna [0; 0,05): liczba trafien, CV odstepow (geometryczny ~0,97).
+REGULY:
+F1 (GLOWNA): po wychwycie we wszystkich 20 biegach dla u i v: R >= 0,9 (fazy nie mieszaja sie; regula "zdarzenie, gdy faza w oknie" nie da
+  rozkladu wykladniczego).  Przewidywanie TAK.
+F2: przed wychwytem tak samo R >= 0,9 we wszystkich biegach (powolny dryf J, nie chaos).  Przewidywanie TAK (niepewne dla wodoru: dluga faza).
+F3: kazdy bieg / sekwencja z >= 20 trafieniami w oknie po wychwycie ma CV odstepow < 0,5.  Przewidywanie TAK (moze byc puste).
+RAPORT: u i v na koncu biegu w 20 biegach (rozrzut "fazy przygotowania" po startach; KS z 20 punktow -- starty deterministyczne, nie zespol).
+NIEROZSTRZYGNIETA: brak archiwum, brak kolumn dps / dpr, okno < 50 cykli.
+Kanaly: wodor F = 0, F = 1; Ps o-Ps, p-Ps -- kazdy osobno.

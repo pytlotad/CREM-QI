@@ -1,0 +1,36 @@
+PREREG 1370 2026-12-26 21:58:54 -- statystyka z rodziny J = 1: czy wychwyt w local1325 przenosi zespol startow jednorodny w L^2 na rodzine
+J = 1 bez zmiany ksztaltu (L/J), i jak dlugo dryf L po wychwycie zostawia zespol nienaruszony?  Offline z archiwow 1357, 1361, 1369; bez biegow, kod bez zmian.
+
+POLECENIE AUTORA: "Zrobmy statystyke z rodziny J = 1" (kierunek 1 po pytaniu o rozszerzenia); po pytaniu: "Offline po odczycie 1369".
+
+TLO (teoria, nie odniesienie): problem Keplera przy E = -1/2 (j.a.), a = 1, e = sqrt(1 - L^2): mikrokanoniczny zespol orbit (w 3D waga L dL na
+[0, 1], tj. L^2 jednorodne) ma rozklad pedu rho(p) = 32 p^2 / (pi (1 + p^2)^4) -- ten sam co kwantowy 1s (symetria Focka; zespol Abrinesa-Percivala 1966,
+Proc. Phys. Soc. 88, 861).  Dla jednej orbity <p^4> = 4/L - 3 (<1/r^2> = 1/L), wiec zespol daje <p^4> = 4 <1/L> - 3 = 5 (jak 1s), kolo 1, Langer L = 1/2: 5.
+POMIAR: rozklad pedu elektronu w wodorze mierzono metoda (e,2e) (Weigold i wsp.; przeglad Z. Naturforsch. 48a, 371 (1993), za paywallem); nie mam
+liczb, tylko stwierdzenie jakosciowe zgodnosci z 1s -- porownanie z pomiarem w tym audycie NIE jest mozliwe; wzor 1s wystepuje jako teoria.
+
+WIEDZA PRZED PREREGIEM (ujawniona): 1361 (wyniki znane): L_mid (okno 20-40 % cykli) blisko L/J startu we wszystkich 12 biegach (Ps 0,598 / 0,750 / 0,899
+przy 0,6 / 0,75 / 0,9; wodor 0,602 / 0,746 / 0,889); dryf po wychwycie: wodor dL/(U0 dt) +0,15 ... +0,24 ku kolu; Ps -0,17 (0,6), -0,03 (0,75), +0,006 (0,9).
+1357: Ps przy L/J 1/2 stoi (0,50008 / 0,49999), wodor dryfuje do 0,528 / 0,531.  1369 (Ps 0,6 / 0,75, TEND 300000): biegi w toku, wyniki NIEZNANE
+w chwili preregu; ana1370.py uruchomie dopiero po odczycie 1369 (UZUPELNIENIE 1 w prereg1369.txt).
+
+DANE: runs1357.tar.xz (E_*: L/J 1/2, wodor F0 / F1, Ps o / p), runs1361.tar.xz (W60 / W75 / W90, te same 4 kanaly), runs1369.tar.xz (W60 / W75 Ps o / p,
+TEND 300000; gdy jest dluzszy bieg tego samego startu i kanalu, z 1361 bierzemy tylko T2, a do mapy dryfu dluzszy bieg 1369).
+ANALIZA (ana1370.py):
+  J = J_tot + Lcm (dtheta - 2 pi) / (2 pi) (jak 1357 / 1361); wychwyt ic = pierwszy cykl z |J - 1| < 0,005; L_cap = L[ic] / J[ic]; start = L[0] / J[0].
+  Mapa dryfu: po wychwycie tau = U0 (t - t[ic]); wiersze po ic dzielone na 5 rownych okien; tempo miedzy kolejnymi oknami = d<L> / d<tau>,
+  umieszczone przy sredniej L dwoch okien; dla kazdego kanalu osobno (wodor F0, F1; Ps o, p) punkty (L, tempo) ze wszystkich biegow kanalu,
+  interpolacja liniowa w L, poza zakresem stale (ekstrapolacja zaznaczona).
+  Zespol: L_i = sqrt((i + 1/2) / 2000), i = 0..1999 (L^2 jednorodne); dL/dtau = tempo(L), Euler dtau 1e-3 do tau = 2, L obciete do [1e-3, 1].
+  <p^4>(tau) = 4 <1/L> - 3; tau_B = pierwsze tau z |<p^4> - 5| / 5 > 0,01.
+  T1: Monte Carlo N = 1e6 (seed 1370), zespol L^2 jednorodny, anomalia srednia jednorodna, |p|^2 = 2/r - 1; odleglosc KS dystrybuanty |p| od
+  dystrybuanty 32 p^2 / (pi (1 + p^2)^4) (kwadratura).
+REGULY:
+T1 (kontrola): KS <= 3e-3 (zespol L^2 jednorodny = rozklad 1s; szum MC ~1e-3).  Przewidywanie TAK.  Raport: KS dla samego kola i samego Langera.
+T2 (GLOWNA): kazdy bieg (1357: 4, 1361: 12, 1369: 4; kazdy kanal osobno): |L_cap - start| <= 0,02 (wychwyt nie zmienia ksztaltu L/J, wiec zespol
+  startow L^2-jednorodny przechodzi na J = 1 jako L^2-jednorodny).  Przewidywanie TAK (por. L_mid 1361 powyzej -- test slaby, ujawniony).
+RAPORT (nie werdykt): mapa (L, tempo) per kanal; tau_B per kanal; <p^4> przy tau = 0,1 / 0,5 / 1 / 2; KS zespolu przy tau_B i tau = 2 (MC N = 2e5).
+  Uwaga z gory: dla L < 0,5 brak punktow mapy (ekstrapolacja stala), a ta czesc zespolu (25 %) dominuje <1/L> -- tau_B jest oszacowaniem warunkowym.
+NIEROZSTRZYGNIETA: brak archiwum, brak wychwytu w ktoryms biegu (T2 dla tego biegu NIEROZSTRZYGNIETA).
+TEST KODU (przed commitem, ujawniony): ana1370.py z SKIP1369=1, NOWRITE=1, stdout do /dev/null -- sprawdzony tylko kod wyjscia (0) i pusty stderr;
+wynikow nie ogladano.

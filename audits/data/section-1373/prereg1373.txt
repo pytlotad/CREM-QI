@@ -24,3 +24,20 @@ E3: Artykul, zasada III: akapit o rozstrzygnieciu pojedynczego zdarzenia z trzem
   1150-1153; 1371) i warunkiem (regula deterministyczna + miara ekwiwariantna + nielokalnosc dla pary), odwolanie [1373].  Grep.
 RAPORT: dywergencje i czasy sciagania per kanal; wzmianka: wychwyt J (1351, dJ/dt = U0 J sin D) to atraktor tej samej natury (miara w J
   sciaga sie do J = n) -- kwantowanie przez przyciaganie i ekwiwariancja wykluczaja sie w zmiennych przyciaganych.
+
+UZUPELNIENIE 1 (2026-12-26 23:30:03)
+CZASY: prereg 23:28:38 (commit ab3b8038); chk1373.py 23:29:11 (przed edycja Artykulu, NOWRITE: E1, E2 TAK, E3 NIE -- liczby do tekstu);
+  edycja 23:29; chk1373.py 23:29:33 (out/chk1373.txt).
+ODSTEPSTWA: pierwszy bieg chk przed edycja (jak w 1372), ujawniony; reguly bez zmian.
+WYNIKI:
+  E1: max |v| wodor F0 0.1543, F1 0.2006, o-Ps 0.2363, p-Ps 0.2370.
+  E2: dv/dL Ps o -4.147 (L 0.529), p -4.199 (L 0.528), czas sciagania 0.24; wodor F0 -0.590 (L 0.832), F1 -0.449 (L 0.831).
+  E3: akapit "Rozstrzygniecie pojedynczego zdarzenia" przy zasadzie III z [496, 602, 1054], [755, 1150-1153], [1371], [1373].
+  doc1332, doc1334, doc1349, doc1350 TAK.
+WERDYKTY: E1 (GLOWNA) TAK; E2 TAK; E3 TAK.
+PO FAKCIE (nie werdykt): grupowanie po L (prog 0,03) laczy dla Ps punkty zatrzasku (0,4998 - 0,5001) z punktem 0,514 tego samego biegu
+  (srednia v -0,016); Ps ma obszar rozszerzajacy dv/dL +1,09 przy L 0,64 (dryf przyspiesza ku 1/2) -- miara jest przeksztalcana, nie tylko
+  sciagana; wodor F1 ma dv/dL -1,05 przy 0,57 i +0,01 przy 0,69 (szum mapy rzedu roznic miedzy biegami).
+DECYZJA: kwantowanie przez przyciaganie (J -> n, L -> torus 1S) sciaga miare, wiec Born z dynamiki jest wykluczony w zmiennych przyciaganych,
+  a lokalne pola nie daja nielokalnosci pary; zasada III zostaje importem.  Dalsza proba wymagalaby zmiany jednej z podstaw prototypu
+  (przyciaganie albo lokalnosc).  Kod bez zmian.

@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dlaczego model nie rozstrzygnie pojedynczego zdarzenia (audyt 1373)
+
+Zostały trzy rzeczy, które model bierze z mechaniki kwantowej: który stan wybiera jedna konkretna para, kiedy zdarzy się emisja albo rozpad i jak skorelowane są dwa fotony. Każdą z nich sprawdzaliśmy już wcześniej osobno. Teraz zapisaliśmy, co je łączy. Teoria, w której wszystko jest z góry rozstrzygnięte przez ukryte szczegóły, może dać kwantową statystykę tylko wtedy, gdy jej ruch nie zagęszcza ani nie rozrzedza zbioru możliwych stanów. W naszym prototypie jest odwrotnie: poziomy kwantowe powstają właśnie dlatego, że ruch ściąga orbity do wybranych kształtów. Z zapisanych symulacji policzyliśmy, jak szybko to się dzieje: w pozytonium przy jego orbicie podstawowej bardzo szybko, w wodorze wolniej. Kwantowanie przez przyciąganie i statystyka kwantowa z samego ruchu wykluczają się więc nawzajem, a korelacja dwóch fotonów wymagałaby jeszcze zależności na odległość, której lokalne pola nie mają. Te trzy rzeczy zostają w modelu regułą kwantową.
+
 #### Co z reguły prawdopodobieństw mamy już bez niej (audyt 1372)
 
 Pozytonium powstaje w stanie p-Ps i o-Ps w proporcji 1 : 3, a wodór w dwóch stanach nadsubtelnych w tej samej proporcji. W artykule całość tego wyboru wpisana była jako reguła wzięta z mechaniki kwantowej. Tymczasem tę proporcję model daje sam, jeśli spiny są ustawione przypadkowo: z długości spinów z pierwszej zasady wychodzi dokładnie jedna czwarta stanów singletowych. Wiedzieliśmy to od dawna, ale artykuł tego nie mówił. Rozdzieliliśmy więc ten wpis na dwa. Proporcje dla przypadkowo ustawionych spinów są wyprowadzone. Wybór dla jednej konkretnej pary pozostaje regułą kwantową, bo tu klasyczna reguła i kwantowa dają różne wyniki dla tej samej pary.

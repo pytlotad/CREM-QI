@@ -1,0 +1,34 @@
+PREREG 1357 2026-12-26 18:26:39 -- wychwyt na torus Langera 1S (L = 1/2, J_r = 1/2) w torze 1116: Ps bez fazy spinora i wodor z SPHI (kontrola)
+
+CEL
+Kandydat 1 po 1356 ("Zgodnie z rekomendacja"): 1354 pokazal, ze kolo n = 1 (L = 1, J_r = 0) jest torusem 1S1/2 wodoru, a nie 1S Ps (Langer
+L = 1/2, J_r = 1/2).  Arytmetyka 1354: przyrost fazy chi na obieg = 2 pi J_r - pi (Maslow) + 2 pi m_s (SPHI).  Na torusie Langera J_r = 1/2 daje
++pi i kompensuje Maslowa bez spinu -> Ps powinno miec chi spojne; wodor z SPHI (m_s 1/2) dostaje +pi nadmiaru -> chi niespojne.
+
+WIEDZA PRZED PREREGIEM (ujawnienie)
+- 948 / 952 / 953 (program local947 / local952, przed torem 1116): blokada L na l + 1/2 z zarodkiem J_r >= 1/2 w 11/12 startow kanalu (tez Ps n 1);
+  bez pomiaru R ani pola chi w postaci P.  1204, 1261-1268: Ps 1S / 2S na orbicie Langera w torze 1116 trzymane od startu (poziomy), bez wychwytu.
+- 1352 / 1356: R wychwytu na kole 1,119-1,144 zaleznie od startu; 1354-1356: cch kola (wodor, muonium 0,886-0,887; Ps, mionium 0,51-0,64).
+- Test dymny (scratch s1357, linia E_Ps_o z TEND 60): bieg dziala, 4 cykle, bez STOP; J 0,95040 -> 0,95045, L 0,47505, rmin 0,2418, rmax 3,371.
+  Kolumn cch / dpr nie czytalem.  Brak wyszukiwania w sieci.
+OCZEKIWANIE: E1 TAK, E2 TAK, E3 TAK; R moze roznic sie od kola (inny ksztalt orbity) -- bez przewidywania.
+
+BIEGI (runs/jobs1357.py, runs/all.sh; xargs -P 3, nice 5, ulimit -v 2500000; CPU wolny)
+local1325 bez zmian; linie L95 z ../section-1335/runs/jobs1335.py z E0 = sqrt(3)/2 = 0,8660254038 (start N0 0,95: L 0,475, J_r 0,475, ten sam
+ksztalt co torus Langera 1S).  Ps o-Ps / p-Ps przy U0 4e-6 Ha, TEND 60000; wodor F = 0 / F = 1 (SPHI 1, AEPSI 2) przy U0 1e-6 Ha
+(KAPPA = KAPR = -1e-06), TEND 150000.  Archiwum runs/runs1357.tar.xz, potem rm out/runs.
+
+DEFINICJE: J jak 1351 (wychwyt |J - 1| < 0,005, R = U0 (t_cap - t0) / ln(J_cap / J0)); L = kolumna L; srednie cch, dpr, L, Jr, nT z ostatnich
+20 % cykli.
+
+REGULY (kazdy kanal osobno; STOP lub brak biegu -> NIEROZSTRZYGNIETA)
+E1 (GLOWNA): Ps o i p: wychwyt w biegu, cch >= 0,8 i |dpr na obieg| <= 0,05 (chi spojne bez fazy spinora).
+E2: wodor F = 0 i F = 1 (SPHI 1) na tym samym torusie: cch < 0,8 (chi niespojne).
+E3: Ps o i p: |L - 1/2| <= 0,02 (orbita konczy na torusie Langera).
+Tylko wydruk: R, t U0, J_r (kolumna), rmin / rmax, J wodoru (wychwyt lub nie).
+
+INTERPRETACJA: E1 i E2 TAK -> spojnosc chi wynika z warunku torusa n - J_r - L ... (1125): dla par z dwoma rownorzednymi spinami torusem spojnym
+jest Langer L = 1/2 (1S Ps), dla jednego spinu na rozecie kolo L = |kappa| = 1 (1S1/2 wodoru); regula spinu z 1355 / 1356 i wybor orbity 1S
+to jedna regula.  E1 NIE -> arytmetyka 1354 nie przenosi sie na orbite eliptyczna.
+
+PLIKI: prereg1357.txt, PROVENANCE.txt, ana1357.py -> out/ana1357.txt, runs/jobs1357.py, runs/all.sh, out/runs1357.log.

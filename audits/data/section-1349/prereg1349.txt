@@ -1,0 +1,16 @@
+PREREG 1349 2026-12-26 16:18:31 -- ANGIELSKIE TLUMACZENIE SZKICU Artykul-prototyp.md (BEZ BIEGOW, KOD BEZ ZMIAN)
+Polecenie autora: "Zgodnie z rekomendacja" po 1348 (kandydat 1: tlumaczenie szkicu artykulu o prototypie na angielski).  Drzewo 39d84d00.
+ZAKRES.  Nowy plik Artykul-prototyp-en.md: pelne tlumaczenie Artykul-prototyp.md (stan po 1348, 340 linii) dla czytelnikow-fizykow (recenzenci,
+  czasopismo).  Wersja polska bez zmian (wiec doc1332 / doc1334 nie sa potrzebne).  Konwencje: przecinek dziesietny -> kropka; grupowanie cyfr
+  spacja zostaje (SI); "j.a." -> "a.u."; "Rys." -> "Fig."; "i in." -> "et al."; nazwy plikow, przelacznikow, numery audytow i wzory bez zmian;
+  nazwy pomiarow i literatura bez zmian (poza "i in.").  Nic nie dodaje sie do tresci i nic nie usuwa.
+REGULY (doc1349.py -> out/doc1349.txt).
+  R1 (GLOWNA): kazda liczba z PL (po zamianie przecinka dziesietnego na kropke) wystepuje w EN co najmniej tyle razy co w PL.
+  R2: multizbior numerow 3 - 4 cyfrowych w nawiasach [...] identyczny w PL i EN (odwolania do audytow i lata prac).
+  R3: tabele: ta sama liczba wierszy, komorek w wierszu i srednikow w kazdej komorce.
+  R4: ta sama sekwencja poziomow naglowkow i te same sciezki rysunkow.
+  Raport: liczby w EN, ktorych nie ma w PL (dopuszczalne np. z konwencji "4th"; kazda do wyjasnienia).
+PRZEWIDYWANIA.  R1 - R4 TAK (po ewentualnych poprawkach tlumaczenia przed zapisem wyniku -- kazda poprawka ujawniona w UZUPELNIENIU).
+UJAWNIENIE.  Test doc1349.py na dwoch malych plikach syntetycznych (TAK; po zmianie liczby R1 NIE).
+DECYZJA (z gory).  R1 - R4 TAK -> Artykul-prototyp-en.md jako wersja angielska szkicu; wzmianka w Model.md, README, Artykul.md, log.  Ktorakolwiek NIE ->
+  poprawic tlumaczenie i powtorzyc kontrole (ujawnione).  Kod bez zmian.

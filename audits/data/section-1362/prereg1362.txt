@@ -1,0 +1,22 @@
+PREREG 1362 2026-12-26 20:14:39 -- przeglad zakresu: pola psi i chi w 3D w prototypie local1325 (offline, bez biegow, kod bez zmian).
+
+POLECENIE AUTORA: "Mozemy sie przymierzyc do tego: przeniesienie prototypu do silnika wymagaloby pol psi i chi w 3D"; po pytaniu (przeniesienie zamkniete
+w 987 / 988 / 1134 / 1324 z powodow niezaleznych od wymiaru) wybor "Przeglad zakresu offline".
+
+WIEDZA PRZED PREREGIEM (ujawniona): 904 (local904 = 903 + D3 / SOF / TILT): ruch plaski w bazie plaszczyzny orbity (e1, e2, n), ktora obraca sie z L;
+pole psi w tej plaszczyznie; spin 3D z BMT; MODE 0.  local1325 ma D3 (linia 216) i stan e1, e2, nn, S1, S2 (linia 522); naglowek SSD: "Needs SPHI 0,
+DIRK 0, D3 0".  Kod pol przy D3 1 w local1325 nie byl czytany.  1324: 24 pozycje, 0 spelnia (a)-(d) kryterium 987.  W tle biegi 1361 (CPU), nie czytane.
+
+PYTANIA (raport review1362.txt):
+Z1: co robi D3 1 w local1325 z polami psi i chi: wspolrzedne zapisu sladow (2D w bazie plaszczyzny?), co dzieje sie ze starymi sladami przy obrocie
+plaszczyzny (obracaja sie z nia -- pole "wspolbiezne" -- czy zostaja); numery linii.
+Z2: zgodnosc D3 1 z przelacznikami toru wychwytu (MODE 1, SPHI, CHIP, SSD, SOQ, PHD, CMD, AEPSI, RCLK): blokady, pominiecia, ciche konflikty; numery linii.
+Z3: koszt prawdziwej siatki 3D przy DX = W/5 (WAUTO) dla wodoru i Ps n = 1 (pudlo jak w torze 1116): liczba komorek i pamiec (complex double, dwa
+pola) wobec siatki 2D dzis i wobec ulimit 2,5 / 4 GB; z kodu (rozmiar pudla, DX) i rachunku.
+Z4: 24 pozycje 1324: czy ktorakolwiek zmienia status (a)-(d), gdyby pola byly 3D.  Przewidywanie: zadna.
+
+REGULY:
+G1 (GLOWNA): Z4 = 0 pozycji zmienia status -> przeniesienie do silnika zostaje zamkniete, 3D tylko jako krok prototypu.  Przewidywanie TAK.
+G2: Z1 i Z2 rozstrzygniete z numerami linii kodu (kazda odpowiedz ze zrodlem).
+DECYZJA po raporcie: jesli D3 1 daje pole wspolbiezne zgodne z SPHI / CHIP (Z1, Z2 bez blokady) -> kandydat: test spojnosci chi przy precesji
+plaszczyzny (biegi po 1361); jesli blokada -> kandydat: projekt sladow 3D albo wspolbieznych; jesli Z3 > 4 GB -> pelna siatka 3D odpada.

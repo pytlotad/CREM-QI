@@ -1,0 +1,22 @@
+PREREG 1375 2026-12-26 23:40:52 -- przeglad zakresu: deuteron, tryton, jadra helu (3He helion, 4He alfa) w silniku; zalozenia kodu (spin 1/2,
+Z = 1, bramka QED), pomiary z cytowaniami dla kazdego ukladu i kanalu, plan etapow z bramkami.  Bez biegow, kod bez zmian; review1375.txt, units1375.py.
+
+POLECENIE AUTORA: "Dodajmy deuteron, tryton, jadro helu" -> pytanie -> "Przeglad zakresu najpierw" i "Oba: 3He i 4He".
+
+PRZEGLAD PRZED PREREGIEM (ujawniony): kod: modules/particle_species.hpp:28-33 (struct ParticleSpecies: name, mass, charge, gFactor -- bez spinu;
+komentarz linia 11 "charged spin-1/2 particle"); modules/crem_collapse.hpp:1330-1337 (qedNucleusGate: QED #24-#26 tylko elektron na protonie albo
+mionie, porownanie mas); crem_collapse.hpp:1645 (mieszanie hfs nP1/2 - nP3/2 "F = 1 only, I = 1/2"); section-1045/p1045.cpp:5-6, 43 (deuteron
+w sondzie jako spin 1/2 z g 1,714 (dobre tempo Larmora, polowa momentu) albo 3,428 (dobry moment, podwojne tempo) -- spin 1 nie miesci sie w
+strukturze).  Model.md: deuter tylko 1044-1045 (mu_d / mu_e, ekranowanie); He+ 1161-1162 (brak pomiaru FS n = 2, tylko Lamb); D21 wodoru = import #26.
+Wyszukiwanie 2026-12-26 (Sources w odpowiedzi): D HFS 1S 327 384 352,5222(17) Hz (maser, PRA 5, 821 (1972)); D HFS 2S 40 924 454(7) Hz
+(Kolachevsky 2004); izotopowe H - D 1S - 2S 670 994 334 606(15) Hz (Parthey i in., PRL 104, 233001 (2010)); D Lamb 2S - 2P1/2 1059,36 MHz
+(van Wijngaarden, Drake 1978; niepewnosc w snippecie nieczytelna -- do sprawdzenia); T HFS 1S ~1516,701 MHz (Phys. Rev. 158, 14 (1967); liczba
+tylko ze zrodla wtornego); 3He+ HFS 1S -8 665 649 865,77(26) Hz (Schneider i in., Nature 2022, PMC9242863); 3He+ HFS 2S 1083,3549807(88) MHz
+(Prior, Wang 1977); 4He+ Lamb 14 041,13(17) MHz (PRA 43, 3325 (1991)) i 14 042,52(16) MHz (2000); He+ 1S - 2S: tylko wzbudzenie (Eikema), bez wyniku.
+REGULY:
+S1 (GLOWNA): review1375.txt wymienia kazde zalozenie kodu z plikiem i linia, a units1375.py sprawdza, ze kazda cytowana linia zawiera
+  podany token (ParticleSpecies, qedNucleusGate, "I = 1/2", "deuteron").  Przewidywanie TAK.
+S2: tabela pomiarow: kazdy uklad (D, T, 3He+, 4He+) ma >= 1 pomiar z cytowaniem, kanaly osobno (D F = 1/2 / 3/2, T F = 0 / 1, 3He+ F = 0 / 1,
+  4He+ jeden kanal), kazda linia w MHz, nm i eV / micro-eV (units1375.py); liczby niepewne oznaczone.  Przewidywanie TAK.
+S3: plan etapow z bramka pomiarowa dla kazdego etapu i oszacowaniem zmian kodu.  Przewidywanie TAK.
+RAPORT: D21 = 8 nu(2S) - nu(1S) z pomiarow (3He+, D) -- wielkosc prawie bez struktury jadra.

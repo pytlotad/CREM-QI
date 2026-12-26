@@ -72,7 +72,8 @@ def runmap(mu, U0, gam, J0=0.95, tmax_u=0.2):
         else: D = math.pi / 2   # first revolution: no earlier pass (guidance from the empty field undefined -> no drift assumed: sin D used = 0)
         Js.append(J); ts.append(t + T / 2); rs.append(r); Ms.append(M); Ds.append(D); lw.append(-(J * W / r) ** 2 / 2)
         dJ = U0 * T * J * math.sin(D) if len(Ms) > 1 else 0.0; Mb += 2 * math.pi * J; t += T; J += dJ
-        if abs(J - 1) < .005: return np.array(Js), np.array(ts), np.array(Ds), t
+        if abs(J - 1) < .005:   # 1342 przebieg 2: zapis obiegu po przekroczeniu (wczesniej pominiety -> ostatni przedzial r = nan)
+            Js.append(J); ts.append(t + math.pi * J ** 3 / mu); Ds.append(D); return np.array(Js), np.array(ts), np.array(Ds), t
     return np.array(Js), np.array(ts), np.array(Ds), float('nan')
 def bins_r(J, t, U0):
     te = []

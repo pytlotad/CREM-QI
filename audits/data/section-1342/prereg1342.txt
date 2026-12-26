@@ -32,3 +32,40 @@ UJAWNIENIE.  Znane: wyniki 1335 - 1341.  Test kodu przed preregiem: (1) mapa B p
 DECYZJA (z gory).  a TAK -> D w biegach jest suma sladow z poprzednich obiegow (bez czlonu lokalnego); m TAK -> czas wychwytu 0,052 / U0
   wyprowadzony z budowy pola (z wejsciem dJ = U0 T J sin D); f NIE przy m TAK -> a jest opisem, nie stala.  a NIE -> model pola niepelny
   (siatka, opoznienie, ruch radialny) -- raport roznic.  Kod bez zmian.
+
+UZUPELNIENIE 1 (2026-12-26 10:41:57)
+CZASY.  Prereg 4a798eaf (10:25); przebieg 1 analizy 10:26 - ok. 10:36 (A i B), przebieg 2 (tylko B, MAPONLY) do 10:41.  Bez biegow.
+ODSTEPSTWA.  (1) Blad kodu mapy B w przebiegu 1: petla konczyla sie w obiegu przekroczenia |J - 1| < 0,005 bez zapisu tego obiegu, wiec
+  przedzial 0,990 - 0,995 tempa r mial wartosc nan, a porownanie z nan dalo H1342m NIE (H i Ps).  Poprawka: zapis obiegu przekroczenia
+  (ana1342.py, komentarz "1342 przebieg 2"); przebieg 2 tylko dla B.  Wynik przebiegu 1: out/run1342_przebieg1.log (t U0 i 7 przedzialow
+  r identyczne z przebiegiem 2).  Werdykt H1342m podany z przebiegu 2; przebieg 1 dal NIE z powodu bledu.  (2) out/ana1342.txt sklejony:
+  A z przebiegu 1, B z przebiegu 2.
+WYNIKI (out/ana1342.txt).
+  A, L95 (|sin D| pomiar / suma w przedzialach J 0,9575 ... 0,9925):
+    H F0 i F1: 0,8054 / 0,7928 ... 0,9957 / 0,9952; max roznica 0,0126; mediana |D_suma - D_pomiar| 0,0098 rad (38 343 cykli).
+    o-Ps: 0,8055 / 0,7924 ... 0,9873 / 0,9867; max 0,0131; mediana 0,0099 rad (960 cykli).  p-Ps: max 0,0132; mediana 0,0099 rad (959).
+    Suma systematycznie nizej o 0,0005 - 0,013 (najwiecej przy 0,9575).  dps - J: -2e-8 (H F0), -1e-7 (H F1), -2e-5 (o-Ps), 5e-16 (p-Ps).
+  A, granica (zmiana znaku pomiar / suma; |sin D| pomiar / suma): G150 H F0 0,975 / 0,976, 0,454 / 0,492; H F1 0,977 / 0,978, 0,460 / 0,491;
+    o-Ps 0,975 / 0,975, 0,489 / 0,523; p-Ps 0,970 / 0,970, 0,481 / 0,517; G250 H F0 0,945 / 0,954, 0,483 / 0,498; H F1 0,956 / 0,956,
+    0,481 / 0,495; o-Ps 0,947 / 0,947, 0,485 / 0,513; p-Ps 0,939 / 0,939, 0,460 / 0,501; G150_u10 H F0 i F1 0,981 / 0,981, 0,480 / 0,504.
+  B (mapa, bez danych z archiwum): wodor t U0 0,05227 (pomiar 0,05183, +0,86 %), r 0,759 0,819 0,866 0,903 0,932 0,956 0,974 0,988
+    (1339 do 1,4 %), a mapy 5,332; Ps t U0 0,05230 (pomiar 0,05191, +0,76 %), r do 1,0 %, a mapy 5,209.
+  Raport: mapa przy 1e-6 (H) t U0 0,05228, przy 8e-6 (Ps) 0,05230 -- niezaleznosc od U0 jak w biegach.  Start 0,90: t U0 0,114, |sin D| 0,957
+    ... 0,997; start 0,97: t U0 0,029, |sin D| od 0,737 przy J 0,9725 (start 0,95: 0,928 przy tym J).
+WERDYKTY.  H1342a (GLOWNA 1) TAK.  H1342b TAK.  H1342m (GLOWNA 2) TAK (przebieg 2; przebieg 1 NIE przez blad kodu, odstepstwo 1).
+  H1342f TAK (|a_mapa - a_1341| 0,23 H, 0,15 Ps).  Przewidywania: a, b trafione; m, f byly niepewne -- TAK.
+PO FAKCIE (nie werdykt).  (a) D w biegach jest suma sladow z poprzednich obiegow, bez czlonu lokalnego i bez parametrow; reszta 0,01 rad
+  (siatka, srednia cyklu wobec polowy cyklu -- niesprawdzone).  (b) Naprzemiennosc na granicy wynika z tej samej sumy (wyraz brzegowy przy pi
+  na obieg).  (c) Krzywa r(J), stala 0,052 i a ~ 5 zaleza od startu: ze startu 0,90 |sin D| przy 0,9575 wynosi 0,957, ze startu 0,97 przy 0,9725
+  0,737 -- wyraz brzegowy od poczatku biegu (pole puste na starcie, brak zaniku przy GAM T ~ 5e-8) jest czescia mechanizmu; a nie jest
+  stala modelu, tylko opisem przebiegu ze startu 0,95.  Wspolnosc H / Ps i niezaleznosc od U0 wynikaja z tego, ze przy W = a0 / 2 mu wagi
+  zaleza tylko od J, a krok J na obieg jest maly.  (d) Mapa zawiera wejscie dJ = U0 T J sin D (1341 po fakcie) -- wyprowadzenie 0,052 jest
+  warunkowe wzgledem tego zwiazku.  (e) Szkic 3.1: zdania o a i o stalej 0,052 zmienione; wiersz tabeli; doc1332 / doc1334 po zmianie --
+  out/doc1332_po1342.txt, out/doc1334_po1342.txt.
+DECYZJA (wg preregu, galaz a i m TAK, f TAK).  D w biegach jest suma sladow z poprzednich obiegow; czas wychwytu 0,052 / U0 wyprowadzony
+  z budowy pola (do 0,9 %, z wejsciem dJ = U0 T J sin D); a ~ 5 odtworzone (do 0,23).  Po fakcie: a i 0,052 zaleza od startu (opis
+  przebiegu z 0,95, nie stale).  Kod bez zmian.
+SPROSTOWANIE DO 1341 (po fakcie, nie werdykt).  1341 PO FAKCIE (c) "cos D w L95: wodor ~ 0, Ps ~ +0,95" to artefakt sredniej: ana1341
+  usrednia cos D po wszystkich cyklach z J >= 0,955, takze po wychwycie (wodor 14,5 % cykli, Ps 96 %), gdzie D -> 0.  Przed wychwytem
+  (J 0,955 - 0,995): cos D -0,073 (H F0 i F1), -0,044 (o-Ps, p-Ps); po wychwycie +0,418 (H), +0,995 (Ps).  Roznicy H / Ps przy poziomie nie ma.
+  Sprawdzone skryptem w tej sesji (wydruk w odpowiedzi, archiwa 1335); Model.md 1341 poprawiony.

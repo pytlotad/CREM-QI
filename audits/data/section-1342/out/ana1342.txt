@@ -1,0 +1,48 @@
+# ana1342: czesc A z przebiegu 1 (out/run1342_przebieg1.log), czesc B z przebiegu 2 (po poprawce zapisu ostatniego obiegu mapy)
+== A: suma przejsc z historii faz biegow (dps, r, t z archiwum; bez parametrow)
+  H_F0: |sin D| pomiar 0.8054 0.8612 0.9026 0.9340 0.9576 0.9754 0.9878 0.9957
+        |sin D| suma  0.7928 0.8516 0.8952 0.9286 0.9538 0.9730 0.9865 0.9952
+    H1342a H_F0: TAK (max |roznica| w przedzialach 0.0126, prog 0,02; mediana |D_suma - D_pomiar| w cyklu 0.0098 rad, prog 0,05; cykli 38343)
+    raport: dps - J w przedzialach (srednio) -2.429e-08; zmiana znaku sin D miedzy cyklami: pomiar 0.000, suma 0.000
+  H_F1: |sin D| pomiar 0.8054 0.8612 0.9026 0.9340 0.9576 0.9754 0.9878 0.9957
+        |sin D| suma  0.7928 0.8516 0.8952 0.9286 0.9538 0.9730 0.9865 0.9952
+    H1342a H_F1: TAK (max |roznica| w przedzialach 0.0126, prog 0,02; mediana |D_suma - D_pomiar| w cyklu 0.0098 rad, prog 0,05; cykli 38343)
+    raport: dps - J w przedzialach (srednio) -1.098e-07; zmiana znaku sin D miedzy cyklami: pomiar 0.000, suma 0.000
+  Ps_o: |sin D| pomiar 0.8055 0.8627 0.9049 0.9376 0.9545 0.9770 0.9870 0.9873
+        |sin D| suma  0.7924 0.8531 0.8976 0.9325 0.9503 0.9747 0.9857 0.9867
+    H1342a Ps_o: TAK (max |roznica| w przedzialach 0.0131, prog 0,02; mediana |D_suma - D_pomiar| w cyklu 0.0099 rad, prog 0,05; cykli 960)
+    raport: dps - J w przedzialach (srednio) -2.112e-05; zmiana znaku sin D miedzy cyklami: pomiar 0.000, suma 0.000
+  Ps_p: |sin D| pomiar 0.8053 0.8627 0.9048 0.9378 0.9546 0.9770 0.9867 0.9882
+        |sin D| suma  0.7921 0.8531 0.8976 0.9328 0.9505 0.9747 0.9854 0.9877
+    H1342a Ps_p: TAK (max |roznica| w przedzialach 0.0132, prog 0,02; mediana |D_suma - D_pomiar| w cyklu 0.0099 rad, prog 0,05; cykli 959)
+    raport: dps - J w przedzialach (srednio) +5.007e-16; zmiana znaku sin D miedzy cyklami: pomiar 0.000, suma 0.000
+H1342a (GLOWNA 1): TAK
+== A na granicy J_b (cykle t >= 5e3)
+  H1342b G150_H_F0: TAK (zmiana znaku pomiar 0.975 / suma 0.976; |sin D| pomiar 0.4540 / suma 0.4920; progi 0,05)
+  H1342b G150_H_F1: TAK (zmiana znaku pomiar 0.977 / suma 0.978; |sin D| pomiar 0.4600 / suma 0.4912; progi 0,05)
+  H1342b G150_Ps_o: TAK (zmiana znaku pomiar 0.975 / suma 0.975; |sin D| pomiar 0.4887 / suma 0.5229; progi 0,05)
+  H1342b G150_Ps_p: TAK (zmiana znaku pomiar 0.970 / suma 0.970; |sin D| pomiar 0.4813 / suma 0.5168; progi 0,05)
+  H1342b G250_H_F0: TAK (zmiana znaku pomiar 0.945 / suma 0.954; |sin D| pomiar 0.4833 / suma 0.4983; progi 0,05)
+  H1342b G250_H_F1: TAK (zmiana znaku pomiar 0.956 / suma 0.956; |sin D| pomiar 0.4813 / suma 0.4949; progi 0,05)
+  H1342b G250_Ps_o: TAK (zmiana znaku pomiar 0.947 / suma 0.947; |sin D| pomiar 0.4853 / suma 0.5130; progi 0,05)
+  H1342b G250_Ps_p: TAK (zmiana znaku pomiar 0.939 / suma 0.939; |sin D| pomiar 0.4600 / suma 0.5005; progi 0,05)
+  H1342b G150_H_F0_u10: TAK (zmiana znaku pomiar 0.981 / suma 0.981; |sin D| pomiar 0.4799 / suma 0.5041; progi 0,05)
+  H1342b G150_H_F1_u10: TAK (zmiana znaku pomiar 0.981 / suma 0.981; |sin D| pomiar 0.4792 / suma 0.5041; progi 0,05)
+H1342b: TAK
+== B: zamknieta mapa (bez danych z archiwum): J0 0,95, puste pole, dps = J, r = J^2 / mu, T = 2 pi J^3 / mu, dJ = U0 T J sin D
+  H_F0 (kanaly spinowe nie wchodza do mapy; H_ oba): t U0 0.05227 (pomiar 0.05183, +0.0086); przejsc 45475
+    r/U0 mapa 0.7590 0.8194 0.8660 0.9028 0.9322 0.9557 0.9740 0.9876; 1339 0.770 0.828 0.873 0.908 0.936 0.958 0.975 0.988; max |wzgl.| 0.0143
+    |sin D| mapa 0.7926 0.8513 0.8950 0.9283 0.9536 0.9727 0.9864 0.9951; a mapy 5.332 (dopasowanie 0.0204), a z 1341 5.104
+    H1342m H_F0: TAK (progi t U0 2 %, r 3 %); H1342f H_F0: TAK (|a_mapa - a_1341| <= 0,3)
+  Ps_o (kanaly spinowe nie wchodza do mapy; Ps oba): t U0 0.05230 (pomiar 0.05191, +0.0076); przejsc 1139
+    r/U0 mapa 0.7655 0.8212 0.8647 0.8988 0.9357 0.9548 0.9738 0.9811; 1339 0.770 0.828 0.873 0.908 0.936 0.958 0.975 0.988; max |wzgl.| 0.0101
+    |sin D| mapa 0.8003 0.8530 0.8933 0.9247 0.9573 0.9720 0.9862 0.9886; a mapy 5.209 (dopasowanie 0.0191), a z 1341 5.059
+    H1342m Ps_o: TAK (progi t U0 2 %, r 3 %); H1342f Ps_o: TAK (|a_mapa - a_1341| <= 0,3)
+H1342m (GLOWNA 2): TAK
+H1342f: TAK
+== raport: mapa przy innych U0 i innym starcie
+  H_F0 U0 1e-06: t U0 0.05228
+  Ps_o U0 8e-06: t U0 0.05230
+  Ps_o start 0.90: t U0 (do |J - 1| < 0,005) 0.11426; |sin D| 0.9572 0.9651 0.9750 0.9839 0.9906 0.9935 0.9973 0.9909
+  Ps_o start 0.97: t U0 (do |J - 1| < 0,005) 0.02900; |sin D| nan nan nan 0.7374 0.8608 0.9199 0.9573 0.9759
+kanaly: wodor F = 0, F = 1; Ps o-Ps, p-Ps -- w A kazdy osobno; mapa B nie zawiera spinu (jeden przebieg na uklad)

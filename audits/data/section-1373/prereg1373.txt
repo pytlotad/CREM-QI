@@ -1,0 +1,26 @@
+PREREG 1373 2026-12-26 23:28:38 -- rozstrzygniecie pojedynczego zdarzenia (zasada III): warunek ekwiwariancji miary w prototypie, offline z mapy
+dryfu 1370; zestawienie trzech elementow z audytami zamykajacymi i jeden warunek w Artykule.  Bez biegow, kod bez zmian; chk1373.py.
+
+POLECENIE AUTORA: "Sprobujmy to jeszcze raz: rozstrzygniecia pojedynczego zdarzenia ..." -> pytanie (trzy elementy maja audyty zamykajace) ->
+"Warunek ekwiwariancji offline".
+
+PRZEGLAD PRZED PREREGIEM (ujawniony): wybor stanu dla jednej konfiguracji / w polu: 496, 602, 619, 1054; chwila zdarzenia: 561 (prog Exp(1)),
+753-755 (Bohm z kwantowanym polem i detektorem: ekwiwariancja KS p 0,17-0,36, chwila rejestracji deterministyczna funkcja zmiennej ukrytej -- ale
+tylko z kwantowanym polem, import), 1150-1153 (zanik klasyczny logistyczny; Barut-Dowling wykladnik jako ansatz); korelacja pary: 1371 (stany
+rozdzielne <= 1,629 wobec 2,04(8)).  Tlo (teoria, nie odniesienie): deterministyczna teoria ze zmiennymi ukrytymi daje statystyke Borna z
+dynamiki, gdy miara jest ekwiwariantna (Durr, Goldstein, Zanghi, J. Stat. Phys. 67, 843 (1992)) albo do niej relaksuje (Valentini,
+Phys. Lett. A 156, 5 (1991)); korelacje pary lamiace Bella wymagaja nielokalnosci (Bell 1964).
+Mapa dryfu 1370 (out/ana1370.txt) znana: wodor tempo dodatnie +0,004 ... +0,20 na L 0,52 - 0,90; Ps ~0 przy 0,500, -0,12 / -0,24 przy 0,514 / 0,555.
+
+RACHUNEK (chk1373.py, tylko out/ana1370.txt i Artykul.md): przeplyw 1D dL/dtau = v(L) z punktow mapy (srednia punktow tego samego biegu).
+  Miara zespolu rho(L) = 2L (L^2 jednorodne, mikrokanoniczna); ekwiwariancja wymaga d(rho v)/dL = 0 na calym [0, 1], tj. przy v(1) = 0 -> v = 0.
+  Dywergencja przeplywu dv/dL miedzy sasiednimi biegami (roznice skonczone srednich); czas sciagania 1 / |dv/dL| w tau = U0 t.
+REGULY:
+E1 (GLOWNA): w kazdym kanale (wodor F = 0, F = 1, o-Ps, p-Ps) istnieje punkt mapy z |v| >= 0,05 (szum: |v| w punkcie stalym Ps przy 0,500
+  <= 0,011) -- przeplyw nie jest zerowy, wiec miara mikrokanoniczna nie jest ekwiwariantna.  Przewidywanie TAK.
+E2: przy atraktorze dywergencja ujemna: Ps (o i p) dv/dL miedzy L ~0,500 a ~0,555 < -1; wodor (F0 i F1) dv/dL miedzy ~0,76 a ~0,90 < 0
+  (tempo maleje ku kolu).  Przewidywanie TAK.
+E3: Artykul, zasada III: akapit o rozstrzygnieciu pojedynczego zdarzenia z trzema elementami, audytami zamykajacymi (496, 602, 1054; 755,
+  1150-1153; 1371) i warunkiem (regula deterministyczna + miara ekwiwariantna + nielokalnosc dla pary), odwolanie [1373].  Grep.
+RAPORT: dywergencje i czasy sciagania per kanal; wzmianka: wychwyt J (1351, dJ/dt = U0 J sin D) to atraktor tej samej natury (miara w J
+  sciaga sie do J = n) -- kwantowanie przez przyciaganie i ekwiwariancja wykluczaja sie w zmiennych przyciaganych.

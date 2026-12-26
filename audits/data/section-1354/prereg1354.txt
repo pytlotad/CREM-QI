@@ -1,0 +1,31 @@
+PREREG 1354 2026-12-26 17:12:49 -- ponowne sprawdzenie fazy spinora (SPHI) dla pozytonium po 1140 (przeglad i odczyt archiwow, bez biegow)
+
+CEL
+Polecenie autora (po 1353, na pytanie o wylaczenie SPHI w wodorze dla jednolitosci): "Jeszcze raz sprawdzic SPHI dla Ps, moze doszlo cos
+istotnego".  1140 odrzucil regule fazy spinu dla Ps (P2 NIE: rozpietosc 2^3P2 - 2^3P0 0,18 - 0,25 pomiaru) i zamknal watek 1135-1140;
+decyzja: spin Ps ciagly w psi (964 / 965), regula fazy tylko dla spinu zwiazanego z rozeta (elektron wodoru).
+
+WIEDZA PRZED PREREGIEM (ujawnienie)
+- Model.md: akapity 1140 (P1: suma m_s 2 pi dwoch spinow = 0 lub +-2 pi, czyli 0 mod 2 pi; P2 NIE), 1214 (SSD: spin Ps ciagly w psi, 1,0026 /
+  1,0031 wartosci linii 923), 1065 / 1095 (SPHI wodoru), 1125 / 1135 (warunek spojnosci zegara chi: n - L - 1/2 + m_s calkowite).
+- 1353 (kod local1325): SPHI dodaje MS2 (theta_dot - Omega_2) do zegara chi; Ps ma SPHI 0, bo SSD wymaga SPHI 0.
+- Odczyt archiwum 1347 G10 (przy odpowiedzi o postaci pol, przed tym preregiem): na obieg dpr wodoru ~ -0,0002 (F = 0, F = 1), Ps -0,5000
+  (o-Ps, p-Ps); cch po wychwycie: wodor 0,885, o-Ps 0,606, p-Ps 0,605 (pojedyncze wiersze); nT = 2 punkty zwrotu na obieg.
+- Literatura kwantowania torusow ze spinem dwoch ruchomych cial: brak (1139); nie szukam ponownie.  Brak wyszukiwania w sieci.
+OCZEKIWANIE: S2 NIE (nic nowego nie usuwa powodu odrzucenia z 1140); S3 wodor TAK, Ps NIE; S4 wodor TAK, Ps NIE.
+
+METODA
+S1 (raport): przeglad Model.md -- wszystkie wiersze i akapity audytow 1141-1353 dotyczace spinu Ps lub zegara chi Ps (grep: Ps, pozyton,
+   o-Ps, p-Ps, SPHI, SSD, SOQ, chi); lista z jednym zdaniem: co wnosza.
+S2 (GLOWNA): czy ktorys z nich daje nowy skladnik, ktory zmienia przeslanke odrzucenia z 1140 (mechanizm fazy spinu dwoch ruchomych spinow
+   dajacy spin-orbite Ps 2^3P_J w granicach 0,5 - 2 pomiaru, albo wyprowadzenie warunku torusa dla dwoch spinow).  TAK / NIE.
+S3: spojnosc pola chi na orbicie kolowej po wychwycie, z archiwow (local1325, puste pole): sredni cch w ostatnich 20 % cykli biegu.
+   Biegi: 1347 G10_* (4 kanaly), 1338 L95_H_F0_u10 / L95_H_F1_u10, 1335 L95_Ps_o / L95_Ps_p.  Kanal "chi spojne" gdy sredni cch >= 0,8.
+   Arytmetyka (wydruk): przyrost fazy chi na obieg kola = 2 pi J_r - pi (dwa kroki Maslowa) + wklad spinora: brak (Ps teraz), m_s 2 pi (wodor),
+   (m_s1 + m_s2) 2 pi (SPHI obu czastek w Ps), m_s 2 pi jednej czastki (SPHI jednej czastki w Ps).
+S4: warunek spojnosci 1125 (n - L - 1/2 + suma m_s calkowite) dla orbity kolowej n = 1 (L = 1, J_r = 0) -- wodor (suma m_s = +-1/2) i Ps
+   (suma 0 lub +-1), z SPHI obu czastek.  TAK / NIE dla kazdego kanalu.
+DECYZJA: S2 NIE -> SPHI dla Ps pozostaje odrzucone (1140), wodor bez zmian; S3 / S4 opisuja konsekwencje dla stanu 1s Ps w torze 1116.
+S2 TAK -> nowy kandydat (biegi Ps z faza spinora) do decyzji autora.
+
+PLIKI: prereg1354.txt, PROVENANCE.txt, ana1354.py (S3, S4) -> out/ana1354.txt, out/review1354.txt (S1, S2).  Kod modelu bez zmian.

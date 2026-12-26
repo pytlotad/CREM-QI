@@ -1,0 +1,24 @@
+PREREG 1372 2026-12-26 23:23:20 -- rozdzielenie importu #5 (zasada III) w Artykul 5.4 i przy zasadzie III: proporcje zespolu niespolaryzowanego
+wyprowadzone (baseny regul Q = komorki dlugosci Langera), wybor dla pojedynczej konfiguracji importem.  Bez biegow, kod bez zmian; chk1372.py.
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" po 1369 / 1370 (kandydat 1: rozdzielenie importu #5 w Artykule 5.4).
+
+PRZEGLAD PRZED PREREGIEM (ujawniony): Model.md juz ma ten podzial (wiersz importu 5: "baseny reguly Q daja 1 : 3 dla zespolu (476) i sa
+nieodroznialne od Borna na opublikowanych danych (496)"; wiersz 619: "wagi izotropowe = baseny dokladnie (5e-10), pojedyncze konfiguracje roznia
+sie srednio o 0,27-0,42 (wynik basenu zalezal od skladu zespolu, nie od macierzy gestosci -- 496)"; wiersz 610: J' przy fotonie E1 z basenow =
+natezenia 6j wodoru do 0,001 (np. 3D3/2 -> 2P1/2 : 2P3/2 = 0,833 : 0,167), tryplet Ps do 0,028; od 631 tryplet Ps rzutem Borna, wodor przy basenach).
+Artykul.md 5.4, wiersz "wybor stanu przy powstaniu (#5)": caly import, "udzialy F i p-Ps : o-Ps = 1 : 3" w kolumnie kanalow -- bez podzialu.
+Artykul zasada III: pierwszy punkt (rzut Borna) bez wzmianki o basenach.  1370: rozklad pedu 1s z zespolu mikrokanonicznego tylko w chwili wychwytu.
+
+RACHUNEK (chk1372.py): dwa spiny o dlugosci Langera s + 1/2 = 1 (zasada I), orientacje izotropowe: cos theta12 jednostajny, |S|^2 = 2 + 2 cos,
+  gestosc |S| na [0, 2] rowna |S| / 2; komorki S = 0 (dlugosc 1/2) i S = 1 (dlugosc 3/2) rozdziela polowa, |S| = 1 (cos = -1/2, schodek 476);
+  udzial singletu = int_0^1 |S|/2 d|S| = 1/4 analitycznie (ulamki), Monte Carlo N = 1e6 (seed 1372); to samo dla wodoru F = 0 / F = 1 (spin e i p, 1/2 + 1/2).
+  Born dla pojedynczej pary (1 - cos theta12) / 4 wobec schodka [cos theta12 < -1/2]: srednie po izotropii obie 1/4; srednia |roznica| po izotropii.
+REGULY:
+D1 (GLOWNA): po edycji Artykul 5.4 ma dwa wiersze zamiast jednego: (a) proporcje zespolu niespolaryzowanego -- status "wyprowadzone" z odwolaniami
+  [476, 610, 619] i [1370]; (b) wybor dla pojedynczej konfiguracji i w polu -- import #5 z odwolaniami zawierajacymi 496, 602, 1054; stary wiersz
+  "wybor stanu przy powstaniu (#5)" znika; zasada III ma zdanie o podziale.  Sprawdzane grepem w chk1372.py (tryb PO).
+D2: udzial singletu z komorek = 1/4 dokladnie (ulamki) i MC w 3 sigma; srednie Borna i schodka po izotropii rowne 1/4 do 3 sigma MC.  Przewidywanie TAK.
+D3: kazda liczba przepisana do Artykulu (5e-10, 0,27-0,42, 0,001, 0,028, 0,833 : 0,167) wystepuje w Model.md.  Przewidywanie TAK.
+D4: doc1332, doc1334, doc1349, doc1350 TAK po edycji.
+Kanaly: wodor F = 0 / F = 1, p-Ps / o-Ps -- kazdy osobno w tabeli wynikow chk.

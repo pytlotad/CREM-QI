@@ -1,0 +1,27 @@
+PREREG 1337 2026-12-26 06:10:28 -- p-Ps PRZY DRUGIM U0 (KONTAKT 1S I NADSUBTELNA PRZY 8e-6 Ha) ORAZ CZAS WYCHWYTU Ps PRZY 2e-6 / 8e-6 Ha (TOR 1116)
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1336: p-Ps przy drugim U0 + wychwyt w jednym ukladzie).  Drzewo 911a77ed.
+TLO.  1336: zadna wielkosc p-Ps nie byla liczona przy dwoch U0 (1214 AP tylko 2e-6, 1217 P1 tylko 4e-6, 1325 / 1335 tylko 4e-6).  o-Ps:
+  1217 k8 / k4 - 1 = +5,8e-7 dla O1 - S1_ZP.  1335: wychwyt 0,95 -> 1 Ps 12 977 (o) / 12 965 (p) j.a. przy 4e-6; wodor 259 161 przy 2e-7;
+  t x U0 rowne w H i Ps do 0,15 % -- dwa uklady, nie test.
+BIEGI (runs/jobs1337.py, runs/all.sh; xargs -P 3, nice -n 5, ulimit -v 2500000, CPU poza tym wolne; programy bez zmian, kompilacja do s1337).
+  A (local1215, linie 1217 z KAPPA = KAPR = -8e-6, TEND 2e5): B1_k8 (bez spinu, DARW DSEL), P1_k8 (+1/2, -1/2; DARW DSEL HFC ANN SPS).
+  B (local1325, linia L95 z 1335 -- orbita kolowa, start J 0,95; KAPPA = KAPR zmienione): L95_Ps_o / Ps_p przy U0 2e-6 (TEND 6e4) i 8e-6 (TEND 3e4).
+  K (local1325): L95_Ps_p z 1335 (4e-6) do TEND 2e4.  Razem 7 biegow.
+ANALIZA ana1337.py (odczyt poziomu jak ana1217: E = HA (EJs - cm), okno 1e5 - 2e5, sin^4; wychwyt jak ana1335: pierwsze |J - 1| < 0,005).
+  Odniesienia z archiwow: 1207 S1_ZP_k4 / k8, 1217 B1_k4 O1_k4 O1_k8 P1_k4, 1335 L95_Ps_o / L95_Ps_p (rozpakowane do scratch u1337).
+REGULY.
+ K1  K_L95_Ps_p = archiwum 1335 bajtowo w wierszach danych t <= 2e4.
+ H1337h  B1_k8, P1_k8: END bez STOP, |J - 1| <= 1e-4, |x| <= 1e-3, kontakty = zdarzenia (jak H1217h).
+ H1337p (GLOWNA)  p-Ps: |C(p)_k8 / C(p)_k4 - 1| <= 0,01, C(p) = P1 - B1 (prog jak H1217k).
+ H1337f  nadsubtelna 1S: |(O1_k8 - P1_k8) / (O1_k4 - P1_k4) - 1| <= 0,01.
+ H1337c  wychwyt, osobno o-Ps i p-Ps: |t(U0) U0 / (t(4e-6) 4e-6) - 1| <= 0,1 dla U0 = 2e-6 i 8e-6 (wszystkie biegi z wychwytem, bez STOP).
+ Raport: roznice C(p), nadsubtelnej, C(o) = O1 - B1, Darwin B = B1 - S1_ZP w MHz i ueV; nadsubtelna w mm i ueV wobec Ritter i in. 1984
+  203 389,1(0,74) MHz; C(p) / C(o) wobec -3/4.
+PRZEWIDYWANIA.  K1 TAK, h TAK, p TAK, f TAK (o-Ps przy k4 / k8 zgodne do 6e-7; przesuniecia poziomow przy podwojeniu U0 w 1204 - 1207 to
+  dziesiate czesci MHz wobec C(p) ~ -8,8e4 MHz).  c: slabo TAK (tempo prowadzenia ~ U0); bez mocnego przewidywania -- tempo w 1335
+  rosnie w trakcie wychwytu, a v(5e3 - 5e4) Ps / H to tylko ~3 przy stosunku U0 20.
+UJAWNIENIE.  Przed preregiem: test kodu analizy na plikach podstawionych (k8 := kopie k4 z 1217, u2 / u8 := kopie L95 z 1335; K z ucietego
+  pliku) -- tylko przejscie kodu, wartosci odrzucone; ana1337 ma do tego przelaczniki RUNS1337 / NOWRITE.  Liczby 1217 / 1335 znane.
+DECYZJA (z gory).  p i f TAK -> p-Ps ma sprawdzenie U0 (4e-6 / 8e-6) jak o-Ps; szkic 2.1: zdanie o braku dla p-Ps zastapione wynikiem.
+  p NIE -> czesc kontaktowa p-Ps zalezy od U0: raport nachylenia, szkic z zastrzezeniem.  c TAK -> czas wychwytu ~ 1/U0 w Ps (zdanie w 3.1);
+  c NIE -> raport wykladnika t ~ U0^-a z trzech punktow.  Kod bez zmian w kazdym wypadku.

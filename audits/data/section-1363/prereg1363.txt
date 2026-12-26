@@ -27,3 +27,17 @@ K2: V1 liczbowo = 4/(15 sqrt 2) z poprawka startu (r0 skonczone, E0) do 1e-6 (ko
 K3: |S(d)| / (mu c^2) > 1e-3 w V2 (bilans energii z reakcja Landaua-Lifszyca przy kontakcie niejednoznaczny o czlon Schotta).  Przewidywanie TAK.
 RAPORT (nie werdykt): u/c i kappa = pi (d/r_e)^2 u/c = 4 pi u/c dla kazdego wariantu; p-Ps i o-Ps osobno wobec swoich pomiarow (ten sam u).
 Wodor: bez anihilacji, poza audytem.
+
+UZUPELNIENIE 1 (2026-12-26 20:29:18)
+CZASY: prereg 20:27:47 (commit e33c5769, po nim tylko ten commit); wydruk ana1363.py 20:28; kontrola po fakcie 20:29.
+ODSTEPSTWA: przed commitem preregu zamieniona iteracja przyspieszenia w V3 na pierwiastek rownania kwadratowego (ujawnione w wiadomosci do autora).
+WYNIKI (out/ana1363.txt): V1 (Larmor bez reakcji): W(d) 0,188566 mu c^2, u 1,273897 c, kappa 16,008; V2 (Landau-Lifszyc): u 1,968365 c, kappa 24,735,
+czlon Schotta przy kontakcie +4,756 mu c^2; V3 (Lienard koherentny, relatywistycznie): v kazdej 0,568166 c, wypromieniowane 0,139197 mu c^2, u 0,859027 c,
+kappa 10,795; kontrola V3 bez promieniowania u 0,882349 c (1174).  Wobec pomiaru: p-Ps V1 +1285, V2 +4546, V3 -663 sigma; o-Ps +1505, +5320, -775 sigma.
+WERDYKTY: K1 (GLOWNA) NIE; K2 NIE (V1: 0,188565992 wobec 0,188561808, roznica 4,2e-6 > 1e-6; V3 kontrola TAK); K3 TAK.
+PO FAKCIE (nie werdykt): K2 NIE to blad wzoru kontrolnego w preregu -- wzor analityczny pominal E0 mimo zapowiedzi; kwadratura z E0 daje 0,18856599238,
+rozwiniecie f (1 + 5 alpha^2 / 12) 0,18856599214, czyli numeryka V1 zgadza sie do 1e-9.  V2 daje u > sqrt(2) c: reakcja Landaua-Lifszyca w spadku
+radialnym dodaje energie przez czlon Schotta (4,8 mu c^2 przy kontakcie) -- klasyczna reakcja promienista przy r ~ r_e nie ma sensu, jak zapowiadal prereg.
+Jedyny wariant fizycznie spojny (V3) oddala sie od 4 pi (0,859 wobec 0,882 bez promieniowania): promieniowanie tylko odbiera energie, wiec zadna
+strata nie podniesie u do c.
+DECYZJA: kappa = 4 pi zostaje liczba ustalona pomiarem (import, 1050 / 1174); ostatnia klasyczna droga (spadek z promieniowaniem) zamknieta.  Kod bez zmian.

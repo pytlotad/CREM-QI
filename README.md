@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy wielkość „strefy zderzenia” przy anihilacji wynika z ruchu (audyt 1363)
+
+Tempo anihilacji pozytonium zależy w modelu od jednej liczby: rozmiaru strefy, w której elektron i pozyton się „zderzają”, pomnożonego przez prędkość. Pomiar ustala ją bardzo dokładnie, ale nie wiemy, skąd się bierze. Wcześniej sprawdziliśmy, że zwykłe spadanie pary na siebie daje złą prędkość. Teraz dodaliśmy to, że spadająca para świeci i traci energię. To tylko spowalnia parę i oddala wynik od pomiaru, a klasyczny opis „odrzutu od własnego światła” w tak małej odległości przestaje mieć sens. Ta liczba zostaje więc wzięta z pomiaru.
+
 #### Czy pola prototypu trzeba liczyć w trzech wymiarach (audyt 1362)
 
 Prototyp liczy pola w płaszczyźnie orbity. Sprawdziliśmy, co by dało przejście do trzech wymiarów. Do przeniesienia prototypu do silnika nie przybliża to wcale, bo przeszkody leżą gdzie indziej. Pamięć nie jest problemem (kilkadziesiąt megabajtów), za to obliczenia byłyby ok. 20 razy wolniejsze. Znaleźliśmy też słabość starego trybu „prawie 3D”: obraca on pole razem z orbitą i po cichu wyłącza fazę spinu wodoru, więc nie nadaje się do obecnych ustawień. Pytanie, czy pole zostaje spójne, gdy orbita się obraca, ma sens tylko dla stanów ze spinem nachylonym do orbity, nie dla stanu podstawowego.

@@ -1,0 +1,34 @@
+REVIEW 1375 -- deuteron, tryton, 3He (helion), 4He (alfa) w silniku: zakres (2026-12-26).  Bez zmian kodu.
+
+1. ZALOZENIA KODU (S1; sprawdzone w out/units1375.txt)
+  a) modules/particle_species.hpp:11, 28-33 -- ParticleSpecies = (name, mass, charge, gFactor), komentarz "charged spin-1/2 particle"; brak pola spinu.
+     Tryton (I = 1/2) i helion (I = 1/2) mieszcza sie; deuteron (I = 1) i alfa (I = 0) nie.
+  b) section-1045/p1045.cpp:5-6, 43 -- deuteron w sondzie jako spin 1/2: g 1,714 daje dobre tempo Larmora i polowe momentu, g 3,428 dobry moment
+     i podwojne tempo; spin 1 wymaga pola spinu jadra w strukturze i regul dlugosci (I + 1/2 = 3/2, F = 1/2 i 3/2) w kodzie nadsubtelnej.
+  c) modules/crem_collapse.hpp:1330-1337 -- qedNucleusGate: importy QED #24 - #26 (Lamb, HFS S) tylko dla elektronu na protonie albo mionie
+     (porownanie mas); dla d, t, h, alfa zwraca false -> brak Lamba i poprawek HFS; potrzebne promienie ladunkowe i Zemacha (import) dla kazdego jadra.
+  d) modules/crem_collapse.hpp:1645 -- mieszanie hfs nP1/2 - nP3/2 zapisane dla "F = 1 only, I = 1/2".
+  e) Z: chargeProduct (particle_species.hpp:92) skaluje Coulomba z ladunkiem; ale crem_collapse.hpp uzywa stalej struktury subtelnej ok. 78 razy
+     (formuly Diraca, kontakt, QED) -- kazda trzeba przejrzec pod katem Z alfa, Z^3 (gestosc kontaktu), Z^4 (struktura subtelna).
+  f) g jadra: w module g liczone w magnetonach wlasnej masy (jak proton 5,5857); dla trytonu, helionu (moment ujemny) trzeba przeliczyc z mu / mu_N.
+
+2. POMIARY (S2; jednostki w out/units1375.txt; kazdy kanal osobno)
+  D (F = 1/2 / F = 3/2): HFS 1S 327,3843525222 MHz (91,572 cm, 1,3540 micro-eV; maser, PRA 5, 821 (1972));
+     HFS 2S 40,924454 MHz (Kolachevsky 2004); izotopowe H - D 1S - 2S 670 994,334606 MHz (Parthey i in., PRL 104, 233001 (2010));
+     Lamb 2S1/2 - 2P1/2 1059,36 MHz (van Wijngaarden, Drake 1978; niepewnosc DO SPRAWDZENIA).  mu_d / mu_e w atomie: 1045 (juz w modelu, sonda).
+  T (F = 0 / F = 1): HFS 1S ~1516,701 MHz (19,766 cm, 6,2726 micro-eV; Phys. Rev. 158, 14 (1967); liczba TYLKO ze zrodla wtornego -- do sprawdzenia).
+  3He+ (F = 0 / F = 1): HFS 1S 8665,64986577 MHz (3,4595 cm, 35,838 micro-eV; Schneider i in. 2022, Penning); HFS 2S 1083,3549807 MHz (Prior, Wang 1977).
+  4He+ (I = 0, jeden kanal): Lamb 2S1/2 - 2P1/2 14 041,13(17) MHz (PRA 43, 3325 (1991)) i 14 042,52(16) MHz (2000) -- dwa pomiary rozne o 1,39 MHz
+     (6 sigma laczne); 1S - 2S He+: tylko wzbudzenie (Eikema), bez wyniku; FS n = 2: brak pomiaru (1162).
+  D21 = 8 nu(2S) - nu(1S) z pomiarow: 3He+ 1189,980 kHz, D 11,279 kHz -- struktura jadra skraca sie w rzedzie wiodacym (test bez importu promieni).
+
+3. PLAN (S3) -- kazdy etap z bramka pomiarowa; kanaly osobno
+  Etap A: tryton jako gatunek spin 1/2, Z = 1 (nowy wpis w particle_species.hpp, --pair; g z mu_t); bramka: HFS 1S T (F = 0 / F = 1) w tej samej
+     klasie dokladnosci co H przed importem #26 (Fermi + Breit); pelna zgodnosc wymaga importu Zemacha trytonu.  Zmiana: 1 plik + walidacja wpisu.
+  Etap B: Z = 2.  B1 4He+ (alfa: pole spinu I = 0 albo emulacja g = 0 z ujawnionym podwojeniem kanalu); przeglad formul z alfa pod Z; bramka:
+     poziomy n = 2 i Lamb 2S - 2P1/2 (wymaga rozszerzenia bramki QED o Z = 2 i promien alfa 1,678 fm -- import) wobec 14 041,13 / 14 042,52 MHz.
+     B2 3He+ (helion, moment ujemny): HFS 1S i 2S, D21 1189,98 kHz jako bramka bez struktury jadra.  Najwiecej pracy (punkt 1e).
+  Etap C: deuteron spin 1 -- pole spinu jadra w ParticleSpecies, dlugosci reguly Q I + 1/2, F = 1/2 / 3/2 w kodzie nadsubtelnej (punkt 1d);
+     bramki: HFS 1S i 2S D, D21 11,279 kHz, izotopowe 1S - 2S (wymaga promienia deuteronu i polaryzowalnosci -- import), Lamb D.
+  Prototyp (local1325): masy juz parametryczne (M1, M2); ladunek Z nie jest parametrem -- poza zakresem etapow A - C.
+  Kolejnosc rekomendowana: A (najmniej kodu, czysty test spinu 1/2) -> B2 (D21 bez importow jadra) -> C -> B1.

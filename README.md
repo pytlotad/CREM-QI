@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Deuter, tryt i hel: co trzeba zbudować (audyt 1375)
+
+Chcemy dodać do modelu cięższe jądra: deuteron, tryton i dwa jądra helu. Najpierw sprawdziliśmy, co w programie na to pozwala, a co przeszkadza. Tryton ma spin taki jak proton, więc wejdzie najłatwiej. Deuteron ma spin dwa razy większy, a jądro helu-4 nie ma go wcale, i na to program nie jest dziś przygotowany. Hel ma też podwójny ładunek, co wymaga przejrzenia wielu wzorów. Zebraliśmy pomiary, z którymi każdy z tych atomów da się porównać, osobno dla każdego stanu spinowego. Jedna kombinacja pomiarów nie zależy od budowy jądra i posłuży jako najczystszy test. Kolejność: najpierw tryt, potem hel-3, deuter i na końcu hel-4.
+
 #### Czy moment rozpadu może wynikać z ukrytej fazy (audyt 1374)
 
 W modelu moment emisji fotonu albo rozpadu losujemy. Sprawdziliśmy, czy zamiast losowania mogłaby go wyznaczać jakaś faza, która w symulacji zmienia się tak chaotycznie, że wygląda na losową. Przejrzeliśmy fazy obu „zegarów” w 20 zapisanych symulacjach. Żadna nie zachowuje się chaotycznie: po wciągnięciu na orbitę jedna stoi w miejscu, a druga obraca się o stały kąt albo też stoi. To właśnie stanie fazy jest w prototypie warunkiem kwantowania. Moment wyznaczony przez taką fazę byłby regularny, a nie przypadkowy. Przypadkowość dałaby tylko faza, którą każda para dostaje przy powstaniu z równym prawdopodobieństwem, ale to trzeba założyć, czyli jest to to samo losowanie zapisane inaczej. Moment zdarzenia zostaje więc w modelu regułą kwantową.

@@ -1,0 +1,17 @@
+uklad | kanal | linia | MHz | dlugosc fali | eV | micro-eV | zrodlo
+D | F = 1/2 <-> F = 3/2 | HFS 1S | 327.384353 | 91.5720 cm (9.1572e+08 nm) | 1.353953e-06 | 1.3540 | maser 1972  PRA 5  821
+D | F = 1/2 <-> F = 3/2 | HFS 2S | 40.924454 | 732.5509 cm (7.32551e+09 nm) | 1.692499e-07 | 0.1692 | Kolachevsky 2004
+D | centroid (izotopowe H - D) | 1S - 2S H minus D | 670 994.334606 | 446788.3595 nm (446788 nm) | 2.775010e-03 | 2775.0096 | Parthey 2010  PRL 104  233001
+D | centroid | Lamb 2S1/2 - 2P1/2 | 1 059.360000 | 28.2994 cm (2.82994e+08 nm) | 4.381161e-06 | 4.3812 | van Wijngaarden  Drake 1978 (niepewnosc do sprawdzenia)
+T | F = 0 <-> F = 1 | HFS 1S | 1 516.701000 | 19.7661 cm (1.97661e+08 nm) | 6.272571e-06 | 6.2726 | Phys. Rev. 158  14 (1967) (liczba ze zrodla wtornego)
+3He+ | F = 0 <-> F = 1 | HFS 1S | 8 665.649866 | 3.4595 cm (3.45955e+07 nm) | 3.583825e-05 | 35.8382 | Schneider i in. 2022 (Penning  znak konwencji)
+3He+ | F = 0 <-> F = 1 | HFS 2S | 1 083.354981 | 27.6726 cm (2.76726e+08 nm) | 4.480396e-06 | 4.4804 | Prior  Wang 1977
+4He+ | jeden kanal (I = 0) | Lamb 2S1/2 - 2P1/2 | 14 041.130000 | 2.1351 cm (2.1351e+07 nm) | 5.806945e-05 | 58.0694 | PRA 43  3325 (1991)
+4He+ | jeden kanal (I = 0) | Lamb 2S1/2 - 2P1/2 | 14 042.520000 | 2.1349 cm (2.13489e+07 nm) | 5.807520e-05 | 58.0752 | 2000
+raport D21 = 8 nu(2S) - nu(1S) z pomiarow: 3He+ 1189.980 kHz; D 11.279 kHz (bez struktury jadra w rzedzie wiodacym)
+S1 modules/particle_species.hpp:28 zawiera "ParticleSpecies": True
+S1 modules/particle_species.hpp:11 zawiera "spin-1/2": True
+S1 modules/crem_collapse.hpp:1330 zawiera "qedNucleusGate": True
+S1 modules/crem_collapse.hpp:1645 zawiera "I = 1/2": True
+S1 audits/data/section-1045/p1045.cpp:43 zawiera "deuteron": True
+S1 (GLOWNA): TAK

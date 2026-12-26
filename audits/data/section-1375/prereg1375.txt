@@ -20,3 +20,14 @@ S2: tabela pomiarow: kazdy uklad (D, T, 3He+, 4He+) ma >= 1 pomiar z cytowaniem,
   4He+ jeden kanal), kazda linia w MHz, nm i eV / micro-eV (units1375.py); liczby niepewne oznaczone.  Przewidywanie TAK.
 S3: plan etapow z bramka pomiarowa dla kazdego etapu i oszacowaniem zmian kodu.  Przewidywanie TAK.
 RAPORT: D21 = 8 nu(2S) - nu(1S) z pomiarow (3He+, D) -- wielkosc prawie bez struktury jadra.
+
+UZUPELNIENIE 1 (2026-12-26 23:42:18)
+CZASY: prereg 23:40:52 (commit 8a954e93); units1375.py i review1375.txt 23:41 - 23:42.
+ODSTEPSTWA: brak.
+WYNIKI: S1 -- 5 / 5 cytowanych linii zawiera token (out/units1375.txt); S2 -- 9 linii (D 4, T 1, 3He+ 2, 4He+ 2) w MHz, dlugosci fali i eV /
+  micro-eV, kanaly osobno; niepewne oznaczone (D Lamb, T HFS); S3 -- etapy A (tryton), B1 (4He+), B2 (3He+), C (deuteron) z bramkami.
+  Raport: D21 z pomiarow 3He+ 1189,980 kHz, D 11,279 kHz.
+WERDYKTY: S1 (GLOWNA) TAK; S2 TAK; S3 TAK.
+PO FAKCIE (nie werdykt): dwa pomiary Lamba 4He+ roznia sie o 1,39 MHz (6 sigma laczne) -- bramka B1 musi wybrac albo podac oba.
+DECYZJA: rekomendowana kolejnosc A -> B2 -> C -> B1; wszystkie bramki poza D21 wymagaja importow struktury jadra (promienie, Zemach,
+  polaryzowalnosc).  Kod bez zmian.

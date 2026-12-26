@@ -132,6 +132,7 @@ $t=5\cdot10^3$ j.a.
 | 3.1 | $D$ jako suma śladów; mapa wychwytu | 1342 | offline (kolumny PHD `local1325.cpp`) |
 | 3.1 | $dJ/dt=U_0J\sin D$ z postaci siły | 1343 | offline (`local1325.cpp`, linie 275–277, 319–320) |
 | 3.1 | wychwyt w polu wczytanym z orbity $J=1$ | 1344 | `local1325.cpp` |
+| 3.1 | opóźnienie wychwytu od długości pola $N$ | 1345 | `local1325.cpp` |
 | 3.1 | odchyłka gradientu a rozrzut $D$ w cyklu | 1346 | offline (kolumny PHD `local1325.cpp`) |
 | 3.1 | $E=$ Bohr($J$); stan ciemny | 954; 876, 877 | `local952.cpp`; `local876.cpp`, `local877.cpp` |
 | 3.1 | $L$ i $J_r$ jako atraktory | 1017; 953; 1018 | `local1017.cpp`; `local952.cpp`; `lock744.cpp` |
@@ -176,7 +177,7 @@ każdy z fazą źródła z tamtej chwili. Ta suma, policzona z historii faz bieg
 w przedziałach do 0,013 we wszystkich czterech kanałach [1342]. Mapa zamknięta (ta sama suma plus wyprowadzone $dJ/dt=U_0J\sin D$, start 0,95, puste pole)
 daje $t\,U_0=0{,}0523$ wobec zmierzonych 0,0518 (wodór) i 0,0519 (o-Ps), krzywą tempa do 1,4 % i niezależność od $U_0$ [1342].
 Krzywa i stała 0,052 zależą jednak od startu: ze startu 0,90 $t\,U_0=0{,}114$, ze startu 0,97 0,029, bo pole na starcie jest puste,
-a ślady z pierwszych obiegów nie zanikają. Wspólność wodoru i Ps bierze się stąd, że przy $W=a_0/2\mu$ wagi śladów zależą tylko od $J$ [1342]. Stała 0,052 dotyczy pustego pola na starcie: w polu zostawionym przez orbitę $J=1$ (5·10⁴ j.a.) start z 0,95 nie zostaje wychwycony — $J$ zostaje 0,9500 ± 0,0001 w wodorze ($F=0$, $F=1$, do 3·10⁵ j.a.) i 0,9499–0,9504 w o-Ps i p-Ps (do 5·10⁴ j.a.), jak przewidziała ta sama suma śladów, bo faza starego pola przesuwa się wobec orbity o $2\pi(1-J)$ na obieg i $D$ obraca się jednostajnie ($|\sin D|=0{,}637=2/\pi$) [1344]. Granica w połowie nie zależy od $n$ ani od $U_0$:
+a ślady z pierwszych obiegów nie zanikają. Wspólność wodoru i Ps bierze się stąd, że przy $W=a_0/2\mu$ wagi śladów zależą tylko od $J$ [1342]. Stała 0,052 dotyczy pustego pola na starcie: w polu zostawionym przez orbitę $J=1$ (5·10⁴ j.a.) start z 0,95 nie zostaje wychwycony w czasie biegu — $J$ zostaje 0,9500 ± 0,0001 w wodorze ($F=0$, $F=1$, do 3·10⁵ j.a.) i 0,9499–0,9504 w o-Ps i p-Ps (do 5·10⁴ j.a.), jak przewidziała ta sama suma śladów, bo faza starego pola przesuwa się wobec orbity o $2\pi(1-J)$ na obieg i $D$ obraca się jednostajnie ($|\sin D|=0{,}637=2/\pi$) [1344]. To nie trwała blokada, tylko opóźnienie bez progu: pole z $N=5$, 10, 20 obiegów daje wychwyt po $t\,U_0=0{,}0961$, 0,1475, 0,2536 w wodorze ($F=0$ i $F=1$) oraz 0,0963–0,0962, 0,1474–0,1473, 0,2542–0,2541 w o-Ps i p-Ps, czyli $t\,U_0\approx0{,}048+0{,}0102\,N$, jak przewiduje ta sama suma śladów (nachylenie 0,0103–0,0107); dla pola z 1344 dawałoby to $t\,U_0\sim81$ w wodorze i $\sim41$ w Ps [1345]. Granica w połowie nie zależy od $n$ ani od $U_0$:
 między $n=2$ i $n=3$ zero tempa wypada przy $J_b=2{,}4999$ i $2{,}5009$ (wodór $F=0$, $F=1$) oraz $2{,}5006$ (o-Ps) i $2{,}4992$ (p-Ps), a w wodorze
 przy $U_0=10^{-6}$ Ha granica $n=1/2$ leży przy 1,4998 ($F=0$) i 1,5001 ($F=1$) [1340]. Moment nie znika tam w każdym cyklu: na granicy średnie $|\sin D|$ wynosi 0,45–0,49
 (przewidywaliśmy $\le0{,}1$), a średnie $\sin D$ jest bliskie zera ($|\cdot|\le0{,}014$), bo cykle mają na przemian $\sin D\approx0$ i $\sin D\approx\pm1$

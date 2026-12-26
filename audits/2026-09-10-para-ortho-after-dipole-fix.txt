@@ -16321,6 +16321,10 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
        0,94990 - 0,95027 (o-Ps), 0,95002 - 0,95038 (p-Ps, do 5e4) -- H1344b glowna TAK (mapa 0,9500); H1344a TAK, H1344r TAK (t U0 0,05183), K1 TAK.
        Po fakcie: |sin D| = 0,637 = 2 / pi, zmiana znaku 0,100 na obieg = 2 (1 - J).
 1344b. DECYZJA.  Wychwyt zalezy od historii pola; slad n = 1 blokuje wychwyt ze startu 0,95; 0,052 / U0 tylko dla pustego pola; szkic 3.1; kod bez zmian.
+1345.  Prawo opoznienia (24 biegi local1325, DUMPF / LOADF; pole z N = 5 / 10 / 20 obiegow J = 1, start 0,95): t U0 0,0961 / 0,1475 / 0,2536 (H F = 0 / F = 1, 1e-6),
+       0,0963 / 0,1474 / 0,2542 (o-Ps), 0,0962 / 0,1473 / 0,2541 (p-Ps) -- H1345m glowna TAK; (t20 - t10) / 10 0,0106 / 0,0107 -- H1345l glowna TAK; H1345a TAK.
+       Po fakcie: t U0 = 0,048 + 0,0102 N; pole 1344 -> ~81 (H) / ~41 (Ps).
+1345b. DECYZJA.  Brak progu pamieci; stary slad opoznia wychwyt o ~0,010 / U0 na obieg; "blokada" 1344 sprostowana na opoznienie; szkic 3.1; kod bez zmian.
 1346.  Przyczyna odchylki g / J - 1 z 1343 (offline, L95 1335): z kodu g_1343 = g cps przy stalym gradiencie; cps - 1 -0,00078 ... -0,00002 (H F = 0 / F = 1),
        -0,00084 ... -0,00002 (o-Ps / p-Ps); g / (J cps) - 1 zostaje -0,00185 ... (H), do -0,0033 (Ps) -- H1346c glowna NIE; H1346e NIE (Ps tuz nad progiem).
        Po fakcie: cps wyjasnia 25 - 30 % odchylki w H; reszta -(0,6 - 1,1)(1 - J)^2.

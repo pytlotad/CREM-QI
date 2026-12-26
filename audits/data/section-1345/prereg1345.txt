@@ -33,3 +33,18 @@ DECYZJA (z gory).  m i l TAK -> pamiec pola w prototypie nie ma progu: kazdy spo
   "blokada" 1344 to opoznienie ~87 / U0 (H) i ~43 / U0 (Ps) -- sprostowac opis 1344 (Model.md, README, Artykul, szkic 3.1: "opoznia", nie
   "blokuje") i zapisac prawo liniowe.  l NIE przy m TAK -> czasy w oknie, prawo inne niz liniowe; raport.  m NIE -> mapa nie opisuje krotkiej
   historii pola; opis 1344 bez zmian do czasu wyjasnienia.  a NIE -> wynik L bez interpretacji.  Kod bez zmian.
+UZUPELNIENIE 1 (2026-12-26 15:18:25)
+CZASY.  Biegi 13:20:53 - 15:18:00 (A 13:20:53 - 13:20:59, B 13:21 - 15:18); .err puste.  Analiza 15:18.  W czasie biegow wykonano offline audyt
+  1346 (jeden proces python, archiwum 1335; wynikow 1345 nie ogladano -- tylko log postepu na pytanie autora "Jak idzie?").
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1345.txt).  A: max |J - 1| 0,9 - 1,3e-6 (H), 3,7 - 4,0e-5 (Ps), END bez STOP.  L, t U0 wychwytu (N 5 / 10 / 20):
+  H F = 0 0,09611 / 0,14746 / 0,25359; H F = 1 0,09611 / 0,14747 / 0,25359; o-Ps 0,09628 / 0,14744 / 0,25421; p-Ps 0,09624 / 0,14731 / 0,25408
+  (mapa min - max 0,048 - 0,098 / 0,085 - 0,151 / 0,190 - 0,258).  (t20 - t10) / 10: 0,01061 (H F = 0, F = 1), 0,01068 (o-Ps, p-Ps)
+  (mapa 0,0103 - 0,0107).  (t10 - t5) / 5 0,0102 - 0,0103.  D pierwszego cyklu -1,22 / -1,32 / -1,36 rad (wszystkie kanaly).  H / Ps 0,998 - 1,001.
+WERDYKTY.  H1345a TAK; H1345m (GLOWNA 1) TAK (12 / 12); H1345l (GLOWNA 2) TAK (4 / 4).  Zgodne z przewidywaniami.
+PO FAKCIE (nie werdykt).  Mapa przy D0 = zmierzonym D pierwszego cyklu daje t U0 0,0981 / 0,1504 / 0,2576 (H) i 0,0981 / 0,1504 / 0,2577 (Ps):
+  pomiar nizej o 1,4 - 2,0 % (mapa przy pustym polu: +0,9 %).  Prosta przez N = 0, 5, 10, 20 (z pustym polem 0,05184 / 0,05191):
+  t U0 = 0,0483 + 0,01016 N (H), 0,0483 + 0,01019 N (Ps), reszty do 0,0036.  Ekstrapolacja na pole 1344 (H ~7960, Ps ~3980 obiegow):
+  t U0 ~ 81 (H) i ~41 (Ps), czyli ~1350 x i ~200 x dluzej niz horyzont biegow 1344 (t U0 0,06 / 0,2) -- "blokada" 1344 jest opoznieniem.
+DECYZJA.  Zgodnie z DECYZJA z gory: pamiec pola w prototypie nie ma progu; kazdy spojny obieg starego sladu opoznia wychwyt o ~0,0102 - 0,0107 / U0;
+  sprostowac opis 1344 (Model.md, README, Artykul, szkic 3.1: "opoznia", nie "blokuje").  Kod bez zmian.

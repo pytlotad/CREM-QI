@@ -32,3 +32,27 @@ jest Langer L = 1/2 (1S Ps), dla jednego spinu na rozecie kolo L = |kappa| = 1 (
 to jedna regula.  E1 NIE -> arytmetyka 1354 nie przenosi sie na orbite eliptyczna.
 
 PLIKI: prereg1357.txt, PROVENANCE.txt, ana1357.py -> out/ana1357.txt, runs/jobs1357.py, runs/all.sh, out/runs1357.log.
+
+UZUPELNIENIE 1 (2026-12-26 19:09:29)
+CZASY: prereg 18:26:39 (commit f0cbcda3); biegi 18:27:37-19:08:25 (4/4 do TEND, bez STOP, puste .err); analiza 19:09; archiwum runs/runs1357.tar.xz
+(15 MB), out/runs usuniete; scratch s1357 usuniety.
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1357.txt), ostatnie 20 % cykli:
+  E_Ps_o: J0 0,95040, wychwyt w cyklu 1076, t U0 0,04954, R 1,0795; J 1,00008, L 0,50008, J_r 0,49997, cch 0,8916, dpr na obieg -0,00003.
+  E_Ps_p: J0 0,95040, wychwyt w cyklu 1075, t U0 0,04950, R 1,0790; J 1,00000, L 0,49999, J_r 0,49997, cch 0,8916, dpr na obieg -0,00003.
+  E_H_F0: J0 0,94860, wychwyt w cyklu 9738, t U0 0,05604, R 1,1734; J 1,00000, L 0,52773, J_r 0,47228, cch 0,8380, dpr na obieg +0,47228.
+  E_H_F1: J0 0,94860, wychwyt w cyklu 9078, t U0 0,05211, R 1,0911; J 1,00000, L 0,53109, J_r 0,46891, cch 0,8473, dpr na obieg +0,46891.
+WERDYKTY: E1 (GLOWNA) TAK (o-Ps i p-Ps); E2 NIE (wodor F = 0 cch 0,838, F = 1 0,847 >= 0,8); E3 TAK (o-Ps i p-Ps: L 0,50008 / 0,49999).
+PO FAKCIE (nie werdykt):
+- Arytmetyka 1354 zgadza sie dokladnie z kolumna dpr: dpr = J_r - 1/2 + m_s (SPHI) -- Ps -0,00003 = 0,49997 - 1/2; wodor +0,47228 = 0,47228 - 1/2 + 1/2
+  (F = 0) i +0,46891 (F = 1).  Faza chi wodoru na torusie Langera rosnie o ~0,47 x 2 pi na obieg: slady prawie naprzemienne.
+- E2 NIE wynika z metryki, nie z fazy: cch (srednia <chi e^{-i phi_r}> / |chi| w cyklu) mierzy zgodnosc pola z faza w miejscu czastki, ktora przy
+  slabo znoszacych sie sladach moze pozostac wysoka; na kole (1354-1356) cch rozdzielalo przypadki, tu nie.  Lepsza miara spojnosci jest dpr mod 1.
+  Regula E2 byla wiec zle postawiona (prog cch), wniosek fizyczny wg dpr jest odwrotny do werdyktu.
+- Ps trzyma torus Langera (L 0,5000, J_r 0,5000 do 1e-4); wodor z SPHI go nie trzyma: L dryfuje do 0,528 / 0,531 (J = 1 trzyma psi).
+- R zalezy od ksztaltu torusu: Ps na Langerze 1,079 wobec 1,119 na kole (start 0,95); wodor F = 0 1,173 i F = 1 1,091 -- kanaly wodoru
+  roznia sie (na kole identyczne), bo na elipsie sila chi nie jest radialna, a chi wodoru jest niespojne.
+- Kazda para ma wiec spojny zatrzask chi na wlasnym torusie 1S: wodor na kole L = |kappa| = 1, Ps na elipsie Langera L = 1/2.  Brak zatrzasku
+  nie tlumaczy anihilacji Ps (odpowiedz autorowi przed odczytem: zatrzask = kwantowanie, nie trwalosc).
+DECYZJA: regula spinu i wybor torusa 1S to jedna regula spojnosci zegara chi (dpr = J_r - 1/2 + suma m_s spinow na rozecie = 0 mod 1).  Na przyszlosc
+spojnosc chi oceniac wg dpr, nie cch.  Szkic 3.1 PL / EN.  Kod bez zmian.

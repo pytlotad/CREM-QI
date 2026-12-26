@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Każda para ma swoją orbitę podstawową (audyt 1357)
+
+Wcześniej wciągaliśmy wszystkie pary na orbitę kołową. To jest orbita stanu podstawowego wodoru, ale nie pozytonium, które w modelu ma stan podstawowy na wydłużonej elipsie. Puściliśmy więc pozytonium na jego własną orbitę. Wciągnęło się na nią i trzyma ją z dokładnością do jednej dziesięciotysięcznej, a drugie pole jest tam spójne z obiegu na obieg, bez żadnej fazy spinu. Wodór z fazą spinu na tej samej elipsie się nie trzyma: jego drugie pole przesuwa się co obieg prawie o pół fali. Prosty rachunek przewiduje przesunięcie fazy na obieg co do piątego miejsca po przecinku w obu przypadkach. Wynika z tego, że każda para ma spójny „zatrzask” fali na swojej własnej orbicie podstawowej, a reguła spinu i kształt stanu podstawowego to jedna i ta sama reguła. Zatrzask odpowiada za to, że poziomy są dyskretne, a nie za to, jak długo stan żyje: pozytonium anihiluje z innego powodu. Jedna z reguł testu wyszła NIE z powodu złej miary spójności, co opisaliśmy w audycie.
+
 #### Prawdziwe mionium zachowuje się jak pozytonium (audyt 1356)
 
 Prawdziwe mionium to para mion i antymion, czyli „ciężkie pozytonium”, 207 razy cięższe. Puściliśmy dwie symulacje wciągania na orbitę, z ustawieniami jak dla pozytonium. Drugie pole wyszło niespójne dokładnie tak jak w pozytonium, a czas wciągania, liczony w jednostkach siły prowadzenia, jest taki sam jak w wodorze, muonium i pozytonium. Reguła z poprzedniego kroku trzyma więc na czterech parach: jeden lekki spin krążący wokół cięższego partnera daje spójne drugie pole, a dwa równorzędne spiny niespójne, niezależnie od masy.

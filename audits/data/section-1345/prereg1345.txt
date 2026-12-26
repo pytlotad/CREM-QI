@@ -1,0 +1,35 @@
+PREREG 1345 2026-12-26 13:20:09 -- PRAWO OPOZNIENIA WYCHWYTU 0,95 -> 1 OD DLUGOSCI N SPOJNEGO POLA ORBITY J = 1 (local1325 BEZ ZMIAN, DUMPF / LOADF)
+Polecenie autora: "Zgodnie z rekomendacja" po 1344 (kandydat 1: prog pamieci -- przy jakiej dlugosci starego sladu wychwyt wraca), potem wybor
+w AskUserQuestion: "Prawo opoznienia (Recommended)".  Drzewo ac36bc9e.
+PRZEGLAD.  1344: start 0,95 w polu orbity J = 1 z ~7960 (H) / ~3980 (Ps) obiegow -- brak wychwytu w horyzoncie 3e5 (H) / 5e4 (Ps); nachylenie J
+  +0,0002 U0 (H), +0,0005 U0 (Ps).  Pusty start: t U0 = 0,05184 (H przy 1e-6, 1338), 0,05191 (Ps 4e-6, 1335).
+PRZEWIDYWANIE Z TEORII (map1345.py, przed preregiem, bez danych z biegow).  Ta sama mapa co 1344 (runmap skopiowane; nakladanie radialne pominiete;
+  pole poczatkowe = N spojnych obiegow J = 1 z faza wzgledna D0).  Mapa NIE daje progu: stary slad opoznia wychwyt prawie liniowo,
+  t U0 ~ 0,05 + 0,0109 N (N 1 - 80; rozrzut z D0 ok. +-15 %; H przy 2e-7 i 1e-6 oraz Ps przy 4e-6 jednakowo).  Mechanizm w mapie: S_{k+1} =
+  (S_k + w) exp(-2 pi i J); stary slad to skladowa S - S* o stalym module ~N w, S* ~ w / |1 - exp(-2 pi i J)| ~ 3 w (J = 0,95); sredni dryf ~ 1 / N.
+  Dla pelnego pola 1344 mapa daje t U0 ~ 87 (H) i ~43 (Ps) -- "blokada" 1344 bylaby bardzo dlugim opoznieniem, nie trwala blokada (do sprawdzenia
+  tylko tym audytem posrednio; sredni dryf mapy ~0,0006 U0 -- rzad nachylen 1344, porownanie po fakcie).
+  Tabela (out/map1345.txt, 32 fazy D0): t U0 min - max (srednia)  H 1e-6: N 5 0,0481 - 0,0984 (0,0743); N 10 0,0853 - 0,1505 (0,1202);
+  N 20 0,1898 - 0,2576 (0,2250).  Ps 4e-6: 0,0482 - 0,0984; 0,0854 - 0,1505; 0,1900 - 0,2577.  Nachylenie (t20 - t10) / 10: H 0,01032 - 0,01071,
+  Ps 0,01026 - 0,01072 (prawie niezalezne od D0); (t10 - t5) / 5: 0,0074 - 0,0104.
+BIEGI (runs/jobs1345.py, runs/all.sh; local1325 bez zmian, kompilacja do scratch s1345).  Ustawienia linii L95 z ../section-1335/runs/jobs1335.py;
+  wodor przy U0 1e-6 Ha (KAPPA = KAPR = -1e-06 jak G..._u10 1340 i 1338; skraca biegi 5 x; mapa i 1338: t U0 niezalezne od U0), Ps 4e-6.
+  A (12): N0 1,00, TEND = (N + 0,3) T1, T1 = 2 pi / mu (0,3 = opoznienie depozytu TAUF; ostatnie 0,3 obiegu odrzuca FIFO przy zrzucie), BOXF H 5 /
+  Ps 6, DUMPF; N = 5, 10, 20; kanaly H F = 0 (MS1 -1/2), H F = 1 (+1/2), o-Ps (+1/2, +1/2), p-Ps (+1/2, -1/2).
+  B (12): N0 0,95, LOADF z A tego samego kanalu i N, TEND = 1,5 x maksimum mapy (H 1,5e5 / 2,3e5 / 4e5; Ps 4e4 / 6e4 / 1e5).  xargs -P 3, nice 5,
+  ulimit -v 2500000, CPU poza tym wolne (4 rdzenie, obciazenie 0,4).
+REGULY (ana1345.py -> out/ana1345.txt; wychwyt = pierwsze |J - 1| < 0,005, J = J_tot + Lcm (dtheta - 2 pi) / 2 pi).
+  H1345a (bramka): kazdy bieg A konczy sie "# END" (bez STOP) i max |J - 1| <= 5e-3 we wszystkich cyklach poza pierwszym.
+  H1345m (GLOWNA 1): w kazdym z 12 biegow L wychwyt nastepuje i t U0 lezy w [0,95 min, 1,05 max] mapy dla tego N i gatunku.
+  H1345l (GLOWNA 2): w kazdym kanale t5 < t10 < t20 i (t20 - t10) / 10 w [0,85 min, 1,15 max] nachylenia mapy (H 0,00877 - 0,01232,
+  Ps 0,00872 - 0,01233).
+  Raporty (nie werdykt): t U0 / puste pole; D pierwszego cyklu (thps); (t10 - t5) / 5; (t20 - puste) / 20; H / Ps przy tym samym N.
+PRZEWIDYWANIA.  a TAK; m TAK; l TAK.
+UJAWNIENIE.  Znane: 1335 - 1344.  Przed preregiem: mapa (map1345.py; skan N 0 - 30 przy 8 fazach H 2e-7 / 1e-6, Ps 4e-6, horyzont 0,3; Ps N 20 - 80
+  horyzont 2,0; tabela 32 faz); proba dymna sciezki (o-Ps N 5: A 66,6 j.a. z DUMPF, L 200 j.a. z LOADF; sprawdzone tylko kod wyjscia, istnienie
+  zrzutu, liczba wierszy i linie DUMPF / LOADF -- fifo_dropped 1507 krokow = 0,3 obiegu; wartosci J nie ogladane, odrzucone); test ana1345.py na
+  plikach syntetycznych (rampy J; kod poprawny).
+DECYZJA (z gory).  m i l TAK -> pamiec pola w prototypie nie ma progu: kazdy spojny obieg starego sladu opoznia wychwyt o ~0,0105 / U0;
+  "blokada" 1344 to opoznienie ~87 / U0 (H) i ~43 / U0 (Ps) -- sprostowac opis 1344 (Model.md, README, Artykul, szkic 3.1: "opoznia", nie
+  "blokuje") i zapisac prawo liniowe.  l NIE przy m TAK -> czasy w oknie, prawo inne niz liniowe; raport.  m NIE -> mapa nie opisuje krotkiej
+  historii pola; opis 1344 bez zmian do czasu wyjasnienia.  a NIE -> wynik L bez interpretacji.  Kod bez zmian.

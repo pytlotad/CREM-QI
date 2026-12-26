@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Ta sama krzywa wciągania na orbitę w obu atomach (audyt 1339)
+
+Skoro czas wciągnięcia na orbitę wychodzi w wodorze i pozytonium taki sam, sprawdziliśmy, czy przebieg jest ten sam, czy tylko suma przypadkiem się zgadza. Z zapisanych już biegów policzyliśmy, jak szybko rośnie działanie J na kolejnych odcinkach drogi od 0,95 do 1, w przeliczeniu na siłę prowadzenia U₀. Wyszła jedna krzywa — ta sama dla wodoru i pozytonium, dla obu stanów spinowych i dla wszystkich sił, z dokładnością do 1 %. Tempo rośnie w miarę zbliżania się do orbity: od 0,77 do 0,99 w jednostkach U₀. Prosty wzór, który zgadywaliśmy (sinus odległości od orbity), się nie sprawdził. Wygląda na to, że tuż przy orbicie tempo dochodzi do największego możliwego przy tej sile, ale tego jeszcze nie sprawdziliśmy. Nie liczyliśmy nic nowego — to analiza wcześniejszych biegów.
+
 #### Jeden zegar wychwytu dla wodoru i pozytonium (audyt 1338)
 
 W poprzednim kroku zauważyliśmy, że wodór i pozytonium mają ten sam iloczyn czasu wciągnięcia na orbitę i siły prowadzenia U₀ — ale wodór mieliśmy policzony tylko przy jednej sile, więc mógł to być zbieg okoliczności. Policzyliśmy wodór przy sile 2,5 i 5 razy większej, w obu stanach spinowych. Czas skrócił się dokładnie 2,5 i 5 razy (do 0,01 %), a iloczyn wyszedł 0,0518 — o 0,1 % mniej niż w pozytonium. Ten sam „zegar” działa więc w obu atomach, choć różnią się masą prawie tysiąc razy. Położenia poziomów od U₀ nie zależą, ale czas dochodzenia do nich zależy tylko od U₀ — żeby podać prawdziwy czas, trzeba będzie U₀ wyznaczyć z czegoś innego.

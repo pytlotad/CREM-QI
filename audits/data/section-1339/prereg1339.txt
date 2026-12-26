@@ -19,3 +19,22 @@ PRZEWIDYWANIA.  s TAK (t U0 stale do 1e-4 w H i 2e-3 w Ps).  u slabo TAK (ta sam
 DECYZJA (z gory).  s i u TAK -> jedna krzywa r(J) dla H i Ps: stala 0,052 = calka 0,95 -> 0,995 z dJ / r(J); f TAK -> k z dopasowania,
   t U0 = I(0,95 -> 0,995) / k (sprawdzenie liczbowe w raporcie); f NIE -> ksztalt raport.  u NIE -> rozne krzywe o tej samej calce
   (zbieg; zdanie szkicu 3.1 z zastrzezeniem).  Kod bez zmian.
+
+UZUPELNIENIE 1 (2026-12-26 08:31:27)
+CZASY.  Prereg eb2278c1; odczyt 08:31.
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1339.txt).  12 biegow, J0 0,949998 (H) / 0,950011 - 0,950013 (Ps); w przedziale 0,955 - 0,995 zadnego cofniecia J.
+  r = (dJ/dt) / U0 w przedzialach J_mid 0,9575 ... 0,9925 (H F0, 2e-7): 0,7702 0,8282 0,8726 0,9078 0,9357 0,9581 0,9753 0,9882;
+  F1 = F0 do 1e-4; o-Ps (2e-6): 0,7712 0,8292 0,8716 0,9063 0,9371 0,9575 0,9763 0,9857; p-Ps jak o-Ps do 5e-4.
+  H1339s: max odchylenie po U0 H 0,0006 (F0, F1), Ps 0,0114 (o) / 0,0113 (p; najwiecej przy 8e-6 -- ok. 60 cykli na przedzial).
+  H1339u: max |r_H / r_Ps - 1| 0,0089 - 0,0092.
+  H1339f: k_bin rosnie od 2,92 do 21,8 (H i Ps tak samo) -- ksztalt sin 2 pi (1 - J) odrzucony.
+  Calka: U0 [t(0,995) - t(0,955)] = 0,0445 (H 2e-7: 222 580 x 2e-7), U0 t(0,955) = 0,0073 (r ok. 0,68 w 0,950 - 0,955); suma 0,0518.
+WERDYKTY.  H1339s (GLOWNA) TAK.  H1339u TAK.  H1339f NIE.  Przewidywania trafione (f przewidziane slabo NIE).
+PO FAKCIE (nie werdykt).  (a) r(J) rosnie monotonicznie ku 1 przy J -> 1 (0,9883 przy 0,9925): tempo dochodzenia zbliza sie do U0,
+  czyli do najwiekszego momentu sily potencjalu V = U0 cos(arg psi - phi) przy d(faza)/d(kat) = 1 -- interpretacja, nie sprawdzona.
+  Wtedy t U0 >= 0,045 (gdyby r = 1 w calym 0,95 - 0,995); nadwyzka do 0,0518 to wolniejszy poczatek.  (b) 1 - r ~ (1 - J)^2 w srodku
+  zakresu (ok. 120 - 127 x (1 - J)^2 dla J 0,9575 - 0,9775), odchylenie blizej 1 -- bez dopasowania wzoru.  (c) Szkic 3.1: zdanie
+  o wspolnej krzywej, wiersz tabeli 3.1 z 1339 (offline); kontrole doc1332 / doc1334 -- out/doc1332_po1339.txt, out/doc1334_po1339.txt.
+DECYZJA (wg preregu, galaz s, u TAK, f NIE).  Jedna krzywa r(J) dla H i Ps (F = 0, F = 1, o-Ps, p-Ps, wszystkie U0); stala 0,052 to jej
+  calka od 0,95 do 0,995; ksztalt nie jest sin 2 pi (1 - J) -- raport.  Kod bez zmian.

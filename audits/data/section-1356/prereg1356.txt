@@ -1,0 +1,34 @@
+PREREG 1356 2026-12-26 18:08:50 -- prawdziwe mionium mu+ mu- w torze 1116: wychwyt n = 1 i spojnosc pola chi (dwa rownorzedne spiny)
+
+CEL
+Kandydat 3 po 1355 ("Zrobmy 3"): wg reguly 1355 para z dwoma rownorzednymi spinami dostaje spin ciagly w psi (bez SPHI), a pole chi po
+wychwycie na kole n = 1 ma byc niespojne jak w Ps (krok Maslowa -pi na obieg bez kompensacji).  Do tego R wg skalowania 1353 rowny Ps.
+
+WIEDZA PRZED PREREGIEM (ujawnienie)
+- 1354 / 1355: chi spojne w wodorze i muonium z SPHI (cch 0,885-0,887), niespojne w Ps i muonium bez SPHI (cch 0,51-0,64, dpr -0,50).
+  R Ps przy U0 / mu = 8e-6: o-Ps 1,1189, p-Ps 1,1190 (1335 L95).
+- 1286: prognoza silnika dla mionium (anihilacja) -- nie dotyczy prototypu.
+- Test dymny (scratch s1356, ta sama linia co TM_o z TEND 0,5): bieg dziala, 8 cykli, STOP brak, J0 0,95001, J rosnie (0,95001 -> 0,95008
+  w 4 cyklach); kolumn cch / dpr nie czytalem.  Brak wyszukiwania w sieci.
+OCZEKIWANIE: T1 TAK, T2 TAK, T3 TAK.
+
+BIEGI (runs/jobs1356.py, runs/all.sh; xargs -P 2, nice 5, ulimit -v 2500000; CPU wolny)
+local1325 bez zmian; linie L95 Ps z ../section-1335/runs/jobs1335.py (SPHI 0, AEPSI 0, SOQ 1, SSD 1) z M1 = M2 = 206,768282702 (CODATA 2022
+m_mu / m_e), G1 = G2 = 2,00233184123; wejscia zalezne od skali przeskalowane z mu (Ps 0,5 -> 103,384141351): U0 / mu = 8e-6 jak Ps
+(KAPPA = KAPR = -8,270746e-4), GAM / mu jak Ps (7,818955e-7), RCUT 0,000483633 (0,05 x 0,5 / mu); BOXF 2 (domyslne BOX 4 wymagaloby siatki
+~2 GB; test STOP r > BOX - 1 wymaga BOX > 1); TEND 100 j.a. (t U0 ~ 0,052 -> t ~ 63).  Odstepstwo od PB jawne: krok calkowania H = 0,0025
+nieprzeskalowany (he = H min(1, r^1,5) daje ~ 25 000 krokow na obieg wobec ~ 5 000 w Ps); historia startowa pol LW co 0,01 j.a. (rzadsza od
+obiegu 0,052) -- wplyw tylko na opoznione pola w pierwszych ~1e-4 j.a.
+Kanaly: TM_o (MS1 +0,5, MS2 +0,5), TM_p (+0,5, -0,5).  Archiwum runs/runs1356.tar.xz, potem rm out/runs.
+
+DEFINICJE: jak 1355 (J, wychwyt |J - 1| < 0,005, R, srednie cch / dpr / nT z ostatnich 20 % cykli).
+
+REGULY (kazdy kanal osobno; STOP lub brak biegu -> NIEROZSTRZYGNIETA)
+T1 (GLOWNA): o i p: cch < 0,8 i dpr na obieg w [-0,55, -0,45] (chi niespojne jak w Ps).
+T2: o i p: wychwyt i |R - R_Ps| <= 0,002 (R_Ps: o 1,1189, p 1,1190).
+T3: o i p: |J0 - 0,95| <= 0,005 (start poprawny mimo rzadkiej historii LW).
+
+INTERPRETACJA: T1 TAK -> regula 1355 potwierdzona na trzeciej parze (spojnosc chi zalezy od liczby rownorzednych spinow, nie od masy: Ps 1 m_e,
+mionium 207 m_e).  T2 TAK -> skalowanie 1353 na parze 207 razy ciezszej.
+
+PLIKI: prereg1356.txt, PROVENANCE.txt, ana1356.py -> out/ana1356.txt, runs/jobs1356.py, runs/all.sh, out/runs1356.log.

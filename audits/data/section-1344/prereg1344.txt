@@ -29,3 +29,20 @@ UJAWNIENIE.  Znane: 1325 (LOADF dziala, blokada w polu 2P), 1335 - 1343.  Przed 
 DECYZJA (z gory).  b TAK -> w prototypie wychwyt zalezy od historii pola: spojny slad poziomu n = 1 blokuje wychwyt na ten poziom ze startu 0,95
   (szkic 3.1: zdanie o warunku pustego pola; czas 0,052 / U0 tylko dla pola pustego).  b NIE -> mapa (liniowa suma sladow) nie opisuje pola
   wczytanego; raport przebiegu.  a NIE -> wynik L bez interpretacji.  Kod bez zmian.
+UZUPELNIENIE 1 (2026-12-26 12:59:11)
+CZASY.  Biegi 11:10:59 - 12:58:54 (all.sh, 11 biegow, xargs -P 3; A 11:11 - 11:25, B 11:25 - 12:58); .err puste; analiza 12:59.
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1344.txt).  K1 TAK (1687 / 1687 wierszy t <= 2e4 identycznych z archiwum 1335 L95_Ps_o).
+  A (t 1e4 - 5e4): |<J> - 1| H F0 1.0e-8, H F1 9.0e-8, o-Ps 1.9e-5, p-Ps 3.0e-8; max |J - 1| 2.9e-7 / 3.9e-7 / 2.3e-5 / 8.0e-6; END bez STOP.
+  R (puste pole, BOXF 5): t U0 0.05183 (H F0) i 0.05183 (H F1) wobec 0,05183 z 1335.
+  L (start 0,95, pole z A): brak wychwytu we wszystkich 4 kanalach.  J min / max / koniec: H F0 0.94999 / 0.95001 / 0.95001 (t 3e5),
+  H F1 0.94999 / 0.95001 / 0.95001 (t 3e5), o-Ps 0.94990 / 0.95027 / 0.95004 (t 5e4), p-Ps 0.95002 / 0.95038 / 0.95011 (t 5e4).
+  Nachylenie J: +0.0002 U0 (H), +0.0005 U0 (Ps) wobec srednio 0,05 / 0,052 ~ 0,96 U0 przy wychwycie w pustym polu.
+  Raport L: srednie sin D +0.0001 / +0.0001 / -0.0002 / +0.0004; |sin D| 0.637 (wszystkie kanaly); zmiana znaku 0.100 / 0.100 / 0.100 / 0.099;
+  cps 0.996.  Mapa map1344.py (pelne pole): 0,9500 (H), 0,9498 - 0,9503 (Ps) -- zgodne.
+WERDYKTY.  K1 TAK; H1344a TAK; H1344r TAK; H1344b (GLOWNA) TAK.  Wszystkie zgodne z przewidywaniami.
+PO FAKCIE (nie werdykt).  |sin D| 0.637 = 2 / pi (0.6366): D obraca sie jednostajnie.  Zmiana znaku 0.100 na cykl = 2 x (1 - J) = 2 x 0,05:
+  faza zrodla z pola n = 1 przesuwa sie o 2 pi (1 - J) na obieg orbity J = 0,95, wiec sin D zmienia znak dwa razy na 20 obiegow i moment
+  sumuje sie do zera.  cps 0.996: pole przy czastce spojne (slad n = 1 dominuje nad wlasnymi sladami nowej orbity przez caly bieg).
+DECYZJA.  Zgodnie z DECYZJA z gory: w prototypie wychwyt zalezy od historii pola; spojny slad poziomu n = 1 blokuje wychwyt na ten poziom ze
+  startu 0,95 (H F0 / F1 do 3e5, Ps o / p do 5e4).  Szkic 3.1: czas 0,052 / U0 tylko dla pola pustego.  Kod bez zmian.

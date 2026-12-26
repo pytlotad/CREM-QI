@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Wychwyt zależy od tego, co już jest w polu (audyt 1344)
+
+Dotąd orbitę wciągaliśmy na poziom zawsze w pustym polu. Teraz sprawdziliśmy, co się dzieje, gdy w polu zostały już ślady orbity, która przez długi czas krążyła dokładnie na poziomie. Najpierw prowadziliśmy taką orbitę i zapisaliśmy pole, potem w tym polu wystartowaliśmy orbitę trochę poniżej poziomu, z tego samego miejsca, z którego w pustym polu zostaje wciągnięta w czasie 0,052/U₀. Prosty rachunek ze śladów przewidział, że teraz wciągnięcia nie będzie, i tak wyszło w wodorze (oba stany spinu) i w pozytonium (para i orto). Orbita stała w miejscu, choć czekaliśmy dłużej, niż trwa wciągnięcie w pustym polu: w wodorze o 16 %, w pozytonium prawie czterokrotnie. Powód: stare pole ma fazę, która przesuwa się względem nowej orbity o stałą wartość na każdy obieg, więc siła ciągnie raz w jedną, raz w drugą stronę i średnio się znosi. Czas wciągania na orbitę nie jest więc stałą modelu, tylko zależy od tego, co już jest w polu.
+
 #### Ostatnie ogniwo rachunku wychwytu (audyt 1343)
 
 W rachunku czasu wciągania na orbitę zostało jedno założenie wzięte z obserwacji: że tempo zmiany orbity równa się sile prowadzenia razy działanie J razy sinus opóźnienia fazy. Teraz to wyprowadziliśmy. Z samego zapisu siły w programie wynika, że jej moment to siła prowadzenia razy sinus opóźnienia razy to, jak szybko faza pola zmienia się wzdłuż orbity. A ta szybkość jest równa J, bo każdy ślad z poprzedniego obiegu niesie fazę rosnącą w tym samym tempie co sama cząstka. W zapisanych biegach to się zgadza do 0,26 % w wodorze i 0,41 % w pozytonium, a orbitę zmienia tylko ta jedna siła. Dzięki temu czas wciągania na orbitę wynika w całości z budowy pola, bez żadnej liczby wziętej z pomiaru w symulacji. Została mała, niewyjaśniona odchyłka, malejąca w miarę zbliżania się do orbity.

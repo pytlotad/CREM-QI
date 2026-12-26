@@ -1,0 +1,22 @@
+PREREG 1351 2026-12-26 16:29:13 -- DOLNA GRANICA CZASU WYCHWYTU U0 t >= |ln(J_cap / J0)| Z dJ/dt = U0 J sin D (OFFLINE, WSZYSTKIE ARCHIWA local1325)
+Polecenie autora: "Zbadajmy to dokladniej: wychwyt jednakowy ... tempo do U0 ... t U0 >= 0,045 w kazdym ukladzie"; po AskUserQuestion (kandydat w
+wiekszosci powtarza 1337 - 1343, 1345) wybor "Sprawdzic granice offline (Recommended)".  Drzewo 5d707573.
+WYPROWADZENIE (przed preregiem).  1343: dJ/dt = U0 J sin D (moment z postaci sily, gradient fazy g = J do 0,26 % H / 0,41 % Ps, g < J); |sin D| <= 1,
+  wiec |dJ/dt| <= U0 J i U0 (t_cap - t0) >= |ln(J_cap / J0)|.  Start 0,95, wychwyt przy J_cap = 0,995: granica ln(0,995 / 0,95) = 0,0463 (nie 0,045 = dJ
+  liniowo).  Granica zalezy tylko od J0 i J_cap -- nie od masy, W, kanalu spinowego ani historii pola (historia moze tylko wydluzyc).  Dotyczy postaci
+  P (V = U0 cos(arg psi - phi)) z g = J; "w kazdym ukladzie" znaczy tu: kazdy uklad dwoch cial w tej postaci prowadzenia (W = a0 / 2 mu nie wchodzi).
+DANE.  Wszystkie archiwa biegow local1325 ze startami poza poziomem: 1335 (G80 - G160, L95; H F = 0 / F = 1 przy 2e-7, o-Ps / p-Ps przy 4e-6),
+  1337 (Ps 2e-6, 8e-6), 1338 (H 5e-7, 1e-6), 1340 (G240 - G260 cztery kanaly, G140 - G160 H przy 1e-6), 1344 (L w polu J = 1, R_H puste pole),
+  1345 (L w polu N = 5 / 10 / 20), 1347 (G10 / G75: DX = W/10, W/7,5).  Pominiete: K_* (kopie kontrolne), B1_k8 / P1_k8 (local1215), A_* (start na poziomie).
+  Wychwyt = pierwszy cykl z |J - n| < 0,005, n = round(J na koncu biegu); J0, t0 z pierwszego wiersza.
+REGULY (ana1351.py -> out/ana1351.txt; kazdy kanal osobno).
+  H1351i (GLOWNA): w kazdym biegu z wychwytem R = U0 (t_cap - t0) / |ln(J_cap / J0)| >= 0,99.
+  H1351w: w kazdym biegu |dJ| / (U0 J dt) liczone w oknach 20 cykli (przed wychwytem) <= 1,02.
+  Raporty (nie werdykt): min R po kanalach; max na pojedynczy cykl; mapa 1342 dla startow 0,90 / 0,97 (t U0 0,114 / 0,029 wobec granic
+  ln(0,995 / 0,90) = 0,1003 i ln(0,995 / 0,97) = 0,0254).
+PRZEWIDYWANIA.  i TAK (np. L95: 0,0518 / 0,0463 = 1,12; R najmniejsze dla startow blisko poziomu, gdzie |sin D| -> 1).  w TAK (okna przed wychwytem
+  maja |sin D| < 1 i g < J); w biegach przy granicy basenow (G150, G250) tempo male.  Max na cykl moze przekraczac 1 przez szum odczytu J (raport).
+UJAWNIENIE.  Znane: 1335 - 1350 (czasy wychwytu L95, 1337, 1338, 1345 i krzywa r(J) 0,77 - 0,99 z 1339).  Przed preregiem ogladano tylko listy plikow
+  archiwow (nazwy).  Test ana1351.py na archiwum syntetycznym (tempo 0,9 i 1,05 U0 J; A i K pomijane; kod poprawny).
+DECYZJA (z gory).  i TAK -> granica U0 t >= |ln(J_cap / J0)| potwierdzona na wszystkich biegach; do szkicu 3.1 (PL i EN) zdanie o granicy (0,0463 dla 0,95 -> 0,995)
+  zamiast "t U0 >= 0,045".  i NIE -> wskazac biegi z R < 0,99 (g > J albo inny moment); raport.  Kod bez zmian.

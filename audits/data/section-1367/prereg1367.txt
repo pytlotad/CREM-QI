@@ -1,0 +1,12 @@
+PREREG 1367 2026-12-26 20:52:25 -- wniosek bez rachunku: w prototypie calkowitosc obrotu fazy pochodzi z warunku fazy D = 0, a zerowa praca sil
+niezachowawczych na obieg (Lopez, Valani 2025) jest spelniona tozsamosciowo.  Tylko dokumentacja; bez biegow, kod bez zmian.
+
+POLECENIE AUTORA: "Zrobmy 2" po 1366; po pytaniu (kontrola bylaby tozsamoscia) wybor "Zapisac wniosek bez rachunku".
+UZASADNIENIE (bez nowych liczb): (1) na kazdej orbicie okresowej suma prac sil niezachowawczych na obieg = 0, bo energia wraca do siebie -- dotyczy
+kazdego atraktora, nie wyroznia kwantowania; (2) w prototypie promieniowanie kompensowane osobno (SRET / SAVG), E = Bohr(J) (952), wiec praca prowadzenia
+Wg na obieg (kolumna Wg, local1365 linie 546, 603, 626) jest proporcjonalna do zmiany J na obieg, a Wg -> 0 to sam wychwyt dJ/dt = U0 J sin D -> 0 (1351);
+(3) 1103: sila prowadzenia jest otwarta (nie wiadomo, kto dostarcza moc zegara).  Wniosek: odniesienie do Lopeza i Valaniego to interpretacja, nie
+wyprowadzenie; calkowitosc wybiera faza.
+ZMIANY: zdanie 1366 w Artykul.md ("atraktor pamieci, na ktorym praca prowadzenia na obieg znika") doprecyzowane; wpis w Model.md (wiersz zasady I
+"cel blokady J"), README, log.
+REGULY: E1 (GLOWNA) doc1332, doc1334, doc1349, doc1350 TAK po edycji; E2: 0 nowych liczb w zmienionych zdaniach (przeglad reczny).

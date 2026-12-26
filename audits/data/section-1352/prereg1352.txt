@@ -1,0 +1,38 @@
+PREREG 1352 2026-12-26 16:40:19 -- zaleznosc czynnika wychwytu R = U0 (t_cap - t0) / ln(J_cap / J0) od startu J0 (tor 1116, local1325 bez zmian)
+
+CEL
+1351: w kazdym wychwycie R >= 1,1186, a w pustym polu R = 1,119-1,120 dla startow 0,90 (tylko Ps, G90 1335) i 0,95 (wszystkie kanaly, U0,
+siatki).  Pytanie uzytkownika (kandydat 1 po 1351): skad czynnik 1,12 -- czy R jest staly dla dowolnego startu i czy wynika z mapy 1342.
+
+WIEDZA PRZED PREREGIEM (ujawnienie)
+1. map1352.py (teoria, nie odniesienie; out/map1352.txt), policzone przed preregiem: w mapie 1342 (puste pole, runmap z 1345) R zalezy od startu
+   ksztaltem U: 1,21 (0,80), 1,166 (0,85), 1,141 (0,90), 1,130 (0,95, minimum), 1,137 (0,97), 1,149-1,151 (0,98), 1,16-1,18 (0,985); H = Ps.
+2. Dane 1351: R(0,90) = 1,1197 / 1,1196 (o-Ps / p-Ps) = R(0,95) 1,1189 / 1,1190 -- mapa przewiduje tu roznice +0,011, dane jej nie maja.
+   Mapa zawyza R o 0,9 % przy 0,95 i 1,9 % przy 0,90.  Wobec tego OCZEKUJE: H1352c TAK, H1352u NIE (R staly, ksztalt mapy nie przenosi sie).
+3. Test kodu ana1352.py na kopii archiwalnego biegu 1335 G90_Ps_p (nazwanej S95_Ps_o, wiec porownanie z mapa w tym tescie jest przy 0,95):
+   widzialem wydruk "tylko wydruk" -- tercje drogi ln J w archiwach: G90 Ps 1,275 / 1,074 / 1,010; L95 Ps 1,266-1,267 / 1,074-1,075 / 1,016;
+   L95 H u10 1,268 / 1,077 / 1,014; mapa 0,95: 1,291 / 1,084 / 1,016.  Nadmiar R - 1 siedzi glownie w pierwszej tercji (przejscie od pustego
+   pola).  Zadnych nowych biegow nie widzialem.  Brak wyszukiwania w sieci.
+
+BIEGI (runs/jobs1352.py, runs/all.sh)
+local1325 bez zmian (../section-1325/local1325.cpp), ustawienia = linie L95 z ../section-1335/runs/jobs1335.py; wodor przy U0 1e-6 Ha (KAPPA =
+KAPR = -1e-06, jak u10 1338/1340, 1345, 1347), Ps przy 4e-6.  Starty N0 = 0,85, 0,97, 0,98; kanaly H F=0 (MS1 -0,5 MS2 0,5), H F=1 (0,5 0,5),
+o-Ps (0,5 0,5), p-Ps (0,5 -0,5).  TEND = 1,5 x czas z mapy: H 280000 / 45000 / 30000, Ps 70000 / 11000 / 7000.  12 biegow, xargs -P 3,
+nice 5, ulimit -v 2500000, CPU poza tym wolny.  Archiwum runs/runs1352.tar.xz, potem rm out/runs.
+
+DEFINICJE
+J = J_tot + Lcm (dtheta - 2 pi) / (2 pi) per cykl; wychwyt = pierwszy cykl z |J - 1| < 0,005 (jak 1351); R = U0 (t_cap - t0) / ln(J_cap / J0).
+R95 (odniesienie w obrebie modelu, z 1351, ten sam U0): H F0 1,1196, H F1 1,1196, o-Ps 1,1189, p-Ps 1,1190.
+
+REGULY (kazdy kanal osobno; wymagany wychwyt we wszystkich 12 biegach, inaczej NIEROZSTRZYGNIETA)
+H1352c (GLOWNA, R staly): |R - R95| <= 0,005 przy 0,85, 0,97 i 0,98 w kazdym kanale.
+H1352u (ksztalt mapy): R(0,85) - R95 >= 0,0175 i R(0,98) - R95 >= 0,009 w kazdym kanale (polowa wzrostu w mapie: 0,035-0,036 i 0,018-0,021).
+Oba NIE = R zalezy od startu inaczej niz w mapie (opisane po fakcie).
+Tylko wydruk (bez werdyktu): R mapy i R/mapa - 1 dla kazdego biegu; R lokalne w tercjach drogi ln J (mapa, nowe biegi, archiwa).
+
+INTERPRETACJA
+H1352c TAK: R ~ 1,12 to stala toru 1116 niezalezna od startu, masy, spinu i U0; mapa 1342 oddaje mechanizm (nadmiar w pierwszej tercji),
+ale nie jej ksztalt -- wyprowadzenie 1,12 wymaga modelu przejscia od pustego pola lepszego niz mapa.  H1352u TAK: mapa wyjasnia R, a staly
+wynik 1351 byl przypadkiem dwoch startow.
+
+PLIKI: map1352.py, ana1352.py (python3 -B ana1352.py -> out/ana1352.txt), runs/jobs1352.py, runs/all.sh, PROVENANCE.txt.

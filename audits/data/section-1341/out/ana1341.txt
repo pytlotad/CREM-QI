@@ -1,0 +1,100 @@
+== L95 (wychwyt 0,95 -> 1): |sin D| w przedzialach J 0,955 - 0,995; cps; udzial momentu psi; tempo z momentow / U0
+  H_F0 U0 2e-07: |sin D| 0.8054 0.8612 0.9026 0.9340 0.9576 0.9754 0.9878 0.9957; cps min 0.9901; znak sin D +1; cos D srednio -0.0019
+    udzial psi w momencie (Nps / (Nps + Nch)): 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+    moment / (Tc U0): +0.7702 +0.8281 +0.8726 +0.9078 +0.9357 +0.9581 +0.9753 +0.9881
+    H1341n H_F0: TAK (|sin D| przy J 0,990 - 0,995 0.9957; prog 0,95)
+    H1341t H_F0: TAK (suma przejsc: a = 5.104, max |model - pomiar| 0.0194; prog 0,03); model 0.8248 0.8559 0.8861 0.9146 0.9405 0.9627 0.9805 0.9928
+  H_F1 U0 2e-07: |sin D| 0.8054 0.8612 0.9026 0.9340 0.9576 0.9754 0.9878 0.9957; cps min 0.9901; znak sin D +1; cos D srednio -0.0019
+    udzial psi w momencie (Nps / (Nps + Nch)): 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+    moment / (Tc U0): +0.7702 +0.8281 +0.8726 +0.9078 +0.9357 +0.9581 +0.9753 +0.9881
+    H1341n H_F1: TAK (|sin D| przy J 0,990 - 0,995 0.9957; prog 0,95)
+    H1341t H_F1: TAK (suma przejsc: a = 5.105, max |model - pomiar| 0.0194; prog 0,03); model 0.8247 0.8559 0.8861 0.9146 0.9405 0.9627 0.9805 0.9928
+  Ps_o U0 4e-06: |sin D| 0.8055 0.8627 0.9049 0.9376 0.9545 0.9770 0.9870 0.9873; cps min 0.9905; znak sin D +1; cos D srednio +0.9526
+    udzial psi w momencie (Nps / (Nps + Nch)): 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+    moment / (Tc U0): +0.7689 +0.8296 +0.8751 +0.9119 +0.9317 +0.9597 +0.9748 +0.9794
+    H1341n Ps_o: TAK (|sin D| przy J 0,990 - 0,995 0.9873; prog 0,95)
+    H1341t Ps_o: TAK (suma przejsc: a = 5.059, max |model - pomiar| 0.0216; prog 0,03); model 0.8271 0.8580 0.8878 0.9159 0.9414 0.9634 0.9808 0.9930
+  Ps_p U0 4e-06: |sin D| 0.8053 0.8627 0.9048 0.9378 0.9546 0.9770 0.9867 0.9882; cps min 0.9904; znak sin D +1; cos D srednio +0.9527
+    udzial psi w momencie (Nps / (Nps + Nch)): 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+    moment / (Tc U0): +0.7687 +0.8296 +0.8750 +0.9122 +0.9319 +0.9598 +0.9745 +0.9804
+    H1341n Ps_p: TAK (|sin D| przy J 0,990 - 0,995 0.9882; prog 0,95)
+    H1341t Ps_p: TAK (suma przejsc: a = 5.059, max |model - pomiar| 0.0219; prog 0,03); model 0.8271 0.8580 0.8878 0.9159 0.9414 0.9634 0.9808 0.9930
+  J_mid: 0.9575 0.9625 0.9675 0.9725 0.9775 0.9825 0.9875 0.9925
+== G (starty kolowe, cykle t >= 5e3): srednie sin D, |sin D|, cos D, cps min
+  G80_H_F0: J 0.8026; sin D +0.6044, |sin D| 0.6296, cos D -0.4719; cps min 0.2330; udzial psi +1.000
+  G80_H_F1: J 0.8026; sin D +0.6043, |sin D| 0.6296, cos D -0.4720; cps min 0.2341; udzial psi +1.000
+  G80_Ps_o: J 0.8638; sin D +0.8267, |sin D| 0.8267, cos D -0.3884; cps min 0.9074; udzial psi +1.000
+  G80_Ps_p: J 0.8638; sin D +0.8272, |sin D| 0.8272, cos D -0.3885; cps min 0.9118; udzial psi +1.000
+  G90_H_F0: J 0.9034; sin D +0.7028, |sin D| 0.7028, cos D -0.2219; cps min 0.8508; udzial psi +1.000
+  G90_H_F1: J 0.9034; sin D +0.7027, |sin D| 0.7027, cos D -0.2219; cps min 0.8508; udzial psi +1.000
+  G90_Ps_o: J 0.9725; sin D +0.5353, |sin D| 0.6024, cos D +0.3528; cps min 0.9861; udzial psi +1.000
+  G90_Ps_p: J 0.9725; sin D +0.5351, |sin D| 0.6029, cos D +0.3528; cps min 0.9858; udzial psi +1.046
+  G140_H_F0: J 1.3988; sin D -0.1975, |sin D| 0.6194, cos D -0.6496; cps min 0.8469; udzial psi +1.000
+  G140_H_F1: J 1.3988; sin D -0.1975, |sin D| 0.6196, cos D -0.6494; cps min 0.8464; udzial psi +1.000
+  G140_Ps_o: J 1.3599; sin D -0.3324, |sin D| 0.5571, cos D -0.7110; cps min 0.8781; udzial psi +1.000
+  G140_Ps_p: J 1.3600; sin D -0.3303, |sin D| 0.5557, cos D -0.7121; cps min 0.8771; udzial psi +1.000
+  G150_H_F0: J 1.5000; sin D +0.0008, |sin D| 0.4540, cos D -0.6843; cps min 0.2223; udzial psi +0.998
+  G150_H_F1: J 1.5000; sin D +0.0008, |sin D| 0.4600, cos D -0.6677; cps min 0.2734; udzial psi +1.000
+  G150_Ps_o: J 1.5000; sin D -0.0090, |sin D| 0.4887, cos D -0.6529; cps min 0.5707; udzial psi +1.001
+  G150_Ps_p: J 1.5000; sin D -0.0008, |sin D| 0.4813, cos D -0.6538; cps min 0.4922; udzial psi +0.949
+  G155_H_F0: J 1.5508; sin D +0.1072, |sin D| 0.6136, cos D -0.6760; cps min 0.8492; udzial psi +1.000
+  G155_H_F1: J 1.5508; sin D +0.1072, |sin D| 0.6136, cos D -0.6760; cps min 0.8483; udzial psi +1.000
+  G155_Ps_o: J 1.5742; sin D +0.1827, |sin D| 0.5300, cos D -0.7721; cps min 0.7874; udzial psi +1.000
+  G155_Ps_p: J 1.5743; sin D +0.1841, |sin D| 0.5281, cos D -0.7733; cps min 0.7886; udzial psi +1.000
+  G160_H_F0: J 1.6013; sin D +0.1914, |sin D| 0.6145, cos D -0.6581; cps min 0.8472; udzial psi +1.000
+  G160_H_F1: J 1.6013; sin D +0.1914, |sin D| 0.6146, cos D -0.6581; cps min 0.8470; udzial psi +1.000
+  G160_Ps_o: J 1.6500; sin D +0.3917, |sin D| 0.5327, cos D -0.7527; cps min 0.8271; udzial psi +1.003
+  G160_Ps_p: J 1.6500; sin D +0.3918, |sin D| 0.5324, cos D -0.7529; cps min 0.8255; udzial psi +1.003
+  G240_H_F0: J 2.3987; sin D -0.1501, |sin D| 0.6235, cos D -0.6456; cps min 0.8903; udzial psi +1.000
+  G240_H_F1: J 2.3987; sin D -0.1501, |sin D| 0.6235, cos D -0.6456; cps min 0.8912; udzial psi +1.000
+  G240_Ps_o: J 2.3132; sin D -0.5010, |sin D| 0.6064, cos D -0.7147; cps min 0.8214; udzial psi +1.001
+  G240_Ps_p: J 2.3133; sin D -0.5011, |sin D| 0.6034, cos D -0.7186; cps min 0.8201; udzial psi +1.000
+  G250_H_F0: J 2.5000; sin D +0.0050, |sin D| 0.4833, cos D -0.6083; cps min 0.1196; udzial psi +0.796
+  G250_H_F1: J 2.5000; sin D -0.0047, |sin D| 0.4813, cos D -0.6004; cps min 0.1710; udzial psi +1.152
+  G250_Ps_o: J 2.4998; sin D +0.0136, |sin D| 0.4853, cos D -0.7099; cps min 0.3801; udzial psi +0.930
+  G250_Ps_p: J 2.5002; sin D -0.0025, |sin D| 0.4600, cos D -0.7340; cps min 0.3364; udzial psi +1.046
+  G255_H_F0: J 2.5513; sin D +0.1072, |sin D| 0.6241, cos D -0.6561; cps min 0.8197; udzial psi +1.000
+  G255_H_F1: J 2.5513; sin D +0.1072, |sin D| 0.6241, cos D -0.6561; cps min 0.8200; udzial psi +1.000
+  G255_Ps_o: J 2.5934; sin D +0.2462, |sin D| 0.4813, cos D -0.8094; cps min 0.7271; udzial psi +0.997
+  G255_Ps_p: J 2.5933; sin D +0.2454, |sin D| 0.4812, cos D -0.8097; cps min 0.7258; udzial psi +0.996
+  G260_H_F0: J 2.6013; sin D +0.1457, |sin D| 0.6211, cos D -0.6516; cps min 0.8193; udzial psi +1.000
+  G260_H_F1: J 2.6013; sin D +0.1457, |sin D| 0.6211, cos D -0.6516; cps min 0.8194; udzial psi +1.000
+  G260_Ps_o: J 2.6993; sin D +0.5346, |sin D| 0.6217, cos D -0.7042; cps min 0.7912; udzial psi +1.001
+  G260_Ps_p: J 2.6993; sin D +0.5346, |sin D| 0.6217, cos D -0.7042; cps min 0.7911; udzial psi +1.000
+  G140_H_F0_u10: J 1.3924; sin D -0.2343, |sin D| 0.6087, cos D -0.6626; cps min 0.8675; udzial psi +1.000
+  G140_H_F1_u10: J 1.3924; sin D -0.2344, |sin D| 0.6087, cos D -0.6625; cps min 0.8674; udzial psi +1.000
+  G150_H_F0_u10: J 1.5000; sin D +0.0049, |sin D| 0.4799, cos D -0.6314; cps min 0.2710; udzial psi +0.999
+  G150_H_F1_u10: J 1.5000; sin D -0.0041, |sin D| 0.4792, cos D -0.6334; cps min 0.2434; udzial psi +1.002
+  G155_H_F0_u10: J 1.5549; sin D +0.1266, |sin D| 0.5957, cos D -0.7027; cps min 0.8052; udzial psi +1.000
+  G155_H_F1_u10: J 1.5549; sin D +0.1266, |sin D| 0.5957, cos D -0.7027; cps min 0.8057; udzial psi +1.000
+  G160_H_F0_u10: J 1.6088; sin D +0.2442, |sin D| 0.5906, cos D -0.6864; cps min 0.8355; udzial psi +1.000
+  G160_H_F1_u10: J 1.6088; sin D +0.2442, |sin D| 0.5906, cos D -0.6864; cps min 0.8355; udzial psi +1.000
+H1341c (jakosc fazy cyklu, cps >= 0,9): NIE
+H1341n (GLOWNA 1, |sin D| -> 1 przy poziomie): TAK
+  H1341b G150_H_F0: NIE (|sin D| 0.4540; prog 0,1)
+  H1341b G150_H_F1: NIE (|sin D| 0.4600; prog 0,1)
+  H1341b G150_Ps_o: NIE (|sin D| 0.4887; prog 0,1)
+  H1341b G150_Ps_p: NIE (|sin D| 0.4813; prog 0,1)
+  H1341b G250_H_F0: NIE (|sin D| 0.4833; prog 0,1)
+  H1341b G250_H_F1: NIE (|sin D| 0.4813; prog 0,1)
+  H1341b G250_Ps_o: NIE (|sin D| 0.4853; prog 0,1)
+  H1341b G250_Ps_p: NIE (|sin D| 0.4600; prog 0,1)
+  H1341b G150_H_F0_u10: NIE (|sin D| 0.4799; prog 0,1)
+  H1341b G150_H_F1_u10: NIE (|sin D| 0.4792; prog 0,1)
+H1341b (GLOWNA 2, sin D -> 0 na granicy J_b): NIE
+  H1341s H_F0: TAK (L95 / G140 +1.000 -0.197; G90 / G140 +0.703 -0.197; G140 / G160 -0.197 +0.191; G240 / G260 -0.150 +0.146; L95 / G90 (ta sama strona) +1.000 -0.703)
+  H1341s H_F1: TAK (L95 / G140 +1.000 -0.198; G90 / G140 +0.703 -0.198; G140 / G160 -0.198 +0.191; G240 / G260 -0.150 +0.146; L95 / G90 (ta sama strona) +1.000 -0.703)
+  H1341s Ps_o: TAK (L95 / G140 +1.000 -0.332; G90 / G140 +0.535 -0.332; G140 / G160 -0.332 +0.392; G240 / G260 -0.501 +0.535; L95 / G90 (ta sama strona) +1.000 -0.535)
+  H1341s Ps_p: TAK (L95 / G140 +1.000 -0.330; G90 / G140 +0.535 -0.330; G140 / G160 -0.330 +0.392; G240 / G260 -0.501 +0.535; L95 / G90 (ta sama strona) +1.000 -0.535)
+H1341s (znak sin D zmienia sie na poziomie i na granicy): TAK
+H1341t (ksztalt z sumy przejsc, przewidywanie niepewne): TAK
+== raport: L95 przy innych U0 (1337, 1338): |sin D| w przedzialach
+  Ps_o U0 2e-06: 0.8073 0.8620 0.9012 0.9330 0.9588 0.9749 0.9886 0.9931
+  Ps_o U0 8e-06: 0.8080 0.8747 0.9015 0.9246 0.9651 0.9736 0.9829 0.9806
+  Ps_p U0 2e-06: 0.8071 0.8622 0.9019 0.9323 0.9588 0.9752 0.9885 0.9929
+  Ps_p U0 8e-06: 0.8079 0.8745 0.9016 0.9245 0.9651 0.9735 0.9835 0.9792
+  H_F0 U0 5e-07: 0.8051 0.8613 0.9028 0.9336 0.9577 0.9755 0.9877 0.9958
+  H_F0 U0 1e-06: 0.8052 0.8617 0.9020 0.9342 0.9573 0.9756 0.9879 0.9960
+  H_F1 U0 5e-07: 0.8051 0.8613 0.9028 0.9336 0.9577 0.9755 0.9877 0.9958
+  H_F1 U0 1e-06: 0.8052 0.8617 0.9020 0.9342 0.9573 0.9756 0.9879 0.9960
+kanaly: wodor F = 0 (MS1 -1/2), F = 1 (+1/2); Ps o-Ps (+1/2, +1/2), p-Ps (+1/2, -1/2) -- kazdy osobno

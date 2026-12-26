@@ -128,6 +128,7 @@ $t=5\cdot10^3$ j.a.
 | 3.1 | baseny i wychwyt w torze 1116 (rys. 1b, 2b) | 1335 | `local1325.cpp` |
 | 3.1 | czas wychwytu $\propto1/U_0$; krzywa tempa | 1337, 1338; 1339 | `local1325.cpp`; offline |
 | 3.1 | granica $J_b=n+\tfrac12$ przy $n=2/3$ i innym $U_0$ | 1340 | `local1325.cpp` |
+| 3.1 | opóźnienie fazy $D$ przy poziomie i na granicy | 1341 | offline (kolumny PHD `local1325.cpp`) |
 | 3.1 | $E=$ Bohr($J$); stan ciemny | 954; 876, 877 | `local952.cpp`; `local876.cpp`, `local877.cpp` |
 | 3.1 | $L$ i $J_r$ jako atraktory | 1017; 953; 1018 | `local1017.cpp`; `local952.cpp`; `lock744.cpp` |
 | 3.2 | Sommerfeld, precesja apsyd | 906–945 | `local904.cpp`, `local923.cpp` |
@@ -162,11 +163,16 @@ $4\cdot10^{-6}$ i $8\cdot10^{-6}$ Ha iloczyn $t\,U_0$ wynosi 0,05183, 0,05191 i 
 to ok. $0{,}052/U_0$ j.a. przy innej masie zredukowanej i szerokości śladu. $U_0$ nie wpływa na poziomy, ale ustala skalę czasu
 dochodzenia do nich. Tempo $(dJ/dt)/U_0$ jako funkcja $J$ jest jedną krzywą dla wodoru i Ps, obu kanałów spinowych i
 wszystkich $U_0$ (do 1 %): rośnie od 0,77 przy $J=0{,}9575$ do 0,99 przy $J=0{,}9925$ i nie ma postaci
-$\sin2\pi(1-J)$ [1339]. Stała 0,052 jest całką tej krzywej od 0,95 do 0,995. Że tempo dąży do $U_0$, czyli do
-największego momentu siły potencjału $V=U_0\cos(\arg\psi-\varphi)$, to nasza interpretacja, nie sprawdzona osobno. Granica w połowie nie zależy od $n$ ani od $U_0$:
+$\sin2\pi(1-J)$ [1339]. Stała 0,052 jest całką tej krzywej od 0,95 do 0,995. Tempo dąży do $U_0$, bo opóźnienie fazy pola
+$D=\arg\psi-\varphi$ dąży do $\pm\pi/2$, czyli do największego momentu siły potencjału $V=U_0\cos D$: średnie $|\sin D|$ w cyklu rośnie
+od 0,805 przy $J=0{,}9575$ do 0,996 (wodór, $F=0$ i $F=1$), 0,987 (o-Ps) i 0,988 (p-Ps) przy $J=0{,}9925$, a cały moment pochodzi z pola $\psi$ [1341].
+Kształt $|\sin D|(J)$ opisuje do 0,022 suma wkładów z poprzednich obiegów z jednym parametrem ($a\approx5{,}1$); moment na cykl
+równa się $U_0|\sin D|\,J$ do 0,15 % (obserwacja po fakcie) [1341]. Granica w połowie nie zależy od $n$ ani od $U_0$:
 między $n=2$ i $n=3$ zero tempa wypada przy $J_b=2{,}4999$ i $2{,}5009$ (wodór $F=0$, $F=1$) oraz $2{,}5006$ (o-Ps) i $2{,}4992$ (p-Ps), a w wodorze
-przy $U_0=10^{-6}$ Ha granica $n=1/2$ leży przy 1,4998 ($F=0$) i 1,5001 ($F=1$) [1340]. Wyjaśniamy to fazą: prowadzenie postaci P zależy tylko od fazy,
-a przy $J=n+\tfrac12$ różnica faz na obieg wynosi $\pi$ wobec obu sąsiednich poziomów — to interpretacja; sprawdzony jest jej skutek $J_b=n+\tfrac12$.
+przy $U_0=10^{-6}$ Ha granica $n=1/2$ leży przy 1,4998 ($F=0$) i 1,5001 ($F=1$) [1340]. Moment nie znika tam w każdym cyklu: na granicy średnie $|\sin D|$ wynosi 0,45–0,49
+(przewidywaliśmy $\le0{,}1$), a średnie $\sin D$ jest bliskie zera ($|\cdot|\le0{,}014$), bo cykle mają na przemian $\sin D\approx0$ i $\sin D\approx\pm1$
+(obserwacja po fakcie) [1341]. Że ten wzór powtarzający się co dwa obiegi wynika z różnicy faz $\pi$ na obieg wobec obu sąsiednich poziomów, to
+nasza interpretacja; sprawdzony jest jej skutek $J_b=n+\tfrac12$ [1340].
 W prostszej linii A (program local878, MODE 0, siła zależna od amplitudy pola, $C=137$) granica leży przy
 $J_b\approx1{,}542$, dla wodoru i Ps jednakowo [1273, 1274]. Od dołu poziom $n=1$
 przyciąga od ~0,38 w górę, a wychwyt $0{,}95\to1$ trwa $3{,}84\cdot10^5$ j.a. w wodorze i $1{,}93\cdot10^5$ j.a. w Ps,

@@ -27,3 +27,35 @@ UJAWNIENIE.  Wartosci thps / cps / Nps / Nch z archiwow nieznane przed preregiem
 DECYZJA (z gory).  n i b TAK -> szkic 3.1: obie interpretacje dostaja sprawdzony mechanizm (przy poziomie D -> +-pi/2, najwiekszy moment;
   na granicy D -> 0 lub pi); t TAK dodatkowo: ksztalt krzywej tempa z sumy przejsc (a do podania).  n NIE -> I1 odrzucona lub moment z innego
   zrodla (udzial chi z raportu); b NIE -> granica w polowie z innej przyczyny niz zerowy moment psi.  Kod bez zmian.
+
+UZUPELNIENIE 1 (2026-12-26 10:08:33)
+CZASY.  Prereg 792688e3 (10:07); analiza 10:08 (offline, pliki z archiwow w scratch u1341).  Bez biegow.
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1341.txt).
+  L95 przy U0 bazowym, |sin D| w przedzialach J 0,9575 ... 0,9925:
+    H F0 i F1 (2e-7): 0,8054 0,8612 0,9026 0,9340 0,9576 0,9754 0,9878 0,9957; cps min 0,990; cos D srednio -0,002.
+    o-Ps (4e-6): 0,8055 0,8627 0,9049 0,9376 0,9545 0,9770 0,9870 0,9873; p-Ps 0,8053 ... 0,9882; cps min 0,990; cos D +0,953.
+    Moment / (Tc U0) (H): 0,7702 0,8281 0,8726 0,9078 0,9357 0,9581 0,9753 0,9881 (= r(J) z 1339); Ps 0,769 ... 0,979 / 0,980.
+    Udzial psi w momencie 1,000 we wszystkich przedzialach i kanalach.
+    Suma przejsc: a = 5,104 / 5,105 (H F0 / F1), 5,059 (o-Ps, p-Ps); max |model - pomiar| 0,019 / 0,019 / 0,022 / 0,022.
+  Granica (G150, G250, G150_u10; t >= 5e3): |sin D| 0,454 / 0,460 (H 1/2), 0,489 / 0,481 (Ps 1/2), 0,483 / 0,481 (H 2/3), 0,485 / 0,460
+    (Ps 2/3), 0,480 / 0,479 (H 1/2 przy 1e-6); srednie sin D -0,009 ... +0,014; cps min 0,12 - 0,57.
+  cps < 0,9 takze w G80 wodoru (0,23), G90 wodoru (0,85) i wiekszosci startow 1,40 - 2,60 (0,73 - 0,89); L95 >= 0,990.
+  Znaki sredniego sin D: L95 +, G90 +, G140 -, G160 +, G240 -, G260 + we wszystkich 4 kanalach.
+  L95 przy innych U0 (raport): wodor 5e-7 / 1e-6 jak przy 2e-7 do 1e-3; Ps 2e-6 do 6e-3, 8e-6 do 0,013 (0,9806 / 0,9792 w ostatnim przedziale).
+WERDYKTY.  H1341c NIE (cps < 0,9 w biegach G; w L95 spelnione).  H1341n (GLOWNA 1) TAK (0,9957 / 0,9957 / 0,9873 / 0,9882).
+  H1341b (GLOWNA 2) NIE (|sin D| 0,45 - 0,49 przy progu 0,1, 10 / 10).  H1341s TAK.  H1341t TAK (przewidywanie bylo niepewne).
+  Przewidywania: n, s trafione, t trafione; c i b chybione.
+PO FAKCIE (nie werdykt).  (a) Moment / (Tc U0) = |sin D| x J do 0,15 % w kazdym przedziale L95 (np. H 0,8054 x 0,9575 = 0,7712 wobec
+  0,7702; 0,9957 x 0,9925 = 0,9882 wobec 0,9881) -- gradient fazy pola wzdluz orbity ~ J.  (b) Na granicy znak sin D zmienia sie miedzy
+  kolejnymi cyklami w 94 - 98 % cykli (G150 H F0, G150 o-Ps, G250 H F1, G250 p-Ps): cykle na przemian sin D ~ 0 i sin D ~ +-1 (Ps 2/3: +-0,7),
+  srednia iloczynu sasiednich sin -0,001 ... -0,057; wzor powtarza sie co dwa obiegi, jak przy przyroscie fazy pi na obieg.  Zerowy dryf
+  na granicy jest srednia po cyklach, nie zerowym momentem w cyklu -- dlatego b NIE i c NIE (cps sredniej cyklu male).  W G140 wodoru
+  zmiana znaku w 79 % cykli, w G160 Ps w 44 %; w L95 0 %.  (c) cos D w L95: wodor ~ 0, Ps ~ +0,95 przy tym samym |sin D| -- znak D rozny
+  (|D| ~ pi/2 w obu); przyczyna niesprawdzona.  (d) Model sumy przejsc z a ~ 5 opisuje L95, ale nie byl sprawdzany z dala od poziomu (G maja
+  cps < 0,9 i naprzemienne D -- srednia z cyklu nie jest tam jedna faza).  (e) Szkic 3.1: zdanie o tempie -> sprawdzony mechanizm (n TAK);
+  zdanie o granicy -> mechanizm nie jest zerowym momentem w cyklu (b NIE), naprzemiennosc jako obserwacja; wiersz tabeli 3.1 z 1341;
+  kontrole doc1332 / doc1334 -- out/doc1332_po1341.txt, out/doc1334_po1341.txt.
+DECYZJA (wg preregu, galaz n TAK, b NIE).  I1 sprawdzona: przy poziomie D -> +-pi/2, moment psi najwiekszy, caly moment z psi; ksztalt
+  |sin D|(J) z sumy przejsc (a ~ 5,1).  I2 w postaci "sin D -> 0 na granicy" odrzucona: granica w polowie z innej przyczyny niz zerowy moment
+  psi w cyklu -- po fakcie: znoszenie momentu miedzy kolejnymi cyklami.  Kod bez zmian.

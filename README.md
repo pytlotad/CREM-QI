@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy wciąganie na orbitę odróżnia wodór od pozytonium? (audyt 1353)
+
+Zapytaliśmy, czy czas wciągania na orbitę może pokazać, że stan podstawowy wodoru jest trwały, a pozytonium się rozpada. Przeczytaliśmy w tym celu cały kod prototypu, bez nowych symulacji. Okazało się, że bez poprawek relatywistycznych równania prototypu zależą od mas cząstek tylko przez masę zredukowaną, a zmiana skali długości i czasu usuwa ją całkowicie. Dlatego czas wciągania liczony w jednostkach siły prowadzenia musi wyjść taki sam dla każdej pary cząstek. Masy osobno i spin wchodzą tylko poprawkami rzędu jednej dwudziestotysięcznej, a spin działa przez fazy pola, nie przez siły. Wciąganie jest więc wspólnym mechanizmem, który ustawia orbitę na poziomie, ale nie mówi nic o tym, jak długo stan przetrwa. Pozytonium rozpada się przez anihilację, a tej w prototypie nie ma: opisuje ją osobna reguła silnika, oparta na zapożyczeniu z teorii kwantowej. Symulacje dla innych par (antywodór, muonium, mionium) nie są potrzebne, bo dałyby ten sam wynik.
+
 #### Najkrótszy możliwy czas wciągania na orbitę (audyt 1351)
 
 Ze wzoru na tempo zmiany orbity, wyprowadzonego wcześniej, wynika prosta granica: orbita nie może zbliżać się do poziomu szybciej, niż pozwala największa siła prowadzenia. Dla startu z 0,95 daje to najkrótszy czas 0,0463/U₀. Ta granica nie zależy od masy, szerokości śladu ani spinu. Sprawdziliśmy ją na wszystkich 82 zapisanych symulacjach prototypu, bez nowych biegów. Każde z 34 wciągnięć w wodorze (oba stany spinu) i pozytonium (para i orto) trwało dłużej niż ta granica. Gdy pole na starcie jest puste, czas zawsze wychodzi o 12 % dłuższy od granicy, niezależnie od siły prowadzenia, rodzaju atomu, stanu spinu, gęstości siatki i miejsca startu. Gdy w polu został ślad poprzedniej orbity, wciąganie trwa od dwóch do pięciu i pół raza dłużej niż granica.

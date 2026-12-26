@@ -1,0 +1,42 @@
+AUDYT 1353 -- odczyt ../section-1325/local1325.cpp (677 linii) w ustawieniach HB (wodor) i PB (Ps) z ../section-1335/runs/jobs1335.py.
+Klasy: D = rownania ruchu czastek lub zrodla pola (faza phi, phr), S = start, P = tylko wydruk.  "rzad" = oszacowanie wzgledem wyrazu
+wiodacego na orbicie n = 1 (v / c = 1 / (n C), C = 137); tylko wydruk.
+
+Przelaczniki aktywne w obu: MODE 1, CLOCK 3, CANON 1, EFIX 1, XRET 1, LL 1, SRET 1, SAVG 1, RCLK 1, MAS 1, CHIP 1, CHIR 1, PCOR 1, XROT 2,
+FORM 1, WAUTO 1, PSTART 1, RCOR 0, OMEGA 0, RR 0, GBAL 0, D3 0, SOF 0, DARW 0, HFC 0, ANN 0, DIRK 0, BETA 0.
+HB: M1 1836,15267343 (domyslne), M2 1, G1 5,5856946893, G2 2,00231930436, SPHI 1, AEPSI 2, SOQ 0, SSD 0.
+PB: M1 1, M2 1, G1 = G2 2,00231930436, SPHI 0, AEPSI 0, SOQ 1, SSD 1.
+
+A. MASY POZA MU
+linia | wyrazenie | HB | PB | klasa | rzad
+182   | W = 0,5 (M1 + M2) / (M1 M2) = 1 / (2 MU), DX = W / 5          | tak | tak | D (jadro, siatka) | przez MU
+192   | A0 = N0^2 / MU, T0, TAUEX = 0,3 T0, BOX                         | tak | tak | D/S | przez MU
+241-245 | start: r_p, v_p z MU; x1 = -M2/MT r0, x2 = M1/MT r0; p_i = m_i v_i | tak | tak | S | podzial na srodek masy; w granicy nierel. tylko MU
+389-394 | historia przed t = 0 (orbita Keplera, podzial M1/MT, M2/MT)     | tak | tak | S (dla pol LW) | 1/C (opoznienie)
+247   | vel(p, m): u = p / (gamma m) (MODE 1)                           | tak | tak | D | (v/c)^2 = 5,3e-5 (n 1)
+260-269, 313-315 | pola Lienarda-Wiecherta partnera w czasie opoznionym, sila Lorentza | tak | tak | D | 1/C^2 (Darwin, opoznienie)
+336-338 | XRET: 2 / (3 M2 c^3), 2 / (3 M1 c^3)                          | tak | tak | D | 1/C^3 ~ 4e-7
+344-346 | LL: tau_i = 2 / (3 M_i c^3)                                   | tak | tak | D | 1/C^3 ~ 4e-7 (w H prawie tylko elektron, w Ps obie czastki)
+349-353 | SAVG: zwrot mocy i momentu LL usredniony po cyklu              | tak | tak | D | jak LL (netto zero w cyklu)
+357-358 | zegar psi: sum p_i . u_i - (u1.u2 + ...)/(C^2 r) (CANON)       | tak | tak | D (faza zrodla) | sum p.u = MU v^2 w granicy nierel.; reszta 1/C^2
+329-330, 361 | p_rel = (M1 p2 - M2 p1)/MT (zegar chi, PCOR, XROT 2)      | tak | tak | D (fazy) | w granicy nierel. tylko MU
+317-318, 354-356, 463-503, 494-499 | FEM, energia, DIAG/EAVG/CMD/EEV         | tak | tak | P | --
+200, 207, 218, 224 | DJA962, DJ955, KS1/KS2, KAPE (ANN, HFC, D3, DIRK)   | nie | nie | wylaczone | --
+
+B. SPIN (MS1, MS2, G1, G2)
+linia | wyrazenie | HB | PB | klasa | rzad
+377   | Omega_i Thomasa-BMT: -(q/(m_i C)) [(g/2 - 1 + 1/gamma) B - (g/2 - gamma/(gamma+1)) beta x E] | tak | tak | D przez fazy | 1/C^2 (proton x m_e/m_p)
+377   | AEPSI 2: phi -= MS2 Omega_a L/(L - MS2) (anomalia elektronu)  | tak (MS2 = +0,5 w F0 i F1) | nie | D (faza psi) | a_e / C^2 ~ 6e-8
+378   | SPHI 1: phi -= MS1 Omega_1 (proton); phr += MS2 (theta_dot - Omega_2) | tak | nie | D (fazy psi i chi) | proton: 1/C^2 x m_e/m_p; MS2 theta_dot: RZAD 1 w zegarze chi (MS2 = +0,5 w F0 i F1)
+380   | phi -= (MS1 Omega_1 + MS2 Omega_2) (SPHI 0, SPS 0; SOQ tylko poza S) | nie | tak | D (faza psi) | 1/C^2; o-Ps (+,+) suma, p-Ps (+,-) roznica Omega_1 - Omega_2 (~0 z symetrii pary)
+381-382 | SSD: pole dipola partnera w Thomasie-BMT, tylko gdy !inS (|Lc| >= LTH = 1) | nie | tak, tylko przy |Lc| >= 1 | D (faza psi) | 1/C^2 x 1/C^2
+-     | sila spin-orbita / spin-spin w rownaniach ruchu (SOF, D3)      | nie | nie | wylaczone | --
+Spin nie wchodzi do sil bezposrednio.  Wchodzi do faz zrodla phi (psi) i phr (chi), a fazy -- do sily prowadzenia F = U0 grad cos(arg psi - phi).
+
+C. SKALOWANIE (granica nierelatywistyczna, C -> nieskonczonosc)
+r = r'/MU, t = t'/MU: Coulomb MU r'' = -r/r^3 daje r''' = -r'/r'^3; sila prowadzenia U0 grad -> (U0/MU) grad'; zegar psi d phi/dt' = v'^2;
+jadro W = 1/(2 MU) -> W' = 1/2, DX' = 1/10; TAUEX = 0,3 T0 -> 0,3 T0'; tlumienie GAM t = (GAM/MU) t'.  Amplituda depozytu nie wchodzi przy FORM 1.
+Zostaja: U0/MU (H 1e-6, Ps 8e-6; R od U0 nie zalezy w granicach 5e-4, 1337/1338), GAM/MU (H 7,559e-9, Ps 7,563e-9 -- dobrane rowne) i krok
+calkowania H = 0,0025 a.u. (nieprzeskalowany: numeryka).  R = U0 t = (U0/MU)(MU t) jest niezmiennikiem tego skalowania.
+Zegar chi wodoru ma czlon rzedu 1 (MS2 theta_dot, SPHI), ktorego Ps nie ma; sila chi jest przy CHIP prostopadla do v_rel, wiec na orbicie
+kolowej (v prostopadle do r) jest radialna i nie daje momentu -- na J kolowej orbity nie dziala (z konstrukcji, nie z pomiaru).

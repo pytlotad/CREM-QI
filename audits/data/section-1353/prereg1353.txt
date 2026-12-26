@@ -25,3 +25,31 @@ Wnioski (bez werdyktu): H1353m TAK i H1353s NIE = rownosc R wszystkich par i kan
 inaczej rownosc jest wynikiem, a jej skala (rzad czlonow poza MU wobec roznic R z 1351) do opisania.
 
 PLIKI: prereg1353.txt, PROVENANCE.txt, out/kod1353.txt (tabela odczytu).  Kod bez zmian.
+
+UZUPELNIENIE 1 (2026-12-26 16:47:29)
+CZASY: prereg 16:45:37 (commit 318fe1f4); odczyt kodu 16:45-16:47; tabela out/kod1353.txt.
+ODSTEPSTWA: brak.  Biegi 1352 trwaly w tle; ich wynikow nie czytalem.
+WYNIKI (out/kod1353.txt):
+- Masy poza MU wchodza do rownan ruchu: pedy relatywistyczne u = p / (gamma m_i) (l. 247), pola Lienarda-Wiecherta w czasie opoznionym
+  z polozen x1 = -M2/MT r, x2 = M1/MT r (l. 260-269, 313-315), XRET i LL z 1 / (M_i c^3) (l. 336-346), czlon CANON zegara psi (l. 358).
+  Wszystkie sa rzedu 1/C^2 = 5,3e-5 (LL, XRET 1/C^3) wzgledem wyrazow wiodacych na n = 1.
+- Spin wchodzi do faz zrodla, nie do sil: wodor -- phi -= MS1 Omega_1 (proton, 1/C^2 x m_e/m_p), AEPSI 2 (anomalia elektronu, MS2 = +0,5
+  w F = 0 i F = 1), phr += MS2 (theta_dot - Omega_2) (zegar chi, czlon rzedu 1, jednakowy w F = 0 i F = 1); Ps -- phi -= MS1 Omega_1 + MS2 Omega_2
+  (o-Ps suma, p-Ps roznica), SSD tylko przy |Lc| >= 1.  Sila prowadzenia F = U0 grad cos(arg psi - phi) czyta te fazy.
+- Granica nierelatywistyczna: skalowanie r = r'/MU, t = t'/MU usuwa MU z rownan; zostaja U0/MU, GAM/MU (H i Ps dobrane rowne) i krok calkowania;
+  R = U0 t jest niezmiennikiem.
+WERDYKTY:
+H1353m: NIE -- masy wchodza osobno, ale tylko czlonami relatywistycznymi rzedu 1/C^2 (5e-5) i 1/C^3.
+H1353s: TAK w HB (wodor F = 0 / F = 1) i TAK w PB (o-Ps / p-Ps) -- przez fazy zrodla psi (i chi w wodorze), nie przez sily.
+  Kanaly roznia sie: wodor F = 0 / F = 1 tylko znakiem czlonu protonu (1/C^2 x m_e/m_p ~ 3e-8); o-Ps / p-Ps czlonem MS1 Omega_1 (1/C^2).
+PO FAKCIE (nie werdykt):
+- Rownosc R dla wodoru i Ps (1335-1351) wynika ze skalowania w granicy nierelatywistycznej -- jest z konstrukcji z dokladnoscia do 1/C^2.
+  Rozrzut R miedzy gatunkami (do 7e-4: H 1,1196, Ps 1,1189-1,1190) jest wiekszy od 5e-5, wiec pochodzi z czesci nieprzeskalowanych
+  (U0/MU: H 1e-6, Ps 8e-6; krok calkowania), nie z fizyki par.
+- Kazda para czastek (antywodor, muonium, prawdziwe mionium, pary z taonem) da w torze 1116 to samo R ~ 1,12 z dokladnoscia do 1/C^2;
+  biegi nie sa potrzebne.  Wychwyt nie odroznia par ani stanu stabilnego od anihilujacego: anihilacji w prototypie nie ma (ANN 0;
+  w local1215 ANN to przesuniecie fazy w kontakcie, nie zanik).
+- Czlon rzedu 1 w zegarze chi wodoru (MS2 theta_dot), ktorego Ps nie ma, nie zmienia J orbity kolowej, bo sila chi jest przy CHIP
+  prostopadla do v_rel, a wiec radialna na kole -- rownosc R mimo tej roznicy tez jest z konstrukcji.
+DECYZJA: wychwyt w torze 1116 jest wspolnym mechanizmem kwantowania dla wszystkich par; trwalosc stanu (anihilacja Ps, rozpady slabe)
+lezy poza prototypem, w regule anihilacji silnika (import).  Szkic 3.1 PL / EN: zdanie o skalowaniu.  Kod bez zmian.

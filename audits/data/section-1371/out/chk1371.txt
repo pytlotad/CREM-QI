@@ -1,0 +1,9 @@
+Z1 dane: pola struct ContactAnnihilationPhotons: ['count', 'direction', 'fraction', 'normalSpinCosine', 'orderedSpinCorrelation']; dlugosc drawContactAnnihilationPhotons 58 linii
+  galaz 2 gamma (fragment): twoPhoton=w/(w+(1.0-w)*eps); if(drawUniformUnit(stream)<twoPhoton) { const Vec3 axis=contactIsotropicDirection(stream); out.count=2; out.direction[0]=axis; out.direction[1]=-axis; out.fraction[0]=out.fraction[1]=1.0; return out; } out.count=3; d
+  uwaga: w funkcji jedyna "polarization" to tryplet 3 gamma (588), wykluczona z testu Z1
+Z2 dane: theta 82 st.: R_QM 2.835309; R_Furry 1.629035822; R_sep (granica) 1.629035822; roznica 6.66e-16
+Z3 dane: max R_sep 1.62912 przy theta 81.5 / 81.5 st.; max R_QM 2.83565 przy 81.5 st.; pomiar 2,04(8): odstep od max R_sep 5.14 sigma
+Z1 (GLOWNA): TAK (stan koncowy 2 gamma bez polaryzacji)
+Z2 (kontrola): TAK (R_QM(82) w [2,80; 2,90]; Furry = granica do 1e-9)
+Z3: TAK (max R_sep < 1,72)
+kanaly: p-Ps (2 gamma); o-Ps (3 gamma) poza zakresem tego audytu -- plaszczyzna 3 gamma ma polaryzacje spinow (588), nie fotonow

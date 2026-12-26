@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czego model nie może powiedzieć o fotonach z anihilacji (audyt 1371)
+
+Dwa fotony z rozpadu pozytonium mają polaryzacje ustawione do siebie prostopadle i powiązane ze sobą tak, jak przewiduje mechanika kwantowa. Zmierzyli to Wu i Shaknov w 1950 roku: rozpraszali oba fotony i liczyli, jak często oba rozpraszają się w płaszczyznach prostopadłych, a jak często w równoległych. Sprawdziliśmy, co na to nasz model. Okazało się, że nic: fotony z anihilacji mają w nim tylko kierunek i energię, bez polaryzacji. Policzyliśmy też, co by było, gdyby dodać polaryzację w duchu modelu, czyli dać każdemu fotonowi własną, określoną polaryzację. Taki opis daje co najwyżej połowę zmierzonego efektu: stosunek najwyżej 1,63, a pomiar dał 2,04 ± 0,08. Ta droga jest więc wykluczona. Korelację fotonów anihilacyjnych model może przyjąć tylko z mechaniki kwantowej, jako import, i zapisaliśmy to wprost w artykule.
+
 #### Co naprawdę wybiera liczbę całkowitą (audyt 1367)
 
 Jedna z prac znalezionych w poprzednim kroku tłumaczy kwantowanie orbit tym, że na stabilnej orbicie siły tarcia i napędu bilansują się w każdym obiegu. Zauważyliśmy, że w naszym prototypie taki bilans zachodzi zawsze, gdy orbita się powtarza, więc sam niczego nie wybiera. Liczbę całkowitą wybiera zgodność fazy orbity z jej śladem w polu. Zapisaliśmy to jako wniosek, bez nowych obliczeń.

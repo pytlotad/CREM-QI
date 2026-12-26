@@ -35,3 +35,24 @@ WNIOSEK DO ZAPISU (niezaleznie od Z): (a) model milczy o polaryzacji fotonow ani
   naruszaja nierownosci Bella (twierdzenie Bella) -- dla fotonow anihilacji naruszenie wymaga zalozen pomocniczych (Kasday 1975), wiec granica
   z (b) jest ostrzejsza i nie zalezy od testu Bella; (d) jedyna droga zgodna z pomiarem: stan polaryzacji pary jako import (czesc #11, QED),
   jak wybor singlet / tryplet (zasada III).  Zapis: Artykul 5.2 (po tabeli anihilacji, 1364), Model.md, README, log.
+
+UZUPELNIENIE 1 (2026-12-26 22:09:50)
+CZASY: prereg 22:08:41 (commit 3c8d1ef7); chk1371.py 22:09:34 (out/chk1371.txt).
+ODSTEPSTWA: brak.  Przed commitem tylko sprawdzenie skladni skryptu (ast.parse), bez uruchomienia.
+WYNIKI:
+  Z1: pola ContactAnnihilationPhotons: count, direction, fraction, normalSpinCosine, orderedSpinCorrelation; galaz 2 gamma: os izotropowa,
+      direction[1] = -direction[0], fraction 1 / 1, return -- bez polaryzacji.
+  Z2: theta 82 st.: R_QM 2,835309 (literatura 2,85); R_Furry 1,629035822 = granica R_sep (roznica 6,7e-16).
+  Z3: max R_sep po siatce 30-150 st. = 1,62912 przy 81,5 / 81,5 st. (max R_QM 2,83565 przy 81,5 st.); pomiar 2,04(8) wyzej o 5,14 sigma.
+WERDYKTY: Z1 (GLOWNA) TAK; Z2 TAK; Z3 TAK.
+PO FAKCIE (nie werdykt):
+  - Granica R_sep zaklada, ze kazdy foton z osobna rozprasza sie wg Kleina-Nishiny dla wlasnego stanu polaryzacji (wzor jednego fotonu, nie pary)
+    i ze zrodlo jest symetryczne wzgledem obrotu (J = 0).  Lokalny model, ktory zmienia rozpraszanie Comptona pojedynczego fotonu (ukryte zmienne
+    w polarymetrze), nie jest tym wykluczony -- tak jak test Bella z fotonami anihilacji wymaga zalozen pomocniczych (Kasday 1975).
+  - Literaturowe 2,85 to wartosc zaokraglona / z innej konwencji; rachunek daje 2,8357 w maksimum przy 81,5 st.
+  - Modulacja stanu rozdzielnego jest dokladnie polowa modulacji stanu p-Ps przy kazdym theta (|<Q1Q2 + U1U2>| <= 1 wobec 2).
+  - Kanal o-Ps (3 gamma): poza zakresem; plaszczyzna 3 gamma idzie za polaryzacja spinow (588), polaryzacji fotonow tez brak.
+  - Linia 511 keV: 1,2356e14 MHz, 2,4263 pm, 511 keV (= mc^2; poza kanalem linii widmowych, podana dla kompletnosci).
+DECYZJA: Granica zapisana w Artykule 5.2 (wiersz tabeli i akapit): model milczy o polaryzacji fotonow anihilacji; rozszerzenie z klasycznym
+  fotonem o wlasnej polaryzacji jest wykluczone przez Wu-Shaknova (5,1 sigma); stan polaryzacji pary moze wejsc tylko jako import (czesc #11),
+  jak singlet / tryplet (zasada III).  Kod bez zmian.

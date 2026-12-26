@@ -23,3 +23,29 @@ HIPOTEZY.
   H1335k: F = 1 rowne F = 0 i p-Ps rowne o-Ps w v do 1 % (w linii A do 4 cyfr) -- raport, nie przewiduje (tor 1116 ma spin w zegarze: SPHI 1 H).
 POPRAWKA SZKICU (po wynikach, w tym audycie): punkt 3.1, rys. 1 - 2 i tabela metod -- wyniki toru 1116 obok (albo zamiast) linii A,
   z oboma kolumnami; rysunki z fig1335.py (ta sama klasa SVG co fig1333).
+
+UZUPELNIENIE 1 (2026-12-26 02:35:59)
+CZASY.  Budowa 23:18:26, ALLDONE 02:32:44 (28 / 28 done, 0 FAIL, wszystkie "# END"; pliki .err puste).  Rownolegle szla regresja 1330 (silnik).
+ODSTEPSTWA.  (a) Rysunek 1b: punkt Ps 0,95 pominiety -- wychwyt o-Ps / p-Ps przy t ok. 1,3e4 lezy wewnatrz okna dopasowania 5e3 - 5e4, tempo
+  zanizone (4,35e-7 wobec 2,14e-6 przy 0,90); w ana1335 zostaje.  (b) Rysunki z fig1335.py (helpery SVG z fig1333.py przez exec czesci przed
+  pierwszym rysunkiem); dwie poprawki ukladu (etykiety J_b / linii A, etykieta wodoru na rys. 2b).  (c) Wyniki 1332 / 1334 po zmianie szkicu
+  zapisane w out/doc1332_po1335.txt, out/doc1334_po1335.txt (pliki out 1332 / 1334 przywrocone z gita).  (d) Archiwa runs/runs1335_H.tar.xz
+  (38 MB), runs/runs1335_Ps.tar.xz (16 MB); out/runs nie commitowane (jak 1273).
+WYNIKI (out/ana1335.txt), v [1/j.a.], start: 0,80 / 0,90 / 0,95 (okno 5e3-5e4) / 1,40 / 1,50 / 1,55 / 1,60.
+  H F0  +9,7127e-08 / +1,2617e-07 / +1,4208e-07 / -5,7927e-08 / -7,6042e-11 / +3,3002e-08 / +6,5733e-08
+  H F1  +9,7166e-08 / +1,2616e-07 / +1,4208e-07 / -5,7926e-08 / -6,5469e-11 / +3,3004e-08 / +6,5731e-08
+  o-Ps  +2,8828e-06 / +2,1391e-06 / +4,3500e-07 / -1,7648e-06 / -1,1384e-09 / +1,1141e-06 / +2,5115e-06
+  p-Ps  +2,8844e-06 / +2,1381e-06 / +4,3466e-07 / -1,7566e-06 / -4,3016e-09 / +1,1188e-06 / +2,5115e-06
+  J_b: H F0 1,5001, H F1 1,5001, o-Ps 1,5001, p-Ps 1,5002 (linia A 1,5422 / 1,5425; roznica -0,042).
+  Wychwyt L95: H F0 259 161, H F1 259 161, o-Ps 12 977, p-Ps 12 965 j.a.
+WERDYKTY.
+  H1335s (GLOWNA) TAK: we wszystkich 4 kanalach v > 0 dla 0,80 / 0,90 / 0,95, v < 0 dla 1,40, v > 0 dla 1,60.
+  H1335b TAK (J_b w (1,40; 1,60); |J_b - 1,542| = 0,042 < 0,05 -- tuz przy progu).
+  H1335c NIE (przewidywanie bledne): wodor wychwycony przy 259 161 < 3e5 -- tempo rosnie w trakcie (v calosc 1,79e-7 > 1,42e-7 na poczatku).
+  H1335k (raport): F1 / F0 i p / o w v do 0,5 % poza startem 1,50 (tempo ~1e-10 / 1e-9, stosunek 0,86 / 3,78 = szum przy zerze).
+PO FAKCIE (nie werdykt).  J_b toru 1116 = 1,500 do 2e-4 -- polowa miedzy poziomami; w linii A 1,542.  Interpretacja (nie sprawdzona osobno):
+  prowadzenie postaci P zalezy tylko od fazy, a przy J = n + 1/2 roznica faz na obieg wynosi pi wobec obu sasiednich poziomow; linia A ma
+  sile zalezna od amplitudy pola (asymetria).  Tempo Ps / H ok. 20 - 30 = rzad U0 (4e-6 / 2e-7 = 20).  Wodor przy 0,80 robi 38,7 mln krokow
+  (podkroki przy malej orbicie), przy J >= 1,40 20 mln.
+DECYZJA.  Szkic: punkt 3.1 prowadzi teraz wynikami toru 1116 (J_b 1,500, wychwyt 259 161 / 12 977 / 12 965 j.a.; rys. 1b, 2b), linia A
+  jako porownanie (rys. 1, 2); w metodach linia B obejmuje baseny, w tabeli wiersz 1335.  Kod bez zmian.

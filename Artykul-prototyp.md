@@ -1,6 +1,6 @@
 # Kwantowanie przez atraktory samozapisanego pola w atomie Coulomba dwóch ciał ze spinem
 
-*Szkic (audyt 1332; rysunki audyt 1333, `figures/prototyp/`; metody audyt 1334, punkt 2.1). Wszystkie liczby pochodzą z audytów projektu CREM-QI; numery w nawiasach [NNN] odsyłają do
+*Szkic (audyt 1332; rysunki audyty 1333 i 1335, `figures/prototyp/`; metody audyt 1334, punkt 2.1). Wszystkie liczby pochodzą z audytów projektu CREM-QI; numery w nawiasach [NNN] odsyłają do
 `audits/2026-09-10-para-ortho-after-dipole-fix.txt` i `audits/data/section-NNN/`. Program prototypu jest offline
 (`audits/data/section-878/local878.cpp` dla basenów i wychwytu oraz `audits/data/section-NNN/local9xx.cpp`–`local13xx.cpp`); silnik modelu (`Model.md`, `Artykul.md`) nie jest tu używany.*
 
@@ -80,7 +80,8 @@ poprzednikiem (sprawdzane przed każdym biegiem).
   pól i faz); odgałęzienie `local1244.cpp` (`RCAN`, kanoniczny pęd Darwina w zegarze $\chi$). Program bazowy `MODE 1`:
   pola Liénarda–Wiecherta partnera w chwili opóźnionej (`XRET 1`), reakcja Landaua–Lifszyca (`LL 1`) i jej jawny zwrot
   uśredniony po orbicie (`SRET 1`, `SAVG 1`); zegar $\chi$ to działanie radialne (`RCLK 1`) ze skokiem $-\pi/2$ w każdym
-  punkcie zwrotnym (`MAS 1`).
+  punkcie zwrotnym (`MAS 1`). Z tej linii są też baseny i wychwyt toru 1116 (rys. 1b, 2b): ustawienia biegów 1325,
+  orbity kołowe, `TEND=50000` (starty 0,80–1,60) i `TEND=300000` (start 0,95).
 
 Parametry biegów postaci P w audycie 1325: wodór `GAM=7.559e-9` ($=1/(2\tau_{2p})$), `KAPPA=-2e-07` ($U_0=2\cdot10^{-7}$ Ha);
 Ps `GAM=3.781558e-09`, `KAPPA=-4e-06` ($U_0=4\cdot10^{-6}$ Ha, poza oknem niezależności od $U_0$ sprawdzonym dla wodoru);
@@ -100,6 +101,7 @@ $t=5\cdot10^3$ j.a.
 |---|---|---|---|
 | 3.1 | blokada $J=n$ we wszystkich kanałach | 949; 1055; 1056 | `local947.cpp`; offline (archiwa 871–891); `local878.cpp` |
 | 3.1 | baseny, $J_b$, wychwyt (rys. 1, 2) | 1273, 1275; 1274 | `local878.cpp`; offline (model pierścienia) |
+| 3.1 | baseny i wychwyt w torze 1116 (rys. 1b, 2b) | 1335 | `local1325.cpp` |
 | 3.1 | $E=$ Bohr($J$); stan ciemny | 954; 876, 877 | `local952.cpp`; `local876.cpp`, `local877.cpp` |
 | 3.1 | $L$ i $J_r$ jako atraktory | 1017; 953; 1018 | `local1017.cpp`; `local952.cpp`; `lock744.cpp` |
 | 3.2 | Sommerfeld, precesja apsyd | 906–945 | `local904.cpp`, `local923.cpp` |
@@ -123,11 +125,16 @@ Każdy bieg ma prerejestrację zapisaną w repozytorium przed uruchomieniem (`pr
 ### 3.1. Poziomy jako atraktory
 
 Blokada $J=n$ trzyma się z dokładnością $J-n\le2{,}4\cdot10^{-5}$ we wszystkich kanałach — wodór $F=0$ i $F=1$,
-pozytonium p-Ps i o-Ps [949, 1055, 1056]. Start z $J$ między poziomami dryfuje ku najbliższemu; granica basenów
-między $n=1$ i $n=2$ leży przy $J_b\approx1{,}542$, dla wodoru i Ps jednakowo [1273, 1274]. Od dołu poziom $n=1$
+pozytonium p-Ps i o-Ps [949, 1055, 1056]. Start z $J$ między poziomami dryfuje ku najbliższemu. W torze 1116
+(local1325, postać P) granica basenów między $n=1$ i $n=2$ leży w połowie, przy $J_b=1{,}500$: zero tempa dryfu
+między startami 1,50 i 1,55 wypada przy 1,5001 dla wodoru $F=0$ i $F=1$ oraz o-Ps i przy 1,5002 dla p-Ps. Wychwyt
+$0{,}95\to1$ trwa tam 259 161 j.a. w wodorze ($F=0$ i $F=1$) oraz 12 977 j.a. (o-Ps) i 12 965 j.a. (p-Ps) przy $U_0$
+20 razy większym [1335; rys. 1b, 2b]. Prowadzenie postaci P zależy tylko od fazy, a przy $J=n+\tfrac12$ różnica faz
+na obieg wynosi $\pi$ wobec obu sąsiednich poziomów — to nasza interpretacja położenia granicy, nie sprawdzona osobno.
+W prostszej linii A (program local878, MODE 0, siła zależna od amplitudy pola, $C=137$) granica leży przy
+$J_b\approx1{,}542$, dla wodoru i Ps jednakowo [1273, 1274]. Od dołu poziom $n=1$
 przyciąga od ~0,38 w górę, a wychwyt $0{,}95\to1$ trwa $3{,}84\cdot10^5$ j.a. w wodorze i $1{,}93\cdot10^5$ j.a. w Ps,
-zgodnie z prostym modelem pierścienia [1275]. Baseny i wychwyt mierzono programem local878 (MODE 0, linia
-blokady Bohra, $C=137$), nie torem 1116; tempo dryfu w funkcji startu pokazuje rys. 1, a przebieg wychwytu rys. 2
+zgodnie z prostym modelem pierścienia [1275]; tempo dryfu linii A pokazuje rys. 1, a przebieg wychwytu rys. 2
 [1333]. Energia równa się energii Bohra przy danym $J$ do $4{,}6\cdot10^{-6}$,
 niezależnie od $L$ [954]. Stan zablokowany jest ciemny, z czynnikiem $R=(\Gamma T/\pi)^2$ [876, 877].
 
@@ -141,6 +148,18 @@ niezależnie od $L$ [954]. Stan zablokowany jest ciemny, z czynnikiem $R=(\Gamma
 
 *Rys. 2.* Wychwyt $0{,}95\to1$ [1275]: pierwsza chwila $|J-1|<0{,}005$ przy 384 367 j.a. (wodór $F=0$; $F=1$
 384 374) i 193 325 j.a. (o-Ps; p-Ps 193 175).
+
+![Rys. 1b. Tempo dryfu dJ/dt w torze 1116, wodór F = 0 i o-Ps, granica basenów przy 1,500](figures/prototyp/fig1b_dryf_tor1116.svg)
+
+*Rys. 1b.* Tempo dryfu w torze 1116 (local1325, postać P, MODE 1; orbity kołowe; dopasowanie od $t=5\cdot10^3$ j.a.,
+biegi do $5\cdot10^4$ j.a., start 0,95 na oknie $5\cdot10^3$–$5\cdot10^4$) [1335]. Wodór przy $U_0=2\cdot10^{-7}$ Ha, Ps przy
+$4\cdot10^{-6}$ Ha; osobne skale. Linia kropkowana: $J_b$ linii A. $F=1$ jak $F=0$ i p-Ps jak o-Ps do 0,5 % (poza
+startem 1,50, gdzie tempo jest bliskie zera).
+
+![Rys. 2b. J(t) w wychwycie ze startu 0,95 w torze 1116, wodór F = 0 i o-Ps](figures/prototyp/fig2b_wychwyt_tor1116.svg)
+
+*Rys. 2b.* Wychwyt $0{,}95\to1$ w torze 1116 [1335]: pierwsza chwila $|J-1|<0{,}005$ przy 259 161 j.a. (wodór, $F=0$
+i $F=1$) i 12 977 j.a. (o-Ps; p-Ps 12 965).
 
 Moment pędu $L=l+\tfrac12$ i działanie radialne $J_r=n_r+\tfrac12$ też są atraktorami, jeśli zegar $\chi$ dostaje
 poślizg fazy $\pi$ na okres radialny: z poślizgiem ciągłym 15 / 15 startów trafia w stan [1017], ze skokiem

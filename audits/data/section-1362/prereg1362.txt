@@ -20,3 +20,15 @@ G1 (GLOWNA): Z4 = 0 pozycji zmienia status -> przeniesienie do silnika zostaje z
 G2: Z1 i Z2 rozstrzygniete z numerami linii kodu (kazda odpowiedz ze zrodlem).
 DECYZJA po raporcie: jesli D3 1 daje pole wspolbiezne zgodne z SPHI / CHIP (Z1, Z2 bez blokady) -> kandydat: test spojnosci chi przy precesji
 plaszczyzny (biegi po 1361); jesli blokada -> kandydat: projekt sladow 3D albo wspolbieznych; jesli Z3 > 4 GB -> pelna siatka 3D odpada.
+
+UZUPELNIENIE 1 (2026-12-26 20:16:30)
+CZASY: prereg 20:14:39 (commit 274674b8); czytanie kodu i review1324 20:15-20:16; z3_1362.py 20:16.
+ODSTEPSTWA: dopisany skrypt z3_1362.py (rachunek Z3; w preregu "z kodu i rachunku").
+WYNIKI (out/review1362.txt, out/z3_1362.txt): Z1 -- siatka 2D w ukladzie plaszczyzny, slady obracaja sie z plaszczyzna (pole wspolbiezne);
+Z2 -- D3 1 pomija bez ostrzezenia SPHI, AEPSI, SOQ, DIRK, SPS (linie 363-381); SSD zablokowane (linia 217); Z3 -- 3D wodor 33 MB, Ps 17 MB,
+jadro x 21,4; precesja wodoru 8,9 rad w biegu, 3,0 rad w wychwycie; Ps 1,8 / 0,38 rad; Z4 -- 0 / 24.
+WERDYKTY: G1 (GLOWNA) TAK; G2 TAK.
+PO FAKCIE (nie werdykt): cicha niezgodnosc D3 1 z SPHI to blad konstrukcji przelacznika, ktory nie byl uzyty w torze 1116 -- nie zmienia
+zadnego wyniku 1116-1361 (wszystkie biegi D3 0).
+DECYZJA: przeniesienie do silnika zostaje zamkniete (987, 1324); pola 3D -- krok prototypu: projekt sladow (laboratoryjnych albo
+wspolbieznych) ze zgodnoscia SPHI / SSD, do decyzji autora.  Kod bez zmian.

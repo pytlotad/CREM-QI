@@ -1,0 +1,35 @@
+AUDYT 1362 -- PRZEGLAD ZAKRESU: POLA PSI I CHI W 3D W PROTOTYPIE local1325 (offline, bez biegow, kod bez zmian).
+Zrodla: section-1325/local1325.cpp (numery linii nizej), section-1324/out/review1324.txt, Model.md (904), z3_1362.py -> out/z3_1362.txt.
+
+Z1 -- CO ROBI D3 1 Z POLAMI.
+  Polozenia czastek sa wektorami 2D (V) we wspolrzednych plaszczyzny orbity; 3D powstaje tylko w galezi BMT przez m3(a) = a.x e1 + a.y e2
+  (linia 364).  Siatka pol jest 2D: F i FR maja NG x NG komorek (linie 231-233), zapis sladu bierze it->r.x, it->r.y (linie 420-430).
+  Pole psi i chi jest wiec przyczepione do ukladu plaszczyzny: gdy plaszczyzna obraca sie (de/dt = omega_perp x e, linia 371, tylko przy SOF 1,
+  bo bez SOF omega_perp = 0, linia 365), cala historia sladow obraca sie razem z nia.  To pole "wspolbiezne" z konstrukcji: spojnosc chi
+  przy precesji jest w D3 1 zapewniona z gory, nie sprawdzana.  Pole w ukladzie laboratoryjnym (stare slady w starych plaszczyznach)
+  w kodzie nie istnieje.
+Z2 -- ZGODNOSC D3 1 Z PRZELACZNIKAMI TORU WYCHWYTU.
+  Galaz "if (D3 && spin)" (linie 363-373) zastepuje galaz "else if (spin)" (linie 374-381).  W tej drugiej sa: SPHI (faza spinora w chi, dsph,
+  linia 378), AEPSI (linia 377), DIRK, SPS i SOQ (linie 379-381).  Przy D3 1 wszystkie sa pomijane BEZ OSTRZEZENIA: zegar dostaje pelne
+  S . Omega obu spinow (linia 369), dsph = 0, wiec chi traci faze spinora wodoru (SPHI 1 przechodzi kontrole linii 227, ktora nie sprawdza D3).
+  SSD jest zablokowane jawnie (linia 217: "SSD needs SPHI 0, DIRK 0, D3 0").  Wydruk spin-orbity FEM pominiety (linia 355).
+  CHIP, PHD, CMD, RCLK, MAS: niezalezne od D3 (dzialaja w plaszczyznie).  Wniosek: dzisiejsze ustawienia toru 1116 (wodor SPHI 1 AEPSI 2,
+  Ps SOQ 1 SSD 1) nie daja sie uruchomic z D3 1 bez zmiany ich znaczenia -- Ps wprost blad (SSD), wodor cicho inna fizyka (bez SPHI).
+Z3 -- KOSZT SIATKI 3D (out/z3_1362.txt).
+  Wodor n = 1: NG 101, komorek 2D 10 201 / 3D 1 030 301, dwa pola 0,33 MB / 33 MB.  Ps n = 1 (start Langera): NG 81, 0,21 MB / 17 MB.
+  Pamiec nie jest ograniczeniem (<< 2,5 GB).  Jadro zapisu sladu: 797 komorek 2D / 17 077 3D (x 21,4) -- przy zapisie dominujacym czas
+  biegu 14-40 min (1357) urosnie do rzedu 5-14 h na bieg (szacunek, nie pomiar).
+  Precesja plaszczyzny (904, spin pod 60 stopniami): wodor 5,926e-5 rad / j.a. -- 8,9 rad w biegu 1,5e5 j.a., 3,0 rad w czasie wychwytu;
+  Ps (o-Ps) 3,056e-5 -- 1,8 rad w biegu, 0,38 rad w czasie wychwytu; pamiec pola 1/GAM 1,3e8 / 2,6e8 j.a. >> bieg, czyli pole trzyma cala
+  historie biegu.  Pole laboratoryjne przy nachylonym spinie rozmyloby slady po stozku -- pole wspolbiezne i laboratoryjne roznia sie
+  wiec istotnie.  Przy spinie wzdluz L (stany 1S, tor wychwytu) precesji nie ma i oba pola sa tym samym polem plaskim.
+Z4 -- 24 POZYCJE 1324 PRZY POLACH 3D.
+  Kazda pozycja odpada na (a) tozsamosc / brak importu albo na (d) brak pola lokalnego w silniku (decyzja 328); wymiar pol nie dotyka zadnego
+  z tych powodow.  Jedyna pozycja, ktorej tresc zalezy od precesji, to 11 (Ps n = 2, regula Q: katy modelu wektorowego); tam (a) NIE zostaje,
+  bo cel reguly Q to dlugosci QM (tozsamosc 1222 / 1238), a klasyczny uklad 2P Ps jest chaotyczny (602).  Pozycje 5 (BMT -- juz 3D w silniku),
+  7, 14, 18 -- bez zmiany.  Zmienia status: 0 / 24.
+
+WERDYKTY: G1 (GLOWNA) TAK (0 / 24); G2 TAK (Z1, Z2 z numerami linii).
+DECYZJA wg preregu: D3 1 daje pole wspolbiezne, ale z blokada (SSD) i cichym konfliktem (SPHI, AEPSI, SOQ) -> kandydat: projekt sladow
+  3D albo wspolbieznych ze zgodnoscia SPHI / SSD; Z3 < 4 GB -> pelna siatka 3D nie odpada na pamieci, tylko na czasie (x 21).
+KANALY: wodor F = 0 / F = 1 jednakowo (SPHI pomijane w obu); Ps o / p jednakowo (SSD blokuje oba).

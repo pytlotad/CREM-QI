@@ -314,7 +314,7 @@ Skala kwantowania jest wpisana, tak jak w kroplach długość fali Faradaya wyzn
 
 Reguła Borna (zasada III) także nie wynika z pola: w prototypie dwuwymiarowym zwycięzca wśród modów startu odpowiada
 Bornowi w 4 na 24 próbach [1054]. Czas życia $2p$ jest warunkowy (konstrukcja kopii), a postać prowadzenia P wybrał
-autor [1116].
+autor [1116]. Prototyp jest płaski: pola $\psi$ i $\chi$ leżą na siatce w płaszczyźnie orbity, a tryb quasi-3D obraca je razem z płaszczyzną (pole współbieżne) i pomija przy tym fazę spinora wodoru bez ostrzeżenia. Przy spinie nachylonym o 60° płaszczyzna wodoru obraca się w czasie biegu o 8,9 rad (Ps o 1,8 rad), więc pole w układzie laboratoryjnym różniłoby się od współbieżnego; siatka 3D zajmuje 33 MB, ale zapis śladu kosztuje 21,4 raza więcej. Wymiar pól nie zmienia oceny przeniesienia do silnika [904, 1324, 1362].
 
 ---
 

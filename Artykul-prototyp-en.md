@@ -314,7 +314,7 @@ The quantization scale is put in by hand, just as in droplets the Faraday wavele
 
 The Born rule (principle III) does not follow from the field either: in the two-dimensional prototype the winner among the start modes matches
 Born in 4 of 24 trials [1054]. The $2p$ lifetime is conditional (construction of the copy), and the guidance form P was chosen by the
-author [1116].
+author [1116]. The prototype is planar: the fields $\psi$ and $\chi$ lie on a grid in the orbital plane, and the quasi-3D mode rotates them together with the plane (a co-moving field) while silently dropping the spinor phase of hydrogen. With the spin tilted by 60° the hydrogen plane turns by 8.9 rad during a run (Ps by 1.8 rad), so a field in the laboratory frame would differ from the co-moving one; a 3D grid takes 33 MB, but depositing a trace costs 21.4 times more. The dimension of the fields does not change the assessment of the transfer to the engine [904, 1324, 1362].
 
 ---
 

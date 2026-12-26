@@ -1,0 +1,27 @@
+PREREG 1353 2026-12-26 16:45:37 -- jak masy i spin wchodza do rownan ruchu local1325 w ustawieniach toru 1116 (analiza kodu, bez biegow)
+
+CEL
+Pytanie uzytkownika (po 1352): czy wychwyt w torze 1116 moze odroznic pary czastek (wodor stabilny, Ps anihiluje) i czy rownosc R dla
+wodoru, Ps i kanalow spinowych (1335-1351) jest wynikiem, czy wynika z konstrukcji.  Kandydat 1: odczytac w kodzie, czy masy wchodza tylko
+przez mase zredukowana MU (i W = 1 / (2 MU) przy WAUTO 1), i czy spin (MS1, MS2, G1, G2) wchodzi do sil.
+
+WIEDZA PRZED PREREGIEM (ujawnienie)
+Widzialem tylko naglowek parametrow local1325.cpp (linie 150-235: odczyt zmiennych srodowiska, MU, W, BOX, MU1 / MU2 momentow magnetycznych,
+PT962, DJA962, SSD, SOQ, SPHI, AEPSI).  Stad wiem, ze C = 137 jawnie i ze sa przelaczniki z mozliwymi czlonami relatywistycznymi (LL, SRET,
+XRET, MAS) i spinowymi (SSD, SOQ, SPHI, AEPSI) -- nie wiem, ktore z nich dzialaja w rownaniach ruchu w ustawieniach HB / PB (jobs1335).
+Pamiec projektu: w local1159 przy MODE 1 spin wchodzil tylko przez fazy (1189-1190).  Biegi 1352 trwaja; ich wynikow nie widzialem.
+Brak wyszukiwania w sieci.  OCZEKIWANIE: H1353m NIE (czlony z C zaleza od mas osobno), H1353s TAK dla Ps (SSD), niepewne dla wodoru.
+
+METODA
+Czytam caly local1325.cpp (677 linii).  Dla kazdego wystapienia M1, M2, MT, G1, G2, MS1, MS2, MU1, MU2 (i wielkosci z nich pochodnych)
+zapisuje w out/kod1353.txt: linia, wyrazenie, czy dziala w ustawieniach HB (wodor) / PB (Ps) z ../section-1335/runs/jobs1335.py (przelaczniki
+jak tam), oraz klase: (D) rownania ruchu czastek lub pola, (P) tylko wydruk / diagnostyka, (S) start (warunki poczatkowe).
+Rzad wielkosci kazdego czlonu D poza MU: oszacowanie wzgledem sily Coulomba na orbicie n = 1 (tylko wydruk w out/kod1353.txt).
+
+REGULY
+H1353m: w ustawieniach HB i PB masy wchodza do rownan ruchu (klasa D) i warunkow startu (S) tylko przez MU (i W = 1 / (2 MU)).
+H1353s: MS1, MS2, G1 lub G2 wchodza do rownan ruchu (klasa D) -- osobno dla HB (wodor F = 0 / F = 1) i PB (o-Ps / p-Ps): TAK / NIE.
+Wnioski (bez werdyktu): H1353m TAK i H1353s NIE = rownosc R wszystkich par i kanalow jest z konstrukcji (po przeskalowaniu czasu i U0);
+inaczej rownosc jest wynikiem, a jej skala (rzad czlonow poza MU wobec roznic R z 1351) do opisania.
+
+PLIKI: prereg1353.txt, PROVENANCE.txt, out/kod1353.txt (tabela odczytu).  Kod bez zmian.

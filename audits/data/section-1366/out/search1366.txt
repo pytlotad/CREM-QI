@@ -1,0 +1,40 @@
+AUDYT 1366 -- PRZEGLAD LITERATURY: WYPROWADZENIE REGULY "FAZA = S / HBAR" (ZASADA I).  Wyszukiwanie w sieci 2026-12-26; oceny na podstawie streszczen
+i opisow wtornych (pelnych tekstow nie czytano -- zastrzezenie).  Q1 = calkowitosc obrotu fazy (2 pi n), Q2 = skala hbar.  K-a / K-b / K-c wg preregu.
+
+NR  PRACA                                                         Q1                         Q2                          K-a  K-b  K-c
+ 1  T. C. Wallstrom, Phys. Rev. A 49, 1613 (1994) (problem)       warunek trzeba dodac       --                          NIE  --   --
+    (Madelung / Nelson nie sa rownowazne Schroedingerowi bez kwantowania cyrkulacji; warunek pochodzi od Takabayasiego)
+ 2  Komentarz arXiv:1005.2420 (jednoznacznosc jako wlasnosc      z rownania Schroedingera    --                          NIE  NIE  NIE
+    rozwiazan Schroedingera)                                      (zaklada QM)
+ 3  M. Reddiger, B. Poirier, arXiv:2207.11367 (2022)              stany fizycznie rownowazne  --                          NIE  NIE  NIE
+    (zarzut z niejednoznacznosci opisu, problem Pauliego)         -- przeformulowanie w QM
+ 4  I. Schmelzer, arXiv:1101.5774                                 z postulatu regularnosci    hbar dany                   CZESC NIE NIE
+    (0 < Laplasjan rho < nieskonczonosc w zerach gestosci ->       gestosci (proste zera)
+    proste zera -> calkowite nawiniecie; krytyka Grossinga i in.)
+ 5  M. Derakhshani, arXiv:1510.06391, arXiv:1804.01394            z fazy zitterbewegung       wejscie: omega_c = mc^2/hbar  NIE  NIE  NIE
+    (S = srednia faza drgania o czestosci Comptona; warunek       (narzucony wiezem dyfuzji
+    przeniesiony na hipoteze zitterbewegung)                      zachowawczych)
+ 6  L. de la Pena, A. M. Cetto (SED), arXiv:1301.6200,            --                          wejscie: widmo ZPF            NIE  NIE  NIE
+    arXiv:quant-ph/0501011                                                                     hbar omega^3 / (2 pi^2 c^3)
+ 7  T. H. Boyer, arXiv:1901.05310 i in.                           --                          ksztalt omega^3 z niezmien-   CZESC NIE NIE
+    (widmo punktu zerowego)                                                                    niczosci Lorentza; stala
+                                                                                               dobrana jako hbar omega / 2
+ 8  E. Fort i in., PNAS 107, 17515 (2010); D. M. Harris,          z pamieci sciezki (pole     wejscie: dlugosc fali         CZESC TAK NIE
+    J. W. M. Bush, JFM (2014); A. U. Oza i in., JFM (2014)        fali, orbity jako atraktory) Faradaya (parametr kapieli)
+ 9  A. G. Lopez, R. N. Valani, arXiv:2505.06700 (2025, preprint)  zerowa praca sil            nie podana (krople w          CZESC TAK NIE
+    (energia na cyklu granicznym ukladu dyssypatywnego ->         niezachowawczych na cyklu   potencjale harmonicznym)
+    warunek typu Wilsona-Sommerfelda)                             granicznym
+
+WNIOSEK.
+Q2 (skala hbar): 0 / 9 prac wyprowadza skale.  Kazda bierze ja z parametru: widma pola punktu zerowego (6, 7 -- ksztalt omega^3 z niezmienniczosci
+  Lorentza, stala dobrana), czestosci drgania Diraca mc^2/hbar (5; w modelu ta czestosc wypada z fazy na obieg, 1278), dlugosci fali Faradaya (8).
+Q1 (calkowitosc): odpowiedzi czesciowe -- postulat regularnosci gestosci (4), atraktory pamieci sciezki (8) i zerowa praca sil niezachowawczych na
+  cyklu granicznym (9).  Ostatnie dwie to mechanizm prototypu: dJ/dt = U0 J sin D przyciaga orbite do D = 0 (1351), czyli tam, gdzie praca prowadzenia
+  na obieg znika; prototyp ma wiec juz dynamiczne Q1 z celem 2 pi n -- importem jest skala (Q2), nie calkowitosc.
+KANDYDACI DO WDROZENIA (K-a i K-b i K-c): 0 / 9.  Jak przewidziano.
+KANALY: zaden wynik nie zalezy od kanalu (wodor F = 0 / F = 1, p-Ps / o-Ps).
+ZRODLA (adresy):
+  https://www.arxiv.org/pdf/2207.11367   https://arxiv.org/abs/1005.2420v1   https://arxiv.org/abs/1101.5774v2   https://www.arxiv.org/abs/1510.06391v6
+  https://arxiv.org/pdf/1804.01394   https://arxiv.org/pdf/1604.07394   https://thales.mit.edu/bush/wp-content/uploads/2013/12/HB-JFM-2014.pdf
+  https://blog.espci.fr/aeddi/files/2014/06/PNAS_2010.pdf   https://arxiv.org/abs/2505.06700   https://ar5iv.arxiv.org/html/1301.6200
+  https://arxiv.org/abs/quant-ph/0501011   https://arxiv.org/pdf/1901.05310   https://arxiv.org/pdf/2111.11939

@@ -18,3 +18,13 @@ test (przewidywanie odroznialne od importu).  Kandydat do wdrozenia = K-a i K-b 
 PRZEWIDYWANIE: Q1 -- czesciowe odpowiedzi istnieja (regularnosc gestosci, warunki brzegowe), sporne; Q2 -- zadna praca nie wyprowadza hbar, wszystkie
 biora skale z parametru (widmo ZPF, wspolczynnik dyfuzji, dlugosc fali Faradaya).  Kandydatow do wdrozenia: 0.
 WYNIK: tabela prac (zrodlo, Q1 / Q2, K-a, K-b, K-c), zrodla z adresami; po fakcie decyzja autora.
+
+UZUPELNIENIE 1 (2026-12-26 20:48:44)
+CZASY: prereg 20:47:00 (commit c9802a4e); wyszukiwanie 20:47-20:48 (6 zapytan, 2 streszczenia arXiv odczytane przez agenta web-fetch); raport 20:48.
+ODSTEPSTWA: oceny na podstawie streszczen i opisow wtornych, bez pelnych tekstow (zapisane w raporcie).
+WYNIKI (out/search1366.txt): 9 prac / grup.  Q2: 0 / 9 wyprowadza hbar (widmo ZPF, czestosc Comptona, dlugosc fali Faradaya -- zawsze parametr).
+Q1: czesciowe -- regularnosc gestosci (Schmelzer), atraktory pamieci (Fort, Couder, Bush), zerowa praca na cyklu granicznym (Lopez, Valani 2025).
+WERDYKT wg kryterium: kandydatow do wdrozenia 0 / 9 (przewidywanie trafione).
+PO FAKCIE (nie werdykt): mechanizm Q1 z prac 8 i 9 to mechanizm prototypu (dJ/dt = U0 J sin D, 1351) -- prototyp ma juz dynamiczna calkowitosc;
+importem zasady I jest wlasciwie sama skala hbar, ktora w calej przejrzanej literaturze jest parametrem.
+DECYZJA: zasada I bez zmian (skala hbar = wejscie / import); dopisek w bilansie zasady I, szkicu (rozdz. 4) i Artykul.md.  Kod bez zmian.

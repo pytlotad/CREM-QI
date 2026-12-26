@@ -303,7 +303,7 @@ $6{,}2\cdot10^{-5}$ (o-Ps).
 Skala kwantowania jest wpisana, tak jak w kroplach długość fali Faradaya wyznacza promienie orbit. Prototyp ma
 6 liczb (8 przy wariancie prowadzenia), 5 reguł, jedną funkcję i jedną postać prowadzenia [1181]:
 
-- cel $2\pi n$ (zasada I) — dynamika daje przyciąganie do celu, nie sam cel [871, 872];
+- cel $2\pi n$ (zasada I) — dynamika daje przyciąganie do celu, nie sam cel [871, 872]; w przejrzanej literaturze (mechanika stochastyczna, SED, krople Coudera) całkowitość obrotu fazy ma odpowiedzi częściowe, a skala $\hbar$ jest zawsze parametrem [1366];
 - poślizg $\pi$ na okres radialny — liczba z równania fali, przeniesienie do źródła wpisane [1018, 1178, 1180];
 - $9/8$ i $\pi/C^2$ — warunkowo z orbit $L=|\kappa|$, bez przejścia do silnika [1125–1135, 1138];
 - $\langle\mathbf S_1\cdot\mathbf S_2\rangle=+\tfrac14,-\tfrac34$ — długość spinu; $2/3$ kontaktu jest klasyczne [955, 1179];

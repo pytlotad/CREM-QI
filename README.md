@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Skąd stała Plancka w regule fazy — przegląd literatury (audyt 1366)
+
+Szukaliśmy w literaturze fizycznego uzasadnienia reguły, że pełny obrót fazy fali odpowiada działaniu 2πħ. Rozdzieliliśmy dwa pytania: dlaczego obrót musi być całkowity i dlaczego jednostką jest akurat ħ. Na pierwsze są odpowiedzi częściowe, a dwie z nich opisują dokładnie mechanizm naszego prototypu: orbita sama ustawia się tam, gdzie jej ślad w polu zgadza się z nią po każdym obiegu. Na drugie nikt nie odpowiada: we wszystkich przejrzanych podejściach ħ jest parametrem, np. siłą drgań próżni albo długością fali na powierzchni cieczy w doświadczeniach z kroplami. Ta liczba zostaje więc wejściem modelu.
+
 #### Naprawa przełącznika trybu „prawie 3D” (audyt 1365)
 
 Stary tryb „prawie 3D” prototypu po cichu wyłączał kilka ustawień spinu, m.in. fazę spinu wodoru. Dodaliśmy w nowej wersji programu prostą kontrolę: takie połączenie ustawień kończy się teraz wyraźnym komunikatem błędu. Sprawdziliśmy, że we wszystkich dozwolonych ustawieniach program daje dokładnie te same wyniki co wcześniej, co do bajtu. Żaden dotychczasowy wynik się nie zmienia, bo tego trybu nie używaliśmy.

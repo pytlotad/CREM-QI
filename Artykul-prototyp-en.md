@@ -303,7 +303,7 @@ $6.2\cdot10^{-5}$ (o-Ps).
 The quantization scale is put in by hand, just as in droplets the Faraday wavelength sets the orbit radii. The prototype has
 6 numbers (8 with the guidance variant), 5 rules, one function and one form of guidance [1181]:
 
-- the target $2\pi n$ (principle I) — the dynamics gives attraction to the target, not the target itself [871, 872];
+- the target $2\pi n$ (principle I) — the dynamics gives attraction to the target, not the target itself [871, 872]; in the literature reviewed (stochastic mechanics, SED, Couder droplets) the integer winding of the phase has partial answers, while the scale $\hbar$ is always a parameter [1366];
 - the slip $\pi$ per radial period — a number from the wave equation, its transfer to the source is put in [1018, 1178, 1180];
 - $9/8$ and $\pi/C^2$ — conditionally from orbits $L=|\kappa|$, without transfer to the engine [1125–1135, 1138];
 - $\langle\mathbf S_1\cdot\mathbf S_2\rangle=+\tfrac14,-\tfrac34$ — the spin length; $2/3$ of the contact is classical [955, 1179];

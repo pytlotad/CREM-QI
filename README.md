@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Porządek w szkicu artykułu (audyt 1359)
+
+Wyniki ostatnich ośmiu kroków dopisywaliśmy do szkicu artykułu zdanie po zdaniu w środku jednego akapitu. Uporządkowaliśmy to w obu wersjach językowych. Wyniki o czasie wciągania zostały w akapicie o wciąganiu, a wyniki o drugim polu, spinie i orbicie stanu podstawowego trafiły do osobnego akapitu z jedną regułą i tabelą czterech par cząstek. Skrypty kontrolne potwierdziły, że żadna liczba ani odwołanie nie zginęły, a wersja angielska nadal zgadza się z polską.
+
 #### Lepsza miara spójności drugiego pola (audyt 1358)
 
 W poprzednim kroku jedna z naszych miar spójności drugiego pola zawiodła na orbicie eliptycznej. Przeliczyliśmy więc wszystkie 22 zapisane symulacje z ostatnich audytów inną miarą: tym, o ile przesuwa się faza pola na jeden obieg. Na orbitach kołowych obie miary dają dokładnie ten sam podział, więc wcześniejsze wnioski się nie zmieniają. Przesunięcie fazy zgadza się w każdej symulacji z prostym rachunkiem (działanie radialne minus ćwierć fali na każdy punkt zwrotny plus spin) z dokładnością do jednej stutysięcznej. Od teraz spójność oceniamy tą miarą.

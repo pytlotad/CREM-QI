@@ -16301,6 +16301,10 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1339.  Krzywa tempa wychwytu (offline, 12 biegow 1335 / 1337 / 1338): r = (dJ/dt) / U0 w 8 przedzialach J 0,955 - 0,995 -- 0,770 ... 0,988;
        H1339s glowna TAK (po U0: H 6e-4, Ps 1,1 %), H1339u TAK (H / Ps 0,9 %), H1339f NIE (nie sin 2 pi (1 - J)); 0,052 = 0,0073 + 0,0445.
 1339b. DECYZJA.  Jedna krzywa r(J) dla H i Ps; ksztalt do wyprowadzenia; szkic 3.1; kod bez zmian.
+1340.  Granica basenow n + 1/2 (24 biegi, local1325 bez zmian, tor 1116): n = 2 / 3 J_b = 2,4999 / 2,5009 (H F = 0 / F = 1, 2e-7),
+       2,5006 / 2,4992 (o-Ps / p-Ps, 4e-6) -- H1340b glowna TAK; wodor n = 1 / 2 przy 1e-6 J_b 1,4998 / 1,5001 (1335: 1,5001) -- H1340u TAK;
+       H1340s TAK.  Po fakcie: tempo n 2 / 3 wobec 1 / 2 H x 1,2 - 1,4, Ps x 2,3 - 2,5.
+1340b. DECYZJA.  J_b = n + 1/2 niezaleznie od n i U0 (skutek interpretacji fazowej sprawdzony); szkic 3.1; kod bez zmian.
 1143b. DECYZJA (autor).  Czynnik L / (L - MS2) wyprowadzony we wszystkich stanach (proton skonczony); a_e import.
 1142. Poprawka mu -> mu^2 i proba g = 1 przy k 1,0 (section-1142; 5 biegow).
 1142a. WYNIK.  H1142c TAK, H1142p TAK (2P1/2 -4,174 / -4,113, 2P3/2 +2,142 / +2,153 MHz wobec -4,273 / +2,048), H1142f NIE (przewidziane).

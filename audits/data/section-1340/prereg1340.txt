@@ -20,3 +20,30 @@ UJAWNIENIE.  Przed preregiem: test kodu analizy na plikach podstawionych (biegi 
 DECYZJA (z gory).  b i u TAK -> J_b = n + 1/2 w torze 1116 dla n = 1 / 2 i 2 / 3, niezaleznie od U0 (szkic 3.1: zdanie zamiast
   "interpretacja, nie sprawdzona" -- interpretacja fazowa pozostaje interpretacja, sprawdzony jest jej skutek).  b NIE -> raport J_b(2 / 3),
   granica zalezy od n.  u NIE -> granica zalezy od U0.  Kod bez zmian.
+
+UZUPELNIENIE 1 (2026-12-26 09:43:52)
+CZASY.  Kompilacja 08:35:41; biegi 08:35 - 09:43:31 (24 / 24 done, ALLDONE, .err puste).  CPU poza biegami wolne.  Biegi w
+  runs/runs1340.tar.xz (out/runs usuniete; ana1340.py czyta out/runs -- rozpakowac archiwum do out/).
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1340.txt; v = nachylenie J(t) od t = 5e3, j.a.^-1).
+  n = 2 / 3 (starty 2,40 / 2,50 / 2,55 / 2,60):
+    H F0 (U0 2e-7): v -7,95e-8 / +8,1e-11 / +5,47e-8 / +8,18e-8; J_b 2,4999.
+    H F1 (U0 2e-7): v -7,95e-8 / -9,7e-10 / +5,47e-8 / +8,18e-8; J_b 2,5009.
+    o-Ps (U0 4e-6): v -4,37e-6 / -2,99e-8 / +2,36e-6 / +5,74e-6; J_b 2,5006.
+    p-Ps (U0 4e-6): v -4,37e-6 / +3,63e-8 / +2,35e-6 / +5,74e-6; J_b 2,4992.
+    Wszystkie END t 5e4 bez STOP.
+  n = 1 / 2 wodor przy U0 1e-6 (starty 1,40 / 1,50 / 1,55 / 1,60):
+    F0: v -3,22e-7 / +5,5e-10 / +1,97e-7 / +3,91e-7; J_b 1,4998 (1335 przy 2e-7: 1,5001).
+    F1: v -3,22e-7 / -3,3e-10 / +1,97e-7 / +3,91e-7; J_b 1,5001 (1335: 1,5001).
+  Raport: v(2,40) / v(1,40) H 1,372, Ps 2,48; v(2,60) / v(1,60) H 1,244, Ps 2,29.  v(1e-6) / v(2e-7) wodor 5,56 (1,40),
+    5,96 (1,55), 5,95 (1,60) (start 1,50: v ~ 0, iloraz bez znaczenia).
+WERDYKTY.  H1340s TAK (4 / 4 kanaly).  H1340b (GLOWNA) TAK (|J_b - 2,5| <= 9e-4).  H1340u TAK (|J_b - 1,5| <= 2e-4, roznica od 1335
+  <= 3e-4).  Przewidywania trafione.
+PO FAKCIE (nie werdykt).  (a) Granica w polowie miedzy poziomami do 1e-3 przy n = 1 / 2 i 2 / 3, w wodorze przy dwoch U0; interpretacja
+  fazowa (pi na obieg) zgodna ze skutkiem, ale sama nie sprawdzana.  (b) Tempo dryfu przy n 2 / 3 wobec n 1 / 2 rozni sie miedzy wodorem
+  (x 1,2 - 1,4) a Ps (x 2,3 - 2,5) -- polozenie granicy nie zalezy od tego.  (c) v(1e-6) / v(2e-7) = 5,6 - 6,0 zamiast 5: nachylenie
+  z liniowego dopasowania na 5e4 j.a. przy szybszym dryfie obejmuje wiekszy zakres J (krzywa tempa 1339 rosnie ku poziomowi) --
+  wyjasnienie nie sprawdzane; nie dotyczy J_b.  (d) Szkic 3.1: zdanie o granicy zmienione wg DECYZJI, wiersz tabeli 3.1 z 1340;
+  kontrole doc1332 / doc1334 po zmianie -- out/doc1332_po1340.txt, out/doc1334_po1340.txt.
+DECYZJA (wg preregu, galaz b i u TAK).  J_b = n + 1/2 w torze 1116 dla n = 1 / 2 i 2 / 3 (H F0, F1, o-Ps, p-Ps), niezaleznie od U0
+  (wodor 2e-7 i 1e-6).  Interpretacja fazowa pozostaje interpretacja; sprawdzony jest jej skutek.  Kod bez zmian.

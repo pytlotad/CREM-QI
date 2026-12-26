@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Granica między poziomami zawsze w połowie (audyt 1340)
+
+W pełnej wersji prototypu granica między pierwszym a drugim poziomem wyszła dokładnie w połowie, przy 1,5. Wyjaśnialiśmy to tym, że orbitę prowadzi tylko faza pola, a w połowie drogi faza „ciągnie” jednakowo w obie strony. Jeśli to prawda, granica między drugim a trzecim poziomem powinna leżeć przy 2,5, a zmiana siły prowadzenia nie powinna jej przesunąć. Sprawdziliśmy oba przewidywania. Między drugim a trzecim poziomem granica wyszła przy 2,499–2,501 dla wodoru w obu stanach spinowych i obu odmian pozytonium. Granica 1,5 w wodorze przy pięć razy większej sile prowadzenia przesunęła się o najwyżej 0,0003. Granica leży więc zawsze w połowie — to potwierdza skutek naszego wyjaśnienia, choć samego mechanizmu fazowego bezpośrednio nie mierzyliśmy. Ciekawostka na później: przy wyższych poziomach pozytonium przyspiesza dryf ponad dwa razy, a wodór tylko o kilkadziesiąt procent.
+
 #### Ta sama krzywa wciągania na orbitę w obu atomach (audyt 1339)
 
 Skoro czas wciągnięcia na orbitę wychodzi w wodorze i pozytonium taki sam, sprawdziliśmy, czy przebieg jest ten sam, czy tylko suma przypadkiem się zgadza. Z zapisanych już biegów policzyliśmy, jak szybko rośnie działanie J na kolejnych odcinkach drogi od 0,95 do 1, w przeliczeniu na siłę prowadzenia U₀. Wyszła jedna krzywa — ta sama dla wodoru i pozytonium, dla obu stanów spinowych i dla wszystkich sił, z dokładnością do 1 %. Tempo rośnie w miarę zbliżania się do orbity: od 0,77 do 0,99 w jednostkach U₀. Prosty wzór, który zgadywaliśmy (sinus odległości od orbity), się nie sprawdził. Wygląda na to, że tuż przy orbicie tempo dochodzi do największego możliwego przy tej sile, ale tego jeszcze nie sprawdziliśmy. Nie liczyliśmy nic nowego — to analiza wcześniejszych biegów.

@@ -1,0 +1,50 @@
+PREREG 1376 2026-12-26 23:51:07 -- losowa faza poczatkowa (PHI0) i losowa anomalia poczatkowa (MA0) w prototypie: kowariancja U(1) i jednostajnosc fazy po zatrzasku
+
+CEL
+Pytanie z 1374: wykladniczy rozklad chwili zdarzenia z ukrytej fazy wymagalby jednostajnej fazy w zespole.  1374 pokazal (offline, starty
+deterministyczne), ze fazy zegarow sie nie mieszaja: zegar zrodla po wychwycie stoi (dps = n na obieg), zegar chi stoi (Ps) albo obraca sie (wodor).
+Tu: dwa nowe przelaczniki warunku poczatkowego i zespoly biegow, zeby sprawdzic (a) czy globalna faza jest symetria U(1) prototypu (nie wplywa na nic
+poza sama soba), (b) czy faza WZGLEDNA uD = arg <psi e^{-i phi_s}> / 2pi (niezmiennik U(1), jedyna faza widoczna dla dynamiki) po zatrzasku jest
+jednostajna w zespole jednostajnej anomalii poczatkowej, czy siedzi w atraktorze, (c) czy faza bezwzgledna zegara chi na koncu jest jednostajna.
+
+KOD (local1376.cpp = local1365.cpp + 2 przelaczniki, domyslnie 0 -> wyjscie identyczne)
+- PHI0: phi = phr = PHI0 w t = 0 (oba zegary; pola startuja puste, wiec przesuniecie globalne obu zegarow i obu pol jest symetria, jesli kod nigdzie
+  nie uzywa fazy bezwzglednej).
+- MA0: start wzglednej orbity w anomalii sredniej MA0 (rad) tej samej elipsy Keplera (a = A0, e = E0; Newton dla E; polozenie i predkosc z E)
+  zamiast perycentrum.  Naglowek "# 1376 PHI0 .. MA0 .." tylko gdy ustawione.
+- Kontrola plikowa (zrobiona przed preregiem): build local1365 i local1376 w s1376, ustawienia E_H_F0 i E_Ps_o z jobs1357 przy TEND 1500:
+  wyjscia bajt w bajt identyczne (cmp; 579 i 297 linii).  Zmiana tylko warunku poczatkowego za przelacznikiem: bez reg.sh i walidacji.
+
+BIEGI (runs/jobs1376.py, runs/all.sh; 64 biegi, xargs -P 3, nice 5, ulimit -v 2500000)
+Ustawienia = cztery linie E z jobs1357 (start N0 0,95, E0 sqrt(3)/2, pole puste; Ps o / p przy U0 4e-6 Ha; wodor F = 0 / F = 1 z SPHI 1, AEPSI 2 przy
+U0 1e-6 Ha), TEND skrocony: Ps 20000 (wychwyt w 1357 przy t ~1,3e4), wodor 75000 (wychwyt w 1357/1361 przy t ~5,4e4-5,9e4).  Na kanal:
+B (PHI0 0, MA0 0), P1-P3 (PHI0 z ziarna, MA0 0), M01.. (MA0 z ziarna, PHI0 0): Ps 16, wodor 8.  Ziarno numpy default_rng(1376), jednostajnie na [0, 2pi).
+Czas szacowany ~3,5 h (Ps ~5 min, wodor ~20 min na bieg).
+
+ANALIZA (ana1376.py -> out/ana1376.txt)
+Wychwyt: pierwszy cykl z |J - 1| < 0,005 (J jak w 1357).  Okno: ostatnie 300 cykli (Ps) / 1000 cykli (wodor); bieg wazny, gdy wychwyt jest
+i okno zaczyna sie >= 50 cykli po wychwycie, bez STOP.  W oknie: L, J (srednie), uD = srednia kolowa thps / 2pi, vD = srednia kolowa thch / 2pi,
+w = phr / 2pi mod 1 w ostatnim wierszu.  KS wobec jednostajnego na [0, 1) z p asymptotycznym (poprawka Stephensa).
+
+REGULY (kazdy kanal osobno: wodor F = 0, F = 1; Ps o-Ps, p-Ps)
+G1: dla P1-P3 wobec B: |dN| <= 1 cykl, |dL| <= 1e-4, |dJ| <= 1e-4, |duD| <= 1e-3 obrotu, |dvD| <= 1e-3 obrotu, |w - PHI0/2pi - w_B| <= 1e-3 +
+    1e-6 |phr| / 2pi obrotu (precyzja wydruku phr).  TAK, gdy wszystkie 12 porownan spelnione.
+G2 (GLOWNA): w zespole MA0 kanalu uD ma KS p >= 0,05 (zgodne z jednostajnym) -- TAK, gdy we wszystkich czterech kanalach.
+G3: w zespole MA0 kanalu w ma KS p >= 0,05 -- TAK, gdy we wszystkich czterech kanalach.
+Niekompletny zestaw (brak biegu, brak wychwytu, okno za blisko wychwytu, STOP) -> werdykty NIEROZSTRZYGNIETE.
+Raport bez werdyktu: vD, ua (definicja 1374: suma dps mod 1), R Rayleigha, rozrzut L, cyklu wychwytu, cps, dpr; po cyklach max |dL|, |dJ| dla G1.
+
+PRZEWIDYWANIA (zapisane przed biegami)
+G1 TAK (symetria U(1): kod uzywa tylko arg psi - phi; pola puste na starcie).  G2 NIE dla Ps (prowadzenie U0 grad cos(arg psi - phi) sciaga
+faze wzgledna do wartosci zatrzasku; spodziewam sie skupienia uD), dla wodoru niepewne.  G3 TAK (faza bezwzgledna niesie przesuniecie
+kinematyczne od startu i historie przed wychwytem).
+Znaczenie: G1 TAK + G2 NIE = jedyna jednostajna faza to faza globalna, niewidoczna dla dynamiki; jej jednostajnosc jest zalozeniem zespolu, nie
+wynikiem (wniosek 1374 potwierdzony biegami).  G2 TAK = istnieje fizyczna (niezmiennicza) faza jednostajna po zatrzasku -- kandydat na zrodlo
+losowosci chwili zdarzenia (wtedy nastepny krok: czy prog na niej daje rozklad wykladniczy).  Ograniczenie: n = 8 dla wodoru daje slaby KS.
+
+WIEDZA WCZESNIEJSZA / PODGLADY (ujawnienie)
+- 1374: wartosci u, v na koncu z 20 deterministycznych biegow (u = suma dps mod 1, v = suma dpr mod 1); wodor u ~0,5-0,64 w 3 z 4 startow.
+- Smoke przed preregiem (TEND 1500, przed wychwytem, ustawienia E_Ps_o i E_H_F0): kody wyjscia 0 dla MA0 = pi/2 i PHI0 = pi; obejrzalem naglowki
+  "# 1376" i pierwsze 3 wiersze Ps (t, phr, dps): PHI0 = pi daje te same t i dps, phr przesuniete o pi; MA0 = pi/2 zmienia pierwszy dps (1,35).
+  Test ana1376.py na tych plikach Ps (bez wychwytu): G1-porownanie P1 vs B dL ~1e-11, duD 0 -- czyli przed wychwytem kowariancja U(1) juz widoczna.
+- Biegi po wychwycie niewidziane.

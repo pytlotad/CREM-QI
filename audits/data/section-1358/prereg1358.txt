@@ -1,0 +1,24 @@
+PREREG 1358 2026-12-26 19:14:59 -- spojnosc pola chi wg fazy na obieg (dpr) zamiast cch: przeliczenie biegow 1354-1357 i archiwum 1164 (offline)
+
+CEL
+Kandydat 1 po 1357 ("Zgodnie z rekomendacja"): w 1357 metryka cch (zgodnosc pola z faza w miejscu czastki) nie rozdzielila przypadkow na elipsie
+(wodor cch 0,84 przy fazie +0,47 x 2 pi na obieg).  Sprawdzic, czy wnioski o spojnosci chi z 1354-1356 (oparte na cch) stoja na mierze dpr,
+oraz czy arytmetyka 1354 dpr = J_r - nT/4 + MS2 [SPHI] trzyma we wszystkich biegach.
+
+WIEDZA PRZED PREREGIEM (ujawnienie)
+Widzialem srednie dpr i cch (ostatnie 20 % cykli) wszystkich biegow: 1354 (1347 G10, 1338 u10, 1335 L95), 1355 (S / C, archiwum 1164),
+1356 (TM), 1357 (E).  Wynik D1 i D3 jest wiec praktycznie znany; nowe sa tylko kolumna Jr dla biegow kola i 1164 oraz test D2 w kazdym biegu.
+OCZEKIWANIE: D1 TAK, D2 TAK, D3 TAK.  Brak wyszukiwania w sieci; bez biegow.
+
+METODA: ana1358.py (archiwa w pamieci) -> out/ana1358.txt.  Dla kazdego biegu (ostatnie 20 % cykli): dpr, Jr, nT, cch, MS2, SPHI (naglowek "# 1065");
+d = odleglosc dpr od najblizszej liczby calkowitej; "spojne wg dpr" gdy d <= 0,05; "spojne wg cch" gdy cch >= 0,8 (prog 1355 / 1356).
+Biegi: 1347 G10 (H F0 / F1, Ps o / p), 1338 L95 u10 (H F0 / F1), 1335 L95 (Ps o / p), 1355 S / C (muonium F0 / F1), 1356 TM (mionium o / p),
+1164 MN / MP (muonium n 2, F0 / F1), 1357 E (Langer: H F0 / F1, Ps o / p).
+
+REGULY
+D1 (GLOWNA): na kole i w archiwum n = 2 klasyfikacja wg dpr = klasyfikacja wg cch w kazdym biegu (wnioski 1354-1356 bez zmian).
+D2: w kazdym biegu |dpr - (Jr - nT/4 + MS2 [SPHI])| <= 0,01.
+D3: na torusie Langera (1357) wg dpr: Ps spojne (o, p), wodor z SPHI niespojny (F0, F1).
+DECYZJA: D1 TAK -> wnioski 1354-1356 stoja; od teraz spojnosc chi raportowana wg dpr (cch tylko pomocniczo).  D1 NIE -> poprawic wnioski.
+
+PLIKI: prereg1358.txt, PROVENANCE.txt, ana1358.py, out/ana1358.txt.  Kod modelu bez zmian.

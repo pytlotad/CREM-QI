@@ -1,0 +1,16 @@
+PREREG 1365 2026-12-26 20:35:14 -- naprawa przelacznika D3: local1365.cpp = local1325.cpp + jawny blad (kod 4), gdy D3 1 idzie z SPHI, AEPSI, SOQ, DIRK
+albo SPS (1362: galaz "if (D3 && spin)" pomija je bez ostrzezenia).  Zmiana tylko kontroli wejscia; dynamika bez zmian.
+
+POLECENIE AUTORA: "Zrobmy naprawe przelacznika D3" (kandydat 2 po 1364).
+ZAKRES: local1325.cpp zostaje bez zmian (kompiluja go biegi 1361 w toku i archiwa 1325-1361).  Nowy plik local1365.cpp: naglowek (komentarz 1365)
+i jedna linia po linii 217:  if (D3 && (SPHI || AEPSI || SOQ || DIRK || SPS)) { blad "D3 1 drops SPHI, AEPSI, SOQ, DIRK, SPS (1362) ..."; return 4; }.
+Kolejnosc: kontrola SSD (linia 217) zostaje pierwsza.  Wg reguly 707 (przelacznik / kontrola bez zmiany dynamiki): kontrola plikowa + budowa, bez reg.sh
+i bez walidacji.  Biegi kontrolne krotkie (TEND 300), jeden proces naraz (1361 zajmuje 3 rdzenie), budowy w scratch s1365, usuwane po audycie.
+
+REGULY (chk1365.sh -> out/chk1365.txt):
+F1 (GLOWNA): stdout i stderr local1365 = local1325 bajt w bajt w 5 biegach dozwolonych: linie E_H_F0, E_H_F1, E_Ps_o, E_Ps_p z jobs1357.py z TEND 300
+  oraz D3 1 bez zakazanych przelacznikow (linia E_Ps_o z D3=1 SOF=1 TILT=30 SOQ=0 SSD=0); kody wyjscia rowne.
+F2: local1365 konczy sie kodem 4 z komunikatem 1365 w 4 zestawach zakazanych: D3 1 + SPHI 1 (linia E_H_F0 z D3=1), D3 1 + SOQ 1 (E_Ps_o z D3=1 SSD=0),
+  D3 1 + SPS 1 (E_Ps_o z D3=1 SSD=0 SOQ=0 SPS=1), D3 1 + DIRK 1 (E_Ps_o z D3=1 SSD=0 SOQ=0 DIRK=1 DARW=1 DSEL=1); raport: kod wyjscia local1325
+  w tych samych zestawach (przewidywanie: 0 albo blad innej kontroli -- np. DIRK wymaga DARW / DSEL).
+F3: diff local1325.cpp -> local1365.cpp: tylko dodane linie komentarza i jedna linia kontroli (0 linii usunietych).

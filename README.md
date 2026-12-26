@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Prawdziwe mionium zachowuje się jak pozytonium (audyt 1356)
+
+Prawdziwe mionium to para mion i antymion, czyli „ciężkie pozytonium”, 207 razy cięższe. Puściliśmy dwie symulacje wciągania na orbitę, z ustawieniami jak dla pozytonium. Drugie pole wyszło niespójne dokładnie tak jak w pozytonium, a czas wciągania, liczony w jednostkach siły prowadzenia, jest taki sam jak w wodorze, muonium i pozytonium. Reguła z poprzedniego kroku trzyma więc na czterech parach: jeden lekki spin krążący wokół cięższego partnera daje spójne drugie pole, a dwa równorzędne spiny niespójne, niezależnie od masy.
+
 #### Muonium zachowuje się jak wodór (audyt 1355)
 
 Muonium to atom, w którym zamiast protonu jest dodatni mion, około 207 razy cięższy od elektronu. Puściliśmy cztery symulacje wciągania muonium na orbitę: dwie z fazą spinu elektronu w drugim polu, tak jak w wodorze, i dwie bez niej, tak jak w pozytonium. Z fazą spinu drugie pole jest spójne z obiegu na obieg dokładnie tak jak w wodorze. Bez niej ślady z kolejnych obiegów mają przeciwne znaki, jak w pozytonium. Czas wciągania w obu przypadkach jest taki sam jak w wodorze. Liczy się więc to, czy na orbicie krąży jeden lekki spin wokół cięższego partnera, a nie masa partnera. Daje to prostą regułę: wodór, antywodór i muonium dostają fazę spinu w drugim polu, a pozytonium i prawdziwe mionium, gdzie oba spiny są równorzędne, ciągłą precesję w pierwszym polu.

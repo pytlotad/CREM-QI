@@ -32,3 +32,18 @@ INTERPRETACJA: T1 TAK -> regula 1355 potwierdzona na trzeciej parze (spojnosc ch
 mionium 207 m_e).  T2 TAK -> skalowanie 1353 na parze 207 razy ciezszej.
 
 PLIKI: prereg1356.txt, PROVENANCE.txt, ana1356.py -> out/ana1356.txt, runs/jobs1356.py, runs/all.sh, out/runs1356.log.
+
+UZUPELNIENIE 1 (2026-12-26 18:24:27)
+CZASY: prereg 18:08:50 (commit ce396be5); biegi 18:09:49-18:24:11 (2/2 do TEND 100, bez STOP, puste .err); analiza 18:24; archiwum
+runs/runs1356.tar.xz (0,7 MB), out/runs usuniete; scratch s1356 usuniety.
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1356.txt):
+  TM_o: J0 0,95001, wychwyt w cyklu 1127, t U0 0,05182, R 1,1190; cch 0,6235, dpr na obieg -0,50000, nT 2,00.
+  TM_p: J0 0,95001, wychwyt w cyklu 1127, t U0 0,05182, R 1,1190; cch 0,6223, dpr na obieg -0,50000, nT 2,00.
+WERDYKTY: T1 (GLOWNA) TAK (o i p); T2 TAK (o i p: R 1,1190 wobec Ps 1,1189 / 1,1190); T3 TAK (o i p).
+PO FAKCIE (nie werdykt):
+- Mionium = Ps w polu chi: cch 0,622-0,624 wobec Ps 0,626-0,627 (1347 G10, ta sama dlugosc biegu w cyklach); dpr -0,5 jak Ps.
+- t U0 = 0,05182 jak wodor, muonium i Ps (0,0518): skalowanie 1353 trzyma przy masie 207 m_e i kroku calkowania ~5 razy drobniejszym w obiegu.
+- Regula spinu z 1355 potwierdzona na czterech parach: jeden lekki spin na rozecie (wodor, muonium) -> SPHI, chi spojne; dwa rownorzedne
+  (Ps, mionium) -> spin ciagly w psi, chi niespojne.  Masy 1-1836 m_e nie zmieniaja ani spojnosci chi, ani R.
+DECYZJA: regula przypisania spinu potwierdzona; ustawienia bez zmian.  Model.md, README, Artykul.md, szkic 3.1 PL / EN.  Kod bez zmian.

@@ -1,0 +1,21 @@
+PREREG 1339 2026-12-26 08:30:40 -- SKAD t x U0 = 0,052: TEMPO WYCHWYTU dJ/dt / U0 JAKO FUNKCJA J W WODORZE I Ps (OFFLINE, ARCHIWA 1335 / 1337 / 1338)
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1338).  Drzewo f0097afe.  Bez biegow, kod modelu bez zmian.
+TLO.  1337 / 1338: czas wychwytu 0,95 -> 1 (|J - 1| < 0,005) t = 0,0518 - 0,0520 / U0 w H (F = 0, F = 1; 2e-7, 5e-7, 1e-6 Ha) i Ps
+  (o-Ps, p-Ps; 2e-6, 4e-6, 8e-6 Ha).  Pytanie: czy tempo r(J) = (dJ/dt) / U0 jest jedna krzywa (wtedy stala wynika z prowadzenia fazowego),
+  czy rozne przebiegi daja przypadkiem te sama calke (1335: v(5e3 - 5e4) / U0 w H 0,71, w Ps 0,11 -- okno Ps obejmuje juz czas po wychwycie).
+METODA (ana1339.py).  J = J_tot + Lcm (dtheta-2pi) / 2 pi; t(e) = pierwsza chwila J >= e (interpolacja liniowa miedzy wierszami) dla
+  krawedzi e = 0,955 ... 0,995 (co 0,005); r_k = 0,005 / (t(e_k+1) - t(e_k)) / U0, 8 przedzialow.  12 biegow (4 kanaly x 3 U0).
+  Test kodu przed preregiem tylko na plikach syntetycznych (dJ/dt = 7 U0 sin 2 pi (1 - J)): odtwarza k = 7 do 3e-4 po poprawkach:
+  (1) k z dokladnej calki po przedziale zamiast wartosci w srodku (blad metody do 10 %), (2) interpolacja chwili przejscia (rozdzielczosc
+  Ps przy 8e-6: ok. 60 cykli na przedzial), (3) blad przypisania d (komentarz w linii).  Prawdziwych biegow skrypt nie czytal.
+REGULY.
+ H1339s (GLOWNA)  osobno w kazdym kanale (H F0, H F1, o-Ps, p-Ps): max po U0 i przedzialach |r / srednia po U0 - 1| <= 0,02.
+ H1339u  max po przedzialach |r_H / r_Ps - 1| <= 0,05 (srednie po U0; pary F0 / F1 x o / p).
+ H1339f  ksztalt dJ/dt = k U0 sin 2 pi (1 - J): k_bin = r x I_bin / 0,005 (I_bin = calka dJ / sin 2 pi (1 - J) po przedziale),
+     max |k_bin / srednia - 1| <= 0,1 w kazdym kanale.
+ Raport: J0, t(0,955), t(0,995), liczba cofniec J w przedziale, r we wszystkich przedzialach.
+PRZEWIDYWANIA.  s TAK (t U0 stale do 1e-4 w H i 2e-3 w Ps).  u slabo TAK (ta sama calka; 1335 v nieporownywalne).  f slabo NIE (1335:
+  tempo wodoru rosnie w trakcie wychwytu, a sin 2 pi (1 - J) maleje ku J = 1).
+DECYZJA (z gory).  s i u TAK -> jedna krzywa r(J) dla H i Ps: stala 0,052 = calka 0,95 -> 0,995 z dJ / r(J); f TAK -> k z dopasowania,
+  t U0 = I(0,95 -> 0,995) / k (sprawdzenie liczbowe w raporcie); f NIE -> ksztalt raport.  u NIE -> rozne krzywe o tej samej calce
+  (zbieg; zdanie szkicu 3.1 z zastrzezeniem).  Kod bez zmian.

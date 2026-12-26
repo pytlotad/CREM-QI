@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Co z reguły prawdopodobieństw mamy już bez niej (audyt 1372)
+
+Pozytonium powstaje w stanie p-Ps i o-Ps w proporcji 1 : 3, a wodór w dwóch stanach nadsubtelnych w tej samej proporcji. W artykule całość tego wyboru wpisana była jako reguła wzięta z mechaniki kwantowej. Tymczasem tę proporcję model daje sam, jeśli spiny są ustawione przypadkowo: z długości spinów z pierwszej zasady wychodzi dokładnie jedna czwarta stanów singletowych. Wiedzieliśmy to od dawna, ale artykuł tego nie mówił. Rozdzieliliśmy więc ten wpis na dwa. Proporcje dla przypadkowo ustawionych spinów są wyprowadzone. Wybór dla jednej konkretnej pary pozostaje regułą kwantową, bo tu klasyczna reguła i kwantowa dają różne wyniki dla tej samej pary.
+
 #### Czego model nie może powiedzieć o fotonach z anihilacji (audyt 1371)
 
 Dwa fotony z rozpadu pozytonium mają polaryzacje ustawione do siebie prostopadle i powiązane ze sobą tak, jak przewiduje mechanika kwantowa. Zmierzyli to Wu i Shaknov w 1950 roku: rozpraszali oba fotony i liczyli, jak często oba rozpraszają się w płaszczyznach prostopadłych, a jak często w równoległych. Sprawdziliśmy, co na to nasz model. Okazało się, że nic: fotony z anihilacji mają w nim tylko kierunek i energię, bez polaryzacji. Policzyliśmy też, co by było, gdyby dodać polaryzację w duchu modelu, czyli dać każdemu fotonowi własną, określoną polaryzację. Taki opis daje co najwyżej połowę zmierzonego efektu: stosunek najwyżej 1,63, a pomiar dał 2,04 ± 0,08. Ta droga jest więc wykluczona. Korelację fotonów anihilacyjnych model może przyjąć tylko z mechaniki kwantowej, jako import, i zapisaliśmy to wprost w artykule.

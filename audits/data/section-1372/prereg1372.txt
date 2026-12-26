@@ -22,3 +22,18 @@ D2: udzial singletu z komorek = 1/4 dokladnie (ulamki) i MC w 3 sigma; srednie B
 D3: kazda liczba przepisana do Artykulu (5e-10, 0,27-0,42, 0,001, 0,028, 0,833 : 0,167) wystepuje w Model.md.  Przewidywanie TAK.
 D4: doc1332, doc1334, doc1349, doc1350 TAK po edycji.
 Kanaly: wodor F = 0 / F = 1, p-Ps / o-Ps -- kazdy osobno w tabeli wynikow chk.
+
+UZUPELNIENIE 1 (2026-12-26 23:24:36)
+CZASY: prereg 23:23:20 (commit aa354c9e); edycja i chk1372.py 23:24.
+ODSTEPSTWA: przed edycja uruchomiono chk1372.py z NOWRITE, zeby wziac do tekstu srednia |Born - schodek| (0,281) z D2 -- czesc czysto
+  rachunkowa, nie zalezy od edycji; D1 w tym biegu nie byla jeszcze spelniona (przerwany przez head, wynik D1 nieogladany).
+WYNIKI:
+  D2: p-Ps / o-Ps: komorki 1/4 analitycznie; MC 0.24962, Born 0.24989, schodek 0.24962 (sigma 4.3e-4); |Born - schodek| na pare 0.2811.
+      wodor F = 0 / F = 1: MC 0.25007, Born 0.24994, schodek 0.25007; |Born - schodek| 0.2813.
+  D3: 5e-10, 0,27-0,42, <= 0,001, 0,028, 0,833 : 0,167 -- wszystkie w Model.md.
+  D1: stary wiersz usuniety; wiersz (a) z [476, 610, 619, 1370, 1372], wiersz (b) z [496, 602, 1054, 1370]; punkt przy zasadzie III.
+  D4: doc1332, doc1334, doc1349, doc1350 TAK.
+WERDYKTY: D1 (GLOWNA) TAK; D2 TAK; D3 TAK; D4 TAK.
+PO FAKCIE (nie werdykt): schodek i komorki to ta sama funkcja (|S| < 1 <=> cos < -1/2), wiec ich MC sa identyczne z konstrukcji.
+DECYZJA: zasada III = rozstrzygniecie pojedynczego zdarzenia (wybor dla jednej konfiguracji i w polu, chwila, korelacja pary 1371); proporcje
+  zespolu niespolaryzowanego z zasady I.  Kod bez zmian.

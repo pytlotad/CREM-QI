@@ -1,0 +1,19 @@
+PREREG 1359 2026-12-26 19:19:16 -- porzadek rozdzialu 3.1 szkicu o prototypie (PL / EN): audyty 1351-1358 w jednym akapicie i jednej tabeli par
+
+CEL
+Kandydat 3 po 1358 ("Zrobmy 3"): rozdzial 3.1 rozrosl sie o osiem zdan dopisywanych po kolei (1351-1358) w srodku akapitu o wychwycie.
+Zmiana: (a) zdania 1351-1353 (granica, czynnik R, skalowanie mu) zostaja w miejscu, skrocone do jednego ciagu; (b) zdania 1354-1358 (spojnosc chi,
+pary, torus 1S) przeniesione do nowego akapitu na koncu 3.1 (po akapicie o atraktorach L i J_r, [953, 1017, 1018]) z tabela czterech par
+(dpr, R, spojnosc) i jednym zdaniem reguly: faza chi na obieg = 2 pi (J_r - n_T/4 + suma m_s spinow na rozecie).  Tresc i liczby bez zmian
+(oprocz zaokraglen w tabeli); wiersze 1351-1358 tabeli audytow bez zmian.  Bez biegow, kod bez zmian.
+
+WIEDZA PRZED PREREGIEM: tekst 3.1 PL / EN przeczytany (dopisany przeze mnie w 1351-1358); wyniki zrodlowe znane.  Brak wyszukiwania w sieci.
+
+REGULY
+C1 (GLOWNA): doc1349 R1-R4 TAK po edycji (PL = EN co do liczb, odwolan, tabel, naglowkow).
+C2: chk1359.py -- kazde odwolanie 1351-1358 obecne w PL i EN.
+C3: chk1359.py -- kazda liczba nowej tabeli rowna liczbie z wyjscia zrodlowego (ana1351, ana1355, ana1356, ana1357, ana1358) po zaokragleniu.
+C4: doc1332, doc1334, doc1350 TAK.
+Raport: liczba slow 3.1 przed / po (PL, EN).
+
+PLIKI: prereg1359.txt, PROVENANCE.txt, chk1359.py -> out/chk1359.txt, out/doc13NN_po1359.txt.

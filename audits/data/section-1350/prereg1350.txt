@@ -1,0 +1,25 @@
+PREREG 1350 2026-12-26 16:24:36 -- UZUPELNIENIE BIBLIOGRAFII SZKICU O PROTOTYPIE (PL I EN; BEZ BIEGOW, KOD BEZ ZMIAN)
+Polecenie autora: "Zrobmy 1" po 1349 (kandydat 1: uzupelnic bibliografie -- czasopismo, tom, strona).  Drzewo c97f2278.
+STAN PRZED (out/doc1350_przed.txt, doc1350.py na obecnych plikach).  B1 NIE: niepelne Bickel 1966, Gurung 2020, Hagena 1993, Sheldon 2023,
+  Hagley 1994, Ishida 2014, Ritter 1984 (bez czasopisma / tomu / strony), Lopez-Valani (arXiv bez tytulu), Durey-Bush (bez tomu / strony).
+  B2 NIE: "Dagan" w tabeli punktu 5 bez pozycji.
+ZRODLA DANYCH (ustalone przed preregiem; wyszukiwanie w sieci ujawnione).
+  Z repozytorium: Bickel W. S., Goodman A. S., Phys. Rev. 148, 1 (1966) [Model.md, Artykul.md]; Gurung L. i in., Phys. Rev. Lett. 125, 073002 (2020),
+  Sheldon R. E. i in., Phys. Rev. Lett. 131, 043001 (2023), Fee [Artykul.md]; Hagley E. W., Pipkin F. M., Phys. Rev. Lett. 72, 1172 (1994),
+  Ritter M. W., Egan P. O., Hughes V. W., Woodle K. A., Phys. Rev. A 30, 1331 (1984), Ishida A. i in., Phys. Lett. B 734, 338 (2014),
+  Durey M., Bush J. W. M., Front. Phys. 8, 300 (2020) [ScientificalReferences.txt]; Hagena i in., Phys. Rev. Lett. 71, 2887 (1993) [Artykul.md].
+  Z sieci (WebSearch 2026-12-26): autor PRL 71, 2887 to D. Hagena (z R. Ley, D. Weil, G. Werth, W. Arnold, H. Schneider; scilit) -- szkic ma
+  "Hagena D." poprawnie, Artykul.md linia 725 "R. Hagena" BLEDNIE; Lopez A. G., Valani R. N., "Megastable quantization in generalized
+  pilot-wave hydrodynamics", arXiv:2410.12849 (2024; v3 2025; publikacji w czasopismie nie znaleziono); Dagan Y., Bush J. W. M.,
+  "Hydrodynamic quantum field theory: the free particle", C. R. Mecanique 348, 555 (2020), doi 10.5802/crmeca.34.
+ZMIANY (te same w PL i EN).  Pozycje uzupelnione o czasopismo, tom, pierwsza strone / numer artykulu i rok; Lopez-Valani z tytulem; nowa pozycja
+  Dagan-Bush; Ritter z pelna lista autorow nie (styl szkicu: "i in." / "et al.").  Artykul.md: "R. Hagena" -> "D. Hagena".  Tresc poza bibliografia
+  bez zmian.
+REGULY.  B1 (GLOWNA, doc1350.py): kazda praca w bibliografii PL i EN ma czasopismo + tom + strone / numer + rok albo arXiv + tytul.
+  B2: kazde nazwisko cytowane w tekscie i tabeli punktu 5 ma pozycje (PL i EN).  B3: doc1349 R1 - R4 TAK (EN zgodne z PL).
+  B4: doc1332 R1 i doc1334 R1 - R3 TAK (szkic PL nadal zgodny ze zrodlami).
+PRZEWIDYWANIA.  B1 - B4 TAK.
+UJAWNIENIE.  Trzy wyszukiwania WebSearch przed preregiem (Hagena 1993; Lopez-Valani; Dagan-Bush) -- wyniki jak wyzej.  Inicjaly Gurung, Sheldon,
+  Ishida, Ritter, Hagley wziete z repozytorium bez ponownego sprawdzania w sieci.
+DECYZJA (z gory).  B1 - B4 TAK -> bibliografia kompletna; wzmianka w Model.md, README, Artykul.md (z poprawka Hagena), log.  NIE -> poprawic i
+  powtorzyc (ujawnione).  Kod bez zmian.

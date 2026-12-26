@@ -1,0 +1,14 @@
+PREREG 1364 2026-12-26 20:32:09 -- akapit "Anihilacja: co wyprowadzone, co importem" w Artykul.md (5.2, punkt r = 0) z tabela i jedno zdanie w szkicu
+o prototypie (rozdzial 4, PL / EN).  Bez biegow, kod bez zmian.
+
+POLECENIE AUTORA: "Zrobmy 2" po 1363.
+PRZEGLAD PRZED PREREGIEM (ujawniony): Artykul.md ma wzory zasady IV (linie 262-274), akapit "Punkt r = 0 (IV)" w 5.2 (mod pola 1e-804, logarytm
+Bethego) i wiersze #10, #11 bilansu 5.4; nie ma zestawienia wyprowadzone / przeformulowane / import z wynikami 1174, 1175, 1281, 1283, 1360, 1363.
+Liczby wziete z plikow zrodlowych (czytane przed preregiem): section-1360/out/ana1360.txt, section-1281/out/chk1281.txt, section-1283/out/chk1283.txt,
+section-1174/out/ana1174.txt, section-1363/out/ana1363.txt, section-1227/out/ana1227.txt, section-1192/out/ana1192.txt.
+
+REGULY (chk1364.py -> out/chk1364.txt):
+D1 (GLOWNA): kazda liczba nowego akapitu z listy TAB jest doslownie (po zamianie przecinka na kropke) w swoim pliku zrodlowym.
+D2: odwolania [1050], [1174], [1175], [1184], [1192], [1227], [1281], [1283], [1360], [1363] obecne w nowym akapicie Artykul.md; [1360], [1363] w nowym
+  zdaniu szkicu PL i EN.
+D3: doc1332, doc1334, doc1349, doc1350 TAK po edycji.

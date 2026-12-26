@@ -14,3 +14,11 @@ F2: local1365 konczy sie kodem 4 z komunikatem 1365 w 4 zestawach zakazanych: D3
   D3 1 + SPS 1 (E_Ps_o z D3=1 SSD=0 SOQ=0 SPS=1), D3 1 + DIRK 1 (E_Ps_o z D3=1 SSD=0 SOQ=0 DIRK=1 DARW=1 DSEL=1); raport: kod wyjscia local1325
   w tych samych zestawach (przewidywanie: 0 albo blad innej kontroli -- np. DIRK wymaga DARW / DSEL).
 F3: diff local1325.cpp -> local1365.cpp: tylko dodane linie komentarza i jedna linia kontroli (0 linii usunietych).
+
+UZUPELNIENIE 1 (2026-12-26 20:37:58)
+CZASY: prereg 20:35:14 (commit 1082d846); kontrola chk1365.sh 20:36-20:37 (1 min 58 s, jeden proces naraz); scratch s1365 usuniety.
+ODSTEPSTWA: brak.
+WYNIKI (out/chk1365.txt): F1 -- 5 / 5 biegow bajt w bajt (stdout i stderr, kody 0); F2 -- 4 / 4 zestawow zakazanych: local1365 kod 4 z komunikatem,
+local1325 kod 0 bez komunikatu (cicho pomijal SPHI, SOQ, SPS, DIRK -- potwierdzenie 1362); F3 -- 0 linii usunietych, 3 dodane.
+WERDYKTY: F1 (GLOWNA) TAK; F2 TAK; F3 TAK.
+DECYZJA: local1365 przyjety jako wersja z kontrola D3; local1325 bez zmian (biegi 1361 i archiwa).  Nowe biegi prototypu -- z local1365.  Dynamika bez zmian.

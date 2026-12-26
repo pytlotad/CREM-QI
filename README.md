@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Naprawa przełącznika trybu „prawie 3D” (audyt 1365)
+
+Stary tryb „prawie 3D” prototypu po cichu wyłączał kilka ustawień spinu, m.in. fazę spinu wodoru. Dodaliśmy w nowej wersji programu prostą kontrolę: takie połączenie ustawień kończy się teraz wyraźnym komunikatem błędu. Sprawdziliśmy, że we wszystkich dozwolonych ustawieniach program daje dokładnie te same wyniki co wcześniej, co do bajtu. Żaden dotychczasowy wynik się nie zmienia, bo tego trybu nie używaliśmy.
+
 #### Anihilacja w jednej tabeli (audyt 1364)
 
 W artykule zebraliśmy w jednym miejscu, skąd model bierze każdą część anihilacji pozytonium. Z ruchu wynika, jak często elektron i pozyton się stykają i ile fotonów może powstać. Rozmiar „strefy zderzenia” jest regułą geometryczną z jedną liczbą wziętą z pomiaru. Drobne poprawki elektrodynamiki kwantowej i rozkład na trzy fotony bierzemy z teorii, a to, kiedy dokładnie para zniknie, jest losowane jak w mechanice kwantowej. Czasy życia obu odmian pozytonium zgadzają się przy tym z pomiarami.

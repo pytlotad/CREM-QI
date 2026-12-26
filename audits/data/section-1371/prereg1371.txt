@@ -1,0 +1,37 @@
+PREREG 1371 2026-12-26 22:08:41 -- audyt zakresu: korelacja polaryzacji dwoch fotonow z p-Ps (Wu-Shaknov 1950, testy Bella z fotonami anihilacji);
+co model mowi, czego z zasady nie moze powiedziec.  Bez biegow, kod bez zmian; maly rachunek kontrolny (chk1371.py, numpy).
+
+POLECENIE AUTORA: "Zajmijmy sie tym: Dwa fotony z p-Ps maja skorelowane, prostopadle polaryzacje ... audyt zakresu: co model mowi, a czego z zasady
+nie moze powiedziec.  Ta granica powinna stac w Artykule" (kierunek 4 po pytaniu o rozszerzenia).
+
+PRZEGLAD PRZED PREREGIEM (ujawniony):
+  Kod: modules/contact_annihilation.hpp:76-97 i struct ContactAnnihilationPhotons (linia 132): 2 gamma = dwa fotony przeciwbiezne wzdluz osi izotropowej,
+  x = 1 kazdy; pola: count, direction, fraction, normalSpinCosine, orderedSpinCorrelation -- brak polaryzacji.  grep 'polari' w modules: polaryzacja
+  fotonu tylko dla E1 (multipole_photons.hpp:234, audyt 644) i plaszczyzny 3 gamma (588); anihilacja w locie (1306-1309) tez bez polaryzacji.
+  Model.md: brak 'Shaknov', 'Bell'; 'splatan' tylko dla spinow (rzuty #7, 1302).
+  Literatura (wyszukiwanie 2026-12-26; PDF Kasday i Bohm-Aharonov niedostepne -- timeout; liczby z przegladow Y. Shi, arXiv:2502.06458 i 2507.13582):
+  Wu, Shaknov, Phys. Rev. 77, 136 (1950): stosunek koincydencji (plaszczyzny prostopadle / rownolegle) 2,04 +- 0,08 przy theta ~ 82 st.;
+  teoria dla ich geometrii 2,00; idealnie 2,85 przy 82 st. (Pryce-Ward; Snyder, Pasternack, Hornbostel, Phys. Rev. 73, 440 (1948)).
+  Bohm, Aharonov, Phys. Rev. 108, 1070 (1957): stany iloczynowe / mieszanina Furry'ego daja "bardzo rozne" wyniki (liczby nieodczytane).
+  Kasday, Ullman, Wu, Nuovo Cimento B 25, 633 (1975): zgodnosc z QM, niezgodnosc z nierownoscia Bella przy dwoch zalozeniach pomocniczych
+  (idealny pomiar polaryzacji; wzor QM rozpraszania Comptona); geometria Wu-Shaknova (0 / 90 st.) sama Bella nie testuje (Clauser: model LHV).
+  Watts i in., Nat. Commun. 12, 2646 (2021): splatanie polaryzacji fotonow 511 keV w podwojnym rozpraszaniu Comptona (do PET).
+
+RACHUNEK (chk1371.py): Klein-Nishina dla fotonu 511 keV o polaryzacji liniowej: czynnik a - b cos^2(phi), eps = 1/(2 - cos theta), a = eps + 1/eps,
+  b = 2 sin^2 theta; jako operator na polaryzacji M = (a - b/2) I - (b/2)(cos 2phi sz + sin 2phi sx).  Czestosc koincydencji = Tr[(M1 x M2) rho].
+  (i) stan splatany p-Ps (|xy> - |yx>)/sqrt2: R_QM = N(90)/N(0);
+  (ii) dowolny stan rozdzielny, symetryczny wzgledem obrotu wokol osi (zrodlo J = 0): czlon zalezny od Delta = (b1 b2 / 8) <Q1Q2 + U1U2> cos 2 Delta,
+       |<Q1Q2 + U1U2>| <= 1 dla stanow rozdzielnych, = 2 dla stanu p-Ps -> modulacja co najwyzej polowa; R_sep(theta1, theta2) przy granicy;
+  (iii) model z klasycznymi fotonami o okreslonej polaryzacji prostopadlej, kat wspolny losowy (Furry) -- szczegolny przypadek (ii), na granicy.
+  Siatka theta1, theta2 w [30, 150] st., krok 0,5 st.
+REGULY:
+Z1 (GLOWNA): stan koncowy 2 gamma w silniku nie niesie polaryzacji (grep struct ContactAnnihilationPhotons i drawContactAnnihilationPhotons:
+  zadnego pola ani losowania polaryzacji) -- model nie przewiduje stosunku Wu-Shaknova.  Przewidywanie TAK.
+Z2 (kontrola): R_QM(82, 82) w [2,80; 2,90] (literatura 2,85) i R_Furry(82, 82) = R_sep na granicy do 1e-9.  Przewidywanie TAK.
+Z3: max po siatce R_sep < 2,04 - 4 x 0,08 = 1,72 (stany rozdzielne -- w tym klasyczne fotony z polaryzacja -- wykluczone przez pomiar Wu-Shaknova
+  niezaleznie od geometrii, bo skonczona geometria tylko obniza stosunek).  Przewidywanie TAK.
+WNIOSEK DO ZAPISU (niezaleznie od Z): (a) model milczy o polaryzacji fotonow anihilacji; (b) rozszerzenie w duchu modelu (kazdy foton = klasyczny
+  mod z wlasna polaryzacja) jest wykluczone przez Wu-Shaknova, o ile pojedynczy foton rozprasza sie wg Kleina-Nishiny; (c) lokalne pola nie
+  naruszaja nierownosci Bella (twierdzenie Bella) -- dla fotonow anihilacji naruszenie wymaga zalozen pomocniczych (Kasday 1975), wiec granica
+  z (b) jest ostrzejsza i nie zalezy od testu Bella; (d) jedyna droga zgodna z pomiarem: stan polaryzacji pary jako import (czesc #11, QED),
+  jak wybor singlet / tryplet (zasada III).  Zapis: Artykul 5.2 (po tabeli anihilacji, 1364), Model.md, README, log.

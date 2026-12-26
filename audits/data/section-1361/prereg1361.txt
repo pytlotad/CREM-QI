@@ -23,3 +23,40 @@ W2: wodor F = 0 i F = 1 ze wszystkich trzech startow (6 biegow): dL > +1e-3 albo
 W3: kazdy bieg Ps z |L_end - 1/2| <= 0,02 ma |dpr - round(dpr)| <= 0,05 (chi spojne tam, gdzie dotarl).  Przewidywanie TAK.
 RAPORT (nie werdykt): tabela L_start, L_mid, L_end, dL, J_r, dpr, cch, R dla kazdego kanalu osobno; tempo dL / (U0 dt).
 NIEROZSTRZYGNIETA: brak pliku, brak '# END', STOP, albo < 100 cykli w oknie.
+
+UZUPELNIENIE 1 (2026-12-26 21:14:10)
+CZASY: prereg 19:28:11 (commit 4c1dfc97); biegi 19:29 - 21:11:48 (ALLDONE, 12 / 12 z '# END', bez STOP); analiza 21:11:54 (out/ana1361.txt).
+  W trakcie biegow nie czytano plikow wynikowych (tylko linie 'done' w out/runs1361.log).
+ODSTEPSTWA: brak.  Biegi zarchiwizowane: runs/runs1361.tar.xz (out/runs usuniete); scratch s1361 usuniety.
+WYNIKI (kazdy kanal osobno; L0 = 0,95 x L/J startu):
+  start  kanal     L0       L_mid    L_end    dL        dL/(U0 dt)  J_r      dpr       cch     wychwyt (cykl)  R
+  W60    H F0      0.57000  0.60203  0.62379  +0.02176  +0.235      0.37622  +0.37622  0.8630  8905            1.0919
+  W60    H F1      0.57000  0.60192  0.61912  +0.01720  +0.186      0.38089  +0.38089  0.8541  8906            1.0919
+  W60    Ps o      0.57004  0.59839  0.57331  -0.02508  -0.171      0.42672  -0.07328  0.9127  1087            1.0853
+  W60    Ps p      0.57004  0.59809  0.57284  -0.02525  -0.172      0.42713  -0.07287  0.9126  1087            1.0858
+  W75    H F0      0.71250  0.74581  0.76522  +0.01941  +0.210      0.23478  +0.23478  0.9122  8890            1.1006
+  W75    H F1      0.71250  0.74535  0.76338  +0.01803  +0.195      0.23662  +0.23662  0.9086  8890            1.1006
+  W75    Ps o      0.71252  0.75045  0.74555  -0.00490  -0.033      0.25445  -0.24555  0.9301  1104            1.0988
+  W75    Ps p      0.71252  0.75037  0.74605  -0.00432  -0.029      0.25392  -0.24608  0.9282  1104            1.0988
+  W90    H F0      0.85500  0.88855  0.90202  +0.01347  +0.146      0.09798  +0.09798  0.9395  8948            1.1109
+  W90    H F1      0.85500  0.88863  0.90272  +0.01409  +0.152      0.09728  +0.09728  0.9442  8948            1.1109
+  W90    Ps o      0.85501  0.89928  0.90023  +0.00096  +0.007      0.09976  -0.40024  0.9311  1116            1.1093
+  W90    Ps p      0.85501  0.89919  0.89987  +0.00068  +0.005      0.10010  -0.39990  0.9402  1116            1.1094
+WERDYKTY:
+  W1 (GLOWNA): NIE -- Ps W90 (o i p) koncza przy L 0,900 / 0,900, blizej 1 niz 1/2; W60 i W75 spelniaja nierownosc.
+  W2: TAK -- wodor F = 0 i F = 1, wszystkie trzy starty: dL od +0,0135 do +0,0218 (> +1e-3).
+  W3: TAK, ale PUSTO -- zaden bieg Ps nie konczy w |L_end - 1/2| <= 0,02 (najblizej W60: 0,573), wiec regula nie miala czego sprawdzac.
+PO FAKCIE (nie werdykt):
+  - Nierownosc W1 byla slaba: starty W60 (L0 0,570) i W75 (L0 0,7125) juz na starcie leza blizej 1/2 niz 1, wiec ich "TAK" nie pokazuje ruchu.
+    Ruch pokazuje znak dL: Ps W60 -0,025 (ku 1/2), W75 -0,005 (prawie stoi), W90 +0,001 (stoi); wodor dodatni na wszystkich startach.
+  - We wszystkich 12 biegach J_r + L = 1,000 (do 3e-4): wychwyt dzialania calkowitego J = 1 nastepuje szybko (Ps ~1100 cykli, wodor ~8900),
+    a L po wychwycie zmienia sie wolno; torus 1S nie jest jednym punktem, tylko rodzina J = 1 z dryfem L.
+  - Ps: na poczatku L rosnie (L_mid > L0 o 0,028 - 0,044, faza wychwytu), potem przy W60 spada; tempo |dL / (U0 dt)| 0,17 przy W60 jest
+    porownywalne z wodorem (0,15 - 0,24), przy W75 / W90 piec do trzydziestu razy mniejsze.  Dla Ps dpr = J_r - 1/2 (n_T = 2, suma spinow 0):
+    poza elipsa Langera chi nie jest spojne, wiec dryf L to moment sily psi (950), nie zatrzask chi.
+  - Ps mialo krotszy bieg w cyklach (TEND 60000: ~4870 cykli wobec ~24600 dla wodoru), ale wiecej czasu U0 x t (0,24 wobec 0,15).
+  - o-Ps i p-Ps roznia sie w L_end najwyzej o 5e-4 (W60 4.7e-4, W75 5.0e-4, W90 3.6e-4); kierunek dryfu ten sam w obu kanalach.
+DECYZJA: Regula fazy chi na obieg (1354 - 1358) wskazuje torus spojny, ale dynamika local1325 nie przenosi Ps ze startow L/J 0,75 i 0,9 na elipse
+  Langera w 60000 j.a.; tylko start 0,6 dryfuje ku 1/2.  Wybor torusu 1S Ps zostaje warunkiem stanu poczatkowego (jak w 1357), nie wynikiem dynamiki
+  z dowolnego startu; wodor idzie ku kolu ze wszystkich startow (zgodnie z 1357).  Zdanie w szkicu 3.1 ("ta sama regula wybiera ... ksztalt torusu")
+  dostaje zastrzezenie.  Kod bez zmian.

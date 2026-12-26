@@ -12753,6 +12753,10 @@ Tempo anihilacji pozytonium zależy w modelu od jednej liczby: rozmiaru strefy, 
 
 Prototyp liczy pola w płaszczyźnie orbity. Sprawdziliśmy, co by dało przejście do trzech wymiarów. Do przeniesienia prototypu do silnika nie przybliża to wcale, bo przeszkody leżą gdzie indziej. Pamięć nie jest problemem (kilkadziesiąt megabajtów), za to obliczenia byłyby ok. 20 razy wolniejsze. Znaleźliśmy też słabość starego trybu „prawie 3D”: obraca on pole razem z orbitą i po cichu wyłącza fazę spinu wodoru, więc nie nadaje się do obecnych ustawień. Pytanie, czy pole zostaje spójne, gdy orbita się obraca, ma sens tylko dla stanów ze spinem nachylonym do orbity, nie dla stanu podstawowego.
 
+#### Czy para sama wybiera swoją orbitę podstawową (audyt 1361)
+
+Puściliśmy wodór i pozytonium z orbit pośrednich, między wydłużoną elipsą a kołem, żeby sprawdzić, czy każda para sama dojdzie do swojej orbity podstawowej. Wszystkie symulacje szybko łapią właściwy poziom energii, ale kształt orbity zmienia się potem powoli. Wodór z każdego startu przesuwa się ku kołu, tak jak trzeba. Pozytonium przesuwa się ku swojej elipsie tylko z najbardziej wydłużonego startu; z dwóch pozostałych stoi w miejscu. Główna reguła testu wyszła więc NIE: reguła z poprzednich kroków mówi, na której orbicie fala jest spójna, ale dla pozytonium nie przyciąga do niej z każdego startu. Kształt orbity podstawowej pozytonium zostaje warunkiem początkowym, a nie wynikiem dynamiki.
+
 #### Ile kontaktu daje złapana orbita (audyt 1360)
 
 Sprawdziliśmy, jak często para na orbicie złapanej przez prototyp zbliża się do zderzenia, bo od tego zależy, jak szybko pozytonium anihiluje. Na eliptycznej orbicie, na którą prototyp łapie pozytonium, ta „gęstość kontaktu” jest pełna, taka jak w silniku. Na orbicie kołowej jest o połowę mniejsza i czasy życia wychodzą dwa razy za długie. Z pełną gęstością czasy życia p-Ps (125,15 ps) i o-Ps (142,06 ns) zgadzają się z pomiarami. Samo tempo anihilacji nadal bierzemy z elektrodynamiki kwantowej; prototyp dostarcza tylko orbitę.

@@ -16374,6 +16374,10 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
        L_kep = L kolumny do 8e-5 (K2 TAK); kolo p-Ps 0.500007, o-Ps 0.502190 (K3 NIE; o-Ps J_r 0.0044); tau p-Ps 125.152 ps (z +0.37), o-Ps 142.059 ns (z +0.84);
        wodor rho 0.502 kolo, 0.948 / 0.942 elipsa (F = 0 / F = 1).
 1360b. DECYZJA.  Tempo anihilacji zostaje importem #11; torus Langera daje pelna gestosc (tozsamosc 1184 na orbicie zlapanej); kod bez zmian.
+1361.  Wybor torusu 1S z dynamiki (12 biegow local1325, starty L/J 0.6 / 0.75 / 0.9, ustawienia 1357): W1 NIE (glowna; Ps W90 o / p L_end 0.90023 / 0.89987);
+       Ps W60 0.57331 / 0.57284 (dL -0.025), W75 0.74555 / 0.74605 (dL -0.005); W2 TAK (wodor F = 0 / F = 1: L_end 0.62379 / 0.61912, 0.76522 / 0.76338,
+       0.90202 / 0.90272, dL +0.013 ... +0.022); W3 TAK pusto; J_r + L = 1.000 we wszystkich 12 biegach.
+1361b. DECYZJA.  Regula fazy chi wskazuje torus spojny, ale nie jest atraktorem Ps z dowolnego startu; torus 1S Ps = warunek stanu poczatkowego; kod bez zmian.
 1362.  Przeglad zakresu pol psi i chi w 3D (offline; 1361 w toku): 0 / 24 pozycji 1324 zmienia status (G1 TAK, glowna); D3 1 = pole wspolbiezne,
        pomija SPHI / AEPSI / SOQ / DIRK / SPS bez ostrzezenia, SSD zablokowane (G2 TAK); 3D wodor 33 MB, Ps 17 MB, jadro x 21,4;
        precesja przy spinie 60 st.: wodor 8,9 rad w biegu, Ps 1,8 rad.

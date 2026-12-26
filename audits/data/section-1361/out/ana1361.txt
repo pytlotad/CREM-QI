@@ -1,0 +1,16 @@
+  W60_H_F0.txt cykle 24628 END True STOP False: L0 0.57000 L_mid 0.60203 L_end 0.62379 dL +0.02176 (dL/(U0 dt) +0.235) J_r 0.37622 dpr +0.37622 cch 0.8630 wychwyt w cyklu 8905, R 1.0919
+  W60_H_F1.txt cykle 24628 END True STOP False: L0 0.57000 L_mid 0.60192 L_end 0.61912 dL +0.01720 (dL/(U0 dt) +0.186) J_r 0.38089 dpr +0.38089 cch 0.8541 wychwyt w cyklu 8906, R 1.0919
+  W60_Ps_o.txt cykle 4865 END True STOP False: L0 0.57004 L_mid 0.59839 L_end 0.57331 dL -0.02508 (dL/(U0 dt) -0.171) J_r 0.42672 dpr -0.07328 cch 0.9127 wychwyt w cyklu 1087, R 1.0853
+  W60_Ps_p.txt cykle 4866 END True STOP False: L0 0.57004 L_mid 0.59809 L_end 0.57284 dL -0.02525 (dL/(U0 dt) -0.172) J_r 0.42713 dpr -0.07287 cch 0.9126 wychwyt w cyklu 1087, R 1.0858
+  W75_H_F0.txt cykle 24623 END True STOP False: L0 0.71250 L_mid 0.74581 L_end 0.76522 dL +0.01941 (dL/(U0 dt) +0.210) J_r 0.23478 dpr +0.23478 cch 0.9122 wychwyt w cyklu 8890, R 1.1006
+  W75_H_F1.txt cykle 24623 END True STOP False: L0 0.71250 L_mid 0.74535 L_end 0.76338 dL +0.01803 (dL/(U0 dt) +0.195) J_r 0.23662 dpr +0.23662 cch 0.9086 wychwyt w cyklu 8890, R 1.1006
+  W75_Ps_o.txt cykle 4867 END True STOP False: L0 0.71252 L_mid 0.75045 L_end 0.74555 dL -0.00490 (dL/(U0 dt) -0.033) J_r 0.25445 dpr -0.24555 cch 0.9301 wychwyt w cyklu 1104, R 1.0988
+  W75_Ps_p.txt cykle 4867 END True STOP False: L0 0.71252 L_mid 0.75037 L_end 0.74605 dL -0.00432 (dL/(U0 dt) -0.029) J_r 0.25392 dpr -0.24608 cch 0.9282 wychwyt w cyklu 1104, R 1.0988
+  W90_H_F0.txt cykle 24628 END True STOP False: L0 0.85500 L_mid 0.88855 L_end 0.90202 dL +0.01347 (dL/(U0 dt) +0.146) J_r 0.09798 dpr +0.09798 cch 0.9395 wychwyt w cyklu 8948, R 1.1109
+  W90_H_F1.txt cykle 24628 END True STOP False: L0 0.85500 L_mid 0.88863 L_end 0.90272 dL +0.01409 (dL/(U0 dt) +0.152) J_r 0.09728 dpr +0.09728 cch 0.9442 wychwyt w cyklu 8948, R 1.1109
+  W90_Ps_o.txt cykle 4869 END True STOP False: L0 0.85501 L_mid 0.89928 L_end 0.90023 dL +0.00096 (dL/(U0 dt) +0.007) J_r 0.09976 dpr -0.40024 cch 0.9311 wychwyt w cyklu 1116, R 1.1093
+  W90_Ps_p.txt cykle 4869 END True STOP False: L0 0.85501 L_mid 0.89919 L_end 0.89987 dL +0.00068 (dL/(U0 dt) +0.005) J_r 0.10010 dpr -0.39990 cch 0.9402 wychwyt w cyklu 1116, R 1.1094
+W1 (GLOWNA): NIE (Ps o i p, 6 biegow: L_end blizej 1/2 niz 1)
+W2: TAK (wodor F = 0 i F = 1, 6 biegow: dL > +1e-3 albo |L_end - 1| <= 0,02)
+W3: TAK (Ps z |L_end - 1/2| <= 0,02: |dpr - round(dpr)| <= 0,05)
+kanaly: wodor F = 0, F = 1; Ps o-Ps, p-Ps -- kazdy osobno

@@ -1,0 +1,23 @@
+== S3: spojnosc chi po wychwycie (sredni cch w ostatnich 20 % cykli; prog 0,8)
+  section-1347 G10_H_F1.txt       J koniec 0.99988; dpr na obieg sr. -0.00001; nT sr. 2.00; cch sr. 0.8874 (min 0.8850, max 0.8913) -> spojne
+  section-1347 G10_H_F0.txt       J koniec 0.99988; dpr na obieg sr. -0.00001; nT sr. 2.00; cch sr. 0.8874 (min 0.8850, max 0.8913) -> spojne
+  section-1347 G10_Ps_o.txt       J koniec 1.00083; dpr na obieg sr. -0.50000; nT sr. 2.00; cch sr. 0.6270 (min 0.6054, max 0.6560) -> niespojne
+  section-1347 G10_Ps_p.txt       J koniec 1.00081; dpr na obieg sr. -0.50000; nT sr. 2.00; cch sr. 0.6263 (min 0.6049, max 0.6550) -> niespojne
+  section-1338 L95_H_F0_u10.txt   J koniec 0.99988; dpr na obieg sr. -0.00001; nT sr. 2.00; cch sr. 0.8854 (min 0.8815, max 0.8910) -> spojne
+  section-1338 L95_H_F1_u10.txt   J koniec 0.99988; dpr na obieg sr. -0.00001; nT sr. 2.00; cch sr. 0.8863 (min 0.8828, max 0.8913) -> spojne
+  section-1335 L95_Ps_o.txt       J koniec 1.00014; dpr na obieg sr. -0.49558; nT sr. 2.00; cch sr. 0.6444 (min 0.3798, max 0.7958) -> niespojne
+  section-1335 L95_Ps_p.txt       J koniec 0.99990; dpr na obieg sr. -0.49995; nT sr. 2.00; cch sr. 0.5082 (min 0.4523, max 0.5751) -> niespojne
+  arytmetyka przyrostu fazy chi na obieg kola (J_r = 0, dwa kroki Maslowa -pi/2), w jednostkach pi, mod 2:
+    Ps teraz (bez spinora)            : -1 + 2 sum m_s = -1 -> 1 pi mod 2 pi (naprzemienne slady)
+    wodor m_s +1/2 (SPHI)             : -1 + 2 sum m_s = 0 -> 0 pi mod 2 pi (spojne (0))
+    Ps SPHI obu: o-Ps (+1/2, +1/2)    : -1 + 2 sum m_s = 1 -> 1 pi mod 2 pi (naprzemienne slady)
+    Ps SPHI obu: (-1/2, -1/2)         : -1 + 2 sum m_s = -3 -> 1 pi mod 2 pi (naprzemienne slady)
+    Ps SPHI obu: p-Ps (+1/2, -1/2)    : -1 + 2 sum m_s = -1 -> 1 pi mod 2 pi (naprzemienne slady)
+    Ps SPHI jednej czastki m_s +1/2   : -1 + 2 sum m_s = 0 -> 0 pi mod 2 pi (spojne (0))
+== S4: warunek 1125 n - L - 1/2 + suma m_s calkowite przy n = 1, L = 1
+  wodor F = 0 / F = 1 (m_s elektronu +-1/2): 0, -1 -> TAK
+  o-Ps (suma +-1)                         : 1/2, -3/2 -> NIE
+  p-Ps (suma 0)                           : -1/2 -> NIE
+S3: wodor TAK (4 biegow), Ps NIE (4 biegow)
+S4: wodor F = 0 / F = 1 (m_s elektronu +-1/2): TAK; o-Ps (suma +-1): NIE; p-Ps (suma 0): NIE
+kanaly: wodor F = 0, F = 1; Ps o-Ps, p-Ps -- kazdy osobno

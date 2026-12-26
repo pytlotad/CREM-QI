@@ -29,3 +29,27 @@ DECYZJA: S2 NIE -> SPHI dla Ps pozostaje odrzucone (1140), wodor bez zmian; S3 /
 S2 TAK -> nowy kandydat (biegi Ps z faza spinora) do decyzji autora.
 
 PLIKI: prereg1354.txt, PROVENANCE.txt, ana1354.py (S3, S4) -> out/ana1354.txt, out/review1354.txt (S1, S2).  Kod modelu bez zmian.
+
+UZUPELNIENIE 1 (2026-12-26 17:14:22)
+CZASY: prereg 17:12:49 (commit 06d72029); ana1354.py i przeglad Model.md 17:13-17:14.
+ODSTEPSTWA: brak.  Biegi 1352 trwaly w tle; ich wynikow nie czytalem.
+WYNIKI (out/ana1354.txt, out/review1354.txt):
+S1: lista w review1354.txt (1149, 1201, 1205, 1211, 1212, 1214, 1215, 1222, 1267 i porzadkowe).
+S3: sredni cch w ostatnich 20 % cykli: wodor F = 0 0,8874 / 0,8854, F = 1 0,8874 / 0,8863 (1347 G10 / 1338 u10), dpr na obieg -0,00001;
+    o-Ps 0,6270 / 0,6444, p-Ps 0,6263 / 0,5082 (1347 G10 / 1335 L95), dpr na obieg -0,500 / -0,496; nT = 2,00 wszedzie.
+    Arytmetyka: Ps teraz -pi (naprzemienne slady), wodor (m_s 1/2) 0, Ps ze spinorem obu czastek -pi lub +pi (o-Ps, p-Ps, (-,-) -- naprzemienne),
+    spojne byloby tylko Ps ze spinorem jednej czastki (lamie symetrie e+ / e-).
+S4: n - L - 1/2 + suma m_s przy n = 1, L = 1: wodor 0 / -1 (TAK); o-Ps 1/2 / -3/2 (NIE); p-Ps -1/2 (NIE).
+WERDYKTY:
+S2 (GLOWNA): NIE -- nic po 1140 nie usuwa powodu odrzucenia; sciezka ciagla daje spin Ps do 1e-3 (1214, 1222, 1267).
+S3: wodor TAK (F = 0 i F = 1, 4 biegi), Ps NIE (o-Ps i p-Ps, 4 biegi).
+S4: wodor TAK (F = 0 i F = 1), o-Ps NIE, p-Ps NIE.
+PO FAKCIE (nie werdykt):
+- Faza spinora obu czastek nie naprawia spojnosci chi w Ps: dwa spiny 1/2 daja calkowita sume m_s, wiec przesuniecie fazy na obieg jest
+  wielokrotnoscia 2 pi i krok Maslowa -pi zostaje -- to ta sama arytmetyka co P1 z 1140 (0 mod 2 pi), teraz widoczna w polu chi.
+- Kolowa orbita n = 1 (L = 1, J_r = 0) jest torusem spojnym dla wodoru (L = |kappa| = 1, 1S1/2 Diraca), ale nie dla Ps -- spojny torus 1S
+  Ps to orbita Langera L = 1/2, J_r = 1/2 (badana w 1261-1267).  Wychwyt Ps na kolo n = 1 w 1335-1352 jest wiec wychwytem na torus psi,
+  nie na stan 1S Ps modelu; wynik R sie nie zmienia, bo sila chi na kole nie zmienia J (1353).
+DECYZJA: SPHI dla Ps pozostaje odrzucone (1140); wodor bez zmian (SPHI, AEPSI 2).  Roznica wodor / Ps w zegarze chi jest fizyczna
+(jeden spin zwiazany z rozeta wobec dwoch rownorzednych), a nie niespojnoscia ustawien.  Szkic 3.1 PL / EN: zastrzezenie o orbicie Ps n = 1.
+Kod bez zmian.

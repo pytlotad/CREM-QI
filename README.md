@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### To nie siatka (audyt 1347)
+
+Pole w prototypie jest zapisane na siatce punktów i odczytywane między nimi przez interpolację. Sprawdziliśmy, czy to właśnie ten odczyt tworzy niewyjaśnioną resztę odchyłki z poprzedniego kroku. Powtórzyliśmy wciąganie na orbitę przy siatce półtora i dwa razy gęstszej, bez zmiany programu, w wodorze (oba stany spinu) i w pozytonium (para i orto). Najpierw upewniliśmy się, że ręczne podanie rozmiaru siatki daje dokładnie to samo co ustawienie automatyczne. Reszta się nie zmniejszyła: przy gęstszej siatce wyszła nawet o kilka procent większa i przestaje się zmieniać. Siatka nie jest więc przyczyną. Odchyłka to cecha samego pola w miejscu cząstki i nie zależy od siły prowadzenia. Zostało do sprawdzenia drobne drganie promienia orbity.
+
 #### Mała odchyłka gradientu fazy tylko częściowo wyjaśniona (audyt 1346)
 
 W rachunku czasu wciągania na orbitę została mała, niewyjaśniona odchyłka: zmierzona szybkość zmiany fazy pola wzdłuż orbity wychodziła odrobinę mniejsza niż J, o kilka dziesiątych procenta daleko od poziomu i coraz mniej bliżej niego. Sprawdziliśmy proste wyjaśnienie: opóźnienie fazy waha się trochę w trakcie jednego obiegu, a sposób, w jaki liczyliśmy szybkość z danych, mógł to przekładać na pozorną odchyłkę. Z zapisu programu wynika dokładnie, ile to daje, i dało się to policzyć z zapisanych biegów bez nowych symulacji. Wynik: to wyjaśnia tylko około jednej czwartej odchyłki w wodorze, w obu stanach spinu. W pozytonium (para i orto) wyjaśnia jeszcze mniej. Reszta to prawdziwa różnica w polu w miejscu cząstki, której nasza prosta suma śladów nie widzi. Podejrzewamy drobne drgania promienia orbity albo sposób odczytu pola z siatki.

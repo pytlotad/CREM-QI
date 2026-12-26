@@ -25,3 +25,15 @@ UJAWNIENIE.  Znane: 1335 - 1346.  Wartosci g / J, cps przy U0 1e-6 (archiwum 133
 DECYZJA (z gory).  h TAK -> reszta odchylki gradientu to blad interpolacji siatki; gradient pola rowna sie J (po cps i siatce); szkic 3.1:
   zdanie o siatce; rozwazyc DX = W/10 w dalszych biegach.  h NIE -> siatka wykluczona; nastepny krok ruch radialny (offline).  K1 NIE -> W / DX
   jawnie nie odtwarzaja WAUTO, wynik bez interpretacji.  Kod bez zmian.
+UZUPELNIENIE 1 (2026-12-26 16:03:42)
+CZASY.  Biegi 15:27:24 - 16:03:23 (7 biegow, .err puste); analiza 16:03.
+ODSTEPSTWA.  Brak.
+WYNIKI (out/ana1347.txt).  K1 TAK (3627 / 3627 wierszy).  Reszta g / (J cps) - 1, max po przedzialach (J 0,9575):
+  H F = 0 i F = 1 (identyczne): W/5 -0,00193, W/7,5 -0,00200, W/10 -0,00204; caly profil W/10 -0,00204 -0,00095 -0,00082 -0,00044 -0,00036 -0,00027
+  -0,00008 -0,00009.  o-Ps: W/5 -0,00322, W/10 -0,00331.  p-Ps: W/5 -0,00330, W/10 -0,00340.  cps - 1 bez zmian z siatka (do 1e-5).
+  t U0 wychwytu: H 0,05184 / 0,05184 / 0,05183 (W/5, W/7,5, W/10); o-Ps 0,05191 / 0,05191; p-Ps 0,05186 / 0,05191.
+WERDYKTY.  K1 TAK; H1347h (GLOWNA) NIE w H F = 0 i F = 1 (wykladnik -0,08); H1347p NIE w o-Ps i p-Ps.  Zgodne z przewidywaniem (sklonnosc NIE).
+PO FAKCIE (nie werdykt).  Reszta zbiega z siatka do wartosci o ~6 % wiekszej niz przy W/5 (roznica W/7,5 -> W/10 dwa razy mniejsza niz
+  W/5 -> W/7,5): przy W/5 siatka nieco zmniejsza odchylke, nie tworzy jej.  W wodorze reszta przy U0 1e-6 (-0,00193) jak przy 2e-7 (1346:
+  -0,00185) -- nie zalezy od U0.  Czas wychwytu od siatki do 2e-4 wzglednie.
+DECYZJA.  Zgodnie z DECYZJA z gory dla h NIE: siatka wykluczona jako przyczyna reszty; nastepny krok ruch radialny (offline).  Kod bez zmian.

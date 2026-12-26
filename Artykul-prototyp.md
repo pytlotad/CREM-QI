@@ -134,6 +134,7 @@ $t=5\cdot10^3$ j.a.
 | 3.1 | wychwyt w polu wczytanym z orbity $J=1$ | 1344 | `local1325.cpp` |
 | 3.1 | opóźnienie wychwytu od długości pola $N$ | 1345 | `local1325.cpp` |
 | 3.1 | odchyłka gradientu a rozrzut $D$ w cyklu | 1346 | offline (kolumny PHD `local1325.cpp`) |
+| 3.1 | odchyłka gradientu a siatka ($DX=W/7{,}5$, $W/10$) | 1347 | `local1325.cpp` |
 | 3.1 | $E=$ Bohr($J$); stan ciemny | 954; 876, 877 | `local952.cpp`; `local876.cpp`, `local877.cpp` |
 | 3.1 | $L$ i $J_r$ jako atraktory | 1017; 953; 1018 | `local1017.cpp`; `local952.cpp`; `lock744.cpp` |
 | 3.2 | Sommerfeld, precesja apsyd | 906–945 | `local904.cpp`, `local923.cpp` |
@@ -171,7 +172,7 @@ wszystkich $U_0$ (do 1 %): rośnie od 0,77 przy $J=0{,}9575$ do 0,99 przy $J=0{,
 $\sin2\pi(1-J)$ [1339]. Stała 0,052 jest całką tej krzywej od 0,95 do 0,995. Tempo dąży do $U_0$, bo opóźnienie fazy pola
 $D=\arg\psi-\varphi$ dąży do $\pm\pi/2$, czyli do największego momentu siły potencjału $V=U_0\cos D$: średnie $|\sin D|$ w cyklu rośnie
 od 0,805 przy $J=0{,}9575$ do 0,996 (wodór, $F=0$ i $F=1$), 0,987 (o-Ps) i 0,988 (p-Ps) przy $J=0{,}9925$, a cały moment pochodzi z pola $\psi$ [1341].
-Moment siły na orbitę wynosi z samej postaci siły dokładnie $U_0\sin D\,\partial_\theta\arg\psi$ (człon amplitudy znika), a gradient fazy pola wzdłuż orbity równa się $J$ do 0,41 % (wodór $F=0$ i $F=1$ do 0,26 %, o-Ps i p-Ps do 0,41 %); $J$ zmienia się tylko przez ten moment (do $5\cdot10^{-5}$ w wodorze i 0,21 % w Ps), więc $dJ/dt=U_0J\sin D$ [1341, 1343]. Odchyłka gradientu od $J$ nie wynika z dryfu $J$ między śladami; jej przyczyny nie znamy [1343]. Rozrzut $D$ w obrębie cyklu ($|\langle e^{iD}\rangle|=1-0{,}34(1-J)^2$, tak samo w wodorze i Ps) wyjaśnia z niej tylko 25–30 % w wodorze i mniej w Ps; reszta, $-(0{,}6$–$1{,}1)(1-J)^2$, to prawdziwa różnica gradientu w miejscu cząstki [1346]. Samo $D$ wynika bez parametrów
+Moment siły na orbitę wynosi z samej postaci siły dokładnie $U_0\sin D\,\partial_\theta\arg\psi$ (człon amplitudy znika), a gradient fazy pola wzdłuż orbity równa się $J$ do 0,41 % (wodór $F=0$ i $F=1$ do 0,26 %, o-Ps i p-Ps do 0,41 %); $J$ zmienia się tylko przez ten moment (do $5\cdot10^{-5}$ w wodorze i 0,21 % w Ps), więc $dJ/dt=U_0J\sin D$ [1341, 1343]. Odchyłka gradientu od $J$ nie wynika z dryfu $J$ między śladami; jej przyczyny nie znamy [1343]. Rozrzut $D$ w obrębie cyklu ($|\langle e^{iD}\rangle|=1-0{,}34(1-J)^2$, tak samo w wodorze i Ps) wyjaśnia z niej tylko 25–30 % w wodorze i mniej w Ps; reszta, $-(0{,}6$–$1{,}1)(1-J)^2$, to prawdziwa różnica gradientu w miejscu cząstki [1346]. Nie tworzy jej siatka: przy $DX=W/7{,}5$ i $W/10$ reszta w wodorze ($F=0$, $F=1$) wynosi −0,00200 i −0,00204 wobec −0,00193 przy $W/5$, w o-Ps i p-Ps −0,0033 i −0,0034 wobec −0,0032 i −0,0033, i nie zależy od $U_0$ [1347]. Samo $D$ wynika bez parametrów
 z budowy pola: ślad jest nanoszony z opóźnieniem 0,3 obiegu, więc pole w miejscu cząstki to suma śladów z poprzednich obiegów,
 każdy z fazą źródła z tamtej chwili. Ta suma, policzona z historii faz biegów, odtwarza $D$ w cyklu z medianą różnicy 0,010 rad i $|\sin D|$
 w przedziałach do 0,013 we wszystkich czterech kanałach [1342]. Mapa zamknięta (ta sama suma plus wyprowadzone $dJ/dt=U_0J\sin D$, start 0,95, puste pole)

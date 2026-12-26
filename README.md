@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Co naprawdę wybiera liczbę całkowitą (audyt 1367)
+
+Jedna z prac znalezionych w poprzednim kroku tłumaczy kwantowanie orbit tym, że na stabilnej orbicie siły tarcia i napędu bilansują się w każdym obiegu. Zauważyliśmy, że w naszym prototypie taki bilans zachodzi zawsze, gdy orbita się powtarza, więc sam niczego nie wybiera. Liczbę całkowitą wybiera zgodność fazy orbity z jej śladem w polu. Zapisaliśmy to jako wniosek, bez nowych obliczeń.
+
 #### Skąd stała Plancka w regule fazy — przegląd literatury (audyt 1366)
 
 Szukaliśmy w literaturze fizycznego uzasadnienia reguły, że pełny obrót fazy fali odpowiada działaniu 2πħ. Rozdzieliliśmy dwa pytania: dlaczego obrót musi być całkowity i dlaczego jednostką jest akurat ħ. Na pierwsze są odpowiedzi częściowe, a dwie z nich opisują dokładnie mechanizm naszego prototypu: orbita sama ustawia się tam, gdzie jej ślad w polu zgadza się z nią po każdym obiegu. Na drugie nikt nie odpowiada: we wszystkich przejrzanych podejściach ħ jest parametrem, np. siłą drgań próżni albo długością fali na powierzchni cieczy w doświadczeniach z kroplami. Ta liczba zostaje więc wejściem modelu.

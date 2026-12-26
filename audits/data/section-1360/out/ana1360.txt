@@ -1,0 +1,22 @@
+1357 E_Ps_o    mu 0.500000000 cykle(20 %) 973 END True: L_kep 0.500047 L_kol 0.500078 L_kep/L_kol 0.999938 rho 0.999906 (odch. std 7.8e-04)
+1357 E_Ps_p    mu 0.500000000 cykle(20 %) 973 END True: L_kep 0.499964 L_kol 0.499995 L_kep/L_kol 0.999938 rho 1.000073 (odch. std 7.7e-04)
+1357 E_H_F0    mu 0.999455679 cykle(20 %) 4938 END True: L_kep 0.527683 L_kol 0.527725 L_kep/L_kol 0.999920 rho 0.947545 (odch. std 2.3e-03)
+1357 E_H_F1    mu 0.999455679 cykle(20 %) 4932 END True: L_kep 0.531049 L_kol 0.531090 L_kep/L_kol 0.999922 rho 0.941544 (odch. std 3.1e-03)
+1335 L95_Ps_o  mu 0.500000000 cykle(20 %) 4794 END True: L_kep 0.995639 L_kol 0.995639 L_kep/L_kol 1.000000 rho 0.502190 (odch. std 3.1e-04)
+1335 L95_Ps_p  mu 0.500000000 cykle(20 %) 4794 END True: L_kep 0.999987 L_kol 0.999986 L_kep/L_kol 1.000000 rho 0.500007 (odch. std 4.3e-05)
+1335 L95_H_F0  mu 0.999455679 cykle(20 %) 10321 END True: L_kep 0.996323 L_kol 0.996337 L_kep/L_kol 0.999986 rho 0.501850 (odch. std 1.6e-03)
+1335 L95_H_F1  mu 0.999455679 cykle(20 %) 10321 END True: L_kep 0.996323 L_kol 0.996337 L_kep/L_kol 0.999986 rho 0.501850 (odch. std 1.6e-03)
+K1 (GLOWNA): TAK (Ps o i p na elipsie Langera 1357: |rho - 1| <= 1e-3)
+K2: TAK (8 biegow: |L_kep / L_kol - 1| <= 1e-3)
+K3: NIE (Ps o i p na kole 1335 L95: |rho - 1/2| <= 1e-3)
+RAPORT (nie werdykt): czasy zycia tau = tau_silnik(rho = 1) / rho wobec pomiarow
+  p-Ps (Al-Ramadhan, Gidley 1994)    elipsa Langera  rho 1.000073: tau 125.152274 ps, pomiar 125.142349(0.026623) ps, roznica +0.009925 ps, z +0.37
+  p-Ps (Al-Ramadhan, Gidley 1994)    kolo L = 1      rho 0.500007: tau 250.319523 ps, pomiar 125.142349(0.026623) ps, roznica +125.177174 ps, z +4701.84
+  o-Ps (Vallery i in. 2003)          elipsa Langera  rho 0.999906: tau 142.059080 ns, pomiar 142.037384(0.025836) ns, roznica +0.021696 ns, z +0.84
+  o-Ps (Vallery i in. 2003)          kolo L = 1      rho 0.502190: tau 282.852478 ns, pomiar 142.037384(0.025836) ns, roznica +140.815094 ns, z +5450.34
+RAPORT (nie werdykt): wodor (nie anihiluje) -- rho skaluje kontakt Fermiego 1S
+  L95_H_F0  rho 0.501850
+  L95_H_F1  rho 0.501850
+  E_H_F0    rho 0.947545
+  E_H_F1    rho 0.941544
+kanaly: p-Ps, o-Ps; wodor F = 0, F = 1 -- kazdy osobno

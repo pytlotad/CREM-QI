@@ -25,3 +25,17 @@ K3: Ps o i Ps p na kole (1335 L95): |rho - 1/2| <= 1e-3.  Przewidywanie TAK (= 1
 RAPORT (nie werdykt): tau p-Ps i o-Ps z rho na elipsie i na kole wobec pomiarow (z); wodor F = 0 / F = 1: rho na kole i na elipsie (wodor nie anihiluje;
 rho skaluje kontakt Fermiego 1S, czyli nadsubtelna 1S z orbity -- tylko informacyjnie).  Kazdy kanal osobno.
 NIEROZSTRZYGNIETA: brak pliku, brak '# END' albo mniej niz 100 cykli w ostatnich 20 %.
+
+UZUPELNIENIE 1 (2026-12-26 19:26:00)
+CZASY: prereg 19:23:39 (commit cddc2266); analiza 19:24; dokumenty i kontrole 19:25-19:26.
+ODSTEPSTWA: brak w analizie.  Dokumenty: pierwszy przebieg doc1334 R3 NIE (odwolanie [1184] w nowym zdaniu 3.1 bez wiersza tabeli audytow); dopisane
+"1360; 1184" w wierszu tabeli PL / EN, drugi przebieg wszystkie TAK (out/doc13NN_po1360.txt = drugi przebieg).
+WYNIKI (out/ana1360.txt): elipsa Langera (1357): Ps o rho 0.999906, Ps p 1.000073; H F0 0.947545, H F1 0.941544.  Kolo (1335 L95): Ps o 0.502190
+(L_kep 0.995639), Ps p 0.500007; H F0 = F1 0.501850.  L_kep / L_kol: 0.99992-1.000000 w 8 biegach.
+Czasy: elipsa p-Ps 125.152274 ps (z +0.37 wobec 125.142349(26623) ps), o-Ps 142.059080 ns (z +0.84 wobec 142.037384(25836) ns); kolo 250.319523 ps,
+282.852478 ns.
+WERDYKTY: K1 (GLOWNA) TAK; K2 TAK; K3 NIE.
+PO FAKCIE (nie werdykt): K3 NIE przez o-Ps na kole: L 0.9956, J_r ok. 0.0044 -- ta sama liczba co faza chi na obieg -0.4956 = J_r - 1/2 (1354 / 1358,
+tabela 3.1); prog 1e-3 byl za ciasny wobec znanego stanu o-Ps na kole.  Wniosek (rho ok. 1/2 na kole, czasy dwa razy za dlugie) bez zmian.
+K1 to tozsamosc 1184 na orbicie zlapanej dynamicznie: dynamika daje gestosc, tempo anihilacji zostaje importem #11.
+DECYZJA: wynik przyjety; szkic PL / EN (zdanie 3.1, wiersz tabeli), Model.md, README, Artykul.md, log.  Kod bez zmian.

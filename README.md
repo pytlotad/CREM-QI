@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Ile kontaktu daje złapana orbita (audyt 1360)
+
+Sprawdziliśmy, jak często para na orbicie złapanej przez prototyp zbliża się do zderzenia, bo od tego zależy, jak szybko pozytonium anihiluje. Na eliptycznej orbicie, na którą prototyp łapie pozytonium, ta „gęstość kontaktu” jest pełna, taka jak w silniku. Na orbicie kołowej jest o połowę mniejsza i czasy życia wychodzą dwa razy za długie. Z pełną gęstością czasy życia p-Ps (125,15 ps) i o-Ps (142,06 ns) zgadzają się z pomiarami. Samo tempo anihilacji nadal bierzemy z elektrodynamiki kwantowej; prototyp dostarcza tylko orbitę.
+
 #### Porządek w szkicu artykułu (audyt 1359)
 
 Wyniki ostatnich ośmiu kroków dopisywaliśmy do szkicu artykułu zdanie po zdaniu w środku jednego akapitu. Uporządkowaliśmy to w obu wersjach językowych. Wyniki o czasie wciągania zostały w akapicie o wciąganiu, a wyniki o drugim polu, spinie i orbicie stanu podstawowego trafiły do osobnego akapitu z jedną regułą i tabelą czterech par cząstek. Skrypty kontrolne potwierdziły, że żadna liczba ani odwołanie nie zginęły, a wersja angielska nadal zgadza się z polską.

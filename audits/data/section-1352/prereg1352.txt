@@ -36,3 +36,26 @@ ale nie jej ksztalt -- wyprowadzenie 1,12 wymaga modelu przejscia od pustego pol
 wynik 1351 byl przypadkiem dwoch startow.
 
 PLIKI: map1352.py, ana1352.py (python3 -B ana1352.py -> out/ana1352.txt), runs/jobs1352.py, runs/all.sh, PROVENANCE.txt.
+
+UZUPELNIENIE 1 (2026-12-26 17:40:58)
+CZASY: prereg 16:40:19 (commit 53479c83); biegi 16:40:57-17:38:48 (12/12 do TEND, bez STOP; log out/runs1352.log); analiza 17:39; archiwum
+runs/runs1352.tar.xz (33 MB), out/runs usuniete.
+ODSTEPSTWA: brak.  W trakcie biegow wykonano audyty 1353 i 1354 (bez biegow) i zakolejkowano 1355 (start po ALLDONE 1352).
+WYNIKI (out/ana1352.txt):  R (R - R95) przy 0,85 / 0,97 / 0,98:
+  wodor F = 0  1,1361 (+0,0165) / 1,1294 (+0,0098) / 1,1435 (+0,0239)
+  wodor F = 1  1,1361 (+0,0165) / 1,1294 (+0,0098) / 1,1435 (+0,0239)
+  o-Ps         1,1353 (+0,0164) / 1,1283 (+0,0094) / 1,1432 (+0,0243)
+  p-Ps         1,1349 (+0,0159) / 1,1280 (+0,0090) / 1,1432 (+0,0242)
+  mapa (teoria): wodor 1,1662 / 1,1365 / 1,1488, Ps 1,1654 / 1,1381 / 1,1512; R / mapa - 1: -2,6 % (0,85), -0,6 / -0,9 % (0,97), -0,5 / -0,7 % (0,98).
+  tercje drogi ln J: nadmiar R - 1 w pierwszej tercji (1,28-1,32), druga 1,08-1,10, trzecia 1,008-1,032.
+WERDYKTY:
+H1352c (GLOWNA): NIE we wszystkich kanalach (R nie jest staly: odchylki +0,009 ... +0,024 > 0,005).
+H1352u: NIE we wszystkich kanalach (przy 0,85 wzrost +0,0159-0,0165 < 0,0175; przy 0,98 warunek spelniony, +0,024 >= 0,009).
+PO FAKCIE (nie werdykt):
+- R zalezy od startu ksztaltem U z plaskim dnem: 1,136 (0,85), 1,1196-1,1197 (0,90, Ps), 1,119-1,120 (0,95), 1,128-1,129 (0,97), 1,143-1,144
+  (0,98) -- minimum miedzy 0,90 a 0,95, nie 0,95 jak w mapie.  Kanaly jednakowe (wodor F = 0 = F = 1; o-Ps / p-Ps do 6e-4).
+- Mapa oddaje prawe ramie (0,97, 0,98) do 0,5-0,9 %, a lewe zawyza (0,90 +1,9 %, 0,85 +2,6 %): przejscie od pustego pola przy dalekim
+  starcie jest krotsze niz w mapie.  Nadmiar R - 1 zawsze siedzi w pierwszej tercji drogi (start), jak w mapie.
+- Liczba 1,12 z 1351 jest wartoscia dna, nie stala toru; dolna granica U0 t >= |ln(J_cap / J0)| (H1351i) obowiazuje przy kazdym starcie.
+DECYZJA: watek R zamkniety (gate): R zalezy od startu, mechanizm (przejscie od pustego pola) w mapie jakosciowo, ilosciowo do 2,6 %.
+Poprawki opisu 1351 ("stala ... niezaleznie od startu") w README, Artykul.md, szkicu PL / EN.  Kod bez zmian.

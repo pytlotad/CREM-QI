@@ -1,0 +1,22 @@
+PREREG 1346 2026-12-26 14:25:13 -- PRZYCZYNA ODCHYLKI g / J - 1 ~ -(1 - J)^2 Z 1343 (OFFLINE, ARCHIWUM L95 1335, KOD BEZ ZMIAN)
+Polecenie autora: "Zrobmy to: Przyczyna odchylki g/J ~ -(1 - J)^2, offline." (kandydat 2 po 1344).  Drzewo ac70c519 (audyt 1345 w toku, biegi
+w tle; ten audyt jest niezalezny: tylko odczyt archiwum 1335, jeden proces python na wolnym czwartym rdzeniu).
+PRZEGLAD.  1343: g_1343 = Nps / (Tc U0 sin thps) rowne J do 0,26 % (H) / 0,41 % (Ps); odchylka w H od -0,00257 (J 0,9575) do -0,00008 (0,9925),
+  ~ -(0,8 - 1,4)(1 - J)^2; suma sladow daje g = J do 3e-5 (H1343p NIE); przyczyna otwarta (srednia z cyklu wobec chwilowej, ruch radialny, siatka).
+WYPROWADZENIE Z KODU (local1325.cpp, przed preregiem).  Linie 552 i 638: Zps = sum he u, u = psi e^{-i phi} / |psi| = e^{iD} (probkowanie na poczatku
+  kroku), thps = arg Zps, cps = |Zps| / Tc -- wiec cps e^{i thps} = <e^{iD}> w cyklu.  Linie 275-277, 319-320, 539, 554: Nps = int U0 sin D
+  r d(arg psi)/d(polozenie wzdluz orbity) dt (wagi RK4).  Jesli gradient g jest staly w cyklu: Nps / (Tc U0) = g <sin D> = g Im<e^{iD}> =
+  g cps sin thps, wiec g_1343 = g cps.  HIPOTEZA: g = J dokladnie (jak suma sladow 1343), a odchylka 1343 to cps - 1, czyli rozrzut D w cyklu
+  (estymator z argumentu sredniej, nie z sredniej sinusa) -- nie wlasnosc pola.
+REGULY (ana1346.py -> out/ana1346.txt; te same 8 przedzialow J 0,955 - 0,995 i te same biegi L95 co 1343; kazdy kanal osobno).
+  H1346c (GLOWNA): w kazdym kanale (H F = 0, H F = 1, o-Ps, p-Ps) max po przedzialach |<g_1343 / (J cps)> - 1| <= 0,25 x max |<g_1343 / J> - 1|.
+  H1346e: w kazdym kanale cps - 1 = -k (1 - J)^2 (k dopasowane po przedzialach, srodki J) z max reszta <= 0,25 x max |cps - 1|.
+  Raporty (nie werdykt): wartosci po przedzialach; mediana na cykl |g / (J cps) - 1| wobec |g / J - 1|; (rmax - rmin) / (rmax + rmin).
+PRZEWIDYWANIA.  c TAK (tozsamosc z kodu; resztki z RK4 wobec probkowania na poczatku kroku i z wahan g w cyklu oczekiwane ~1e-5).  e TAK w wodorze;
+  w Ps niepewne (ok. 120 cykli na przedzial; odchylka 1343 w Ps nie jest monotoniczna).
+UJAWNIENIE.  Znane: 1335 - 1345 (1345 w toku, wynikow nie ogladano).  Wartosci cps w L95 widziane wczesniej tylko jako minimum w ana1341.txt
+  (cps min 0,9901 H F = 0 / F = 1, 0,9905 / 0,9904 o-Ps / p-Ps); srednich po przedzialach nie ogladano.  Test ana1346.py na plikach syntetycznych
+  (cps = 1 - 1,2 (1 - J)^2 wstawione; kod poprawny).
+DECYZJA (z gory).  c TAK -> odchylka g od J z 1343 to artefakt estymatora (rozrzut D w cyklu, cps < 1): gradient pola rowna sie J w granicy
+  dokladnosci; dJ/dt = U0 J <sin D> = U0 J cps sin thps; sprostowac zdanie "przyczyna otwarta" w 1343 (Model.md, README, Artykul, szkic 3.1).
+  c NIE -> gradient pola naprawde rozni sie od J; nastepny krok: ruch radialny / siatka.  e -- opis ksztaltu cps (raport do szkicu).  Kod bez zmian.

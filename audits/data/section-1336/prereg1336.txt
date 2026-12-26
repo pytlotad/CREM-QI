@@ -22,3 +22,22 @@ UJAWNIENIE.  Wszystkie liczby znane przed preregiem (odczyt preregow 1158, 1163,
   1335 razy U0 jest w wodorze i Ps prawie rowny (259 161 x 2e-7 wobec 12 977 x 4e-6) -- nie trafia do szkicu jako wynik, bo to dwa uklady,
   nie zmiana U0 w jednym.
 DECYZJA (z gory).  R1, R2, R3 TAK -> poprawka zostaje; NIE -> poprawka tekstu do zgodnosci ze zrodlami, raport.
+
+UZUPELNIENIE 1 (2026-12-26 06:06:39)
+CZASY.  Prereg i skrypt: commit 129696e6 (06:04); edycja szkicu i kontrola 06:05 - 06:06.
+ODSTEPSTWA.  Skrypt doc1336.py poprawiony po commicie preregu, przed werdyktem, w trzech miejscach (wylacznie wzorce wyszukiwania; liczby
+  zrodel i progi bez zmian): (1) cytat 1205 'KAPPA -2e-6 / -4e-6' mial jako napis szkicu sam napis zrodla (szkic go nie zawiera) -> napis
+  szkicu '$(2,\tfrac32)$ Ps bez spinu, te same $U_0$'; (2) przeliczenia na ueV szukaly '$-1{,}43...$', a szkic pisze '$=-1{,}43...$' ->
+  szukane '$=' + reszta; (3) to samo dla '$=1{,}3\cdot10^{-4}$ ueV' (1163).  Pierwszy przebieg: R1 NIE (6 pozycji, wszystkie z powodu (2),
+  (3)), R2 TAK, R3 TAK; drugi przebieg po poprawce: wszystkie TAK.  Tresc szkicu miedzy przebiegami bez zmian.
+WYNIKI (out/doc1336.txt).  R1: 27 cytatow TAK, 5 roznic TAK (H S -0,346 MHz = -1,431e-3 ueV; Ps S -0,365 = -1,510e-3; Ps P -0,076 =
+  -3,14e-4; Ps 1S +0,163 = +6,74e-4; o-Ps spin 2^3P +0,070 = +2,90e-4), 5 przeliczen na ueV TAK.  R2: stare zdanie usuniete, wiersz "| 2 |"
+  jeden, programy local1107 (1158), local1159 (1163, 1204, 1205, 1207), local1214 (1214), local1215 (1217) istnieja i sa wymienione.
+  R3: doc1332 52 / 52 TAK, doc1334 R1 TAK, R2 48 / 48 TAK, R3 TAK (out/doc1332_po1336.txt, out/doc1334_po1336.txt; pliki 1332 / 1334
+  przywrocone).
+WERDYKTY.  R1 (GLOWNA) TAK, R2 TAK, R3 TAK.
+PO FAKCIE (nie werdykt).  (a) Kanaly: wodor -- linia 2P sprawdzona dla F = 0 i F = 1 w [1e-8; 1e-6]; stan S (1204) bez spinu.  o-Ps --
+  czesc spinowa 2^3P (M_S = +1) i kontakt + anihilacja 1S przy dwoch U0.  p-Ps -- zadna wielkosc nie liczona przy dwoch U0 (1214 AP tylko
+  2e-6, 1217 P1 tylko 4e-6, 1325 / 1335 tylko 4e-6).  (b) Iloczyn czasu wychwytu i U0 w 1335: 259 161 x 2e-7 = 0,05183, 12 977 x 4e-6 =
+  0,05191 (stosunek 1,0015) -- zgodne z tempem ~ U0, ale to dwa uklady; test w jednym ukladzie nie zrobiony.
+DECYZJA.  Poprawka szkicu zostaje.  Kod bez zmian.

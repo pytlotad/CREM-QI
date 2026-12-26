@@ -18,13 +18,13 @@ CHK = [  # (string in the draft, string in the source, audit)
  ('$10^{-6}$ Ha, reszta', 'B (U0 1e-6)', 1158),
  ('najwyżej o 0,0062 MHz', 'roznica +0,0062', 1158), ('najwyżej o 0,0062 MHz', 'roznica -0,0062', 1158),
  ('$=2{,}6\\cdot10^{-5}$ µeV', '+2,6e-5 ueV', 1158), ('(0,0002 MHz przy $10^{-8}$ Ha)', 'roznica +0,0002', 1163),
- ('o 0,0318 MHz', 'roznica +0,0318', 1163), ('$1{,}3\\cdot10^{-4}$ µeV', '+1,3e-4 ueV', 1163),
+ ('o 0,0318 MHz', 'roznica +0,0318', 1163), ('$=1{,}3\\cdot10^{-4}$ µeV', '+1,3e-4 ueV', 1163),
  ('rozrzucie okien 0,1965 MHz', 'std okien 0,1965', 1163),
  ('$U_0=2\\cdot10^{-6}$ i $4\\cdot10^{-6}$ Ha, $Q=D/T$', 'KAPPA = KAPR = -2e-6 (k2) lub -4e-6 (k4)', 1204),
  ('1,00005 i 1,00006 (wodór)', 'ZH wodor: k2 Q 1,00005 (D - T -1,833 MHz), k4 1,00006 (-2,179 MHz)', 1204),
  ('1,00008 i 1,00010 (Ps)', 'ZP Ps:    k2 Q 1,00008 (D - T -1,482 MHz', 1204), ('1,00008 i 1,00010 (Ps)', 'k4 1,00010 (-1,847 MHz)', 1204),
  ('$-0{,}033$ i $-0{,}109$ MHz', 'k2 Q 1,000009 (D - T -0,033 MHz), k4 1,000031 (-0,109)', 1205),
- ('KAPPA -2e-6 / -4e-6', 'KAPPA -2e-6 / -4e-6', 1205),
+ ('$(2,\\tfrac32)$ Ps bez spinu, te same $U_0$', 'KAPPA -2e-6 / -4e-6', 1205),
  ('$-6{,}988$ i $-6{,}825$ MHz', 'k4 Q 1,000061 (D - T -6,988 MHz = -2,89e-2 ueV), k8 1,000059 (-6,825)', 1207),
  ('$4\\cdot10^{-6}$ i $8\\cdot10^{-6}$ Ha, $-6', 'KAPPA -4e-6 (k4) / -8e-6 (k8)', 1207),
  ('$+3655{,}151$ i $+3655{,}221$ MHz', 'UP k2 +3655,151', 1214), ('$+3655{,}151$ i $+3655{,}221$ MHz', 'UP k4 +3655,221', 1214),
@@ -51,7 +51,7 @@ for d, v in [('$-1{,}43\\cdot10^{-3}$', -0.346), ('$-1{,}51\\cdot10^{-3}$', -0.3
              ('$+6{,}7\\cdot10^{-4}$', 0.163), ('$+2{,}9\\cdot10^{-4}$', 0.070)]:
     m, e = f'{v * MHZ_UEV:+.2e}'.split('e'); k = len(d.split('{,}')[1].split('\\')[0])
     want = f'${float(m):+.{k}f}'.replace('.', '{,}') + f'\\cdot10^{{{int(e)}}}$'
-    a = d in MET and d == want; ok1 &= a; P(f'  {"TAK" if a else "NIE"}  {v:+.3f} MHz -> ueV {want!r} szkic {d!r}')
+    a = ('$=' + d[1:]) in MET and d == want; ok1 &= a; P(f'  {"TAK" if a else "NIE"}  {v:+.3f} MHz -> ueV {want!r} szkic {d!r}')
 P(f'R1 (GLOWNA) {"TAK" if ok1 else "NIE"} ({len(CHK)} cytatow + {len(ARI)} roznic + 5 przeliczen)')
 
 # ---- R2: old wording gone; new table row: programs exist and are named in the audits' own files ----

@@ -52,8 +52,8 @@ nie fizycznej: pola w przestrzeni fizycznej z fazą każdej cząstki osobno dzie
 dają wodór o $J=n\cdot1{,}000544617$ i pozytonium bez stanu $n=1$, wbrew pomiarom [1170].
 
 **Prowadzenie.** Orbita odczuwa potencjał $V=U_0\cos(\arg\psi-\varphi)$, gdzie $\varphi$ to faza zegara cząstki
-(postać P, tor 1116). Siła nie zależy od amplitudy pola, tylko od fazy, a wynik nie zależy od $U_0$ w oknie
-$[10^{-8};10^{-6}]$ Ha [1158, 1163].
+(postać P, tor 1116). Siła nie zależy od amplitudy pola, tylko od fazy. Linia $2P$ wodoru nie zależy od $U_0$ w oknie
+$[10^{-8};10^{-6}]$ Ha [1158, 1163]; poziomy Ps sprawdzono przy $U_0$ od $2\cdot10^{-6}$ do $8\cdot10^{-6}$ Ha (punkt 2.1).
 
 ### 2.1. Metody numeryczne
 
@@ -84,9 +84,30 @@ poprzednikiem (sprawdzane przed każdym biegiem).
   orbity kołowe, `TEND=50000` (starty 0,80–1,60) i `TEND=300000` (start 0,95).
 
 Parametry biegów postaci P w audycie 1325: wodór `GAM=7.559e-9` ($=1/(2\tau_{2p})$), `KAPPA=-2e-07` ($U_0=2\cdot10^{-7}$ Ha);
-Ps `GAM=3.781558e-09`, `KAPPA=-4e-06` ($U_0=4\cdot10^{-6}$ Ha, poza oknem niezależności od $U_0$ sprawdzonym dla wodoru);
+Ps `GAM=3.781558e-09`, `KAPPA=-4e-06` ($U_0=4\cdot10^{-6}$ Ha, w oknie sprawdzonym dla Ps, zob. niżej);
 `H=0.0025`; kanały przez `MS1`, `MS2` (wodór $F=0$: $-\tfrac12,+\tfrac12$; $F=1$: $+\tfrac12,+\tfrac12$; dla Ps p-Ps
 i o-Ps tak samo).
+
+**Niezależność od $U_0$.** Okno sprawdzano osobno dla każdej wielkości, porównując biegi różniące się tylko $U_0$:
+
+- linia $2P$ wodoru ($F=0$ i $F=1$): $U_0=10^{-8}$, $10^{-7}$, $2\cdot10^{-7}$ i $10^{-6}$ Ha, reszta linii zmienia się
+  najwyżej o 0,0062 MHz $=2{,}6\cdot10^{-5}$ µeV (0,0002 MHz przy $10^{-8}$ Ha); bez prowadzenia ($U_0=0$) o 0,0318 MHz
+  $=1{,}3\cdot10^{-4}$ µeV przy rozrzucie okien 0,1965 MHz [1158, 1163];
+- poziom $S$ $(n,L)=(2,\tfrac12)$ bez spinu: $U_0=2\cdot10^{-6}$ i $4\cdot10^{-6}$ Ha, $Q=D/T$ 1,00005 i 1,00006 (wodór),
+  1,00008 i 1,00010 (Ps); podwojenie $U_0$ przesuwa poziom o $-0{,}346$ MHz $=-1{,}43\cdot10^{-3}$ µeV (wodór) i
+  $-0{,}365$ MHz $=-1{,}51\cdot10^{-3}$ µeV (Ps) [1204];
+- poziom $P$ $(2,\tfrac32)$ Ps bez spinu, te same $U_0$: $-0{,}033$ i $-0{,}109$ MHz od celu, zmiana $-0{,}076$ MHz
+  $=-3{,}1\cdot10^{-4}$ µeV [1205];
+- poziom 1S Ps bez spinu: $4\cdot10^{-6}$ i $8\cdot10^{-6}$ Ha, $-6{,}988$ i $-6{,}825$ MHz od celu, zmiana $+0{,}163$ MHz
+  $=+6{,}7\cdot10^{-4}$ µeV [1207];
+- część spinowa $2^3P$ o-Ps ($M_S=+1$): $2\cdot10^{-6}$ i $4\cdot10^{-6}$ Ha, $+3655{,}151$ i $+3655{,}221$ MHz, zmiana
+  $+0{,}070$ MHz $=+2{,}9\cdot10^{-4}$ µeV [1214];
+- kontakt i anihilacja 1S o-Ps: $4\cdot10^{-6}$ i $8\cdot10^{-6}$ Ha, stosunek $1+5{,}8\cdot10^{-7}$ [1217].
+
+Ps jest więc sprawdzone w oknie $[2\cdot10^{-6};8\cdot10^{-6}]$ Ha, w którym leżą jego biegi 1325 i 1335 ($4\cdot10^{-6}$ Ha);
+okna wodoru i Ps pokrywają się tylko dla poziomu $S$ bez spinu [1204]. Dla p-Ps zależności od $U_0$ nie sprawdzano
+(każdą wielkość p-Ps liczono przy jednym $U_0$), a Ps poniżej $2\cdot10^{-6}$ Ha nie ma biegów. Przesunięcia poziomów przy
+podwojeniu $U_0$ (do 0,37 MHz) są małe wobec linii Ps, ale większe od błędu odczytu linii $2P$ wodoru.
 
 **Odczyty.** Działanie cyklu $J$ to $\frac1{2\pi}\oint\mathbf p\cdot d\mathbf x$ z poprawką na ruch środka masy
 $J_{orb}=J_{tot}+L_{cm}\,p$ (od audytu 1112; $p$ — obrót perycentrum na cykl); w linii A działanie orbitalne
@@ -99,6 +120,7 @@ $t=5\cdot10^3$ j.a.
 
 | punkt | wynik | audyty | program |
 |---|---|---|---|
+| 2 | niezależność od $U_0$ | 1158; 1163, 1204, 1205, 1207; 1214; 1217 | `local1107.cpp`; `local1159.cpp`; `local1214.cpp`; `local1215.cpp` |
 | 3.1 | blokada $J=n$ we wszystkich kanałach | 949; 1055; 1056 | `local947.cpp`; offline (archiwa 871–891); `local878.cpp` |
 | 3.1 | baseny, $J_b$, wychwyt (rys. 1, 2) | 1273, 1275; 1274 | `local878.cpp`; offline (model pierścienia) |
 | 3.1 | baseny i wychwyt w torze 1116 (rys. 1b, 2b) | 1335 | `local1325.cpp` |

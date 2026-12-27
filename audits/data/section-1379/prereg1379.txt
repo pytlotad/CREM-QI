@@ -25,3 +25,32 @@ WIEDZA WCZESNIEJSZA (ujawniona): 1369 L w oknach decylowych (0,5000 od okna 5), 
 cykli po wychwycie (o-Ps 0,4964-0,5074, czyli rozrzut ~1e-3 wczesnie po wychwycie); 1360: odch. std rho na cykl ~8e-4, L_kep / L_kol 0,999938.
 Przedzial podany autorowi w pytaniu byl poprawny; pierwsza wersja skryptu miala go odwrocony (t1 / (2 tau) zamiast tau / (2 t1)), poprawione przed
 preregiem.  Skrypt nie byl uruchamiany na danych.
+
+UZUPELNIENIE 1 (2026-12-27 12:19:11)
+CZASY: prereg 12:17:28 (commit 9a4eacbe); analiza ana1379.py 12:18 (jeden przebieg, out/ana1379.txt).
+ODSTEPSTWA: brak.
+WYNIKI (kazdy kanal osobno)
+- Przedzial pomiaru (|z| <= 2): p-Ps delta w [-2,89e-4, +1,36e-4], o-Ps [-2,11e-4, +1,53e-4]; L_eff = 1/2 daje z +0,72 / +0,32 (blad silnika).
+- 1369 W60 (zatrzask od cyklu 9601 / 9561, t ~1,2e5 j.a.; ~14 400 cykli po nim): o-Ps delta pierwsze 20 % +1,77e-5, ostatnie 20 % +1,38e-5, ostatnie 10 %
+  +1,55e-5 (z +0,49); p-Ps -6,20e-5 / -6,72e-5 / -6,50e-5 (z +0,11).  Dopasowanie: d_inf +1,20(52)e-5 (o), -6,82(53)e-5 (p), T 0,0016 / 0,0015 w U0 t
+  (ok. 400 j.a.).  Odch. std L_kep na cykl 9,8e-5 / 9,7e-5.  W przedziale pomiaru na stale od t 1,24e5 / 1,235e5 j.a.
+- 1357 E (zatrzask od cyklu 1191, ~3670 cykli po nim): okna delta oscyluja z amplituda ~1e-3 (o-Ps i p-Ps prawie ten sam wzor); pierwsze 20 % +2,0e-5 /
+  -6,1e-5, ostatnie 20 % -5,1e-5 / -1,31e-4, ostatnie 10 % biegu +1,51e-4 (z +1,98) / +6,7e-5 (z +1,35); d_inf +0,4(17)e-5 / -7,7(16)e-5; odch. std na
+  cykl 3,1e-4.  W przedziale na stale od t 5,9e4 j.a.
+- 1376 (raport, 2e4 j.a., okno 300 cykli wkrotce po zatrzasku): p-Ps 17 biegow, mediana +7,9e-4, zakres -1,5e-3..+1,3e-3, w przedziale 2 / 17;
+  o-Ps 16 biegow, mediana +9,0e-4, -4,6e-4..+1,4e-3, w przedziale 2 / 16.
+WERDYKTY: Q1 (GLOWNA) NIE (1369 W60: reszta nie zanika dalej -- stoi od ~400 j.a. po zatrzasku na stalym poziomie); Q2 TAK; Q3 NIE (1357 E: oscylacja,
+nie monotoniczny zanik; srednie 20 % zaleza od fazy oscylacji).
+PO FAKCIE (nie werdykt; liczby z wydrukowanych okien)
+- Dwa rodzaje zatrzasku.  W60 dochodzi do elipsy powolnym dryfem z gory i staje cicho: reszta stala, rozrzut na cykl ~1e-4.  E (start L 0,475,
+  szybki wychwyt) zostawia libracje wokol elipsy z amplituda ~1e-3 w oknach, wolno gasnaca (RMS okien w pierwszej / drugiej polowie: o-Ps 6,4e-4 /
+  3,4e-4, p-Ps 6,2e-4 / 3,4e-4).  Krotkie biegi 1376 (ten sam typ startu co E) sa w tej fazie, stad 2 / 17 i 2 / 16 w przedziale.  Brzegowe z +1,97
+  biegu 1357 E o-Ps z 1378 to faza libracji, nie przesuniecie: srednia po calej libracji d_inf +0,4(17)e-5.
+- Stala reszta W60 rozni sie miedzy kanalami: o-Ps - p-Ps = +8,05e-5 +- 0,4e-5 (1369, okna 2-20); w 1357 E ta sama roznica +7,9e-5 +- 2,3e-5 mimo
+  libracji.  Spin wchodzi tylko do faz zegarow (1192), wiec to przesuniecie torusa przez warunek fazy, a nie sila.  W czasie zycia daje
+  roznice 1,6e-4 wzglednie miedzy kanalami -- mniej niz niepewnosc pomiaru (2,1e-4 p-Ps, 1,8e-4 o-Ps), wiec pomiar jej nie rozstrzyga.
+- Dla czasu zycia liczy sie srednia po ~5e6 j.a. (p-Ps) / ~6e9 j.a. (o-Ps), czyli dlugo po zgasnieciu libracji: wazne sa tylko stale reszty
+  (+1,2e-5 / -6,8e-5), obie w przedziale pomiaru.  Skala reszty wobec U0 niezbadana (jeden U0 we wszystkich biegach).
+DECYZJA: torus Langera Ps z prototypu miesci sie w przedziale L dopuszczonym przez zmierzone czasy zycia z zapasem ~2x (o-Ps) i ~4x (p-Ps); reszta
+jest stala, nie zanikajaca, i zalezy od kanalu (+8e-5 o - p); libracje po szybkim wychwycie sa przejsciowe.  Zgodnosc czasu zycia pozostaje
+tozsamoscia L = 1/2 <=> rho = 1 z importem #11; kod bez zmian.

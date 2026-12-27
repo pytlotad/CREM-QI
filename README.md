@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Jak dokładnie pozytonium trafia na właściwą orbitę (audyt 1379)
+
+Zmierzone czasy życia p-Ps i o-Ps są tak dokładne, że wyznaczają kształt orbity pozytonium do ok. dwóch dziesięciotysięcznych. Sprawdziliśmy, czy orbity, na których kończą symulacje, mieszczą się w tym przedziale. Mieszczą się, z zapasem dwu- do czterokrotnym. Wyszły przy tym dwie ciekawe rzeczy. Gdy para dochodzi do orbity powoli, staje na niej spokojnie; gdy wpada na nią szybko, długo się wokół niej kołysze, i wtedy pojedynczy fragment symulacji może wyglądać na niezgodny z pomiarem, choć średnio jest w porządku. Druga rzecz: orbita p-Ps i o-Ps różni się minimalnie (o 0,00008), bo spin wpływa na fazę fali. Na czas życia to za mało, by pomiar mógł to rozstrzygnąć. Sama zgodność czasu życia z pomiarem wciąż opiera się na liczbie wziętej z teorii kwantowej, nie na ruchu.
+
 #### Ile pozytonium znika, zanim trafi na orbitę (audyt 1378)
 
 Prototyp nie ma anihilacji, więc dołożyliśmy ją rachunkiem: w każdym obiegu z kształtu orbity liczymy, jak blisko cząstki się zbliżają, i z tego tempo, w jakim para by zniknęła (tak samo jak w pełnym programie). Przeliczyliśmy 14 zapisanych symulacji pozytonium, osobno p-Ps i o-Ps. Zanim para trafi na orbitę, znika jej bardzo mało: ok. 0,2 % dla p-Ps i milionowe części dla o-Ps — ale ta liczba zależy od ustawienia siły pola w prototypie, więc nie jest fizycznym wynikiem. Fizyczny wynik jest inny: czas życia zgadza się z pomiarem tylko wtedy, gdy para kończy na właściwej orbicie 1S (125,15 ps i 142,05 ns wobec zmierzonych 125,14 ps i 142,04 ns). Na każdej innej orbicie cząstki rzadziej się spotykają i para żyłaby dłużej, nawet dwa razy — a to pomiar wyklucza. Sama anihilacja zostaje w modelu regułą wziętą z pomiaru, a nie wynikiem ruchu.

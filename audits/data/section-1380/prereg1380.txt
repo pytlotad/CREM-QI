@@ -28,3 +28,11 @@ Przewidywanie polozenia (raport, nie regula): granica ok. 0,86-0,89 (liniowa int
 NIEROZSTRZYGNIETA: brak pliku, brak '# END', STOP, mniej niz 1000 cykli w oknie [3e5, 6e5], mniej niz 8 biegow.
 ZNACZENIE: B1 TAK zaweza granice basenow elipsy Langera i kola do przedzialu 0,03 w L/J (warunek stanu poczatkowego 1377 dostaje liczbe); klasa 0
 przy jakims starcie -- kandydat na punkt staly (siodlo) miedzy atraktorami.
+
+UZUPELNIENIE 1 (2026-12-27 21:24:20)
+CZASY: prereg 21:20:54 (commit 0240fcd7); build 21:21:26; biegi uruchomione 21:21, zatrzymane 21:22 na polecenie autora ("Zatrzymajmy uruchomienie tego").
+ODSTEPSTWA: audyt przerwany przed wynikami.  Trzy niepelne pliki o-Ps (W78, W81, W84; ok. 4000 z 600000 j.a.) nie byly czytane i zostaly usuniete;
+scratch s1380 usuniety.
+WYNIKI: brak.  WERDYKTY: B1-B3 NIEROZSTRZYGNIETE (brak biegow).
+DECYZJA: audyt zamkniety jako przerwany; granica basenow elipsy Langera i kola Ps zostaje w przedziale startow 0,75-0,9 (1369, 1377).  Wznowienie
+wymaga nowego preregu albo uzupelnienia z nowym czasem startu.  Kod bez zmian.

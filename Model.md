@@ -4178,6 +4178,7 @@ parę daje rozrzut temp.
   środkowym (`CREM_HIDDEN_J_ENDPOINT=1` przywraca). Dryf ÷29–46; o-Ps ze startu 2p 142,046 ns = start 1s (średnio — w rozbiciu na \(J'\) różnice \(\pm4\cdot10^{-5}\), 636); linie 2p → 1s po kaskadzie
   ostre (rozrzut \(3\cdot10^{-9}\) eV, z obrotem = bez do 0,7 MHz). Zostaje fizyczne odchylenie \(|L|\) od \((l+\tfrac12)\hbar\) o
   \(|\Delta\mathbf J_{\rm hid}|\sim2\cdot10^{-6}\hbar\) (człon modelu, 456/562).
+- **Audyt 1380 (granica basenu elipsy Langera Ps, starty 0,78–0,87):** przerwany na polecenie autora po ok. 1 min biegów; brak wyników; granica basenów zostaje między 0,75 a 0,9 (1369, 1377).
 - **Audyt 1379 (reszta L − ½ wobec pomiaru):** Q1 NIE (reszta W60 stała: o-Ps +1,2·10⁻⁵, p-Ps −6,8·10⁻⁵), Q2 TAK (w przedziale pomiaru), Q3 NIE (libracja ~10⁻³ po szybkim wychwycie); różnica kanałów +8·10⁻⁵; kod bez zmian.
 - **Audyt 1378 (przeżycie Ps z gęstości kontaktu cykli):** P1–P3 TAK; na elipsie Langera τ zgodne z pomiarem (p-Ps z +1,3 / +0,1, o-Ps +1,97 / +0,5), poza nią wykluczone (z ≥ 662); strata przed zatrzaskiem zależy od U₀ okna; anihilacja zostaje regułą; kod bez zmian.
 - **Audyt 1377 (długi bieg Ps ze startu 0,9):** U1 NIE, U2 NIE, U3 TAK, U4 TAK — L idzie ku kołu (o-Ps 0,998, p-Ps 0,9996, χ niespójne); dwa atraktory 1S Ps, granica basenów między 0,75 a 0,9; koło wykluczone pomiarem czasów życia; kod bez zmian.

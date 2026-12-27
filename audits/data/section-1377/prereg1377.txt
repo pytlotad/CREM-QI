@@ -29,3 +29,30 @@ NIEROZSTRZYGNIETA: brak pliku, brak '# END', STOP, albo < 100 cykli w ostatnich 
 ZNACZENIE: U1 TAK -> elipsa Langera jest atraktorem Ps z calego zakresu startow 0,6-0,9 (basen otwarty do co najmniej 0,9).  U2 TAK, U1 NIE ->
   W90 tez dryfuje ku 1/2, tylko wolniej; basen prawdopodobnie do 0,9, potwierdzenie wymagaloby jeszcze dluzszego biegu albo ekstrapolacji tempa.
   U2 NIE i U3 NIE -> W90 stoi (punkt staly lub bardzo wolny dryf) -- granica basenu miedzy 0,75 a 0,9.  U3 TAK -> drugi atraktor przy kole.
+
+UZUPELNIENIE 1 (2026-12-27 13:06:08)
+CZASY: prereg 07:42:39 (commit 81852c0b); build 07:43:10; biegi 07:43:10-13:02:05 (2 / 2 z '# END', bez STOP, puste .err); w trakcie tylko
+rozmiary plikow (szacunek postepu), bez czytania danych; analiza ana1377.py i post1377.py 13:03-13:05.  Archiwum runs/runs1377.tar.xz (79 MB),
+out/runs usuniete, scratch s1377 usuniety.
+ODSTEPSTWA: brak.  Czas biegow ~5,3 h (szacunek 6-7 h).
+WYNIKI (kazdy kanal osobno; okno = 1/10 cykli, ok. 2,4e5 j.a.)
+  o-Ps: L w oknach 0,8979 0,9048 0,9313 0,9602 0,9813 0,9941 0,9991 0,9998 0,9991 0,9979; L_end 0,99786, J_r + L 1,00001, dpr -0,49785, cch 0,5076,
+        max L 0,99997 przy t 1,72e6; tempo okien 5-10 +0,0035.
+  p-Ps: L w oknach 0,8980 0,9060 0,9318 0,9603 0,9805 0,9926 0,9982 0,9998 0,9997 0,9996; L_end 0,99959, J_r + L 0,99999, dpr -0,49960, cch 0,4519,
+        max L 1,00001 przy t 1,84e6; tempo +0,0040.
+  Pierwsze 4869 wierszy identyczne z 1361 (oba kanaly).
+WERDYKTY: U1 (GLOWNA) NIE (jak przewidziane); U2 NIE (przewidywanie TAK chybione); U3 TAK (przewidywanie NIE chybione); U4 TAK.
+PO FAKCIE (nie werdykt; post1377.py -> out/post1377.txt)
+- Start 0,9 nie idzie do elipsy Langera, tylko ku kolu: L >= 0,95 przy t 7,4e5 j.a. (U0 t 2,95), >= 0,99 przy 1,21e6 / 1,25e6, >= 0,999 przy 1,53e6 /
+  1,61e6 (o / p).  Przy kole chi niespojne (dpr -1/2, faza -pi na obieg, cch 0,45-0,51), wiec dryf ku kolu nie jest wyborem spojnego chi --
+  regula fazy na obieg (1354-1358) nie wybiera torusu dynamicznie; dryf niesie moment sily psi (950).
+- Przy kole kanaly sie rozchodza: o-Ps po maksimum 0,99997 schodzi monotonicznie (ostatnie 20 % po 1 %: 0,99953 -> 0,99719, coraz szybciej), p-Ps
+  prawie stoi (0,99979 -> 0,99956, coraz wolniej).  1335 L95 (start z kola, 3e5 j.a.) mial o-Ps 0,9962 / p-Ps 0,99999 -- o-Ps ustawia sie ponizej
+  kola, jak przesuniecie J_r 0,0044 z 1360.  Czy o-Ps stanie kolo 0,996, czy odejdzie dalej, ten bieg nie rozstrzyga.
+- Gestosc kontaktu konca (jak 1378): rho 0,50107 (o) / 0,50021 (p) -> tau 283,48 ns (z +5475 wobec 142,037(26) ns, Vallery i in. 2003) i 250,22 ps
+  (z +4698 wobec 125,142(27) ps, Al-Ramadhan i Gidley 1994): stan koncowy W90 wykluczony przez pomiar w obu kanalach.
+- Z 1369 (W75 dryfuje w dol, przyspieszajac) i 1377 (W90 w gore): granica basenow elipsy Langera i kola Ps lezy miedzy startami L/J 0,75 i 0,9
+  (po wychwycie L ~0,747 i ~0,902).  Ps ma w prototypie dwa atraktory 1S: elipse Langera (chi spojne, kontakt pelny) i okolice kola (chi
+  niespojne, kontakt polowiczny).
+DECYZJA: wybor torusu 1S Ps zostaje warunkiem stanu poczatkowego -- start musi lezec w basenie elipsy Langera (granica miedzy 0,75 a 0,9); decyzja
+1369 ("basen otwarty do ok. 0,9") cofnieta: start 0,9 jest w basenie kola.  Pomiar czasow zycia (1378) wybiera basen Langera.  Kod bez zmian.

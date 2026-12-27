@@ -1,0 +1,9 @@
+  W90_Ps_o.txt cykle 191072 END True STOP False: L_end 0.99786 J_r+L 1.00001 dpr -0.49785 cch 0.5076 dL/(U0 dt) okna 5-10 +0.0035; max L 0.99997 przy t 1.718e+06; pierwsze L <= 0,52 przy t nan; zgodnosc z 1361 na 4869 wierszach: True
+     L w oknach: 0.8979 0.9048 0.9313 0.9602 0.9813 0.9941 0.9991 0.9998 0.9991 0.9979; t okien [j.a.]: 1.19e+05 3.59e+05 5.99e+05 8.39e+05 1.08e+06 1.32e+06 1.56e+06 1.8e+06 2.04e+06 2.28e+06
+  W90_Ps_p.txt cykle 191085 END True STOP False: L_end 0.99959 J_r+L 0.99999 dpr -0.49960 cch 0.4519 dL/(U0 dt) okna 5-10 +0.0040; max L 1.00001 przy t 1.842e+06; pierwsze L <= 0,52 przy t nan; zgodnosc z 1361 na 4869 wierszach: True
+     L w oknach: 0.8980 0.9060 0.9318 0.9603 0.9805 0.9926 0.9982 0.9998 0.9997 0.9996; t okien [j.a.]: 1.19e+05 3.59e+05 5.99e+05 8.39e+05 1.08e+06 1.32e+06 1.56e+06 1.8e+06 2.04e+06 2.28e+06
+U1 (GLOWNA): NIE (Ps W90 o i p: |L_end - 1/2| <= 0,02 -- dochodzi do elipsy Langera)
+U2: NIE (o i p: L_end <= 0,89 -- dryf w dol, ku elipsie Langera)
+U3: TAK (o i p: L_end >= 0,95 -- dryf ku kolu)
+U4: TAK (wiersze z t <= 60000 identyczne z archiwum 1361)
+kanaly: o-Ps, p-Ps -- kazdy osobno

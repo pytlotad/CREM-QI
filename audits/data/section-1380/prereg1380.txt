@@ -1,0 +1,30 @@
+PREREG 1380 2026-12-27 21:20:54 -- granica basenu elipsy Langera Ps: starty L/J 0,78 / 0,81 / 0,84 / 0,87 (local1325 bez zmian, TEND 600000)
+
+POLECENIE AUTORA: "Zrobmy 1" po 1377 (kandydat 1: granica basenu -- krotka seria startow 0,78 / 0,81 / 0,84 / 0,87, o-Ps i p-Ps; wystarczy kierunek
+dryfu, bez dojscia do konca).
+
+WIEDZA PRZED PREREGIEM (ujawniona):
+- 1369: W75 dryfuje ku elipsie z przyspieszeniem (L 0,7406 -> 0,699 / 0,701 w 3e5 j.a.); W60 dochodzi do 1/2.  1377: W90 dryfuje ku kolu (0,898 -> 0,998 /
+  0,9996 w 2,4e6), L >= 0,95 dopiero przy t 7,4e5.
+- KALIBRACJA (przed preregiem, na archiwach 1369 i 1377; skrypt w scratch, usuniety): nachylenie liniowe dL/d(U0 t), U0 4e-6 Ha:
+  W75 o / p: [2e4, 6e4] -0,040 / -0,037, [6e4, 1,5e5] -0,041 / -0,041, [1,5e5, 3e5] -0,057 / -0,056;
+  W90 o / p: [2e4, 6e4] -0,0024 / -0,0047, [6e4, 1,5e5] -0,0024 / -0,0015, [1,5e5, 3e5] +0,0018 / +0,0048 (najpierw lekki spadek, potem wzrost).
+  Wniosek z kalibracji: przy granicy kierunek dryfu do ~1,5e5 j.a. moze mylic; dlatego TEND 6e5 i okno [3e5, 6e5] (W90 w tym oknie wg 1377 rosnie
+  wyraznie: okna 2,4e5 0,9048 -> 0,9313).  Prog |nachylenie| 0,005.
+- Brak prob dymnych.
+
+USTAWIENIA: linie Ps z jobs1357.py (o: MS2 0.5, p: MS2 -0.5; U0 4e-6 Ha, H 0,0025, N0 0,95), E0 = sqrt(1 - x^2): 0,78 -> 0.6257795139, 0,81 -> 0.5864298765,
+0,84 -> 0.5425863987, 0,87 -> 0.4930517214; TEND 600000.  8 biegow, xargs -P 3, nice 5, ulimit -v 2500000; kompilacja local1325 do scratch s1380.
+Czas: ok. 4,5-5 h (1369: ~53 min na 3e5 j.a.; trzy fale).  Maszyna po restarcie, CPU wolne (tylko VS Code).
+
+ANALIZA (ana1380.py): nachylenie liniowe L wzgledem U0 t w oknie t [3e5, 6e5]; klasa E (< -0,005, ku elipsie), K (> +0,005, ku kolu), 0
+(nierozstrzygniete); L w 10 oknach; L_end, J_r + L, dpr w ostatnich 10 %; zero nachylenia z interpolacji liniowej miedzy startami.
+REGULY (kazdy kanal osobno):
+B1 (GLOWNA): klasy monotoniczne w starcie (porzadek E <= 0 <= K przy rosnacym L/J) w obu kanalach -- jedna granica basenow.  Przewidywanie TAK.
+B2: o-Ps i p-Ps ta sama klasa przy kazdym starcie.  Przewidywanie TAK (spin tylko w fazach; trajektorie o / p roznily sie do 1,4e-3 w L).
+B3: kazdy start rozstrzygniety (|nachylenie| >= 0,005).  Przewidywanie niepewne (start najblizej granicy moze dac 0).
+Przewidywanie polozenia (raport, nie regula): granica ok. 0,86-0,89 (liniowa interpolacja nachylen W75 i W90 w [1,5e5, 3e5]), czyli 0,78-0,84 klasa E,
+0,87 niepewny.
+NIEROZSTRZYGNIETA: brak pliku, brak '# END', STOP, mniej niz 1000 cykli w oknie [3e5, 6e5], mniej niz 8 biegow.
+ZNACZENIE: B1 TAK zaweza granice basenow elipsy Langera i kola do przedzialu 0,03 w L/J (warunek stanu poczatkowego 1377 dostaje liczbe); klasa 0
+przy jakims starcie -- kandydat na punkt staly (siodlo) miedzy atraktorami.

@@ -1,0 +1,31 @@
+PREREG 1377 2026-12-27 07:42:39 -- dlugi bieg Ps ze startu L/J 0,9 (W90; local1325 bez zmian, TEND 2400000): czy dochodzi do elipsy Langera
+L = 1/2, dryfuje w dol, czy ku kolu?  o-Ps i p-Ps osobno.
+
+POLECENIE AUTORA: "Zrobmy to: Dlugi bieg Ps ze startu 0,9. Odlozony z poprzednich krokow."  (Kandydat odlozony w 1369: "warunkiem jest
+tylko basen (start ponizej ok. 0,9 -- W90 z 1361 stal przez 6e4 j.a., niezbadany dluzej)".)
+
+WIEDZA PRZED PREREGIEM (ujawniona):
+- 1361 (TEND 60000): W90 Ps L0 0,855, L_end 0,90023 (o) / 0,89987 (p), dL w drugiej polowie +0,001 / +0,0007, dpr -0,400, wychwyt w cyklu 1116.
+- 1369 (TEND 300000): W60 dochodzi do 1/2 (zatrzask chi w ~1,5e5 j.a.); W75 nie stoi -- L 0,7406 -> 0,699 / 0,701, opada coraz szybciej
+  (tempo dL/(U0 dt) w oknach 5-10 -0,055 / -0,054, w 1361 -0,04).  Po wychwycie L najpierw rosnie (W75 do 0,7476 w oknie 2), potem spada.
+- TEST SKRYPTU (przed commitem): ana1377.py na archiwum 1361 (NOWRITE): U4 TAK trywialnie; W90 L w oknach 0,8621 0,8797 0,8981 0,9005 0,9006
+  0,9004 0,9004 0,9004 0,9002 0,9003 (o; p podobnie, do 0,8998), max L 0,90196 przy t 1,52e4, tempo okien 5-10 -0,0030 (o) / -0,0056 (p) --
+  czyli po maksimum W90 juz opada, ok. 10 razy wolniej niz W75 w 1361.  Ta wiedza zmienila moj wybor TEND z 1,2e6 na 2,4e6 (przed preregiem).
+- Brak prob dymnych; biegi z TEND 2,4e6 nie byly liczone.
+
+USTAWIENIA: linie Ps z jobs1357.py (o: MS2 0.5, p: MS2 -0.5; U0 4e-6 Ha, H 0,0025, N0 0,95), zmienione E0 0.4358898944 (L/J 0,9, jak W90 w 1361) i
+TEND 2400000.  2 biegi rownolegle, nice 5, ulimit -v 2500000; kompilacja local1325 do scratch s1377 (usuwana po audycie).  Czas: ok. 6-7 h
+(1369: ~53 min na 3e5 j.a.).
+
+ANALIZA (ana1377.py): L_end = srednia L w ostatnich 10 % cykli; L w 10 oknach (decylach cykli) z czasami okien; J_r + L, dpr, cch w ostatnich 10 %;
+tempo dL / (U0 dt) miedzy oknem 5 a 10; max L i jego chwila; pierwsza chwila z L <= 0,52.
+REGULY (kazdy kanal osobno, werdykt TAK tylko gdy oba):
+U1 (GLOWNA): |L_end - 1/2| <= 0,02 (dochodzi do elipsy Langera).  Przewidywanie NIE (ekstrapolacja liniowa tempa -0,003 / -0,006: dL ok. -0,03 do
+  -0,06 w 2,4e6 j.a.; nawet przy przyspieszeniu jak W75 za malo).
+U2: L_end <= 0,89 (dryf w dol, ku elipsie Langera, o co najmniej 0,01 ponizej poziomu 1361).  Przewidywanie TAK (slabe).
+U3: L_end >= 0,95 (dryf ku kolu).  Przewidywanie NIE.
+U4 (kontrola): wiersze danych z t <= 60000 identyczne z archiwum 1361 (W90_Ps_o / W90_Ps_p).  Przewidywanie TAK.
+NIEROZSTRZYGNIETA: brak pliku, brak '# END', STOP, albo < 100 cykli w ostatnich 10 %.
+ZNACZENIE: U1 TAK -> elipsa Langera jest atraktorem Ps z calego zakresu startow 0,6-0,9 (basen otwarty do co najmniej 0,9).  U2 TAK, U1 NIE ->
+  W90 tez dryfuje ku 1/2, tylko wolniej; basen prawdopodobnie do 0,9, potwierdzenie wymagaloby jeszcze dluzszego biegu albo ekstrapolacji tempa.
+  U2 NIE i U3 NIE -> W90 stoi (punkt staly lub bardzo wolny dryf) -- granica basenu miedzy 0,75 a 0,9.  U3 TAK -> drugi atraktor przy kole.

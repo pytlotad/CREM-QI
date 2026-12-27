@@ -316,7 +316,7 @@ Skala kwantowania jest wpisana, tak jak w kroplach długość fali Faradaya wyzn
 - SPS, reguła $\Delta l$ i kształt stanu — zasada II [955, 981–984, 990].
 
 Reguła Borna (zasada III) także nie wynika z pola: w prototypie dwuwymiarowym zwycięzca wśród modów startu odpowiada
-Bornowi w 4 na 24 próbach [1054]. Czas życia $2p$ jest warunkowy (konstrukcja kopii), a postać prowadzenia P wybrał
+Bornowi w 4 na 24 próbach [1054]. Chwili zdarzenia nie daje też ukryta faza: przesunięcie obu zegarów na starcie zmienia bieg tylko na poziomie zaokrąglenia (symetria U(1)), faza względna $\arg\langle\psi e^{-i\phi}\rangle$, którą widzi prowadzenie, zatrzaskuje się przy zerze dla każdej anomalii początkowej (16 startów Ps i 8 wodoru, każdy kanał osobno), a jednostajna w zespole jest tylko faza bezwzględna, której dynamika nie widzi [1376]. Czas życia $2p$ jest warunkowy (konstrukcja kopii), a postać prowadzenia P wybrał
 autor [1116]. Prototyp jest płaski: pola $\psi$ i $\chi$ leżą na siatce w płaszczyźnie orbity, a tryb quasi-3D obraca je razem z płaszczyzną (pole współbieżne) i pomija przy tym fazę spinora wodoru bez ostrzeżenia (od wersji local1365 takie połączenie kończy się błędem [1365]). Przy spinie nachylonym o 60° płaszczyzna wodoru obraca się w czasie biegu o 8,9 rad (Ps o 1,8 rad), więc pole w układzie laboratoryjnym różniłoby się od współbieżnego; siatka 3D zajmuje 33 MB, ale zapis śladu kosztuje 21,4 raza więcej. Wymiar pól nie zmienia oceny przeniesienia do silnika [904, 1324, 1362]. Tempa anihilacji prototyp nie daje: dostarcza tylko pełną gęstość kontaktu na torusie Langera, a wierzchołek $\kappa=4\pi$, czynnik Ore–Powella i chwila rozpadu nie wynikają z klasycznej dynamiki ani w prototypie, ani w silniku [1360, 1363].
 
 ---

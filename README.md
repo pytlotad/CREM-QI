@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy losowy start daje losową fazę (audyt 1376)
+
+To ciąg dalszy pytania z audytu 1374: czy moment rozpadu może wyznaczać jakaś faza, która jest losowa. Tym razem nie przeglądaliśmy starych symulacji, tylko uruchomiliśmy 64 nowe. Każda zaczynała z losową fazą obu „zegarów” albo z losowym punktem startu na orbicie. Wynik ma trzy części. Przesunięcie fazy zegarów na starcie niczego w ruchu nie zmienia, przesuwa tylko samą fazę — to symetria, której się spodziewaliśmy. Faza, którą ruch naprawdę „czuje” (różnica między falą a zegarem cząstki), po wciągnięciu na orbitę zawsze ustawia się przy zerze, bez względu na start. Losowa na końcu jest tylko faza bezwzględna, a tej ruch nie widzi. Losowości momentu zdarzenia nie da się więc wyczytać z fazy; trzeba ją założyć. Przy okazji wyszło coś nowego: w wodorze droga do orbity jest chaotyczna. Różnica w ostatniej cyfrze liczby na starcie rośnie co ok. 140 obiegów e razy, więc chwila wciągnięcia na orbitę zmienia się o setki, a nawet ponad dwa tysiące obiegów. Formalnie werdykty są nierozstrzygnięte, bo w pięciu symulacjach wciągnięcie przyszło za późno, by je zmierzyć. Wnioski bez tych pięciu są takie same.
+
 #### Deuter, tryt i hel: co trzeba zbudować (audyt 1375)
 
 Chcemy dodać do modelu cięższe jądra: deuteron, tryton i dwa jądra helu. Najpierw sprawdziliśmy, co w programie na to pozwala, a co przeszkadza. Tryton ma spin taki jak proton, więc wejdzie najłatwiej. Deuteron ma spin dwa razy większy, a jądro helu-4 nie ma go wcale, i na to program nie jest dziś przygotowany. Hel ma też podwójny ładunek, co wymaga przejrzenia wielu wzorów. Zebraliśmy pomiary, z którymi każdy z tych atomów da się porównać, osobno dla każdego stanu spinowego. Jedna kombinacja pomiarów nie zależy od budowy jądra i posłuży jako najczystszy test. Kolejność: najpierw tryt, potem hel-3, deuter i na końcu hel-4.

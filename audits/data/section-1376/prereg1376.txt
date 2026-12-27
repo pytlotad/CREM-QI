@@ -48,3 +48,41 @@ WIEDZA WCZESNIEJSZA / PODGLADY (ujawnienie)
   "# 1376" i pierwsze 3 wiersze Ps (t, phr, dps): PHI0 = pi daje te same t i dps, phr przesuniete o pi; MA0 = pi/2 zmienia pierwszy dps (1,35).
   Test ana1376.py na tych plikach Ps (bez wychwytu): G1-porownanie P1 vs B dL ~1e-11, duD 0 -- czyli przed wychwytem kowariancja U(1) juz widoczna.
 - Biegi po wychwycie niewidziane.
+
+UZUPELNIENIE 1 (2026-12-27 03:55:29)
+CZASY: prereg 23:51:07 (commit 36ea4371); build 23:51:50; biegi 23:51:50-03:54:11 (64/64 do TEND, 0 FAIL, puste .err); analiza ana1376.py
+i post1376.py 03:54-03:55.  Archiwum runs/runs1376.tar.xz.
+ODSTEPSTWA: (1) bieg wodoru ~23,5 min zamiast szacowanych ~20 min (calosc ~4 h zamiast ~3,5 h); bez wplywu na reguly.  (2) Okna: 5 biegow nie spelnia
+warunku "okno >= 50 cykli po wychwycie": H_F0_P2 (wychwyt w cyklu 12162 z 12887), Ps_o_M02 i Ps_p_M02 (1527 / 1526 z 1760), Ps_o_M04 i Ps_p_M04
+(1447 / 1448 z 1744).  TEND dobrany z czasow wychwytu 1357 byl za krotki dla czesci startow (MA0 rozrzuca wychwyt: Ps 567-1527, wodor 8480-12162
+cykli).  Zgodnie z preregiem wszystkie trzy werdykty sa NIEROZSTRZYGNIETE.
+WYNIKI (out/ana1376.txt; kazdy kanal osobno)
+- G1, PHI0 wobec B: Ps o-Ps i p-Ps: dN 0, |dL| <= 3e-9, |dJ| <= 1,3e-10, |duD| <= 1e-8, |dvD| <= 3,4e-7 obrotu, w - PHI0/2pi - w_B <= 2e-6 obrotu
+  (6/6 porownan spelnia progi).  Wodor F = 0: dN 60 / 127 / -29 cykli, dL -1,5e-3 / -3,3e-3 / -2,0e-3, wychwyt w cyklu 10891 / 12162 / 9204 wobec
+  9738 w B, w przesuniete o 0,10-0,46 obrotu ponad PHI0/2pi (0/3).  Wodor F = 1: dN 4 / 0 / -2, dL +6e-4 / +9e-4 / +8e-4, duD <= 2e-4, w 0,015-0,46
+  obrotu (0/3).
+- G2, uD w zespole MA0 (16 Ps, 8 wodor): wodor F = 0 KS p 0,023, R 0,935, srednia 0,024 obrotu; F = 1 p 0,004, R 0,998, srednia 0,996;
+  o-Ps p 0,000, R 0,974, srednia 0,009; p-Ps p 0,000, R 0,975, srednia 0,009.  We wszystkich czterech kanalach uD skupione kolo 0 (zatrzask
+  arg psi = phi_s; odchylenie w oknie 0,02-0,2 obrotu).
+- G3, w w zespole MA0: wodor F = 0 p 0,848 (R 0,174), F = 1 p 0,202 (R 0,386), o-Ps p 0,075 (R 0,253), p-Ps p 0,703 (R 0,184): we wszystkich kanalach
+  zgodne z jednostajnym.
+- Raport: vD (faza wzgledna chi) wodor skupione (R 0,999, ~0,48), Ps rozproszone (KS p 0,22 / 0,20, R 0,61); ua (1374) p 0,10 / 0,004 / 0,14 / 0,69;
+  L w zespole Ps 0,4964-0,5075, wodor 0,4948-0,5279; cps 0,999 wszedzie; dpr wodor +0,47..+0,50 (chi obraca sie), Ps -0,009..+0,004.
+WERDYKTY: G1 NIEROZSTRZYGNIETA (stan liczbowy: Ps TAK, wodor NIE); G2 (GLOWNA) NIEROZSTRZYGNIETA (stan liczbowy: NIE we wszystkich kanalach, jak
+przewidziane); G3 NIEROZSTRZYGNIETA (stan liczbowy: TAK we wszystkich kanalach, jak przewidziane).
+PO FAKCIE (nie werdykt; post1376.py -> out/post1376.txt)
+- Bez 5 biegow z za poznym wychwytem: G2 uD dalej skupione (o-Ps / p-Ps n 14: p 0,0000, R 0,999; wodor bez zmian, F = 0 n 8 p 0,023, F = 1 p 0,004),
+  G3 w dalej zgodne z jednostajnym (o-Ps p 0,153, p-Ps 0,423; wodor 0,848 / 0,202).  Wniosek G2 NIE i G3 TAK nie zalezy od wykluczonych biegow.
+- Zlamanie G1 w wodorze to nie zlamanie symetrii, tylko chaos: roznica L miedzy PHI0 a B jest dokladnie 0 przez pierwsze 20-36 cykli, potem
+  1e-14 (zaokraglenie: PHI0 zmienia bity wartosci phi), i rosnie wykladniczo z e-krotnoscia ~135-150 cykli (F = 1 P3: 236) az do 1e-3-1e-2 przy
+  ~8000 cyklach, przed wychwytem (~9000 cykli).  W Ps ta sama roznica rosnie do ~5e-9 do wychwytu (~1100 cykli) i potem stoi (zatrzask sciaga
+  trajektorie).  Symetria U(1) jest dokladna do zaokraglenia w obu ukladach; prog G1 1e-4 zakladal brak wzmacniania i byl zly dla wodoru.
+- Konsekwencja: w wodorze droga do wychwytu ma dodatni wykladnik Lapunowa (~1/140 na obieg); przez ~9000 obiegow zaburzenie rosnie e^60 razy,
+  wiec chwila wychwytu (i faza bezwzgledna w) jest w praktyce losowa przy dowolnie malym rozrzucie warunku poczatkowego (rozrzut cyklu wychwytu
+  F = 0: -534..+2424 cykli wobec B, F = 1: -32..+97, przy zmianie tylko bitow zaokraglenia).  Chaos widziano wczesniej w innych ukladach (602: klasyczne 2P Ps w polu;
+  1257: mieszanie mapy foton -> foton offline, postac -ln importem); tu dotyczy drogi do wychwytu w prototypie; nie badalem tu ani rozkladu chwili wychwytu, ani tego, czy jest
+  wykladniczy.
+DECYZJA: kod bez zmian w silniku (local1376 = narzedzie offline, przelaczniki domyslnie 0).  Wniosek dla zasady III: jedyna faza jednostajna w
+zespole jest faza bezwzgledna (w), ktora dynamika nie widzi (U(1)); faza widziana przez dynamike (uD) zatrzaskuje sie kolo 0 niezaleznie od
+startu, wiec nie moze niesc losowosci chwili zdarzenia.  Otwarte: chaos przed wychwytem w wodorze (e-krotnosc ~140 obiegow) jako zrodlo
+efektywnej losowosci chwili wychwytu -- osobny audyt z rozkladem czasu wychwytu w zespole.

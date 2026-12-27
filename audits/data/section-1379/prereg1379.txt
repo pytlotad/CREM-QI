@@ -1,0 +1,27 @@
+PREREG 1379 2026-12-27 12:17:28 -- reszta L - 1/2 Ps na elipsie Langera wobec przedzialu dopuszczonego przez zmierzone czasy zycia (offline)
+
+POLECENIE AUTORA: "Moze to warto blizej zbadac: biegi konczace na elipsie Langera W60 daja czas zycia zgodny z pomiarem"; po moim pytaniu
+(zgodnosc to w duzej czesci tozsamosc: L = 1/2 <=> rho = 1, liczby niesie import #11, 1227: wklad dynamiki 7x mniejszy od niepewnosci pomiaru;
+nietrywialna jest tylko precyzja dojscia L do 1/2) wybor: "Offline: reszta L - 1/2".
+
+METODA (ana1379.py; bez biegow, kod bez zmian)
+tau = tau1 x 2 L_eff, L_eff = 1 / (2 <rho>), <rho> = srednia czasowa 1 / (2 L_kep) po cyklach (L_kep z rmin / rmax, 1360 / 1378); tau1 = czas zycia
+silnika przy rho = 1 (p-Ps 125,161446 ps, o-Ps 142,045709 ns).  Pomiar (p-Ps 125,142349(26623) ps, Al-Ramadhan i Gidley 1994; o-Ps 142,037384(25836) ns,
+Vallery i in. 2003) przy |z| <= 2 daje przedzial L_eff: p-Ps [0,499711, 0,500136], o-Ps [0,499789, 0,500153] (L_eff = 1/2 daje z +0,72 / +0,32 --
+to blad silnika, nie dynamiki).  Zatrzask: pierwszy cykl po wychwycie (|J - 1| < 0,005) z |L_kep - 1/2| <= 0,002.  Po zatrzasku: delta = L_eff - 1/2 w
+pierwszych i ostatnich 20 % cykli, w ostatnich 10 % biegu, w 20 oknach; dopasowanie delta = d_inf + A exp(-U0 t / T) (scipy curve_fit); chwila, od
+ktorej okna sa na stale w przedziale pomiaru.
+Archiwa: 1357 E Ps o / p (TEND 6e4), 1369 W60 Ps o / p (TEND 3e5); raport: 1376 Ps (B, P1-P3, M01-M16, TEND 2e4; okno 300 ostatnich cykli,
+gdy >= 50 cykli po zatrzasku).
+
+REGULY (kazdy kanal osobno, TAK gdy oba)
+Q1 (GLOWNA): 1369 W60: |delta| ostatnich 20 % cykli po zatrzasku <= 0,5 |delta| pierwszych 20 % (reszta zanika, nie stale przesuniecie).
+  Przewidywanie: niepewne, slabo TAK (zatrzask jest atraktorem; profilu po zatrzasku nie ogladalem).
+Q2: 1369 W60: L_eff ostatnich 10 % w przedziale pomiaru.  Przewidywanie TAK (prawie znane: 1369 L_end 0,50005 / 0,49997 z kolumny L, 1378 z +0,5 / +0,1).
+Q3: 1357 E: |delta| ostatnich 20 % po zatrzasku < pierwszych 20 %.  Przewidywanie niepewne (1378: 1357 E o-Ps L_end 0,50018 -> z +1,97, p-Ps 0,50010).
+Niekompletne (brak END, brak zatrzasku, mniej niz 4 biegi 1357 / 1369) -> NIEROZSTRZYGNIETE.
+
+WIEDZA WCZESNIEJSZA (ujawniona): 1369 L w oknach decylowych (0,5000 od okna 5), L_end; 1378 tau i z na koncu 1357 E i 1369 W60; 1376 L w oknie 300
+cykli po wychwycie (o-Ps 0,4964-0,5074, czyli rozrzut ~1e-3 wczesnie po wychwycie); 1360: odch. std rho na cykl ~8e-4, L_kep / L_kol 0,999938.
+Przedzial podany autorowi w pytaniu byl poprawny; pierwsza wersja skryptu miala go odwrocony (t1 / (2 tau) zamiast tau / (2 t1)), poprawione przed
+preregiem.  Skrypt nie byl uruchamiany na danych.

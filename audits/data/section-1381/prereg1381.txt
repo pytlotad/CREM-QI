@@ -1,0 +1,26 @@
+PREREG 1381 2026-12-27 21:25:21 -- skan U0 dla Ps na elipsie Langera: czy stala reszta d = L_eff - 1/2 i roznica kanalow o - p skaluja sie z U0
+
+POLECENIE AUTORA: "Zrobmy to: Skan U0 na elipsie (biegi): sprawdzic, czy stale przesuniecie i roznica kanalow skaluja sie z U0. Jesli tak, pomiar czasu
+zycia pierwszy raz ograniczy U0. To kilka godzin biegow."
+
+WIEDZA PRZED PREREGIEM (ujawniona): 1379 przy U0 4e-6 Ha (1369 W60): d o-Ps +1,20(52)e-5, p-Ps -6,82(53)e-5, roznica +8,05(40)e-5; reszta stoi od
+~400 j.a. po zatrzasku; 1357 E: roznica +7,9(2,3)e-5 mimo libracji.  1336: okno U0 dla Ps [2e-6, 8e-6] Ha (wielkosci linii niezalezne od U0 w oknie);
+1353: w granicy nierelatywistycznej R = U0 t niezmiennik, masy tylko przez 1/C^2.  1369: W60 zatrzaskuje przy U0 t ~0,48.  Brak prob dymnych.
+
+USTAWIENIA: linie Ps z jobs1357.py, E0 0.8 (W60, jak 1369), KAPPA = KAPR = -U0, TEND = 1,2 / U0 (to samo U0 t = 1,2 co 1369): U0 1e-6 (TEND 1,2e6),
+2e-6 (6e5), 8e-6 (1,5e5), 1,6e-5 Ha (7,5e4; poza oknem 1336).  Punkt 4e-6 Ha = archiwum 1369 W60 (ten sam program local1325 i ustawienia).
+8 biegow, xargs -P 3, nice 5, ulimit -v 2500000; kompilacja local1325 do scratch s1381.  Czas: ok. 4 h (biegi 1e-6 ~3,5 h).
+
+ANALIZA (ana1381.py): L_eff = 1 / (2 <rho>), rho = 1 / (2 L_kep) wazone czasem (1379).  Zatrzask: pierwszy cykl po wychwycie (|J - 1| < 0,005) z
+|L_kep - 1/2| <= 0,002.  d = L_eff - 1/2 w drugiej polowie cykli po zatrzasku; blad = odch. std 10 podblokow / sqrt(10).  Dopasowanie wazone
+d = a + b U0 (blad skalowany sqrt(chi2 / st. sw.), gdy > 1), osobno o-Ps i p-Ps; to samo dla roznicy d_o - d_p.  Raport: U0, przy ktorym prosta
+osiaga brzeg przedzialu pomiaru (p-Ps [-2,89e-4, +1,36e-4], o-Ps [-2,11e-4, +1,53e-4]; 1379).
+REGULY (kazdy kanal osobno):
+S1 (GLOWNA): |b| >= 3 sigma_b w obu kanalach (reszta zalezy od U0).  Przewidywanie NIE, slabo (reszta wyglada na przesuniecie z warunku fazy,
+  rzadu 1/C^2, nie z sily prowadzenia; 1336: linie niezalezne od U0 w oknie).
+S2: roznica d_o - d_p zalezy od U0 (|b| >= 3 sigma).  Przewidywanie NIE (spin tylko w fazach zegarow).
+S3: wszystkie 10 biegow (8 nowych + 2 archiwum) koncza z END, zatrzaskiem i >= 500 cyklami w drugiej polowie po zatrzasku.  Przewidywanie TAK,
+  niepewne dla 1,6e-5 (poza oknem) i 1e-6 (zatrzask dopiero przy U0 t ~0,5 z 1,2).
+NIEROZSTRZYGNIETE S1 / S2, gdy S3 NIE (mniej niz 5 punktow U0 w kanale).
+ZNACZENIE: S1 TAK -> pomiar czasu zycia ogranicza U0 (raport podaje granice); S1 NIE -> reszta to wlasnosc torusu prototypu (nie parametru okna),
+pomiar nie mowi nic o U0, a zgodnosc czasu zycia zostaje tozsamoscia z importem #11 (1379).

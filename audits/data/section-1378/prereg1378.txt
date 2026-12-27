@@ -28,3 +28,28 @@ i strata wagi przed zatrzaskiem.  Wodor F = 0 / F = 1: brak kanalu (warunek pary
 
 WIEDZA WCZESNIEJSZA: 1360 (rho na torusie 1S, 1357 i 1335 L95), L koncowe 1361 / 1369, chwile wychwytu (~1100 cykli, t U0 ~0,05).  Skrypt nie byl
 uruchamiany na danych przed preregiem (tylko kontrola skladni i liczby czlonkow archiwow: 2 + 2 + 6 + 4).
+
+UZUPELNIENIE 1 (2026-12-27 12:08:54)
+CZASY: prereg 12:07:28 (commit d106d393); analiza ana1378.py 12:08 (jeden przebieg, out/ana1378.txt).
+ODSTEPSTWA: brak.  Liczba biegow w regule kompletnosci poprawiona z 16 na 14 przed preregiem (zgodnie z liczba czlonkow archiwow 2 + 2 + 6 + 4).
+WYNIKI (kazdy kanal osobno; U0 = 4e-6 Ha we wszystkich biegach)
+- Strata wagi do wychwytu: p-Ps 1,29e-3 (L95 kolo), 2,47e-3 (1357 E), 2,08e-3 (W60), 1,69e-3 (W75), 1,42e-3 (W90); o-Ps 1,14e-6 / 2,18e-6 / 1,83e-6 /
+  1,49e-6 / 1,25e-6.  rho przed wychwytem 0,515 (kolo), 1,034 (E, start L 0,475 < 1/2), 0,858 (W60), 0,686 (W75), 0,572 (W90); A(wychwyt) = int rho
+  d(U0 t) 0,0267-0,0513, o-Ps i p-Ps rowne do 5e-4 (spin tylko w fazach, 1192).
+- Strata do konca biegu: p-Ps 2,9e-2 (L95, 3e5 j.a.), 1,2e-2 (E, 6e4), 5,4e-2 (W60 1369, 3e5), 3,9e-2 (W75 1369); o-Ps 2,6e-5 / 1,0e-5 / 4,9e-5 / 3,5e-5.
+- U0, przy ktorym do wychwytu zniknelaby polowa wagi: p-Ps 7,4e-9-1,4e-8 Ha, o-Ps 6,6e-12-1,3e-11 Ha.
+- tau z rho konca: elipsa Langera -- 1357 E p-Ps 125,178 ps (z +1,3), o-Ps 142,088 ns (z +1,97); 1369 W60 p-Ps 125,145 ps (z +0,1), o-Ps 142,050 ns (z +0,5).
+  Poza elipsa: kolo L95 250,32 ps / 283,00 ns (z +4702 / +5456); 1361 W60 142,76 ps / 162,16 ns (+662 / +779); W75 186,6 / 211,7 (+2310 / +2696);
+  W90 225,2 / 255,8 (+3760 / +4402); 1369 W75 175,4 ps / 198,7 ns (+1887 / +2191).
+WERDYKTY: P1 TAK; P2 (GLOWNA) TAK (4 biegi na elipsie; 1357 E o-Ps z +1,97 -- tuz pod progiem 2); P3 TAK (10 biegow poza elipsa, |z| >= 662).
+PO FAKCIE (nie werdykt)
+- Przy U0 okna prototypu (4e-6 Ha) zatrzask jest 400-800 razy szybszy od anihilacji p-Ps i ~4e5 razy od o-Ps: para prawie zawsze dochodzi do J = 1,
+  zanim zniknie.  Kolejnosc "wychwyt, potem anihilacja" nie jest jednak wynikiem fizycznym, bo U0 jest parametrem okna.  Gdyby U0 bylo skala
+  promienista Ps (2/3) alpha^3 mu = 1,29e-7 Ha (analogia do U*_H z 1190, nie ustalenie), strata p-Ps do wychwytu wynioslaby 4-7 %, o-Ps 3,5e-5-6,8e-5.
+- Gestosc kontaktu w fazie dryfu jest mniejsza niz w 1S (rho = 1/(2L) < 1 dla L > 1/2), wiec Ps na torusie dryfu zylby dluzej (do 2x na kole);
+  pomiar czasu zycia (oba kanaly) wyklucza kazdy torus poza elipsa Langera na poziomie setek-tysiecy sigma -- czas zycia mierzy torus 1S.
+  Dla W90 (1377 w toku) wynika z tego tylko, ze jesli L nie dojdzie do 1/2, gestosc kontaktu konca bedzie niezgodna z pomiarem.
+- Rzad wiodacy przy rho = 1 to tozsamosc 1184 / 1360; nowe sa tylko calki A i straty przed zatrzaskiem.
+DECYZJA: przelacznik ujscia w prototypie (kandydat 3 z pytania autora) nie jest potrzebny: offline z kolumn cykli daje te same liczby (W(t) z rho(t)),
+a jedyna informacja ponad 1360 -- strata przed zatrzaskiem -- zalezy od U0 okna, nie od fizyki.  Anihilacja w prototypie zostaje regula
+(wierzcholek, kanal, chwila importem); kod bez zmian.

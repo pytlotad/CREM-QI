@@ -1,0 +1,30 @@
+PREREG 1378 2026-12-27 12:07:28 -- przezycie Ps pod regula anihilacji silnika zasilana gestoscia kontaktu cykli prototypu (offline z archiwow)
+
+POLECENIE AUTORA: "Zrobmy 2" po pytaniu, czy da sie wprowadzic do prototypu nietrwalosc stanu dwoch czastek i anihilacje.  Kandydat 2:
+"Offline: przezycie W(t) Ps (o-Ps, p-Ps) z gestosci kontaktu cykli w archiwach; bez zmiany kodu; ile wagi znika przed zatrzaskiem i czy kontakt
+w fazie dryfu rozni sie od 1S; czesciowo powtarza 1360 / 1229, skala zalezy od U0."
+
+METODA (ana1378.py; bez biegow, kod bez zmian)
+Gestosc kontaktu cyklu rho = 1 / (2 L_kep), L_kep = sqrt(2 mu rmin rmax / (rmin + rmax)) (1360; rho = 1 na elipsie Langera = |psi_1s(0)|^2 wzgledna).
+Tempo anihilacji Gamma(t) = rho(t) / tau1, tau1 = czas zycia silnika przy rho = 1 (p-Ps 125,161446 ps, o-Ps 142,045709 ns; 1360) -- regula importu #11
+z gestoscia kontaktu z orbity zamiast |psi(0)|^2.  W(t) = exp(-int Gamma dt), dt = dlugosc cyklu.  Wielkosc niezalezna od U0: A = int rho d(U0 t);
+strata do chwili t przy U0 biegu = 1 - exp(-A / (U0 tau1)); "U0 przy stracie 1/2 do wychwytu" = A(wychwyt) / (tau1 ln 2).
+Wychwyt: pierwszy cykl z |J - 1| < 0,005 (jak 1357).  Koniec: ostatnie 10 % cykli; tau_end = tau1 / rho_end wobec pomiaru (p-Ps 125,142349(26623) ps,
+Al-Ramadhan i Gidley 1994; o-Ps 142,037384(25836) ns, Vallery i in. 2003; wartosci jak w 1360).  1 j.a. czasu = 2,4188843265857e-17 s.
+Archiwa (14 biegow Ps, kazdy kanal osobno): 1335 L95 (start z kola, J 0,95), 1357 E (start e = sqrt(3)/2), 1361 W60 / W75 / W90 (TEND 6e4), 1369 W60 /
+W75 (TEND 3e5).  1377 (W90, TEND 2,4e6) w toku -- nie wchodzi (niewidziany).
+
+REGULY (kazdy kanal osobno)
+P1: strata wagi do wychwytu przy U0 biegu: p-Ps <= 1 %, o-Ps <= 1e-5 w kazdym biegu.  Przewidywanie TAK (U0 tau1 = 4e-6 x 5,17e6 = 20,7 dla p-Ps,
+  2,35e4 dla o-Ps; A(wychwyt) ~ rho x 0,05).
+P2 (GLOWNA): biegi konczace na elipsie Langera (|L_end - 1/2| <= 0,02): tau_end zgodne z pomiarem, |z| <= 2.  Przewidywanie TAK (1360: 1357 E z +0,37 /
+  +0,84 na ostatnich 20 %).
+P3: biegi konczace poza elipsa: |z| > 2 (pomiar wyklucza ich gestosc kontaktu).  Przewidywanie TAK (rho = 1/(2L) przy L 0,57-1: tau 143-250 ps / 163-284 ns).
+Niekompletny zestaw (mniej niz 14 biegow, brak END, brak wychwytu) -> NIEROZSTRZYGNIETE.
+Raport: rho przed wychwytem, A(wychwyt), A(koniec), strata do konca, U0 przy stracie 1/2.
+
+UCZCIWIE: P2 i P3 sa w duzej mierze arytmetyka ze znanego L (1357, 1361, 1369; L_kep = L do 8e-5, 1360): tau = tau1 x 2L.  Nowe sa tylko calki A
+i strata wagi przed zatrzaskiem.  Wodor F = 0 / F = 1: brak kanalu (warunek pary), W = 1 z reguly -- nie liczony.
+
+WIEDZA WCZESNIEJSZA: 1360 (rho na torusie 1S, 1357 i 1335 L95), L koncowe 1361 / 1369, chwile wychwytu (~1100 cykli, t U0 ~0,05).  Skrypt nie byl
+uruchamiany na danych przed preregiem (tylko kontrola skladni i liczby czlonkow archiwow: 2 + 2 + 6 + 4).

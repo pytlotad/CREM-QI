@@ -49,3 +49,12 @@ WYNIKI (out/regression1387.txt, out/regression1387_fix.txt):
 WERDYKTY: R2 (GLOWNA) TAK; R3 raport -- 6mumu DIFF (przewidziane), 5mumu SAME (eksperyment 5 nie przechodzi przez tempo trypletu ani
   losowanie stanu koncowego w tym ziarnie).  R4 czeka na walidacje autora (runs/val.sh buduje z poprawionego drzewa).
 PO FAKCIE (nie werdykt): sd/mean 1,09 i tau MLE 1,95 ps wobec 1/Gamma 1,80 ps -- 200 rozpadow, +1,1 sigma.
+
+UZUPELNIENIE 2 (2026-12-28 17:04:57)
+CZASY: walidacja uruchomiona przez autora (runs/val.sh), plik 17:04.
+ODSTEPSTWA: brak (drzewo walidacji zawiera poprawke wydruku e75f14b8 z UZUPELNIENIA 1).
+WYNIKI (out/validation1387.txt): Enforced checks 72/72, validation verdict PASS, EXIT 0 (numerical regressions 25/25, convergence
+  10/10, independent balances 2/2, physical-domain guards 5/5).
+WERDYKTY: R4 TAK.  Lacznie R1 - R4 TAK.
+DECYZJA: wg preregu -- import #28 w silniku (kanal orto -> e+ e- dla mu+ mu-, rzad wiodacy; CREM_NO_MUMU_EE=1 przywraca stary stan);
+  prognoza tau orto 1,80155 ps w silniku; pomiaru brak.

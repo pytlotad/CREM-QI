@@ -2,3 +2,5 @@ Section 1395 -- etap B 1394: bieg prototypu w polu statycznym.
 local1395.cpp: local1325.cpp + EFX / EFA / EFT0 / EFT1 (static external field, sin^2 ramp) + RDP (print-only cycle mean of r).
 out/ctrl_*.txt: file control (EFX 0, RDP 0: byte-identical to local1325, H and p-Ps to TEND 3000).
 runs/jobs1395.py, runs/all.sh: 4 runs; ana1395.py: analysis (after runs).
+Po odczycie (2026-12-28 22:22:27): ana1395.py -> out/ana1395.txt; UZUPELNIENIE 1 w prereg1395.txt; B1 TAK, B2 nierozstrzygniete (L_k >= 0,61), B3 TAK, K TAK; wodor alpha 8,70e3 / 8,84e3, Ps 1,539e5 / 1,526e5 j.a.
+Archiwa (2026-12-28 22:38): runs/runs1395_H.tar.xz (wodor F = 0 / F = 1), runs/runs1395_Ps.tar.xz (o-Ps / p-Ps) -- podzial ponizej 100 MB.

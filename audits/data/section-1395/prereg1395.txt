@@ -34,3 +34,31 @@ UJAWNIENIA:
   - Spin w prototypie wchodzi tylko do faz (memory 1189 / 1190): p-Ps = o-Ps i F = 0 = F = 1 w silach prawie z konstrukcji; roznice tylko
     przez fazy pol psi / chi.
   - Progi (100 x, [0,5, 2], 0,3) ustalone przed biegami; danych z pola nie widzialem (tylko test dymny 3000 j.a.).
+
+UZUPELNIENIE 1 (2026-12-28 22:22:27)
+CZASY: biegi 17:20:18 -> 22:22:03 (F_Ps_o 19:56:13, F_H_F0 21:31:56, F_H_F1 21:33:12, F_Ps_p 22:22:03); pliki .err puste, STOP 0 we wszystkich;
+  analiza ana1395.py 22:22 (out/ana1395.txt).
+ODSTEPSTWA: brak.  Przed odczytem znalem wynik 1396 (orbita 3D jednego ciala: alpha w plaszczyznie +2,8 % wobec modelu sekularnego,
+  czynnik orientacyjny 1,20) -- nie wplywa na progi ani werdykty 1395 (prototyp plaski, porownanie z alpha_sec plaskim).
+WYNIKI (okno t >= EFT1, calkowita liczba N obrotow phi):
+  wodor F = 0: N 5, alpha_dyn +8,697e3 j.a., L sr 0,631 (L w oknie 0,449 .. 0,806; obroty L_k 0,610 .. 0,652), |ry|/|rx| 0,010;
+    alpha_k 1,108e4 / 1,006e4 / 8,95e3 / 7,65e3 / 6,11e3; alpha_k / alpha_sec(L_k) 0,84 / 0,82 / 0,81 / 0,78 / 0,74.
+  wodor F = 1: N 5, alpha_dyn +8,838e3 j.a., L sr 0,630 (obroty L_k 0,613 .. 0,648), |ry|/|rx| 0,036;
+    alpha_k 1,079e4 / 9,91e3 / 9,03e3 / 7,99e3 / 6,71e3; stosunki 0,83 / 0,83 / 0,82 / 0,79 / 0,76.
+  o-Ps: N 4, alpha_dyn +1,539e5 j.a., L sr 0,496 (L_k 0,489 .. 0,504), |ry|/|rx| 0,009; stosunki 0,90 / 0,90 / 0,91 / 0,90.
+  p-Ps: N 4, alpha_dyn +1,526e5 j.a., L sr 0,503 (L_k 0,495 .. 0,511), |ry|/|rx| 0,009; stosunki 0,91 / 0,90 / 0,91 / 0,91.
+  Pomiar wodoru 4,503(49) j.a.: F = 0 1931 x, F = 1 1963 x (alpha_dyn); Ps bez pomiaru.
+WERDYKTY:
+  B1 (GLOWNA, Ps alpha_dyn > 450): o-Ps 1,539e5, p-Ps 1,526e5 -> TAK.
+  B2 (wodor, obroty z L_k <= 0,6): brak takiego obrotu (wodor dryfuje ku kolu, L_k >= 0,61) -> nierozstrzygniete.
+  B3 (alpha_k / alpha_sec w [0,5, 2]): 18 / 18 obrotow (0,74 .. 0,91) -> TAK.
+  K (|ry| <= 0,3 |rx|): 0,009 .. 0,036 -> TAK.
+PO FAKCIE (nie werdykt):
+  - Wszystkie 10 obrotow wodoru (L_k 0,61 .. 0,65) maja alpha_k 6,1e3 .. 1,1e4 > 450 -- warunek B2 nie spelniony tylko przez dryf L;
+    wodor F = 0 / F = 1 roznia sie o 1,6 %, p-Ps / o-Ps o 0,8 % (spin tylko w fazach, ujawnione).
+  - Naped U0 i zatrzask chi dodaja sztywnosci tylko 10 % (Ps) do 16 - 26 % (wodor, rosnie z L): torus prototypu jest 0,74 .. 0,91 x
+    model sekularny, a nie rzedy wielkosci sztywniejszy.
+  - Prototyp jest plaski: mierzy tylko alpha w plaszczyznie; 1396 daje dla pelnego ruchu czynnik orientacyjny 1,166 wzgledem alpha w
+    plaszczyznie (2,535 / 2,175), wiec izotropowo prototyp ~ 1,0e4 j.a. (wodor), ~ 1,8e5 (Ps) -- oszacowanie, nie pomiar.
+DECYZJA: B1 TAK -> prototyp z polem potwierdza 1394 i 1396: torus 1S jest ~2000 x (wodor, plasko) za miekki wobec pomiaru; regula
+  "1s bez stalej skladowej dipola" konieczna (kandydat).  Kod silnika bez zmian.

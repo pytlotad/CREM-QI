@@ -24,3 +24,35 @@ S3: wszystkie 10 biegow (8 nowych + 2 archiwum) koncza z END, zatrzaskiem i >= 5
 NIEROZSTRZYGNIETE S1 / S2, gdy S3 NIE (mniej niz 5 punktow U0 w kanale).
 ZNACZENIE: S1 TAK -> pomiar czasu zycia ogranicza U0 (raport podaje granice); S1 NIE -> reszta to wlasnosc torusu prototypu (nie parametru okna),
 pomiar nie mowi nic o U0, a zgodnosc czasu zycia zostaje tozsamoscia z importem #11 (1379).
+
+UZUPELNIENIE 1 (2026-12-28 02:14:34)
+CZASY: biegi 2026-12-27 21:25:53 - 2026-12-28 02:11:04 (8 biegow, wszystkie z kodem 0, pliki .err puste); analiza 02:12; archiwum
+runs/runs1381.tar.xz (64 MB), analiza z archiwum (NOWRITE=1) identyczna z pierwsza; out/runs i kompilacja s1381 usuniete.
+ODSTEPSTWA: brak.  Koniec ok. 1 h pozniej niz szacunek (krotkie biegi czekaly w kolejce xargs -P 3).
+WYNIKI (ana1381.txt; d = L_eff - 1/2, druga polowa cykli po zatrzasku):
+  U0 [Ha]   zatrzask U0 t   o-Ps d              p-Ps d              d_o - d_p
+  1,0e-6    0,449           +1,686(16)e-5       -6,317(15)e-5       +8,003(22)e-5
+  2,0e-6    0,468           +1,678(29)e-5       -6,326(29)e-5       +8,004(41)e-5
+  4,0e-6    0,478 / 0,476   +1,727(48)e-5       -6,302(48)e-5       +8,029(68)e-5   (archiwum 1369 W60)
+  8,0e-6    0,482 / 0,481   +1,23(120)e-5       -6,77(120)e-5       +8,00(17)e-5
+  1,6e-5    0,485           +1,1(45)e-5         -6,9(46)e-5         +8,0(6,4)e-5
+  dopasowanie o-Ps: a +1,722(22)e-5, b -0,27(1,1) /Ha (b/sb -0,2), chi2 0,1 / 3
+  dopasowanie p-Ps: a -6,279(21)e-5, b -0,29(1,1) /Ha (b/sb -0,3), chi2 0,1 / 3
+  roznica:          a +8,000(30)e-5, b +0,03(1,6) /Ha (b/sb 0,0), chi2 0,0
+  "brzeg przedzialu" z prostej: o-Ps 8,5e-4 Ha, p-Ps 7,7e-4 Ha (ekstrapolacja nachylenia zgodnego z zerem; nie granica).
+WERDYKTY: S1 (GLOWNA) NIE (przewidywanie NIE, trafione); S2 NIE (trafione); S3 TAK (trafione, takze 1,6e-5 i 1e-6).
+PO FAKCIE (nie werdykt):
+  - Reszta nie zalezy od U0 w zakresie 16x: rozrzut trzech najdokladniejszych punktow o-Ps 5e-7, p-Ps 2e-7; 3 sigma na nachylenie
+    |b| < 3,3 /Ha, czyli przy 1,6e-5 Ha ponizej 5e-5.  Pomiar czasu zycia nie ogranicza U0 w tym zakresie.
+  - chi2 0,1 przy 3 st. sw.: bledy z podblokow sa zawyzone (libracja skorelowana dluzej niz podblok) albo punkty sa bardziej
+    zgodne niz bledy; wniosek S1 / S2 bez zmian.
+  - Blad punktu rosnie szybciej niz 1/sqrt(cykli) (x28 przy 16x mniej cykli): amplituda libracji po zatrzasku rosnie z U0.
+  - Zatrzask przy U0 t 0,449 - 0,485 dla wszystkich U0 (R = U0 t niezmiennikiem, 1353), lekki dryf ku mniejszemu U0 t przy malym U0.
+  - Wartosci W60 tutaj (+1,73 / -6,30e-5) roznia sie od 1379 (+1,20 / -6,82e-5) definicja okna (druga polowa po zatrzasku wobec d_inf
+    z okien 1379); roznica kanalow taka sama (+8,03 wobec +8,05e-5).
+  - Czas zycia z a (tau = tau1 (1 + 2a)): o-Ps 142,0506(6) ns wobec 142,037384(25836) ns, z +0,51 (Vallery 2003);
+    p-Ps 125,1457(5) ps wobec 125,142349(26623) ps, z +0,13 (Al-Ramadhan, Gidley 1994).
+  - Roznica kanalow +8,000(30)e-5 stala: spin przesuwa torus przez warunek fazy niezaleznie od sily prowadzenia; w czasie zycia
+    1,6e-4 wzglednie, ponizej obecnej niepewnosci pomiaru (1,8e-4 o-Ps, 2,1e-4 p-Ps).  Skala wzgledem C niezbadana.
+DECYZJA: stala reszta L - 1/2 to wlasnosc torusu prototypu (warunku fazy), nie parametru okna U0; czas zycia nie ogranicza U0
+w 1e-6 - 1,6e-5 Ha; zgodnosc czasu zycia zostaje tozsamoscia L = 1/2 <=> rho = 1 z importem #11.  Kod bez zmian.

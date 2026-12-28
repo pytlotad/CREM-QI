@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Atom wodoru w polu elektrycznym jest w modelu kilka tysięcy razy za „miękki” (audyt 1394)
+
+W modelu elektron w stanie podstawowym krąży po wydłużonej elipsie, więc średnio przebywa bardziej po jednej stronie protonu. Ta elipsa powoli obraca się wokół protonu (raz na około 1,4 pikosekundy), więc w zwykłych warunkach ten stały dipol się wymazuje i atom nie reaguje na pole „liniowo” — to zgodne z doświadczeniem. Policzyliśmy jednak, co dzieje się w słabym polu: ponieważ obrót elipsy jest bardzo powolny, pole łatwo ją ustawia, a atom daje się spolaryzować około 5000 razy łatwiej, niż pokazują pomiary. W mechanice kwantowej stan podstawowy nie ma takiego kierunku wcale. Model potrzebuje więc dodatkowej reguły albo sprawdzenia, czy pełna symulacja z polem zachowuje się inaczej niż ten rachunek.
+
 #### Czy ktoś zmierzył rozmiar atomu wodoru? (audyt 1393)
 
 Model i mechanika kwantowa różnią się w tym, jak daleko od protonu bywa elektron. Szukaliśmy pomiaru, który by to rozstrzygnął. Okazało się, że takiego pomiaru nie ma: magnetycznej podatności pojedynczych atomów wodoru nikt nie zmierzył (atomy łączą się w cząsteczki, a ich własny magnetyzm zagłusza efekt), a doświadczenia z rozpraszaniem elektronów dają rozmiar tylko przez rachunek kwantowy. Zmierzono jedynie, jak łatwo atom daje się rozciągnąć polem elektrycznym, ale to inna wielkość. Ten kierunek testów zamknęliśmy.

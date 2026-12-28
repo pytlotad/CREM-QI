@@ -1,0 +1,22 @@
+  W78_Ps_o.txt cykle 47836 END True STOP False: nachylenie dL/d(U0 t) w [3e5, 6e5] -0.0533 -> E; L_end 0.69570 J_r+L 1.00002 dpr -0.19568
+     L w oknach: 0.7743 0.7740 0.7680 0.7617 0.7547 0.7471 0.7376 0.7262 0.7124 0.6957
+  W78_Ps_p.txt cykle 47841 END True STOP False: nachylenie dL/d(U0 t) w [3e5, 6e5] -0.0532 -> E; L_end 0.69541 J_r+L 0.99998 dpr -0.19543
+     L w oknach: 0.7742 0.7738 0.7680 0.7616 0.7546 0.7467 0.7372 0.7258 0.7120 0.6954
+  W81_Ps_o.txt cykle 47837 END True STOP False: nachylenie dL/d(U0 t) w [3e5, 6e5] -0.0146 -> E; L_end 0.78117 J_r+L 1.00001 dpr -0.28116
+     L w oknach: 0.8045 0.8065 0.8033 0.8005 0.7978 0.7953 0.7925 0.7892 0.7855 0.7812
+  W81_Ps_p.txt cykle 47841 END True STOP False: nachylenie dL/d(U0 t) w [3e5, 6e5] -0.0149 -> E; L_end 0.77838 J_r+L 0.99998 dpr -0.27840
+     L w oknach: 0.8046 0.8065 0.8027 0.7991 0.7959 0.7928 0.7896 0.7863 0.7827 0.7784
+  W84_Ps_o.txt cykle 47837 END True STOP False: nachylenie dL/d(U0 t) w [3e5, 6e5] +0.0082 -> K; L_end 0.84280 J_r+L 1.00001 dpr -0.34278
+     L w oknach: 0.8345 0.8381 0.8364 0.8352 0.8347 0.8348 0.8357 0.8373 0.8395 0.8428
+  W84_Ps_p.txt cykle 47841 END True STOP False: nachylenie dL/d(U0 t) w [3e5, 6e5] +0.0177 -> K; L_end 0.85475 J_r+L 0.99998 dpr -0.35476
+     L w oknach: 0.8343 0.8379 0.8362 0.8357 0.8362 0.8378 0.8403 0.8439 0.8487 0.8547
+  W87_Ps_o.txt cykle 47838 END True STOP False: nachylenie dL/d(U0 t) w [3e5, 6e5] +0.0267 -> K; L_end 0.89362 J_r+L 1.00001 dpr -0.39361
+     L w oknach: 0.8642 0.8687 0.8671 0.8661 0.8666 0.8683 0.8717 0.8776 0.8852 0.8936
+  W87_Ps_p.txt cykle 47841 END True STOP False: nachylenie dL/d(U0 t) w [3e5, 6e5] +0.0275 -> K; L_end 0.90116 J_r+L 0.99998 dpr -0.40117
+     L w oknach: 0.8644 0.8696 0.8693 0.8699 0.8717 0.8749 0.8792 0.8851 0.8926 0.9012
+o-Ps: klasy 0,78 / 0,81 / 0,84 / 0,87: E E K K; nachylenia -0.0533 -0.0146 +0.0082 +0.0267; zero nachylenia (interpolacja liniowa) przy L/J 0.8292
+p-Ps: klasy 0,78 / 0,81 / 0,84 / 0,87: E E K K; nachylenia -0.0532 -0.0149 +0.0177 +0.0275; zero nachylenia (interpolacja liniowa) przy L/J 0.8237
+B1 (GLOWNA): TAK (o i p: klasy monotoniczne w starcie, E ... 0 ... K -- jedna granica basenow)
+B2: TAK (o-Ps i p-Ps ta sama klasa przy kazdym starcie)
+B3: TAK (kazdy start rozstrzygniety, |nachylenie| >= 0,005)
+kanaly: o-Ps, p-Ps -- kazdy osobno

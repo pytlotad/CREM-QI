@@ -28,3 +28,27 @@ Przewidywanie polozenia (raport, nie regula): granica ok. 0,86-0,89, czyli 0,78-
 NIEROZSTRZYGNIETA: brak pliku, brak '# END', STOP, mniej niz 1000 cykli w oknie [3e5, 6e5], mniej niz 8 biegow.
 ZNACZENIE: B1 TAK zaweza granice basenow elipsy Langera i kola do przedzialu 0,03 w L/J (warunek stanu poczatkowego 1377 dostaje liczbe); klasa 0
 przy jakims starcie -- kandydat na punkt staly (siodlo) miedzy atraktorami.
+
+UZUPELNIENIE 1 (2026-12-28 08:22:37)
+CZASY: build 03:11:24; biegi 03:11 - 08:19:05 (8 biegow, wszystkie z kodem 0, pliki .err puste); analiza 08:19; archiwum runs/runs1382.tar.xz
+(83 MB), analiza z archiwum (NOWRITE=1) identyczna z pierwsza; out/runs i kompilacja s1382 usuniete.
+ODSTEPSTWA: brak.
+WYNIKI (ana1382.txt; nachylenie dL/d(U0 t) w oknie t [3e5, 6e5]; L w 10 oknach od 0 do 6e5):
+  start   o-Ps nachyl.  klasa  L_end      p-Ps nachyl.  klasa  L_end
+  0,78    -0,0533       E      0,69570    -0,0532       E      0,69541
+  0,81    -0,0146       E      0,78117    -0,0149       E      0,77838
+  0,84    +0,0082       K      0,84280    +0,0177       K      0,85475
+  0,87    +0,0267       K      0,89362    +0,0275       K      0,90116
+  zero nachylenia (interpolacja liniowa miedzy startami): o-Ps L/J 0,8292, p-Ps 0,8237.
+  J_r + L = 1 do 2e-5 we wszystkich biegach (wszystkie na torusach n = 1).
+WERDYKTY: B1 (GLOWNA) TAK (przewidywanie TAK, trafione); B2 TAK (trafione); B3 TAK (przewidywanie niepewne).
+  Przewidywanie polozenia (raport, nie regula) CHYBIONE: granica nie przy 0,86 - 0,89, tylko miedzy 0,81 a 0,84 (0,87 wyraznie K).
+PO FAKCIE (nie werdykt):
+  - Przy 0,84 L najpierw lekko spada (o 0,8381 -> 0,8347, p 0,8379 -> 0,8357 do ok. 2,4e5), potem rosnie przyspieszajac -- wolne wyjscie spod
+    punktu siodlowego, ten sam wzor co W90 w kalibracji (najpierw spadek, potem wzrost).  0,81 zwalnia (-0,015), 0,78 przyspiesza ku elipsie jak W75.
+  - Interpolacja liniowa jest zgrubna (nachylenia nieliniowe w starcie); granica: o-Ps i p-Ps ok. 0,82 - 0,83.
+  - Kanaly: p-Ps przy 0,84 ucieka ku kolu 2x szybciej niz o-Ps (+0,0177 / +0,0082), roznica L_end 1,2e-2 wobec 1,4e-3 daleko od granicy:
+    przy siodle mala roznica faz spinu jest wzmacniana; granica p-Ps nizej o ok. 0,005.
+  - Pomiar czasow zycia (1378, 1379) wybiera elipse Langera, wiec w prototypie zgodny z pomiarem jest tylko start L/J ponizej ok. 0,82.
+DECYZJA: granica basenow elipsy Langera i kola Ps miedzy startami L/J 0,81 a 0,84 w obu kanalach (zero nachylenia ok. 0,82 - 0,83); jedno siodlo;
+warunek stanu poczatkowego 1377 dostaje liczbe.  Kod bez zmian.

@@ -1,0 +1,35 @@
+SEARCH 1393 2026-12-28 16:14:25
+Audyt 1393: pomiar rozmiaru wodoru 1S (<r^2>) -- przeglad literatury (bez biegow, kod bez zmian)
+
+POLECENIE: "Zgodnie z rekomendacja" po 1392 (kandydat 2: szukac pomiaru <r^2> wodoru 1S -- podatnosc diamagnetyczna, czynnik ksztaltu --
+i porownac z prototypem).
+UJAWNIENIE: przeglad zrobiony przed zapisem tego pliku, bez preregu (jak przeglady 1139: brak hipotez liczbowych, tylko pytanie "czy jest
+pomiar").  Piec wyszukiwan (WebSearch, tryb rozszerzony), ponizej wszystkie.
+
+WARTOSCI DO POROWNANIA (j.a., z 1392 i Kepler: <r^2> = a^2 (1 + 3 e^2 / 2), e^2 = 1 - L^2):
+  1s (teoria, nie odniesienie) 3; zespol L dL 1,75; torus Langera L = 1/2 2,125; kolo 1.
+
+WYNIKI PRZEGLADU:
+  1. Podatnosc diamagnetyczna atomowego H (chi = -N e^2 <r^2> / (6 m c^2)): BRAK pomiaru bezposredniego.  Van Vleck, PNAS 12, 662 (1926):
+     pomiar uniemozliwia brak czystego wodoru jednoatomowego; paramagnetyzm atomu zaslania diamagnetyzm.  Wartosci -2,3 ... -2,4e-6 cm^3/mol
+     to teoria (<r^2> = 3); oszacowania z wodoru w zwiazkach (stale Pascala, weglowodory -30,5e-7) i pomiary H2 (stalego i gazu) nie mierza atomu.
+     https://www.pnas.org/content/12/12/662.full.pdf ; https://www.nature.com/articles/105709b0 ; https://jetp.ras.ru/cgi-bin/dn/e_068_06_1209.pdf
+  2. Przesuniecie diamagnetyczne 1S-2S (Delta E = B^2 <x^2 + y^2> / 8 w j.a.): BRAK pomiaru; tylko teoria (arXiv 2612.00230: poprawka
+     relatywistyczna -14,4 Hz (B/T)^2).  Pomiary kwadratowego Zeemana w H tylko w polach 2-4 MG na liniach Balmera (stany n >= 3, nie 1S).
+     https://arxiv.org/abs/2612.00230 ; https://www.osti.gov/servlets/purl/1894359
+  3. Elastyczne rozpraszanie e- na atomowym H: pomiary bezwzgledne sa (Williams, J. Phys. B 8, 2191 (1975), 20-680 eV, 10-140 st.,
+     skala bezwzgledna do 11 %; Lloyd i in. 1974 stosunki H / H2 przy 100 i 200 eV; van Wingerden i in., J. Phys. B 10 (1977)), ale
+     <r^2> wchodzi tylko w czynnik ksztaltu przy malym przekazie (F = 1 - q^2 <r^2> / 6), gdzie dominuja polaryzacja i wymiana; wyluskanie
+     <r^2> wymaga kwantowej teorii rozpraszania -- nie jest pomiarem rozmiaru dla modelu klasycznego.  Pomiaru czynnika ksztaltu H wysokiej
+     energii nie znalazlem.
+     https://iopscience.iop.org/article/10.1088/0022-3700/8/13/011 ; https://iopscience.iop.org/article/10.1088/0022-3700/10/7/023 ;
+     https://research.ibm.com/publications/high-energy-forward-elastic-scattering-of-electrons-born-amplitudes-for-a-pseudostate-model-of-atomic-hydrogen
+  4. Polaryzowalnosc statyczna H (nie <r^2>, suma po stanach): bezposrednio 4,0(1,3) j.a. (Scheffers, Stark); posrednio 4,503(49) j.a.
+     (dynamiczna przy 587 nm i stosunek do H2 -- zalozenie rownych stosunkow); tablica Schwerdtfeger, Nagle, Mol. Phys. 117, 1200 (2019).
+     https://www.tandfonline.com/doi/full/10.1080/00268976.2018.1535143
+
+WNIOSEK: pomiaru <r^2> atomowego wodoru 1S nie ma (ani diamagnetyzm, ani przesuniecie diamagnetyczne, ani czynnik ksztaltu).  Jedyna
+mierzona wielkosc "rozmiaru" to polaryzowalnosc 4,503(49) j.a. (posrednio) -- ta nie jest <r^2>, a w modelu klasycznym wymaga osobnej
+reguly (pojedyncza orbita Keplera ma staly dipol <r> = -(3/2) e a, dla torusu Langera 1,299 e a0, wiec liniowy efekt Starka zamiast
+kwadratowego -- raport, nie ustalenie).
+DECYZJA: kandydat "<r^2> wobec pomiaru" zamkniety (brak pomiaru); nie szukac ponownie.  Kod bez zmian.

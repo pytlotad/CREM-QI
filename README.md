@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Bez obrotu elipsy atom jest dwa razy za „sztywny” (audyt 1398)
+
+Powtórzyliśmy poprzedni rachunek lepszą metodą, która radzi sobie z przelotem elektronu tuż przy protonie. Teraz wszystkie kierunki pola zgadzają się z klasycznym wzorem z podręczników z dokładnością do kilku procent. Wynik: gdyby wydłużona orbita elektronu nie mogła się obracać w polu, atom w modelu dawałby się spolaryzować około 2,3 razy słabiej, niż pokazują pomiary — zamiast 5600 razy łatwiej jak teraz. Taka reguła byłaby więc ogromnym krokiem we właściwą stronę, ale nie wystarczy: brakującą część mechanika kwantowa przypisuje efektowi czysto kwantowemu, którego zwykła orbita klasyczna nie ma.
+
 #### Ile zostaje z „miękkości” atomu, gdy elipsa nie może się obracać? (audyt 1397)
 
 Duża podatność atomu na pole w modelu bierze się stąd, że pole łatwo obraca wydłużoną orbitę elektronu. Sprawdziliśmy, ile zostanie, gdy ten obrót wyłączymy i zostawimy tylko szybkie odkształcenie samej orbity. Gdy pole jest skierowane prostopadle do płaszczyzny orbity, rachunek zgadza się z klasycznym wzorem z podręczników: atom daje się spolaryzować mniej więcej dwa razy słabiej niż w pomiarze. Dla innych kierunków pola symulacja okazała się nieprzydatna — elektron przechodzi wtedy po drodze tuż przy protonie, a użyta metoda liczenia tego nie wytrzymuje. Te kierunki trzeba policzyć jeszcze raz lepszą metodą. Jeśli wzór potwierdzi się i tam, to sama reguła „elipsa nie obraca się w polu” zmniejszy rozbieżność z kilku tysięcy razy do około dwóch, ale nie usunie jej całkiem — reszta jest w mechanice kwantowej efektem czysto kwantowym.

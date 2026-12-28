@@ -16471,6 +16471,8 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1396b. DECYZJA.  Wniosek 1394 przezywa pelny ruch 3D; czynnik orientacyjny 1,20 zamiast 2/3 (poprawka w 6.5); kod bez zmian.
 1397.  Szybka czesc alpha (p1397, C 1e7, Stark klasyczny): F || L 1,761 / 1,795 / 1,813 wobec 1,84375 (wzor), okrag 1,0000; F || A i A x L 1,0 .. 1910 j.a. -- orbity zderzeniowe przy m = 0 (min |L| 1e-6), RK4 bez regularyzacji.  K TAK, R1-R3 NIE.
 1397b. DECYZJA.  Powtorzyc X, Y, CY z regularyzacja KS; regula "peryapsis nie sprzega sie" bez rozstrzygniecia; kod bez zmian.
+1398.  Szybka czesc alpha z regularyzacja KS (p1398): X 1,861, Y 2,182, Z 1,795 j.a. (F 2e-4; wzor 1,844 / 2,125 / 1,844), okrag 2,190 / 1,000; srednia 1,946 j.a. = 0,432 x pomiar 4,503(49).  K1, K2, S1, S2 TAK, S3 NIE.
+1398b. DECYZJA.  Regula "peryapsis nie sprzega sie" daje 0,43 pomiaru (z ~5600 x do 2,3 x); reszta rzedu hbar^2 -- osobny mechanizm; kod bez zmian.
 1143b. DECYZJA (autor).  Czynnik L / (L - MS2) wyprowadzony we wszystkich stanach (proton skonczony); a_e import.
 1142. Poprawka mu -> mu^2 i proba g = 1 przy k 1,0 (section-1142; 5 biegow).
 1142a. WYNIK.  H1142c TAK, H1142p TAK (2P1/2 -4,174 / -4,113, 2P3/2 +2,142 / +2,153 MHz wobec -4,273 / +2,048), H1142f NIE (przewidziane).

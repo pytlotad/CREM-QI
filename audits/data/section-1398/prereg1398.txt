@@ -32,3 +32,29 @@ DECYZJA (z gory): S1 TAK i S3 NIE -> regula "kierunek peryapsis nie sprzega sie 
   ilosciowe.  S1 NIE przy K1 TAK -> klasyczna granica wzoru Starka nie opisuje odpowiedzi w plaszczyznie; wyjasnic.  K1 NIE -> numeryka.
 UJAWNIENIA: wodor F = 0 / F = 1 rowne z konstrukcji (bez spinu); Ps nie liczone (x 8, pomiaru brak); bez napedu U0 i zatrzasku chi.
   Progi ustalone przed biegami; danych z polem z p1398 nie widzialem.  Biegi X, Y z 1397 widzialem (wartosci 1,0 .. 1910 -- numeryka).
+
+UZUPELNIENIE 1 (2026-12-28 23:23:53)
+CZASY: biegi 23:21:59 -> 23:23:46 (13 biegow, -P 3, kazdy ok. 15 - 25 s); analiza ana1398.py 23:23 (out/ana1398.txt).
+ODSTEPSTWA: brak.
+WYNIKI (alpha w j.a.; stosunek do klasycznej granicy wzoru Starka -- teoria):
+  B0 odchylenie 7,1e-7; CB0 6,6e-14; |dE| <= 7,2e-13 i relacja dwuliniowa <= 1,2e-13 we wszystkich biegach.
+  X (F || A):        1,87175 / 1,86111 / 1,85162 (F 1, 2, 4e-4) wobec 1,84375: 1,015 / 1,009 / 1,004; min |L| 9e-8 .. 2e-6.
+  Y (F || A x L):    2,20432 / 2,18210 / 2,16244 wobec 2,125: 1,037 / 1,027 / 1,018; min |L| 1,4e-7 .. 1,2e-6.
+  Z (F || L):        1,76134 / 1,79501 / 1,81365 wobec 1,84375: 0,955 / 0,974 / 0,984; 1397: roznice 0,00 / 0,00 / 0,02 %.
+  CY2: 2,19000 wobec 2,125 (1,031), min |L| 1,3e-5;  CZ2: 1,00000 (1397: 1,00000).
+  Srednia po orientacjach L = 1/2: 1,94607 j.a. (wzor 1,9375); okrag 1,79333 (1,75).
+  Wobec pomiaru 4,503(49): 0,432 x (z -52); okrag 0,398 x; wobec 4,0(1,3): z -1,6.
+WERDYKTY:
+  K1 (kontrola): TAK.   K2 (Z, CZ jak 1397 do 1 %): TAK (<= 0,02 %).
+  S1 (X2, Y2, CY2 w 5 % od wzoru): 1,009 / 1,027 / 1,031 -> TAK.
+  S2 (liniowosc X, Y 5 %): 1,08 % i 1,92 % -> TAK.
+  S3 (GLOWNA, srednia w 10 % od 4,503): 1,946 = 0,432 x -> NIE (zgodnie z przewidywaniem).
+PO FAKCIE (nie werdykt):
+  - Odchylenia od wzoru maleja we wszystkich trzech kierunkach, gdy F rosnie (X +1,5 -> +0,4 %, Y +3,7 -> +1,8 %, Z -4,5 -> -1,6 %),
+    czyli ok. 1/F: prawdopodobnie skonczona liczba okresow Starka w narastaniu i oknie (8 -> 32); w sredniej czesciowo sie znosza
+    (1,946 wobec 1,9375, +0,4 %).  Nie badane.
+  - Regularyzacja KS rozwiazala problem 1397: orbity przechodza do |L| ~ 1e-7, energia stala do 1e-13.
+  - Wodor F = 0 / F = 1 rowne z konstrukcji (bez spinu); Ps nie liczone (x 8: ok. 15,6 j.a., pomiaru brak).
+DECYZJA: S1 TAK i S3 NIE -> wg preregu: regula "kierunek peryapsis nie sprzega sie z polem" daje klasycznie 1,95 j.a. = 0,43 pomiaru;
+  zmniejsza rozbieznosc z ~5600 x do 2,3 x, ale reszty (+19 w 36, rzad hbar^2) nie daje -- potrzebny osobny mechanizm.  Bramka 1397
+  zamknieta.  Kod silnika bez zmian.

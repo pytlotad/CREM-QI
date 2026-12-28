@@ -1,0 +1,32 @@
+PREREG 1386 2026-12-28 13:59:48 -- prawdziwe mionium mu+ mu-: kanal orto -> e+ e- (jeden wirtualny foton) w sondzie, import #28 tylko w sondzie;
+prognoza tau orto przed obserwacja (silnik bez zmian)
+
+POLECENIE AUTORA: "Zrobmy 2" po 1385 (kandydat: kanal orto -> e+ e- dla prawdziwego mionium); po moim pytaniu o zakres wybor "Prognoza w sondzie
+(Recommended)": bez zmiany silnika, luka w silniku zostaje nazwana w Model.md, bez regresji i walidacji.
+
+POMIAR: brak -- mu+ mu- nie zaobserwowane (1286).  Zadnego werdyktu wobec pomiaru; Gamma = alfa^5 m_mu c^2 / 6 to TEORIA rzedu wiodacego (nie
+odniesienie).
+
+WIEDZA PRZED PREREGIEM (ujawniona):
+- 1286: sonda p1286 (tempa jak currentAnnihilationRate przy w = 1 / 0): mu mu tau para 6,053222665e-13 s, tau orto (tylko 3 gamma)
+  6,869801668e-10 s; Ps 1,251614455e-10 s / 1,420457093e-07 s; paraQed 0,994668897370, threePhotonRatio 8,811349959199e-04.
+- Kod: tempo trypletu w silniku = k rho f_p threePhotonRateRatio w crem_collapse 4360, crem_interactions 2933 - 2999, secular_spin_orbit 1391,
+  contact_annihilation 221 / 408 / 499 / 734; losowanie stanu koncowego zna tylko 2 gamma / 3 gamma; eksperymenty 1 i 2 tylko dla Ps, 3 - 5 dla
+  kazdej pary.
+- Szacunek w glowie przed preregiem: tau orto z e+ e- ok. 1,80 ps (skrocenie ok. x380, jak 1286).
+- Brak prob dymnych; sonda nie budowana przed preregiem.
+
+IMPORT #28 (tylko w sondzie): Gamma(3S1 -> e+ e-) = r_ee k rho, r_ee = (1/3)(1 + x^2/2) sqrt(1 - x^2), x = m_e / m (masa skladnika; 4 m_e^2 / M^2
+= x^2 przy M = 2m), bez czynnika QED (rzad wiodacy; poprawki QED dla mu mu nieznane, jak 1286); r_ee = 0, gdy skladnik nie jest ciezszy od
+elektronu.  Para: k rho (bez f_p) to tempo LO 2 gamma = alfa^5 m c^2 / (2 hbar), wiec Gamma_ee = alfa^5 m c^2 / (6 hbar) (1 - O(x^4)).
+SONDA p1386.cpp (#include modules/crem_collapse.hpp; funkcje silnika: pairBohrRadius, quiggaRosnerContactDensity,
+geometricAnnihilationRateCoefficient, paraRateQedFactor, threePhotonRateRatio); pary "electron,positron" i "muon,antimuon"; budowa g++ -O3
+(flagi Makefile bez -march=native) w scratch s1386.  ana1386.py czyta wyjscia i pliki 1286.
+REGULY (kanaly para / orto osobno; Ps p-Ps / o-Ps osobno):
+R1 (kontrola Ps): r_ee = 0, tau p-Ps i o-Ps = 1286 do 1e-9 wzglednie.  Przewidywanie TAK.
+R2 (ciaglosc mu mu): tau para i tau orto (tylko 3 gamma) = 1286 do 1e-9.  Przewidywanie TAK.
+R3 (GLOWNA): k rho = alfa^5 m c^2 / (2 hbar) do 1e-6 w Ps i mu mu, oraz 3 r_ee = 1 do 1e-4 -- import #28 w sondzie = wzor LO alfa^5 m / 6.
+  Przewidywanie TAK (niepewne, czy gestosc QR to dokladnie 1 / (pi a^3) w obu parach).
+R4 (prognoza, raport): tau orto z kanalem e+ e-, BR(e+ e-), skrocenie wzgledem 1286, tau para bez zmian.
+ZNACZENIE: R3 TAK -> prognoza tau orto mu+ mu- z kanalem e+ e- zapisana przed obserwacja; luka w silniku (tempo i stan koncowy bez e+ e-) nazwana
+w Model.md; czynniki QED kanalu e+ e- i polaryzacja proznie w gestosci kontaktu zostaja poza prognoza.

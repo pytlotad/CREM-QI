@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dlaczego przekroczenie progu nie wystarcza do trwałości (audyt 1389)
+
+Zebraliśmy w tabeli, osobno dla wodoru w obu stanach spinowych i dla p-Ps i o-Ps, co wiemy o progu siły prowadzenia i o rozpadzie. Wynik jest prosty. Próg ma znaczenie tylko wtedy, gdy symulacja pozwala orbicie tracić energię na promieniowanie: wtedy poniżej progu orbita się rozpada, powyżej trzyma. W zwykłych symulacjach poziomów energia promieniowania wraca do pary i orbita trzyma przy każdej sile — pozytonium łapie się na orbitę nawet przy jednej piątej progu. Ale utrzymana orbita to jeszcze nie trwały atom: pozytonium i tak znika po 125 ps (p-Ps) albo 142 ns (o-Ps), bo może anihilować, a wodór nie ma takiej drogi i trwa. Próg jest więc czasem warunkiem koniecznym, ale nigdy wystarczającym.
+
 #### Próg, poniżej którego orbita promieniuje, jest taki sam dla każdej pary (audyt 1388)
 
 Model ma próg siły prowadzenia: powyżej niego orbita w stanie podstawowym nie promieniuje. W zwykłych jednostkach próg zależy od pary (dla pozytonium jest o połowę niższy niż dla wodoru). Ale jeśli zmierzyć go energią wiązania danej pary, masy znikają całkiem: dla stanu podstawowego to zawsze 0,0000228 energii wiązania, dla każdej pary cząstek o ładunkach plus i minus jeden. Dopisaliśmy to do przepisu na trwałość atomu i poprawiliśmy przy okazji błąd zapisu we wzorze (brakowało potęgi przy stałej struktury subtelnej; liczby były policzone dobrze). Dla jąder o większym ładunku tego jeszcze nie wyprowadziliśmy.

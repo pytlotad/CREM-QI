@@ -1,0 +1,36 @@
+PREREG 1394 2026-12-28 17:08:02
+Audyt 1394: torus 1S w statycznym polu elektrycznym -- usrednienie dipola przez precesje apsyd i polaryzowalnosc wobec pomiaru (offline, bez biegow, kod bez zmian)
+
+POLECENIE: "Zgodnie z rekomendacja" po 1387 (kandydat 1 z 1393: liniowy Stark torusu 1S, najpierw offline).
+TLO: pojedyncza orbita Keplera ma usredniony dipol <r> = -(3/2) a e (os wielka); torus Langera 1S (L = 1/2, e = sqrt(3)/2) 1,299 a0 (1393).
+  Precesja apsyd 1S w prototypie = Sommerfeld pi alpha^2 / L^2 na obieg do 0,1 % (906, L3; 808 / 449: Omega_aps = dH/dL wzdluz J_r + L = n).
+  Silnik nie modeluje efektu Starka (511) -- to test wlasnosci prototypu (orbita + precesja), nie silnika.
+
+MODEL (sekularny, j.a., wodor mu = 1, n = 1, plasko -- prototyp liczy w plaszczyznie, D3 0; pole F w plaszczyznie orbity):
+  H(L, g) = H0(L) + D(L) F cos g,  g = kat peryapsis (sprzezony z L),  D(L) = (3/2) sqrt(1 - L^2).
+  H0(L) = Sommerfeld przy n_r = 1 - L:  c^2 ([1 + alpha^2 / (1 - L + sqrt(L^2 - alpha^2))^2]^(-1/2) - 1),  c = 137,035999.
+  Omega(L) = H0'(L) (przy L = 1/2 ok. 2 alpha^2 = 1,07e-4 j.a.; okres 2 pi / Omega ok. 5,9e4 j.a. = 1,4 ps).
+  Przesuniecie poziomu: adiabatyczny niezmiennik J = (1/2 pi) oint L dg = 1/2 zachowany; E(F) = energia krzywej poziomicy H o J = 1/2;
+    Delta E = E(F) - H0(1/2); polaryzowalnosc alpha_pol = -2 Delta E / F^2 przy F -> 0 (F = 1e-7, 3e-7, 1e-6 j.a.).
+  Analitycznie (drugi rzad, szereg Liego): <H2> = +-(1/4) d/dL (D^2 F^2 / Omega) przy L = 1/2 -> |alpha_pol| ok. (9/8) / alpha^2 ~ 2e4 j.a.
+    (znak do ustalenia numerycznie).
+  Raport: srednia po orientacji plaszczyzny wzgledem pola (czynnik 2/3 dla skladowej w plaszczyznie; ruch plaszczyzny pominiety -- ujawnione);
+    pole krytyczne F_c = Omega / D(1/2) (gdzie obrot pola dorownuje precesji); Ps (mu = 1/2: a = 2, skala j.a. pary) jako prognoza bez pomiaru.
+POMIAR: polaryzowalnosc statyczna atomowego H: bezposrednio 4,0(1,3) j.a. (Scheffers, Stark), posrednio 4,503(49) j.a. -- obie za tablica
+  Schwerdtfeger, Nagle, Mol. Phys. 117, 1200 (2019) (1393).  Wiazka atomow przechodzi pole w czasie ~us - ms >> 1,4 ps (adiabatycznie).
+
+HIPOTEZY:
+  G1: precesja usrednia dipol -- pierwszy rzad sredniej po g rowny 0, okres precesji (1,4 ps) << czas pomiaru; liniowego Starka brak.  Przewiduje TAK.
+  G2 (GLOWNA): |alpha_pol| prototypu > 100 x 4,503 j.a. (i |z| > 100 wobec 4,0(1,3)) -- pojedynczy torus 1S z precesja Sommerfelda jest
+    wykluczony pomiarem polaryzowalnosci.  Przewiduje TAK.
+  G3: numeryczne Delta E z poziomicy zgadza sie z analitycznym drugim rzedem do 1 % przy F = 1e-7 j.a.  Przewiduje TAK.
+  Raport: znak alpha_pol; F_c w V/cm; srednia orientacyjna; Ps.
+DECYZJA (z gory): G2 TAK -> w 6.5 / sekcji o 1S zapis: torus 1S prototypu ma w polu elektrycznym miekki stopien swobody (kat peryapsis)
+  sztywny tylko przez precesje alpha^2, co daje polaryzowalnosc ~1/alpha^2 wykluczona pomiarem; potrzebna regula (stan 1s bez kierunku A,
+  np. zespol po g zamiast jednej elipsy) albo dynamiczny test (etap B: bieg local1325 z polem).  G2 NIE -> torus zgodny, kandydat zamkniety.
+UJAWNIENIA:
+  - Rzad wielkosci ~1/alpha^2 i (9/8)/alpha^2 oszacowalem przed preregiem (wyzej); numeryki nie liczylem.
+  - Model sekularny plaski: pomija spin (F = 0 / F = 1 roznia sie w precesji o czlony nadsubtelne ~1e-3 -- rownosc kanalow prawie z
+    konstrukcji), naped U0 i zatrzask chi prototypu (moga dodac sztywnosci -- tylko dynamika etapu B to rozstrzygnie), ruch plaszczyzny w 3D.
+  - Porownanie z pomiarem jest dla wodoru; Ps nie ma pomiaru polaryzowalnosci (raport).
+  - Prog 100 x ustalony przed liczeniem.

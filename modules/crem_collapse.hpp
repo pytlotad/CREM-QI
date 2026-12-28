@@ -4356,8 +4356,9 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
         const double density=contactDensityNow();
         const double weight=contactTwoPhotonWeight(firstDipole,secondDipole);
         // audit 575: the singlet and triplet rates carried to order alpha^2
+        // audit 1387: the triplet with the e+ e- channel of import 28 (mu+ mu-)
         return annihilationRateCoefficient*paraRateQedFactor()*density
-            *(weight+(1.0-weight)*threePhotonRateRatio());
+            *(weight+(1.0-weight)*tripletRateRatio());
     };
     // Recoil bookkeeping, same lifetime/gating as the hazard state above.
     // CREM's bound initial conditions are always prepared at EXACTLY zero

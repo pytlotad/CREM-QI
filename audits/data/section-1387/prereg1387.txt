@@ -1,0 +1,33 @@
+PREREG 1387 2026-12-28 14:06:03 -- import #28 w silniku: kanal orto -> e+ e- prawdziwego mionium mu+ mu- (zmiana domyslna, CREM_NO_MUMU_EE=1
+przywraca 1386)
+
+POLECENIE AUTORA: "Zrobmy 3" po 1386 (kandydat 3: kanal e+ e- w silniku -- pelny import #28 z regresja i walidacja).
+
+POMIAR: brak (mu+ mu- nie zaobserwowane, 1286).  Teoria LO Gamma = alfa^5 m_mu c^2 / (6 hbar) -- nie odniesienie.
+
+KOD (napisany przed preregiem, nie budowany; ujawnione):
+- modules/pair_configuration.hpp: leptonPairRateRatio() = (1/3)(1 + x^2/2) sqrt(1 - x^2), x = m_e / m, tylko para czastka-antyczastka masy mionu
+  (bramka jak 1290), inaczej 0; CREM_NO_MUMU_EE=1 -> 0.
+- modules/crem_trajectory.hpp: tripletRateRatio() = threePhotonRateRatio() + leptonPairRateRatio() / paraRateQedFactor().
+- Tempo trypletu z kanalem e+ e-: crem_collapse.hpp currentAnnihilationRate; secular_spin_orbit.hpp kappa (epsilon + r_ee / f_p);
+  crem_interactions.cpp prawdopodobienstwo zdarzenia w locie (CREM_INFLIGHT_EVENT); contact_annihilation.hpp summarizeContactChannel
+  (eps LO + r_ee).
+- Stan koncowy: drawContactAnnihilationPhotons -- po nieudanym 2 gamma, gdy r_ee > 0, drugie losowanie e+ e- z prawdopodobienstwem
+  lepton / (eps + lepton): photons.leptonPair = true, count 0 (bez fotonow); przy r_ee = 0 zadnego dodatkowego losowania.  Raport fotonow
+  eksperymentu 6 liczy e+ e- osobno.
+- Bez zmian (swiadomie): wydruki INFLIGHT1306 / 1307 (etykiety 3 gamma), naglowki eksperymentu 6 (eps Ore-Powella), czynniki QED kanalu e+ e-.
+- Dla kazdej pary poza mu+ mu- r_ee = 0, eps + 0,0 = eps i tpr + 0,0 / f_p = tpr bitowo -> bity bez zmian (przewidywanie).
+
+SONDA p1387.cpp (funkcje silnika: leptonPairRateRatio, tripletRateRatio; tempa jak currentAnnihilationRate przy w = 1 / 0); pary
+"electron,positron" i "muon,antimuon", z CREM_NO_MUMU_EE=1 i bez; budowa g++ -O3 z bibliotekami ROOT w scratch s1387.
+REGRESJA runs/reg.sh: stary 4226f7eb (kod 1386) / nowy / nowy z CREM_NO_MUMU_EE=1; zadania 1290 (1, 2, L2, 5Ps, 5H, 6) + 5mumu, 6mumu
+(--pair muon,antimuon); xargs -P 1.  WALIDACJA runs/val.sh -- autor.
+REGULY:
+R1 (sonda): Ps r_ee 0, tripletRatio = threePhotonRatio (wydruk %.12e), tau 125,161446 ps / 142,045709 ns (1286); mu mu tau orto =
+  1,801549 ps (1386) do 1e-6, z CREM_NO_MUMU_EE=1 0,686980 ns, tau para 0,605322 ps w obu.  Przewidywanie TAK.
+R2 (GLOWNA, regresja): 1, 2, L2, 5Ps, 5H, 6 SAME (out i err) w obu porownaniach; 5mumu i 6mumu SAME stary wobec nowy_off.  Przewidywanie TAK.
+R3 (raport): 5mumu, 6mumu stary wobec nowy -- DIFF, gdy eksperyment przechodzi przez tempo trypletu lub losowanie stanu koncowego.
+  Przewidywanie: 6mumu DIFF; 5mumu niepewne.
+R4: walidacja autora PASS 72/72, EXIT 0.  Przewidywanie TAK.
+ZNACZENIE: R1 - R4 TAK -> silnik ma kanal orto -> e+ e- dla mu+ mu- (prognoza tau orto 1,8015 ps w silniku, nie tylko w sondzie); luka z 1286 /
+1386 zamknieta w rzedzie wiodacym; czynniki QED kanalu e+ e- i polaryzacja proznie w gestosci kontaktu zostaja poza.

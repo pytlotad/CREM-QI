@@ -131,6 +131,8 @@ inline bool gContactBarrierMechanism = false;
 
 struct ContactAnnihilationPhotons {
     int count=0;                    // 2 or 3; 0 when there was no contact
+                                    // or the pair went to e+ e- (leptonPair)
+    bool leptonPair=false;          // audit 1387: triplet -> e+ e- (import 28, mu+ mu-)
     Vec3 direction[3];              // unit momenta
     double fraction[3]={0.0,0.0,0.0};   // E_i / (W/2); sum = 2
     // 3 gamma only: cos of the angle between the plane normal and S-hat, and
@@ -219,13 +221,20 @@ inline ContactAnnihilationPhotons drawContactAnnihilationPhotons(
         const ContactTripletPolarization* polarization=nullptr) {
     ContactAnnihilationPhotons out;
     const double eps=threePhotonRateRatio();   // audit 575: eps f_o/f_p
+    // audit 1387: the e+ e- channel of import 28 (0 except mu+ mu-; then no
+    // extra draw is made, so every other pair keeps its stream bit for bit)
+    const double lepton=leptonPairRateRatio()/paraRateQedFactor();
     const double w=std::clamp(weightTwoPhoton,0.0,1.0);
-    const double twoPhoton=w/(w+(1.0-w)*eps);
+    const double twoPhoton=w/(w+(1.0-w)*(eps+lepton));
     if(drawUniformUnit(stream)<twoPhoton) {
         const Vec3 axis=contactIsotropicDirection(stream);
         out.count=2;
         out.direction[0]=axis; out.direction[1]=-axis;
         out.fraction[0]=out.fraction[1]=1.0;
+        return out;
+    }
+    if(lepton>0.0&&drawUniformUnit(stream)<lepton/(eps+lepton)) {
+        out.leptonPair=true;   // no photons; e+ e- back to back (not tracked)
         return out;
     }
     out.count=3;
@@ -405,7 +414,8 @@ struct ContactChannelSummary {
 inline ContactChannelSummary summarizeContactChannel(
         const std::vector<ContactAnnihilationPair>& pairs,bool para) {
     ContactChannelSummary summary;
-    const double eps=orePowellSuppression();
+    // audit 1387: + the e+ e- channel of import 28 (LO, 0 except mu+ mu-)
+    const double eps=orePowellSuppression()+leptonPairRateRatio();
     double weightSum=0.0,probabilitySum=0.0;
     for(const ContactAnnihilationPair& pair:pairs) {
         const ContactAnnihilationEvent& e=para?pair.para:pair.ortho;
@@ -445,10 +455,11 @@ inline void reportContactAnnihilationPhotons(
     std::cout<<"\n  Annihilation photons (rest frame; 2 gamma axis isotropic;"
                " 3 gamma plane normal ~ 1 - cos^2/3 about S at contact, audit 320)\n";
     for(int channel=0;channel<2;++channel) {
-        int two=0,three=0; double worstP=0.0,worstE=0.0,spin=0.0,p2=0.0,cpt=0.0;
+        int two=0,three=0,lepton=0; double worstP=0.0,worstE=0.0,spin=0.0,p2=0.0,cpt=0.0;
         for(const ContactAnnihilationPair& pair:pairs) {
             const ContactAnnihilationEvent& e=channel==0?pair.para:pair.ortho;
             if(!e.valid||!e.reachedContact) continue;
+            if(e.photons.leptonPair) { ++lepton; continue; }   // audit 1387
             const ContactPhotonClosure c=contactPhotonClosure(e.photons);
             worstP=std::max(worstP,c.momentum); worstE=std::max(worstE,c.energy);
             spin+=e.spinAtContactOverHbar.norm();
@@ -462,6 +473,7 @@ inline void reportContactAnnihilationPhotons(
         std::cout<<"  "<<(channel==0?"para ":"ortho")<<": 2 gamma "<<two
                  <<", 3 gamma "<<three<<", <|S1+S2|>/hbar at contact "
                  <<(two+three>0?spin/(two+three):0.0);
+        if(lepton>0) std::cout<<", e+ e- "<<lepton<<" (import 28)";
         if(three>0)
             std::cout<<", <P2(n.S)> "<<p2/three<<" (QED -0.05), <S.(k1 x k2)> "
                      <<cpt/three<<" (QED 0)";

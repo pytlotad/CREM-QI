@@ -190,6 +190,13 @@ inline double orePowellSuppression() {
 inline double threePhotonRateRatio() {
     return orePowellSuppression()*orthoRateQedFactor()/paraRateQedFactor();
 }
+// The whole triplet rate over the singlet rate (audit 1387): 3 gamma plus the
+// one-photon lepton pair of import 28 (leading order, so divided by the para
+// QED factor the callers multiply with).  = threePhotonRateRatio() bit for bit
+// for every pair but mu+ mu- (leptonPairRateRatio() = 0).
+inline double tripletRateRatio() {
+    return threePhotonRateRatio()+leptonPairRateRatio()/paraRateQedFactor();
+}
 
 // The model's 2 gamma weight of a moment configuration,
 // w = (|mu1 + mu2| / (|mu1| + |mu2|))^2: 1 for aligned moments (para's

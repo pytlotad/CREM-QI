@@ -2996,7 +2996,7 @@ InteractionEvent simulateInteractionEvent(
             ? std::atof(std::getenv("CREM_INFLIGHT_SCALE")) : 1.0;
         inflightProbability = std::min(1.0, scale
             *geometricAnnihilationRateCoefficient()*paraRateQedFactor()*exposure
-            *(inflightSinglet ? 1.0 : threePhotonRateRatio()));
+            *(inflightSinglet ? 1.0 : tripletRateRatio()));   // 1387: + e+e- (mu+ mu-)
         std::uint64_t decisionStream = splitMix64(seed ^ 0x1308a11e0f11ULL);
         inflightAnnihilate = exposure > 0.0
             && drawUniformUnit(decisionStream) < inflightProbability;

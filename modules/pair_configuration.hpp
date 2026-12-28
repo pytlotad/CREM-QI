@@ -219,3 +219,22 @@ inline double geometricAnnihilationRateCoefficient() {
     const double d=pairContactDistance();
     return pi*d*d*speedOfLight;
 }
+// IMPORT 28 (audit 1387; probe 1386): the triplet of a particle-antiparticle
+// pair of muon mass (true muonium) annihilates through one virtual photon into
+// e+ e- (allowed by C, 1283).  Leading order, no QED factor:
+//   Gamma(3S1 -> e+e-) = r_ee x Gamma_LO(1S0 -> 2 gamma),
+//   r_ee = (1/3)(1 + x^2/2) sqrt(1 - x^2),  x = m_e/m  (4 m_e^2/M^2 = x^2, M = 2m),
+// i.e. alpha^5 m c^2/(6 hbar) at the geometric contact rule, whose k rho is
+// exactly alpha^5 m c^2/(2 hbar) (1386).  Zero for every other pair (Ps has no
+// lighter charged pair), so their bits are unchanged.  CREM_NO_MUMU_EE=1
+// restores 1386 (no channel).  Theory: the leading-order one-photon width of
+// the 3S1 state (as for quarkonium -> e+e-); no measurement of mu+ mu- exists.
+inline double leptonPairRateRatio() {
+    static const bool off=std::getenv("CREM_NO_MUMU_EE")!=nullptr;
+    if(off) return 0.0;
+    if(!(std::abs(firstMass-secondMass)<=1.0e-9*firstMass
+         &&firstCharge*secondCharge<0.0)) return 0.0;
+    if(std::abs(firstMass-1.883531627e-28)>1.0e-6*firstMass) return 0.0;
+    const double x=electronMass/firstMass;
+    return (1.0/3.0)*(1.0+0.5*x*x)*std::sqrt(1.0-x*x);
+}

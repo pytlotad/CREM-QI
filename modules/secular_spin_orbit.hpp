@@ -1388,7 +1388,8 @@ inline bool positroniumFieldRuleExternal(const Vec3& base1,const Vec3& base2,
         const double gammaPara=geometricAnnihilationRateCoefficient()  // 681, 1050
             *density*paraRateQedFactor();
         const double epsilon=4.0*(pi*pi-9.0)*fineStructureConstant/(9.0*pi)
-            *orthoRateQedFactor()/paraRateQedFactor();   // audit 575
+            *orthoRateQedFactor()/paraRateQedFactor()    // audit 575
+            +leptonPairRateRatio()/paraRateQedFactor();  // audit 1387 (mu+ mu- only)
         kappa=0.25*gammaPara*(1.0-epsilon);
     }
     out1=base1*s+common+cross(n1,n2)*kappa;

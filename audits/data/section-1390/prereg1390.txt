@@ -1,0 +1,23 @@
+PREREG 1390 2026-12-28 14:59:54 -- regula mocy (1254, 1255) offline: tozsamosc czynnika 1 - 2 mu/M, prog z opoznienia fazy w archiwach 1117,
+1186, 1187, 1188, 1254 z bledem blokowym, tabela trybow F / M1 / M2 / Z wobec 1189 / 1190 (bez biegow, kod bez zmian)
+
+POLECENIE AUTORA: "Mozemy to sprawdzic dokladniej: Regula mocy (1254, 1255) ..." -> po moim pytaniu (zamkniety etap; tryb M1 historyczny wg
+1255) wybor "Offline: tozsamosc i bilans (Recommended)".
+
+WIEDZA PRZED PREREGIEM (ujawniona): przeczytane wyjscia ana1117, ana1186, ana1187, ana1188, ana1254 (<sin thps> do 3 cyfr, Wp / (-Wrr));
+szacunek w glowie: f_meas / f odchyla sie o +0,5 ... +6 % (wodor A125 ok. +6 %, Ps 1186 A125 ok. +6 %, 1254 -1,8 %).  Prog zgodnosci 7 % w T2
+dobrany PO zobaczeniu tych liczb (opis "2 - 6 %" w Model.md) -- T2 jest wiec slaba (ujawnione); wartosc dodana to bledy blokowe (T3) i T4.
+Archiwa nie czytane przed preregiem.  Regresja 1387 w tle (1 rdzen).
+
+ANALIZA ana1390.py: T1 sympy-free: (m1^2 + m2^2)/M^2 i 1 - 2 mu/M dla H, Ps, 3:1.  T2: 11 biegow trzymajacych w trybie strat (1117 A125 / A225,
+F = 0 i F = 1 osobno; 1186 B080 / A125 / A225 i 1187 S125 -- Ps M1; 1188 X125 / X225 -- Ps F; 1254 K125 -- M1 3:1); X = <sin thps> U0 dla t > 1e4,
+f_meas = X / U* (U*, U0 jak w oryginalnych analizach); f trybu: M1 1 - 2 mu/M, F 1; blad = std 10 blokow czasu / sqrt(10); raport Wp / (-Wrr)
+i alternatywy (M1 z f = 1, F z f = 1 - 2 mu/M).  T4: progi trybow w U* pary (F 1, M1 f, M2 1 - f, Z 0) przy U0 = 0,05 U*_H (1189 / 1190).
+REGULY:
+T1: tozsamosc do 1e-15 dla trzech par.  Przewidywanie TAK.
+T2 (GLOWNA, slaba -- prog dobrany po wartosciach): |f_meas / f - 1| <= 0,07 we wszystkich 11 biegach.  Przewidywanie TAK.
+T3 (raport): czy odchylki sa wieksze niz bledy blokowe (systematyka opoznienia: wahadlo, Wp / (-Wrr) != 1).
+T4: tabela trybow przewiduje 1189 / 1190: wodor trzyma (prog M2 2 mu/M = 1,09e-3 U*_H < 0,05), Ps spada (prog M2 1/2 U*_Ps > 0,1 U*_Ps).
+  Przewidywanie TAK.
+ZNACZENIE: T1 - T4 TAK -> regula mocy ma jedna tabele: prog = udzial traconej mocy w mocy dipola pary (F 1, M1 1 - 2 mu/M, M2 2 mu/M, Z 0) razy U*;
+silnik i baza toru (Z / pelny dipol wg 1255) nie maja czynnika mas.

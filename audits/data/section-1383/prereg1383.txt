@@ -27,3 +27,28 @@ NIEROZSTRZYGNIETE K1 / K2, gdy brak zatrzasku przy C 137 lub 274.
 ZNACZENIE: K1 "1/C^2" -> roznica orbit p-Ps / o-Ps jest efektem fazy spinu rzedu alfa^2: przewidywanie prototypu 1,6e-4 wzglednie w stosunku czasow
 zycia (o-Ps dluzej o 3,4e-5, p-Ps krocej o 1,26e-4 od tau1), ponizej obecnej niepewnosci (1,8e-4 / 2,1e-4); "stala" -> roznica z konstrukcji
 warunku fazy (rzedu 1), bez znaczenia fizycznego przy C -> c; "inna" -> mieszanina, raport A i B.
+
+UZUPELNIENIE 1 (2026-12-28 10:17:10)
+CZASY: build 08:31:12; biegi 08:31 - 10:15:41 (4 biegi, wszystkie z kodem 0, pliki .err puste); analiza 10:16; archiwum runs/runs1383.tar.xz
+(20 MB), analiza z archiwum (NOWRITE=1) identyczna z pierwsza; out/runs i kompilacja s1383 usuniete.
+ODSTEPSTWA: brak.
+WYNIKI (ana1383.txt; d = L_eff - 1/2, druga polowa cykli po zatrzasku):
+  C     o-Ps d             p-Ps d             D = d_o - d_p      C^2 D     M = (d_o + d_p)/2   C^2 M    zatrzask U0 t (o / p)
+  137   +1,727(48)e-5      -6,302(48)e-5      +8,029(68)e-5      +1,507    -2,288(34)e-5       -0,429   0,478 / 0,476  (archiwum 1369)
+  194   +0,942(48)e-5      -3,067(48)e-5      +4,010(68)e-5      +1,509    -1,062(34)e-5       -0,400   0,481 / 0,480
+  274   +0,643(46)e-5      -1,405(48)e-5      +2,048(66)e-5      +1,538    -0,381(33)e-5       -0,286   0,486 / 0,484
+  D: R(274) 0,255 +- 0,085, R(194) 0,499 (1/C^2: 0,25 / 0,50); D = A + B/C^2: A +0,04(82)e-5, B +1,498(234), chi2 0,0 przy 1 st. sw.
+  M: R(274) 0,166 +- 0,147, R(194) 0,464; M = A + B/C^2: A +0,23(41)e-5, B -0,475(117), chi2 0,0.
+WERDYKTY: K1 (GLOWNA) "1/C^2" (przewidywanie "1/C^2", trafione); K2 "1/C^2" (przewidywanie slabe "1/C^2", trafione); K3 TAK (trafione).
+PO FAKCIE (nie werdykt):
+  - C^2 D stale do 2 % w trzech punktach (1,507 / 1,509 / 1,538): roznica orbit o-Ps / p-Ps = 1,50(23) alfa^2 przy C = 1/alfa, bez czesci stalej
+    (A zgodne z zerem).  Bliskosc 3/2 to obserwacja, bez wyprowadzenia.
+  - C^2 M maleje (-0,43 / -0,40 / -0,29); klasa 1/C^2 przy duzym bledzie R (0,15); czesc stala A zgodna z zerem, ale moze byc tez czlon wyzszego
+    rzedu; M slabo okreslone.
+  - Obie czesci reszty L - 1/2 sa wiec relatywistyczne (rzedu alfa^2): w granicy C -> nieskonczonosc torus prototypu Ps to dokladnie L = 1/2 w obu
+    kanalach.  Przy C = 137 (natura) roznica 1,6e-4 w stosunku czasow zycia (o-Ps +3,4e-5, p-Ps -1,26e-4 od tau1) -- przewidywanie prototypu,
+    ponizej obecnej niepewnosci (1,8e-4 o-Ps Vallery 2003, 2,1e-4 p-Ps Al-Ramadhan, Gidley 1994).  tau1 (import #11) zawiera juz pelne poprawki
+    QED; czy przesuniecie torusu jest fizyka ponad nie, czy podwojnym liczeniem, nie rozstrzygniete.
+  - Zatrzask przy U0 t rosnie lekko z C (0,477 -> 0,485); bez znaczenia dla regul.
+DECYZJA: roznica kanalow reszty L - 1/2 to efekt fazy spinu rzedu alfa^2 (D = 1,50 alfa^2), nie konstrukcja warunku fazy; czesc wspolna takze
+relatywistyczna.  Przesuniecie torusu wobec importu tau1 do rozstrzygniecia (podwojne liczenie?).  Kod bez zmian.

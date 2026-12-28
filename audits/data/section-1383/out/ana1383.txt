@@ -1,0 +1,15 @@
+1369 W60_Ps_o.txt    C 137 o-Ps: cykle 23961, END True, zatrzask od cyklu 9601 (U0 t 0.478), cykli w polowie po zatrzasku 7180: d +1.727e-05 +- 4.8e-06
+1369 W60_Ps_p.txt    C 137 p-Ps: cykle 23966, END True, zatrzask od cyklu 9561 (U0 t 0.476), cykli w polowie po zatrzasku 7203: d -6.302e-05 +- 4.8e-06
+1383 C194_Ps_o.txt   C 194 o-Ps: cykle 23963, END True, zatrzask od cyklu 9653 (U0 t 0.481), cykli w polowie po zatrzasku 7155: d +9.424e-06 +- 4.8e-06
+1383 C194_Ps_p.txt   C 194 p-Ps: cykle 23966, END True, zatrzask od cyklu 9634 (U0 t 0.480), cykli w polowie po zatrzasku 7166: d -3.067e-05 +- 4.8e-06
+1383 C274_Ps_o.txt   C 274 o-Ps: cykle 23964, END True, zatrzask od cyklu 9760 (U0 t 0.486), cykli w polowie po zatrzasku 7102: d +6.433e-06 +- 4.6e-06
+1383 C274_Ps_p.txt   C 274 p-Ps: cykle 23965, END True, zatrzask od cyklu 9714 (U0 t 0.484), cykli w polowie po zatrzasku 7126: d -1.405e-05 +- 4.8e-06
+C 137: roznica d_o - d_p +8.0291e-05 +- 6.8e-06; czesc wspolna (d_o + d_p)/2 -2.2879e-05 +- 3.4e-06; C^2 x roznica +1.5070, C^2 x wspolna -0.4294
+C 194: roznica d_o - d_p +4.0096e-05 +- 6.8e-06; czesc wspolna (d_o + d_p)/2 -1.0624e-05 +- 3.4e-06; C^2 x roznica +1.5091, C^2 x wspolna -0.3999
+C 274: roznica d_o - d_p +2.0479e-05 +- 6.6e-06; czesc wspolna (d_o + d_p)/2 -3.8067e-06 +- 3.3e-06; C^2 x roznica +1.5375, C^2 x wspolna -0.2858
+roznica d_o - d_p: R = X(274)/X(137) 0.255 +- 0.085 (R(194) 0.499 jesli 194 jest; 1/C^2: 0,25 / 0,50) -> 1/C^2; X = A + B/C^2: A +4.368e-07 +- 8.2e-06, B +1.4979 +- 0.2336, chi2 0.0 przy 1 st. sw.
+czesc wspolna (d_o + d_p)/2: R = X(274)/X(137) 0.166 +- 0.147 (R(194) 0.464 jesli 194 jest; 1/C^2: 0,25 / 0,50) -> 1/C^2; X = A + B/C^2: A +2.312e-06 +- 4.1e-06, B -0.4748 +- 0.1168, chi2 0.0 przy 1 st. sw.
+K1 (GLOWNA): 1/C^2 (klasa roznicy kanalow wzgledem C; TAK = 1/C^2)
+K2: 1/C^2 (klasa czesci wspolnej wzgledem C; raport klasy)
+K3: TAK (4 nowe biegi: END, zatrzask, >= 500 cykli w polowie po zatrzasku)
+kanaly: o-Ps, p-Ps -- kazdy osobno

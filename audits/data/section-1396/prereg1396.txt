@@ -28,3 +28,29 @@ DECYZJA (z gory): Q4 TAK -> wniosek 1394 przezywa pelny ruch (poprawiony czynnik
   niedokladny, poprawic liczby; Q4 NIE -> wniosek 1394 obalony pelnym ruchem.
 UJAWNIENIA: wodor F = 0 / F = 1 rowne z konstrukcji (bez spinu, bez nadsubtelnej); Ps nie liczone (skala mu^-3 z 1394); bez napedu U0
   i zatrzasku chi (to bada 1395).  Progi ustalone przed biegami.
+
+UZUPELNIENIE 1 (2026-12-28 21:44:47)
+CZASY: biegi 21:32:17 -> 21:44:25 (B0, P1, P2, P4, Z2 kolejno, po ok. 2,4 min); analiza ana1396.py 21:44 (out/ana1396.txt).
+ODSTEPSTWA: brak.  Kolejnosc i progi jak w preregu; start po spadku 1395 do 2 procesow (zgodnie z run1396.sh).
+WYNIKI (okno t >= 3e5, N = 6 pelnych obrotow psi w kazdym biegu; dryf energii 1,8e-9 we wszystkich):
+  B0 (F 0): <r> = (-3,66e-5, -5,4e-6, 0) a0, |<r>| 3,7e-5.
+  P1 (F 1e-6, w plaszczyznie): alpha_in = 2,18679e4 j.a.;  |L| na koncu 0,50057; pochylenie L 0.
+  P2 (F 2e-6, w plaszczyznie): alpha_in = 2,17505e4;  <r_x> = -0,0435 a0;  |L| 0,50146.
+  P4 (F 4e-6, w plaszczyznie): alpha_in = 2,13416e4;  |L| 0,50473.
+  Z2 (F 2e-6, wzdluz L): alpha_zz = 3,25578e4;  <r_z> = -0,0651 a0;  max pochylenie plaszczyzny 2,88 st.
+  alpha_iso = (2 alpha_in + alpha_zz)/3 = 2,53529e4 j.a.;  alpha_iso / alpha_sec(1394) = 1,198 (1394 zakladalo 2/3).
+  Wobec pomiaru 4,503(49) j.a.: 5630 x;  wobec 4,0(1,3): z = +19499.
+WERDYKTY:
+  Q1 (kontrola, |<r>| <= 1e-3): 3,7e-5 -> TAK.
+  Q2 (alpha_in(2e-6) w 3 % od 2,1158e4): 2,17505e4, +2,80 % -> TAK (blisko progu).
+  Q3 (liniowosc 3 %): max/min 2,18679 / 2,13416 = 1,0247 -> TAK.
+  Q4 (GLOWNA, alpha_iso > 450,3): 2,535e4 -> TAK.
+PO FAKCIE (nie werdykt):
+  - Zalozenie 1394 "pole wzdluz L nie daje odpowiedzi" jest bledne: pole prostopadle do plaszczyzny przechyla orbite (2,9 st) i wektor
+    Rungego-Lenza wychodzi z plaszczyzny; alpha_zz = 1,50 alpha_in, wiekszy niz w plaszczyznie.  Czynnik orientacyjny to 1,20, nie 2/3:
+    1394 zanizylo izotropowa polaryzowalnosc 1,8 raza (1,41e4 -> 2,54e4).
+  - Spadek alpha_in z F (-2,4 % przy 4e-6) idzie z przyrostem |L| (0,5006 -> 0,5047) zgodnie z tabela 1394 (alpha maleje z L); nadwyzka
+    +2,8 % wobec modelu plaskiego nie rozlozona na czesc szybka i blad D(L), H0(L) -- nie badane.
+  - Wodor F = 0 i F = 1 rowne z konstrukcji (bez spinu); p-Ps i o-Ps nie liczone (skala x 8 z 1394 daje alpha_iso ok. 2,0e5 j.a.).
+DECYZJA: Q4 TAK -> wniosek 1394 przezywa pelny ruch 3D i rosnie: torus 1S klasycznie ok. 5600 x za miekki (izotropowo).  Do Model.md:
+  poprawiony czynnik orientacyjny (1,20 zamiast 2/3), alpha_zz != 0.  Kod silnika bez zmian.  Etap B (1395) w toku.

@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pełny ruch orbity tylko pogarsza „miękkość” atomu w polu (audyt 1396)
+
+Poprzedni rachunek był uproszczony: orbita leżała w jednej płaszczyźnie, a pole działało tylko wzdłuż niej. Teraz policzyliśmy pełny ruch elektronu w trzech wymiarach, z polem włączanym powoli, jak w doświadczeniu. Dla pola leżącego w płaszczyźnie orbity wynik zgadza się z uproszczonym rachunkiem co do kilku procent. Okazało się jednak, że pole prostopadłe do orbity też działa: przechyla ją, i to nawet mocniej. Po uśrednieniu po wszystkich ustawieniach atomu polaryzowalność wychodzi około 25 tysięcy jednostek atomowych, a zmierzona wynosi 4,5 — atom w modelu jest około 5600 razy za „miękki”, prawie dwa razy bardziej, niż sądziliśmy. Problem jest więc prawdziwy i nie bierze się z uproszczeń rachunku.
+
 #### Atom wodoru w polu elektrycznym jest w modelu kilka tysięcy razy za „miękki” (audyt 1394)
 
 W modelu elektron w stanie podstawowym krąży po wydłużonej elipsie, więc średnio przebywa bardziej po jednej stronie protonu. Ta elipsa powoli obraca się wokół protonu (raz na około 1,4 pikosekundy), więc w zwykłych warunkach ten stały dipol się wymazuje i atom nie reaguje na pole „liniowo” — to zgodne z doświadczeniem. Policzyliśmy jednak, co dzieje się w słabym polu: ponieważ obrót elipsy jest bardzo powolny, pole łatwo ją ustawia, a atom daje się spolaryzować około 5000 razy łatwiej, niż pokazują pomiary. W mechanice kwantowej stan podstawowy nie ma takiego kierunku wcale. Model potrzebuje więc dodatkowej reguły albo sprawdzenia, czy pełna symulacja z polem zachowuje się inaczej niż ten rachunek.

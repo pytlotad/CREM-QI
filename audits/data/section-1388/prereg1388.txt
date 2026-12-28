@@ -1,0 +1,18 @@
+PREREG 1388 2026-12-28 14:42:24 -- prog blokady w jednostkach energii wiazania U*/|E_n| = (4/3) alfa^3 n (1 + e^2/2)/L^5 do przepisu 6.5 i poprawka
+alfa -> alfa^3 w Model.md (krok porzadkujacy, bez biegow, kod bez zmian)
+
+POLECENIE AUTORA: "Dopisz to do przepisu i popraw alfa -> alfa^3" po mojej odpowiedzi na pytanie o uogolnienie progu U* na wszystkie pary.
+
+WIEDZA PRZED PREREGIEM (ujawniona): w odpowiedzi policzone: U*/|E_1| = 2,28e-5 dla Ps (5,70e-6 / 0,25) i wodoru (1,139e-5 / 0,4997); z
+samym alfa wzor daje 0,43; grep: 4 wystapienia "(4/3)alfa n" w Model.md (wiersz 1254, akapit 1254 dwa razy, punkt listy 1254); przyklad
+akapitu 1254 "(n 2, L 1: 1,426e-6)" zgodny z alfa^3.  Arytmetyka U* innych par w odpowiedzi (muonium 1,134e-5, mu+ mu- 1,18e-3,
+mu- p 2,12e-3 Ha) -- nie wchodzi do Model.md (bez zrodla w audycie; wchodzi tylko postac bez mas).  Pliki audytu 1254 bez zmian (historia).
+Regresja 1387 w tle (kopia drzewa zrobiona przed ta zmiana; dotyczy kodu, nie Model.md).
+
+KONTROLE (chk1388.py):
+R1 (GLOWNA): (4/3) alfa^3 n (1 + e^2/2)/L^5 odtwarza 1185 (Ps i H 1S) i 1254 (n 2, L 1: 1,426e-6) do 0,5 %, a z alfa nie.  Przewidywanie TAK.
+R2: przed poprawka 4 wystapienia "(4/3)alfa n" w Model.md.  Przewidywanie TAK.
+R3 (POST=1): po poprawce 0 starych, 4 nowe "(4/3)alfa^3 n".  Przewidywanie TAK.
+ZMIANY: 4 miejsca alfa -> alfa^3 (z adnotacja "poprawione w 1388" w wierszu 1254); w 6.5 krok 1 dopisane: U*/|E_n| = (4/3)alfa^3 n (1 + e^2/2)/L^5,
+dla 1S Langera 2,28e-5 |E_1|, wspolne dla par o ladunkach +-e (ladunek dipola q_d = e niezaleznie od mas); Z != 1 niewyprowadzone; prog nie jest
+trwaloscia.  Wiersz, akapit, punkt listy, README, dziennik.

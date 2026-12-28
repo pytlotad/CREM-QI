@@ -1,0 +1,21 @@
+PREREG 1399 2026-12-28 23:26:09
+Audyt 1399: przeglad literatury -- skad polaryzowalnosc wodoru 9/2 poza klasyczna orbita (czlon +19 w 36); SED / ZPF i kwantowanie
+polklasyczne (EBK, Langer, Maslov)
+
+POLECENIE: "Zgodnie z rekomendacja" po 1398 (kandydat 1: przeglad, czy SED / polklasyczne rachunki z ZPF daja 9/2 lub czlon +19).
+TLO: 1398 -- szybka czesc klasyczna = klasyczna granica wzoru Starka, srednia 1,946 j.a. = 0,43 pomiaru 4,503(49); zaden torus n = 1 nie
+  przekracza 17/8 (wzor zalezy tylko od rzutow A, L).  QM: E2 = -(F^2 n^4/16)(17 n^2 - 3 (n1 - n2)^2 - 9 m^2 + 19).
+  W Model.md zamkniete: ZPF (import #14) nie stabilizuje n = 1 (387, 465); faza = S/hbar (1366); zanik w SED (1151).  Nie szukam ponownie
+  stabilnosci SED ani reguly fazy -- tylko polaryzowalnosci.
+PYTANIA I KRYTERIA (zrodlo = publikacja z liczba lub wyprowadzeniem; teoria, nie odniesienie):
+  P1: czy SED / pole punktu zerowego / elektrodynamika stochastyczna daje dla atomu wodoru (nie oscylatora) statyczna polaryzowalnosc
+      9/2 j.a. (lub w 10 %)?  Przewiduje NIE (SED wodoru bez stanu stacjonarnego; dla oscylatora wynik dokladny jest znany).
+  P2: czy klasyczna polaryzowalnosc orbit Keplera (17/8 dla n1 = n2 = m = 0, wzor bez +19) jest opisana w literaturze (Born, Epstein,
+      klasyczne teorie Starka)?  Przewiduje TAK.
+  P3 (GLOWNA): czy kwantowanie polklasyczne (EBK / WKB w wspolrzednych parabolicznych z poprawkami Langera lub Maslova) odtwarza czlon
+      +19 drugiego rzedu Starka dokladnie lub w 10 %?  Bez przewidywania (nie wiem).
+DECYZJA (z gory): P3 TAK -> brakujaca czesc to poprawka typu Langera, a model juz ma regule Langera (L = J + 1/2): kandydat -- przeniesienie
+  do modelu (reguly dla dzialan parabolicznych).  P3 NIE i P1 NIE -> polaryzowalnosc 9/2 poza zasiegiem klasycznej dynamiki modelu;
+  kandydat -- import mierzony.  P1 TAK -> kandydat: ZPF jako mechanizm polaryzowalnosci w modelu.
+METODA: WebSearch (standard, potem extended przy slabych wynikach), odczyt stron przez agenta web-fetch; zapis search1399.txt.
+UJAWNIENIA: pamietam ogolnie, ze SED odtwarza oscylator harmoniczny; o P3 nie wiem.  Bez biegow, kod bez zmian.

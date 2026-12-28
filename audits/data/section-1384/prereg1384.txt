@@ -1,0 +1,29 @@
+PREREG 1384 2026-12-28 13:37:02 -- podwojne liczenie rzedu alfa^2 w czasach zycia Ps? przesuniecie torusu prototypu (1381 / 1383) wobec czlonow alfa^2 importu #11
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" po 1383; po moim pytaniu (precedens 1266: klasyczna odchylka toru + kwantowy blok tego samego rzedu =
+podwojne liczenie, wariant A) wybor "Krotki audyt offline (Recommended)".  Offline, bez biegow, kod bez zmian.
+
+WIEDZA PRZED PREREGIEM (ujawniona):
+- Odczyt kodu: physical_constants.hpp paraRateQedFactor = 1 - (5 - pi^2/4) a/pi + 2 a^2 ln(1/a) + 5,1243 (a/pi)^2, orthoRateQedFactor = 1 - 10,286606 a/pi
+  - (1/3) a^2 ln(1/a) + 45,06 (a/pi)^2; komentarz crem_trajectory.hpp (audyt 575): "the same imports carried to order alpha^2", zrodla Harris, Brown
+  1957; Khriplovich, Yelkhovsky 1990; Adkins i in. 2003 (p-Ps); Caswell, Lepage, Sapirstein 1977; Caswell, Lepage 1979; Adkins i in. 2000 (o-Ps).
+- Policzone przed preregiem (rachunek w poleceniu): czlony alfa^2 w tempie p-Ps +5,24e-4 (log) + 2,76e-5 (stala), o-Ps -8,73e-5 (log) + 2,43e-4
+  (stala); alfa^2 = 5,325e-5.  Przesuniecie torusu w tempie -2d: p-Ps +2,36 alfa^2, o-Ps -0,65 alfa^2 (z 1381 / 1383).
+- Znane: wariant A = silnik (z +0,72 p-Ps, +0,32 o-Ps; Model.md), wariant C = 1381 (z +0,13 p-Ps, +0,51 o-Ps).  Wariant B nieliczony; szacunek:
+  p-Ps przesuniety o ok. +4e-4 wzglednie, z ok. +2 - +3.
+- Werdykt klasyfikacji wynika w duzej czesci z odczytu przed preregiem (jak 1266, ujawnione).
+
+ANALIZA (ana1384.py): tekstowe sprawdzenie czynnikow w kodzie; d z ana1381.txt (dopasowanie po U0, C 137), skala z C z ana1383.txt.
+KRYTERIA:
+C1: czlony alfa^2 importu #11 to pelny rzad alfa^2 tempa (log stanu zwiazanego + stala), wg kodu i jego komentarza.
+C2: czlony alfa^2 importu zaleza od kanalu (spinu): wspolczynniki p-Ps i o-Ps rozne.
+C3: przesuniecie torusu jest klasyczne i relatywistyczne: czesc stala A dopasowania X = A + B/C^2 (1383) zgodna z zerem przy 2 sigma, w roznicy
+  i w czesci wspolnej.
+REGULY:
+H1384k (GLOWNA): "podwojne", gdy C1 i C2 i C3; inaczej "rozne".  Przewidywanie "podwojne".
+Raport (nie regula): warianty wobec pomiarow (p-Ps 125,142349(26623) ps, Al-Ramadhan, Gidley 1994; o-Ps 142,037384(25836) ns, Vallery i in. 2003):
+  A = tau1 silnika (bez przesuniecia torusu); B = przesuniecie torusu zamiast czlonow alfa^2 importu (tau1 x F/F1 x (1 + 2d), F1 = rzad alfa);
+  C = oba (tau1 x (1 + 2d)); z i suma |z| osobno dla p-Ps i o-Ps.  Przewidywanie: B najgorszy (p-Ps), A i C ponizej 1 sigma.
+DECYZJA Z GORY: przy "podwojne" -- wariant A (regula 1266: klasyczna odchylka toru nie jest dodawana do importu tego samego rzedu), niezaleznie od
+sumy |z| (jak 1266, gdzie wariant C mial najmniejsza sume i odpadl); przesuniecie torusu zostaje raportem (wlasnosc prototypu).  Przy "rozne" --
+wariant C jest przewidywaniem prototypu.

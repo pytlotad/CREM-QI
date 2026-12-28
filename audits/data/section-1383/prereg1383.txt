@@ -1,0 +1,29 @@
+PREREG 1383 2026-12-28 08:30:41 -- roznica kanalow d_o - d_p reszty L - 1/2 Ps na elipsie Langera wzgledem C (biegi W60 przy C 194 i 274)
+
+POLECENIE AUTORA: "Zgodnie z rekomendacja" po 1382 (kandydat 1: roznica kanalow przy C = 274 -- czy +8e-5 w L to faza spinu rzedu alfa^2,
+czyli przewidywanie dla przyszlych pomiarow czasu zycia, czy konstrukcja warunku fazy).
+
+WIEDZA PRZED PREREGIEM (ujawniona):
+- 1379 / 1381: przy C 137 reszta d = L_eff - 1/2 stoi na o-Ps +1,7e-5, p-Ps -6,3e-5; roznica +8,0e-5 niezalezna od U0 (1e-6 - 1,6e-5 Ha).
+- Test skryptu ana1383.py na samym archiwum 1369 (wartosci znane z 1381): C 137 roznica +8,029(68)e-5 (C^2 x roznica +1,507), czesc wspolna
+  (d_o + d_p)/2 -2,288(34)e-5 (C^2 x wspolna -0,429).
+- 1353: spin wchodzi w Ps do faz zrodla psi przez MS1 Omega1 + MS2 Omega2 (o-Ps suma, p-Ps roznica), nie do sil; Omega = precesja spinu.
+  880: faza spinu ~ 1/c^2 (do 1,4 %).  1230 / 1246 / 1267: inne wielkosci toru przy C 274 skaluja sie ~1/C^2.
+- Biegow przy C 194 / 274 dla W60 nigdy nie bylo; brak prob dymnych.  1381: bledy z podblokow zawyzone (chi2 0,1 przy 3 st. sw.).
+
+USTAWIENIA: linie Ps z jobs1357.py z E0 0.8 (W60, L/J 0,6) i TEND 300000 = 1369 W60 (U0 4e-6 Ha), zmienione tylko C: 194 i 274; GAM i reszta bez
+zmian (GAM nieprzeskalowane, jak 1267).  Punkt C 137 = archiwum 1369 W60.  4 biegi (C274 o / p, C194 o / p), xargs -P 3, nice 5, ulimit -v 2500000;
+kompilacja local1325 do scratch s1383.  Czas: ok. 1 h 45 min (1369: ~53 min na 3e5 j.a.; dwie fale).
+
+ANALIZA (ana1383.py; d jak w ana1381.py): zatrzask = pierwszy cykl po wychwycie (|J - 1| < 0,005) z |L_kep - 1/2| <= 0,002; d z drugiej polowy
+cykli po zatrzasku, blad = odch. std 10 podblokow / sqrt(10).  Przy kazdym C: roznica D = d_o - d_p i czesc wspolna M = (d_o + d_p)/2.
+R = X(274) / X(137) z bledem z propagacji; klasa: "1/C^2", gdy |R - 0,25| <= 3 sigma_R i |R - 1| > 3 sigma_R; "stala", gdy odwrotnie;
+inaczej "inna".  Raport: R(194) (1/C^2: 0,50), dopasowanie X = A + B/C^2 przez trzy punkty, C^2 x X.
+REGULY (kazdy kanal osobno w danych; D i M z obu kanalow przy tym samym C):
+K1 (GLOWNA): klasa roznicy kanalow D.  Przewidywanie "1/C^2" (umiarkowanie: spin wchodzi przez precesje Omega ~ v^2/c^2; C^2 x D = 1,5 rzedu 1).
+K2: klasa czesci wspolnej M.  Przewidywanie "1/C^2", slabo (przesuniecie torusa przez relatywistyke dwoch cial, jak skale a 1230).
+K3: 4 nowe biegi koncza z END, zatrzaskiem i >= 500 cyklami w drugiej polowie po zatrzasku.  Przewidywanie TAK.
+NIEROZSTRZYGNIETE K1 / K2, gdy brak zatrzasku przy C 137 lub 274.
+ZNACZENIE: K1 "1/C^2" -> roznica orbit p-Ps / o-Ps jest efektem fazy spinu rzedu alfa^2: przewidywanie prototypu 1,6e-4 wzglednie w stosunku czasow
+zycia (o-Ps dluzej o 3,4e-5, p-Ps krocej o 1,26e-4 od tau1), ponizej obecnej niepewnosci (1,8e-4 / 2,1e-4); "stala" -> roznica z konstrukcji
+warunku fazy (rzedu 1), bez znaczenia fizycznego przy C -> c; "inna" -> mieszanina, raport A i B.

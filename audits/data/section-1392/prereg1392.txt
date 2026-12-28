@@ -31,3 +31,26 @@ UJAWNIENIA:
   - Kanaly p-Ps i o-Ps roznia sie tu tylko tau1 i sigma (zespol i rho nie zaleza od spinu) -- rownosc kanalow w P1 - P4 z konstrukcji.
     Wodor F = 0 / F = 1: P1 - P3 identyczne z konstrukcji (kinematyka Keplera, spin nie wchodzi), P4 - P5 nie dotycza.
   - rho = 1/(2L) to regula silnika z cyklu (1360, 1378), nie klasyczna gestosc w zerze (ta dla zespolu wynosi 0).
+
+UZUPELNIENIE 1 (2026-12-28 16:08:25)
+CZASY: ana1392.py 16:08, kilka sekund.
+ODSTEPSTWA: brak w regulach.  H1 / H3 rozstrzygniete kwadratura (jak w preregu); MC podany obok.
+WYNIKI (out/ana1392.txt):
+  P1 KS |p| 1,41e-3 (N 1e6).  P2 KS r 0,2408; 1s ma 0,2381 wagi przy r > 2, zespol 0.
+  P3 kwadratura: <1/r> 1,000000, <1/r^2> 2,000000 (= 1s); <r> 1,250000 (1s 1,5: -16,7 %), <r^2> 1,750000 (1s 3: -41,7 %).
+  P4 <rho> = 1,000000000.
+  P5 bez dryfu: S(tau1) 0,443 (1 wykladnik: 0,368), S(5 tau1) 0,033 (0,0067); tau_loc / tau1 przy 1 / 3 / 5: 1,357 / 1,552 / 1,646;
+     tau_fit / tau1 [1, 5] 1,5409.  p-Ps 192,86 ps (z +2544), o-Ps 218,88 ns (z +2974).
+  P6 z dryfem i siodlem: p-Ps 188,42 ps (z +2377), o-Ps 212,30 ns (z +2720) -- w oknie [1, 5] tau1 wolny skladnik wazy wiecej niz w
+     sredniej z 1391 (165,30 / 186,29).
+WERDYKTY: H1 (kontrola) TAK, H2 TAK, H3 TAK, H4 (GLOWNA) TAK -- jak przewidziane.
+PO FAKCIE (nie werdykt):
+  - MC daje <1/r^2> 2,68 i <1/r> 1,004: srednia 1/r^2 po punktach zespolu ma nieskonczona wariancje (orbity L -> 0), MC tu nie zbiega;
+    kwadratura jest rozstrzygajaca (jak w preregu).
+  - Zespol odtwarza dokladnie te wielkosci, ktore wchodza do energii (<p^2>, <p^4>, <1/r>, <1/r^2> -- czlony Breita i struktury
+    subtelnej 1S) i sredni kontakt, a nie odtwarza rozmiaru (<r>, <r^2>, ogon r > 2) ani ksztaltu zaniku.  Zgodnosc srednia przy
+    niezgodnym rozkladzie: kazda orbita ma inne tempo 1/(2L tau1), wiec mieszanina zanika wolniej niz jej srednie tempo.
+  - Kanaly p-Ps / o-Ps i wodor F = 0 / F = 1: P1 - P4 rowne z konstrukcji (ujawnione w preregu).
+DECYZJA: wg preregu -- 1370 zawezone: zespol jednorodny w L^2 daje statystyke Borna tylko dla pedu (i momentow energii, sredniego
+kontaktu) w chwili wychwytu; nie daje polozenia ani zaniku jednym wykladnikiem (z +2544 p-Ps, +2974 o-Ps).  Zasada III zostaje importem;
+czas zycia wymaga jednego torusu (regula ladowania, 1391).  Kod bez zmian.

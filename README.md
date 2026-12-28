@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Co klasyczny „zbiór orbit” naprawdę odtwarza (audyt 1392)
+
+Wcześniej pokazaliśmy, że zbiór klasycznych orbit o tej samej energii, ale różnych kształtach, ma dokładnie taki rozkład prędkości jak kwantowy atom w stanie podstawowym. Sprawdziliśmy, co jeszcze się zgadza. Zgadzają się wszystkie wielkości potrzebne do energii atomu i średnie tempo anihilacji pozytonium. Nie zgadza się rozmiar: klasyczna orbita nigdy nie oddala się bardziej niż na dwa promienie Bohra, a kwantowy atom ma tam prawie czwartą część swojej „chmury”. Nie zgadza się też przebieg rozpadu: orbity o różnych kształtach rozpadają się w różnym tempie, więc ich mieszanina gaśnie wolniej, niż mierzą eksperymenty — zmierzony czas życia byłby o połowę dłuższy. Statystyka kwantowa jest więc w modelu odtworzona tylko częściowo, a do czasu życia potrzebny jest jeden kształt orbity.
+
 #### Jak pozytonium „wybiera” swój stan podstawowy (audyt 1391)
 
 W uproszczonym modelu pozytonium ma dwa możliwe stabilne kształty orbity w stanie podstawowym: wydłużoną elipsę i prawie okrąg. Elipsa daje czas życia zgodny z pomiarem, okrąg — dwa razy dłuższy. Sprawdziliśmy rachunkiem, co by się stało, gdyby atom powstawał z orbitą o przypadkowym kształcie, tak jak w klasycznym modelu statystycznym: mniej więcej co trzeci atom trafiłby na okrąg, a zmierzony czas życia byłby o 30 % dłuższy — pomiar wyklucza to tysiąc razy. Pełny program ustawia natomiast orbitę przy wychwycie według reguły kwantowej i zawsze trafia w elipsę. Wniosek: reguła lądowania jest konieczna, a klasyczne lądowanie statystyczne odpada — o ile stan na okręgu trwa przez cały czas życia, co sprawdziliśmy dotąd tylko na krótkim odcinku.

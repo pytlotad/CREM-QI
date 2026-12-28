@@ -1,0 +1,27 @@
+Audyt 1399 -- przeglad literatury: polaryzowalnosc wodoru 9/2 a SED i kwantowanie polklasyczne (2026-12-28, 23:26 - 23:29)
+Wyszukiwania (WebSearch): standard x 4, extended x 2; odczyt przez agenta web-fetch x 3; tekst PDF 1404.5333 wyciagniety pdftotext.
+
+1. Sattin, "On the classical treatment of the Stark effect in hydrogen atoms", arXiv:physics/9807036 (odczyt ar5iv).
+   - Model klasyczny Hooker, Greene, Clark, PRA 55, 4609 (1997), eq. (10): alpha_cl = r^3 = n^6 dla orbity kolowej (pole prostopadle do
+     plaszczyzny orbity); n = 1: alpha_cl = 1, "alpha_cl / alpha_QM = 2/9 ~ 0,22".  QM eq. (8): n^4/4 (4 n^2 + 9 n + 5) -> 9/2 przy n = 1.
+   - Rozklady "kwantowopodobne" polozenia, alpha = <r^3>: |psi|^2 15/2 (1,67 x), |psi|^2 obciete r < 2 n^2 3,616 (0,80 x),
+     mikrokanoniczny 8/5 (0,36 x).  To heurystyka <r^3>, nie dynamika odpowiedzi.
+   - Brak 17/8; brak stwierdzenia o rzedzie hbar^2; brak Epsteina.
+   -> zgodne z 1398: okrag, pole wzdluz L, alpha = 1,00000 (CZ2).
+2. Duncan, Janssen, arXiv:1404.5333 (tekst z PDF): tylko Stark pierwszego rzedu; WKB daje polowki Maslowa (n_xi + 1/2, n_eta + 1/2),
+   "poprawka Langera" omowiona dla czlonu odsrodkowego.  Drugiego rzedu brak.
+3. Duncan, Janssen, arXiv:1404.5341 (odczyt html): cytat z Epsteina (Phys. Rev. 28, 695 (1926)): "The first order terms are identical with
+   the old expressions, the second order terms ... show a very slight difference."  Polowki Maslowa w parabolicznych tlumacza +1 w n
+   (eq. 54); wzorow drugiego rzedu w pracy brak; brak twierdzenia, ze WKB z polowkami odtwarza drugi rzad falowy.
+4. Ito, Yang, "Exact WKB analysis and TBA equations for the Stark effect", arXiv:2307.03504 (PTEP 2023) -- streszczenie z wyszukiwania:
+   z poprawka Langera warunki Bohra-Sommerfelda dla okresow WKB zsumowanych Borelem (wszystkie rzedy hbar) sa dokladne w pewnym zakresie
+   parametrow.  Pelnego tekstu nie czytalem.
+5. SED: Cole, Zou, Phys. Lett. A (2003) (quant-ph/0307154) -- rozklad stanu podstawowego z symulacji; Nieuwenhuizen, Liska
+   (1502.06856) -- atom jonizuje sie przy dluzszych czasach; Boyer, Phys. Rev. D 35, 3266 -- rownowaga promieniowania.  Polaryzowalnosci
+   wodoru w SED nie znalazlem w zadnym zrodle.
+
+RACHUNEK WLASNY (wniosek z 1398 + 3): klasyczny wzor drugiego rzedu w zmiennych dzialania E2 = -(F^2 N^4/16)(17 N^2 - 3 (N1 - N2)^2 - 9 M^2)
+  (potwierdzony numerycznie w 1398 we wszystkich kierunkach).  EBK z polowkami Maslowa: N1 = n1 + 1/2, N2 = n2 + 1/2, M = |m| (Langer),
+  N = N1 + N2 + M = n.  Wynik: 17 n^2 - 3 (n1 - n2)^2 - 9 m^2 -- dokladnie bez +19.  Czlon +19 jest wiec poprawka wyzszego rzedu WKB
+  (hbar^2 wzgledem wiodacego), poza kwantowaniem Bohra-Sommerfelda z poprawka Langera; zgodne z "very slight difference" Epsteina (+19
+  wobec 17 n^2 male przy duzym n, dla n = 1 polowa wyniku) i z koniecznoscia wszystkich rzedow u Ito, Yanga.

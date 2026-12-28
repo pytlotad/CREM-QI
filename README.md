@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Brakującej połowy „miękkości” atomu nie da się dostać klasycznie (audyt 1399)
+
+Sprawdziliśmy w literaturze, czy ktoś uzyskał zmierzoną polaryzowalność wodoru bez pełnej mechaniki kwantowej — z fluktuacji próżni albo z półklasycznych reguł kwantowania, takich jakich używa nasz model. Prace o fluktuacjach próżni nie liczą polaryzowalności wodoru. Półklasyczne reguły z „połówkami” (tymi samymi, które model stosuje do momentu pędu) dają dokładnie klasyczny wynik — brakującą część dodaje dopiero rachunek kwantowy wyższego rzędu. Wniosek: w obecnej postaci model może co najwyżej zbliżyć się do połowy zmierzonej wartości; pełną wartość trzeba by przyjąć z pomiaru.
+
 #### Bez obrotu elipsy atom jest dwa razy za „sztywny” (audyt 1398)
 
 Powtórzyliśmy poprzedni rachunek lepszą metodą, która radzi sobie z przelotem elektronu tuż przy protonie. Teraz wszystkie kierunki pola zgadzają się z klasycznym wzorem z podręczników z dokładnością do kilku procent. Wynik: gdyby wydłużona orbita elektronu nie mogła się obracać w polu, atom w modelu dawałby się spolaryzować około 2,3 razy słabiej, niż pokazują pomiary — zamiast 5600 razy łatwiej jak teraz. Taka reguła byłaby więc ogromnym krokiem we właściwą stronę, ale nie wystarczy: brakującą część mechanika kwantowa przypisuje efektowi czysto kwantowemu, którego zwykła orbita klasyczna nie ma.

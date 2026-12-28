@@ -19,3 +19,21 @@ DECYZJA (z gory): P3 TAK -> brakujaca czesc to poprawka typu Langera, a model ju
   kandydat -- import mierzony.  P1 TAK -> kandydat: ZPF jako mechanizm polaryzowalnosci w modelu.
 METODA: WebSearch (standard, potem extended przy slabych wynikach), odczyt stron przez agenta web-fetch; zapis search1399.txt.
 UJAWNIENIA: pamietam ogolnie, ze SED odtwarza oscylator harmoniczny; o P3 nie wiem.  Bez biegow, kod bez zmian.
+
+UZUPELNIENIE 1 (2026-12-28 23:28:55)
+CZASY: przeglad 23:26 - 23:29; zapis search1399.txt.
+ODSTEPSTWA: PDF 1404.5333 agent web-fetch odczytal jako binaria -- tekst wyciagniety lokalnie (pdftotext) z zapisanej kopii; Ito, Yang tylko
+  ze streszczenia wyszukiwarki.
+WYNIKI: search1399.txt (5 pozycji + rachunek wlasny).
+WERDYKTY:
+  P1 (SED daje 9/2): NIE -- polaryzowalnosci wodoru w SED nie znaleziono (Cole-Zou, Nieuwenhuizen-Liska, Boyer: tylko stan podstawowy /
+    stabilnosc).  Zgodnie z przewidywaniem.
+  P2 (klasyczna polaryzowalnosc orbit opisana): TAK czesciowo -- Hooker, Greene, Clark (via Sattin): okrag n = 1, alpha_cl = 1 (= 1398 CZ2);
+    Epstein 1916 mial drugi rzad w starej teorii ("very slight difference" od falowego); liczby 17/8 nie znaleziono wprost.
+  P3 (GLOWNA, polklasyczne kwantowanie z Langerem / Maslowem daje +19): NIE -- wiodace EBK z polowkami daje N = n i wzor bez +19
+    (rachunek wlasny na wzorze potwierdzonym w 1398); +19 wymaga wyzszych rzedow WKB (Ito, Yang: wszystkie rzedy, Borel).
+PO FAKCIE (nie werdykt): Sattin -- heurystyka <r^3> z obcietym |psi|^2 daje 0,80 x; to nie jest odpowiedz dynamiczna i nie wchodzi do
+  modelu.  Ps: wzor skaluje sie mu^-3 (x 8), pomiaru brak; wodor F = 0 / F = 1 bez roznicy w tym rzedzie.
+DECYZJA (wg preregu, P3 NIE i P1 NIE): polaryzowalnosc 9/2 poza zasiegiem klasycznej dynamiki modelu i jego reguly Langera; zostaje
+  klasyczne 0,43 (z regula sztywnego peryapsis) albo import mierzony.  Kandydat: zapis polaryzowalnosci jako granicy modelu (bilans) lub
+  import #29.  Kod bez zmian.

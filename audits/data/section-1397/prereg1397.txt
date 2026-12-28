@@ -35,3 +35,30 @@ DECYZJA (z gory): R3 NIE -> regula "kierunek peryapsis nie sprzega sie z polem" 
 UJAWNIENIA: wzor E2 to teoria (uzyta jako przewidywanie, nie odniesienie); wodor F = 0 / F = 1 rowne z konstrukcji (bez spinu, bez
   nadsubtelnej); Ps nie liczone (skala mu^-3: x 8, pomiaru brak); bez napedu U0 i zatrzasku chi (1395: usztywniaja tylko 10 - 26 %).
   Progi ustalone przed biegami; danych z polem nie widzialem.
+
+UZUPELNIENIE 1 (2026-12-28 22:55:16)
+CZASY: biegi 22:45:39 -> 22:54:19 (13 biegow, -P 3); analiza ana1397.py 22:55 (out/ana1397.txt); po fakcie out/post1397_minL.txt.
+ODSTEPSTWA: brak w biegach i analizie.  Sprawdzenie min |L| (post1397_minL.txt) dodane PO odczycie -- nie werdykt.
+WYNIKI:
+  B0: <r> odchylenie od -(3/2) e x^ 1,8e-7;  CB0: |<r>| 5,8e-6.
+  Z (F || L, L0 1/2): alpha 1,7614 / 1,7950 / 1,8133 j.a. (F 1, 2, 4e-4), przewidywanie 1,84375: stosunek 0,955 / 0,974 / 0,984; rozrzut 2,90 %.
+  CZ2 (okrag, F || L): alpha 1,00000, przewidywanie 1,0: stosunek 1,0000.
+  X (F || A): 1909,7 / 27,92 / 58,81 j.a. (przewidywanie 1,84375);  Y (F || A x L): 1,691 / 1,009 / 2,049 (2,125);  CY2: 20,20 (2,125).
+  Srednia po orientacjach L = 1/2 (z X2, Y2, Z2): 10,24 j.a.; okrag 13,80.
+WERDYKTY:
+  K (kontrola): TAK.
+  R1 (3 % przy F 2e-4): Z2 0,974 i CZ2 1,000 TAK; X2 15,1, Y2 0,47, CY2 9,5 -> NIE.
+  R2 (liniowosc 3 %): Z 2,90 % TAK; X 283 %, Y 66 % -> NIE.
+  R3 (GLOWNA, srednia w 10 % od 4,503): 10,24 -> NIE (ale liczona z biegow X, Y niewiarygodnych, patrz nizej).
+PO FAKCIE (nie werdykt):
+  - Przyczyna X, Y, CY: przy m = L.F^ = 0 klasyczny Stark obraca J+ i J- w przeciwne strony w jednej plaszczyznie, wiec |L| przechodzi przez
+    zero -- orbita zderzeniowa.  min |L| w oknie: X 8e-7 .. 2e-5, Y 1e-5 .. 4e-5, CY2 3e-6; Z i CZ2 0,5 i 1,0 (L.F^ zachowane).  RK4 bez
+    regularyzacji traci wtedy dokladnosc (X1: 61822 cykli wobec ok. 70000 -- zmiana energii; X1 <r_x> -1,49 zamiast -1,30).  Biegi X, Y, CY
+    nie mierza fizyki; wzor nie zostal w nich ani potwierdzony, ani obalony.
+  - Tam, gdzie orbita nie przechodzi przez zderzenie (F || L), szybka czesc zgadza sie z klasyczna granica wzoru Starka: 0,955 -> 0,984
+    (rosnie z F; prawdopodobnie skonczone okno usredniania -- nie badane), okrag dokladnie 1,000.
+  - Srednia po orientacjach z przewidywania (1,9375 j.a., 0,43 x pomiar) pozostaje niesprawdzona numerycznie dla X i Y.
+  - Ujawnienie: w preregu nie przewidzialem, ze przy m = 0 orbita przechodzi przez L = 0 (znana cecha klasycznego Starka, Kepler zdegenerowany).
+DECYZJA: R1 NIE -> wg preregu "najpierw wyjasnic": wyjasnione po fakcie (orbity zderzeniowe przy m = 0, integrator bez regularyzacji).
+  Nastepny krok: powtorzyc X, Y, CY z regularyzacja Kustaanheimo-Stiefela (nowy audyt, nowy prereg).  Regula "kierunek peryapsis nie
+  sprzega sie z polem" -- bez rozstrzygniecia.  Kod silnika bez zmian.

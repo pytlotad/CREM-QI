@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Ile zostaje z „miękkości” atomu, gdy elipsa nie może się obracać? (audyt 1397)
+
+Duża podatność atomu na pole w modelu bierze się stąd, że pole łatwo obraca wydłużoną orbitę elektronu. Sprawdziliśmy, ile zostanie, gdy ten obrót wyłączymy i zostawimy tylko szybkie odkształcenie samej orbity. Gdy pole jest skierowane prostopadle do płaszczyzny orbity, rachunek zgadza się z klasycznym wzorem z podręczników: atom daje się spolaryzować mniej więcej dwa razy słabiej niż w pomiarze. Dla innych kierunków pola symulacja okazała się nieprzydatna — elektron przechodzi wtedy po drodze tuż przy protonie, a użyta metoda liczenia tego nie wytrzymuje. Te kierunki trzeba policzyć jeszcze raz lepszą metodą. Jeśli wzór potwierdzi się i tam, to sama reguła „elipsa nie obraca się w polu” zmniejszy rozbieżność z kilku tysięcy razy do około dwóch, ale nie usunie jej całkiem — reszta jest w mechanice kwantowej efektem czysto kwantowym.
+
 #### Pełny ruch orbity tylko pogarsza „miękkość” atomu w polu (audyt 1396)
 
 Poprzedni rachunek był uproszczony: orbita leżała w jednej płaszczyźnie, a pole działało tylko wzdłuż niej. Teraz policzyliśmy pełny ruch elektronu w trzech wymiarach, z polem włączanym powoli, jak w doświadczeniu. Dla pola leżącego w płaszczyźnie orbity wynik zgadza się z uproszczonym rachunkiem co do kilku procent. Okazało się jednak, że pole prostopadłe do orbity też działa: przechyla ją, i to nawet mocniej. Po uśrednieniu po wszystkich ustawieniach atomu polaryzowalność wychodzi około 25 tysięcy jednostek atomowych, a zmierzona wynosi 4,5 — atom w modelu jest około 5600 razy za „miękki”, prawie dwa razy bardziej, niż sądziliśmy. Problem jest więc prawdziwy i nie bierze się z uproszczeń rachunku.

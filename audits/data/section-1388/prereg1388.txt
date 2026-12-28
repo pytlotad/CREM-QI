@@ -16,3 +16,15 @@ R3 (POST=1): po poprawce 0 starych, 4 nowe "(4/3)alfa^3 n".  Przewidywanie TAK.
 ZMIANY: 4 miejsca alfa -> alfa^3 (z adnotacja "poprawione w 1388" w wierszu 1254); w 6.5 krok 1 dopisane: U*/|E_n| = (4/3)alfa^3 n (1 + e^2/2)/L^5,
 dla 1S Langera 2,28e-5 |E_1|, wspolne dla par o ladunkach +-e (ladunek dipola q_d = e niezaleznie od mas); Z != 1 niewyprowadzone; prog nie jest
 trwaloscia.  Wiersz, akapit, punkt listy, README, dziennik.
+
+UZUPELNIENIE 1 (2026-12-28 14:43:25)
+CZASY: kontrola przed poprawka 14:42 (chk1388.txt, Model.md z ff778982), poprawka i kontrola POST=1 14:43 (chk1388_po.txt).
+ODSTEPSTWA: brak w kodzie kontroli.
+WYNIKI: alfa^3: 1S 2,2798e-5 wobec 2,2800e-5 (Ps) i 2,2792e-5 (H) z 1185; (n 2, L 1) 1,4248e-6 wobec 1,426e-6 (1254); alfa: 0,428 / 0,0268.
+  Przed poprawka 4 stare zapisy.  Po poprawce: stary zapis 2, nowy 7.
+WERDYKTY: R1 (GLOWNA) TAK, R2 TAK, R3 NIE wg litery.
+PO FAKCIE (nie werdykt): wszystkie 4 stare zapisy poprawione na miejscu (wiersz 1254 linia 1101, akapit 1254 dwa razy linia 1906, punkt listy
+linia 4353).  Pozostale 2 wystapienia "(4/3)alfa n" to cytaty starego zapisu w nowym wierszu i akapicie 1388 (opis poprawki), a 3 dodatkowe
+"(4/3)alfa^3 n" to nowy tekst 1388 (krok 1 w 6.5, wiersz, akapit / punkt listy).  Kontrola R3 nie przewidziala, ze opis poprawki zacytuje stary
+zapis -- tekst bez zmian, chybienie reguly ujawnione.
+DECYZJA: poprawka i dopisek do 6.5 zostaja; kod bez zmian.

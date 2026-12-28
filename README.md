@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Próg, poniżej którego orbita promieniuje, jest taki sam dla każdej pary (audyt 1388)
+
+Model ma próg siły prowadzenia: powyżej niego orbita w stanie podstawowym nie promieniuje. W zwykłych jednostkach próg zależy od pary (dla pozytonium jest o połowę niższy niż dla wodoru). Ale jeśli zmierzyć go energią wiązania danej pary, masy znikają całkiem: dla stanu podstawowego to zawsze 0,0000228 energii wiązania, dla każdej pary cząstek o ładunkach plus i minus jeden. Dopisaliśmy to do przepisu na trwałość atomu i poprawiliśmy przy okazji błąd zapisu we wzorze (brakowało potęgi przy stałej struktury subtelnej; liczby były policzone dobrze). Dla jąder o większym ładunku tego jeszcze nie wyprowadziliśmy.
+
 #### Prawdziwe mionium: dlaczego jego stan orto żyje 380 razy krócej (audyt 1386)
 
 Prawdziwe mionium to atom z mionu i antymionu; nikt go jeszcze nie zaobserwował, więc zapisujemy prognozę przed pomiarem. Wcześniejsza prognoza dawała stanowi orto czas życia 0,687 ns, bo model zna tylko rozpad na trzy fotony. Tymczasem para mion–antymion może zamienić się w jeden wirtualny foton, a ten w elektron i pozyton — dla pozytonium ta droga nie istnieje, bo nie ma lżejszej naładowanej cząstki. Dopisaliśmy ten kanał w osobnym programie pomiarowym (pełny program bez zmian), w najprostszej postaci znanej z teorii. Okazało się, że reguła kontaktu modelu daje dokładnie ten sam rząd wielkości, co teoria, więc kanał to po prostu jedna trzecia tempa rozpadu stanu para. Nowa prognoza: stan orto żyje 1,80 ps (prawie zawsze rozpadając się na elektron i pozyton), stan para bez zmian 0,605 ps. Pełny program nadal tego kanału nie ma — to zapisana luka.

@@ -1,0 +1,4 @@
+Section 1395 -- etap B 1394: bieg prototypu w polu statycznym.
+local1395.cpp: local1325.cpp + EFX / EFA / EFT0 / EFT1 (static external field, sin^2 ramp) + RDP (print-only cycle mean of r).
+out/ctrl_*.txt: file control (EFX 0, RDP 0: byte-identical to local1325, H and p-Ps to TEND 3000).
+runs/jobs1395.py, runs/all.sh: 4 runs; ana1395.py: analysis (after runs).

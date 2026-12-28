@@ -1,0 +1,36 @@
+PREREG 1395 2026-12-28 17:19:13
+Audyt 1395: etap B 1394 -- bieg prototypu w statycznym polu elektrycznym; indukowany dipol torusu 1S wobec modelu sekularnego i pomiaru
+(4 biegi local1395 = local1325 + pole za przelacznikiem)
+
+POLECENIE: "Zgodnie z rekomendacja" po 1394 (kandydat 1: etap B, bieg z polem; H F = 0 / F = 1, p-Ps / o-Ps osobno).
+KOD: local1395.cpp = local1325.cpp + EFX (pole, j.a.; +F na ladunek +1 w x1, -F na -1 w x2; tez w historii pol opoznionych), EFA (kat),
+  narastanie sin^2 od EFT0 do EFT1, RDP 1 (tylko wydruk: srednie r = x2 - x1 na cykl, kolumny rx ry na koncu linii).
+  Kontrola pliku (out/ctrl_*): bez EFX i RDP wydruk bajtowo jak local1325 (wodor E_H_F0 i Ps E_Ps_p do TEND 3000).  Test dymny z polem:
+  kolumny rx ry, |m| 1,18 przy L 0,473, a 0,9 (= (3/2) a e).
+BIEGI (runs/jobs1395.py): linie E_* z ../section-1357/runs/jobs1357.py (start N0 0,95, L 0,475; wychwyt na torus J = 1), RDP 1, EFA 0 i
+  wodor F = 0 / F = 1: EFX 1e-5 (5,14e4 V/cm; F / F_c 0,12 przy L 1/2), EFT0 1,5e5, EFT1 4,5e5, TEND 9e5;
+  Ps o / p: EFX 2,5e-6 (to samo F / F_c w skali mu^2), EFT0 6e4, EFT1 2,6e5, TEND 7,5e5.
+  -P 3, nice 5, ulimit -v 2500000; szacunek 3 - 4 h na bieg.
+ANALIZA (ana1395.py; po biegach):
+  m_k = (rx, ry) na cykl; kat phi_k = atan2(ry, rx) rozwiniety (kierunek apocentrum = obrot peryapsis g).  Okno: t >= EFT1 (pole stale).
+  Srednia po calkowitej liczbie N pelnych obrotow phi (od pierwszego cyklu okna; wagi = dlugosci cykli) -- swobodny dipol znika.
+  alpha_dyn = -<rx> / EFX (znak dodatni = zwykly atom: elektron odsuniety przeciw polu).  Kontrola: |<ry>| / |<rx>|.
+  Dla kazdego pelnego obrotu osobno: alpha_k i srednie L_k.
+  Model sekularny 1394 (Sommerfeld, plasko): wodor alpha_sec(L) = (1/2) d/dL (D^2 / Omega) -- 2,12e4 (L 0,5), 1,95e4 (0,53), 1,42e4 (0,6),
+    zero przy L = 1/sqrt 2, ujemne powyzej (-1,9e4 przy 0,8); Ps: 8 x (skala mu^-3).
+POMIAR: polaryzowalnosc wodoru 4,503(49) j.a. posrednio, 4,0(1,3) bezposrednio (Schwerdtfeger, Nagle, Mol. Phys. 117, 1200 (2019)).  Ps: brak.
+HIPOTEZY:
+  B1 (GLOWNA): Ps o i p (zatrzask na L = 1/2, 1357): alpha_dyn > 100 x 4,503 = 450 j.a. przy N >= 1.  Przewiduje TAK (sekularnie 1,69e5).
+  B2: wodor F = 0 i F = 1: kazdy pelny obrot z L_k <= 0,6 ma alpha_k > 450.  Przewiduje TAK.  Brak takiego obrotu -> nierozstrzygniete.
+  B3: kazdy pelny obrot (4 biegi): alpha_k / alpha_sec(L_k) w [0,5, 2] (poza |L_k - 1/sqrt 2| < 0,05, gdzie alpha_sec ~ 0).
+    Przewiduje TAK dla Ps; dla wodoru bez przewidywania (naped U0 i dryf L moga dodac sztywnosci).
+  K (kontrola): |<ry>| <= 0,3 |<rx>| w oknie B1 / B2.  Przewiduje TAK.
+DECYZJA (z gory): B1 TAK (i B2 TAK) -> prototyp z polem potwierdza 1394: torus 1S jest ~10^3 - 10^4 x za miekki wobec pomiaru; regula
+  "1s bez stalej skladowej dipola" konieczna.  B1 NIE -> naped / zatrzask usztywniaja kat peryapsis; 1394 nie przenosi sie na prototyp.
+UJAWNIENIA:
+  - Przewidywania z modelu sekularnego 1394 (liczone przed preregiem, wyzej); 1370: wodor po wychwycie dryfuje ku kolu (L rosnie), wiec
+    w oknie pola L moze przejsc przez 1/sqrt 2 -- przewidywana zmiana znaku alpha_k (raport).
+  - Ps: precesja dwoch rownych mas moze odbiegac od Sommerfelda(mu) o czlony dwuciala (1169, 813) -- dlatego przedzial B3 [0,5, 2].
+  - Spin w prototypie wchodzi tylko do faz (memory 1189 / 1190): p-Ps = o-Ps i F = 0 = F = 1 w silach prawie z konstrukcji; roznice tylko
+    przez fazy pol psi / chi.
+  - Progi (100 x, [0,5, 2], 0,3) ustalone przed biegami; danych z pola nie widzialem (tylko test dymny 3000 j.a.).

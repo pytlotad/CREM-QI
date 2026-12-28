@@ -1,0 +1,32 @@
+PREREG 1400 2026-12-28 23:37:22
+Audyt 1400: trwalosc stanu przy kole Ps przez caly czas zycia p-Ps -- bieg 1377 (start L/J 0,9) przedluzony do 5,2e6 j.a.
+(2 biegi local1325 bez zmian, o-Ps i p-Ps osobno)
+
+POLECENIE: "Zrobmy to: Trwalosc stanu kolowego p-Ps do okolo 5,2e6 j.a." (kandydat z 1391: wniosek 1391 jest warunkowy -- trwalosc kola
+  sprawdzona do 58 ps = 0,46 tau p-Ps, 4e-4 tau o-Ps).
+TLO: 1377 -- start L/J 0,9 (W90) dryfuje ku kolu; do 2,4e6 j.a.: p-Ps L_end 0,99959 (ostatnie 20 %: 0,99979 -> 0,99956, spadek zwalnia),
+  o-Ps max 0,99997 przy 1,72e6, potem schodzi coraz szybciej (0,99953 -> 0,99719 w ostatnich 20 %, tempo ok. 2x na 4,5e5 j.a.).
+  1382: siodlo miedzy basenami przy L/J 0,829 (o-Ps) / 0,824 (p-Ps).  1391: statystyczne ladowanie (L dL) kladzie 31 - 32 % ponad
+  siodlem; wykluczone pomiarem czasu zycia "przy zalozeniu trwalosci kola".
+  Czasy zycia w j.a.: p-Ps 125,142349 ps = 5,1736e6; o-Ps 142,037384 ns = 5,872e9.
+BIEGI (runs/jobs1400.py = linie W90 z ../section-1377/runs/jobs1377.py, TEND 2400000 -> 5200000; runs/all.sh: local1325 z
+  ../section-1325 bez zmian, xargs -P 3, nice 5, ulimit -v 2500000).  Szacunek z 1377 (5 h 20 min do 2,4e6): ok. 11 - 12 h.
+ANALIZA (ana1400.py): kolumny t, L, rmin, rmax jak w 1377 / post1377; rho = sum(w / (2 L_kep)) / sum(w), L_kep = sqrt(2 mu rmin rmax /
+  (rmin + rmax)), mu = 1/2, w = dlugosc cyklu; tau = tau1 / rho (tau1: p 125,161446 ps, o 142,045709 ns -- jak 1377).
+  Bieg nieukonczony (brak "# END", jest "# STOP" albo ostatnie t < 5,17e6) -> hipotezy NIEROZSTRZYGNIETE (bieg ocenzurowany).
+HIPOTEZY (kanaly osobno):
+  K (kontrola): wiersze danych 1377 (t <= 2,4e6) sa poczatkiem wierszy 1400, bajtowo, w obu kanalach.  Przewiduje TAK.
+  T1 (GLOWNA, p-Ps): min L dla t w [2,4e6, 5,1736e6] >= 0,85 (ponad siodlem 0,824 z zapasem).  Przewiduje TAK.
+  T2 (p-Ps): srednie L w ostatnich 10 % cykli >= 0,99.  Przewiduje TAK.
+  T3 (o-Ps): istnieje t <= 5,2e6 z L <= 0,85 (zejscie ponizej siodla).  Przewiduje TAK, z mala pewnoscia: ekstrapolacja wykladnicza
+    zejscia z 1377 (e-folding ok. 6e5 j.a.) daje przejscie przez 0,83 ok. 4,6e6 j.a.
+  Raport: L w 10 oknach; rho i tau konca; p-Ps -- srednie rho po [0, 5,1736e6] i tau_eff = tau1 / <rho>; o-Ps -- czas pierwszego L <= 0,85
+    i <= 0,52, L_end, czy |L_end - 1/2| <= 0,02.
+DECYZJA (z gory):
+  T1 TAK -> warunek 1391 dla p-Ps spelniony przez caly czas zycia: statystyczne ladowanie p-Ps wykluczone pomiarem czasu zycia bez
+    zastrzezenia o trwalosci.  T1 NIE -> wniosek 1391 dla p-Ps oslabiony; policzyc rho(t) i wplyw na zanik.
+  T3 TAK -> stan przy kole o-Ps nie jest trwaly (schodzi po ~1e6 - 5e6 j.a. << tau o-Ps = 5,9e9): ramie o-Ps wniosku 1391 upada --
+    pomiar czasu zycia o-Ps nie wyklucza statystycznego ladowania, wyklucza je tylko p-Ps (kanaly roznia sie).  T3 NIE -> ramie o-Ps
+    pozostaje warunkowe (trwalosc sprawdzona do 9e-4 tau o-Ps).
+UJAWNIENIA: przewidywania T1 - T3 z danych 1377 (widzianych); spin w prototypie tylko w fazach (1189 / 1190) -- roznica o / p to roznica
+  faz, nie sil; wodor nie dotyczy (bez stanu przy kole w tym pytaniu).  Progi ustalone przed biegami.

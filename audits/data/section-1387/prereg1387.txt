@@ -31,3 +31,21 @@ R3 (raport): 5mumu, 6mumu stary wobec nowy -- DIFF, gdy eksperyment przechodzi p
 R4: walidacja autora PASS 72/72, EXIT 0.  Przewidywanie TAK.
 ZNACZENIE: R1 - R4 TAK -> silnik ma kanal orto -> e+ e- dla mu+ mu- (prognoza tau orto 1,8015 ps w silniku, nie tylko w sondzie); luka z 1286 /
 1386 zamknieta w rzedzie wiodacym; czynniki QED kanalu e+ e- i polaryzacja proznie w gestosci kontaktu zostaja poza.
+
+UZUPELNIENIE 1 (2026-12-28 16:52:47)
+CZASY: reg.sh (24 zadania, -P 1) do 16:18:28; poprawka wydruku i ponowne 4 zadania (rerun1387.sh) 16:21 - 16:52:36.
+ODSTEPSTWA:
+  - Wydruk 6mumu "nowy" pokazal usterke 1387: autotest generatora 3 gamma (contact_annihilation.hpp, 200000 losowan, S = z) liczyl tez
+    losowania e+ e- (bez fotonow) -- <P2> -0,4988 (dokladnie -0,05), <x1> 0,0019 (2/3).  Tylko wydruk, tylko mu+ mu-.
+    Poprawka (e75f14b8, przed walidacja): losowania z leptonPair pominiete i policzone; gdy pominietych 0 (Ps, wodor), wydruk bajtowo ten sam.
+    Kontrola: przebudowa "nowego" i ponowne zadania 6 i 6mumu (nowy, nowy_off) -- out/regression1387_fix.txt.
+WYNIKI (out/regression1387.txt, out/regression1387_fix.txt):
+  stary wobec nowy: 1, 2, L2, 5Ps, 5H, 6, 5mumu SAME; 6mumu DIFF.  stary wobec nowy_off: wszystkie 8 SAME.
+  po poprawce: stary wobec nowy 6 SAME, 6mumu DIFF; stary wobec nowy_off 6 SAME, 6mumu SAME.
+  6mumu nowy (out/reg6mumu/): orto 1/Gamma silnika 0,00180155 ns = 1,80155 ps (stary 0,68698 ns), tau MLE 1,9465(1376) ps z 200 rozpadow;
+    kanal orto: 2 gamma 0, 3 gamma 0, e+ e- 200 (przewidywanie BR 0,9974 -> 3 gamma oczekiwane 0,52, P(0) = 0,59);
+    tau_orto / tau_para 3,47 (stary 1324).  Po poprawce autotest: 555 losowan 3 gamma z 200000 (oczekiwane 524(23) przy BR 0,99738),
+    <P2> -0,0686 (sd przy 555 losowaniach ~0,019: -1,0 sigma), <x1> 0,6723, <S.(k1 x k2)> -0,0014.
+WERDYKTY: R2 (GLOWNA) TAK; R3 raport -- 6mumu DIFF (przewidziane), 5mumu SAME (eksperyment 5 nie przechodzi przez tempo trypletu ani
+  losowanie stanu koncowego w tym ziarnie).  R4 czeka na walidacje autora (runs/val.sh buduje z poprawionego drzewa).
+PO FAKCIE (nie werdykt): sd/mean 1,09 i tau MLE 1,95 ps wobec 1/Gamma 1,80 ps -- 200 rozpadow, +1,1 sigma.

@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Jak pozytonium „wybiera” swój stan podstawowy (audyt 1391)
+
+W uproszczonym modelu pozytonium ma dwa możliwe stabilne kształty orbity w stanie podstawowym: wydłużoną elipsę i prawie okrąg. Elipsa daje czas życia zgodny z pomiarem, okrąg — dwa razy dłuższy. Sprawdziliśmy rachunkiem, co by się stało, gdyby atom powstawał z orbitą o przypadkowym kształcie, tak jak w klasycznym modelu statystycznym: mniej więcej co trzeci atom trafiłby na okrąg, a zmierzony czas życia byłby o 30 % dłuższy — pomiar wyklucza to tysiąc razy. Pełny program ustawia natomiast orbitę przy wychwycie według reguły kwantowej i zawsze trafia w elipsę. Wniosek: reguła lądowania jest konieczna, a klasyczne lądowanie statystyczne odpada — o ile stan na okręgu trwa przez cały czas życia, co sprawdziliśmy dotąd tylko na krótkim odcinku.
+
 #### Od czego zależy próg w różnych trybach symulacji (audyt 1390)
 
 Symulacja prototypu może traktować energię promieniowania na kilka sposobów: tracić całą, tracić tylko część pochodzącą od każdej cząstki osobno, tracić tylko część wspólną albo oddawać wszystko z powrotem. Sprawdziliśmy na zapisanych wcześniej symulacjach, że próg siły prowadzenia w każdym z tych trybów to po prostu ułamek traconej mocy razy ten sam próg pary. Ułamek części własnej to dokładnie 1 − 2μ/M: prawie 1 dla wodoru, połowa dla pozytonium. Z 11 symulacji, które utrzymały orbitę, wszystkie zgadzają się z tą regułą do 6 %, a rozrzut wynika z szumu samych symulacji. Pełny program liczy zawsze całą moc pary, więc u niego takiego czynnika nie ma.

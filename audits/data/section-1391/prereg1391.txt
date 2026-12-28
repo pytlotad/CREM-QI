@@ -42,3 +42,24 @@ UJAWNIENIA:
   - Siodlo zmierzone przy jednym U0 (4e-6 Ha) i jednym TEND.
   - Wodor F = 0 / F = 1: brak kanalu anihilacji, nie dotyczy.
   - Prog 100 w_max i 2 sigma ustalone przed liczeniem.
+
+UZUPELNIENIE 1 (2026-12-28 15:48:11)
+CZASY: ana1391.py 15:48, ulamek sekundy.
+ODSTEPSTWA: brak (w skrypcie niewykorzystana stala below06 -- bez wplywu).
+WYNIKI (out/ana1391.txt):
+  p-Ps: tau_L A 125,161446 ps (z +0,72), torus 125,145728 (z +0,13); w_max A 2,73e-4, torus 3,99e-4
+    F1 w 0,3210 -> tau_bar 165,30 ps, z +1508, w / w_max 1175;  F2 w 0,1760 -> 147,17 ps, z +827, 644;  F3 w 0 -> z +0,7
+  o-Ps: tau_L A 142,045709 ns (z +0,32), torus 142,050601 (z +0,51); w_max A 3,06e-4, torus 2,72e-4
+    F1 w 0,3128 -> tau_bar 186,29 ns, z +1713, w / w_max 1021;  F2 w 0,1710 -> 166,23 ns, z +937, 558;  F3 w 0 -> z +0,3
+  G4: ponizej 0,6 lezy 0,36 (F1) / 0,60 (F2) zespolu -- obszar bez biegow.
+WERDYKTY: G1 (GLOWNA) TAK, G2 TAK, G3 TAK (jak przewidziane).
+PO FAKCIE (nie werdykt):
+  - Przy pisaniu dokumentow znalazlem 1370 (nie pamietalem go przy preregu): zespol F1 (waga L dL) to dokladnie zespol, ktory w prototypie
+    daje rozklad pedu 1s w chwili wychwytu (KS 6,2e-4), a wychwyt zachowuje L/J (Ps do 0,0032).  Raport 1370 "Ps dryfuje na elipse
+    Langera" pochodzil z biegow startujacych ponizej siodla (1361, 1369) i poprzedza 1382; z siodlem zespol Borna dzieli sie 0,68 / 0,32.
+    Konflikt "wybor torusu a statystyka z rodziny" z 1370 ma wiec teraz miare z pomiaru: statystyka Borna w chwili wychwytu + siodlo
+    + pomiar czasu zycia wykluczaja sie o ~10^3 w_max, chyba ze stan przy kole schodzi do Langera w czasie << tau.
+  - Wniosek jest warunkowy: trwalosc kola sprawdzona do 58 ps (0,46 tau p-Ps, 4e-4 tau o-Ps).
+DECYZJA: wg preregu -- warunek w 6.5: Ps w 1S musi ladowac przy (l + 1/2) hbar (regula silnika, linia 3511); klasyczne statystyczne
+ladowanie (F1, F2) wykluczone pomiarem czasu zycia o 10^2 - 10^3 w_max w obu kanalach, przy zalozeniu trwalosci kola.  Kod bez zmian.
+Nastepny krok (kandydat): trwalosc kola p-Ps przez caly czas zycia (bieg do ~5,2e6 j.a. = 125 ps).

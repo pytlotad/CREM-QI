@@ -1,0 +1,20 @@
+PREREG 1385 2026-12-28 13:53:48 -- przepis na trwalosc stanu 1s pary dwoch cial (Model.md, nowa sekcja 6.5); krok porzadkujacy, bez biegow
+
+POLECENIE AUTORA: "Zrobmy 2" po 1384 (kandydat 2: przepis na stabilnosc 1s dla par czastek do Model.md; kryteria z 1353 i 1377 - 1384).
+
+ZAKRES: tekst przepisu w przepis1385.md (cztery kroki: prog blokady U* [1185, 1254, 1255], wychwyt nie jest trwaloscia [1353, 1355, 1356],
+wybor torusu 1S [1360, 1377, 1378, 1382], kanal rozpadu wg zasady IV [1283, 1378, 1384]; tabela par: wodor, antywodor, muonium (F = 0 / F = 1),
+Ps (p-Ps / o-Ps), prawdziwe mionium (para / orto) [1286, 1290]).  Po kontroli tekst wchodzi do Model.md jako sekcja 6.5 (przed "## 7."), plus
+wiersz tabeli, akapit, punkt listy, README, Artykul.md i zdanie w obu szkicach.
+
+WIEDZA PRZED PREREGIEM (ujawniona): liczby przepisu przepisane z wierszy Model.md audytow 1185, 1254, 1255, 1283, 1286, 1290, 1353, 1355,
+1356, 1360, 1377, 1378, 1382, 1384 przeczytanych przed preregiem; kontrola R1 sprawdza wiec przepisanie, nie odkrycie.  chk1385.py nie
+uruchomiony przed preregiem.  Liczby czasu zycia mionu w Model.md brak -- przepis nie podaje jej (rozpad mionu "poza modelem").
+
+KONTROLE (chk1385.py; Model.md z commitu preregu przez git show):
+R1 (GLOWNA): kazda z 21 liczb / wzorow przepisu stoi doslownie w przepisie i w Model.md.  Przewidywanie TAK.
+R2: kazdy przywolany audyt [N] ma w Model.md wiersz "(N;" albo akapit "**Audyt N".  Przewidywanie TAK.
+R3: tabela par ma 5 wierszy: wodor, antywodor, muonium z F = 0 / F = 1, Ps z p-Ps / o-Ps, prawdziwe mionium z para / orto.  Przewidywanie TAK.
+Przy NIE: poprawka tekstu przed wstawieniem, ujawniona w uzupelnieniu (bez zmiany kontroli).
+ZNACZENIE: Model.md dostaje jedno miejsce z odpowiedzia "czy 1s danej pary jest trwale": prototyp daje prog i wychwyt (wspolne dla par),
+stan poczatkowy wybiera torus, a o trwalosci rozstrzyga regula anihilacji silnika (zasada IV z importem #11).

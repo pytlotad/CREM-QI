@@ -482,16 +482,22 @@ inline void reportContactAnnihilationPhotons(
     std::uint64_t stream=splitMix64(masterSeed^0x5e1f7e57u);
     const int draws=200000;
     double p2=0.0,cpt=0.0,x=0.0,worst=0.0;
+    int used=0,skipped=0;   // audit 1387: e+ e- draws (import 28, mu+ mu-) carry no photons -- skipped
     for(int i=0;i<draws;++i) {
         const ContactAnnihilationPhotons p=
             drawContactAnnihilationPhotons(0.0,Vec3{0.0,0.0,1.0},stream);
+        if(p.leptonPair) { ++skipped; continue; }
+        ++used;
         const double c=p.normalSpinCosine;
         p2+=0.5*(3.0*c*c-1.0); cpt+=p.orderedSpinCorrelation; x+=p.fraction[0];
         worst=std::max(worst,contactPhotonClosure(p).momentum);
     }
-    std::cout<<"  generator self-test ("<<draws<<" draws, S = z): <P2> "<<p2/draws
-             <<" (exact -0.05, sd 0.001), <S.(k1 x k2)> "<<cpt/draws
-             <<" (0), <x1> "<<x/draws<<" (2/3), max |sum k|c/W "<<worst<<'\n';
+    const double n=used>0?static_cast<double>(used):1.0;
+    std::cout<<"  generator self-test ("<<draws<<" draws, S = z): <P2> "<<p2/n
+             <<" (exact -0.05, sd 0.001), <S.(k1 x k2)> "<<cpt/n
+             <<" (0), <x1> "<<x/n<<" (2/3), max |sum k|c/W "<<worst;
+    if(skipped>0) std::cout<<" [over "<<used<<" three-photon draws; "<<skipped<<" e+ e- draws skipped, import 28]";
+    std::cout<<'\n';
 }
 
 inline int reportFinalStateAnnihilationExperiment(std::uint64_t masterSeed,

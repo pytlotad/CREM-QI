@@ -1,0 +1,23 @@
+T1 tozsamosc (m1^2 + m2^2)/M^2 = 1 - 2 mu/M:
+  H: mu/M 0.000544024, (m1^2 + m2^2)/M^2 0.998911951419303, 1 - 2 mu/M 0.998911951419303
+  Ps: mu/M 0.250000000, (m1^2 + m2^2)/M^2 0.500000000000000, 1 - 2 mu/M 0.500000000000000
+  3:1: mu/M 0.187500000, (m1^2 + m2^2)/M^2 0.625000000000000, 1 - 2 mu/M 0.625000000000000
+T2 prog z opoznienia fazy w biegach, ktore trzymaja (X = <sin thps> U0, t > 1e4):
+  1117 A125_F0  H   M1 U0/U* 1.2500: <sin> +0.8505 +- 0.0438; f_meas 1.0631 +- 0.0548 wobec f trybu 0.9989 (+6.4 %); alternatywa 1.0000 (+6.3 %); Wp/(-Wrr) 1.084; zgodne do 7 %: True
+  1117 A125_F1  H   M1 U0/U* 1.2500: <sin> +0.8505 +- 0.0438; f_meas 1.0631 +- 0.0548 wobec f trybu 0.9989 (+6.4 %); alternatywa 1.0000 (+6.3 %); Wp/(-Wrr) 1.084; zgodne do 7 %: True
+  1117 A225_F0  H   M1 U0/U* 2.2500: <sin> +0.4526 +- 0.0472; f_meas 1.0184 +- 0.1061 wobec f trybu 0.9989 (+2.0 %); alternatywa 1.0000 (+1.8 %); Wp/(-Wrr) 1.040; zgodne do 7 %: True
+  1117 A225_F1  H   M1 U0/U* 2.2500: <sin> +0.4526 +- 0.0472; f_meas 1.0184 +- 0.1061 wobec f trybu 0.9989 (+2.0 %); alternatywa 1.0000 (+1.8 %); Wp/(-Wrr) 1.040; zgodne do 7 %: True
+  1186 B080     Ps  M1 U0/U* 0.8000: <sin> +0.6157 +- 0.0769; f_meas 0.4926 +- 0.0615 wobec f trybu 0.5000 (-1.5 %); alternatywa 1.0000 (-50.7 %); Wp/(-Wrr) 0.994; zgodne do 7 %: True
+  1186 A125     Ps  M1 U0/U* 1.2500: <sin> +0.4246 +- 0.0457; f_meas 0.5308 +- 0.0572 wobec f trybu 0.5000 (+6.2 %); alternatywa 1.0000 (-46.9 %); Wp/(-Wrr) 1.072; zgodne do 7 %: True
+  1186 A225     Ps  M1 U0/U* 2.2500: <sin> +0.2246 +- 0.0224; f_meas 0.5054 +- 0.0504 wobec f trybu 0.5000 (+1.1 %); alternatywa 1.0000 (-49.5 %); Wp/(-Wrr) 1.022; zgodne do 7 %: True
+  1187 S125     Ps  M1 U0/U* 0.6250: <sin> +0.8044 +- 0.0575; f_meas 0.5028 +- 0.0360 wobec f trybu 0.5000 (+0.6 %); alternatywa 1.0000 (-49.7 %); Wp/(-Wrr) 1.024; zgodne do 7 %: True
+  1188 X125     Ps  F  U0/U* 1.2500: <sin> +0.8059 +- 0.0584; f_meas 1.0073 +- 0.0730 wobec f trybu 1.0000 (+0.7 %); alternatywa 0.5000 (+101.5 %); Wp/(-Wrr) 2.052; zgodne do 7 %: True
+  1188 X225     Ps  F  U0/U* 2.2500: <sin> +0.4521 +- 0.0444; f_meas 1.0173 +- 0.1000 wobec f trybu 1.0000 (+1.7 %); alternatywa 0.5000 (+103.5 %); Wp/(-Wrr) 2.076; zgodne do 7 %: True
+  1254 K125     3:1 M1 U0/U* 0.7812: <sin> +0.7860 +- 0.0333; f_meas 0.6141 +- 0.0260 wobec f trybu 0.6250 (-1.8 %); alternatywa 1.0000 (-38.6 %); Wp/(-Wrr) 1.018; zgodne do 7 %: True
+  odchylki f_meas / f - 1: srednia +2.16 %, min -1.75 %, max +6.42 %; |odchylka| / blad blokowy: mediana 0.2
+T4 tabela trybow (prog w jednostkach U* pary): F 1; M1 f = 1 - 2 mu/M; M2 1 - f = 2 mu/M; Z 0
+  1189 / 1190 (M2, U0 = 0,05 U*_H): wodor prog M2 0.00109 U*_H -> trzyma; Ps prog M2 0.500 U*_Ps, U0 = 0.0999 U*_Ps -> spada (zmierzone: wodor F = 0 / F = 1 trzyma, Ps spada)
+T1: TAK
+T2 (GLOWNA): TAK
+T4: TAK
+kanaly: wodor F = 0 i F = 1 osobno (1117); Ps bez spinu w 1186 - 1188 (p-Ps = o-Ps z konstrukcji), w 1189 / 1190 p-Ps i o-Ps osobno

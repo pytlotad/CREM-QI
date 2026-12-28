@@ -21,3 +21,24 @@ T4: tabela trybow przewiduje 1189 / 1190: wodor trzyma (prog M2 2 mu/M = 1,09e-3
   Przewidywanie TAK.
 ZNACZENIE: T1 - T4 TAK -> regula mocy ma jedna tabele: prog = udzial traconej mocy w mocy dipola pary (F 1, M1 1 - 2 mu/M, M2 2 mu/M, Z 0) razy U*;
 silnik i baza toru (Z / pelny dipol wg 1255) nie maja czynnika mas.
+
+UZUPELNIENIE 1 (2026-12-28 15:00:27)
+CZASY: analiza 15:00 (ana1390.txt), kilkanascie sekund; archiwa tylko czytane.
+ODSTEPSTWA: brak.
+WYNIKI (ana1390.txt): T1 -- H 0,998911951419303, Ps 0,5, 3:1 0,625 (obie strony rowne do ostatniej cyfry).
+  T2 f_meas (blad blokowy) wobec f trybu:
+    1117 H M1 A125 F = 0 / F = 1: 1,063(55) wobec 0,9989 (+6,4 %); A225 F = 0 / F = 1: 1,018(106) (+2,0 %)
+    1186 Ps M1 B080 0,493(62), A125 0,531(57), A225 0,505(50); 1187 S125 0,503(36) -- wobec 0,5 (-1,5 / +6,2 / +1,1 / +0,6 %); f = 1 odchylka -47 ... -51 %
+    1188 Ps F X125 1,007(73), X225 1,017(100) wobec 1 (+0,7 / +1,7 %); f = 1/2 odchylka +101 / +104 %
+    1254 3:1 M1 K125 0,614(26) wobec 0,625 (-1,8 %)
+    odchylki: srednia +2,16 %, zakres -1,75 ... +6,42 %; |odchylka| / blad blokowy mediana 0,2.
+  T4: wodor prog M2 1,09e-3 U*_H < 0,05 -> trzyma; Ps prog M2 0,5 U*_Ps > 0,0999 U*_Ps -> spada (= 1189 / 1190).
+WERDYKTY: T1 TAK, T2 (GLOWNA, slaba) TAK, T4 TAK (przewidywania trafione).
+PO FAKCIE (nie werdykt):
+  - T3: bledy blokowe 3 - 10 % sa wieksze niz odchylki (mediana 0,2 sigma) -- "2 - 6 %" z Model.md miesci sie w szumie opoznienia; czynnik
+    1 - 2 mu/M odrozniony od 1 tylko dla Ps (f = 1/2: 8 - 14 sigma od f = 1) i 3:1 (f = 0,625: 15 sigma), nie dla wodoru (1 - 2 mu/M = 0,9989).
+  - Najwieksze odchylki (+6,4 % H A125, +6,2 % Ps A125) ida z nadwyzka mocy prowadzenia Wp / (-Wrr) 1,084 / 1,072 (orbita jeszcze dochodzi);
+    po podzieleniu przez Wp / (-Wrr): H 0,981, Ps 0,495, 3:1 0,603.
+  - 1188 (tryb F): Wp / (-Wrr) 2,05 / 2,08, bo Wrr to tam sama samoreakcja LL, a strata to pelny dipol pary (2 x samoreakcja w Ps).
+DECYZJA: regula mocy ma jedna tabele: prog = udzial traconej mocy w mocy dipola pary razy U* (F 1, M1 1 - 2 mu/M, M2 2 mu/M, Z 0); tabela
+odtwarza wszystkie biegi 1117, 1186 - 1190, 1254 (trzyma / peka); silnik i baza toru bez czynnika mas.  Kod bez zmian.

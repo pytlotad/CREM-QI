@@ -27,3 +27,25 @@ Raport (nie regula): warianty wobec pomiarow (p-Ps 125,142349(26623) ps, Al-Rama
 DECYZJA Z GORY: przy "podwojne" -- wariant A (regula 1266: klasyczna odchylka toru nie jest dodawana do importu tego samego rzedu), niezaleznie od
 sumy |z| (jak 1266, gdzie wariant C mial najmniejsza sume i odpadl); przesuniecie torusu zostaje raportem (wlasnosc prototypu).  Przy "rozne" --
 wariant C jest przewidywaniem prototypu.
+
+UZUPELNIENIE 1 (2026-12-28 13:37:32)
+CZASY: analiza 13:37 (ana1384.txt), kilka sekund.
+ODSTEPSTWA: brak.
+WYNIKI (ana1384.txt): kod: czynniki p-Ps i o-Ps zgodne tekstowo.  d (1381, C 137): o-Ps +1,722(22)e-5, p-Ps -6,279(21)e-5; skala z C (1383): A
+roznicy +0,04(82)e-5, A czesci wspolnej +0,23(41)e-5.
+  czlony alfa^2 importu w tempie: p-Ps +5,517e-4 (+10,36 alfa^2), o-Ps +1,558e-4 (+2,93 alfa^2)
+  przesuniecie torusu w tempie (-2d): p-Ps +1,256e-4 (+2,36 alfa^2), o-Ps -3,44e-5 (-0,65 alfa^2)
+  wariant A (tau1 silnika):   p-Ps 125,161446 ps z +0,72; o-Ps 142,045709 ns z +0,32; suma |z| 1,04
+  wariant B (torus zamiast):  p-Ps 125,215176 ps z +2,73; o-Ps 142,073272 ns z +1,39; suma |z| 4,12
+  wariant C (oba):            p-Ps 125,145728 ps z +0,13; o-Ps 142,050601 ns z +0,51; suma |z| 0,64
+  (pomiary: p-Ps 125,142349(26623) ps, Al-Ramadhan, Gidley 1994; o-Ps 142,037384(25836) ns, Vallery i in. 2003)
+WERDYKTY: C1, C2, C3 prawda; H1384k (GLOWNA) "podwojne" (przewidywanie trafione; wynikalo z odczytu przed preregiem -- ujawnione).
+  Raport: B najgorszy (trafione), A i C ponizej 1 sigma (trafione).
+PO FAKCIE (nie werdykt):
+  - Przesuniecie torusu nie odtwarza czlonow alfa^2 importu: stosunek p-Ps 0,23, o-Ps -0,22 (przeciwny znak); klasyczna dynamika nie daje
+    logarytmu ln(1/alfa) (efekt skal m alfa / m), wiec nie moze zastapic importu -- wariant B wykluczony pomiarem p-Ps (z +2,73).
+  - C ma najmniejsza sume |z| (0,64 wobec 1,04), ale roznica jest ponizej niepewnosci pomiaru (p-Ps 0,59 sigma, o-Ps 0,19 sigma); pomiar nie
+    rozroznia A i C.  Jak w 1266, wariant C odpada z klasyfikacji, nie z pomiaru.
+DECYZJA (z gory): wariant A -- czasy zycia Ps = tau1 silnika z importem #11 (rzad alfa^2), bez przesuniecia torusu prototypu; regula 1266 obejmuje
+takze czasy zycia.  Przesuniecie torusu (1381, 1383: D = 1,50 alfa^2) zostaje raportem jako wlasnosc prototypu, nie przewidywaniem; watek czasu zycia
+Ps w prototypie (1377 - 1384) zamkniety.  Kod bez zmian.

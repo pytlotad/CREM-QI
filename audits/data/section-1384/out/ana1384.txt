@@ -1,0 +1,20 @@
+kod: czynnik p-Ps w physical_constants.hpp True, o-Ps True
+reszta torusu (1381, C 137): o-Ps d +1.7220e-05 +- 2.2e-06, p-Ps d -6.2790e-05 +- 2.1e-06
+skala z C (1383): roznica: A +4.37e-07 +- 8.2e-06, B +1.498 +- 0.234; wspolna: A +2.31e-06 +- 4.1e-06, B -0.475 +- 0.117
+C1 (czlony alpha^2 importu #11 = pelny rzad alpha^2 tempa: log stanu zwiazanego + stala dwoch petli, wg komentarza kodu i zrodel): True
+C2 (czlony alpha^2 importu zalezne od kanalu, czyli od spinu: p-Ps +2.0000 ln, 5.1243 (a/pi)^2; o-Ps -0.3333 ln, 45.06): True
+C3 (przesuniecie torusu klasyczne i relatywistyczne: czesc stala A zgodna z zerem w obu czesciach przy 2 sigma, 1383): True
+p-Ps: czlony alpha^2 importu w tempie +5.5167e-04 (+10.360 alpha^2); przesuniecie torusu w tempie -2d +1.2558e-04 (+2.358 alpha^2)
+o-Ps: czlony alpha^2 importu w tempie +1.5578e-04 (+2.925 alpha^2); przesuniecie torusu w tempie -2d -3.4440e-05 (-0.647 alpha^2)
+wariant A p-Ps: tau 125.161446 ps wobec 125.142349(26623) ps (Al-Ramadhan, Gidley 1994): z +0.72
+wariant A o-Ps: tau 142.045709 ns wobec 142.037384(25836) ns (Vallery i in. 2003): z +0.32
+wariant A: suma |z| 1.04
+wariant B p-Ps: tau 125.215176 ps wobec 125.142349(26623) ps (Al-Ramadhan, Gidley 1994): z +2.73
+wariant B o-Ps: tau 142.073272 ns wobec 142.037384(25836) ns (Vallery i in. 2003): z +1.39
+wariant B: suma |z| 4.12
+wariant C p-Ps: tau 125.145728 ps wobec 125.142349(26623) ps (Al-Ramadhan, Gidley 1994): z +0.13
+wariant C o-Ps: tau 142.050601 ns wobec 142.037384(25836) ns (Vallery i in. 2003): z +0.51
+wariant C: suma |z| 0.64
+H1384k (GLOWNA): podwojne (C1 i C2 i C3 -> podwojne)
+warianty: A = tau1 silnika (import #11 z alpha^2, bez przesuniecia torusu), B = przesuniecie torusu zamiast czlonow alpha^2 importu, C = oba
+kanaly: p-Ps, o-Ps -- kazdy osobno

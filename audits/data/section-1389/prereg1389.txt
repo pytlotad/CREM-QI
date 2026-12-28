@@ -1,0 +1,20 @@
+PREREG 1389 2026-12-28 14:48:27 -- bilans "prog to nie trwalosc" po kanalach (wodor F = 0 / F = 1, p-Ps / o-Ps); offline, bez biegow, kod bez zmian
+
+POLECENIE AUTORA: "Mozemy to sprawdzic dokladniej: Prog to nie trwalosc ..." -> po moim pytaniu (zdanie stoi na zamknietych etapach 1117,
+1186 - 1190, 1254, 1255, 1378, 1384, 1386; niesprawdzony dynamicznie tylko prog na torusie 1S Langera bez zwrotu mocy) wybor "Bilans offline
+(Recommended)".
+
+WIEDZA PRZED PREREGIEM (ujawniona): tabela bilans1389.md napisana z wierszy Model.md 1117, 1187, 1188, 1189, 1190, 1254, 1335, 1378, 1381, 1385
+przeczytanych przed preregiem (R1 sprawdza przepisanie); linie biegow 1357 maja XRET=1 LL=1 SRET=1 (tryb Z wg 1255).  1189 / 1190 to tryb
+SRET 1 + XRET 0 (M2, wg 1255 historyczny z etykieta) -- w tabeli w kolumnie "tryb strat" z ta etykieta trybu.  Bez nowych liczb; prog na
+torusie 1S Langera bez zwrotu mocy pozostaje niesprawdzony dynamicznie (nazwane w dopisku).
+
+KONTROLE (chk1389.py; Model.md z commitu preregu):
+R1 (GLOWNA): 16 cytatow bilansu doslownie w Model.md i w bilansie.  Przewidywanie TAK.
+R2: kazdy przywolany audyt [N] ma wiersz "(N;" albo akapit "**Audyt N".  Przewidywanie TAK.
+R3: tabela ma 4 kanaly (wodor F = 0, F = 1, p-Ps, o-Ps), 5 kolumn, komorki 2 - 4 ze zrodlem.  Przewidywanie TAK.
+R4: logika -- Ps: wychwyt w trybie Z i kanal rozpadu z tau -> nietrwaly; wodor: pekniecie pod progiem w trybie strat i brak kanalu.
+  Przewidywanie TAK.
+ZMIANY po kontroli: bilans1389.md jako akapit i tabela w Model.md 6.5 (po tabeli par), wiersz, akapit, punkt listy, README, dziennik.
+ZNACZENIE: zdanie "prog to nie trwalosc" dostaje tabele po kanalach: prog jest warunkiem koniecznym tylko w trybie strat, nigdy wystarczajacym;
+trwalosc = orbita nie promieniuje i brak kanalu rozpadu.

@@ -30,3 +30,18 @@ R3 (GLOWNA): k rho = alfa^5 m c^2 / (2 hbar) do 1e-6 w Ps i mu mu, oraz 3 r_ee =
 R4 (prognoza, raport): tau orto z kanalem e+ e-, BR(e+ e-), skrocenie wzgledem 1286, tau para bez zmian.
 ZNACZENIE: R3 TAK -> prognoza tau orto mu+ mu- z kanalem e+ e- zapisana przed obserwacja; luka w silniku (tempo i stan koncowy bez e+ e-) nazwana
 w Model.md; czynniki QED kanalu e+ e- i polaryzacja proznie w gestosci kontaktu zostaja poza prognoza.
+
+UZUPELNIENIE 1 (2026-12-28 14:00:54)
+CZASY: budowa i sonda 14:00 (s1386), analiza 14:00 (ana1386.txt); s1386 usuniety.
+ODSTEPSTWA: pierwsza budowa z flagami Makefile bez bibliotek ROOT nie zlinkowala sie (TVersionCheck z naglowkow ROOT); druga z $(root-config --libs)
+-- tylko linkowanie, kod sondy bez zmian.
+WYNIKI (ana1386.txt):
+  Ps: r_ee 0; tau p-Ps 125,161446 ps, o-Ps 142,045709 ns (= 1286).
+  mu mu: tau para 0,605322 ps, orto tylko 3 gamma 0,686980 ns (= 1286).
+  k rho / (alfa^5 m c^2 / 2 hbar) = 1,000000000000 w Ps i mu mu; 3 r_ee = 0,999999999795 (x = 4,836332e-3).
+  prognoza mu+ mu-: tau orto z e+ e- 1,801549 ps (sam kanal e+ e- 1,806286 ps), BR(e+ e-) 0,997378, skrocenie x381,33; tau para 0,605322 ps.
+WERDYKTY: R1 TAK, R2 TAK, R3 (GLOWNA) TAK (przewidywania trafione).
+PO FAKCIE (nie werdykt): gestosc QR w silniku to dokladnie 1 / (pi a^3), wiec regula kontaktu z klasycznym promieniem daje w kazdej parze
+czastka-antyczastka LO QED 2 gamma alfa^5 m / 2; kanal e+ e- to 1/3 tego tempa (teoria LO, nie odniesienie).  Prognoza bez czynnikow QED kanalu e+ e-
+i bez polaryzacji proznie w gestosci kontaktu; w silniku tempo trypletu i stan koncowy nadal bez e+ e- (luka nazwana).
+DECYZJA: prognoza tau orto mu+ mu- = 1,8015 ps (LO kanalu e+ e-, sonda) zapisana przed obserwacja; tau para 0,6053 ps bez zmian; silnik bez zmian.

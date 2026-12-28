@@ -1,0 +1,37 @@
+PREREG 1397 2026-12-28 22:44:42
+Audyt 1397: szybka czesc klasycznej polaryzowalnosci torusu 1S (kierunek peryapsis nie sprzega sie z polem) wobec pomiaru 4,503(49) j.a.
+(p1397.cpp = p1396 + kat azymutalny pola PH; bez prototypu)
+
+POLECENIE: "Zgodnie z rekomendacja" po 1395 (kandydat 1: czy sama szybka czesc odpowiedzi -- przy sztywnym kacie peryapsis -- daje 4,5 j.a.).
+DEFINICJA: szybka czesc = odpowiedz bez sekularnego obrotu elipsy.  Realizacja: C = 1e7 (bez precesji Sommerfelda; Kepler zdegenerowany).
+  Wtedy pole dziala liniowo (Stark klasyczny): rzuty A.F^ i L.F^ sa zachowane (wektory J+- = (L +- A)/2 precesuja wokol F z czestoscia
+  3F/2), wiec stala skladowa dipola wzdluz F jest zamrozona, a odpowiedz drugiego rzedu pochodzi tylko z czlonow szybkich (Delta n != 0
+  w jezyku QM).  To jest dokladnie "kat peryapsis nie sprzega sie z polem" w kierunku pola.
+PRZEWIDYWANIE (teoria, nie odniesienie): klasyczna granica wzoru drugiego rzedu Starka wodoru (Epstein, Waller):
+  E2 = -(F^2 n^4 / 16)(17 n^2 - 3 (n1 - n2)^2 - 9 m^2 + 19); granica klasyczna bez +19; n = 1, n1 - n2 = A.F^ (|A| = e = sqrt(1 - L^2)),
+  m = L.F^.  alpha_fast = (17 - 3 (A.F^)^2 - 9 (L.F^)^2) / 8.
+  Torus L = 1/2 (A wzdluz x, L wzdluz z): X (F || A) 1,84375; Y (F || A x L) 2,125; Z (F || L) 1,84375; srednia po orientacjach
+  (slad / 3) 1,9375.  Okrag L = 1 (A = 0): w plaszczyznie 2,125; wzdluz L 1,0; srednia 1,75.  QM 1s (n1 = n2 = m = 0): 36/8 = 4,5 --
+  rozni sie od klasycznego Y (te same liczby kwantowe) tylko czlonem +19 (rzad hbar^2).
+PROGRAM: p1397.cpp = p1396.cpp + PH (pole F (sin TH cos PH, sin TH sin PH, cos TH)); kontrola pliku: PH 0 -> wydruk bajtowo jak p1396
+  (out/ctrl_p1396.txt, out/ctrl_p1397.txt bez naglowka, FX 2e-6, TEND 3000).
+  Test dymny (ujawniony): C 1e7, F 0, 2e4 j.a.: <r> = -(3/2) e x^ do 1,5e-7 (H0 0,002; 0,001: 4e-8); kolumna energii przy C 1e7 traci cyfry
+  (c^2 (sqrt(1 + p^2/c^2) - 1)), nie uzywana.  3,9 s na 2e4 j.a.
+BIEGI (runs/run1397.sh, -P 3, nice 5, ulimit 2500000; C 1e7, T0 0, T1 1e5 (narastanie sin^2), TEND 4,4e5, H0 0,002):
+  B0 (L0 0,5, F 0); X1 X2 X4 (TH 90 PH 0, F 1e-4 2e-4 4e-4); Y1 Y2 Y4 (TH 90 PH 90); Z1 Z2 Z4 (TH 0);
+  CB0 (L0 1, F 0); CY2 (L0 1, TH 90 PH 90, F 2e-4); CZ2 (L0 1, TH 0, F 2e-4).
+ANALIZA (ana1397.py): okno [T1, T1 + N P_S], P_S = 2 pi / (1,5 F), N = floor((TEND - T1) / P_S) (8, 16, 32 okresow Starka); B0 / CB0:
+  [T1, TEND].  Srednia wazona czasem cykli.  alpha = -(<r>.F^ - <r>_B0.F^) / F (B0 tego samego L0).
+HIPOTEZY:
+  K (kontrola): |<r>_B0 - (-1,299038, 0, 0)| <= 2e-5 i |<r>_CB0| <= 2e-5.  Przewiduje TAK.
+  R1: alpha przy F 2e-4 w 3 % od przewidywania (X2, Y2, Z2, CY2, CZ2).  Przewiduje TAK.
+  R2: liniowosc -- X, Y, Z: alpha przy 1e-4, 2e-4, 4e-4 rowne do 3 %.  Przewiduje TAK.
+  R3 (GLOWNA): srednia po orientacjach torusu L = 1/2, (alpha_X2 + alpha_Y2 + alpha_Z2) / 3, w 10 % od pomiaru 4,503(49) j.a.
+    (Schwerdtfeger, Nagle, Mol. Phys. 117, 1200 (2019); bezposrednio 4,0(1,3)).  Przewiduje NIE (ok. 1,94, czyli 0,43 x pomiar).
+DECYZJA (z gory): R3 NIE -> regula "kierunek peryapsis nie sprzega sie z polem" usuwa czynnik ~5600, ale zostawia klasyczna polaryzowalnosc
+  ok. 2 razy za mala; brakujaca czesc (+19 w 36) jest kwantowa (hbar^2) -- regula sama nie wystarcza, potrzebna poprawka rzedu hbar^2 albo
+  regula innego rodzaju.  R3 TAK -> regula ma ilosciowe poparcie, projekt reguly jako kolejny etap.  R1 NIE -> przewidywanie klasyczne
+  (ani definicja szybkiej czesci) nie trzyma; najpierw wyjasnic.
+UJAWNIENIA: wzor E2 to teoria (uzyta jako przewidywanie, nie odniesienie); wodor F = 0 / F = 1 rowne z konstrukcji (bez spinu, bez
+  nadsubtelnej); Ps nie liczone (skala mu^-3: x 8, pomiaru brak); bez napedu U0 i zatrzasku chi (1395: usztywniaja tylko 10 - 26 %).
+  Progi ustalone przed biegami; danych z polem nie widzialem.

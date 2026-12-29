@@ -16495,6 +16495,8 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1408b. DECYZJA.  Sztywny peryapsis nie moze byc ogolny; regula Q zgodna z 1S (1406) i 2S; test ilosciowy wymaga pomiaru z liczbami; kod bez zmian.
 1409.  Statyczne pole E w silniku, etap 1 (--external-electric-field, V/cm, +z, domyslnie 0): H1409p TAK (sila = qE, max wzgl. 1,2e-16), H1409c TAK (regresja 6/6 SAME), H1409v TAK (walidacja 72/72 PASS).
 1409b. DECYZJA.  Opcja zostaje poza domyslna sciezka (bez pedu ukrytego dla E, czlonu -qE.r i reguly Starka); etap 2: 2S wodoru w polu E w silniku, F = 0 / F = 1.
+1410.  Torus 2S w polu E (offline, p1410.py, model sekularny n 2): H1410 TAK (L <= 0,522 do 250 V/cm, przezywalnosc 1, wbrew Lamb 1950), H1410p TAK (prog 3273 V/cm, separatrysa), H1410k TAK w czesci Omega (rampa nie wykonana; po fakcie = A do 1e-4).
+1410b. DECYZJA.  Galaz sekularna E w silniku sama nie zgasi 2S; potrzebna regula fotonowa Starka (tempo Q + B, 1408); kod bez zmian.
 1143b. DECYZJA (autor).  Czynnik L / (L - MS2) wyprowadzony we wszystkich stanach (proton skonczony); a_e import.
 1142. Poprawka mu -> mu^2 i proba g = 1 przy k 1,0 (section-1142; 5 biegow).
 1142a. WYNIK.  H1142c TAK, H1142p TAK (2P1/2 -4,174 / -4,113, 2P3/2 +2,142 / +2,153 MHz wobec -4,273 / +2,048), H1142f NIE (przewidziane).

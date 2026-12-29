@@ -46,3 +46,25 @@ UJAWNIENIA:
     (dziala w strone TAK).
   - Klasyczna para L = 1/2 / L = 3/2 nie jest zdegenerowana (w QM 2S1/2 i 2P1/2 roznia sie o przesuniecie Lamba 1,06 GHz); to wlasnie testuje.
   - Progi 0,9, 250 V/cm, 1 %, 10 % ustalone przed liczeniem.
+
+UZUPELNIENIE 1 (2026-12-29 22:21:48)
+CZASY: p1410.py 22:08:20-22:15:55 (out/run1410.log); po fakcie post1410.py 22:16-22:21.
+ODSTEPSTWA: kontrola rampy z preregu nie wykonana: zadne pole skanu nie ma rotujacej krzywej J = 1/2 z f > 0 (krzywa traci rotacje
+  na separatrysie przy 3273 V/cm, zanim dojdzie do L = 1).  H1410k rozstrzygniete tylko czescia Omega -- ujawnione.  Zamiast tego po fakcie
+  (nie werdykt) rampa porownana z A przez max L przy 250 i 1000 V/cm.
+WYNIKI (out/p1410.txt):
+  Omega(1/2) = 1,331575e-5 j.a. (alpha^2/4 = 1,331284e-5, stosunek 1,000219); okres precesji apsyd 2S 11,414 ps.
+  Luka H0(1) - H0(1/2) = 3,3287e-6 j.a. (21,9 GHz; 90,6 ueV); F_th N (granica energetyczna, najkorzystniej) 1555 V/cm.
+  A: F_th = 3273 V/cm -- na separatrysie (krzywa J = 1/2 traci rotacje przy max L < 1; L = 1 dopiero po przejsciu separatrysy).
+  max L (A): 25 V/cm 0,5021; 100 0,5086; 250 0,5216; 1000 0,5911; 3000 0,7967; 1e4 separatrysa.
+  Ulamek czasu z L >= 1: A 0 przy 25-3000 V/cm; izotropowo 0 przy wszystkich polach skanu; N (nagly) 0 do 1000 V/cm, 0,280 przy 3000, 0,436 przy 1e4.
+  Przezywalnosc w pudle geometrii (A, pole w plaszczyznie): min = max = 1,000000000.
+  Dla porownania Bethe-Lamb (teoria, nie odniesienie; wzor slabego pola, powyzej ~500 V/cm poza zakresem): 1,75e6 / 2,80e7 / 1,75e8 s^-1
+    przy 25 / 100 / 250 V/cm.
+WERDYKTY: H1410 (GLOWNA) TAK; H1410p TAK (3273 V/cm > 250); H1410k TAK w czesci Omega (2,2e-4 < 1 %), rampa nie wykonana.
+PO FAKCIE (nie werdykt): rampa 200 okresow + 20 (64 g0): max L 0,5216 przy 250 V/cm i 0,5911 przy 1000 V/cm -- rowno z A do 1e-4.
+  Mechanizm: w QM 2S1/2 miesza sie z 2P1/2 odleglym o przesuniecie Lamba 1,06 GHz (4,37 ueV); w modelu klasycznym para L = 1/2 / L >= 1
+  jest rozdzielona luka precesji Sommerfelda 21,9 GHz (90,6 ueV) i progiem |L| >= hbar, wiec pole Lamba przesuwa L o ~0,02 i nic nie gasi.
+  Kanaly: wodor F = 0 = F = 1 z konstrukcji (model bez spinu); p-Ps / o-Ps nie liczone.
+DECYZJA: wg preregu -- galaz sekularna E w silniku sama nie da gaszenia 2S przy polach pomiaru (nawet bez zatrzasku, ktory tylko usztywnia);
+  gaszenie wymaga reguly fotonowej Starka (tempo z reguly Q + B, 1408) -- kandydat na nastepny etap silnika.  Kod bez zmian.

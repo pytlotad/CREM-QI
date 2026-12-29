@@ -162,6 +162,7 @@ $t=5\cdot10^3$ j.a.
 | 3.1 | źródło $\lvert\psi\rvert^2$ zamiast zwrotu w programie bazowym | 1403 | `local1325.cpp` |
 | 3.1 | samoreakcja na konto pola zamiast zwrotu | 1404 | `local1404.cpp` |
 | 3.1 | siła prowadzenia a konto pola w 1S wodoru | 1405 | `local1404.cpp` |
+| 3.1 | opór „tylko w dół” a rozpad 2P | 1407 | offline (`p1407.py`) |
 | 3.1 | $L$ i $J_r$ jako atraktory | 1017; 953; 1018 | `local1017.cpp`; `local952.cpp`; `lock744.cpp` |
 | 3.2 | Sommerfeld, precesja apsyd | 906–945 | `local904.cpp`, `local923.cpp` |
 | 3.2 | odrzut = Darwin dwóch ciał | 1169; 1263 | `local1159.cpp`; `local1244.cpp` |
@@ -216,7 +217,7 @@ $J_b\approx1{,}542$, dla wodoru i Ps jednakowo [1273, 1274]. Od dołu poziom $n=
 przyciąga od ~0,38 w górę, a wychwyt $0{,}95\to1$ trwa $3{,}84\cdot10^5$ j.a. w wodorze i $1{,}93\cdot10^5$ j.a. w Ps,
 zgodnie z prostym modelem pierścienia [1275]; tempo dryfu linii A pokazuje rys. 1, a przebieg wychwytu rys. 2
 [1333]. Energia równa się energii Bohra przy danym $J$ do $4{,}6\cdot10^{-6}$,
-niezależnie od $L$ [954]. Stan zablokowany jest ciemny, z czynnikiem $R=(\Gamma T/\pi)^2$ [876, 877], gdy promieniuje gęstość $|\psi|^2$ pola. W programie bazowym (linia od 901) ten mechanizm jest wyłączony: cząstka promieniuje pełną mocą Larmora, a jawny zwrot (`SAVG 1`) oddaje ją do $10^{-8}$, więc ciemność jest tam wyborem modelowym [1402]. Zwrot można zastąpić źródłem $|\psi|^2$ (`RR 2`): stan 1S jest wtedy ciemny ($8\cdot10^{-11}$ mocy Larmora w wodorze, $8\cdot10^{-12}$ w Ps), a blokady trzymają [1403]. Konto pola zamiast zwrotu (samoreakcja wpłaca do pola, prowadzenie oddaje) nie trzyma 1S wodoru: pole oddaje 0,2 % i orbita spada; w Ps trzyma przy przesunięciu 1S o ~13–15 GHz, a 2P nie schodzi sam [1404]. Przy prowadzeniu 5–20 razy silniejszym konto trzyma też 1S wodoru, kosztem przesunięcia o −6,9 do −1,4 GHz [1405].
+niezależnie od $L$ [954]. Stan zablokowany jest ciemny, z czynnikiem $R=(\Gamma T/\pi)^2$ [876, 877], gdy promieniuje gęstość $|\psi|^2$ pola. W programie bazowym (linia od 901) ten mechanizm jest wyłączony: cząstka promieniuje pełną mocą Larmora, a jawny zwrot (`SAVG 1`) oddaje ją do $10^{-8}$, więc ciemność jest tam wyborem modelowym [1402]. Zwrot można zastąpić źródłem $|\psi|^2$ (`RR 2`): stan 1S jest wtedy ciemny ($8\cdot10^{-11}$ mocy Larmora w wodorze, $8\cdot10^{-12}$ w Ps), a blokady trzymają [1403]. Konto pola zamiast zwrotu (samoreakcja wpłaca do pola, prowadzenie oddaje) nie trzyma 1S wodoru: pole oddaje 0,2 % i orbita spada; w Ps trzyma przy przesunięciu 1S o ~13–15 GHz, a 2P nie schodzi sam [1404]. Przy prowadzeniu 5–20 razy silniejszym konto trzyma też 1S wodoru, kosztem przesunięcia o −6,9 do −1,4 GHz [1405]. Opór tylko ze składowych „w dół” nie daje rozpadu 2P: tempo z własnej orbity chybia (0,18–14,9 ns wobec 1,600(4) ns), a przy poprawnym tempie blokada trzyma 2P [1407].
 
 ![Rys. 1. Tempo dryfu dJ/dt w funkcji J startu, wodór F = 0 i Ps o-Ps; F = 1 i p-Ps jednakowo do 4 cyfr](figures/prototyp/fig1_dryf.svg)
 

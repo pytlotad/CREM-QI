@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czemu stan wzbudzony w prototypie sam nie gaśnie — i dlaczego silnik robi to inaczej (audyt 1407)
+
+Rozważaliśmy pomysł: niech pole zbiera tylko tę część drgań orbity, która odpowiada przeskokom w dół. Wtedy stan podstawowy nie świeciłby wcale, bo nie ma niżej żadnego stanu, a stan wzbudzony 2P powoli napełniałby „konto” pola, aż przy przeskoku oddałby je jako foton. Zanim to zaprogramowaliśmy, policzyliśmy na papierze, ile trwałoby napełnienie konta. Z drgań samej orbity wychodzi od 0,18 do 15 nanosekund, zależnie od wariantu, a zmierzony czas życia to 1,6 ns — żaden wariant nie trafia. Co więcej, nawet przy dokładnie poprawnym tempie pole, które trzyma elektron na orbicie, jest kilka razy silniejsze niż ta strata, więc 2P i tak by nie zeszło. Do przeskoku potrzebna jest osobna reguła — i dokładnie taką ma silnik, który liczy czasy życia z dokładnością do ułamka procenta.
+
 #### Dlaczego atom wodoru jest w modelu tysiące razy zbyt „miękki” w polu elektrycznym — częściowa odpowiedź (audyt 1406)
 
 Wcześniejsze rachunki pokazały, że wodór w modelu ugina się w polu elektrycznym tysiące razy bardziej, niż mierzono. Przyczyną jest swobodny obrót wydłużonej orbity. Sprawdziliśmy, czy reguły już obecne w modelu tego zabraniają. Częściowo tak: reguła o dozwolonych orbitach mówi, że w stanie podstawowym nie ma drugiej orbity o tej samej energii, do której ten obrót mógłby prowadzić, więc ten nadmiar nie powinien istnieć — i to bez zmiany orbity, od której zależy czas życia. Druga reguła modelu, która miała policzyć to, co zostaje, zawodzi: dla stanu podstawowego jej suma rośnie bez końca, bo reguła jest przybliżeniem dla małych skoków między poziomami, a ze stanu podstawowego każdy skok jest duży. Właściwej wartości (4,5 jednostki atomowej) model więc nadal nie daje; to granica modelu.

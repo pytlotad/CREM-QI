@@ -5,7 +5,7 @@ bazowym MODE 1 zamiast jawnego zwrotu SAVG: czy konto jest ograniczone (pole odd
 POLECENIE: "Zgodnie z rekomendacja" po 1403 (kandydat 1: obraz autora z pytania po 1403 -- "punkt promieniuje do pola ... akumulowane ...
   dopoki nie ma przeskoku ... wtedy cala paczka ... w formie fotonu").
 KOD: local1404.cpp = local1325.cpp + LLACC (domyslnie 0 -> wydruk bajtowo jak local1325): przy LL 1 i GBAL 1 konto pola E_f dostaje
-  energie wypromieniowana przez samoreakcje (dE_f/dt += -P_LL); konto jak w 882: siła prowadzaca psi traci skladowa wzdluz v_rel, gdy
+  energie wypromieniowana przez samoreakcje (dE_f/dt += -P_LL); konto jak w 882: sila prowadzaca psi traci skladowa wzdluz v_rel, gdy
   E_f <= 0 (EDEB 0, TDRAG 0, start E_f = 0), dE_f/dt -= praca prowadzenia.  Zmiana dynamiki tylko w prototypie (silnik nietkniety).
 BIEGI: 1S = linie R z 1325 (pusty start pola, TEND 3e5), 2P = linie A z 1325 (TEND 2e5, bez DUMPF); zmiany: SRET 0, SAVG 0, GBAL 1,
   LLACC 1; LL 1 i XRET 1 bez zmian.  jobs1404.py, all.sh (K1 + xargs -P 3).  Nazwy S1_<kanal>, P2_<kanal>.

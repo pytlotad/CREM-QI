@@ -33,3 +33,22 @@ DECYZJA (z gory): H1408 TAK i H1408q TAK -> regula sztywnego peryapsis nie moze 
   istnieje torus partnera) jest zgodna z gaszeniem 2S i z brakiem czlonu w 1S (1406) -- jedna regula dla obu stanow.  Zapis w 6.5.
   H1408 NIE -> pomiar jakosciowy nie rozstrzyga (granica S za luzna).  H1408q NIE -> regula Q + B nie gasi wiazki w zadnej geometrii (problem).
   Silnik bez pola E: test ilosciowy wymagalby pola E w silniku albo biegu prototypu ze stanem 2S (kandydat).  Kod bez zmian.
+
+UZUPELNIENIE 1 (2026-12-29 19:14:29)
+CZASY: prereg 19:13:59 (commit 8b8ee730); p1408.py uruchomiony raz, wynik out/p1408.txt.
+ODSTEPSTWA: brak.
+WYNIKI (wodor F = 0 = F = 1 z konstrukcji):
+  R (regula Q + B, srodek n 2, L 1): dipol 5,1962 a0 = 3 sqrt 3, |<2p0|z|2s>|^2 = 9,0000 (= QM, teoria); wspolczynnik 2799,7 s^-1 (V/cm)^-2;
+    czas gaszenia przy 10 V/cm 3,57 us.
+  T1 (torus L 1/2): 11,25; 3499,6; 2,86 us.   T3 (torus L 3/2): 5,25; 1633,2; 6,12 us.
+  S (sztywny peryapsis): wspolczynnik <= 1,57e-6 s^-1 (V/cm)^-2; czas gaszenia przy 10 V/cm >= 6,4e3 s.
+  Przezywalnosc w pudle geometrii (min / max): R 0 / 0,896; T1 0 / 0,872; T3 2e-222 / 0,938; S 0,99999951 / 1.
+WERDYKTY: H1408 (GLOWNA) TAK -- sztywny peryapsis nie gasi wiazki w zadnej geometrii (przezywa >= 0,9999995), wbrew Lamb 1950.
+  H1408q TAK -- regula Q + B gasi wiazke (przezywalnosc do 0) w wiekszosci pudla.  Kanaly: wodor F = 0 TAK / TAK, F = 1 TAK / TAK (jedna
+  liczba z konstrukcji); p-Ps, o-Ps nie liczone.
+PO FAKCIE (nie werdykt): wariant R daje element dokladnie rowny QM (srodek reguly B dla n = 2 trafia w Pauliego 3 a0), wiec wspolczynnik
+  2800 jest tu wynikiem modelu przy wejsciach mierzonych -- ale porownanie ilosciowe z pomiarem nie bylo mozliwe (brak liczb w otwartym
+  dostepie).  Torusy L 1/2 i 3/2 roznia sie od R o +25 % i -42 %; jakosciowy pomiar ich nie rozroznia.  Stosunek S / R ~ 6e-10.
+DECYZJA: zgodnie z regula z gory: regula sztywnego peryapsis nie moze byc ogolna -- dla 2S przeczy jej pomiar jakosciowy o ~9 rzedow; regula Q
+  (czlon wewnatrzpowlokowy jest, gdy istnieje torus partnera) jest zgodna i z gaszeniem 2S, i z brakiem czlonu w 1S (1406) -- jedna regula
+  dla obu stanow.  Silnik nie ma pola E; test ilosciowy (Sellin 1964 albo inny pomiar z liczbami) -- kandydat.  Kod bez zmian.

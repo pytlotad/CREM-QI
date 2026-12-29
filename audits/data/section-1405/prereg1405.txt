@@ -1,0 +1,26 @@
+PREREG 1405 2026-12-29 17:02:56
+Audyt 1405 -- hipoteza po fakcie z 1404 (b): konto pola nie trzyma 1S wodoru, bo prowadzenie psi jest za slabe (KAPPA -2e-7 wobec
+-4e-6 w Ps).  Wodor 1S z kontem pola (LLACC 1) przy KAPPA x5 i x20 oraz kontrola x20 ze zwrotem; 6 biegow, F = 0 i F = 1.
+POLECENIE: "Zrobmy 2" po 1404 (kandydat 2: sprawdzic hipoteze o sile prowadzacej, 1S wodoru z LLACC przy KAPPA x20).
+KOD: bez zmian -- local1404.cpp z ../section-1404 (budowa w scratch s1405).  Silnik nietkniety.
+BIEGI: linie R_H_F0 / R_H_F1 z ../section-1325/runs/jobs1325.py (pusty start pola, TEND 3e5).  Zmieniane tylko KAPPA (sila prowadzenia
+  psi; FORM 1: potencjal U0 cos(arg psi - phi), U0 = -KAPPA); KAPR (chi, prowadzenie bez mocy od 901) zostaje -2e-7.
+  A05_<ch>: KAPPA -1e-6 (x5), SRET 0, SAVG 0, GBAL 1, LLACC 1 (jak 1404).
+  A20_<ch>: KAPPA -4e-6 (x20, wartosc Ps), konto jak wyzej.
+  C20_<ch>: KAPPA -4e-6, przelaczniki bazowe (SRET 1, SAVG 1, GBAL 0) -- kontrola: ile przesuwa sam KAPPA.
+  jobs1405.py, all.sh (xargs -P 3).  Kanaly: wodor F = 0, F = 1 osobno.  Ps nie liczony: w 1404 juz przy KAPPA -4e-6 (konto trzymalo).
+UJAWNIENIA: wiedza z 1404 (KAPPA x1: pole oddaje 0,0018, orbita spada; strata LL 2,357e-6 Ha na obieg = ok. 3,75e-7 Ha / j.a.).
+  Szacunek przed biegami: przy FORM 1 maksymalna moc prowadzenia ~ U0 |grad arg psi| |v| ~ U0 (p ~ 1, v ~ 1 w 1S), czyli
+  2e-7 (x1, stosunek do straty 0,53), 1e-6 (x5, 2,7), 4e-6 (x20, 10,7).  925: zmiany KAPPA x0,5 / x2 (z GAM) przesuwaly linie
+  w granicach dryfu.  Brak probnych biegow.
+HIPOTEZY (okno: druga polowa obiegow; porownanie z biegami R z 1325, ostatnie 10 % obiegow; kryterium jak A w 1404):
+  H1405a (GLOWNA): A20 w F = 0 i F = 1: przyrost konta w oknie <= 0,1 x wypromieniowanego przez LL oraz |<J_tot> - <J_tot>_R| <= 1e-4.
+    Przewidywanie: TAK (zapas mocy ~10 x).
+  H1405b: A05 -- to samo kryterium.  Przewidywanie: niepewne (zapas 2,7 x, prowadzenie nie dziala w pelnej fazie).
+  H1405c: C20 -- |<J_tot> - <J_tot>_R| <= 1e-4 (sam KAPPA x20 nie psuje blokady).  Przewidywanie: TAK.
+  Raport (bez progu): przesuniecie <E> A20 - C20 (koszt konta) i C20 - R (koszt KAPPA) w MHz i ueV, praca psi / wypromieniowane,
+  Ef (start, polowa, koniec).  Bieg uciety (brak END, STOP, FAIL) = NIEROZSTRZYGNIETE dla kanalu.
+DECYZJA (z gory): a TAK -> hipoteza 1404 (b) potwierdzona: konto pola trzyma 1S wodoru, gdy prowadzenie ma zapas mocy; koszt = przesuniecia
+  poziomu (C20 - R, A20 - C20); zmiana KAPPA w bazie wymagalaby ponownej kalibracji linii (decyzja autora).  a NIE -> hipoteza odrzucona:
+  nawet przy sile z Ps konto nie trzyma wodoru; tor konta pola zamkniety.  b rozroznia prog (TAK -> zapas ~3 x wystarcza).
+  c NIE -> sam KAPPA x20 psuje blokade; wynik a nieczytelny jako test konta.  Kod silnika bez zmian; program bazowy bez zmian.

@@ -1,0 +1,28 @@
+PREREG 1403 2026-12-29 11:54:18
+Audyt 1403 -- zrodlo |psi|^2 zamiast jawnego zwrotu w programie bazowym local1325 (MODE 1): czy torus 1S toru 1116 zostaje ciemny i czy
+blokady trzymaja, wodor F = 0 / F = 1, p-Ps / o-Ps (8 biegow, kod bez zmian).
+POLECENIE: "Zgodnie z rekomendacja" po 1402 (kandydat 1: RR 2 w MODE 1 zamiast SRET / SAVG).
+KOD: local1325.cpp bez zmian.  RR 2 (877) w MODE 1: opor wzdluz v_rel o mocy P = 2 |d''|^2 / (3 c^3), d = srodek gestosci |psi|^2 pola
+  (probki co T0/64, dopasowanie c0 + 3 harmonicznych omega = 2 pi / ostatni obieg do 64 probek); RR 1 -- d = r (dipol czastek, pelny
+  dipol wzglednego ruchu, w Ps z czlonem krzyzowym).  Przeczytane przed preregiem: sciezka sil w deriv() -- RR dziala niezaleznie od
+  MODE; LL 0 usuwa samoreakcje, XRET 1 nadal usuwa czlon 1/c^3 pol wzajemnych, wiec jedynym promieniowaniem jest opor RR.
+BIEGI: linie R (1S w pustym polu, 3e5 j.a.) z ../section-1325/runs/jobs1325.py B z LL=0 SRET=0 SAVG=0 i RR=2 (P, TEND 3e5) albo RR=1
+  (K, kontrola, TEND 6e4); jobs1403.py, all.sh (xargs -P 3).  Kanaly: H_F0, H_F1 (1S kolo n 1, L 1), Ps_p, Ps_o (1S Langera (1, 1/2)).
+UJAWNIENIA: probny bieg P_Ps_p do 3000 j.a. (34 s; kolumna Wrr niezerowa we wszystkich 237 wierszach -- sprawdzone tylko, ze opor
+  dziala, wielkosci nie czytane).  Odniesienie mocy Larmora z 1402: samoreakcja punktu na obieg -- wodor 1,6264e-6 Ha (3,255e-6 |E|),
+  Ps 1,7933e-5 Ha (7,17e-5 |E|); pelny dipol: wodor ~1,001 x, Ps 2 x samoreakcji (czlon krzyzowy rowny, WX = WL w 1402).
+  Biegi bazowe R z 1325 (ze zwrotem) jako porownanie J i E.
+HIPOTEZY (okno: druga polowa obiegow P; dla K -- pierwsze 20 % obiegow):
+  K (kontrola): RR 1 -- srednia |Wrr| na obieg / odniesienie (wodor 1,6264e-6 x 1,001, Ps 2 x 1,7933e-5) w [0,8; 1,2] w kazdym kanale.
+    Przewidywanie: TAK.
+  D (GLOWNA): RR 2 -- |sum Wrr| <= 1e-2 x odniesienie x liczba obiegow okna, w kazdym z 4 kanalow (stan 1S ciemny przy zrodle |psi|^2).
+    Przewidywanie: TAK.
+  B: blokady -- |<J_tot>_P - <J_tot>_R| <= 1e-4 i |<E>_P - <E>_R| <= 1e-6 Ha (ostatnie 10 % obiegow; R = bieg bazowy 1325 ze zwrotem).
+    Przewidywanie: TAK.
+  Raport: Wrr / odniesienie w oknach, Wp (czy pole doplaca), dryf E w oknie, czas w ktorym K stracilby 1 % |E|.
+  Bieg ucinany (brak END, FAIL, RCUT) = NIEROZSTRZYGNIETE dla kanalu.
+DECYZJA (z gory): D i B TAK -> w programie bazowym zwrot (SAVG) mozna zastapic zrodlem |psi|^2 bez zmiany blokad: ciemnosc = import
+  postaci |psi|^2 (jak w 877), ale bez osobnego czlonu oddajacego energie; zapisac w bilansie 1401 / 1402 i w tabeli stanu (status:
+  wyprowadzone przy wpisanej postaci zrodla, obie konstrukcje rownowazne w liniach do progu B); program bazowy bez zmian (zmiana linii
+  bazowej -- decyzja autora).  D NIE -> |psi|^2 w MODE 1 swieci: podac wspolczynnik i przyczyne (szew fazy, precesja); zwrot zostaje.
+  B NIE -> ciemnosc |psi|^2 zmienia poziomy: podac przesuniecia w MHz / nm / ueV.  Silnik bez zmian.

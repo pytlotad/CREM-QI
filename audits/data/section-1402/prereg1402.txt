@@ -1,0 +1,27 @@
+PREREG 1402 2026-12-29 11:48:03
+Audyt 1402 -- ciemnosc stanu stacjonarnego w obecnym programie bazowym prototypu (local1325, linia od 901): ktore mechanizmy toru
+promieniowania (876-878, L7 967-986) sa w nim aktywne i co faktycznie gasi promieniowanie (offline, archiwa 1325 i 1400; kod bez zmian).
+POLECENIE: "Sprawdzmy to dokladniej - mysle, ze doszly nowe zmiany, ktore moglyby wplynac na to" z wklejonym fragmentem Artykul.md
+  (876 / 877 / 878).
+UJAWNIENIA (wiedza przed preregiem): naglowek local1325.cpp: od 901 program bazowy MODE 1 = EFIX 1 CANON 1 XRET 1 LL 1 SRET 1 SAVG 1
+  (pelny dipol: samoreakcja LL + wzajemne pola LW, oba czlony zwracane; 900: "zwrot pozostaje wyborem modelowym (nie wyprowadzony)");
+  linia przodkow local1325 (komentarze // Audit): 899, 900, 901, ..., 1159, 1215, 1325 -- bez programow L7 (local970-985: RADW, TSEED,
+  RR 6, OMACT); w kodzie RR 1-5 i OMEGA dostepne.  Wiersz naglowka biegu 1400: "# 875 LL 1", "# 895 XRET 1.000", "# 899 SRET 1.000",
+  kolumny FEM (W/N/I dla E B X L S p c o).  Wartosci kolumn W* w archiwach NIE czytane.  Przewidywanie Z2 wynika z konstrukcji SAVG
+  (zwrot sredniej mocy z poprzedniego obiegu), wiec jest czesciowo tozsamosciowe -- ujawnione; nowa informacja to wielkosci (ile
+  energii przechodzi przez promieniowanie i zwrot, czy pole psi doplaca).
+DANE: biegi R z 1325 (torus 1S w pustym polu, 3e5 j.a.): R_H_F0, R_H_F1 (runs1325_H.tar.xz), R_Ps_p, R_Ps_o (runs1325_Ps.tar.xz);
+  okno: druga polowa obiegow.  Kanaly osobno.
+HIPOTEZY:
+  Z1 (kod i naglowki): (a) local1325.cpp nie zawiera przelacznikow L7 (RADW, TSEED, OMACT, RR == 6); (b) naglowki 4 biegow R i 2 biegow
+    1400 maja LL 1, XRET 1, SRET 1, bez linii RR (RR 0) i z OMEGA 0 (zrodlo |psi|^2 z 877 i czestosc wlasna z 878 wylaczone).
+    Przewidywanie: TAK.
+  Z2 (GLOWNA): w kazdym z 4 kanalow |sum (WL + WS)| <= 1e-2 * sum |WL| (zwrot gasi samoreakcje) oraz |E_koniec - E_poczatek okna|
+    <= 1e-2 * |sum WL| (orbita nie traci energii, ktora wypromieniowalaby samoreakcja).  Przewidywanie: TAK.
+  Z3: |sum Wp| <= 0,1 * sum |WL| (pole psi nie doplaca -- inaczej niz w 875).  Przewidywanie: TAK, niska pewnosc.
+  Raport (bez progu): sum WL na obieg i wzgledem |E|, sum |WX| / sum |WL| (rozmiar zwrotu wzajemnego), Wc.
+DECYZJA (z gory): Z1 i Z2 TAK -> bilans 1401 poprawiony: w programie bazowym (tory 1116-1400) ciemnosc daje jawny zwrot promieniowania
+  (XRET + SRET / SAVG, wybor modelowy 900-901) = import postaci; zrodlo |psi|^2 (877), czestosc wlasna (878) i kopia L7 to galezie poza
+  programem bazowym -- wiersze E1-E7 bilansu i wiersze "ciemnosc", "przejscie 2 -> 1", "tau 2p" tabeli stanu dostaja dopisek o
+  galezi.  Z2 NIE -> program bazowy promieniuje netto: policzyc tempo i porownac z czasem biegow.  Z3 NIE -> pole doplaca jak w 875:
+  zapisac.  Kod bez zmian.

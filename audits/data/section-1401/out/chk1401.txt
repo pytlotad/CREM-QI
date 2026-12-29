@@ -1,0 +1,71 @@
+== E1 ciemność stanu stacjonarnego
+   silnik:   reguła 328: orbita między fotonami nie traci energii, promieniowanie tylko fotonami z hazardu
+   prototyp: wyprowadzone przy wpisanej postaci źródła (|ψ|² pola zamiast cząstki, 877 — decyzja autora); przy źródle w cząstce pole dopłaca pełną moc Larmora (875); ciemność z długiej pamięci pola, nie z kwantyzacji (876)
+   OK   "orbita między fotonami nie traci energii"  zrodlo [1150]  linie z ciagiem 2, z numerem audytu 1
+   OK   "praca siły prowadzenia = moc Larmora do 10⁻³"  zrodlo [875]  linie z ciagiem 1, z numerem audytu 1
+   OK   "3·10⁻⁶"  zrodlo [877]  linie z ciagiem 47, z numerem audytu 1
+   OK   "9·10⁻⁴"  zrodlo [877]  linie z ciagiem 50, z numerem audytu 2
+   OK   "R = (ΓT/π)²"  zrodlo [876, 877]  linie z ciagiem 3, z numerem audytu 3
+   OK   "nie z kwantyzacji"  zrodlo [876]  linie z ciagiem 2, z numerem audytu 2
+== E2 częstość emisji = (E₂ − E₁)/ħ
+   silnik:   reguła „ħ + bilans” (foton ħω = ΔE)
+   prototyp: wyprowadzone z częstości własnej pola (zapis z energią, 878) — przy zegarze S3 z ħ jako parametrem
+   OK   "reguła „ħ + bilans”"  zrodlo [1002]  linie z ciagiem 4, z numerem audytu 1
+   OK   "0,995"  zrodlo [878]  linie z ciagiem 37, z numerem audytu 3
+   OK   "0,998"  zrodlo [878]  linie z ciagiem 78, z numerem audytu 3
+   OK   "0,994"  zrodlo [878]  linie z ciagiem 28, z numerem audytu 3
+   OK   "częstość = E₂ − E₁ modelu do 10⁻⁵"  zrodlo [970]  linie z ciagiem 1, z numerem audytu 1
+== E3 reguła wyboru
+   silnik:   reguły przejść wpisane
+   prototyp: Δn = ±1 wyprowadzone (878); Δl = ±1 import (jawna symetria stanu s)
+   OK   "przejście Δn = 2 nie daje dipola"  zrodlo [878]  linie z ciagiem 1, z numerem audytu 1
+   OK   "2s / 2p 2,41 bez symetrii"  zrodlo [981]  linie z ciagiem 1, z numerem audytu 1
+== E4 start emisji z czystego stanu wzbudzonego
+   silnik:   import: hazard od t = 0 (postać wykładnicza przyjęta)
+   prototyp: warunkowe: z czystego n = 2 brak startu (881); w L7 zarodki 1s wstrzykiwane (971)
+   OK   "bez ziarna brak dudnienia"  zrodlo [881]  linie z ciagiem 2, z numerem audytu 2
+   OK   "po wstrzyknięciu zarodków 1s"  zrodlo [971]  linie z ciagiem 1, z numerem audytu 1
+   OK   "postać wykładnicza przy `--emission poisson`"  zrodlo [1152]  linie z ciagiem 1, z numerem audytu 1
+== E5 czas życia 2p
+   silnik:   z elementu macierzowego fali EBK: 1,59572 ns, −1,07σ
+   prototyp: warunkowe (konstrukcja kopii): 0,94 × 1,600(4) ns statycznie, 0,92 × z zejścia, 0,976 × przy W = a₀/(2μ); inne konstrukcje 0,34–2,27 ×; F = 0 = F = 1, Ps p / o osobno w źródle
+   OK   "1,59572 ns, −1,07σ"  zrodlo [1324]  linie z ciagiem 1, z numerem audytu 1
+   OK   "0,94 × 1,600(4) ns"  zrodlo [975]  linie z ciagiem 1, z numerem audytu 1
+   OK   "0,92 × z zejścia"  zrodlo [975]  linie z ciagiem 2, z numerem audytu 2
+   OK   "0,976 × 1,600 ns"  zrodlo [1156]  linie z ciagiem 4, z numerem audytu 4
+   OK   "0,34–2,27 × pomiaru"  zrodlo [975]  linie z ciagiem 1, z numerem audytu 1
+== E6 kształt zaniku
+   silnik:   import: wykładniczy przyjęty (struktura „poprawnej” konstrukcji Baruta–Dowlinga)
+   prototyp: logistyczny (Crisp–Jaynes), t½ / logistyka 1,106 (wodór F = 0 = F = 1), 1,110 (p-Ps = o-Ps); wykładniczy od t = 0 — brak
+   OK   "1,106"  zrodlo [980]  linie z ciagiem 11, z numerem audytu 5
+   OK   "1,110"  zrodlo [980]  linie z ciagiem 4, z numerem audytu 3
+   OK   "not correct for short times"  zrodlo [1152]  linie z ciagiem 1, z numerem audytu 1
+== E7 bilans energii foton = |ΔE|
+   silnik:   reguła (foton zabiera ΔE)
+   prototyp: wyprowadzone: wodór −10,1980 eV wobec 10,1978 eV, o-Ps 5,0981 wobec 5,0979 eV
+   OK   "−10,1980 eV wobec linii modelu 10,1978 eV (2·10⁻⁵)"  zrodlo [971]  linie z ciagiem 1, z numerem audytu 1
+   OK   "5,0981 wobec 5,0979 eV"  zrodlo [971]  linie z ciagiem 1, z numerem audytu 1
+== E8 hamowanie (elektron swobodny, widmo ciągłe)
+   silnik:   ħω(r) — znane ograniczenie kształtu widma, krawędź poprawna
+   prototyp: offline: reguła „ħ + bilans” z widma Fouriera przelotu do 4 % w granicy klasycznej; fala EBK kontinuum do 3 % do 136 eV; lokalna ω(r) silnika 0,87–10,6 ×
+   OK   "ħω(r)"  zrodlo [1002]  linie z ciagiem 11, z numerem audytu 3
+   OK   "do 4 %"  zrodlo [1001]  linie z ciagiem 4, z numerem audytu 1
+   OK   "do 3 % aż do E_kin = 136 eV"  zrodlo [1004]  linie z ciagiem 1, z numerem audytu 1
+   OK   "0,87–10,6 ×"  zrodlo [1004]  linie z ciagiem 1, z numerem audytu 1
+== E9 gdzie wchodzi ħ
+   silnik:   import: skala ħ (cel 2πn, energia fotonu)
+   prototyp: import cel 2πn (zegar S3); W = a₀/(2μ); skala ħ wszędzie parametrem (1366)
+   OK   "**import** cel 2πn (zegar S3)"  zrodlo [871]  linie z ciagiem 1, z numerem audytu 1
+   OK   "skala ħ jest wszędzie parametrem"  zrodlo [1366]  linie z ciagiem 1, z numerem audytu 1
+   OK   "W = a₀/(2μ) ze wspólnym polem prowadzącym (1156)"  zrodlo [1156]  linie z ciagiem 1, z numerem audytu 1
+== E10 szerokość linii
+   silnik:   brak (linia ostra)
+   prototyp: brak: szerokość < 10⁻³ ω₂₁ niesprawdzona (986)
+   OK   "szerokość < 10⁻³ ω₂₁ niesprawdzona"  zrodlo [986]  linie z ciagiem 1, z numerem audytu 1
+R1 (GLOWNA): 34 / 34 ciagow -> TAK
+R2: 10 elementow, kazdy z dwoma statusami i zrodlem -> TAK
+R3 ciemność   tabela: wyprowadzone                                                 bilans 1401: wyprowadzone przy wpisanej postaci źródła     ROZBIEZNE
+R3 przejście  tabela: wyprowadzone (dudnienie kopii pola)                          bilans 1401: wyprowadzone                                  zgodne
+R3 tau 2p     tabela: warunkowe (konstrukcja kopii: 0,34–2,27 × pomiaru)           bilans 1401: warunkowe                                     zgodne
+R3 dl         tabela: import (jawna symetria stanu s)                              bilans 1401: import                                        zgodne
+R3: rozbieznosci 1 (przewidywane 1)

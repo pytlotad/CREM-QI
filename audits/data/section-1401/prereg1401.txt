@@ -29,3 +29,22 @@ DECYZJA (z gory): R1 TAK -> bilans jako nowy akapit-tabela "Bilans toru promieni
   dostaje dopisek o postaci zrodla (historia zachowana); R3 = 0 -> tabela bez zmian; R3 > 1 -> kazda rozbieznosc opisana, tabela
   poprawiona wg kryterium 991.  Kod silnika i prototypu bez zmian.  Kanaly: wodor F = 0 / F = 1 i p-Ps / o-Ps osobno tam, gdzie
   zrodlo podaje je osobno.  Szkice Artykul-prototyp: bilanse (991, 1268) nie maja wierszy w tabeli 3.1 -- bez wiersza.
+
+UZUPELNIENIE 1 (2026-12-29 11:42:22)
+CZASY: commit preregu 7220083d; chk1401.py uruchomiony raz, bez zmian (wynik out/chk1401.txt).
+ODSTEPSTWA: brak.
+WYNIKI: 10 elementow, 34 ciagi.  E1 ciemnosc: silnik -- regula 328 (orbita miedzy fotonami nie traci energii); prototyp --
+  wyprowadzone przy wpisanej postaci zrodla |psi|^2 (877), 3e-6 (wodor n = 1) ... 9e-4 (Ps n = 2) mocy Larmora; przy zrodle w czastce
+  pole doplaca pelna moc (875).  E2 czestosc Bohra: wyprowadzona z czestosci wlasnej pola (878: 0,995 wodor F = 0 i F = 1, 0,998 p-Ps,
+  0,994 o-Ps; 970: do 1e-5).  E3: dn = +-1 wyprowadzone (878), dl import (981-984).  E4 start z czystego stanu: brak (881), w L7
+  zarodki wstrzykiwane (971) -- warunkowe.  E5 tau 2p: silnik 1,59572 ns (-1,07 sigma); prototyp warunkowe 0,94 / 0,92 / 0,976 x
+  1,600(4) ns, inne konstrukcje 0,34-2,27 x.  E6 ksztalt: logistyczny (1,106 wodor, 1,110 Ps), wykladniczy od t = 0 brak; silnik
+  wykladniczy przyjety (1152).  E7 bilans: -10,1980 vs 10,1978 eV (wodor), 5,0981 vs 5,0979 eV (o-Ps).  E8 hamowanie: silnik
+  hbar omega(r); offline regula "hbar + bilans" do 4 % (1001), fala EBK kontinuum do 3 % do 136 eV (1004).  E9 hbar: cel 2 pi n
+  i skala hbar -- import (871, 1366).  E10 szerokosc linii: niesprawdzona (986).
+WERDYKTY: R1 (GLOWNA) TAK (34 / 34).  R2 TAK.  R3 = 1 (ciemnosc), zgodnie z przewidywaniem; przejscie, tau 2p, dl zgodne.
+PO FAKCIE (nie werdykt): R1 jest slaby dla krotkich ciagow (3e-6, 9e-4, 0,995, 0,998, 0,994, 1,106, 1,110, hbar omega(r), "do 4 %"):
+  wystepuja w 4-78 liniach, sprawdzenie numeru audytu w linii ogranicza przypadek, ale go nie wyklucza.  Statusy silnika w E3 i E9
+  ("reguly przejsc wpisane", "skala hbar") sa opisem, bez ciagu zrodlowego.
+DECYZJA: wg reguly z gory: bilans jako "Bilans toru promieniowania (audyt 1401)" w Model.md pod tabela stanu prototypu; wiersz
+  "ciemnosc stanu zablokowanego" dostaje dopisek o wpisanej postaci zrodla (historia zachowana).  Kod bez zmian.

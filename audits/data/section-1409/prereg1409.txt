@@ -41,3 +41,15 @@ WERDYKTY: H1409p TAK; H1409c TAK; H1409v -- otwarte.
 PO FAKCIE (nie werdykt): sonda sprawdza tylko czlon qE sily; dynamika orbity w polu (Stark, gaszenie 2S) -- etap 2.
 DECYZJA: opcja zostaje poza domyslna sciezka; po walidacji autora (UZUPELNIENIE 2) zapis w Model.md / README / Artykul / logu;
   kopia drzewa r1409 w scratch zostaje do walidacji.
+
+UZUPELNIENIE 2 (2026-12-29 21:29:44)
+CZASY: walidacja uruchomiona przez autora (runs/val.sh na kopii drzewa new 3f01e9d2), plik out/validation1409.txt 21:21.
+ODSTEPSTWA: wydruk walidacji nie ma wierszy oznaczonych "[W]" (grep 0); kryterium "bez zmiany wierszy [W]" odczytane jako:
+  brak WARN / FAIL i porownanie calego pliku z ostatnia walidacja (section-1387/out/validation1387.txt).
+WYNIKI: Enforced checks 72/72, validation verdict PASS, EXIT 0; WARN / FAIL 0.
+  diff wobec 1387: 6 linii, wszystkie czasowe (branch speedup, coherent/LL cost, validation wall, field-step rate,
+  estimated s/ps, czas sekund w wierszu tau/tau_1s); wartosci fizyczne kontroli identyczne.
+WERDYKTY: H1409v TAK.  Razem: H1409c TAK, H1409p TAK, H1409v TAK.
+PO FAKCIE (nie werdykt): walidacja nie uruchamia pola E (domyslnie 0) -- sprawdza tylko, ze opcja wylaczona nic nie zmienia.
+DECYZJA: opcja --external-electric-field zostaje poza domyslna sciezka; zapis w Model.md / README / Artykul / logu;
+  etap 2 (osobny audyt): stan 2S wodoru w polu E w silniku, F = 0 i F = 1 osobno.  Kopia r1409 w scratch do usuniecia.

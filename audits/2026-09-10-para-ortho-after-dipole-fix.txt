@@ -16493,6 +16493,8 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1407b. DECYZJA.  Filtr "w dol" nie daje rozpadu 2P; przeskok wymaga reguly 328 silnika; kandydat zamkniety bez biegow; kod bez zmian.
 1408.  Gaszenie 2S polem E (offline, p1408.py; silnik bez pola E): H1408 TAK (sztywny peryapsis <= 1,57e-6 s^-1 (V/cm)^-2, wiazka przezywa, wbrew Lamb 1950), H1408q TAK (regula Q + B 2799,7 s^-1 (V/cm)^-2, element 9 = QM).
 1408b. DECYZJA.  Sztywny peryapsis nie moze byc ogolny; regula Q zgodna z 1S (1406) i 2S; test ilosciowy wymaga pomiaru z liczbami; kod bez zmian.
+1409.  Statyczne pole E w silniku, etap 1 (--external-electric-field, V/cm, +z, domyslnie 0): H1409p TAK (sila = qE, max wzgl. 1,2e-16), H1409c TAK (regresja 6/6 SAME), H1409v TAK (walidacja 72/72 PASS).
+1409b. DECYZJA.  Opcja zostaje poza domyslna sciezka (bez pedu ukrytego dla E, czlonu -qE.r i reguly Starka); etap 2: 2S wodoru w polu E w silniku, F = 0 / F = 1.
 1143b. DECYZJA (autor).  Czynnik L / (L - MS2) wyprowadzony we wszystkich stanach (proton skonczony); a_e import.
 1142. Poprawka mu -> mu^2 i proba g = 1 przy k 1,0 (section-1142; 5 biegow).
 1142a. WYNIK.  H1142c TAK, H1142p TAK (2P1/2 -4,174 / -4,113, 2P3/2 +2,142 / +2,153 MHz wobec -4,273 / +2,048), H1142f NIE (przewidziane).

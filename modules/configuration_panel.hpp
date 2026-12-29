@@ -656,6 +656,12 @@ inline double cremWallClockBudgetSeconds = 90.0;
 // committed result was produced without one.  --external-field.
 inline double externalFieldMicroTesla = -1.0;
 
+// Audit 1409: uniform static external electric field in V/cm along +z of the laboratory (--external-electric-field).
+// OFF THE MAIN PATH: any nonzero value.  Zero (the default) is the historical behaviour, bit for bit; no committed
+// result before 1409 used it.  It changes the dynamics only (Lorentz force, local field, secular spin); the photon
+// rules have no Stark rule and the orbit energy used by the rules has no -q E.r term.
+inline double externalElectricFieldVoltsPerCm = 0.0;
+
 // -------------------------------------------------------------------
 // B9.  OPTIONAL CLASSICAL ZERO-POINT FIELD
 // -------------------------------------------------------------------

@@ -418,8 +418,8 @@ inline OrbitAveragedBmtAngularVelocities orbitAveragedBmtAngularVelocities(
         const StateHistory sampleHistory{State{sample}};
         const LocalElectromagneticFields fields=
             localRelativisticFields(sample,sampleHistory);
-        ElectromagneticField externalAtFirst{{},gExternalMagneticField};
-        ElectromagneticField externalAtSecond{{},gExternalMagneticField};
+        ElectromagneticField externalAtFirst{gExternalElectricField,gExternalMagneticField};   // E: audit 1409
+        ElectromagneticField externalAtSecond{gExternalElectricField,gExternalMagneticField};
         if(gZeroPointField.active()) {
             Vec3 firstElectric,firstMagnetic,secondElectric,secondMagnetic;
             const double orbitalFrequency=osculatingOrbitalFrequency(sample);

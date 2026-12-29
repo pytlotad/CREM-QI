@@ -4223,6 +4223,10 @@ inline LocalElectromagneticFields localRelativisticFields(
     // a field this weak is the channel that actually does something.
     atFirst.magnetic+=gExternalMagneticField;
     atSecond.magnetic+=gExternalMagneticField;
+    if(gExternalElectricField.squaredNorm()>0.0) {   // audit 1409: only when set, so zero leaves every bit unchanged
+        atFirst.electric+=gExternalElectricField;
+        atSecond.electric+=gExternalElectricField;
+    }
     // The zero-point field, unlike the uniform one, differs between the two
     // positions and changes with time, so each role is sampled separately.
     if(gZeroPointField.active()) {
@@ -4874,8 +4878,8 @@ inline MutualForces allExternalForces(const State& s) {
     const MutualForces mixedMagneticForces = (gMeasurementConservativeForce&&!gDipoleForceEnabled)
         ?MutualForces{} :chargeDipoleForces(s, localHistory);   // audit 814: measurement only
     MutualForces externalField{
-        lorentzForce(firstCharge, s.firstVelocity, {{}, gExternalMagneticField}),
-        lorentzForce(secondCharge, s.secondVelocity, {{}, gExternalMagneticField})};
+        lorentzForce(firstCharge, s.firstVelocity, {gExternalElectricField, gExternalMagneticField}),   // E: audit 1409
+        lorentzForce(secondCharge, s.secondVelocity, {gExternalElectricField, gExternalMagneticField})};
     if(gZeroPointField.active()) {
         Vec3 firstElectric,firstMagnetic,secondElectric,secondMagnetic;
         const ZeroPointDrive drive=zeroPointDriveFrequency(s);
@@ -6015,8 +6019,8 @@ inline MutualForces retardedExternalForces(const State& s,
     // Same uniform external field as in the instantaneous sum.  It is not
     // retarded because it is not sourced by either particle.
     MutualForces externalField{
-        lorentzForce(firstCharge,s.firstVelocity,{{},gExternalMagneticField}),
-        lorentzForce(secondCharge,s.secondVelocity,{{},gExternalMagneticField})};
+        lorentzForce(firstCharge,s.firstVelocity,{gExternalElectricField,gExternalMagneticField}),   // E: audit 1409
+        lorentzForce(secondCharge,s.secondVelocity,{gExternalElectricField,gExternalMagneticField})};
     if(gZeroPointField.active()) {
         Vec3 firstElectric,firstMagnetic,secondElectric,secondMagnetic;
         const ZeroPointDrive drive=zeroPointDriveFrequency(s);

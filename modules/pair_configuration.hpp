@@ -168,6 +168,12 @@ inline void applyPairFromOption(const std::string& value) {
 // precession for both roles.
 inline Vec3 gExternalMagneticField;
 
+// Audit 1409: uniform external static ELECTRIC field [V/m], zero unless the run asks for one (--external-electric-field, V/cm,
+// along +z of the laboratory).  It enters the two force sums (Lorentz force q(E + v x B)), the local field each particle sees (only
+// when nonzero, so a zero field leaves every bit as before) and the secular spin branch.  Not included: the hidden momentum of the
+// external field (1037, B only), the potential -q E.r in the orbit energy used by the rules, and any Stark rule for photons.
+inline Vec3 gExternalElectricField;
+
 // Earth's field is about this, and it is the value the startup question
 // offers.  Worth knowing before reading the output: at 50 uT the cyclotron
 // rate eB/m is 8.8e6 rad/s against an orbital rate near 3e15 rad/s, so the

@@ -1,0 +1,5 @@
+Audyt 1409 -- statyczne jednorodne pole E w silniku, etap 1 (opcja --external-electric-field, V/cm, wzdluz +z; domyslnie 0).
+Polecenie: "Zrobmy statyczne pole E w silniku" po 1408.
+Pliki: prereg1409.txt; zmiana kodu (crem_interactions.cpp, modules/pair_configuration.hpp, configuration_panel.hpp, electrodynamics.hpp, secular_spin_orbit.hpp);
+  p1409.cpp (sonda sily); runs/reg.sh (sonda + regresja old 28b447f8 / new, -P 1); runs/val.sh (walidacja -- uruchamia autor).
+Przed biegami: sprawdzenie skladni (g++ -fsyntax-only) sondy i silnika; commit kodu i skryptow.

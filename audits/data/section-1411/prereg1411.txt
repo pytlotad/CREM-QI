@@ -1,0 +1,42 @@
+PREREG 1411 2026-12-29 22:27:08
+Audyt 1411: regula fotonowa Starka w silniku -- gaszenie stanu 2S pary wodoropodobnej w statycznym polu E (opcja 1409), tempo z reguly Q + B
+  (1408) z poziomami i tempem 2p samego silnika; regresja, sonda, biegi 2S, walidacja autora
+
+POLECENIE: "Zgodnie z rekomendacja" po 1410 (kandydat 1: regula fotonowa Starka w silniku).
+TLO: 1409 -- pole E w silach (--external-electric-field, V/cm, +z, domyslnie 0).  1410 -- sama dynamika nie gasi 2S (L <= 0,522 do 250 V/cm,
+  prog |L| >= hbar przy 3273 V/cm).  1408 -- regula Q + B: element |<2p0|z|2s>|^2 = 9 a^2 (srodek reguly B przy n 2 = QM), tempo
+  Bethe-Lamb 2799,7 s^-1 (V/cm)^-2 z wejsciami mierzonymi.  W silniku 2S (n 2, L 1/2 < hbar) ma kanal E1 zamkniety
+  (emissionChannelClosed, crem_collapse.hpp) -- bieg konczy sie przy pierwszym checkpoincie.
+
+REGULA S (nowa; dziala tylko gdy --external-electric-field > 0, wiec domyslna sciezka bez zmian):
+  Dla pary, ktora nie jest czastka-antyczastka (wodor, mionium, ...), w stanie n = 2 (zaokraglenie) i |L| < hbar, przy regule dzialania:
+    G_S = G_2p w^2 [ (1/3) / (dL^2 + G_2p^2/4) + (2/3) / (dFS^2 + G_2p^2/4) ],   w = |q| E 3 a / hbar   (z^2 = 9 a^2, a = promien Bohra pary),
+    G_2p = ebkDownRateTotal(2, 3/2) silnika (tempo 2p, 734),
+    hbar dL  = |E(2P1/2) - E(2S1/2)|, hbar dFS = |E(2P3/2) - E(2S1/2)|  z poziomow silnika (sommerfeldLevelFineStructureEnergy:
+      2P_j przy k = 1 / 2 jak w kodzie Zeemana 685; 2S przy L = hbar/2); nadsubtelna pominieta (srodek).
+  Hazard: G_S dodany do hazardu E1 (jak kanaly 585: tylko gdy > 0, wiec strumien losowan bez pola bez zmian).
+  Foton S: E1, harmoniczna 1 (n -> n - 1, regula dzialania), transfer L = 0 (L' = L: 2S -> 1S, jak foton Ly alfa przez domieszke 2p);
+    kanal zamkniety nie konczy biegu, gdy G_S > 0.  Bez reguly katowej / polaryzacji fotonu S (zapis jako granica).
+  Zakres waznosci: wzor slabego pola (G_S << G_2p); biegi przy 50 i 100 V/cm.
+
+HIPOTEZY:
+  H1411c (kontrola): regresja 6 biegow (1, 2, L2, 5Ps, 5H, 6; jak 1409) old (2894463d) / new: 6/6 SAME.
+  H1411p (sonda p1411 na funkcjach silnika): G_S / E^2 przy 1, 10, 100 V/cm (wodor) rowne wobec 1408 (2799,7) do 1 %;
+    raport dL, dFS silnika (MHz, nm, ueV) wobec pomiaru 1057,845(9) i 9911,200(12) MHz; G_2p silnika.
+  H1411d (GLOWNA, dynamika): biegi silnika wodor 2S (--pair proton,electron --level 2 --orbital-l 0), F = 0 (--phenomenon 1) i F = 1
+    (--phenomenon 2) osobno, E = 50 i 100 V/cm, po 64 biegi: sredni czas do fotonu t zgodny z 1/G_S(E) z sondy:
+    |t G_S - 1| <= 3 / sqrt(N_ukonczonych) w kazdym z 4 zestawow; kazdy ukonczony bieg ma 1 foton i konczy na n = 1 (stan podstawowy);
+    cenzurowane <= 5 %.  Przewiduje TAK.
+  H1411z (kontrola): E = 0, wodor 2S, F = 0 i F = 1, po 4 biegi: bez fotonu, przyczyna zatrzymania EmissionChannelClosed (jak dotad).
+  H1411L (pomiar jakosciowy): z G_S silnika przezywalnosc w pudle geometrii 1408 (Lamb, Retherford 1950, rozdz. 23: 25 V gasi) min <= 0,1.
+  H1411v: walidacja autora PASS bez zmian wobec 1409 poza liniami czasowymi.
+  Raport: energia fotonu S (MHz, nm, eV) z wydruku silnika, F = 0 / F = 1 osobno; p-Ps / o-Ps -- regula ich nie obejmuje (para
+    czastka-antyczastka, inni partnerzy 2^3P_J; brak pomiaru gaszenia).
+DECYZJA (z gory): H1411c, H1411p, H1411d TAK -> regula S zostaje (dziala tylko z polem E); po walidacji autora zapis w Model.md (import:
+  regula fotonowa Starka = rzut Borna z elementem reguly B; jesli liczona jako nowy import -- numer w tabeli); H1411d NIE -> diagnoza
+  (hazard / zamkniecie / foton) przed zapisem.  H1411c NIE -> wycofanie do wyjasnienia.
+UJAWNIENIA:
+  - Oczekiwanie G_S / E^2 ~ 2800 (1408) i rozbieznosc tylko przez tau 2p silnika (1,5957 vs 1,600 ns) i jego poziomy -- znane przed preregiem.
+  - Nadsubtelna 2S (177,6 MHz) pominieta: F = 0 i F = 1 maja z konstrukcji to samo G_S; roznice tylko z energii fotonu.
+  - Pilotaz czasu: przed seria uruchamiam 1 bieg przy 100 V/cm (F = 0) tylko po czas sciany; jego wynik nie wchodzi do analizy.
+  - Progi 1 %, 3 / sqrt(N), 5 %, 0,1 ustalone przed liczeniem.

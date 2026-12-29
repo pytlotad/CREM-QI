@@ -1,0 +1,29 @@
+PREREG 1409 2026-12-29 19:18:01
+Audyt 1409 -- statyczne jednorodne pole elektryczne w silniku, etap 1: opcja --external-electric-field (V/cm), domyslnie 0.  Przed zmiana kodu.
+POLECENIE: "Zrobmy statyczne pole E w silniku" (kandydat 2 po 1408).
+STAN PRZED: silnik ma tylko zewnetrzne B (gExternalMagneticField, --external-field w uT): w sumach sil lorentzForce(q, v, {{}, B}) (skladowa E
+  pusta), w polu lokalnym czastek (precesja Thomasa-BMT) i w galezi sekularnej spinu (secular_spin_orbit.hpp, externalAt = {{}, B}).
+  Drzewo przed zmiana: 28b447f8.
+ZMIANA (opis z gory):
+  - pair_configuration.hpp: inline Vec3 gExternalElectricField (zero domyslnie).
+  - configuration_panel.hpp: inline double externalElectricFieldVoltsPerCm = 0.0 z opisem (POZA GLOWNA SCIEZKA).
+  - crem_interactions.cpp: opcja --external-electric-field <V/cm> (skonczona, >= 0); pole wzdluz +z laboratorium, w SI E = 100 x V/cm;
+    wydruk kierunku i wartosci, gdy > 0.  Pole wzdluz +z (nie losowe jak B): orientacja orbity w biegach jest i tak losowa.
+  - electrodynamics.hpp: obie sumy sil (allExternalForces i opozniona): lorentzForce(q, v, {gExternalElectricField, gExternalMagneticField});
+    pole lokalne: atFirst.electric += E, atSecond.electric += E tylko gdy |E| > 0 (zero nie zmienia bitow).
+  - secular_spin_orbit.hpp: externalAt = {gExternalElectricField, gExternalMagneticField}.
+  - Ped ukryty pola zewnetrznego (1037) zostaje tylko dla B (granica: wklad rzedu hbar omega/(m c^2) sily, nie liczony dla E).
+  - Energia orbity w regulach (elementy Keplera, poziomy) bez potencjalu zewnetrznego -q E.r (energia wewnetrzna pary) -- granica.
+  - Reguly fotonowe i reguly w polu (Zeeman) bez zmian: brak reguly Starka.  Zmiana dynamiki poza domyslna sciezka.
+PYTANIA:
+  H1409c (kontrola, GLOWNA dla bezpieczenstwa): regresja 6 biegow (1, 2, L2, 5Ps, 5H, 6; ustawienia jak 1330) old (28b447f8) / new
+    (opcja nieustawiona): 6/6 SAME (out i err bajt w bajt).  Przewidywanie: TAK.
+  H1409p (sonda p1409.cpp, na nowym drzewie): elektron i proton osobno, druga czastka 1 m dalej (Coulomb ~1e-11 sily pola), v = 0 i v = 0,01 c
+    prostopadle do E, B = 0; pole 1, 100, 1e4 V/cm: |F - q(E + v x B)| / |q E| <= 1e-6 w obu sumach (chwilowej i opoznionej).  Przewidywanie: TAK.
+  H1409v (kontrola): walidacja nowego drzewa (uruchamia autor, val.sh) PASS bez zmiany wierszy [W] wobec ostatniej walidacji.
+DECYZJA (z gory): H1409c, H1409p TAK -> opcja zostaje (poza domyslna sciezka); po walidacji autora zapis w Model.md (lista zmian silnika),
+  README, Artykul, log; etap 2 (osobny audyt): stan 2S wodoru w polu E w silniku (--pair proton,electron --level 2 --orbital-l 0) --
+  czy dynamika plus reguly fotonowe silnika gasza 2S i z jakim tempem wobec 1408.  H1409c NIE -> zmiana wycofana do zrozumienia roznicy.
+  Wodor F = 0 / F = 1, p-Ps / o-Ps: biegi regresji bez pola -- bez zmian z konstrukcji (sprawdza H1409c).
+UJAWNIENIA: brak biegow przed preregiem; przeglad kodu (electrodynamics.hpp 4224, 4877, 6018; secular_spin_orbit.hpp 421; crem_interactions.cpp
+  --external-field).  Walidacji nie uruchamiam (hook prywatnosci) -- skrypt dla autora.

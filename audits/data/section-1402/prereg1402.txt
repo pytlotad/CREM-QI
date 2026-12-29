@@ -25,3 +25,23 @@ DECYZJA (z gory): Z1 i Z2 TAK -> bilans 1401 poprawiony: w programie bazowym (to
   programem bazowym -- wiersze E1-E7 bilansu i wiersze "ciemnosc", "przejscie 2 -> 1", "tau 2p" tabeli stanu dostaja dopisek o
   galezi.  Z2 NIE -> program bazowy promieniuje netto: policzyc tempo i porownac z czasem biegow.  Z3 NIE -> pole doplaca jak w 875:
   zapisac.  Kod bez zmian.
+
+UZUPELNIENIE 1 (2026-12-29 11:49:43)
+CZASY: commit preregu 88e9aa88; ana1402.py uruchomiony raz, bez zmian (out/ana1402.txt).
+ODSTEPSTWA: brak.
+WYNIKI (okno: druga polowa biegow R 1325, t 1,5e5 - 3e5 j.a.):
+  wodor F = 0: 23860 obiegow; samoreakcja WL -1,6264e-6 Ha na obieg = 3,255e-6 |E|; zwrot WS dokladnie przeciwny (|WL + WS| / sum |WL|
+    0); |dE| / |sum WL| 2,66e-6; pole psi Wp 2,06e-5 sum |WL|; zwrot wzajemny |WX| 1,09e-3 sum |WL|.
+  wodor F = 1: jak F = 0 (WL identyczne; |dE| / |sum WL| 2,88e-6; Wp 2,08e-5).
+  p-Ps: 11937 obiegow; WL -1,7933e-5 Ha na obieg = 7,173e-5 |E|; |WL + WS| / sum |WL| 1,2e-8; |dE| / |sum WL| 4,56e-5; Wp 1,43e-2;
+    |WX| = sum |WL| (1,000).
+  o-Ps: 11935 obiegow; WL 7,169e-5 |E| na obieg; |WL + WS| / sum |WL| 5,1e-9; |dE| / |sum WL| 4,30e-5; Wp 1,43e-2; |WX| 1,000.
+  Kod: brak RADW / TSEED / OMACT / RR 6; naglowki 1325 R i 1400: LL 1, XRET 1, SRET 1, SAVG 1, bez RR, RCLK 1 (OMEGA 0 wymuszone).
+WERDYKTY: Z1 TAK, Z2 (GLOWNA) TAK, Z3 TAK.
+PO FAKCIE (nie werdykt): bez zwrotu orbita tracilaby w oknie 7,8 % |E| (wodor) i 86 % |E| (Ps) -- czastka punktowa w programie bazowym
+  promieniuje pelna moca Larmora (3,26e-6 |E| na obieg w wodorze = klasyczny kolaps ~1e-11 s), a ciemnosc daje wylacznie zwrot.
+  W Ps zwrot wzajemny XRET jest rowny samoreakcji (rowne masy).  Rownosc WL = -WS w wodorze do wszystkich cyfr wynika z konstrukcji
+  SAVG (srednia z poprzedniego obiegu na stacjonarnej orbicie) -- czesc tozsamosciowa, jak ujawniono.
+DECYZJA: wg reguly z gory: bilans 1401 poprawiony -- w programie bazowym (tory 1116-1400) ciemnosc = jawny zwrot promieniowania
+  (XRET + SRET / SAVG, wybor modelowy 900-901) = import postaci; zrodlo |psi|^2 (877), czestosc wlasna (878) i kopia L7 to galezie
+  poza programem bazowym; dopiski w wierszach E1-E7 i w tabeli stanu.  Kod bez zmian.

@@ -157,6 +157,7 @@ $t=5\cdot10^3$ j.a.
 | 3.1 | torus 1S w polu elektrycznym: pełny ruch 3D, pochylanie płaszczyzny | 1396 | `p1396.cpp` (jedno ciało, orbita 3D) |
 | 3.1 | trwałość koła Ps do $5{,}2\cdot10^6$ j.a. (ponad $\tau$ p-Ps) | 1400 | `local1325.cpp` |
 | 3.1 | $E=$ Bohr($J$); stan ciemny | 954; 876, 877 | `local952.cpp`; `local876.cpp`, `local877.cpp` |
+| 3.1 | ciemność w programie bazowym: moc Larmora i jej zwrot | 1402 | offline (biegi R `local1325.cpp`) |
 | 3.1 | $L$ i $J_r$ jako atraktory | 1017; 953; 1018 | `local1017.cpp`; `local952.cpp`; `lock744.cpp` |
 | 3.2 | Sommerfeld, precesja apsyd | 906–945 | `local904.cpp`, `local923.cpp` |
 | 3.2 | odrzut = Darwin dwóch ciał | 1169; 1263 | `local1159.cpp`; `local1244.cpp` |
@@ -211,7 +212,7 @@ $J_b\approx1{,}542$, dla wodoru i Ps jednakowo [1273, 1274]. Od dołu poziom $n=
 przyciąga od ~0,38 w górę, a wychwyt $0{,}95\to1$ trwa $3{,}84\cdot10^5$ j.a. w wodorze i $1{,}93\cdot10^5$ j.a. w Ps,
 zgodnie z prostym modelem pierścienia [1275]; tempo dryfu linii A pokazuje rys. 1, a przebieg wychwytu rys. 2
 [1333]. Energia równa się energii Bohra przy danym $J$ do $4{,}6\cdot10^{-6}$,
-niezależnie od $L$ [954]. Stan zablokowany jest ciemny, z czynnikiem $R=(\Gamma T/\pi)^2$ [876, 877].
+niezależnie od $L$ [954]. Stan zablokowany jest ciemny, z czynnikiem $R=(\Gamma T/\pi)^2$ [876, 877], gdy promieniuje gęstość $|\psi|^2$ pola. W programie bazowym (linia od 901) ten mechanizm jest wyłączony: cząstka promieniuje pełną mocą Larmora, a jawny zwrot (`SAVG 1`) oddaje ją do $10^{-8}$, więc ciemność jest tam wyborem modelowym [1402].
 
 ![Rys. 1. Tempo dryfu dJ/dt w funkcji J startu, wodór F = 0 i Ps o-Ps; F = 1 i p-Ps jednakowo do 4 cyfr](figures/prototyp/fig1_dryf.svg)
 

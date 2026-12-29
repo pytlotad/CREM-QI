@@ -441,6 +441,7 @@ struct CremCollapseEstimate {
     // Photons by type (audit 396); the rest are E1.
     long long magneticPhotonCount=0;
     long long quadrupolePhotonCount=0;
+    long long starkPhotonCount=0;           // audit 1411: E1 photons of rule S
     long long refusedMagneticFlips=0;       // M1 with no lower spin state
     double magneticFlipEnergyJoules=0.0;    // energy carried by M1 flips
 
@@ -1737,6 +1738,55 @@ inline double levelEnergyBeyondBohr(double semiMajorAxis,double eccentricity,
                firstMoment,secondMoment,orbitalAngularMomentum)
         +sommerfeldLevelFineStructureEnergy(semiMajorAxis,axis,firstMoment,
             secondMoment,orbitalAngularMomentum);
+}
+
+// STARK PHOTON RULE S (audit 1411; acts only with --external-electric-field > 0,
+// so the default path is unchanged).  The 2S state of a pair that is not
+// particle-antiparticle (hydrogen, muonium, ...) has no E1 channel (|L| < hbar
+// at n = 2); a static field mixes it with 2P.  Audit 1410: the classical
+// dynamics alone cannot do it (L <= 0.522 up to 250 V/cm, threshold 3273 V/cm).
+// Rule S is the Bethe-Lamb weak-field rate with rule Q + B's element (1408:
+// midpoint torus n 2, L 1 gives |<2p0|z|2s>|^2 = 9 a^2, = QM) and the engine's
+// own 2p rate and level energies:
+//   G_S = G_2p w^2 [ (1/3)/(dL^2 + G_2p^2/4) + (2/3)/(dFS^2 + G_2p^2/4) ],
+//   w = |q| E 3 a / hbar,  hbar dL = |E(2P1/2) - E(2S)|,  hbar dFS = |E(2P3/2) - E(2S)|.
+// 2P_j at Sommerfeld k = 1 / 2 as in the Zeeman code of audit 685; hyperfine
+// left out (centroid).  Valid for G_S << G_2p.  Returns 0 outside its domain.
+struct StarkQuenchRate {
+    double rate=0.0;        // s^-1
+    double lambGap=0.0;     // hbar dL, J
+    double fineGap=0.0;     // hbar dFS, J
+    double rate2p=0.0;      // s^-1
+};
+inline StarkQuenchRate starkQuenchRate(double level,double angularHbar,
+        const Vec3& firstMoment,const Vec3& secondMoment) {
+    StarkQuenchRate r;
+    const double field=gExternalElectricField.norm();
+    if(!(field>0.0)||particleAntiparticlePair()||!actionPhotonRule()) return r;
+    if(std::lround(level)!=2||!(angularHbar<1.0-1.0e-9)) return r;
+    bool ok=false;
+    r.rate2p=ebkDownRateTotal(2.0,1.5,ok);
+    if(!ok||!(r.rate2p>0.0)) return r;
+    const bool firstLight=firstMass<secondMass;
+    const double sL=(firstLight?firstCharge:secondCharge)<0.0?-1.0:1.0;
+    const double mL=(firstLight?firstMoment:secondMoment).norm();
+    const double mH=(firstLight?secondMoment:firstMoment).norm();
+    if(!(mL>0.0)) return r;
+    const Vec3 b{0.0,0.0,1.0};
+    const double a=pairBohrRadius(activePair), semi2=4.0*a;
+    const auto levelAt=[&](double spinSign,double angular) {
+        const Vec3 light=b*(spinSign*sL*mL), heavy=b*mH;
+        return firstLight
+            ?sommerfeldLevelFineStructureEnergy(semi2,b,light,heavy,angular)
+            :sommerfeldLevelFineStructureEnergy(semi2,b,heavy,light,angular);
+    };
+    const double e2s=levelAt(1.0,0.5*hbar);
+    r.lambGap=std::abs(levelAt(-1.0,1.5*hbar)-e2s);
+    r.fineGap=std::abs(levelAt(1.0,1.5*hbar)-e2s);
+    const double dL=r.lambGap/hbar, dFS=r.fineGap/hbar, g=r.rate2p;
+    const double w=std::abs(firstCharge)*field*3.0*a/hbar;
+    r.rate=g*w*w*((1.0/3.0)/(dL*dL+0.25*g*g)+(2.0/3.0)/(dFS*dFS+0.25*g*g));
+    return r;
 }
 
 // ZEEMAN PHOTON (audit 504; default since 505; counted as import 20 until audit
@@ -5312,6 +5362,11 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                 /elements.specificEnergy);
             const double angular=elements.specificAngularMomentum
                 *reducedMass/hbar;
+            // Audit 1411: with a static field the 2S state keeps the Stark
+            // channel (rule S), so it is not final.
+            if(gExternalElectricField.squaredNorm()>0.0
+               &&starkQuenchRate(level,angular,firstDipole,secondDipole).rate>0.0)
+                return false;
             // CREM_CLOSE_BELOW_HBAR (audit 346, test): Delta l = -1 from
             // |L| < hbar has no QM counterpart (E1 from l = 0 is Delta l = +1
             // only), and reflecting L to hbar - |L| is what builds the
@@ -8412,7 +8467,20 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                 const double upSkipHazard=(atGroundState||!(upRateTotal>0.0))?0.0
                     :upRateTotal*measuredElapsed
                         *static_cast<double>(hazardOrbits)*integralFactor;
-                const double electricSkipHazard=electricCoSkipHazard+upSkipHazard;
+                // audit 1411: the Stark channel of a 2S state in a static
+                // field (rule S), over the same time; 0 without a field
+                const double starkRateHere=(atGroundState
+                    ||!(gExternalElectricField.squaredNorm()>0.0)
+                    ||!(elements.specificEnergy<0.0))?0.0
+                    :starkQuenchRate(std::sqrt(pairBindingEnergy(activePair)
+                            /(reducedMass*std::abs(elements.specificEnergy))),
+                        elements.specificAngularMomentum*reducedMass/hbar,
+                        firstDipole,secondDipole).rate;
+                const double starkSkipHazard=!(starkRateHere>0.0)?0.0
+                    :starkRateHere*measuredElapsed
+                        *static_cast<double>(hazardOrbits)*integralFactor;
+                const double electricSkipHazard=electricCoSkipHazard+upSkipHazard
+                    +starkSkipHazard;
                 // audit 736: the M1 count of a spin flip from the spin wave
                 // (the rate of the triplet -> singlet transition the flip
                 // performs, at the energy it releases; 0 with no lower state)
@@ -8864,6 +8932,16 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                         &&(std::getenv("CREM_FORCE_UP_CHANNEL")!=nullptr
                            ||drawUniformUnit(stochasticSkipStream)
                                <upSkipHazard/electricSkipHazard);
+                    // Audit 1411: the Stark photon of rule S (2S -> 1S through
+                    // the 2p admixture: harmonic 1, L unchanged), drawn only
+                    // where the Stark channel exists.
+                    const bool starkPhoton=!magneticPhoton&&!quadrupolePhoton
+                        &&!upPhoton&&starkSkipHazard>0.0&&electricSkipHazard>0.0
+                        &&(starkSkipHazard>=electricSkipHazard
+                           ||drawUniformUnit(stochasticSkipStream)
+                               *(electricSkipHazard-upSkipHazard)
+                               <starkSkipHazard);
+                    if(starkPhoton) ++result.starkPhotonCount;
                     const PhotonMultipole photonType=magneticPhoton
                         ?PhotonMultipole::M1
                         :(quadrupolePhoton?PhotonMultipole::E2
@@ -8991,6 +9069,7 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                     // to a different source.
                     const int harmonicNumber=quadrupolePhoton
                         ?quadrupoleDraw.k
+                        :starkPhoton?1   // audit 1411: n -> n - 1
                         :upPhoton
                         ?[&]{   // audit 585: channel n' = n - s from the up shares
                             const double u=drawUniformUnit(stochasticSkipStream)
@@ -9056,7 +9135,7 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                             elements.specificAngularMomentum*reducedMass));
                     const auto transferAt=[&](double angular) {
                         return photonType==PhotonMultipole::E1
-                            ?(upPhoton?-1.0:axialPhotonSpinSign(angular))
+                            ?(starkPhoton?0.0:upPhoton?-1.0:axialPhotonSpinSign(angular))
                             :photonTransferHbar;
                     };
                     // Audit 504 (import 20): Delta m along B and its energy.
@@ -9197,6 +9276,7 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                     if(photonType!=PhotonMultipole::E1)
                         photonTransferOverride=photonTransferHbar;
                     else if(upPhoton) photonTransferOverride=-1.0;   // audit 585
+                    else if(starkPhoton) photonTransferOverride=0.0;   // audit 1411: L' = L
                     double photonEnergy=quantumFor(
                             referencePeriod/emissionScale,
                             referenceOrbitalEnergy*emissionRatio,

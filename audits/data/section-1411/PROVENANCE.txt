@@ -1,3 +1,8 @@
 Audyt 1411 -- regula fotonowa Starka w silniku (gaszenie 2S w polu E; tempo Q + B z poziomami silnika).
 Polecenie: "Zgodnie z rekomendacja" po 1410.
 Prereg przed zmiana kodu.
+Kod (przed biegami): modules/crem_collapse.hpp -- StarkQuenchRate / starkQuenchRate (po levelEnergyBeyondBohr); emissionChannelClosedRaw
+  nie zamyka 2S przy G_S > 0; starkSkipHazard w hazardzie E1; starkPhoton (harmoniczna 1, transfer L 0, photonTransferOverride 0);
+  licznik starkPhotonCount.  Sprawdzenie skladni (g++ -fsyntax-only) sondy i crem_interactions.cpp: OK.
+Pliki: p1411.cpp (sonda), runs/reg.sh (sonda, pilotaz czasu, regresja old 2894463d / new -P 1, biegi 2S), runs/val.sh (autor).
+Analiza (ana1411.py) dopisana po pilotazu (tylko format wydruku), przed odczytem biegow glownych.

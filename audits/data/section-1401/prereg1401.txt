@@ -1,0 +1,31 @@
+PREREG 1401 2026-12-29 11:41:01
+Audyt 1401 -- trzeci bilans toru promieniowania: dlaczego stan stacjonarny nie promieniuje, a przejscie i hamowanie tak (bez biegow,
+kod modelu bez zmian).
+POLECENIE: po pytaniu autora "Dlaczego elektron na orbicie protonu nie promieniuje ciagle ... a promieniuje przy wyhamowaniu obok
+  protonu, to ma jakos zwiazek z warunkiem emisji fotonu i hbar" i "Czy jest taka mozliwosc aby wyprowadzic to w silniku albo
+  prototypie?" zarekomendowalem (A) promieniowanie z dipola pola psi; przy czytaniu naglowka local1325 wyszlo, ze to tor 875-889,
+  a test zrodla dwoch pierscieni -- L7 (967-986); bilans istnieje (991, tabela "Bilans prototypu pola lokalnego", aktualizowana do
+  1268).  Autor po pytaniu: "Zrobmy po raz trzeci nowy bilans".
+UJAWNIENIA (wiedza przed preregiem): przeczytalem akapity Model.md 875, 876, 877, 878, 881, 883, 889, 970, 971, 980, 986, 1150,
+  1151, 1152, 1324, wiersze 1001-1004 i tabele stanu (wiersze: blokada J, ciemnosc, przejscie 2 -> 1, tau 2p, regula dl).  Liczby
+  bilansu pochodza z tych tekstow; nic nie jest liczone od nowa.  Zauwazenie przed preregiem (podstawa R3): 877 wprowadza zrodlo
+  promieniowania "gestosc |psi|^2 pola zamiast czastki" poleceniem autora, a 875 pokazuje, ze przy zrodle w czastce stan
+  zablokowany promieniuje pelna moca Larmora (pole doplaca); 876: ciemnosc "wynika z dlugiej pamieci pola, nie z kwantyzacji".
+ZAKRES: 10 elementow pytania, kazdy z dwoma statusami (silnik / prototyp), liczba i audyty zrodlowe:
+  E1 ciemnosc stanu stacjonarnego; E2 czestosc emisji = (E2 - E1)/hbar; E3 regula wyboru (dn, dl); E4 start emisji z czystego stanu
+  wzbudzonego; E5 czas zycia 2p; E6 ksztalt zaniku (wykladniczy?); E7 bilans energii foton = |dE|; E8 hamowanie (swobodny elektron,
+  widmo ciagle); E9 gdzie wchodzi hbar; E10 szerokosc linii.  Statusy wg kryterium 991: wyprowadzone / warunkowe / import (postac
+  wpisana decyzja autora = import, lekcja 988) / brak.
+  Tresc bilansu (tabela) i lista ciagow do sprawdzenia: chk1401.py (commit z preregiem, przed uruchomieniem).
+HIPOTEZY:
+  R1 (GLOWNA): kazda liczba bilansu wystepuje doslownie w Model.md w linii, ktora zawiera numer jednego z audytow podanych jako
+    zrodlo (token liczby audytu).  TAK = 100 % ciagow.  Przewidywanie: TAK.
+  R2: kazdy z E1-E10 ma status silnika, status prototypu i co najmniej jeden audyt zrodlowy.  Przewidywanie: TAK.
+  R3: statusy bilansu wobec tabeli 991 (wiersze ciemnosc, przejscie 2 -> 1, tau 2p, regula dl) -- liczba rozbieznosci.
+    Przewidywanie: dokladnie 1 (ciemnosc: "wyprowadzone" w tabeli, a wg kryterium 991 postac zrodla |psi|^2 wpisana decyzja autora
+    w 877 to import postaci -> "wyprowadzone przy wpisanej postaci zrodla").
+DECYZJA (z gory): R1 TAK -> bilans jako nowy akapit-tabela "Bilans toru promieniowania (audyt 1401)" w Model.md pod tabela stanu
+  prototypu; R1 NIE -> poprawic ciagi, ujawnic, potem wpis.  R3 = 1 zgodnie z przewidywaniem -> wiersz "ciemnosc" tabeli stanu
+  dostaje dopisek o postaci zrodla (historia zachowana); R3 = 0 -> tabela bez zmian; R3 > 1 -> kazda rozbieznosc opisana, tabela
+  poprawiona wg kryterium 991.  Kod silnika i prototypu bez zmian.  Kanaly: wodor F = 0 / F = 1 i p-Ps / o-Ps osobno tam, gdzie
+  zrodlo podaje je osobno.  Szkice Artykul-prototyp: bilanse (991, 1268) nie maja wierszy w tabeli 3.1 -- bez wiersza.

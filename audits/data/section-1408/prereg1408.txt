@@ -1,0 +1,35 @@
+PREREG 1408 2026-12-29 19:13:59
+Audyt 1408 -- regula Q tam, gdzie dopuszcza duzy czlon: gaszenie 2S wodoru statycznym polem E (torus L 3/2 przy n = 2 istnieje) wobec
+reguly sztywnego peryapsis (1398).  Offline, bez biegow, kod bez zmian.
+POLECENIE: "Zrobmy to Sprawdzic regule Q tam, gdzie powinna dopuszczac duzy czlon: stan 2S, gdzie torus L = 3/2 istnieje. Przed tym trzeba
+  poszukac pomiaru i sprawdzic, czy silnik ma statyczne pole E pamietajac o regule sztywnego peryapsis".  Po pytaniu wybor autora:
+  "Offline z pomiarem jakosciowym".
+SPRAWDZENIA PRZED PREREGIEM:
+  Silnik: brak statycznego pola E -- modules/electrodynamics.hpp, externalField = lorentzForce(q, v, {{}, gExternalMagneticField}) (skladowa
+    E pusta; zewnetrzne tylko B, --external-field w mikroteslach); E tylko z pola punktu zerowego (opcja).  Prototyp ma pole E od 1395 (EFX).
+  Pomiar (wyszukiwanie w sieci, 4 zapytania; Lamb 1950 odczytany lokalnie z PDF): liczbowego pomiaru tempa gaszenia 2S w otwartym dostepie
+    nie znaleziono.  Lamb, Retherford, Phys. Rev. 79, 549 (1950), rozdz. 23: "An electrostatic field produced by a voltage of 25 volts or
+    more was sufficient to quench practically all of the metastable atoms"; geometria drutow E nie podana liczbowo; predkosc najbardziej
+    prawdopodobna 8e5 cm/s (rozdz. 12).  Sellin, Phys. Rev. 136, A1245 (1964) potwierdzil zaleznosc od pola (za cytatem wtornym; za paywallem).
+    Wartosc 2800 E^2 s^-1 z sieci to teoria (Bethe-Lamb), nie pomiar.
+RACHUNEK: p1408.py.  Tempo slabego pola (Bethe-Lamb): G = G2p F^2 [ (z2/3)/(dL^2 + G2p^2/4) + (2 z2/3)/(dFS^2 + G2p^2/4) ], z2 = |<2p0|z|2s>|^2.
+  Wejscia mierzone: przesuniecie Lamba 1057,845(9) MHz (Lundeen, Pipkin 1981), 2S1/2-2P3/2 9911,200(12) MHz (Hagley, Pipkin 1994), tau 2p
+  1,600(4) ns (Bickel, Goodman 1966).  Element modelu: dipol statyczny torusu (3/2) a e, a = 4, rzut s -> p0 waga 1/3 (regula B):
+  R -- regula Q + B, srodek n 2, L 1 (e = sqrt(3)/2, dipol 3 sqrt 3); T1 -- torus L 1/2; T3 -- torus L 3/2.  S -- sztywny peryapsis: czlon
+  wewnatrzpowlokowy = 0, gorna granica z mieszania z n = 3 (10 x [2e8 s^-1 (10 a0 F / (5/72 Ha))^2]).
+  Pudlo geometrii (z gory): odstep drutow 0,1-1 cm (pole 25-250 V/cm przy 25 V), droga w polu 0,1-2 cm, predkosc 4e5-1,6e6 cm/s;
+  przezywalnosc exp(-G l / v) w 8 naroznikach.
+  "Praktycznie wszystkie wygaszone" czytane jako przezywalnosc <= 0,1.
+UJAWNIENIA: rachunek reczny przed preregiem: R daje ~2800 s^-1 (V/cm)^-2 (zgodnie z liczba z sieci -- teoria); S ~1e-2 s^-1 przy 10 V/cm
+  (rzad).  Wiedza: liniowy efekt Starka n = 2 jest dokladny w starej teorii kwantow (Epstein 1916); element 3 a0 = QM (teoria).
+  Nadsubtelna 2S (Breit-Teller: zmienia tempo, Lamb 1950) pominieta -- wodor F = 0 = F = 1 z konstrukcji.
+HIPOTEZY:
+  H1408 (GLOWNA): regula sztywnego peryapsis jest sprzeczna z pomiarem -- min przezywalnosci S w pudle > 0,9 (S nie gasi wiazki Lamba).
+    Przewidywanie: TAK.
+  H1408q: regula Q + B jest zgodna -- istnieje geometria w pudle z przezywalnoscia R <= 0,1.  Przewidywanie: TAK.
+  Raport: wspolczynniki R, T1, T3, granica S; czasy gaszenia przy 10 V/cm.  Kanaly: wodor F = 0 i F = 1 (jedna liczba, z konstrukcji);
+    p-Ps i o-Ps nie liczone (brak pomiaru gaszenia; partnerzy 2^1P1 i 2^3PJ, inne mianowniki).
+DECYZJA (z gory): H1408 TAK i H1408q TAK -> regula sztywnego peryapsis nie moze byc ogolna; regula Q (czlon wewnatrzpowlokowy jest, gdy
+  istnieje torus partnera) jest zgodna z gaszeniem 2S i z brakiem czlonu w 1S (1406) -- jedna regula dla obu stanow.  Zapis w 6.5.
+  H1408 NIE -> pomiar jakosciowy nie rozstrzyga (granica S za luzna).  H1408q NIE -> regula Q + B nie gasi wiazki w zadnej geometrii (problem).
+  Silnik bez pola E: test ilosciowy wymagalby pola E w silniku albo biegu prototypu ze stanem 2S (kandydat).  Kod bez zmian.

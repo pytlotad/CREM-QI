@@ -30,3 +30,25 @@ DECYZJA (z gory):
     pozostaje warunkowe (trwalosc sprawdzona do 9e-4 tau o-Ps).
 UJAWNIENIA: przewidywania T1 - T3 z danych 1377 (widzianych); spin w prototypie tylko w fazach (1189 / 1190) -- roznica o / p to roznica
   faz, nie sil; wodor nie dotyczy (bez stanu przy kole w tym pytaniu).  Progi ustalone przed biegami.
+
+UZUPELNIENIE 1 (2026-12-29 11:04:11)
+CZASY: build 23:38:22; p-Ps koniec 10:43:31, o-Ps koniec 11:03:18 (ok. 11 h 25 min); oba biegi z "# END t 5200000.0008", bez STOP,
+  pliki .err puste; 413905 (p) / 413878 (o) cykli; licznik punktow kontrolnych 900 (< 4000).
+ODSTEPSTWA: brak.  ana1400.py uruchomiony bez zmian (wynik out/ana1400.txt).
+WYNIKI (kazdy kanal osobno):
+  p-Ps: L w 10 oknach 0,90326 0,95259 0,99086 0,99958 0,99958 0,99951 0,99950 0,99949 0,99944 0,99936; min L w [2,4e6, 5,1736e6]
+    0,99929; L_end 0,99936; max L 1,00001 przy 1,842e6; L <= 0,85 nigdy.  Koniec rho 0,50032 -> tau 250,163 ps; srednie rho po
+    [0, tau p-Ps] 0,50853 -> tau_eff 246,124 ps wobec pomiaru 125,142349(26623) ps (z +4696).
+  o-Ps: L w oknach 0,90260 0,95242 0,99210 0,99959 0,99750 0,99519 0,99359 0,99206 0,99050 0,98879; min L w [2,4e6, 5,1736e6]
+    0,98794; L_end 0,98879; max 0,99997 przy 1,718e6; L <= 0,85 i <= 0,52 nigdy.  Koniec rho 0,50567 -> tau 280,908 ns; srednie
+    rho 0,51048 -> tau_eff 278,260 ns wobec pomiaru 142,037384(25836) ns.
+WERDYKTY: K TAK (1377 bajtowym poczatkiem 1400, 191085 / 191072 wierszy).  T1 (GLOWNA) TAK.  T2 TAK.  T3 NIE (przewidywanie
+  z ekstrapolacji wykladniczej 1377 bledne).
+PO FAKCIE (nie werdykt): spadek L o-Ps po maksimum nie przyspiesza, tylko jest prawie staly: miedzy oknami 2,34e6 i 4,94e6
+  -0,00871 / 2,6e6 = -3,35e-9 na j.a. (przyrosty okienne 0,0023 0,0016 0,0015 0,0016 0,0017).  Liniowo L = 0,85 przy ok.
+  4,6e7 j.a. = 1,1 ns = 0,8 % tau o-Ps -- nadal << tau o-Ps, ale to ekstrapolacja.  p-Ps: -7e-11 na j.a. (50x wolniej), liniowo
+  0,85 dopiero po ok. 2e9 j.a. >> tau p-Ps.
+DECYZJA: zgodnie z regula z gory: T1 TAK -> statystyczne ladowanie p-Ps przy kole wykluczone pomiarem czasu zycia p-Ps bez
+  zastrzezenia o trwalosci (kolo trzyma przez caly tau p-Ps, tau_eff 246 ps vs 125,14 ps).  T3 NIE -> ramie o-Ps 1391 pozostaje
+  warunkowe: trwalosc sprawdzona do 8,9e-4 tau o-Ps; dryf liniowy sugeruje zejscie z kola po ~1 ns, czego ten audyt nie
+  rozstrzyga.  Silnik i prototyp bez zmian.

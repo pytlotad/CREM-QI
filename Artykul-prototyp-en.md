@@ -155,6 +155,7 @@ $t=5\cdot10^3$ a.u.
 | 3.1 | 1S torus in an electric field: polarizability | 1394 | offline (secular model with Sommerfeld precession) |
 | 3.1 | prototype in an electric field: induced dipole | 1395 | `local1395.cpp` |
 | 3.1 | 1S torus in an electric field: full 3D motion, plane tilting | 1396 | `p1396.cpp` (one body, 3D orbit) |
+| 3.1 | persistence of the Ps circle up to $5.2\cdot10^6$ a.u. (beyond $\tau$ of p-Ps) | 1400 | `local1325.cpp` |
 | 3.1 | $E=$ Bohr($J$); dark state | 954; 876, 877 | `local952.cpp`; `local876.cpp`, `local877.cpp` |
 | 3.1 | $L$ and $J_r$ as attractors | 1017; 953; 1018 | `local1017.cpp`; `local952.cpp`; `lock744.cpp` |
 | 3.2 | Sommerfeld, apsidal precession | 906–945 | `local904.cpp`, `local923.cpp` |

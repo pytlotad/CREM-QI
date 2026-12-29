@@ -1,0 +1,17 @@
+o-Ps: cykle 413878, END True, STOP False, t_konc 5.2e+06; zgodnosc z 1377 na 191072 wierszach: True
+   L w oknach: 0.90260 0.95242 0.99210 0.99959 0.99750 0.99519 0.99359 0.99206 0.99050 0.98879; t okien: 2.59e+05 7.79e+05 1.3e+06 1.82e+06 2.34e+06 2.86e+06 3.38e+06 3.9e+06 4.42e+06 4.94e+06
+   min L w [2,4e6, 5,1736e6]: 0.98794; L_end (10 %): 0.98879; max L 0.99997 przy t 1.718e+06
+   pierwsze L <= 0,85: t nan; pierwsze L <= 0,52: t nan; |L_end - 1/2| <= 0,02: False
+   koniec: rho 0.50567 -> tau 280.908 ns wobec 142.037384(0.025836) ns, z +5375
+   srednie rho po [0, 5,1736e6]: 0.51048 -> tau_eff 278.260 ns
+p-Ps: cykle 413905, END True, STOP False, t_konc 5.2e+06; zgodnosc z 1377 na 191085 wierszach: True
+   L w oknach: 0.90326 0.95259 0.99086 0.99958 0.99958 0.99951 0.99950 0.99949 0.99944 0.99936; t okien: 2.59e+05 7.79e+05 1.3e+06 1.82e+06 2.34e+06 2.86e+06 3.38e+06 3.9e+06 4.42e+06 4.94e+06
+   min L w [2,4e6, 5,1736e6]: 0.99929; L_end (10 %): 0.99936; max L 1.00001 przy t 1.842e+06
+   pierwsze L <= 0,85: t nan; pierwsze L <= 0,52: t nan; |L_end - 1/2| <= 0,02: False
+   koniec: rho 0.50032 -> tau 250.163 ps wobec 125.142349(0.026623) ps, z +4696
+   srednie rho po [0, 5,1736e6]: 0.50853 -> tau_eff 246.124 ps
+K (kontrola, 1377 poczatkiem 1400): TAK
+T1 (GLOWNA, p-Ps min L >= 0,85 do tau p-Ps): TAK
+T2 (p-Ps L_end >= 0,99): TAK
+T3 (o-Ps L <= 0,85 przed 5,2e6): NIE
+kanaly: o-Ps, p-Ps -- kazdy osobno

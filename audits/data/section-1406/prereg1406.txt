@@ -26,3 +26,24 @@ DECYZJA (z gory): H1406 TAK -> regula Q + B usuwa nadmierna podatnosc i daje pom
   z uzasadnieniem (brak torusu L 3/2 przy n 1) i przybliza pomiar; reszta = brak kontinuum w regule B (granica modelu).  Stosunek
   <= 0,43 -> regula nic nie daje ponad 1398.  W kazdym razie dynamika prototypu w polu dalej odpowiada jak 1395 (regula = odczyt).
   Kod silnika i prototypu bez zmian.
+
+UZUPELNIENIE 1 (2026-12-29 17:30:21)
+CZASY: prereg 17:29:21 (commit 2671fa2c), p1406.py uruchomiony raz po commicie, wynik out/p1406.txt.
+ODSTEPSTWA: brak; p1406.py bez zmian.
+WYNIKI:
+  K1: TAK (szereg Bessela = numeryczny Fourier do 3,8e-13).
+  K2: NIE -- suma nie zbiega: alpha 1412,8 (N 2000) -> 4389,6 (N 4000), wzgl. 0,68; suma sil oscylatora 1097 (TRK w QM = 1, teoria).
+  Wklady: 2p 2,2717 (f 0,3195), 3p 0,5097, 4p 0,2806, 5p 0,2051, 6p 0,1699 j.a.
+  H1406 (GLOWNA): NIE formalnie (4397 j.a. przy N 4000 = 976 x pomiar 4,503(49)), ale liczba nie jest wynikiem -- zalezy od obciecia.
+  Kanaly: wodor F = 0 = F = 1, p-Ps = o-Ps z konstrukcji; Ps x 8 tak samo rozbiezne.
+PO FAKCIE (nie werdykt): wyrazy maleja do minimum 0,1156 przy n' ~ 15-20, potem rosna (0,19 przy 100, 0,74 przy 1000, 1,80 przy 4000,
+  ~ n'^0,6).  Przyczyna: dla skoku 1 -> n' torus w punkcie srodkowym ma n_m = (1 + n')/2 i L_m = 1, czyli orbite prawie paraboliczna
+  o a ~ n'^2/4; jego harmoniczna tau = n' - 1 ma czestosc tau/n_m^3, juz dla 2p tylko 0,790 czestosci przejscia, przy 10p 0,109, przy 100p
+  0,0015.  Regula B w postaci punktu srodkowego dziala dla przejsc z Delta n << n (tak jej uzywa silnik: struktura subtelna, transport,
+  n -> n +- 1); dla stanu podstawowego, gdzie kazde przejscie ma Delta n >= n, nie ma granicy.  Suma czastkowa przechodzi przez 4,5
+  przy n' ~ 14 -- przypadek, nie wynik (obciecie dowolne).
+  Czesc tezy sie broni bez liczby: czlon tau = 0 (obrot peryapsis) znika z reguly Q, bo przy n = 1 nie ma torusu L = 3/2; to usuwa
+  przyczyne nadmiaru x 1000-5000 i nie rusza L = 1/2.  Ale regula B nie daje skonczonej reszty, wiec 9/2 z niej nie wynika.
+DECYZJA: regula Q uzasadnia brak czlonu peryapsis (stan 1S nie ma sasiada wewnatrz powloki), ale polaryzowalnosci 1S modele Q + B nie
+  liczy -- korespondencja w punkcie srodkowym rozbiega dla przejsc ze stanu podstawowego.  Polaryzowalnosc 1S zostaje granica modelu
+  (jak w 1399; z regula sztywnego peryapsis 0,43 pomiaru, 1398).  Kod silnika i prototypu bez zmian.

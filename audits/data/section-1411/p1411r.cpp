@@ -1,0 +1,32 @@
+// Audit 1411: hydrogen-like runs of estimateCremCollapse with a static electric field (rule S).  Copy of audit 693's p693.cpp (est mode)
+// with: EFIELD [V/cm] along +z (gExternalElectricField), Poisson emission threshold always (the engine default since 561), the Stark
+// photon count in the END line, and a "RUNIDX i" line on stdout before each run (CREM_EMISSION_REACH lines follow it).
+// Needed because crem_interactions experiments 1 / 2 refuse pairs other than electron + positron (pilot of 1411).
+// env PAIR, PHEN (1 = F 0, 2 = F 1 for hydrogen with QSPIN 1), NLEV, LFRAC, QSPIN, EFIELD, BUDGET [s]; argv: run indices.
+#include "modules/crem_collapse.hpp"
+#include <cstdio>
+#include <cstdlib>
+#include <random>
+#include <string>
+static double envd(const char* k,double d){ const char* v=std::getenv(k); return v?std::atof(v):d; }
+int main(int argc,char**argv){
+  if(const char* p=std::getenv("PAIR")) applyPairFromOption(p);
+  const int phen=(int)envd("PHEN",1);
+  gSpinQuantization=envd("QSPIN",1)!=0.0;
+  gInitialAngularMomentumFraction=envd("LFRAC",0.25);
+  gExternalMagneticField=Vec3{0,0,0};
+  gExternalElectricField=Vec3{0,0,envd("EFIELD",0.0)*100.0};
+  for(int a=1;a<argc;++a){ const int i=std::atoi(argv[a]);
+    const double nl=envd("NLEV",2.0); gInitialSeparationOverride=nl*nl*pairBohrRadius(activePair);
+    const std::uint64_t seed=splitMix64(1411000ULL+i);
+    gDeterministicEmission=false;
+    gRadiationReactionModel=ChargeRadiationReactionModel::stochasticElectricDipole; gMeasureCollapseTransit=false;
+    std::printf("RUNIDX %d\n",i); std::fflush(stdout);
+    std::fprintf(stderr,"START idx %d\n",i); std::fflush(stderr);
+    const CremCollapseEstimate e=estimateCremCollapse(seed,phen,envd("BUDGET",900.0));
+    std::fflush(stdout);
+    std::fprintf(stderr,"END idx %d stop %d photons %lld stark %lld tau %.12e\n",i,(int)e.stopCause,
+                 (long long)e.emittedPhotonCount,(long long)e.starkPhotonCount,e.lifetimeSeconds);
+    std::fflush(stderr);
+  }
+}

@@ -6,3 +6,7 @@ Kod (przed biegami): modules/crem_collapse.hpp -- StarkQuenchRate / starkQuenchR
   licznik starkPhotonCount.  Sprawdzenie skladni (g++ -fsyntax-only) sondy i crem_interactions.cpp: OK.
 Pliki: p1411.cpp (sonda), runs/reg.sh (sonda, pilotaz czasu, regresja old 2894463d / new -P 1, biegi 2S), runs/val.sh (autor).
 Analiza (ana1411.py) dopisana po pilotazu (tylko format wydruku), przed odczytem biegow glownych.
+Pilotaz (22:31, tylko format/czas): crem_interactions --phenomenon 1 z para proton,electron konczy sie bledem (exit 2) -- eksperymenty 1 / 2
+  przyjmuja tylko e+ e-.  Odstepstwo: biegi glowne przez sonde p1411r.cpp (kopia p693, estimateCremCollapse, jak biegi wodoru 623 / 693;
+  PHEN 1 / 2 = F 0 / F 1, QSPIN 1, LFRAC 0,25), emisja Poissona, CREM_EMISSION_REACH; runs/run2.sh po regresji; ana1411.py przed odczytem.
+  Biegi glowne z reg.sh (crem_interactions) zakoncza sie tym samym bledem -- nie sa danymi.  Sonda p1411.txt odczytana (H1411p, H1411L).

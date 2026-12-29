@@ -1,0 +1,24 @@
+PREREG 1407 2026-12-29 19:05:17
+Audyt 1407 -- offline: czy opor "tylko w dol" (filtr reguly Q) z kontem pola moze dac rozpad 2P w prototypie.  Bez biegow, kod bez zmian.
+POLECENIE: "Zgodnie z rekomendacja" po 1405 (kandydat 1: prototyp z reakcja promienista tylko ze skladowych w dol + konto pola); przy
+  planowaniu trzy problemy, po pytaniu wybor autora: "Zapis offline i dalej".
+RACHUNEK: p1407.py.  Czas napelnienia konta t_fill = Delta E / P_down dla 2P -> 1S, P_down = (4/(3c^3)) w^4 |c_co|^2 (harmoniczna tau 1,
+  skladowa wspolbiezna, |c_co|^2 = (X + Y)^2 / 8).  Warianty: H -- wlasna orbita 2P (Langer L 3/2, e 0,661; kolo L 2) przy czestosci orbity;
+  W -- amplituda wlasnej orbity przy czestosci przejscia; B1-B3 -- torus srodkowy reguly B (n 1,5, L 1) przy czestosci przejscia, trzy
+  normalizacje |c|^2: na stan 2p (B1), suma z 1s = 3 x na stan 2p (B2, jak w 1406), srednia geometryczna koncow (B3).  Kontrola Q:
+  element QM (teoria, nie odniesienie) -- sprawdza wzor (oczekiwane ~1,59 ns).  Zapas blokady: U0 / (P_down / w_orb) i U0 p v / P_down,
+  U0 = |KAPPA| linii bazowych (wodor 2e-7, Ps 4e-6).  Kanaly: wodor F = 0, F = 1 (mu 0,99946), p-Ps, o-Ps (mu 1/2) osobno; spin nie
+  wchodzi do wzoru, wiec F = 0 = F = 1 i p-Ps = o-Ps z konstrukcji.
+UJAWNIENIA: przed preregiem policzone szybko (wodor, C 137,036): H 14,9 ns (L 3/2) i 8,96 ns (kolo), W 0,18 ns, B 2,08 ns (B2), zapas
+  25-40 x (U0/(P/w)).  Przy pisaniu skryptu zauwazona niejednoznacznosc normalizacji |c|^2 w punkcie srodkowym (koniec 1s vs koniec 2p,
+  czynnik 3 = 2l+1); dlatego trzy warianty B z gory.  Dotyczy tez porownania wkladu 2p w 1406 z QM (rozbieznosc 1406 od normalizacji nie zalezy).
+  Pomiar: tau 2p wodoru 1,600(4) ns (Bickel, Goodman 1966, jak w 1404); 2P Ps bez pomiaru.  Silnik: 1,608 ns (EBK, od 734), 1,59572 ns (stan obecny).
+HIPOTEZY:
+  K (kontrola Q): t_fill z elementem QM w 1 % od 1,594 ns (teoria).  Przewidywanie: TAK.
+  H1407 (GLOWNA, wodor F = 0 i F = 1): ktorykolwiek wariant H, W, B1-B3 w 10 % od 1,600 ns.  Przewidywanie: NIE (B3 ~1,2 ns najblizej).
+  H1407z (kazdy kanal): zapas blokady U0/(P_down/w_orb) > 1 we wszystkich wariantach -> 2P stoi bez jawnej reguly przeskoku.  Przewidywanie: TAK.
+  Ps: raport (pomiaru brak).
+DECYZJA (z gory): H1407 NIE i H1407z TAK -> dynamiczny filtr "w dol" w prototypie nie daje rozpadu 2P: tempo z wlasnej orbity jest zle
+  (korespondencja dla Delta n >= n zawodzi, jak 1406), a blokada i tak trzyma 2P; spojna postacia jest regula 328 silnika (brak drenazu
+  orbity, foton z hazardu) z elementem EBK.  Kandydat zamkniety bez biegow; dalej etap A trytu.  H1407 TAK -> wariant do biegu z regula
+  przeskoku (decyzja autora).  Kod silnika i prototypu bez zmian.

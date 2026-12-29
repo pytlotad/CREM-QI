@@ -1,0 +1,28 @@
+PREREG 1406 2026-12-29 17:29:21
+Audyt 1406 -- polaryzowalnosc statyczna wodoru 1S z regul Q i B (korespondencja Borna), offline, bez biegow prototypu, kod bez zmian.
+POLECENIE: "Zbadajmy to dokladniej: Trzy niezalezne rachunki daja to samo ... W modelu brakuje wiec reguly, ktora to usunie. Jednoczesnie
+  ta regula nie moze zepsuc zgodnosci czasu zycia, a ta wymaga orbity L = 1/2."  Po pytaniu wybor autora: "alpha(1S) z regul Q + B".
+TEZA: ogromna podatnosc 1394-1396 pochodzi z czlonu tau = 0 (obrot peryapsis), czyli ze sprzezenia torusu (n 1, L 1/2) z (n 1, L 3/2).
+  Regula Q (L <= n - 1/2) tego torusu nie dopuszcza, wiec przy regule B (pochodna po dzialaniu -> roznica miedzy dozwolonymi torusami)
+  czlon znika.  Orbita L = 1/2 zostaje (czas zycia nietkniety).  Regula Q + B dla drugiego rzedu klasycznej energii = suma
+  Kramersa-Heisenberga tylko po dozwolonych przejsciach w gore 1s -> n'p (brak torusu nizej, brak l = -1).
+RACHUNEK: p1406.py.  Element 1s -> n'p z regul B: torus w punkcie srodkowym n_m = (1 + n')/2, L_m = 1 (= l_>), harmoniczna
+  tau = n' - 1, skladowa wspolbiezna |c|^2 = (X + Y)^2 / 8, X = (2a/tau) J'_tau(tau e), Y = (2a sqrt(1-e^2)/(tau e)) J_tau(tau e),
+  a = n_m^2, e = sqrt(1 - L_m^2/n_m^2); alpha = (2/3) sum S / (E_n' - E_1), E_n = -1/(2 n^2); wodor x 1/mu^3 (mu 0,99945568).
+  Regula B nie zawiera kontinuum (roznice prowadza tylko do torusow dyskretnych) -- alpha_B to calosc tego, co regula daje.
+UJAWNIENIA: rachunek reczny przed preregiem dla 1s -> 2p: S 1,278 (n_m 1,5, e 0,745), wklad 2,27 j.a.  Wiedza (teoria, nie
+  odniesienie): w QM 1s -> 2p daje 2,96 j.a., wszystkie stany zwiazane ~3,66, kontinuum ~0,84 (z pamieci, nie sprawdzane).
+  Pomiar: 4,503(49) j.a. posrednio, 4,0(1,3) bezposrednio (Schwerdtfeger, Nagle, Mol. Phys. 117, 1200 (2019), za 1393/1394).
+HIPOTEZY:
+  K1: szereg Bessela = numeryczny Fourier orbity Keplera (a 2,25, e 0,745, tau 1-5) do 1e-8.  Przewidywanie: TAK.
+  K2: zbieznosc sumy N 2000 -> 4000 do 1e-4 wzgl.  Przewidywanie: TAK.
+  H1406 (GLOWNA): 0,9 <= alpha_B(wodor) / 4,503 <= 1,1.  Przewidywanie: NIE, okolo 0,6-0,7 pomiaru (2p ~2,3 plus reszta zwiazana,
+    bez kontinuum).
+  Raport (bez progu): wklady 2p-6p, suma sil oscylatora f (TRK = 1 w QM, teoria), skladowa przeciwbiezna (diagnostyka),
+    porownanie z 1396 (2,535e4) i 1398 (1,946), Ps x 8 (pomiaru brak).
+  Kanaly: wodor F = 0 = F = 1 i p-Ps = o-Ps z konstrukcji (spin nie wchodzi do reguly) -- podane osobno, jedna liczba.
+DECYZJA (z gory): H1406 TAK -> regula Q + B usuwa nadmierna podatnosc i daje pomiar bez ruszania L = 1/2: wpis jako regula odczytu
+  odpowiedzi na pole (jak reguly B w silniku).  NIE, ale stosunek > 0,43 (sztywny peryapsis 1398) -> Q + B usuwa czlon peryapsis
+  z uzasadnieniem (brak torusu L 3/2 przy n 1) i przybliza pomiar; reszta = brak kontinuum w regule B (granica modelu).  Stosunek
+  <= 0,43 -> regula nic nie daje ponad 1398.  W kazdym razie dynamika prototypu w polu dalej odpowiada jak 1395 (regula = odczyt).
+  Kod silnika i prototypu bez zmian.

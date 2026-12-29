@@ -1,0 +1,48 @@
+PREREG 1410 2026-12-29 22:06:24
+Audyt 1410: torus 2S wodoru (n 2, L 1/2) w statycznym polu E -- precesja Starka wobec precesji Sommerfelda i prog fotonu silnika |L| >= hbar
+  (offline, model sekularny jak 1394, bez biegow, kod bez zmian)
+
+POLECENIE: "Zgodnie z rekomendacja" po 1409 (etap 2: 2S w polu E w silniku); po pytaniu (wada zalozenia: silnik w przeskoku orbit
+  zamraza ksztalt orbity, pole E nie ma galezi sekularnej) wybor autora "Najpierw offline".
+TLO: silnik (1409) ma pole E w silach, ale przeskok do 200000 orbit (crem_collapse.hpp, maxOrbitsSkippedAtOnce) zmienia tylko energie;
+  B ma galaz sekularna, E nie.  Foton z n = 2: mod m = +1 tylko przy |L| >= hbar (import #2/#3, 408/409); przy L < hbar kanal zamkniety
+  (2s metastabilne).  Start silnika: L = (l + 1/2) hbar, dla 2S L = 1/2; zatrzask fali (647) trzyma L przy 1/2.
+  Pytanie: czy sama dynamika klasyczna (Stark + precesja apsyd), gdyby silnik ja liczyl w przeskoku, doprowadzi L do hbar przy polach
+  pomiaru Lamba (1950) i zgasi 2S?
+
+MODEL (sekularny, j.a., wodor mu = 1, n = 2, plasko, pole F w plaszczyznie orbity; jak 1394 z n = 2):
+  H(L, g) = H0(L) + D(L) F cos g,  g = kat peryapsis,  D(L) = (3/2) n^2 sqrt(1 - L^2 / n^2) (dipol usredniony orbity Keplera).
+  H0(L) = Sommerfeld przy n_r = 2 - L: c^2 ([1 + alpha^2 / (n_r + sqrt(L^2 - alpha^2))^2]^(-1/2) - 1),  c = 137,035999.
+  Rownania: dL/dt = D F sin g,  dg/dt = H0'(L) + D'(L) F cos g.
+  A (GLOWNY, adiabatyczny): wiazka wchodzi w pole w czasie ~ns >> okres precesji (~11 ps), wiec stan idzie po krzywej poziomicy
+    o niezmienniku J = (1/2 pi) oint L dg = 1/2 (przy F -> 0 to L = 1/2).  Dla kazdego F: krzywa J = 1/2 (rotujaca w g), max L,
+    ulamek czasu f(F) z L >= 1 (czas z dt = dg / g').  Gdy krzywa J = 1/2 przestaje byc rotujaca (separatrysa) -- raport i flaga.
+  N (nagly, wariant): start L = 1/2, g0 rownomiernie (64 wartosci), calkowanie RK4 przez >= 20 okresow; ulamek czasu z L >= 1 srednio po g0.
+  Tempo gaszenia modelu: G(F) = G2p f(F), G2p = 1 / 1,600 ns (tempo 2p, pomiar Bickel-Goodman 1966; w silniku 1,596 ns -- roznica
+    pomijalna dla werdyktu).  Uproszczenie ujawnione: tempo stale G2p przy L >= 1 (silnik bierze tempo z elementu orbity).
+  Orientacja: raport dla pola w plaszczyznie (maksimum) i sredniej izotropowej (skladowa w plaszczyznie F sin theta).
+  Kontrola numeryczna: Omega(1/2) = H0'(1/2) wobec Sommerfelda alpha^2 / (2 n^3 L^2) = alpha^2 / 4 do 1 %;
+    oraz rampa: start L = 1/2, F narastajace liniowo przez 200 okresow precesji, potem 20 okresow -- ulamek f zgodny z A do 10 % (przy
+    jednym polu powyzej progu, jesli prog < 1e5 V/cm).
+POMIAR (jakosciowy, jak 1408): Lamb, Retherford, Phys. Rev. 79, 549 (1950), rozdz. 23: 25 V lub wiecej gasi praktycznie wszystkie
+  metastabilne.  Pudlo geometrii z 1408 bez zmian: szczelina 0,1-1 cm (F = 25/g V/cm, tj. 25-250 V/cm), dlugosc w polu 0,1-2 cm,
+  predkosc 4e5-1,6e6 cm/s.  Przezywalnosc exp(-G l / v).
+
+HIPOTEZY:
+  H1410 (GLOWNA): przy modelu A (pole w plaszczyznie, czyli najkorzystniej) min przezywalnosci w pudle > 0,9 -- dynamika klasyczna
+    z progiem |L| >= hbar nie gasi 2S przy polach Lamba, sprzecznie z pomiarem.  Przewiduje TAK.
+  H1410p: pole progowe F_th (krzywa J = 1/2 dochodzi do L = 1, model A) > 250 V/cm (gorna granica pudla).  Przewiduje TAK.
+  H1410k (kontrola): Omega(1/2) zgodne z alpha^2/4 do 1 %; rampa zgodna z A do 10 %.  Przewiduje TAK.
+  Raport: F_th w V/cm (A, N); f(F) i G(F) dla F = 25, 100, 250, 1e3, 3e3, 1e4 V/cm; wariant N; srednia izotropowa;
+    dla porownania tempo Bethe-Lamb z 1408 (teoria, nie odniesienie).
+DECYZJA (z gory): H1410 TAK -> galaz sekularna E w silniku sama nie da gaszenia przy polach pomiaru; gaszenie 2S wymaga reguly fotonowej
+  (Stark: tempo z reguly Q + B, 1408) -- kandydat na nastepny etap silnika; galezi sekularnej E nie dodaje sie dla samego 2S.
+  H1410 NIE -> galaz sekularna E w silniku ma sens (etap 2b: dopisac precesje Starka w przeskoku, regresja, walidacja, bieg 2S).
+UJAWNIENIA:
+  - Przed preregiem oszacowalem: luka H0(1) - H0(1/2) = alpha^2/16 ~ 3,3e-6 j.a., D(1/2) + D(1) ~ 11 -> F_th rzedu 3e-7 j.a. ~ 1500 V/cm
+    (pole optymalne, nagly start).  Numeryki nie liczylem.
+  - Model plaski bez spinu: wodor F = 0 = F = 1 z konstrukcji (sprzezenia nadsubtelne ~1e-3 precesji pominiete); p-Ps / o-Ps nie liczone
+    (brak pomiaru gaszenia).  Ruch plaszczyzny w 3D, zatrzask fali (647) i prowadzenie pominiete -- zatrzask moze tylko usztywnic L
+    (dziala w strone TAK).
+  - Klasyczna para L = 1/2 / L = 3/2 nie jest zdegenerowana (w QM 2S1/2 i 2P1/2 roznia sie o przesuniecie Lamba 1,06 GHz); to wlasnie testuje.
+  - Progi 0,9, 250 V/cm, 1 %, 10 % ustalone przed liczeniem.

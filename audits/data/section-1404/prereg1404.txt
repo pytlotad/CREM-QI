@@ -1,0 +1,26 @@
+PREREG 1404 2026-12-29 14:03:55
+Audyt 1404 -- obraz autora: punkt promieniuje do pola, pole akumuluje i oddaje.  Samoreakcja LL na konto energii pola (GBAL) w programie
+bazowym MODE 1 zamiast jawnego zwrotu SAVG: czy konto jest ograniczone (pole oddaje to, co dostalo) i czy blokady 1S i 2P trzymaja
+(wodor F = 0 / F = 1, p-Ps / o-Ps; 8 biegow).
+POLECENIE: "Zgodnie z rekomendacja" po 1403 (kandydat 1: obraz autora z pytania po 1403 -- "punkt promieniuje do pola ... akumulowane ...
+  dopoki nie ma przeskoku ... wtedy cala paczka ... w formie fotonu").
+KOD: local1404.cpp = local1325.cpp + LLACC (domyslnie 0 -> wydruk bajtowo jak local1325): przy LL 1 i GBAL 1 konto pola E_f dostaje
+  energie wypromieniowana przez samoreakcje (dE_f/dt += -P_LL); konto jak w 882: siła prowadzaca psi traci skladowa wzdluz v_rel, gdy
+  E_f <= 0 (EDEB 0, TDRAG 0, start E_f = 0), dE_f/dt -= praca prowadzenia.  Zmiana dynamiki tylko w prototypie (silnik nietkniety).
+BIEGI: 1S = linie R z 1325 (pusty start pola, TEND 3e5), 2P = linie A z 1325 (TEND 2e5, bez DUMPF); zmiany: SRET 0, SAVG 0, GBAL 1,
+  LLACC 1; LL 1 i XRET 1 bez zmian.  jobs1404.py, all.sh (K1 + xargs -P 3).  Nazwy S1_<kanal>, P2_<kanal>.
+UJAWNIENIA: probny bieg S1_H_F0 do 2000 j.a. (kolumna Ef obecna i niezerowa; wartosci nie czytane).  Wiedza: 875 (bez konta, MODE 0 /
+  LL): pole doplacalo pelna moc Larmora i blokady n = 1, 2 trzymaly przy c = 137; 1402: w bazie samoreakcja 3,255e-6 |E| (wodor),
+  7,17e-5 |E| (Ps) na obieg, pole psi przy zwrocie doplaca 2e-5 / 1,4e-2; 882-887: konto pola w MODE 0 z oporem RR.
+HIPOTEZY (okno: druga polowa obiegow; porownanie: biegi R / A z 1325, ostatnie 10 % obiegow):
+  K1: LLACC nieustawiony -> wydruk bajtowo jak local1325 (R_H_F0, R_Ps_o, 1000 j.a.).  Przewidywanie: TAK.
+  A (GLOWNA, 1S): w kazdym kanale przyrost konta w oknie <= 0,1 x energii wypromieniowanej przez LL w oknie (pole oddaje >= 90 %) oraz
+    |<J_tot> - <J_tot>_R| <= 1e-4.  Przewidywanie: wodor TAK; Ps niepewne (moc wzgledem |E| 22 x wieksza, slabe prowadzenie).
+  C (2P): to samo kryterium wobec A z 1325.  Przewidywanie: TAK (jak w 875: blokady n = 2 trzymaly) -- czyli bez samoistnego przejscia.
+  Raport: praca psi / wypromieniowane, dE orbity / wypromieniowane, Ef (start, polowa, koniec), przesuniecie <E> w MHz / ueV.
+  Bieg uciety (brak END, STOP, FAIL) = NIEROZSTRZYGNIETE dla kanalu.
+DECYZJA (z gory): A TAK -> obraz autora dziala dla stanu podstawowego: zwrot SAVG mozna zastapic kontem pola (punkt promieniuje do pola,
+  pole oddaje); wpis w bilansie promieniowania obok 1402 / 1403.  A NIE -> pole w programie bazowym nie umie oddac mocy Larmora (konto
+  rosnie, orbita schodzi): podac tempo i kanaly.  C TAK -> 2P tez stabilny, przejscie nie startuje samo (konflikt 877 / 881 wraca; foton
+  z konta wymagalby wyzwalacza).  C NIE przy A TAK -> 2P schodzi, 1S trzyma: kandydat na emisje z konta -- policzyc tempo wobec
+  tau 2p = 1,600(4) ns (Bickel, Goodman 1966; 2P Ps bez pomiaru).  Kod silnika bez zmian; program bazowy bez zmian (decyzja autora).

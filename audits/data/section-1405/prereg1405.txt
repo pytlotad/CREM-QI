@@ -24,3 +24,26 @@ DECYZJA (z gory): a TAK -> hipoteza 1404 (b) potwierdzona: konto pola trzyma 1S 
   poziomu (C20 - R, A20 - C20); zmiana KAPPA w bazie wymagalaby ponownej kalibracji linii (decyzja autora).  a NIE -> hipoteza odrzucona:
   nawet przy sile z Ps konto nie trzyma wodoru; tor konta pola zamkniety.  b rozroznia prog (TAK -> zapas ~3 x wystarcza).
   c NIE -> sam KAPPA x20 psuje blokade; wynik a nieczytelny jako test konta.  Kod silnika bez zmian; program bazowy bez zmian.
+
+UZUPELNIENIE 1 (2026-12-29 18:46:54)
+CZASY: build 17:03:27; 6 biegow 17:03 - 18:46:10 (ALLDONE), wszystkie z # END, bez STOP, pliki .err puste.
+ODSTEPSTWA: ana1405.py -- blad w pierwszym uruchomieniu: biegi C20 (GBAL 0) nie maja kolumny Ef (KeyError).  Poprawka: przy braku
+  kolumny konto = 0 (konta nie ma); kryteria bez zmian, C20 i tak oceniane tylko blokada.  Wynik po poprawce: out/ana1405.txt.
+WYNIKI (okno = druga polowa; udzialy wzgledem energii wypromieniowanej przez LL):
+  A20 wodor F=0: wypr. 3,8809e-2 Ha (1,6265e-6 Ha na obieg); praca psi 1,0000; dEf -4,8e-7 Ha (-0,0000); dJ -2,03e-7;
+     <E> - <E>_R -1334,9 MHz = -5,521 ueV; A20 - C20 -1401,1 MHz = -5,795 ueV.
+  A20 wodor F=1: psi 1,0000; dJ -2,05e-7; <E> - <E>_R -1343,5 MHz = -5,556 ueV; A20 - C20 -1410,9 MHz = -5,835 ueV.
+  A05 wodor F=0: psi 1,0000; dEf -1,6e-6 Ha; dJ -1,04e-6; <E> - <E>_R -6845,5 MHz = -28,311 ueV; A05 - C20 -6911,8 MHz = -28,585 ueV.
+  A05 wodor F=1: psi 1,0000; dJ -1,04e-6; <E> - <E>_R -6816,3 MHz = -28,190 ueV; A05 - C20 -6883,6 MHz = -28,468 ueV.
+  C20 wodor F=0: dJ +9,9e-9; <E> - <E>_R +66,26 MHz = +0,2740 ueV.  C20 F=1: dJ +1,0e-8; +67,36 MHz = +0,2786 ueV.
+WERDYKTY: H1405a (GLOWNA) TAK (F=0 TAK, F=1 TAK).  H1405b TAK (F=0 TAK, F=1 TAK).  H1405c TAK (F=0 TAK, F=1 TAK).
+PO FAKCIE (nie werdykt):
+  (a) Hipoteza 1404 (b) potwierdzona: juz przy KAPPA x5 (szacowany zapas 2,7) pole oddaje cala energie i 1S trzyma; prog miedzy x1 i x5.
+  (b) Koszt konta maleje z sila prowadzenia: A05 - C20 ~ -6,9 GHz, A20 - C20 ~ -1,4 GHz (stosunek 4,9 przy KAPPA x4), czyli
+      mniej wiecej jak 1/KAPPA -- zgodnie z obrazem "pole placi przez opoznienie fazy, opoznienie kosztuje energie".
+  (c) Znak: wodor -1,4 GHz (A20 - C20), Ps w 1404 +13 / +15 GHz przy tej samej KAPPA wobec R (bez kontroli KAPPA w Ps) -- niewyjasnione.
+  (d) Sam KAPPA x20 przy zwrocie przesuwa 1S o +66 / +67 MHz (C20 - R).  Strata na obieg przy trzymanej orbicie 1,6265e-6 Ha
+      = wartosc z 1402 (zwrot), w 1404 2,357e-6 przy spadajacej orbicie.
+DECYZJA: konto pola trzyma 1S wodoru, gdy prowadzenie ma zapas mocy (x5 wystarcza); koszt: przesuniecie 1S o -1,4 GHz (x20) do -6,9 GHz (x5),
+  rzedy powyzej dokladnosci linii 1S-2S -- konto nie zastepuje zwrotu w programie bazowym bez ponownej kalibracji.  Program bazowy bez
+  zmian (decyzja autora); kod silnika bez zmian.

@@ -33,7 +33,8 @@ for ch in ('H_F0', 'H_F1'):
         h = len(rows) // 2; W = rows[h:]; n = len(W)
         rad = -sum(r[ix['WL']] for r in W)
         gp = sum(r[ix['Wp']] for r in W)
-        dEf = W[-1][ix['Ef']] - rows[h - 1][ix['Ef']]
+        hasEf = 'Ef' in ix   # GBAL 0 (C20): no Ef column -- account absent, reported as 0
+        dEf = W[-1][ix['Ef']] - rows[h - 1][ix['Ef']] if hasEf else 0.0
         dE = W[-1][ix['E']] - W[0][ix['E']]
         J, E = mean_last(rows, ix, 'J_tot'), mean_last(rows, ix, 'E')
         lev[(arm, ch)] = (J, E)
@@ -46,7 +47,7 @@ for ch in ('H_F0', 'H_F1'):
         out.append('%s_%s: END %s STOP %s, obiegi %d (okno %d, t %.4g - %.4g)' % (arm, ch, end, stop, len(rows), n, W[0][ix['t']], W[-1][ix['t']]))
         out.append('   wypromieniowane LL %.6e Ha (na obieg %.4e); praca psi %+.6e (= %.4f wypr.); dEf %+.6e (= %.4f); dE orbity %+.4e (= %.4f); '
                    'Ef start %.4e polowa %.4e koniec %.4e' % (rad, rad / n, gp, gp / rad, dEf, dEf / rad, dE, dE / rad,
-                                                             rows[0][ix['Ef']], rows[h - 1][ix['Ef']], rows[-1][ix['Ef']]))
+                                                             *((rows[0][ix['Ef']], rows[h - 1][ix['Ef']], rows[-1][ix['Ef']]) if hasEf else (0.0, 0.0, 0.0))))
         dEm = E - ER
         out.append('   <J> - <J>_R %+.3e; <E> - <E>_R %+.4e Ha = %+.3f MHz = %+.5f ueV -> blokada %s' % (J - JR, dEm, dEm * HA, dEm * HA * UEV, lock_ok))
     for arm in ('A05', 'A20'):

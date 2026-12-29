@@ -1,3 +1,4 @@
 Audyt 1405 -- hipoteza 1404 (b): sila prowadzenia psi a konto pola w 1S wodoru (KAPPA x5, x20; kontrola x20 ze zwrotem).
 Polecenie: "Zrobmy 2" po 1404.
 Pliki: prereg1405.txt; runs/jobs1405.py (linie R_H_F0 / R_H_F1 z ../section-1325/runs/jobs1325.py, zmiana KAPPA i przelacznikow konta); runs/all.sh (budowa ../section-1404/local1404.cpp bez zmian, xargs -P 3); ana1405.py.  Biegi -> out/runs/, log out/runs1405.log.  Przed biegami: commit.
+Po odczycie (2026-12-29 18:46:54): ana1405.py poprawiony (brak kolumny Ef w biegach C20 = konto 0; ujawnione w UZUPELNIENIU 1) -> out/ana1405.txt; H1405a/b/c TAK; archiwum runs/runs1405_*.tar.xz.

@@ -12729,6 +12729,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Pole, które przechowuje promieniowanie i je oddaje, nie utrzymuje wodoru (audyt 1404)
+
+Sprawdziliśmy pomysł autora: elektron promieniuje do otaczającego pola, pole zbiera tę energię i oddaje ją elektronowi, a przy przejściu między stanami wypuszcza ją jako foton. W prototypie dopisaliśmy wypromieniowaną energię do „konta” pola, z którego pole może oddawać energię cząstce, i usunęliśmy sztuczny zwrot energii. W pozytonium (oba stany spinowe) to działa: pole oddaje 98 % energii i atom zostaje w stanie podstawowym, choć jego poziom przesuwa się o kilkanaście GHz, a kształt orbity się zmienia. W wodorze (oba stany spinowe) pole oddaje tylko 0,2 %: konto rośnie bez końca, a elektron spada po spirali poniżej stanu podstawowego, jak w fizyce klasycznej. Stan wzbudzony 2P we wszystkich czterech przypadkach zostaje na miejscu — nic nie wyzwala przejścia i wypuszczenia fotonu. W tej postaci pomysł nie zastępuje dotychczasowego rozwiązania.
+
 #### Atom może być ciemny bez sztucznego zwrotu energii, jeśli świeci pole, a nie elektron (audyt 1403)
 
 W obecnej wersji prototypu elektron promieniuje jak w fizyce klasycznej, a osobny człon oddaje mu tę energię. Sprawdziliśmy, co się stanie, gdy ten człon usuniemy i zamiast tego przyjmiemy, że świeci rozmyte pole wokół orbity, a nie sam punkt. Wynik: w wodorze i w pozytonium, w obu stanach spinowych, atom w stanie podstawowym praktycznie przestaje świecić — wypromieniowuje stumiliardową część tego, co elektron klasyczny — a orbita zostaje na swoim poziomie. Dla porównania ten sam program z promieniującym punktem pokazał w wodorze klasyczne opadanie orbity. Zamiast dwóch założeń (elektron świeci, ale energia wraca) zostaje więc jedno: świeci pole. Ceną jest drobne przesunięcie poziomu podstawowego, około 10 MHz w wodorze. Czy przyjąć ten wariant jako podstawowy, zdecyduje autor.

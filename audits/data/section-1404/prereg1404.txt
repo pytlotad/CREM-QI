@@ -24,3 +24,37 @@ DECYZJA (z gory): A TAK -> obraz autora dziala dla stanu podstawowego: zwrot SAV
   rosnie, orbita schodzi): podac tempo i kanaly.  C TAK -> 2P tez stabilny, przejscie nie startuje samo (konflikt 877 / 881 wraca; foton
   z konta wymagalby wyzwalacza).  C NIE przy A TAK -> 2P schodzi, 1S trzyma: kandydat na emisje z konta -- policzyc tempo wobec
   tau 2p = 1,600(4) ns (Bickel, Goodman 1966; 2P Ps bez pomiaru).  Kod silnika bez zmian; program bazowy bez zmian (decyzja autora).
+
+UZUPELNIENIE 1 (2026-12-29 16:14:52)
+CZASY: build 14:04:42; K1 przed biegami; 8 biegow 14:05 - 16:13:38 (ALLDONE), wszystkie z # END, bez STOP, pliki .err puste.
+ODSTEPSTWA: brak w kodzie i regulach.  Analiza ana1404.py bez zmian, wynik out/ana1404.txt.
+WYNIKI (okno = druga polowa biegu; "wypr." = -sum WL; udzialy wzgledem wypr.):
+  K1: TAK (R_H_F0, R_Ps_o: LLACC 0 bajtowo = local1325).
+  1S wodor F=0: wypr. 6,467e-2 Ha (2,357e-6 Ha = 4,30e-6 |E| na obieg); praca psi 0,0018; dEf 0,9982; dE orbity -0,9982.
+     Ef rosnie liniowo 3,0e-6 -> 4,87e-2 -> 1,133e-1 Ha.  <J> - <J>_R = -9,17e-2; <E> - <E>_R = -0,1060 Ha.
+  1S wodor F=1: to samo do 4 cyfr (wypr. 6,467e-2, psi 0,0018, dEf 0,9982, dJ -9,17e-2, dE -0,1060 Ha).
+  1S p-Ps: wypr. 5,098e-2 Ha (1,71e-5 |E| na obieg); praca psi 0,9808; dEf 0,0192; dE orbity +0,0024.
+     dJ -1,03e-5; dE +1,96e-6 Ha = +12 917 MHz = +53,4 ueV.
+  1S o-Ps: wypr. 5,097e-2 Ha; psi 0,9808; dEf 0,0192; dE orbity +0,0024; dJ -9,67e-6; dE +2,26e-6 Ha = +14 887 MHz = +61,6 ueV.
+  2P wodor F=0: wypr. 1,010e-4 Ha (4,07e-7 |E| na obieg); psi 1,0047; dEf -0,0040; Ef konczy na 9e-13.
+     dJ -1,07e-6; dE -1,38e-7 Ha = -908 MHz = -3,75 ueV.
+  2P wodor F=1: psi 1,0046; dEf -0,0040; dJ -1,07e-6; dE -876 MHz = -3,62 ueV.
+  2P p-Ps: wypr. 6,50e-5 Ha (1,05e-6 |E| na obieg); psi 0,9914; dEf 0,0086; dJ -1,80e-7; dE -66,0 MHz = -0,273 ueV.
+  2P o-Ps: psi 0,9923; dEf 0,0077; dJ -1,79e-7; dE -65,7 MHz = -0,272 ueV.
+WERDYKTY:
+  A (GLOWNA, 1S): NIE.  Wodor F=0: NIE, F=1: NIE (pole nie oddaje: konto przejmuje 99,8 % i orbita spada).
+     p-Ps: TAK, o-Ps: TAK (pole oddaje 98 %).
+  C (2P): TAK we wszystkich 4 kanalach.  Przejscie 2P -> 1S nie startuje samo.
+PO FAKCIE (nie werdykt):
+  (a) Wodor 1S to klasyczny spadek po spirali kolowej.  Co 5000 obiegow: J 1,000 -> 0,9125, E -0,4997 -> -0,6001 Ha,
+      r 1,0005 -> 0,833, Ef 3e-6 -> 0,100 Ha.  Orbita schodzi PONIZEJ 1S; konto pola rosnie bez granicy, nic go nie oddaje.
+  (b) Hipoteza (nie sprawdzona): sila prowadzaca ma w wodorze KAPPA -2e-7, w Ps -4e-6 (20 razy wiecej).
+      W 2P wodoru strata na obieg jest 46 razy mniejsza niz w 1S i prowadzenie nadaza; w 1S nie nadaza.
+  (c) p-Ps i o-Ps 1S: E i J stoja, ale ksztalt orbity nie.  rmin 0,268 -> 0,528, rmax 3,735 -> 3,470,
+      e 0,866 -> 0,736 do t 2,8e5 i dalej maleje.  Blokada trzyma J i E, nie trzyma mimosrodu Langera.
+      2P Ps: e 0,661 trzyma sie (rmin 2,708, rmax 13,291).
+  (d) Wszystkie 3 progi (0,1 wypr. dla konta, 1e-4 dla J, brak progu dla E) byly luzne wobec MHz.
+      Przesuniecia 1S Ps (+13 / +15 GHz) i 2P wodoru (-0,9 GHz) sa duze wobec linii.
+DECYZJA: obraz "punkt promieniuje do pola, pole oddaje" w obecnej postaci (konto GBAL plus prowadzenie psi) nie utrzymuje 1S wodoru.
+  W Ps go utrzymuje, kosztem przesuniecia o ~13-15 GHz i dryfu mimosrodu.  2P nie schodzi samo w zadnym kanale, wiec przejscia z konta nie ma.
+  Program bazowy bez zmian (SAVG zostaje).  Kod silnika bez zmian.

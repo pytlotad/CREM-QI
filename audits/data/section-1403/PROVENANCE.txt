@@ -1,3 +1,4 @@
 Audyt 1403 -- zrodlo |psi|^2 (RR 2) zamiast zwrotu w programie bazowym local1325, MODE 1.
 Polecenie: "Zgodnie z rekomendacja" po 1402.
 Pliki: prereg1403.txt; runs/jobs1403.py (linie R z ../section-1325/runs/jobs1325.py B; LL 0 SRET 0 SAVG 0; P: RR 2 TEND 3e5, K: RR 1 TEND 6e4); runs/all.sh (build local1325 do scratch s1403, xargs -P 3); ana1403.py (porownanie z biegami R 1325 z archiwow).  Biegi -> out/runs/, log out/runs1403.log.  Przed biegami: commit.
+Po odczycie (2026-12-29 13:55:04): ana1403 -> out/ana1403.txt (K NIE: Ps 0,0463; D TAK; B TAK); post1403.py -> out/post1403.txt (udzial 3 harmonicznych 0,04636 przy e 0,866); UZUPELNIENIE 1; biegi w runs/runs1403.tar.xz.

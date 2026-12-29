@@ -26,3 +26,27 @@ DECYZJA (z gory): D i B TAK -> w programie bazowym zwrot (SAVG) mozna zastapic z
   wyprowadzone przy wpisanej postaci zrodla, obie konstrukcje rownowazne w liniach do progu B); program bazowy bez zmian (zmiana linii
   bazowej -- decyzja autora).  D NIE -> |psi|^2 w MODE 1 swieci: podac wspolczynnik i przyczyne (szew fazy, precesja); zwrot zostaje.
   B NIE -> ciemnosc |psi|^2 zmienia poziomy: podac przesuniecia w MHz / nm / ueV.  Silnik bez zmian.
+
+UZUPELNIENIE 1 (2026-12-29 13:55:04)
+CZASY: build 11:55:08; 8 biegow, ostatni P_Ps_p 13:54:09; wszystkie z END, bez STOP, .err puste.  ana1403.py bez zmian (out/ana1403.txt).
+ODSTEPSTWA: brak w preregu.  Po wyniku dodany post1403.py (po fakcie, nie werdykt) -> out/post1403.txt.
+WYNIKI (kazdy kanal osobno):
+  K (RR 1, pierwsze 20 %): wodor F = 0 i F = 1 1,0057 odniesienia; p-Ps 0,0463, o-Ps 0,0463.  Wodor schodzi klasycznie (E -0,49973591
+    -> -0,51509 przy 6e4 j.a.).
+  D (RR 2, druga polowa): |sum Wrr| / (odn. x n) wodor F = 0 i F = 1 8,24e-11 (max na obieg 1,65e-10), p-Ps 7,70e-12, o-Ps 7,71e-12;
+    malejace w oknach (wodor 1,37e-10 -> 4,58e-11, Ps 1,28e-11 -> 4,28e-12).  Pole psi doplaca (Wp / odn. x n) 1,86e-5 / 1,88e-5
+    (wodor F = 0 / F = 1), 7,1e-3 (p-Ps i o-Ps).
+  B (ostatnie 10 %, P - R): wodor F = 0 dJ +1,64e-9, dE +1,584e-9 Ha = +10,42 MHz = +0,0431 ueV; F = 1 +1,64e-9, +1,546e-9 Ha =
+    +10,17 MHz = +0,0421 ueV; p-Ps +2,53e-8, +7,07e-8 Ha = +464,9 MHz = +1,923 ueV; o-Ps +2,44e-8, +7,01e-8 Ha = +461,1 MHz = +1,907 ueV.
+WERDYKTY: K NIE (wodor TAK, Ps NIE).  D (GLOWNA) TAK.  B TAK.
+PO FAKCIE (nie werdykt): (1) K w Ps: dopasowanie oporu RR (c0 + 3 harmoniczne) obejmuje dla elipsy Langera e = 0,866 tylko 0,04636
+  sredniej |r''|^2 (post1403: e 0 -> 1,00000, e 0,661 -> 0,43989, e 0,866 -> 0,04636) -- zgodnie z K 0,0463; detektor RR w Ps widzi
+  ~4,6 % mocy, wiec ciemnosc Ps przy RR 2 jest ograniczona tylko do ~7,7e-12 / 0,046 = 1,7e-10 pelnej mocy -- nadal ciemny.  W wodorze
+  (kolo L 1) detektor pelny.  (2) Prog B 1e-6 Ha byl za luzny: przesuniecie poziomu 1S po zamianie zwrotu na zrodlo |psi|^2 wynosi
+  +10,4 / +10,2 MHz (wodor F = 0 / F = 1) i +465 / +461 MHz (p-Ps / o-Ps); w 1325 sam bieg R dryfowal miedzy polowkami o -0,39 MHz
+  (wodor) i -198 MHz (Ps), wiec przesuniecie wodoru jest realne (~27 x dryf), w Ps porownywalne z dryfem.  Przyczyna (hipoteza):
+  chwilowa resztka LL - SAVG w biegu bazowym (srednio zero, ale nie chwilowo).  Kanaly spinowe roznia sie tylko o 0,25 MHz (wodor)
+  i 3,8 MHz (Ps).
+DECYZJA: wg reguly z gory (D i B TAK): w programie bazowym zwrot SAVG mozna zastapic zrodlem |psi|^2 bez utraty blokad; ciemnosc =
+  import postaci |psi|^2, bez osobnego czlonu oddajacego energie; obie konstrukcje roznia sie poziomem 1S o ~10 MHz (wodor) i ~460 MHz
+  (Ps) -- zapis w bilansie i tabeli stanu.  Program bazowy bez zmian (zmiana linii bazowej = decyzja autora).  Silnik bez zmian.

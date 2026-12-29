@@ -158,6 +158,7 @@ $t=5\cdot10^3$ a.u.
 | 3.1 | persistence of the Ps circle up to $5.2\cdot10^6$ a.u. (beyond $\tau$ of p-Ps) | 1400 | `local1325.cpp` |
 | 3.1 | $E=$ Bohr($J$); dark state | 954; 876, 877 | `local952.cpp`; `local876.cpp`, `local877.cpp` |
 | 3.1 | darkness in the base program: Larmor power and its return | 1402 | offline (R runs of `local1325.cpp`) |
+| 3.1 | the source $\lvert\psi\rvert^2$ instead of the return in the base program | 1403 | `local1325.cpp` |
 | 3.1 | $L$ and $J_r$ as attractors | 1017; 953; 1018 | `local1017.cpp`; `local952.cpp`; `lock744.cpp` |
 | 3.2 | Sommerfeld, apsidal precession | 906–945 | `local904.cpp`, `local923.cpp` |
 | 3.2 | recoil = two-body Darwin | 1169; 1263 | `local1159.cpp`; `local1244.cpp` |
@@ -212,7 +213,7 @@ $J_b\approx1.542$, equally for hydrogen and Ps [1273, 1274]. From below, the lev
 attracts from ~0.38 upwards, and the capture $0.95\to1$ takes $3.84\cdot10^5$ a.u. in hydrogen and $1.93\cdot10^5$ a.u. in Ps,
 in agreement with a simple ring model [1275]; the drift rate of line A is shown in Fig. 1 and the course of capture in Fig. 2
 [1333]. The energy equals the Bohr energy at the given $J$ to $4.6\cdot10^{-6}$,
-independently of $L$ [954]. The locked state is dark, with the factor $R=(\Gamma T/\pi)^2$ [876, 877], when the density $|\psi|^2$ of the field radiates. In the base program (the line from 901) this mechanism is switched off: the particle radiates the full Larmor power and an explicit return (`SAVG 1`) gives it back to $10^{-8}$, so there the darkness is a modelling choice [1402].
+independently of $L$ [954]. The locked state is dark, with the factor $R=(\Gamma T/\pi)^2$ [876, 877], when the density $|\psi|^2$ of the field radiates. In the base program (the line from 901) this mechanism is switched off: the particle radiates the full Larmor power and an explicit return (`SAVG 1`) gives it back to $10^{-8}$, so there the darkness is a modelling choice [1402]. The return can be replaced by the source $|\psi|^2$ (`RR 2`): the 1S state is then dark ($8\cdot10^{-11}$ of the Larmor power in hydrogen, $8\cdot10^{-12}$ in Ps), and the locks hold [1403].
 
 ![Fig. 1. Drift rate dJ/dt versus starting J, hydrogen F = 0 and Ps o-Ps; F = 1 and p-Ps identical to 4 digits](figures/prototyp/fig1_dryf.svg)
 

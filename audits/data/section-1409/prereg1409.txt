@@ -27,3 +27,17 @@ DECYZJA (z gory): H1409c, H1409p TAK -> opcja zostaje (poza domyslna sciezka); p
   Wodor F = 0 / F = 1, p-Ps / o-Ps: biegi regresji bez pola -- bez zmian z konstrukcji (sprawdza H1409c).
 UJAWNIENIA: brak biegow przed preregiem; przeglad kodu (electrodynamics.hpp 4224, 4877, 6018; secular_spin_orbit.hpp 421; crem_interactions.cpp
   --external-field).  Walidacji nie uruchamiam (hook prywatnosci) -- skrypt dla autora.
+
+UZUPELNIENIE 1 (2026-12-29 20:29:33)
+CZASY: sonda p1409 19:21:49; budowa old / new 19:23-19:24; regresja 12 biegow -P 1 do 20:29:23 (out/reg1409.log).
+ODSTEPSTWA: brak.
+WYNIKI:
+  H1409p: 48 przypadkow (elektron / proton, v 0 i 0,01 c, E 1 / 100 / 1e4 V/cm, suma chwilowa i opozniona):
+    F_z(pole) - F_z(0) = q E; max wzgl. 1,231e-16 (zaokraglenie) (out/p1409.txt).
+  H1409c: old 28b447f8 / new 3f01e9d2, biegi 1, 2, L2, 5Ps, 5H, 6: 6/6 SAME (out/regression1409.txt).
+    Wodor F = 0 / F = 1 oraz p-Ps / o-Ps (biegi bez pola): bez zmian bajt w bajt.
+  H1409v: czeka na walidacje autora (bash audits/data/section-1409/runs/val.sh).
+WERDYKTY: H1409p TAK; H1409c TAK; H1409v -- otwarte.
+PO FAKCIE (nie werdykt): sonda sprawdza tylko czlon qE sily; dynamika orbity w polu (Stark, gaszenie 2S) -- etap 2.
+DECYZJA: opcja zostaje poza domyslna sciezka; po walidacji autora (UZUPELNIENIE 2) zapis w Model.md / README / Artykul / logu;
+  kopia drzewa r1409 w scratch zostaje do walidacji.

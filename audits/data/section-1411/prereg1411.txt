@@ -40,3 +40,39 @@ UJAWNIENIA:
   - Nadsubtelna 2S (177,6 MHz) pominieta: F = 0 i F = 1 maja z konstrukcji to samo G_S; roznice tylko z energii fotonu.
   - Pilotaz czasu: przed seria uruchamiam 1 bieg przy 100 V/cm (F = 0) tylko po czas sciany; jego wynik nie wchodzi do analizy.
   - Progi 1 %, 3 / sqrt(N), 5 %, 0,1 ustalone przed liczeniem.
+
+UZUPELNIENIE 1 (2026-12-30 19:50:44)
+CZASY: regresja + sonda (runs/reg.sh) koniec 2026-12-29 23:39; biegi 2S (runs/run2.sh, -P 2): Z 23:40, S50 2026-12-30 12:46 / 12:49
+  (sciana 47162 / 47356 s), S100 19:39 / 19:49 (sciana 24815 / 25222 s); analiza ana1411.py 19:50 (out/ana1411.txt).
+ODSTEPSTWA: (1) biegi 2S przez sonde p1411r (estimateCremCollapse), nie crem_interactions -- eksperymenty 1 / 2 odmawiaja pary
+  proton+elektron (pilotaz 22:31, zapisane w PROVENANCE przed biegami glownymi); (2) biegi glowne crem_interactions w reg.sh skonczyly
+  sie tym samym bledem -- nie sa danymi; (3) budzet sciany 900 s na bieg (domyslny sondy p693) -- prereg go nie ustalal.
+WYNIKI:
+  Sonda: G_S / E^2 = 2810,287 s^-1 (V/cm)^-2 (+0,378 % wobec 2799,7); 2S-2P1/2 1057,8341 MHz (pomiar 1057,845; -0,0109 MHz),
+    2S-2P3/2 9911,2102 MHz (+0,0102 MHz); pudlo 1408: przezywalnosc min 0,000, max 0,896.
+  Regresja old 2894463d / new 415c50e1: 6 / 6 SAME (1, 2, L2, 5Ps, 5H, 6).
+  Z (E = 0), F = 0 i F = 1: po 4 biegi, stop 4 (EmissionChannelClosed), 0 fotonow.
+  S50, F = 0: 64 biegi, ukonczone 23, cenzurowane 41 (64 %); t = 4,1746e-8 s, 1/G_S = 1,4233e-7 s, t G_S - 1 = -0,7067 (granica 0,6255).
+  S50, F = 1: identycznie (23 / 41; t = 4,1746e-8 s; -0,7067).
+  S100, F = 0: 64 biegi, ukonczone 60, cenzurowane 4 (6,25 %); t = 3,2982e-8 s, 1/G_S = 3,5584e-8 s, t G_S - 1 = -0,0731 (granica 0,3873).
+  S100, F = 1: identycznie (60 / 4; t = 3,2982e-8 s; -0,0731).
+  Kazdy ukonczony bieg: 1 foton S (harmoniczna 1), n przed 2, L przed 1/2, stan koncowy n = 1 (stop 4).
+  Foton S: F = 0 2466062332,588 MHz = 121,567267 nm = 10,198814 eV; F = 1 2466061089,015 MHz = 121,567328 nm = 10,198809 eV.
+    Pomiar (1S-2S, Parthey 2011 PRL 107, 203001; F = 0 ze srodka + 3/4 (HFS 1S - HFS 2S)): F = 0 2466062345,324 MHz -> -12,736 MHz
+    (-0,0527 ueV); F = 1 2466061102,475 MHz -> -13,460 MHz (-0,0557 ueV).
+WERDYKTY: H1411c TAK.  H1411p TAK.  H1411L TAK.  H1411z TAK (F = 0 i F = 1).
+  H1411d NIE: cenzurowane 64 % (S50) i 6,25 % (S100) > 5 % w obu kanalach; przy S50 takze |t G_S - 1| = 0,707 > 0,626.
+    Przy S100 warunek czasu na ukonczonych spelniony (0,073 <= 0,387), warunek fotonu i stanu koncowego spelniony we wszystkich zestawach.
+  H1411v: czeka na walidacje autora (runs/val.sh).
+PO FAKCIE (nie werdykt):
+  - Biegi cenzurowane konczy budzet sciany (stop 0 = None, tau nan); sonda nie drukuje czasu symulacji osiagnietego przy ucieciu, wiec
+    estymator z cenzura (liczba fotonow / suma czasow ekspozycji) nie jest dostepny.  Srednia z ukonczonych jest obciazona w dol
+    (ucieta wykladnicza): przy S50 ukonczylo 36 %, wiec t = 0,29 / G_S jest oczekiwanym skutkiem uciecia, nie tempa.
+  - Koszt: ok. 740 s sciany na bieg przy 50 V/cm i ok. 390 s przy 100 V/cm -- ~1e8 / ~3e7 orbit n = 2 do fotonu, skok ograniczony
+    maxOrbitsSkippedAtOnce = 200000, czyli setki punktow kontrolnych na bieg (audyt 328: skok do fotonu, ale w limicie).
+  - F = 0 i F = 1 maja identyczne czasy: te same ziarna i G_S bez nadsubtelnej (ujawnione w preregu) -- rownosc z konstrukcji, nie wynik.
+  - Rozbieznosc energii fotonu ~ -13 MHz = poziomy silnika 1S / 2S (nie regula S).
+DECYZJA: zgodnie z preregiem H1411d NIE -> diagnoza przed zapisem w Model.md.  Diagnoza czesciowa: foton (harmoniczna, stan koncowy,
+  energia) i zamkniecie (Z) poprawne; tempa nie obalono ani nie potwierdzono -- test rozstrzygnal budzet sciany, nie hazard.  Regula S
+  zostaje w kodzie (bez pola E nic nie zmienia: H1411c), opis w Model.md czeka na diagnoze hazardu: sonda z czasem symulacji przy ucieciu
+  (estymator z cenzura) i budzetem / skokiem bez limitu 200000 orbit -- nowy prereg.  Walidacja autora (H1411v) teraz.

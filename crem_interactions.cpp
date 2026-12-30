@@ -6947,7 +6947,7 @@ int main(int argc, char** argv) {
     if (externalElectricFieldVoltsPerCm > 0.0) {   // audit 1409: printed only when set, so default output is unchanged
         gExternalElectricField = Vec3{0.0, 0.0, externalElectricFieldVoltsPerCm*100.0};
         std::cout << "External electric field: " << externalElectricFieldVoltsPerCm
-                  << " V/cm along (0, 0, 1) of the laboratory.  Dynamics only: no Stark rule for photons.\n";
+                  << " V/cm along (0, 0, 1) of the laboratory.  Stark photon rule S (audit 1411) for 2S of non-antiparticle pairs; no -qE.r in rule energies.\n";
     }
     if (zeroPointScale > 0.0) {
         // Band centred on the pair's own orbital angular frequency, which for

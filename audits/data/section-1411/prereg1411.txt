@@ -76,3 +76,15 @@ DECYZJA: zgodnie z preregiem H1411d NIE -> diagnoza przed zapisem w Model.md.  D
   energia) i zamkniecie (Z) poprawne; tempa nie obalono ani nie potwierdzono -- test rozstrzygnal budzet sciany, nie hazard.  Regula S
   zostaje w kodzie (bez pola E nic nie zmienia: H1411c), opis w Model.md czeka na diagnoze hazardu: sonda z czasem symulacji przy ucieciu
   (estymator z cenzura) i budzetem / skokiem bez limitu 200000 orbit -- nowy prereg.  Walidacja autora (H1411v) teraz.
+
+UZUPELNIENIE 2 (2026-12-30 20:03:56)
+CZASY: walidacja autora (runs/val.sh) out/validation1411.txt 2026-12-30 20:02; odczyt 20:03.
+ODSTEPSTWA: brak w walidacji.  Po walidacji zmiana tylko wydruku i komentarzy (print-only): komunikat startowy crem_interactions przy
+  --external-electric-field > 0 ("Dynamics only: no Stark rule for photons" -> opis reguly S) oraz komentarze configuration_panel.hpp /
+  pair_configuration.hpp; wypisywany tylko przy polu > 0, wiec domyslny wydruk, regresja i walidacja bez zmian; skladnia g++ OK.
+WYNIKI: validation verdict PASS, EXIT 0; algebraic 30/30, numerical regressions 25/25, convergence 10/10, balances 2/2, domain 5/5 (72/72).
+  Wobec validation1409.txt (bez 1. linii) roznica tylko w 6 liniach czasowych: branch speedup, coherent/LL cost, validation wall,
+  field-step rate, estimated s/ps, czas sekcji 2p / 3d.
+WERDYKTY: H1411v TAK.
+DECYZJA: regula S zostaje w kodzie (poza sciezka domyslna, tylko z polem E); wpis w Model.md jako regula z tempem NIEPOTWIERDZONYM
+  (H1411d NIE przez cenzure budzetu sciany); nowy import nie numerowany do diagnozy tempa (estymator z cenzura, nowy prereg).

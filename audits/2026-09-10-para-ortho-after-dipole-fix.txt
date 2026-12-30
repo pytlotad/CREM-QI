@@ -16497,6 +16497,8 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1409b. DECYZJA.  Opcja zostaje poza domyslna sciezka (bez pedu ukrytego dla E, czlonu -qE.r i reguly Starka); etap 2: 2S wodoru w polu E w silniku, F = 0 / F = 1.
 1410.  Torus 2S w polu E (offline, p1410.py, model sekularny n 2): H1410 TAK (L <= 0,522 do 250 V/cm, przezywalnosc 1, wbrew Lamb 1950), H1410p TAK (prog 3273 V/cm, separatrysa), H1410k TAK w czesci Omega (rampa nie wykonana; po fakcie = A do 1e-4).
 1410b. DECYZJA.  Galaz sekularna E w silniku sama nie zgasi 2S; potrzebna regula fotonowa Starka (tempo Q + B, 1408); kod bez zmian.
+1411.  Regula fotonowa Starka S w silniku (starkQuenchRate, tylko z polem E): H1411c TAK (6/6 SAME), H1411p TAK (G_S/E^2 2810,3, +0,378 %), H1411L TAK, H1411z TAK (F 0 i F 1), H1411v TAK (72/72); H1411d NIE -- cenzura budzetu sciany 64 % (50 V/cm) i 6,25 % (100 V/cm); przy 100 V/cm czas ukonczonych -0,073 (granica 0,387); foton F 0 -12,74 MHz, F 1 -13,46 MHz od 1S-2S.
+1411b. DECYZJA.  Regula S zostaje (poza sciezka domyslna); tempo niepotwierdzone; diagnoza estymatorem z cenzura, nowy prereg; import bez numeru.
 1143b. DECYZJA (autor).  Czynnik L / (L - MS2) wyprowadzony we wszystkich stanach (proton skonczony); a_e import.
 1142. Poprawka mu -> mu^2 i proba g = 1 przy k 1,0 (section-1142; 5 biegow).
 1142a. WYNIK.  H1142c TAK, H1142p TAK (2P1/2 -4,174 / -4,113, 2P3/2 +2,142 / +2,153 MHz wobec -4,273 / +2,048), H1142f NIE (przewidziane).

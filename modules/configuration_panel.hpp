@@ -659,7 +659,7 @@ inline double externalFieldMicroTesla = -1.0;
 // Audit 1409: uniform static external electric field in V/cm along +z of the laboratory (--external-electric-field).
 // OFF THE MAIN PATH: any nonzero value.  Zero (the default) is the historical behaviour, bit for bit; no committed
 // result before 1409 used it.  It changes the dynamics only (Lorentz force, local field, secular spin); the photon
-// rules have no Stark rule and the orbit energy used by the rules has no -q E.r term.
+// rules get only the Stark rule S of audit 1411 (2S quench, n = 2, |L| < hbar); the orbit energy used by the rules has no -q E.r term.
 inline double externalElectricFieldVoltsPerCm = 0.0;
 
 // -------------------------------------------------------------------

@@ -1,0 +1,34 @@
+PREREG 1412 2026-12-30 20:07:23
+Audyt 1412: diagnoza tempa reguly fotonowej Starka S (1411) w biegach silnika -- estymator z cenzura (fotony / suma ekspozycji),
+  wodor 2S, F = 0 i F = 1 osobno, E = 100 i 200 V/cm; silnik bez zmian (sonda drukuje czas symulacji przy ucieciu)
+
+POLECENIE: "Zgodnie z rekomendacja" po 1411 (kandydat 1: diagnoza tempa reguly S).
+TLO: 1411 -- regula S w silniku (starkQuenchRate, tylko z polem E); sonda G_S / E^2 = 2810,287 s^-1 (V/cm)^-2; H1411d NIE przez cenzure
+  budzetu sciany 900 s (64 % przy 50 V/cm, 6,25 % przy 100 V/cm); sonda p1411r nie drukowala czasu symulacji biegow ucietych, wiec
+  srednia z ukonczonych byla obciazona.  Silnik zapisuje ten czas w CremCollapseEstimate::calibrationSeconds (wyjscie budzetu:
+  simulatedTimeTotal, outcome ObservationLimit); dla biegu z fotonem i zatrzymaniem calibrationSeconds = lifetimeSeconds.
+SONDA p1412r.cpp = p1411r.cpp + w linii END: calibrationSeconds (%.12e) i calibrationOutcome (int); ziarno splitMix64(SEEDBASE + i)
+  (env SEEDBASE).  Bez zmiany silnika (commit kodu = ff6d6d7d, ten sam kod co walidacja 1411 poza wydrukiem startowym crem_interactions).
+BIEGI (runs/run.sh): PAIR proton,electron, QSPIN 1, NLEV 2, LFRAC 0,25, Poisson, CREM_EMISSION_REACH=1, BUDGET 1800 s, 64 biegi na zestaw:
+  E100_p1 (F = 0, PHEN 1, SEEDBASE 1412000), E100_p2 (F = 1, PHEN 2, SEEDBASE 1412100), E200_p1 (F = 0, 1412200), E200_p2 (F = 1, 1412300);
+  osobne ziarna dla kanalow (w 1411 te same ziarna dawaly F = 0 = F = 1 bit w bit); -P 3, nice 5, ulimit -v 4000000.
+ESTYMATOR: na zestaw N_ph = liczba biegow z fotonem S; ekspozycja T_i = czas fotonu S (f[13] CREM_REACH) dla biegu z fotonem, calibrationSeconds
+  dla biegu bez fotonu; G_hat = N_ph / sum T_i; sigma wzgledne = 1 / sqrt(N_ph).  Odniesienie: G_S = 2810,287 E^2 (p1411.txt) -- 100 V/cm
+  2,810287e7 s^-1 (1/G 35,58 ns), 200 V/cm 1,124115e8 s^-1 (8,896 ns).
+HIPOTEZY:
+  H1412e (GLOWNA): |G_hat / G_S - 1| <= 3 / sqrt(N_ph) w kazdym z 4 zestawow, przy N_ph >= 30 (inaczej zestaw nierozstrzygniety = NIE).
+    Przewiduje TAK.
+  H1412q: kazdy bieg z fotonem ma dokladnie 1 foton, bedacy fotonem S (stark 1), harmoniczna 1, n przed 2, L przed 1/2, stop 4 (n = 1);
+    kazdy bieg bez fotonu ma stop 0 i calibrationSeconds skonczone > 0.
+  H1412k (zgodnosc ksiegowania): dla biegow z fotonem |calibrationSeconds / t_REACH - 1| <= 1e-8 (t_REACH drukowany %.9e).
+  H1412s (skala E^2): G_hat(200) / G_hat(100) zgodne z 4 w 3 sigma (sigma z obu zestawow, kanaly osobno).
+  Raport bez progu: Kaplan-Meier S(1/G_S) wobec exp(-1) na zestaw; sciana na bieg; energia fotonu (MHz, nm, eV) F = 0 / F = 1.
+DECYZJA (z gory): H1412e i H1412q TAK -> regula S potwierdzona w biegach; zapis w Model.md (wiersz, akapit) i zamkniecie H1411d jako
+  rozstrzygnietego tu; klasyfikacja importu jak w preregu 1411: rzut Borna (#5) z elementem reguly B (#18), bez nowego numeru.
+  H1412e NIE -> diagnoza hazardu (integralFactor, measuredElapsed, hazardOrbits) przed jakimkolwiek wpisem; kod bez zmian w tym audycie.
+UJAWNIENIA:
+  - Znane przed preregiem: w 1411 przy 100 V/cm srednia z 60 ukonczonych t G_S - 1 = -0,073; czas sciany ~6,4 min na bieg (100 V/cm).
+  - Przy 200 V/cm w (Rabiego) ~ porownywalne z dL, wiec wzor slabego pola jest tu poza swoja wiarygodnoscia wobec doswiadczenia; test
+    dotyczy tylko tego, czy silnik realizuje wlasna regule (G_S z sondy), nie zgodnosci z pomiarem.
+  - Prog 1e-8 dla H1412k po sprawdzeniu archiwum 1411 (S100_p1: max |tau / t_REACH - 1| = 3,3e-10, zaokraglenie wydruku);
+    progi 3 / sqrt(N), 30 ustalone przed biegami.  Szacunek czasu: 100 V/cm ~7 h na zestaw, 200 V/cm krocej -- nieznane.

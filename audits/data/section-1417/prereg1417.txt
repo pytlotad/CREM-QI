@@ -1,0 +1,49 @@
+PREREG 1417 2026-12-31 14:42:09
+Audyt 1417 -- bilans pola elektromagnetycznego w biegach 1325 (zwrot SAVG) i 1404 (konto pola LLACC): czastki oddaja energie polu EM,
+a calosc (dwie czastki + pole EM) ja zachowuje; ile pole EM oddaje samo, a ile znika na stale, i czy zgromadzenie fotonu z 2P daje
+czas zycia 2P.  Offline, z archiwow, bez biegow, kod bez zmian (prototyp i silnik).
+POLECENIE: "Wrocmy jeszcze do audytu 1404 - rozszerzmy ten obraz do tego: czastki (ladunki z momentami dipolowymi) oddaja energie polu
+  elektromagnetycznemu, ale calosc tj. uklad dwoch czastek i pole ja zachowuje"; po pytaniu autor wybral "Bilans offline (Recommended)"
+  (zamiast pola zamknietego z echem i zamiast konta 1404 oddajacego sila pola EM).
+DANE: biegi juz policzone, wszystkie z FEM 1 (audyt 921, wydruk calek pracy na obieg dla kazdej sily):
+  baza 1325: R_<kanal> (1S, TEND 3e5) i A_<kanal> (2P, TEND 2e5) z ../section-1325/runs/runs1325_H.tar.xz i runs1325_Ps.tar.xz
+    (SRET 1, SAVG 1, LL 1, XRET 1);
+  konto 1404: S1_<kanal> (1S) i P2_<kanal> (2P) z ../section-1404/runs/runs1404.tar.xz (SRET 0, SAVG 0, GBAL 1, LLACC 1).
+  Kanaly: H_F0 (wodor F = 0), H_F1 (F = 1), Ps_p (p-Ps), Ps_o (o-Ps).  Razem 16 biegow.  Wodor 2P w tych liniach: orbita kolowa n = 2
+  (E0 = 0); Ps 2P: elipsa e = 0,661; Ps 1S: e = 0,866; wodor 1S: kolo n = 1.
+  ana1417.py rozpakowuje do scratch x1417 tylko te 16 plikow .txt (i .err), kolumny bierze z naglowka "# k t ..." po nazwach.
+OKNO: druga polowa biegu (wiersze obiegu z t >= TEND / 2), jak w 1404.
+DEFINICJE (na obieg k, kolumny FEM): W_EM = WE + WB + WX + WL (praca pola EM na czastkach: LW elektryczne, LW magnetyczne, zwrot czlonu
+  wzajemnego XRET, samoreakcja LL); W_N = WS + Wg (praca sil spoza pola EM: zwrot SAVG/SRET oraz prowadzenie psi + chi po przycieciu,
+  kolumna Wg); K = Kev (energia kinetyczna sum (gamma - 1) m c^2 w chwili zdarzenia).
+  Pole EM zyskuje w obiegu G_EM = -W_EM.  Energia pola zwiazanego (Coulomb + Darwin) U = E - K (kolumna E = energia mechaniczna z
+  czlonem Darwina; E na koncu kroku, K interpolowane do zdarzenia -- niedopasowanie jednego kroku ujawnione z gory).
+  Czesc nieodwracalna (promieniowanie, nie wraca) Q = G_EM - dU.  "Wypromieniowane przez LL" P_LL = -sum WL.
+  Bilans calosci: dK + G_EM = W_N (czastki + pole EM zmieniaja sie tylko o prace sil spoza pola EM).
+HIPOTEZY:
+  K1 (dane): 16 biegow z "# END", bez STOP, kolumny WE WB WX WL WS Wg Kev E rmin rmax obecne, >= 100 obiegow w oknie.  Przewidywanie: TAK.
+  K2 (domkniecie ksiegi): w oknie |dK - (sum W_EM + sum W_N)| <= 1e-2 * P_LL w kazdym biegu.  Przewidywanie: TAK.
+    K2 NIE w biegu -> H1417a dla tego biegu NIEROZSTRZYGNIETE (ksiega niepelna).
+  H1417a (GLOWNA, pole EM nie oddaje samo): w kazdym z 16 biegow Q > 0 w oknie oraz q_k > 0 w >= 99 % obiegow okna
+    (q_k = -W_EM,k - dU_k).  Przewidywanie: TAK we wszystkich (pola opoznione; XRET znosi tylko czlon wzajemny 1/c^3, a 895 pokazal
+    resztke 2-10 % tego czlonu; samoreakcja LL tylko zabiera).  Werdykt osobno dla kazdego kanalu (wodor F = 0 / F = 1, p-Ps / o-Ps)
+    i stanu (1S / 2P), osobno baza i konto.
+  H1417t (zgromadzenie fotonu z 2P wobec pomiaru): tau_acc = E_gamma / (Q / T_okna) w biegach P2_H_F0 i P2_H_F1 (konto 1404, obraz
+    autora), E_gamma = (3/8) mu Ha (mu z naglowka, nierelatywistycznie, ujawnione); TAK, gdy |ln(tau_acc / tau_2p)| <= ln 2 przy
+    tau_2p = 1,600(4) ns (Bickel, Goodman 1966, pomiar wodoru 2P).  Przewidywanie: NIE.  Wiedza z gory: w 1404 wodor 2P wypromieniowal
+    przez LL 1,010e-4 Ha w oknie 1e5 j.a. (1,0e-9 Ha/j.a.), zgodnie z Larmorem dla kola n = 2 (a = 1/16): (2/3c^3)/256 = 1,01e-9;
+    stad tau_acc ~ 0,375 / 1,01e-9 = 3,7e8 j.a. ~ 9,0 ns, ok. 5,6 x pomiar.  Baza A_H_F0 / A_H_F1 raportowana, bez werdyktu.
+    Ps 2P: bez pomiaru czasu zycia -- tau_acc raportowane obok teorii 3,19 ns z dopiskiem "teoria, nie odniesienie".
+RAPORT (bez werdyktu): na kanal i stan: P_LL, Q, dU, sum W_N, udzial zwrotu pola EM 1 - Q / P_LL, moc Q / T, wahanie pola zwiazanego
+  w obiegu 1/rmin - 1/rmax (mediana okna) wobec E_gamma (czy pole zwiazane przechowuje odwracalnie wiecej niz foton), kto placi
+  (W_N / Q), dla 1S tempo Q na obieg wzgledem |E|; czas w ns, energie w Ha, MHz i ueV.
+DECYZJA (z gory):
+  H1417a TAK -> w modelu pole EM samo energii nie oddaje: calosc czastki + pole EM zachowuje sie tylko wtedy, gdy liczy sie tez
+    zrodlo spoza pola EM (zwrot SAVG w bazie, psi w koncie).  Obraz autora wymaga, by tym zrodlem bylo pole EM -- kandydat: pole
+    zamkniete (echo, wybor odrzucony teraz) albo psi jako czesc pola EM.
+  H1417a NIE w jakims biegu -> wskazac skladowa (WE, WB, WX, WL), ktora oddaje, i tempo.
+  H1417t TAK -> zgromadzenie fotonu z mocy promieniowania 2P daje czas zycia zgodny z pomiarem w granicy 2x: kandydat na wyzwalacz
+    przeskoku "konto = E_gamma".  H1417t NIE -> podac stosunek; zgromadzenie przy orbicie kolowej 2P nie daje tempa 2P.
+  Kod silnika i prototypu bez zmian.
+UJAWNIENIA: liczby 1404 (P_LL, udzialy psi / konta, Ef) znane z UZUPELNIENIA 1404; kolumny FEM biegow 1325 i 1404 nie byly czytane
+  (tylko nazwy plikow w archiwach i linie zadan jobs1325.py / jobs1404.py).  Analiza ana1417.py powstaje po tym preregu.

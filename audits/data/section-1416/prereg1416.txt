@@ -38,3 +38,12 @@ UJAWNIENIA:
     z konstrukcji; spin protonu pominiety), brak czesci szybkiej (1397/1398: pomijalna, ~1e-5 MHz).  Klasyczny wynik drugiego rzedu
     zalezy od pochodnych lokalnych H, nie od skonczonych luk -- stad wynik zalezy od tych wyborow.
   - Progi 15 %, 5 %, 1 %, 1e-8, 0,5 przed liczeniem.  1414 liczy sie rownolegle (inny audyt).
+
+POPRAWKA PRZED LICZENIEM (2026-12-31 10:19:57)
+  Test czasu RK4 (0,35 ns rampy, 256 orientacji, ze spinem, 50 V/cm; rampa zbyt krotka na adiabatycznosc, wynik bez znaczenia,
+  ujawniony: dE -6,9 MHz): wiezy po 1540 krokach 3,6e-6 (prog K3 1e-8), ekstrapolacja na 30 ns ~3e-3 -> RK4 nie spelni K3, a blad energii
+  bylby ~10 MHz.  Zmiana calkowania (przed werdyktem): rozszczepienie Stranga z dokladnych przeplywow -- H0(|L|, L.S): L i S obrot wokol
+  J = L + S z predkoscia (dH/d(L.S)) |J|, a w ukladzie wspolobrotowym obrot wokol L z predkoscia dH/d|L| - (dH/d(L.S)) |L|;
+  H_F = -(3/2) n F a_z: J+ = (L + a)/2 obrot wokol z z -c, J- = (L - a)/2 z +c, c = (3/2) n F.  Schemat F(dt/2) H0(dt) F(dt/2),
+  krok = okres 21,9 GHz / 100.  Wiezy zachowane co do zaokraglen; blad energii ograniczony (symplektyczny), O((Omega dt)^2) wzgledem
+  przesuniecia.  Reszta preregu (model, hipotezy, progi, K2 jako test adiabatycznosci, K3 z progiem 1e-8) bez zmian.

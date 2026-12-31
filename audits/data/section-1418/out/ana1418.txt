@@ -6,7 +6,26 @@ Audyt 1418 -- przesuniecie Starka fotonu S (regula S, czesc rzeczywista rezolwen
   old vs new 5H SAME
   old vs new 6 SAME
 H1418r: TAK
-H1418v: brak pliku walidacji (uruchamia autor)
+walidacja: EXIT 0; PASS 6 (1413: 6); linii 245 (1413: 245)
+  rozne:
+    1413: branch speedup:     1.7117416
+    1418: branch speedup:     1.7662636
+  rozne:
+    1413: coherent/LL cost:   0.9981354
+    1418: coherent/LL cost:   0.98804763
+  rozne:
+    1413: validation wall:    66.80193 s
+    1418: validation wall:    67.603518 s
+  rozne:
+    1413: field-step rate:    3.5328321 steps/s
+    1418: field-step rate:    3.4909426 steps/s
+  rozne:
+    1413: estimated s/ps:     5.8474106e+08
+    1418: estimated s/ps:     5.9175765e+08
+  rozne:
+    1413:   worst |tau/tau_1s - 1| 2.79341e-11 (limit 1e-5), worst 3d line - 2p line 1.77636e-15 eV (limit 1e-8), closest 2p lines 1.81377e-05 eV (> 1e-6), 383.536 s
+    1418:   worst |tau/tau_1s - 1| 2.79341e-11 (limit 1e-5), worst 3d line - 2p line 1.77636e-15 eV (limit 1e-8), closest 2p lines 1.81377e-05 eV (> 1e-6), 398.895 s
+H1418v: ocena wg preregu po przejrzeniu roznic powyzej (EXIT 0, PASS jak 1413, roznice tylko czas / koszt)
 S50_p1 (50 V/cm, F = 0): H1418b 16/16 identycznych -> TAK; fotony S 16, shift 9.114317 MHz = 0.03769 ueV (oczekiwane 9.114318 MHz), max |shift/oczek - 1| 1.99e-07, max |SSHIFT, E_lab - E_REACH vs kolumna 16| 7.43e-11, foton z Dopplerem 16 -> H1418s TAK
     foton S 2466062341.702 MHz = 121.567267 nm = 10.198814 eV; teoria (nie odniesienie): QM 3 poziomy +9.029 MHz (shift / QM 1.0094), kappa 9.000 MHz (shift / kappa 1.0127)
 S50_p2 (50 V/cm, F = 1): H1418b 16/16 identycznych -> TAK; fotony S 16, shift 9.114317 MHz = 0.03769 ueV (oczekiwane 9.114318 MHz), max |shift/oczek - 1| 1.99e-07, max |SSHIFT, E_lab - E_REACH vs kolumna 16| 7.43e-11, foton z Dopplerem 16 -> H1418s TAK

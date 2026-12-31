@@ -63,3 +63,14 @@ PO FAKCIE (nie werdykt): teoria, nie odniesienie: shift / QM 3 poziomy = 1,009 /
   element w/2pi ~ 770 MHz jest porownywalny z D_L = 1058 MHz (odpychanie poziomow wychodzi poza rozwiniecie).  Pomiaru brak.
 DECYZJA: po walidacji (H1418v TAK) przesuniecie zostaje w silniku (tylko E > 0).  Granica stosowalnosci: slabe pole (w << D_L);
   kandydaci: zaleznosc od F (nadsubtelna 2S / 2P1/2), test przelacznika na Ps, rezolwenta poza drugim rzedem dla silnych pol.
+
+UZUPELNIENIE 2 (2026-12-31 16:31:43)
+CZASY: walidacja (runs/val.sh, uruchomil autor) zakonczona 16:25 -> out/validation1418.txt; ana1418.py ponownie 16:31.
+ODSTEPSTWA: brak nowych.
+WYNIKI: H1418v: EXIT 0, "Enforced checks: 72/72", "validation verdict: PASS" (jak 1413); 245 linii (1413: 245); 6 linii roznych, wszystkie
+  czasu / kosztu (branch speedup 1,712 -> 1,766; coherent/LL cost 0,998 -> 0,988; validation wall 66,8 -> 67,6 s; field-step rate
+  3,53 -> 3,49 steps/s; estimated s/ps 5,85e8 -> 5,92e8; czas bloku 2p 383,5 -> 398,9 s); liczby fizyczne bez zmian.
+WERDYKTY: H1418r TAK, H1418b TAK, H1418s TAK (z odstepstwem 1 z UZUPELNIENIA 1), H1418v TAK.
+PO FAKCIE (nie werdykt): brak.
+DECYZJA: wg preregu przesuniecie wchodzi do silnika (sciezka domyslna bez zmian); energia fotonu S w polu z reguly S bez nowego
+  importu.  Nastepny kandydat: zaleznosc od F (nadsubtelna 2S / 2P1/2).

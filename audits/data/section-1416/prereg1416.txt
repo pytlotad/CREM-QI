@@ -1,0 +1,40 @@
+PREREG 1416 2026-12-31 10:17:52
+Audyt 1416: przesuniecie Starka torusu 2S wodoru w klasycznym modelu sekularnym 3D ZE SPINEM elektronu (Sommerfeld-Dirac + Lamb
+  z poziomow silnika), adiabatyczne wlaczanie pola; korekta zakresu 1410 / 1415 (offline, bez biegow, kod bez zmian)
+
+POLECENIE: "Zgodnie z rekomendacja" po moim wyjasnieniu (pytanie autora: "Dlaczego model nie ma spinu").
+TLO: model 1410 / 1415 byl plaski i bez spinu: H0 = Sommerfeld przy k = L, wiec 2P lezy nad 2S o luke precesji 21,9 GHz.  Pominieta
+  spin-orbita jest rzedu alpha^2 jak precesja Sommerfelda (w 1410 ujawnilem tylko pominiecie nadsubtelnego ~1e-3).  U Diraca (= Sommerfeld
+  przy k = j + 1/2) 2S1/2 i 2P1/2 sa zdegenerowane; rozdziela je Lamb.  Poziomy silnika (p1411): 2S-2P1/2 1057,8341 MHz, 2S-2P3/2
+  9911,2102 MHz, czyli 2P3/2 - 2P1/2 = 10969,04 MHz = Dirac.  1415: klasycznie bez spinu -1,47 MHz przy 50 V/cm wobec teorii QM +9,03.
+MODEL (j.a., mu = 1, n = 2, wektory L, a, S; a = wektor Runge-Lenza skalowany, |L|^2 + |a|^2 = n^2, L.a = 0, |S| = 1/2):
+  H = E_D(k) + dL_eng w(|L|) - (3/2) n F.a,   k = |L| + Lhat.S,
+  E_D(k) = c^2 ([1 + alpha^2 / (n - k + sqrt(k^2 - alpha^2))^2]^(-1/2) - 1) (Sommerfeld-Dirac; k = L + 1/2 dla spinu rownoleglego, L - 1/2
+    antyrownoleglego: 2S1/2 k 1, 2P1/2 k 1, 2P3/2 k 2),
+  dL_eng = 1057,8341 MHz (Lamb silnika), w(L) = 3/2 - L obciete do [0, 1] (Lamb liniowo od L = 1/2 do 3/2 -- wybor modelu, ujawniony).
+  Nawiasy {L_i, L_j} = eps L_k, {L_i, a_j} = eps a_k, {a_i, a_j} = eps L_k, {S_i, S_j} = eps S_k:
+  dL/dt = grad_L H x L + grad_a H x a,  da/dt = grad_L H x a + grad_a H x L,  dS/dt = grad_S H x S.
+  Start: torus 2S1/2: |L| = 1/2, S rownolegle do L (k = 1), a prostopadle; orientacje izotropowe wzgledem F (256, ziarno 1416), F wzdluz z.
+  Wlaczanie: F(t) = F_max s(t / T), s gladkie (sin^2) przez T = 30 ns, potem 5 ns stale; przesuniecie = <H> w ostatnich 5 ns - H(0);
+    srednia po orientacjach (stan QM 2S izotropowy).  RK4, krok = okres 21,9 GHz / 200.
+  Wariant bez spinu (kontrola): H = H0_Sommerfeld(|L|) (k = |L|, bez S, bez Lamba) - (3/2) n F.a, ta sama procedura.
+TEORIA (nie odniesienie; pomiaru nie znam): QM 3 poziomy (1415): +9,029 / +34,998 / +125,827 MHz przy 50 / 100 / 200 V/cm.
+HIPOTEZY:
+  K1 (kontrola, bez spinu): srednia izotropowa przy 50 V/cm w 15 % od 1415 x 2/3 = -0,981 MHz.
+  K2 (adiabatycznosc, ze spinem, 50 V/cm): T = 30 ns i 60 ns zgodne do 5 %.
+  K3 (numeryka): F = 0, ze spinem: |dryf <H>| < 1 % |przesuniecia przy 50 V/cm|; wiezy |L|^2 + |a|^2, L.a, |S| do 1e-8.
+  H1416 (GLOWNA): ze spinem srednia izotropowa |dE_cl - dE_QM| <= 0,5 |dE_QM| przy 50 i 100 V/cm.  Bez przewidywania (nie wiem).
+  H1416s: ze spinem znak dodatni przy 50 i 100 V/cm.  Bez przewidywania.
+  Raport: 200 V/cm; rozrzut po orientacjach; max |L| i ulamek czasu z |L| >= 1 (analog progu fotonu 1410) w ostatnich 5 ns;
+    MHz, ueV, fm Ly alfa.
+DECYZJA (z gory): H1416 TAK -> klasyczna dynamika ze spinem i Lambem silnika daje Stark 2S; korekta zakresu 1410 / 1415 w Model.md;
+  nastepny krok: czy to samo daje gaszenie (1410 ze spinem) i czy galaz sekularna E w silniku ma sens.  H1416 NIE (K1-K3 TAK) -> wniosek
+  1415 (regula, czesc rzeczywista rezolwenty) potwierdzony takze ze spinem; zapis.  K NIE -> numeryka, bez werdyktu.
+UJAWNIENIA:
+  - Szacunek przed preregiem (bez numeryki): w klasie rownoleglej 2S sprzega sie lokalnie z k rosnacym (jak 2P3/2), co daje znak ujemny
+    ~ -2,7 MHz przy 50 V/cm; kierunek zdegenerowany (k stale, Lhat.S maleje) ma tylko luke Lamba i moze dac znak dodatni -- ktory wygra,
+    nie wiem.
+  - Model wybiera: odwzorowanie k = |L| + Lhat.S, Lamb liniowy w |L|, dipol Keplera (3/2) n a, brak nadsubtelnego (F = 0 = F = 1
+    z konstrukcji; spin protonu pominiety), brak czesci szybkiej (1397/1398: pomijalna, ~1e-5 MHz).  Klasyczny wynik drugiego rzedu
+    zalezy od pochodnych lokalnych H, nie od skonczonych luk -- stad wynik zalezy od tych wyborow.
+  - Progi 15 %, 5 %, 1 %, 1e-8, 0,5 przed liczeniem.  1414 liczy sie rownolegle (inny audyt).

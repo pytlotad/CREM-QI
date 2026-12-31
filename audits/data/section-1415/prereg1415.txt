@@ -1,0 +1,39 @@
+PREREG 1415 2026-12-31 09:46:28
+Audyt 1415: przesuniecie Starka torusu 2S wodoru z klasycznie usrednionego -qE.r (precesja apsyd Sommerfelda) wobec teorii QM
+  (offline, model sekularny 1410, bez biegow, kod bez zmian) -- etap 2 pola E: czlon -qE.r w energii regul
+
+POLECENIE: "Zbadaj to dokladniej" (trzy rzeczy pominiete w 1409: ped ukryty w polu E, czlon -qE.r w energii regul, regula Starka dla
+  fotonow); po moim pytaniu wybor autora "Najpierw prototyp offline".
+STAN (sprawdzony przed preregiem):
+  - Regula Starka dla fotonow: czesciowo (1411: tempo gaszenia 2S, G_S); energia fotonu S nie zalezy od pola -- 1412 / 1413:
+    50, 100, 200 V/cm daja ten sam foton co do bitu (F = 0 2466062332,588 MHz, F = 1 2466061089,015 MHz, rozrzut 0).
+  - -qE.r w energii regul: brak (1409).  Dlatego brak przesuniecia Starka fotonu S.
+  - Ped ukryty pola E: brak (1409: tylko B, 1037).  Szacunek (nie liczony w tym audycie): spin-orbita w polu zewnetrznym
+    ~ e E hbar v / (4 m c^2) ~ 8,5e-4 MHz przy 100 V/cm, srednia po orbicie zero w pierwszym rzedzie -- obserwowalnie pomijalny.
+TEORIA (nie odniesienie; pomiaru przesuniecia Ly alfa / 2S w polu 50-200 V/cm nie znam i nie szukalem): 3 poziomy 2S, 2P1/2, 2P3/2,
+  sprzezenie w = 3 e a0 E (wagi 1/3, 2/3 jak G_S), odstepy pomiarowe 1057,845 / 9911,200 MHz: przesuniecie 2S +9,03 / +35,00 / +125,83 MHz
+  (+0,0373 / +0,1447 / +0,5204 ueV) przy 50 / 100 / 200 V/cm; perturbacyjnie +9,13 / +36,52 / +146,08 MHz.
+MODEL (jak 1410: j.a., mu = 1, n = 2, plasko, pole F w plaszczyznie orbity): H(L, g) = H0(L) + D(L) F cos g, D(L) = (3/2) n^2 sqrt(1 - L^2/n^2),
+  H0 = Sommerfeld przy n_r = 2 - L (c = 137,035999).  Poziom w polu: krzywa poziomicy z J = (1/2 pi) oint L dg = 1/2 (EBK / Langer jak
+  start silnika), energia E(F); przesuniecie dE(F) = E(F) - H0(1/2).  Rozwiazanie: Newton dla L(g) przy kazdym g (4096 punktow), bisekcja E
+  (bez siatki L, inaczej niz 1410).  Orientacja: pole w plaszczyznie (raport glowny) i srednia izotropowa (F sin theta: x 2/3, raport).
+  Chwilowe -qE.r w chwili fotonu: amplituda D(1/2) F (raport, liniowa w F).
+HIPOTEZY:
+  K1 (kontrola): Omega(1/2) = H0'(1/2) zgodne z alpha^2/4 do 0,1 %; dE(0) = 0.
+  K2 (kontrola numeryki): dE(F) zgodne z klasycznym wzorem drugiego rzedu E2 = -(F^2/4) d/dJ [D(J)^2 / Omega(J)] (J = 1/2) do 2 %
+    przy 25 i 50 V/cm; nachylenie log dE / log F miedzy 25 a 50 V/cm = 2 +- 0,02.
+  H1415 (GLOWNA): klasycznie usrednione -qE.r (pole w plaszczyznie) nie odtwarza przesuniecia QM 2S: |dE_cl - dE_QM| > 0,5 |dE_QM|
+    przy 50, 100 i 200 V/cm (dE_QM z 3 poziomow, wyzej).  Przewiduje TAK (znak przeciwny: klasyczna luka 2S / 2P to precesja Sommerfelda
+    21,9 GHz z 2P powyzej, w QM 2S lezy nad 2P1/2 o Lamba).
+  Raport: dE_cl w MHz, ueV i fm (Ly alfa) przy 25, 50, 100, 200 V/cm; stosunek do dE_QM; amplituda chwilowego -qE.r; przy jakim polu
+    krzywa J = 1/2 traci rotacje (1410: 3273 V/cm).
+DECYZJA (z gory): H1415 TAK -> klasyczne usrednienie -qE.r po precesji silnika nie jest wlasciwym czlonem energii fotonu S; energia
+  fotonu S w polu = czesc rzeczywista tego samego rezolwentu co G_S (rzut Borna #5 z poziomami silnika, bez nowego importu) -- nastepny
+  audyt silnika (tylko przy E > 0, sciezka domyslna bit w bit; regresja, walidacja).  Ped ukryty E: zapis jako pomijalny (szacunek).
+  H1415 NIE -> usrednione -qE.r do energii regul (osobny audyt silnika).  K1 / K2 NIE -> numeryka, bez werdyktu.
+UJAWNIENIA:
+  - Przed preregiem oszacowalem wzorem z K2: d/dJ [D^2 / Omega] przy J = 1/2 = [(D^2)' + 2 D^2 / L] / Omega = 126 / Omega, wiec
+    dE_cl ~ -1,5 MHz przy 50 V/cm (znak ujemny).  Numeryki nie liczylem.  Wzor K2 sprawdzony recznie tylko dla H0 liniowego w J.
+  - Model plaski bez spinu: F = 0 i F = 1 rowne z konstrukcji (nadsubtelne ~1e-3 precesji pominiete), raport wspolny dla obu kanalow;
+    p-Ps / o-Ps nie liczone (regula S nie dotyczy par czastka-antyczastka).
+  - Progi 0,1 %, 2 %, 0,02, 0,5 ustalone przed liczeniem.  Biegi 1414 trwaja rownolegle (inny audyt, inne pliki).

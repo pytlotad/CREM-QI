@@ -1,0 +1,39 @@
+para    mu/m_e         q_dip/e   q_Q/e     R_E1                tau(2p) s    R_E2         cz  G_p 1/s      G_o 1/s      r_ee silnik  r_ee wzor   
+H       0.99945568     +1.00000  -0.99891  0.000053266751420   1.595733e-09 5.943092e+02 0   0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00
+Ps      0.50000000     +1.00000  +0.00000  0.000053266751420   3.189728e-09 0.000000e+00 1   7.989681e+09 7.039987e+06 0.000000e+00 0.000000e+00
+Mu      0.99518695     +1.00000  -0.99037  0.000053266751420   1.602577e-09 5.943092e+02 0   0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00
+muH     185.84083438   +1.00000  -0.79758  0.000053266751420   8.581881e-12 5.943092e+02 0   0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00
+MuMu    103.38414135   +1.00000  +0.00000  0.000053266751420   1.542658e-11 0.000000e+00 1   1.652013e+12 5.550779e+11 3.333333e-01 3.333333e-01
+ppbar   918.07633671   +1.00000  +0.00000  0.000053266751420   1.737180e-12 0.000000e+00 1   1.467027e+13 1.292649e+10 0.000000e+00 3.333333e-01
+tautau  1738.68263029  +1.00000  +0.00000  0.000053266751420   9.172829e-13 0.000000e+00 1   2.778304e+13 2.448061e+10 0.000000e+00 3.333333e-01
+H1420e: R_E1 max/min - 1 = 1.110e-15 (prog 1e-9) -> TAK; R_E1 = 0.000053266751
+H1420q: R_E2 max/min - 1 = 8.882e-16 (3 par z qQ != 0); A_E2 przy qQ = 0: Ps 0.000e+00, MuMu 0.000e+00, ppbar 0.000e+00, tautau 0.000e+00 -> TAK
+H1420a: p-Ps 7989.6808 us^-1 (125.1614 ps) wobec 7990,9(1,7): z -0.72; o-Ps 7.039987 us^-1 (142.0457 ns) wobec 7,0404(13): z -0.32 -> TAK
+   H       G_singlet 0.000000e+00 1/s, G_triplet 0.000000e+00 1/s
+   Mu      G_singlet 0.000000e+00 1/s, G_triplet 0.000000e+00 1/s
+   muH     G_singlet 0.000000e+00 1/s, G_triplet 0.000000e+00 1/s
+   MuMu    G_singlet 1.652013e+12 1/s, G_triplet 5.550779e+11 1/s
+   ppbar   G_singlet 1.467027e+13 1/s, G_triplet 1.292649e+10 1/s
+   tautau  G_singlet 2.778304e+13 1/s, G_triplet 2.448061e+10 1/s
+M1 H   HFS 1420.40575 MHz = 2.11061e+08 nm = 5.87433 ueV: A 2.88428e-15 1/s, tau 3.4671e+14 s = 1.0986e+07 lat
+M1 Ps  HFS 203391.5 MHz = 1.47397e+06 nm = 841.16 ueV: A 3.37707e-08 1/s, tau 2.9611e+07 s = 9.3833e-01 lat
+M1 Mu  HFS 4463.30277 MHz = 6.71683e+07 nm = 18.4587 ueV: A 9.00827e-14 1/s, tau 1.1101e+13 s = 3.5177e+05 lat
+tau(2p) H 1.595733 ns wobec 1,600(4) ns: z -1.07 (raport)
+r_ee: Ps silnik 0.000e+00 wzor 0.000e+00; MuMu silnik 3.333333332649457e-01 wzor 3.333333332649457e-01 (rel 0.0e+00); ppbar silnik 0.000e+00 wzor 0.333333; tautau silnik 0.000e+00 wzor 0.333333
+  ebkE1Rate                             crem_trajectory.hpp      predykat cz-ac nie stale gatunku: -
+  ebkE2Rate                             crem_trajectory.hpp      predykat cz-ac nie stale gatunku: -
+  spinWaveM1Rate                        crem_trajectory.hpp      predykat cz-ac nie stale gatunku: -
+  counterRotatingModeAmplitude          crem_trajectory.hpp      predykat cz-ac nie stale gatunku: -
+  sStateChannelRates                    crem_trajectory.hpp      predykat cz-ac nie stale gatunku: -
+  sStateQuadrupoleChannelRates          crem_trajectory.hpp      predykat cz-ac nie stale gatunku: -
+  pairAnnihilationRadius                pair_configuration.hpp   predykat cz-ac tak stale gatunku: -
+  geometricAnnihilationRateCoefficient  pair_configuration.hpp   predykat cz-ac nie stale gatunku: -
+  contactTwoPhotonWeight                crem_trajectory.hpp      predykat cz-ac nie stale gatunku: -
+  tripletRateRatio                      crem_trajectory.hpp      predykat cz-ac nie stale gatunku: -
+  threePhotonRateRatio                  crem_trajectory.hpp      predykat cz-ac nie stale gatunku: -
+  leptonPairRateRatio                   pair_configuration.hpp   predykat cz-ac tak stale gatunku: ['1.883531627e-28', 'electronMass']
+  paraRateQedFactor                     physical_constants.hpp   predykat cz-ac nie stale gatunku: -
+  orthoRateQedFactor                    physical_constants.hpp   predykat cz-ac nie stale gatunku: -
+  orePowellSuppression                  crem_trajectory.hpp      predykat cz-ac nie stale gatunku: -
+H1420k: funkcje nieznalezione []; stale gatunku w [('leptonPairRateRatio', ['1.883531627e-28', 'electronMass'])]; czynniki QED p / o bez masy (stosowane do kazdej pary cz-ac): True -> TAK
+H1420e: TAK; H1420q: TAK; H1420a: TAK; H1420k (GLOWNA): TAK

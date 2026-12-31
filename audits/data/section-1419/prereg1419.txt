@@ -1,0 +1,34 @@
+PREREG 1419 2026-12-31 16:43:53
+Audyt 1419 -- pelny detektor oporu RR (877) dla elips i powtorka K / D / B z 1403: czy zrodlo |psi|^2 (RR 2) trzyma 1S ciemny, gdy
+detektor widzi cala moc, wodor F = 0 / F = 1, p-Ps / o-Ps osobno (12 biegow local1419).
+POLECENIE: "Zgodnie z rekomendacja" po 1418 / pytaniu o 1404 (kandydat 1: RR 2, etap 1 -- dopasowanie oporu obejmujace wiecej
+  harmonicznych dla elips, potem K i D z 1403 w 4 kanalach; echo pola i lustro -- osobne galezie, nie tu).
+TLO: 1403: D TAK (1S ciemny przy RR 2), ale K NIE w Ps -- dopasowanie c0 + 3 harmonicznych widzi 0,0463 mocy dla elipsy Langera
+  e 0,866 (post1403), wiec ciemnosc Ps byla ograniczona tylko do ~1,7e-10; B: poziom 1S P - R +10,42 / +10,17 MHz (wodor F = 0 / F = 1),
+  +464,9 / +461,1 MHz (p-Ps / o-Ps).  1404 / 1417: konto pola i ksiega EM nie zastepuja zwrotu; decyzja o programie bazowym czeka.
+KOD: local1419.cpp = local1325.cpp + RRP / RRN (RRP 0 -> wydruk identyczny z local1325).  RRP 1 przy RR 1 / 2: probka d co T0 / RRN
+  (1024) w chwilach krokow; po kazdej probce d'' = 2. pochodna kwartyki LSQ przez ostatnie 7 probek w chwili srodkowej (opoznienie
+  3 T0 / 1024); P = 2 |d''|^2 / (3 c^3) do nastepnej probki; opor dopiero od t >= tNZ + T0 (tNZ = pierwsza probka d != 0; jak 877,
+  ktorego okno 64 probek startuje opor jeden T0 po polu).  Bez okresu.
+BIEGI (runs/jobs1419.py z linii R ../section-1325/runs/jobs1325.py B, jak 1403: LL 0 SRET 0 SAVG 0, XRET 1; xargs -P 3, ulimit
+  2500000, nice 5):  P_ch: RR 2 RRP 1 TEND 3e5;  K_ch: RR 1 RRP 1 TEND 1000;  Q_ch: RR 1 RRP 0 TEND 1000 (stary detektor w tym samym
+  oknie) -- Q liczone tez binarka local1325 (K1).  ch = H_F0, H_F1 (1S kolo n 1, L 1), Ps_p, Ps_o (1S Langera e 0,866).
+UJAWNIENIA (przed preregiem, w scratch s1419): (a) pierwsza wersja -- rzut Fouriera 96 harmonicznych na ostatni obieg -- dawala w
+  Ps 3-5 x odniesienia, offline (t1419.py) blad okresu 1 % -> 5 x; porzucona.  (b) offline t1419b.py: kwartyka 7 probek, elipsa Keplera
+  e 0,866: 0,984 sredniej |r''|^2 przy 1024 probkach na okres (0,98 przy 512, 0,94 przy 256).  (c) biegi probne do 300 j.a.: RRP 0 =
+  local1325 bajtowo (K_Ps_p, K_H_F0, P_Ps_p); K RR 1 RRP 1: |Wrr| / odn. 0,9997-1,0005 (Ps_p), 1,0001-1,0005 (H_F0); P_Ps_p RR 2 RRP 1
+  bez opoznienia startu: skok E o -5e-3 Ha w pierwszym obiegu (pole narasta od zera) -> dodane opoznienie tNZ + T0; z nim E na starcie
+  jak bez oporu, Wrr ~ -9e-7 -> -1,5e-9 Ha na obieg do 290 j.a. (widziane).  Koszt RR 2: ~2 x czasu (6,8 s wobec 3,5 s do 300 j.a.).
+  (d) liczby 1403 (K, D, B) znane.  Odniesienie: wodor 1,6264e-6 x 1,001 Ha na obieg, Ps 2 x 1,7933e-5 (1402).
+HIPOTEZY (kazdy kanal osobno; obieg = wiersz cyklu):
+  K1: Q_ch z local1419 (RRP 0) = Q_ch z local1325 bajtowo, 4/4.  Przewidywanie: TAK.
+  K2 (kontrola detektora): K_ch: srednia |Wrr| / odn. w obiegach 1-50 w [0,95; 1,05] w kazdym kanale.  Przewidywanie: TAK.
+    Raport: Q_ch w tym samym oknie (oczekiwane ~1,00 wodor, ~0,046 Ps).
+  D (GLOWNA): P_ch: |sum Wrr| <= 1e-2 x odn. x n (druga polowa obiegow) w kazdym kanale.  Przewidywanie: TAK.
+  B19: |dE_1419 - dE_1403| <= 1 MHz (wodor) i <= 200 MHz (Ps; dryf R 1325 miedzy polowkami -198 MHz), dE = <E>_P - <E>_R w ostatnich
+    10 % obiegow wobec biegu bazowego R 1325 (ze zwrotem).  Przewidywanie: TAK.
+  Raport: Wrr / odn. w 5 oknach, Wp, |dJ|, dE w MHz / nm (n/d) / ueV.  Bieg bez END, ze STOP albo RCUT = NIEROZSTRZYGNIETE dla kanalu.
+DECYZJA (z gory): K2 i D TAK -> zrodlo |psi|^2 trzyma 1S ciemny przy pelnym detektorze w 4 kanalach: konstrukcja RR 2 kompletna; zmiana
+  programu bazowego (SAVG -> RR 2) to decyzja autora, z cena dE z B19.  K2 NIE -> detektor nadal niepelny: diagnoza, bez werdyktu D.
+  D NIE -> |psi|^2 swieci, gdy widac cala moc: RR 2 nie zastapi SAVG w tym kanale; podac ulamek.  B19 NIE -> detektor zmienia poziom:
+  podac przesuniecie.  Silnik bez zmian.

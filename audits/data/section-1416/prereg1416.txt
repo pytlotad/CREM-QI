@@ -47,3 +47,31 @@ POPRAWKA PRZED LICZENIEM (2026-12-31 10:19:57)
   H_F = -(3/2) n F a_z: J+ = (L + a)/2 obrot wokol z z -c, J- = (L - a)/2 z +c, c = (3/2) n F.  Schemat F(dt/2) H0(dt) F(dt/2),
   krok = okres 21,9 GHz / 100.  Wiezy zachowane co do zaokraglen; blad energii ograniczony (symplektyczny), O((Omega dt)^2) wzgledem
   przesuniecia.  Reszta preregu (model, hipotezy, progi, K2 jako test adiabatycznosci, K3 z progiem 1e-8) bez zmian.
+
+UZUPELNIENIE 1 (2026-12-31 10:40:51)
+CZASY: p1416.py post 10:23-10:40 (1051 s; out/p1416.txt).
+ODSTEPSTWA: POPRAWKA PRZED LICZENIEM (Strang zamiast RK4, krok okres / 100) -- wyzej.  Wariant po fakcie (w bez obciecia) uruchomiony
+  tym samym poleceniem po werdyktach.
+WYNIKI (256 orientacji, srednia izotropowa; F = 0 = F = 1 z konstrukcji):
+  K3: F = 0 dryf -7,2e-5 MHz, wiezy <= 5,6e-11.
+  K1 (bez spinu, 3D) 50 V/cm: -1,5020 MHz (sem 0,0018, rozrzut orientacji 0,029 MHz) wobec progu -0,981 +- 15 %.
+  Ze spinem (T 30 ns): 50 V/cm -7,481 MHz (sem 0,202; rozrzut 3,23; min -15,58, max -0,05) = -0,0309 ueV, Ly alfa +0,369 fm;
+    100 V/cm -19,02 MHz (sem 0,50) = -0,0787 ueV; 200 V/cm -52,45 MHz (sem 1,23) = -0,217 ueV.
+    Wobec teorii QM +9,029 / +34,998 / +125,827 MHz: stosunki -0,83 / -0,54 / -0,42.
+  K2: 60 ns -7,585 MHz, 60 / 30 = 1,014.  max |L| 0,518 / 0,536 / 0,575; ulamek czasu z |L| >= 1: 0 przy wszystkich polach.
+WERDYKTY: K1 NIE.  K2 TAK.  K3 TAK.  Wg preregu "K NIE -> numeryka, bez werdyktu": H1416 i H1416s BEZ WERDYKTU
+  (liczbowo oba nie spelnione: znak ujemny przy 50 i 100 V/cm).
+PO FAKCIE (nie werdykt):
+  - K1 nie zawiodl przez numeryke (K2, K3 TAK), tylko przez zle odniesienie: czynnik 2/3 zakladal sztywna plaszczyzne.  W 3D bez spinu
+    plaszczyzna (kat wezla, czestosc zero) dostraja sie adiabatycznie do pola i kazda orientacja daje prawie pelna wartosc "w plaszczyznie":
+    -1,502 MHz wobec 1415 -1,472 (+2,0 %), rozrzut orientacji 0,03 MHz.  Moj blad w preregu.
+  - Ze spinem przesuniecie jest bardziej ujemne niz bez spinu (-7,5 wobec -1,5 MHz) i zalezy od wyboru modelu: Lamb liniowy bez obciecia
+    w L < 1/2 daje -2,25 MHz (sem 0,05).  Zaden wariant nie daje znaku dodatniego.
+  - Mechanizm: klasyczny wynik drugiego rzedu to -(F^2/4) d/dJ [V^2 / omega] -- znak wyznacza pochodna po dzialaniu, nie znak luki;
+    QM ma w^2 / Delta ze znakiem luki (2P1/2 ponizej 2S).  Przy n = 2 luki Lamba (1 GHz) nie da sie oddac lokalna pochodna:
+    zgodnosc klasyczna-kwantowa przez pochodne (zasada odpowiedniosci) zawodzi tam, gdzie sasiednie poziomy roznia sie o jeden kwant L.
+  - Gaszenie (analog 1410 ze spinem): |L| nie dochodzi do 1 przy 50-200 V/cm (max 0,575) -- wniosek 1410 nie zmienia sie ze spinem
+    w tym modelu.
+DECYZJA: formalnie bez werdyktu (K1 NIE).  Po fakcie: oba modele klasyczne (bez spinu 1415, ze spinem 1416, w dwoch wariantach Lamba)
+  daja znak ujemny; zastrzezenie zakresu 1410 / 1415 ("bez spinu") zapisane, ale nie zmienia kierunku: energia fotonu S w polu z czesci
+  rzeczywistej rezolwenty reguly S (rzut Borna #5, bez nowego importu) -- kandydat na audyt silnika.

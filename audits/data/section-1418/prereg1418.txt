@@ -38,3 +38,28 @@ DECYZJA (z gory): r, v, b, s TAK -> przesuniecie wchodzi do silnika (sciezka dom
   z reguly S (bez nowego importu; poziomy i element te same co w tempie).  b NIE -> zmiana ruszyla dynamike: cofnac i zdiagnozowac.
   s NIE -> blad wdrozenia: poprawic przed uzyciem.  Zaleznosc od F (nadsubtelna) -- osobny kandydat.
 UJAWNIENIA: liczby 1411-1414 (fotony, tempa) znane; oczekiwane shift policzone przed preregiem z powyzszego wzoru; pomiaru brak.
+
+UZUPELNIENIE 1 (2026-12-31 16:14:03)
+CZASY: buildy old (28657c50) / new (cd58de90) 14:57 / 14:59; regresja 12 zadan -P 1 14:59-16:05; sonda p1418r 6 komorek x 16
+  biegow (przelacznik bez limitu, BUDGET 1800, -P 3) 16:06-16:13; ana1418.py 16:13 (out/ana1418.txt).
+ODSTEPSTWA: (1) czesc "E_lab - E_REACH" H1418s byla zdefiniowana dla fotonu bez Dopplera; we wszystkich 96 biegach foton S ma
+  sourceBeta != 0, wiec ta czesc nie zostala sprawdzona liczbowo (wykonane porownania: kolumna 16 CREM_REACH = SSHIFT do 7,4e-11
+  i kolumna 16 vs wzor do 2,0e-7).  Dodanie shift do energii fotonu w ukladzie lab sprawdzone tylko lektura kodu (te same trzy
+  miejsca photonEnergy+naturalWidthShift+starkLevelShift).  (2) H1418v czeka na walidacje autora (runs/val.sh).
+WYNIKI:
+  H1418r: 6/6 SAME (phen 1, 2, L2, 5Ps, 5H, 6) -- sciezka bez pola bajtowo bez zmian.
+  H1418b: 96/96 biegow: tokeny END i CREM_REACH 0-14 identyczne z 1414 (te same ziarna), F = 0 i F = 1, 50 / 100 / 200 V/cm.
+  H1418s: 96 fotonow S, shift w kazdym biegu (F = 0 = F = 1, zgodnie z konstrukcja -- poziomy centroidu):
+    50 V/cm:  +9,114317 MHz = 0,03769 ueV (oczek. 9,114318), F = 0 foton 2466062341,702 MHz = 121,567267 nm = 10,198814 eV,
+              F = 1 2466061098,130 MHz = 121,567328 nm = 10,198809 eV
+    100 V/cm: +36,457266 MHz = 0,15078 ueV (oczek. 36,457273), F = 0 2466062369,045 MHz = 121,567265 nm, F = 1 2466061125,472 MHz
+              = 121,567326 nm
+    200 V/cm: +145,829065 MHz = 0,60310 ueV (oczek. 145,829094), F = 0 2466062478,417 MHz = 121,567260 nm = 10,198815 eV,
+              F = 1 2466061234,844 MHz = 121,567321 nm = 10,198810 eV
+    max |shift/oczek - 1| = 1,99e-7 (<= 1e-5); max |SSHIFT / kolumna 16 - 1| = 7,4e-11 (<= 1e-9).
+WERDYKTY: H1418r TAK, H1418b TAK, H1418s TAK (z odstepstwem 1), H1418v -- czeka.
+PO FAKCIE (nie werdykt): teoria, nie odniesienie: shift / QM 3 poziomy = 1,009 / 1,042 / 1,159 przy 50 / 100 / 200 V/cm;
+  shift / kappa(1S-2S) = 1,013 stale.  Rozjazd z QM rosnie z polem, bo regula S jest drugiego rzedu (~E^2), a przy 200 V/cm
+  element w/2pi ~ 770 MHz jest porownywalny z D_L = 1058 MHz (odpychanie poziomow wychodzi poza rozwiniecie).  Pomiaru brak.
+DECYZJA: po walidacji (H1418v TAK) przesuniecie zostaje w silniku (tylko E > 0).  Granica stosowalnosci: slabe pole (w << D_L);
+  kandydaci: zaleznosc od F (nadsubtelna 2S / 2P1/2), test przelacznika na Ps, rezolwenta poza drugim rzedem dla silnych pol.

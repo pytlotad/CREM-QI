@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Nadwyżka przy słabym polu była przypadkiem (audyt 1414)
+
+W poprzednim teście atom 2S w polu 50 V/cm gasł o 19 % szybciej, niż przewiduje reguła — za dużo, by to zbyć, za mało, by w to uwierzyć. Powtórzyliśmy go z czterokrotnie większą liczbą atomów, osobno dla obu ustawień spinu wodoru. Tym razem różnica wynosi 3 %, czyli tyle, ile daje zwykły rozrzut. Przy okazji sprawdziliśmy przełącznik, który pozwala silnikowi przeskoczyć od razu do chwili fotonu: te same atomy liczone z nim i bez niego świecą w tej samej chwili (różnica pięć milionowych) — tylko bieg trwa 10–30 sekund zamiast ponad 20 minut.
+
 #### Energia nie ginie, ale pole samo jej nie oddaje (audyt 1417)
 
 Autor zaproponował szerszy obraz: cząstki oddają energię polu elektromagnetycznemu, ale atom razem z polem ją zachowuje. Nie trzeba było nic liczyć od nowa — wcześniejsze biegi zapisywały, ile pracy w każdym obiegu wykonuje każda siła osobno. Z tych zapisów ułożyliśmy księgę energii dla wodoru (oba ustawienia spinu) i pozytonium (para- i orto-) w stanach 1S i 2P. Księga się zgadza: energia cząstek plus energia pola zmienia się dokładnie o tyle, ile dołoży lub zabierze coś spoza pola elektromagnetycznego. Ale samo pole niczego nie oddaje — to, co wypromieniuje cząstka, odchodzi na stałe (zwrot to co najwyżej 2 % w pozytonium i jedna stutysięczna w wodorze). Atom trzyma się na orbicie tylko dlatego, że stratę pokrywa osobne źródło w modelu. Sprawdziliśmy też, ile trwałoby zebranie w polu energii jednego fotonu ze stanu 2P wodoru: 9 nanosekund, a zmierzony czas życia tego stanu to 1,6 ns — 5,6 raza krócej. Pole wokół orbity eliptycznej przechowuje chwilowo nawet więcej energii niż foton, ale oddaje ją w tym samym obiegu, więc nie może jej gromadzić aż do przeskoku.

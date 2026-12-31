@@ -28,3 +28,24 @@ DECYZJA (z gory): b, a, p TAK -> nadwyzka z 1413 to fluktuacja, przelacznik nie 
   H1414a lub p NIE -> przelacznik zmienia czas fotonu; diagnoza przed jakimkolwiek uzyciem.  H1414b NIE przy a, p TAK -> obciazenie
   nie z przelacznika (sama regula / estymator przy 50 V/cm); diagnoza bez przelacznika.
 UJAWNIENIA: rozpoznanie wyzej; progi 1e-3 / 1e-6 dobrane przed biegami z luzem ~200x wobec 2P z 1413; N_ph >= 200 i 3 / sqrt(N) przed biegami.
+
+UZUPELNIENIE 1 (2026-12-31 14:48:46)
+CZASY: biegi 09:32 - 14:48:33 (DONE), 800 linii RUNIDX (B 512, C 32, A 256), pliki .err = dziennik START / END bez komunikatow bledu;
+  analiza ana1414.py bez zmian, wynik out/ana1414.txt.
+ODSTEPSTWA: brak w regulach.  Ujawnienie: przy sprawdzaniu stanu o 13:06 (szukanie slow "error/nan" w .err) zobaczylem 4 linie END
+  z C_p1_0 (w tym "tau nan" biegu ucietego); nic z nich nie liczylem, analiza i progi bez zmian.
+WYNIKI:
+  H1414b (GLOWNA): TAK.  F = 0: 256 fotonow S, G_hat / G_S - 1 = +0,029 (1 sigma 0,063, granica 0,188); F = 1: 256 fotonow,
+    +0,031 (granica 0,188); lacznie 512 fotonow +0,030 (0,68 sigma, granica 0,133); zlych fotonow 0.
+    Foton S: F = 0 2466062332,588 MHz = 121,567267 nm = 10,198814 eV (wobec skladowej Parthey -12,736 MHz = -0,0527 ueV);
+    F = 1 2466061089,015 MHz = 121,567328 nm = 10,198809 eV (-13,460 MHz = -0,0557 ueV) -- jak w 1411-1413.
+  H1414p: TAK.  C (bez przelacznika) wobec B: F = 0 16/16 par zgodnych (9 foton-foton, 7 cenzura), F = 1 16/16 (6 foton-foton,
+    10 cenzura); max |t_on / t_off - 1| = 5,0e-6.
+  H1414a: TAK.  A wobec 1412: 100 V/cm F = 0 64/64, F = 1 64/64 (63 foton-foton, 1 cenzura w 1412); 200 V/cm F = 0 64/64, F = 1 64/64;
+    max |t_on / t_off - 1| = 5,0e-6 (jak 2P w 1413).
+  Koszt: B 9,9 s / bieg (F = 0), 31,0 s (F = 1); A 9,5-13,2 s; C bez przelacznika 1345-1348 s / bieg (budzet 1800 s, 7 / 10 z 16 uciete).
+WERDYKTY: H1414b TAK, H1414p TAK, H1414a TAK (osobno F = 0 i F = 1).
+PO FAKCIE (nie werdykt): nadwyzka 1413 przy 50 V/cm (+0,19) nie powtorzyla sie na 4 x wiekszej probie (+0,03); stala roznica czasu
+  5,0e-6 we wszystkich parach jest ta sama co w 1413 dla 2P (ziarno i kolejnosc liczb losowych zachowane, roznica z ograniczenia kroku).
+DECYZJA (wg preregu): nadwyzka z 1413 to fluktuacja; przelacznik nie zmienia trajektorii przy 50 / 100 / 200 V/cm w obu kanalach
+  wodoru.  Nastepny krok wg preregu: test przelacznika na Ps.  Kod silnika bez zmian.

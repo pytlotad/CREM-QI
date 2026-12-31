@@ -1,0 +1,32 @@
+PREREG 1420 2026-12-31 21:29:17
+Audyt 1420 -- czy silnik liczy tempa promieniowania i anihilacji jedna regula dla wszystkich par (E1, E2, M1, kontakt)?
+Polecenie: "Zgodnie z rekomendacja" (kandydat 2 po 1419: tabela kontrolna reguly E1 + M1 + E2 + kontakt dla wszystkich par silnika).
+TRYB: offline, sonda p1420.cpp na funkcjach silnika (modules/*.hpp bez zmian), bez biegow dynamiki, bez regresji i walidacji.
+PARY (applyPairFromOption): H = proton,electron; Ps = positron,electron; Mu = antimuon,electron; muH = proton,muon;
+  MuMu = antimuon,muon; ppbar = proton,antiproton; tautau = antitau,tau.
+HIPOTEZY:
+  H1420e: R_E1 = ebkE1Rate(2,1,1,0) / [(2/3)^8 alpha^3 mu c^2 / hbar] (mu = masa zredukowana pary; ladunek dipola pary ~e dla
+    kazdej pary +-e) jednakowe w 7 parach: max/min - 1 <= 1e-9.  Przewidywanie: TAK.  Raport: R_E1 i tau(2p) w kazdej parze.
+  H1420q: R_E2 = ebkE2Rate(3,2,1,0) / [mu (qQ/e)^2] jednakowe w parach z qQ != 0 (max/min - 1 <= 1e-9), A_E2 = 0 przy rownych
+    masach.  Przewidywanie: TAK.
+  H1420a: tempo anihilacji 1S z funkcji silnika, Gamma = geometricAnnihilationRateCoefficient() x paraRateQedFactor() / (pi a^3)
+    x (1 dla singletu; tripletRateRatio dla trypletu), Ps wobec pomiaru: p-Ps 7990,9(1,7) us^-1 (Al-Ramadhan, Gidley PRL 72, 1632
+    (1994)), o-Ps 7,0404(10)(8) us^-1 (Vallery, Zitzewitz, Gidley PRL 90, 203402 (2003)); TAK gdy |z| <= 3 w obu kanalach.
+    Przewidywanie: TAK.  Raport: te same liczby dla MuMu, ppbar, tautau (bez pomiaru) i 0 dla H, Mu, muH.
+  H1420k (GLOWNA, przeglad kodu): w funkcjach temp (ebkE1Rate, ebkE2Rate, spinWaveM1Rate, counterRotatingModeAmplitude / tempo S,
+    pairAnnihilationRadius, geometricAnnihilationRateCoefficient, contactTwoPhotonWeight, tripletRateRatio, leptonPairRateRatio,
+    paraRateQedFactor, orthoRateQedFactor, orePowellSuppression) para wchodzi tylko przez masy, ladunki, g i predykat
+    czastka-antyczastka, z dokladnie dwoma wyjatkami: (1) leptonPairRateRatio rozpoznaje mion wpisana masa 1,883531627e-28 kg;
+    (2) czynniki QED p / o (575) policzone dla Ps stosowane do kazdej pary czastka-antyczastka.  Przewidywanie: TAK.
+    Test (1): ogolny wzor r_ee = (1/3)(1 + x^2/2) sqrt(1 - x^2), x = m_e / m, dla kazdej pary czastka-antyczastka: Ps 0 (x = 1),
+    MuMu = wartosc silnika; ppbar i tautau -- silnik 0, wzor > 0 (raport).
+  Raport: M1 spinWaveM1Rate przy zmierzonym HFS 1S: H 1420,405751768 MHz (Hellwig i in. 1970), Mu 4463,302765(53) MHz (Liu i in.
+    PRL 82, 711 (1999)), Ps 203,3915(74) GHz (Ritter i in. PRA 30, 1331 (1984)) -- tempo i czas zycia; bez pomiaru temp M1 (teoria,
+    nie odniesienie).  Linie w MHz / nm / eV.  tau(2p) H wobec 1,600(4) ns (pomiar cytowany w 736).
+UJAWNIENIA: przed preregiem czytalem kod (pair_configuration.hpp 140-260, crem_trajectory.hpp 1160-1300, crem_collapse.hpp 655-670,
+  880-950, 1262-1275, 4405-4425, physical_constants.hpp 160-200, particle_species.hpp 55-80) i widzialem oba wyjatki z H1420k;
+  wartosci Ps z silnika znane z wczesniejszych audytow (p-Ps 125,16 ps).  Liczb sondy nie liczylem.
+DECYZJA (z gory): H1420e, q, a, k TAK -> regula temp jest jednolita dla par z dokladnoscia do dwoch wyjatkow; kandydat: ogolny r_ee
+  (wszystkie lzejsze pary leptonow) i czynniki QED zalezne od masy -- zmiana silnika do decyzji autora (z regresja i walidacja).
+  H1420k NIE -> wypisac kazde dodatkowe miejsce zalezne od pary i sklasyfikowac (fizyka / import / wydruk).  H1420e / q NIE ->
+  regula E1 / E2 nie jest jednolita: podac rozrzut i miejsce.  H1420a NIE -> podac z.  Silnik bez zmian.

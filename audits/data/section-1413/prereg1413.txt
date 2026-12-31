@@ -53,3 +53,17 @@ PO FAKCIE (nie werdykt):
   - Rozrzut sciany miedzy kanalami (8,9 wobec 32,7 s przy 50 V/cm) przy -P 3 -- zmiennosc liczby punktow i obciazenia.
 DECYZJA: zgodnie z preregiem po walidacji: przelacznik zostaje poza sciezka domyslna, zapis w Model.md / README; wlaczenie domyslne
   dopiero po tescie Ps (osobny audyt).  Walidacja autora (H1413v) teraz.
+
+UZUPELNIENIE 2 (2026-12-31 09:27:09)
+CZASY: walidacja autora runs/val.sh 2026-12-31 ~09:20 (out/validation1413.txt, 09:21); odczyt 09:27.
+ODSTEPSTWA: brak.
+WYNIKI: Enforced checks 72 / 72, validation verdict PASS, EXIT 0.  Diff wobec out/validation1411.txt (bez linii 1): 6 linii, wszystkie
+  czasowe / kosztowe: branch speedup 1,7095 -> 1,7117; coherent/LL cost 0,9637 -> 0,9981; validation wall 67,09 -> 66,80 s;
+  field-step rate 3,518 -> 3,533 steps/s; estimated s/ps 5,872e8 -> 5,847e8; czas testu 2p/3d 379,3 -> 383,5 s (liczby testu bez zmian).
+WERDYKTY: H1413v TAK.  Wszystkie hipotezy 1413 (c, e, w, p, v) TAK.
+PO FAKCIE (nie werdykt):
+  - Laczenie kanalow po fakcie (nie w preregu): 50 V/cm G_hat / G_S - 1 = +0,190 (1 sigma 0,088, ~2,2 sigma); 100 V/cm +0,081
+    (1 sigma 0,088; 1412 bez przelacznika lacznie przy 100 V/cm +0,077).  50 V/cm nie ma odpowiednika bez przelacznika (1411 cenzura
+    41 / 64) -- mozliwa fluktuacja albo male obciazenie przy bardzo dlugich skokach; do sprawdzenia nowymi ziarnami on / off.
+DECYZJA: zgodnie z preregiem: przelacznik CREM_SKIP_TO_PHOTON_UNCAPPED zostaje poza sciezka domyslna; zapis w Model.md, README, Artykul,
+  log 1413 / 1413b.  Wlaczenie domyslne dopiero po tescie Ps (osobny audyt).  Scratch r1413 usuniety po walidacji.

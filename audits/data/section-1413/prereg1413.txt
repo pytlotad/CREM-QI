@@ -1,0 +1,32 @@
+PREREG 1413 2026-12-31 04:54:06
+Audyt 1413: skok do fotonu bez limitu 200 000 orbit -- przelacznik dynamiki CREM_SKIP_TO_PHOTON_UNCAPPED (domyslnie wylaczony);
+  test na wodorze 2S w polu E (regula S) i 2P bez pola, regresja, walidacja autora
+
+POLECENIE: "Zgodnie z rekomendacja" po 1412 (kandydat 1: skok do fotonu bez limitu 200 000 orbit).
+TLO: regula 328 (skok do fotonu): w trybie stochastycznym z kredytem tylko fotonowym orbita miedzy fotonami jest zachowawcza, a punkt
+  kontrolny konczy sie przy progu hazardu -- ale orbitsToSkip = min(orbitsToThreshold, maxOrbitsSkippedAtOnce = 200000)
+  (crem_collapse.hpp ~6769).  2S w 100 V/cm: ~3e7 orbit do fotonu = ~150 punktow; 50 V/cm ~600 punktow; 1411 / 1412: 2,5-12 min na bieg.
+ROZPOZNANIE PRZED PREREGIEM (ujawnione; kopia robocza w scratch, nie w repo): bieg p1412r E 100 V/cm F 0 (ziarno 1413900), budzet 60 s:
+  22 punkty w 60 s (2,7 s na punkt), 4,87 ns symulacji, bez fotonu; ten sam bieg z limitem 2 000 000: 12 punktow w 31,6 s, foton S przy
+  23,8 ns.  Koszt punktu nie zalezy od dlugosci skoku (~2,6 s), wiec liczba punktow decyduje o czasie.
+ZMIANA (crem_collapse.hpp, galaz SKIP TO THE PHOTON): przy CREM_SKIP_TO_PHOTON_UNCAPPED (env, obecny = wlaczony) i zerowym polu B
+  (galaz sekularna B zmienia orbite w skoku -- tam limit zostaje) skok do progu ograniczony tylko przez 1e9 orbit (zakres int);
+  wszystko inne bez zmian (zatrzask fali dalej tnie skok do 1/lambda, holdingAfterClosure bez zmian, CREM_STOCHASTIC_SMAX_CAP bez zmian).
+  Bez przelacznika kod identyczny w dzialaniu.  Zakres testu: wodor (proton+elektron); Ps i inne pary nie testowane w tym audycie.
+SONDA: p1412r.cpp bez zmian (kopiowana z section-1412).
+HIPOTEZY:
+  H1413c (kontrola): regresja 6 biegow (1, 2, L2, 5Ps, 5H, 6; jak 1411) old (dc888c6d) / new, bez przelacznika: 6/6 SAME.
+  H1413e (GLOWNA): z przelacznikiem, wodor 2S (NLEV 2, LFRAC 0,25), F = 0 (PHEN 1) i F = 1 (PHEN 2) osobno, E = 50 i 100 V/cm, 64 biegi,
+    BUDGET 1800 s; estymator z cenzura jak 1412 (G_hat = fotony S / suma ekspozycji): |G_hat / G_S - 1| <= 3 / sqrt(N_ph), N_ph >= 30,
+    w kazdym z 4 zestawow; kazdy bieg z fotonem: 1 foton S, n 2 -> 1, stop 4.  Ziarna SEEDBASE 1413000 / 1413100 (50 V/cm F 0 / F 1),
+    1413200 / 1413300 (100 V/cm).  Przewiduje TAK.
+  H1413w (koszt): srednia sciana na bieg (time / 64) w zestawach 100 V/cm <= 60 s (1412: 397 / 477 s).  Przewiduje TAK.
+  H1413p (2P bez pola, ogolnosc): wodor 2P (NLEV 2, LFRAC 0,75), EFIELD 0, F = 0 i F = 1, 64 biegi, ziarna 1413400 / 1413500, z przelacznikiem
+    (P2on) i bez (P2off, kontrola, te same ziarna): G_hat (z cenzura; foton E1 n 2 -> 1) on i off zgodne: |G_on / G_off - 1| <= 3 sqrt(2 / N_ph)
+    w kazdym kanale.  Raport bez progu: G_hat wobec G_2p silnika 6,266714e8 s^-1 (tau 1,595733 ns); sciana on / off.
+  H1413v: walidacja autora PASS bez zmian wobec 1411 poza liniami czasowymi.
+DECYZJA (z gory): H1413c, e, w, p, v TAK -> przelacznik zostaje (poza sciezka domyslna), zapis w Model.md / README (opcja srodowiskowa);
+  wlaczenie domyslne dopiero po tescie Ps (kaskady, anihilacja) -- osobny audyt.  H1413e lub p NIE -> diagnoza przed wpisem.
+  H1413c NIE -> wycofanie.
+UJAWNIENIA: rozpoznanie wyzej; G_S z 1411 (2810,287 E^2); 1412: 100 V/cm G_hat/G_S - 1 = +0,191 / -0,018 przy limicie 200 000.
+  Progi 3 / sqrt(N), 30, 60 s ustalone przed biegami.

@@ -1,0 +1,40 @@
+PREREG 1418 2026-12-31 14:52:38
+Audyt 1418 -- silnik: przesuniecie Starka fotonu S z czesci rzeczywistej rezolwenty reguly S (ta sama formula co tempo G_S z 1411),
+tylko przy --external-electric-field > 0; wodor F = 0 i F = 1.  Zmiana silnika: regresja + walidacja autora.
+POLECENIE: "Zgodnie z rekomendacja" po 1414 (kandydat 1: "przesuniecie fotonu S w silniku z czesci rzeczywistej rezolwenty reguly S,
+  osobno dla F = 0 i F = 1, tylko przy E > 0").
+TLO: 1411-1414: regula S daje tempo gaszenia 2S zgodne z G_S w obu kanalach, ale foton S ma energie niezalezna od pola
+  (F = 0 2466062332,588 MHz, F = 1 2466061089,015 MHz).  1415 / 1416: klasyczne -qE.r daje zly znak; decyzja: energia fotonu S z tej
+  samej reguly co G_S.  Pomiaru przesuniecia Starka 2S / Ly alfa przy 10-500 V/cm nie ma (przeglad po 1416); porownanie tylko z teoria.
+ZMIANA KODU (modules/crem_collapse.hpp, po tym preregu):
+  StarkQuenchRate dostaje pole shift [J]: hbar w^2 [ (1/3) dLs / (dL^2 + G^2/4) + (2/3) dFSs / (dFS^2 + G^2/4) ], gdzie
+  dLs = (E(2S) - E(2P1/2)) / hbar, dFSs = (E(2S) - E(2P3/2)) / hbar ze znakiem (te same poziomy, w, G co w tempie); wyrazenie na
+  tempo bez zmian.  Przy emisji fotonu reguly S zapisany foton (labFramePhotons, wydruk CREM_LEDGER) dostaje + shift, tak jak
+  szerokosc naturalna z 663: orbita zostaje na swoim szczeblu, strumien liczb losowych bez zmian; shift ksiegowany w
+  CremCollapseEstimate::starkShiftImportJoules (energia od pola zewnetrznego).  CREM_REACH dostaje kolumne 16 (shift) tylko
+  przy polu > 0 (bez pola wydruk bajtowo jak dotad).  Poziom 1S bez przesuniecia (-(9/4) a^3 E^2 ~ 1 Hz przy 50 V/cm, pominiete).
+  Struktura nadsubtelna pominieta jak w tempie (srodek): przesuniecie jednakowe dla F = 0 i F = 1 (ujawnione ograniczenie; teoria
+  daje zaleznosc od F przez nadsubtelne 2S i 2P1/2 -- moj szacunek rzedu -1,4 MHz roznicy F = 0 / F = 1 przy 50 V/cm, nie liczone tu).
+SONDA: p1418r.cpp = p1412r.cpp + po kazdym biegu linie "LABPH idx k E_J" dla kazdego fotonu z labFramePhotons i "SSHIFT idx J"
+  (starkShiftImportJoules).  Drzewo: git archive HEAD po commicie kodu, scratch r1418.
+BIEGI (runs/run.sh, -P 3, przelacznik CREM_SKIP_TO_PHOTON_UNCAPPED=1, PAIR proton,electron, QSPIN 1, NLEV 2, LFRAC 0,25, BUDGET 1800,
+  CREM_EMISSION_REACH=1): 6 komorek po 16 biegow (idx 0-15): 50 V/cm SEEDBASE 1414000 (F = 0, PHEN 1) i 1414500 (F = 1, PHEN 2);
+  100 V/cm 1412000 / 1412100; 200 V/cm 1412200 / 1412300 -- te same ziarna co biegi 1414 (B_p1_0, B_p2_0, A100_*, A200_*).
+REGRESJA (runs/reg.sh, -P 1): jak 1411 -- crem_interactions stary (HEAD przed zmiana kodu) i nowy, 6 zadan statystycznych bez pola
+  (phen 1, 2, L2, 5Ps, 5H, 6): wydruki bajtowo rowne.  Walidacja: runs/val.sh uruchamia autor.
+HIPOTEZY:
+  H1418r (regresja): 6/6 SAME.  Przewidywanie: TAK.
+  H1418v (walidacja): EXIT 0, ta sama liczba PASS co w 1413 (72/72), roznice wobec 1413 tylko w liniach czasu / kosztu.  Przewidywanie: TAK.
+  H1418b (dynamika z polem bez zmian): w 96/96 biegach linia END i pola 1-15 linii CREM_REACH identyczne (napisy) z biegami 1414 o tym
+    samym ziarnie.  Przewidywanie: TAK.
+  H1418s (GLOWNA, wdrozenie): w kazdym biegu z fotonem S: kolumna 16 CREM_REACH = SSHIFT = E_lab - E_REACH (foton bez Dopplera) do
+    1e-9 wzglednie, a shift / h zgodny do 1e-5 wzglednie z G_S(E) R / (2 pi), R = [sum c_j D_j / (D_j^2 + G^2/4)] / [G sum c_j /
+    (D_j^2 + G^2/4)], G_S / E^2 = 2810,287 s^-1 (V/cm)^-2 (p1411.txt), D_L = +1057,8341 MHz, D_FS = -9911,2102 MHz (x 2 pi),
+    G = 6,266714e8 s^-1: oczekiwane +9,11432 / +36,45727 / +145,82909 MHz przy 50 / 100 / 200 V/cm, w F = 0 i F = 1.
+    Przewidywanie: TAK.  (Wartosc +9,104 MHz z mojego rachunku po 1415 rozni sie o 0,11 % -- inne stale; probe ustala ten wzor.)
+RAPORT (bez werdyktu, teoria, nie odniesienie): shift wobec QM 3 poziomow ze zmierzonymi odstepami +9,029 / +34,998 / +125,827 MHz
+  i wobec kappa 1S-2S = 3,6 kHz/(V/cm)^2 (Parthey, teoria: 9,0 / 36,0 / 144,0 MHz); foton S per kanal w MHz, nm, eV; shift w ueV.
+DECYZJA (z gory): r, v, b, s TAK -> przesuniecie wchodzi do silnika (sciezka domyslna bez zmian); w bilansie: energia fotonu S w polu
+  z reguly S (bez nowego importu; poziomy i element te same co w tempie).  b NIE -> zmiana ruszyla dynamike: cofnac i zdiagnozowac.
+  s NIE -> blad wdrozenia: poprawic przed uzyciem.  Zaleznosc od F (nadsubtelna) -- osobny kandydat.
+UJAWNIENIA: liczby 1411-1414 (fotony, tempa) znane; oczekiwane shift policzone przed preregiem z powyzszego wzoru; pomiaru brak.

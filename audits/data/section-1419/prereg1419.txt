@@ -32,3 +32,33 @@ DECYZJA (z gory): K2 i D TAK -> zrodlo |psi|^2 trzyma 1S ciemny przy pelnym dete
   programu bazowego (SAVG -> RR 2) to decyzja autora, z cena dE z B19.  K2 NIE -> detektor nadal niepelny: diagnoza, bez werdyktu D.
   D NIE -> |psi|^2 swieci, gdy widac cala moc: RR 2 nie zastapi SAVG w tym kanale; podac ulamek.  B19 NIE -> detektor zmienia poziom:
   podac przesuniecie.  Silnik bez zmian.
+
+UZUPELNIENIE 1 (2026-12-31 21:22:08)
+CZASY: build 16:45:15; 12 krotkich biegow 19:12-19:15; P_Ps_o 19:09:05, P_Ps_p 19:12:47, P_H_F0 19:36:37, P_H_F1 21:19:07 (ALLDONE).
+  Wszystkie 16 biegow z END, bez STOP.  ana1419.py -> out/ana1419.txt.
+ODSTEPSTWA: brak w biegach i regulach.  P_H_F1 czekal na wolne miejsce (-P 3), stad koniec 21:19.
+WYNIKI (kanaly osobno; odn. = moc Larmora z 1402 na obieg):
+  K1: Q = Qref bajtowo w 4/4 (wodor F = 0, F = 1, p-Ps, o-Ps).
+  K2: K_ch |Wrr| / odn. (obiegi 1-50): wodor F = 0 1,0003, F = 1 1,0003, p-Ps 1,0004, o-Ps 1,0004.  Raport Q (stary fit 877):
+    wodor 1,0002 / 1,0002, p-Ps 0,0462, o-Ps 0,0462 (jak 1403: 0,0463).
+  D: |sum Wrr| / (odn. x n) w drugiej polowie: wodor F = 0 8,242e-11, F = 1 8,242e-11, p-Ps 7,083e-11, o-Ps 7,086e-11
+    (prog 1e-2); Wrr / odn. maleje w 5 oknach (wodor 1,37e-10 -> 4,58e-11, Ps 1,18e-10 -> 3,94e-11).  Wp / (odn. x n): wodor
+    -1,66e-5 / -1,68e-5, p-Ps -7,14e-3, o-Ps -7,13e-3.
+  B19: dE = <E>_P - <E>_R (ostatnie 10 %): wodor F = 0 +20,691 MHz = +0,0856 ueV (1403 +10,42; roznica +10,27), F = 1 +20,868 MHz
+    = +0,0863 ueV (1403 +10,17; roznica +10,70); p-Ps +453,38 MHz = +1,875 ueV (1403 +464,90; roznica -11,52), o-Ps
+    +452,48 MHz = +1,871 ueV (1403 +461,10; roznica -8,62).  Linia nm: n/d (przesuniecie poziomu, nie linia).
+WERDYKTY: K1 TAK, K2 TAK, D (GLOWNA) TAK w 4/4 kanalach, B19 NIE (wodor F = 0 i F = 1: |roznica| 10,3 / 10,7 MHz > 1 MHz;
+  p-Ps i o-Ps TAK).
+PO FAKCIE (nie werdykt; post1419.py -> out/post1419.txt, napisany po odczycie ana1419): dE w 10 oknach czasu wobec R 1325 i wobec
+  P 1403.  Wodor: roznica P - R nie jest ustalona, lecz wolno oscyluje (okres ~2,4e5 j.a., gasnie): F = 0 1419 +721,6 / +82,2 /
+  +1,7 / -48,1 / -60,0 / -37,4 / +3,7 / +37,9 / +44,7 / +20,7 MHz; 1403 dokladnie polowa w kazdym oknie (+360,3 ... +10,4).
+  Srednia okien 3-10: F = 0 -4,6 (1419) / -2,1 MHz (1403), F = 1 -4,5 / -2,4 MHz, rozrzut +-60 MHz.  Ps: oscylacja wokol
+  +369 MHz (p-Ps 1419 +368,9, 1403 +368,4; o-Ps +367,4 / +366,8; rozrzut 140-550 MHz), 1419 = 1403 do 17 MHz w kazdym oknie.
+  Wniosek po fakcie: "+10 MHz wodor" z 1403 i "+21 MHz" z 1419 to faza wolnej oscylacji w ostatnim oknie, nie przesuniecie poziomu;
+  przy tej dlugosci biegu przesuniecie wodoru jest zgodne z zerem (|srednia| < 5 MHz przy amplitudzie 60 MHz), Ps ~ +370 MHz
+  (+1,5 ueV) z amplituda ~200 MHz.  Podwojona amplituda w wodorze pochodzi z innego startu oporu (tNZ + T0 i pelny detektor);
+  ktora czesc -- nie rozdzielone.  Kryterium B19 (ostatnie 10 %) bylo zle dobrane do oscylujacej roznicy -- ujawnione, werdykt
+  zostaje NIE.
+DECYZJA (wg reguly z gory): K2 i D TAK -> zrodlo |psi|^2 trzyma 1S ciemny przy pelnym detektorze we wszystkich 4 kanalach
+  (|sum Wrr| ~ 1e-10 mocy Larmora); konstrukcja RR 2 kompletna.  B19 NIE -> przesuniecie podane: wodor nieustalone (zgodne z 0
+  +-60 MHz), Ps ~ +370 MHz.  Zmiana programu bazowego (SAVG -> RR 2) to decyzja autora; koszt RR 2 ~2 x czasu biegu.  Silnik bez zmian.

@@ -1,0 +1,32 @@
+== wodor F = 0
+  K1: Q (local1419 RRP 0) = Qref (local1325) bajtowo: True
+  K (RR 1, RRP 1): END True STOP False, obiegi 158; |Wrr| / odn. (obiegi 1-50) 1.0003; E -0.49973589 -> -0.49998579 -> TAK
+  Q (RR 1, RRP 0): END True STOP False, obiegi 158; |Wrr| / odn. (obiegi 1-50) 1.0002; E -0.49973591 -> -0.49998581
+  P (RR 2, RRP 1): END True STOP False, obiegi 47720 (okno 23860, t 1.5e+05 - 3e+05); |sum Wrr| / (odn. x n) 8.242e-11 -> TAK; max |Wrr|/odn 1.648e-10; Wp / (odn. x n) -1.662e-05
+     Wrr/odn w 5 oknach: 1.373e-10 9.811e-11 7.360e-11 5.726e-11 4.582e-11; E okna -0.4997345140 -> -0.4997344657
+  B19: <J>_P - <J>_R +3.300e-09; <E>_P - <E>_R +3.1447e-09 Ha = +20.691 MHz = +0.0856 ueV (1403: +10.42 MHz; roznica +10.271 MHz, granica 1) -> NIE
+== wodor F = 1
+  K1: Q (local1419 RRP 0) = Qref (local1325) bajtowo: True
+  K (RR 1, RRP 1): END True STOP False, obiegi 158; |Wrr| / odn. (obiegi 1-50) 1.0003; E -0.49973589 -> -0.49998579 -> TAK
+  Q (RR 1, RRP 0): END True STOP False, obiegi 158; |Wrr| / odn. (obiegi 1-50) 1.0002; E -0.49973591 -> -0.49998580
+  P (RR 2, RRP 1): END True STOP False, obiegi 47720 (okno 23860, t 1.5e+05 - 3e+05); |sum Wrr| / (odn. x n) 8.242e-11 -> TAK; max |Wrr|/odn 1.648e-10; Wp / (odn. x n) -1.684e-05
+     Wrr/odn w 5 oknach: 1.373e-10 9.811e-11 7.360e-11 5.726e-11 4.582e-11; E okna -0.4997344249 -> -0.4997343851
+  B19: <J>_P - <J>_R +3.290e-09; <E>_P - <E>_R +3.1716e-09 Ha = +20.868 MHz = +0.0863 ueV (1403: +10.17 MHz; roznica +10.698 MHz, granica 1) -> NIE
+== p-Ps
+  K1: Q (local1419 RRP 0) = Qref (local1325) bajtowo: True
+  K (RR 1, RRP 1): END True STOP False, obiegi 79; |Wrr| / odn. (obiegi 1-50) 1.0004; E -0.24984126 -> -0.25212990 -> TAK
+  Q (RR 1, RRP 0): END True STOP False, obiegi 78; |Wrr| / odn. (obiegi 1-50) 0.0462; E -0.24980686 -> -0.24996228
+  P (RR 2, RRP 1): END True STOP False, obiegi 23874 (okno 11937, t 1.5e+05 - 3e+05); |sum Wrr| / (odn. x n) 7.083e-11 -> TAK; max |Wrr|/odn 1.691e-10; Wp / (odn. x n) -7.135e-03
+     Wrr/odn w 5 oknach: 1.181e-10 8.426e-11 6.323e-11 4.922e-11 3.938e-11; E okna -0.2500288824 -> -0.2500179768
+  B19: <J>_P - <J>_R +2.180e-08; <E>_P - <E>_R +6.8906e-08 Ha = +453.383 MHz = +1.8750 ueV (1403: +464.90 MHz; roznica -11.517 MHz, granica 200) -> TAK
+== o-Ps
+  K1: Q (local1419 RRP 0) = Qref (local1325) bajtowo: True
+  K (RR 1, RRP 1): END True STOP False, obiegi 79; |Wrr| / odn. (obiegi 1-50) 1.0004; E -0.24984125 -> -0.25211706 -> TAK
+  Q (RR 1, RRP 0): END True STOP False, obiegi 78; |Wrr| / odn. (obiegi 1-50) 0.0462; E -0.24980686 -> -0.24994865
+  P (RR 2, RRP 1): END True STOP False, obiegi 23869 (okno 11935, t 1.5e+05 - 3e+05); |sum Wrr| / (odn. x n) 7.086e-11 -> TAK; max |Wrr|/odn 1.608e-10; Wp / (odn. x n) -7.132e-03
+     Wrr/odn w 5 oknach: 1.182e-10 8.425e-11 6.332e-11 4.923e-11 3.936e-11; E okna -0.2499964821 -> -0.2499861823
+  B19: <J>_P - <J>_R +2.179e-08; <E>_P - <E>_R +6.8769e-08 Ha = +452.479 MHz = +1.8713 ueV (1403: +461.10 MHz; roznica -8.621 MHz, granica 200) -> TAK
+K1: TAK
+K2 (kontrola detektora): TAK
+D (GLOWNA): TAK
+B19: NIE

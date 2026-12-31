@@ -1,0 +1,81 @@
+Audyt 1417 -- bilans pola EM z kolumn FEM (okno: t >= TEND/2).  Energie w Ha; czasy w j.a. i ns.
+K1 (dane):
+  baza  1S wodor F=0  END True STOP False .err 0 B obiegow w oknie 23860 -> TAK
+  baza  2P wodor F=0  END True STOP False .err 0 B obiegow w oknie 1987 -> TAK
+  konto 1S wodor F=0  END True STOP False .err 0 B obiegow w oknie 29529 -> TAK
+  konto 2P wodor F=0  END True STOP False .err 0 B obiegow w oknie 1987 -> TAK
+  baza  1S wodor F=1  END True STOP False .err 0 B obiegow w oknie 23860 -> TAK
+  baza  2P wodor F=1  END True STOP False .err 0 B obiegow w oknie 1987 -> TAK
+  konto 1S wodor F=1  END True STOP False .err 0 B obiegow w oknie 29529 -> TAK
+  konto 2P wodor F=1  END True STOP False .err 0 B obiegow w oknie 1987 -> TAK
+  baza  1S p-Ps       END True STOP False .err 0 B obiegow w oknie 11937 -> TAK
+  baza  2P p-Ps       END True STOP False .err 0 B obiegow w oknie 994 -> TAK
+  konto 1S p-Ps       END True STOP False .err 0 B obiegow w oknie 11936 -> TAK
+  konto 2P p-Ps       END True STOP False .err 0 B obiegow w oknie 994 -> TAK
+  baza  1S o-Ps       END True STOP False .err 0 B obiegow w oknie 11934 -> TAK
+  baza  2P o-Ps       END True STOP False .err 0 B obiegow w oknie 994 -> TAK
+  konto 1S o-Ps       END True STOP False .err 0 B obiegow w oknie 11934 -> TAK
+  konto 2P o-Ps       END True STOP False .err 0 B obiegow w oknie 994 -> TAK
+K1: TAK
+K2 (domkniecie: |dK - (sum W_EM + sum W_N)| <= 1e-2 P_LL):
+  baza  1S wodor F=0  dK -1.012970e-04  W_EM -3.890760e-02  W_N +3.880630e-02  reszta +1.590e-09 = 4.10e-08 P_LL -> TAK   (Wp+Wc-Wg +2.267e-14)
+  baza  2P wodor F=0  dK -3.743746e-06  W_EM -1.047432e-04  W_N +1.009975e-04  reszta +2.039e-09 = 2.02e-05 P_LL -> TAK   (Wp+Wc-Wg -3.480e-16)
+  konto 1S wodor F=0  dK +6.881228e-02  W_EM +6.868175e-02  W_N +1.305333e-04  reszta +4.687e-09 = 6.80e-08 P_LL -> TAK   (Wp+Wc-Wg +9.224e-11)
+  konto 2P wodor F=0  dK +1.264821e-06  W_EM -1.001318e-04  W_N +1.013973e-04  reszta -6.897e-10 = 6.83e-06 P_LL -> TAK   (Wp+Wc-Wg +6.270e-08)
+  baza  1S wodor F=1  dK -1.007322e-04  W_EM -3.890702e-02  W_N +3.880629e-02  reszta +1.272e-09 = 3.28e-08 P_LL -> TAK   (Wp+Wc-Wg -2.049e-15)
+  baza  2P wodor F=1  dK -3.149581e-06  W_EM -1.041404e-04  W_N +1.009968e-04  reszta -5.937e-09 = 5.88e-05 P_LL -> TAK   (Wp+Wc-Wg +1.295e-15)
+  konto 1S wodor F=1  dK +6.881646e-02  W_EM +6.868589e-02  W_N +1.305692e-04  reszta +3.363e-09 = 4.88e-08 P_LL -> TAK   (Wp+Wc-Wg +1.408e-10)
+  konto 2P wodor F=1  dK +1.241600e-06  W_EM -1.001494e-04  W_N +1.013916e-04  reszta -6.795e-10 = 6.73e-06 P_LL -> TAK   (Wp+Wc-Wg +6.359e-08)
+  baza  1S p-Ps       dK +8.911732e-06  W_EM -2.110048e-01  W_N +2.110137e-01  reszta -2.259e-09 = 1.06e-08 P_LL -> TAK   (Wp+Wc-Wg -1.899e-11)
+  baza  2P p-Ps       dK -3.022387e-06  W_EM -6.682844e-05  W_N +6.380607e-05  reszta -1.472e-11 = 2.27e-07 P_LL -> TAK   (Wp+Wc-Wg -3.708e-13)
+  konto 1S p-Ps       dK -4.180019e-01  W_EM -4.679989e-01  W_N +4.999705e-02  reszta -5.266e-09 = 1.03e-07 P_LL -> TAK   (Wp+Wc-Wg +6.122e-10)
+  konto 2P p-Ps       dK -1.350950e-05  W_EM -7.791916e-05  W_N +6.440966e-05  reszta -3.407e-12 = 5.24e-08 P_LL -> TAK   (Wp+Wc-Wg +1.098e-12)
+  baza  1S o-Ps       dK +2.643145e-05  W_EM -2.107999e-01  W_N +2.108263e-01  reszta +4.466e-09 = 2.09e-08 P_LL -> TAK   (Wp+Wc-Wg -4.511e-11)
+  baza  2P o-Ps       dK -3.445867e-06  W_EM -6.730240e-05  W_N +6.385652e-05  reszta +1.238e-11 = 1.91e-07 P_LL -> TAK   (Wp+Wc-Wg +1.105e-12)
+  konto 1S o-Ps       dK -4.176317e-01  W_EM -4.676136e-01  W_N +4.998190e-02  reszta -4.011e-09 = 7.87e-08 P_LL -> TAK   (Wp+Wc-Wg -7.038e-10)
+  konto 2P o-Ps       dK -1.391472e-05  W_EM -7.838502e-05  W_N +6.447030e-05  reszta +3.064e-12 = 4.72e-08 P_LL -> TAK   (Wp+Wc-Wg -3.915e-13)
+H1417a (GLOWNA: Q > 0 i q_k > 0 w >= 99 % obiegow):
+  baza  1S wodor F=0  P_LL 3.880710e-02  G_EM +3.890760e-02  dU +1.011938e-04  Q +3.880640e-02  zwrot pola EM 1-Q/P_LL +1.7899e-05  q_k>0 1.0000 -> TAK
+  baza  2P wodor F=0  P_LL 1.009883e-04  G_EM +1.047432e-04  dU +3.755046e-06  Q +1.009882e-04  zwrot pola EM 1-Q/P_LL +8.4369e-07  q_k>0 1.0000 -> TAK
+  konto 1S wodor F=0  P_LL 6.891992e-02  G_EM -6.868175e-02  dU -1.376006e-01  Q +6.891883e-02  zwrot pola EM 1-Q/P_LL +1.5857e-05  q_k>0 1.0000 -> TAK
+  konto 2P wodor F=0  P_LL 1.009887e-04  G_EM +1.001318e-04  dU -8.568206e-07  Q +1.009886e-04  zwrot pola EM 1-Q/P_LL +4.0938e-07  q_k>0 1.0000 -> TAK
+  baza  1S wodor F=1  P_LL 3.880710e-02  G_EM +3.890702e-02  dU +1.006202e-04  Q +3.880640e-02  zwrot pola EM 1-Q/P_LL +1.7898e-05  q_k>0 1.0000 -> TAK
+  baza  2P wodor F=1  P_LL 1.009883e-04  G_EM +1.041404e-04  dU +3.152181e-06  Q +1.009882e-04  zwrot pola EM 1-Q/P_LL +5.2365e-07  q_k>0 1.0000 -> TAK
+  konto 1S wodor F=1  P_LL 6.891989e-02  G_EM -6.868589e-02  dU -1.376047e-01  Q +6.891880e-02  zwrot pola EM 1-Q/P_LL +1.5854e-05  q_k>0 1.0000 -> TAK
+  konto 2P wodor F=1  P_LL 1.009887e-04  G_EM +1.001494e-04  dU -8.391997e-07  Q +1.009886e-04  zwrot pola EM 1-Q/P_LL +9.2937e-07  q_k>0 1.0000 -> TAK
+  baza  1S p-Ps       P_LL 2.140697e-01  G_EM +2.110048e-01  dU +9.058680e-07  Q +2.110039e-01  zwrot pola EM 1-Q/P_LL +1.4322e-02  q_k>0 1.0000 -> TAK
+  baza  2P p-Ps       P_LL 6.497478e-05  G_EM +6.682844e-05  dU +2.040227e-06  Q +6.478821e-05  zwrot pola EM 1-Q/P_LL +2.8714e-03  q_k>0 1.0000 -> TAK
+  konto 1S p-Ps       P_LL 5.097333e-02  G_EM +4.679989e-01  dU +4.181284e-01  Q +4.987049e-02  zwrot pola EM 1-Q/P_LL +2.1636e-02  q_k>0 1.0000 -> TAK
+  konto 2P p-Ps       P_LL 6.497129e-05  G_EM +7.791916e-05  dU +1.313440e-05  Q +6.478476e-05  zwrot pola EM 1-Q/P_LL +2.8710e-03  q_k>0 1.0000 -> TAK
+  baza  1S o-Ps       P_LL 2.138804e-01  G_EM +2.107999e-01  dU -1.723575e-05  Q +2.108172e-01  zwrot pola EM 1-Q/P_LL +1.4322e-02  q_k>0 1.0000 -> TAK
+  baza  2P o-Ps       P_LL 6.497307e-05  G_EM +6.730240e-05  dU +2.515847e-06  Q +6.478656e-05  zwrot pola EM 1-Q/P_LL +2.8707e-03  q_k>0 1.0000 -> TAK
+  konto 1S o-Ps       P_LL 5.095884e-02  G_EM +4.676136e-01  dU +4.177573e-01  Q +4.985623e-02  zwrot pola EM 1-Q/P_LL +2.1637e-02  q_k>0 1.0000 -> TAK
+  konto 2P o-Ps       P_LL 6.496958e-05  G_EM +7.838502e-05  dU +1.360196e-05  Q +6.478306e-05  zwrot pola EM 1-Q/P_LL +2.8709e-03  q_k>0 1.0000 -> TAK
+H1417a: TAK
+H1417t (tau_acc = E_gamma / (Q/T), konto 1404, wodor 2P; pomiar tau_2p = 1,600(4) ns):
+  baza  wodor F=0  E_gamma 0.374796 Ha  moc Q/T 1.010577e-09 Ha/j.a.  tau_acc 3.7087e+08 j.a. = 8.9710 ns  stosunek do pomiaru 5.607 (raport, bez werdyktu)
+  konto wodor F=0  E_gamma 0.374796 Ha  moc Q/T 1.010583e-09 Ha/j.a.  tau_acc 3.7087e+08 j.a. = 8.9709 ns  stosunek do pomiaru 5.607 -> NIE
+  baza  wodor F=1  E_gamma 0.374796 Ha  moc Q/T 1.010577e-09 Ha/j.a.  tau_acc 3.7087e+08 j.a. = 8.9710 ns  stosunek do pomiaru 5.607 (raport, bez werdyktu)
+  konto wodor F=1  E_gamma 0.374796 Ha  moc Q/T 1.010582e-09 Ha/j.a.  tau_acc 3.7087e+08 j.a. = 8.9709 ns  stosunek do pomiaru 5.607 -> NIE
+  baza  p-Ps       E_gamma 0.187500 Ha  moc Q/T 6.483557e-10 Ha/j.a.  tau_acc 6.9952 ns  (teoria 3,19 ns, nie odniesienie: stosunek 2.193)
+  konto p-Ps       E_gamma 0.187500 Ha  moc Q/T 6.483212e-10 Ha/j.a.  tau_acc 6.9956 ns  (teoria 3,19 ns, nie odniesienie: stosunek 2.193)
+  baza  o-Ps       E_gamma 0.187500 Ha  moc Q/T 6.483315e-10 Ha/j.a.  tau_acc 6.9955 ns  (teoria 3,19 ns, nie odniesienie: stosunek 2.193)
+  konto o-Ps       E_gamma 0.187500 Ha  moc Q/T 6.482967e-10 Ha/j.a.  tau_acc 6.9959 ns  (teoria 3,19 ns, nie odniesienie: stosunek 2.193)
+H1417t: NIE
+RAPORT (bez werdyktu):
+  baza  1S wodor F=0  okno 149994 j.a., 23860 obiegow; <E> -0.499734477 Ha; Q na obieg 1.6264e-06 Ha = 3.2546e-06 |E| = 1.0701e+04 MHz = 4.4257e+01 ueV; W_N/Q +1.0000; wahanie pola zwiazanego 1/rmin-1/rmax 1.3486e-04 Ha = 3.5982e-04 E_gamma
+  baza  2P wodor F=0  okno 99931 j.a., 1987 obiegow; <E> -0.124932373 Ha; Q na obieg 5.0824e-08 Ha = 4.0682e-07 |E| = 3.3441e+02 MHz = 1.3830e+00 ueV; W_N/Q +1.0001; wahanie pola zwiazanego 1/rmin-1/rmax 4.8323e-05 Ha = 1.2893e-04 E_gamma
+  konto 1S wodor F=0  okno 149995 j.a., 29529 obiegow; <E> -0.576894463 Ha; Q na obieg 2.3339e-06 Ha = 4.0457e-06 |E| = 1.5357e+04 MHz = 6.3510e+01 ueV; W_N/Q +0.0019; wahanie pola zwiazanego 1/rmin-1/rmax 1.2417e-04 Ha = 3.3130e-04 E_gamma
+  konto 2P wodor F=0  okno 99931 j.a., 1987 obiegow; <E> -0.124932520 Ha; Q na obieg 5.0825e-08 Ha = 4.0682e-07 |E| = 3.3441e+02 MHz = 1.3830e+00 ueV; W_N/Q +1.0040; wahanie pola zwiazanego 1/rmin-1/rmax 4.0644e-05 Ha = 1.0844e-04 E_gamma
+  baza  1S wodor F=1  okno 149994 j.a., 23860 obiegow; <E> -0.499734396 Ha; Q na obieg 1.6264e-06 Ha = 3.2546e-06 |E| = 1.0701e+04 MHz = 4.4257e+01 ueV; W_N/Q +1.0000; wahanie pola zwiazanego 1/rmin-1/rmax 1.3486e-04 Ha = 3.5982e-04 E_gamma
+  baza  2P wodor F=1  okno 99931 j.a., 1987 obiegow; <E> -0.124932372 Ha; Q na obieg 5.0824e-08 Ha = 4.0682e-07 |E| = 3.3441e+02 MHz = 1.3830e+00 ueV; W_N/Q +1.0001; wahanie pola zwiazanego 1/rmin-1/rmax 4.5201e-05 Ha = 1.2060e-04 E_gamma
+  konto 1S wodor F=1  okno 149995 j.a., 29529 obiegow; <E> -0.576894364 Ha; Q na obieg 2.3339e-06 Ha = 4.0457e-06 |E| = 1.5357e+04 MHz = 6.3510e+01 ueV; W_N/Q +0.0019; wahanie pola zwiazanego 1/rmin-1/rmax 1.0721e-04 Ha = 2.8604e-04 E_gamma
+  konto 2P wodor F=1  okno 99931 j.a., 1987 obiegow; <E> -0.124932518 Ha; Q na obieg 5.0825e-08 Ha = 4.0682e-07 |E| = 3.3441e+02 MHz = 1.3830e+00 ueV; W_N/Q +1.0040; wahanie pola zwiazanego 1/rmin-1/rmax 3.9895e-05 Ha = 1.0644e-04 E_gamma
+  baza  1S p-Ps       okno 149992 j.a., 11937 obiegow; <E> -0.250016939 Ha; Q na obieg 1.7676e-05 Ha = 7.0701e-05 |E| = 1.1631e+05 MHz = 4.8100e+02 ueV; W_N/Q +1.0000; wahanie pola zwiazanego 1/rmin-1/rmax 3.4651e+00 Ha = 1.8480e+01 E_gamma
+  baza  2P p-Ps       okno 99927 j.a., 994 obiegow; <E> -0.062500262 Ha; Q na obieg 6.5179e-08 Ha = 1.0429e-06 |E| = 4.2886e+02 MHz = 1.7736e+00 ueV; W_N/Q +0.9848; wahanie pola zwiazanego 1/rmin-1/rmax 2.9398e-01 Ha = 1.5679e+00 E_gamma
+  konto 1S p-Ps       okno 149984 j.a., 11936 obiegow; <E> -0.250012114 Ha; Q na obieg 4.1782e-06 Ha = 1.6712e-05 |E| = 2.7491e+04 MHz = 1.1369e+02 ueV; W_N/Q +1.0025; wahanie pola zwiazanego 1/rmin-1/rmax 1.7269e+00 Ha = 9.2100e+00 E_gamma
+  konto 2P p-Ps       okno 99927 j.a., 994 obiegow; <E> -0.062500271 Ha; Q na obieg 6.5176e-08 Ha = 1.0428e-06 |E| = 4.2884e+02 MHz = 1.7735e+00 ueV; W_N/Q +0.9942; wahanie pola zwiazanego 1/rmin-1/rmax 2.9397e-01 Ha = 1.5678e+00 E_gamma
+  baza  1S o-Ps       okno 149982 j.a., 11934 obiegow; <E> -0.249985824 Ha; Q na obieg 1.7665e-05 Ha = 7.0665e-05 |E| = 1.1623e+05 MHz = 4.8070e+02 ueV; W_N/Q +1.0000; wahanie pola zwiazanego 1/rmin-1/rmax 3.4641e+00 Ha = 1.8475e+01 E_gamma
+  baza  2P o-Ps       okno 99928 j.a., 994 obiegow; <E> -0.062499775 Ha; Q na obieg 6.5178e-08 Ha = 1.0428e-06 |E| = 4.2885e+02 MHz = 1.7736e+00 ueV; W_N/Q +0.9856; wahanie pola zwiazanego 1/rmin-1/rmax 2.9398e-01 Ha = 1.5679e+00 E_gamma
+  konto 1S o-Ps       okno 149987 j.a., 11934 obiegow; <E> -0.249980905 Ha; Q na obieg 4.1777e-06 Ha = 1.6712e-05 |E| = 2.7488e+04 MHz = 1.1368e+02 ueV; W_N/Q +1.0025; wahanie pola zwiazanego 1/rmin-1/rmax 1.7269e+00 Ha = 9.2103e+00 E_gamma
+  konto 2P o-Ps       okno 99928 j.a., 994 obiegow; <E> -0.062499784 Ha; Q na obieg 6.5174e-08 Ha = 1.0428e-06 |E| = 4.2883e+02 MHz = 1.7735e+00 ueV; W_N/Q +0.9952; wahanie pola zwiazanego 1/rmin-1/rmax 2.9397e-01 Ha = 1.5678e+00 E_gamma

@@ -47,3 +47,43 @@ DECYZJA (z gory):
   Kod silnika i prototypu bez zmian.
 UJAWNIENIA: liczby 1404 (P_LL, udzialy psi / konta, Ef) znane z UZUPELNIENIA 1404; kolumny FEM biegow 1325 i 1404 nie byly czytane
   (tylko nazwy plikow w archiwach i linie zadan jobs1325.py / jobs1404.py).  Analiza ana1417.py powstaje po tym preregu.
+
+UZUPELNIENIE 1 (2026-12-31 14:44:36)
+CZASY: prereg 14:42:09 (commit 67cff4a6), ana1417.py commit 28ad4a70 przed odczytem; analiza w kilka minut, wynik out/ana1417.txt.
+ODSTEPSTWA: brak w regulach i progach.  Rozpakowanie 16 biegow (.txt i .err) do scratch x1417.
+WYNIKI (okno = druga polowa biegu; Q = czesc nieodwracalna, ktora zabiera pole EM; P_LL = wypromieniowane przez samoreakcje):
+  K1: TAK (16 biegow z END, bez STOP, .err puste, 994-29529 obiegow w oknie).
+  K2: TAK we wszystkich 16: reszta ksiegi dK - (W_EM + W_N) <= 5,9e-5 P_LL (wodor 2P baza F=1), zwykle 1e-8 - 1e-7 P_LL.
+  H1417a (GLOWNA): TAK w 16/16; q_k > 0 w 100 % obiegow.  Pole EM oddaje samo 1 - Q / P_LL:
+     wodor F=0 / F=1: 1S baza 1,79e-5 / 1,79e-5, konto 1,59e-5 / 1,59e-5; 2P baza 8,4e-7 / 5,2e-7, konto 4,1e-7 / 9,3e-7;
+     p-Ps / o-Ps: 1S baza 1,43e-2 / 1,43e-2, konto 2,16e-2 / 2,16e-2; 2P baza 2,87e-3 / 2,87e-3, konto 2,87e-3 / 2,87e-3.
+  Kto placi (W_N / Q): baza 1S 1,0000 we wszystkich kanalach (zwrot SAVG + psi), baza 2P 1,0001 (wodor), 0,985 (Ps);
+     konto 1S wodor 0,0019 (nikt -> orbita spada, jak 1404), konto 1S Ps 1,0025, konto 2P wodor 1,0040, Ps 0,994 / 0,995.
+  Q na obieg: wodor 1S baza 1,6264e-6 Ha = 3,25e-6 |E| = 10 701 MHz = 44,3 ueV (F=0 i F=1 jednakowo);
+     wodor 2P 5,082e-8 Ha = 334,4 MHz = 1,383 ueV; p-Ps / o-Ps 1S baza 1,768e-5 / 1,767e-5 Ha = 116 310 / 116 230 MHz = 481,0 / 480,7 ueV,
+     konto 4,18e-6 Ha (mimosrod zmalal, 1404 c); Ps 2P 6,518e-8 Ha = 428,9 MHz = 1,774 ueV.
+  H1417t: NIE.  tau_acc (konto) wodor F=0 8,971 ns, F=1 8,971 ns = 5,607 x pomiaru 1,600(4) ns (przewidywanie 9,0 ns, 5,6 x);
+     baza tak samo (8,971 ns).  Ps 2P: 6,996 ns p-Ps i o-Ps (teoria 3,19 ns, nie odniesienie: 2,19 x).
+  Raport: wahanie pola zwiazanego w obiegu (1/rmin - 1/rmax): wodor 1S i 2P (kola) 1,1e-4 - 3,6e-4 E_gamma;
+     Ps 1S (e 0,866) 18,5 E_gamma (baza), 9,2 E_gamma (konto); Ps 2P (e 0,661) 1,57 E_gamma.
+WERDYKTY: K1 TAK, K2 TAK, H1417a TAK (wodor F=0, F=1, p-Ps, o-Ps; 1S i 2P; baza i konto), H1417t NIE (wodor F=0 i F=1).
+PO FAKCIE (nie werdykt):
+  (a) Calosc czastki + pole EM zmienia sie dokladnie o prace sil spoza pola EM (K2).  Pole EM samo nie oddaje: jego zwrot to 1e-6 -
+      2e-2 wypromieniowanej energii (resztka czlonu wzajemnego po XRET, jak w 895).  Stan stacjonarny trzyma tylko wtedy, gdy
+      zrodlo spoza pola EM placi Q co do 1e-2 (baza: zwrot SAVG; konto: psi -- w wodorze 1S nie nadaza).
+  (b) Pole zwiazane (Coulomb) przechowuje odwracalnie w kazdym obiegu elipsy wiecej niz foton (Ps 1S 18 E_gamma), ale oddaje to w tym
+      samym obiegu; na kolach (wodor) wahanie jest 1e-4 E_gamma.  Odwracalny magazyn pola nie gromadzi fotonu w czasie.
+  (c) Wzor Larmora sprawdzony na biegach: Ps 2P (elipsa e 0,661, LL obu czastek) 2 (2/3c^3) <r^-4> daje 6,976 ns wobec 6,996 ns
+      z biegu (0,3 %).  Tym samym wzorem: wodor 2P na elipsie Langera (L 3/2, e 0,661, jak linie Ps) dalby tau_acc 1,745 ns
+      = 1,091 x pomiaru; Ps 2P z pelnym dipolem pary (czlon wzajemny bez XRET, moc 2 x) 3,488 ns = 1,093 x teorii 3,19 ns.
+      Rachunek analityczny po fakcie, nie z biegow wodoru na elipsie; energia z Larmora idzie w harmonicznych czestosci obiegu, nie
+      w linii Ly alfa -- zgromadzenie liczy tylko energie.
+  (d) Sprawdzone po (c) w Model.md: 1407 liczyl czas napelnienia konta 2P wodoru -- kolo 8,96 ns (zgodne z tym audytem), wlasna
+      orbita Langera z filtrem "tylko w dol" 14,91 ns; pelnego Larmora elipsy Langera (bez filtra) tam nie bylo.  1407 zamknal etap:
+      tempo z wlasnej orbity jest zle (korespondencja dla dn >= n zawodzi, 1406), rozpad wymaga reguly przeskoku = regula 328 silnika
+      (tau 2p 1,59572 ns).  Zgodnosc 1,09 z (c) traktuje jako mozliwy przypadek (suma wszystkich harmonicznych, takze tych bez
+      przejscia w dol), nie jako kandydata do biegow.
+DECYZJA: obraz autora "czastki oddaja polu EM, calosc zachowuje" jest w modelu spelniony jako ksiega (K2), ale pole EM samo nic nie
+  oddaje (H1417a): stacjonarnosc 1S i 2P zawsze placi zrodlo spoza pola EM.  Zgromadzenie fotonu z promieniowania orbity kolowej 2P
+  wodoru trwa 5,6 x za dlugo; po fakcie elipsa Langera z pelnym dipolem pary dalaby ~1,09 x w wodorze i Ps, ale etap tempa z wlasnej
+  orbity zamknal 1407 (d), wiec bez kandydata na biegi.  Kod silnika i prototypu bez zmian.

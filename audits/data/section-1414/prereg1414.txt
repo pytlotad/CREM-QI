@@ -1,0 +1,30 @@
+PREREG 1414 2026-12-31 09:30:57
+Audyt 1414: czy nadwyzka +0,19 przy 50 V/cm z 1413 to fluktuacja, czy obciazenie przelacznika CREM_SKIP_TO_PHOTON_UNCAPPED;
+  testy parowe (te same ziarna z przelacznikiem i bez) i duza proba z przelacznikiem; silnik bez zmian
+
+POLECENIE: "Zgodnie z rekomendacja" po 1413 (kandydat 1: powtorka 50 V/cm z przelacznikiem i bez, nowe ziarna).
+TLO: 1413 (przelacznik, 64 biegi na kanal): 50 V/cm G_hat / G_S - 1 = +0,194 (F = 0), +0,185 (F = 1); lacznie po fakcie +0,190
+  (1 sigma 0,088, ~2,2 sigma); 100 V/cm +0,073 / +0,088 (lacznie +0,081; 1412 bez przelacznika lacznie +0,077).  G_S = 2810,287 E^2 s^-1
+  (1411).  Dwie mozliwosci: (i) fluktuacja ziaren, (ii) przelacznik zmienia czas fotonu przy dlugich skokach (~1e8 orbit przy 50 V/cm).
+ROZPOZNANIE PRZED PREREGIEM (ujawnione): archiwum runs1413.tar.xz, 2P bez pola, te same ziarna on / off: czasy fotonow zgodne do
+  5,0e-6 wzglednie, energie do 6,1e-10 (64 + 64 pary).  Z 1412 znam tylko wyniki zbiorcze (wyzej), nie czasy pojedynczych biegow.
+SONDA: p1412r.cpp bez zmian (kopia z section-1412), drzewo HEAD w scratch r1414 (tylko sonda; silnik bez zmian, bez regresji i walidacji).
+  Wszystko: PAIR proton,electron, QSPIN 1, NLEV 2, LFRAC 0,25 (2S), BUDGET 1800 s, CREM_EMISSION_REACH 1, -P 3, ulimit -v 4000000.
+ZESTAWY:
+  B (przelacznik, 50 V/cm, nowe ziarna): B_p1 (F = 0, PHEN 1) SEEDBASE 1414000, B_p2 (F = 1, PHEN 2) SEEDBASE 1414500, indeksy 0-255.
+  C (bez przelacznika, 50 V/cm, para do B): C_p1 / C_p2 = te same ziarna, indeksy 0-15.
+  A (przelacznik, ziarna i ustawienia 1412): A100_p1 1412000, A100_p2 1412100 (100 V/cm), A200_p1 1412200, A200_p2 1412300 (200 V/cm),
+    indeksy 0-63; para do zarchiwizowanych biegow 1412 bez przelacznika (section-1412/runs/runs1412.tar.xz).
+HIPOTEZY:
+  H1414b (GLOWNA, fluktuacja): B z estymatorem z cenzura (G_hat = fotony S / suma ekspozycji, jak 1412 / 1413):
+    w kazdym kanale |G_hat / G_S - 1| <= 3 / sqrt(N_ph) i N_ph >= 200; lacznie (B_p1 + B_p2) |G_hat / G_S - 1| <= 3 / sqrt(N_ph_lacznie);
+    kazdy foton: 1 foton S, n 2 -> 1, L 1/2, harmoniczna 1, stop 3 lub 4.  Przewiduje TAK (wtedy +0,19 z 1413 = fluktuacja).
+  H1414a (rownowaznosc przelacznika, 100 / 200 V/cm): A wobec 1412 parami: w kazdej parze, gdzie obie strony maja foton,
+    |t_on / t_off - 1| <= 1e-3 i |E_on / E_off - 1| <= 1e-6; gdzie 1412 bez fotonu (cenzura): t_on >= calib_off (1 - 1e-3);
+    gdzie A bez fotonu, a 1412 z fotonem: niezgodnosc.  Wszystkie 256 par zgodne.  Przewiduje TAK.
+  H1414p (rownowaznosc przy 50 V/cm): C wobec B (indeksy 0-15, oba kanaly) z tymi samymi regulami par.  Przewiduje TAK.
+  Raport bez progu: sciana na bieg (B, C, A), rozklad t_on / t_off - 1, energia fotonu S (MHz, nm, eV) wobec skladowych Parthey jak 1411.
+DECYZJA (z gory): b, a, p TAK -> nadwyzka z 1413 to fluktuacja, przelacznik nie zmienia trajektorii; nastepny krok: test przelacznika na Ps.
+  H1414a lub p NIE -> przelacznik zmienia czas fotonu; diagnoza przed jakimkolwiek uzyciem.  H1414b NIE przy a, p TAK -> obciazenie
+  nie z przelacznika (sama regula / estymator przy 50 V/cm); diagnoza bez przelacznika.
+UJAWNIENIA: rozpoznanie wyzej; progi 1e-3 / 1e-6 dobrane przed biegami z luzem ~200x wobec 2P z 1413; N_ph >= 200 i 3 / sqrt(N) przed biegami.

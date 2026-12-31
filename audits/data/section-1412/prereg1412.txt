@@ -32,3 +32,24 @@ UJAWNIENIA:
     dotyczy tylko tego, czy silnik realizuje wlasna regule (G_S z sondy), nie zgodnosci z pomiarem.
   - Prog 1e-8 dla H1412k po sprawdzeniu archiwum 1411 (S100_p1: max |tau / t_REACH - 1| = 3,3e-10, zaokraglenie wydruku);
     progi 3 / sqrt(N), 30 ustalone przed biegami.  Szacunek czasu: 100 V/cm ~7 h na zestaw, 200 V/cm krocej -- nieznane.
+
+UZUPELNIENIE 1 (2026-12-31 04:39:45)
+CZASY: biegi runs/run.sh (-P 3) od 2026-12-30 20:09: E200_p1 22:52, E200_p2 01:34, E100_p1 03:13, E100_p2 04:39 (2026-12-31); sciana na zestaw
+  25391 / 30559 s (100 V/cm, F 0 / F 1; ~400-480 s na bieg) i 9756 / 9723 s (200 V/cm; ~152 s na bieg); analiza ana1412.py 04:39.
+ODSTEPSTWA: brak.
+WYNIKI (G_S = 2810,287 E^2):
+  E100_p1 (F = 0): 64 biegi, 64 fotony S, 0 bez fotonu; G_hat 3,3472e7 s^-1 wobec 2,8103e7; G_hat / G_S - 1 = +0,191 (granica 0,375);
+    KM S(1/G_S) 0,281 (exp(-1) 0,368).
+  E100_p2 (F = 1): 64 biegi, 63 fotony, 1 bez fotonu; G_hat 2,7599e7; -0,018 (granica 0,378); KM 0,391.
+  E200_p1 (F = 0): 64 / 64; G_hat 1,01447e8 wobec 1,12411e8; -0,098 (granica 0,375); KM 0,453.
+  E200_p2 (F = 1): 64 / 64; G_hat 1,04162e8; -0,073 (granica 0,375); KM 0,375.
+  Kazdy bieg z fotonem: 1 foton S, harmoniczna 1, n 2 -> 1, L 1/2, stop 4; bieg bez fotonu: stop 0, ekspozycja skonczona.
+  max |calibrationSeconds / t_REACH - 1| = 3,5e-10 / 3,8e-10 / 4,0e-10 / 4,3e-10.
+  G_hat(200) / G_hat(100): F = 0 3,03 +- 0,54; F = 1 3,77 +- 0,67.
+  Foton S: F = 0 2466062332,588 MHz = 121,567267 nm = 10,198814 eV; F = 1 2466061089,015 MHz = 121,567328 nm = 10,198809 eV (jak 1411).
+WERDYKTY: H1412e TAK (4 / 4).  H1412q TAK.  H1412k TAK.  H1412s TAK (F = 0 i F = 1).
+PO FAKCIE (nie werdykt): laczenie kanalow -- 100 V/cm N 127, +0,077 (1 sigma 0,089); 200 V/cm N 128, -0,086 (0,088); wszystkie 4 zestawy
+  N 255: G_hat / G_S - 1 = -0,011 (1 sigma 0,063).  Najwieksze odchylenie E100_p1 +0,191 = 1,5 sigma.  Uciecia w 1411 wynikaly wiec
+  z budzetu 900 s, nie z tempa.
+DECYZJA: zgodnie z preregiem regula S potwierdzona w biegach (tempo silnika = G_S do 6 % przy 1 sigma); H1411d rozstrzygniety tutaj;
+  zapis w Model.md jako rzut Borna (#5) z elementem reguly B (#18), bez nowego numeru importu.  Silnik bez zmian -- bez walidacji.

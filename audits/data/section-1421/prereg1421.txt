@@ -1,0 +1,29 @@
+PREREG 1421 2026-12-31 21:37:33
+Audyt 1421 -- jedna orbita i jedno q dla wszystkich par: wodor F = 0 / F = 1 na elipsie Langera 1S (jak Ps) przy q = 0,70, zrodlo |psi|^2 (RR 2).
+Polecenie: "Zgodnie z rekomendacja" po 1420 (kandydat 2: jedno q w prototypie), wybory autora w pytaniach: GAM jak dzis (A(2P)/2 pary,
+  GAM T0 = 0,978 alpha^3 w obu parach), program RR 2, "Wszystko na Langerze, q 0,70".
+TLO (ujawnione w rozmowie): w 1325 / 1403 / 1419 wodor liczy 1S jako kolo L = 1 (E0 0), Ps jako elipse Langera L = 1/2 (E0 0,866).
+  q = KAPPA / U*_orbity: wodor 2e-7 / 2,589e-7 = 0,77, Ps 4e-6 / 5,70e-6 = 0,70 (U* = (2/3) alpha^3 mu (1 + e^2/2) / (n L^5), 1185).
+  Moje wczesniejsze liczby (0,77 / 31, potem 0,0176 / 0,70) byly bledne -- mieszaly orbity.
+KOD: bez zmian -- local1419 (RR 2, RRP 1) i local1325 (baza ze zwrotem) z ../section-1419 i ../section-1325.
+BIEGI (runs/jobs1421.py z linii R_H_F0 / R_H_F1 ../section-1325/runs/jobs1325.py B; zmiany: E0 0 -> 0,866025403784, BOXF 8 -> 18 (jak
+  Ps), KAPPA = KAPR = -2e-7 -> -7,995645e-6 = 0,70175 x U*_H(Langer) = 4e-6 x mu_H / mu_Ps):
+  P_H_F0 / P_H_F1: local1419, LL 0 SRET 0 SAVG 0, RR 2, RRP 1, TEND 3e5 (jak P 1419).
+  R_H_F0 / R_H_F1: local1325, linia bazowa (LL 1 SRET 1 SAVG 1, RR 0), TEND 3e5 (kontrola: czy orbita trzyma ze zwrotem).
+  K_H_F0 / K_H_F1: local1419, LL 0 SRET 0 SAVG 0, RR 1, RRP 1, TEND 1000 (moc Larmora elipsy wodoru, odniesienie dla D).
+  Ps (p-Ps, o-Ps): biegi P i R z 1419 / 1325 (ta sama orbita, q 0,70) -- bez nowych biegow.  xargs -P 3, ulimit -v 2500000, nice 5.
+HIPOTEZY (F = 0 i F = 1 osobno; ostatnie 10 % obiegow = O10):
+  H1421r (kontrola): R_H_ch: END bez STOP; |<J_tot>_O10 - 1| <= 1e-4 i |<L>_O10 - 0,5| <= 1e-3.  Przewidywanie: TAK (niepewne:
+    w 1124 1S jako L = 1/2 przy jednym prowadzeniu nie trzymal, ale w innym ustawieniu).
+  H1421k (kontrola detektora): K_H_ch: srednia |Wrr| w obiegach 1-50 = odn_H; raport odn_H / odn_Ps(1419 K) wobec mu_H/mu_Ps x
+    (czas obiegu) -- tylko raport; K TAK gdy END bez STOP i 50 obiegow.
+  H1421t (GLOWNA 1): P_H_ch trzyma: END bez STOP; |<J_tot>_O10 - 1| <= 1e-4, |<L>_O10 - 0,5| <= 1e-3, |<J_tot>_P - <J_tot>_R|_O10 <= 1e-4.
+  H1421d (GLOWNA 2): P_H_ch ciemny: |sum Wrr| <= 1e-2 x odn_H x n w drugiej polowie obiegow (jak D 1419).
+  Raport: dE = <E>_P - <E>_R w 10 oknach i srednia okien 3-10 (MHz / ueV; linia nm n/d), Wp / (odn x n), Wrr / odn w 5 oknach;
+    to samo dla Ps z 1419 (tabela 4 kanalow przy jednej orbicie i jednym q).  Bieg bez END, ze STOP albo RCUT = NIEROZSTRZYGNIETE.
+UJAWNIENIA: brak biegow probnych; wyniki 1419 (Ps i wodor na kole) znane; poziomy wodoru na Langerze nieznane.  Kanaly nadal roznia
+  sie przelacznikami spinu / kontaktu (wodor SPHI 1 AEPSI 2; Ps SPHI 0 AEPSI 0 DARW DSEL HFC ANN SPS) -- poza zakresem, bez zmian.
+DECYZJA (z gory): r, t, d TAK -> prototyp na RR 2 ma dla 1S we wszystkich 4 kanalach jedna orbite (Langer) i parametry tylko z
+  wzorow pary: GAM = A(2P)/2, W = a_pary / 2, KAPPA = 0,70 x U*_orbity -- jedno q.  r NIE -> wodor na Langerze nie trzyma nawet ze
+  zwrotem przy q 0,70: wybor orbity 1S zalezy od pary (podac dryf), t / d bez werdyktu.  r TAK, t lub d NIE -> RR 2 nie trzyma
+  wodoru na Langerze: podac dryf / ulamek.  Silnik bez zmian.

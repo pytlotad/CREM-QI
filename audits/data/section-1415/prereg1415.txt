@@ -37,3 +37,32 @@ UJAWNIENIA:
   - Model plaski bez spinu: F = 0 i F = 1 rowne z konstrukcji (nadsubtelne ~1e-3 precesji pominiete), raport wspolny dla obu kanalow;
     p-Ps / o-Ps nie liczone (regula S nie dotyczy par czastka-antyczastka).
   - Progi 0,1 %, 2 %, 0,02, 0,5 ustalone przed liczeniem.  Biegi 1414 trwaja rownolegle (inny audyt, inne pliki).
+
+UZUPELNIENIE 1 (2026-12-31 09:48:58)
+CZASY: p1415.py 09:47-09:48 (out/p1415.txt); po fakcie czesc rzeczywista rezolwenty reguly S 09:48 (wiersz polecen, liczby nizej).
+ODSTEPSTWA: brak.  Ostrzezenie numpy "invalid value in sqrt" -- z krokow Newtona ponizej L = alpha przy szukaniu separatrysy
+  (te krzywe sa odrzucane); na wyniki przy 25-200 V/cm nie wplywa.
+WYNIKI (pole w plaszczyznie; F = 0 = F = 1 z konstrukcji):
+  K1: Omega(1/2) = 1,331576e-5 j.a. wobec alpha^2/4, roznica 2,2e-4; dE(0) = 0.
+  dE_cl (klasyczne -qE.r usrednione po precesji Sommerfelda, torus J = 1/2) wobec dE_QM (3 poziomy, teoria):
+     25 V/cm: -0,3680 MHz (-0,00152 ueV) wobec +2,276 MHz; stosunek -0,162
+     50 V/cm: -1,4719 MHz (-0,00609 ueV; Ly alfa +0,073 fm) wobec +9,029 MHz; stosunek -0,163
+    100 V/cm: -5,8870 MHz (-0,02435 ueV; +0,290 fm) wobec +34,998 MHz; stosunek -0,168
+    200 V/cm: -23,540 MHz (-0,09735 ueV; +1,160 fm) wobec +125,827 MHz; stosunek -0,187
+  Wzor E2 = -(F^2/4) d/dJ [D^2/Omega]: stosunki 0,99999 / 0,99997 / 0,99988 / 0,99953; nachylenie 25 -> 50 V/cm 1,99997.
+  Izotropowo (x 2/3): -0,245 / -0,981 / -3,925 / -15,69 MHz.  Chwilowe -qE.r: amplituda D(1/2) F = 185,8 / 371,7 / 743,4 / 1486,7 MHz.
+WERDYKTY: K1 TAK.  K2 TAK.  H1415 (GLOWNA) TAK -- klasyczne usrednienie daje znak przeciwny i ~1/6 wartosci teorii QM przy kazdym polu.
+PO FAKCIE (nie werdykt):
+  - Mechanizm jak 1410: klasycznie 2S (L = 1/2) odpycha sie od 2P (L = 3/2) lezacego wyzej o luke Sommerfelda 21,9 GHz, wiec schodzi w dol;
+    w QM dominuje 2P1/2 lezacy NIZEJ o Lamba 1,06 GHz (odpycha 2S w gore, +11,6 MHz przy 50 V/cm), a czesc 2P3/2 (-2,48 MHz) ma znak
+    i rzad klasycznego wyniku.  Klasyka nie ma Lamba jako luki precesji, wiec nie ma tez wlasciwego Starka.
+  - Chwilowe -qE.r jest ~40-60x wieksze od przesuniecia i zalezy od fazy peryapsis -- nie nadaje sie do energii fotonu bez usrednienia.
+  - Czesc rzeczywista rezolwenty reguly S (te same w, odstepy silnika 1057,8341 / 9911,2102 MHz, G_2p silnika):
+    +9,104 / +36,418 / +145,670 MHz (+0,0377 / +0,1506 / +0,6024 ueV) przy 50 / 100 / 200 V/cm; perturbacyjna, wiec przy 200 V/cm
+    o 16 % nad 3 poziomami (w 768 MHz porownywalne z Lambem) -- do rozstrzygniecia w audycie silnika (3 poziomy z poziomow silnika?).
+  - Separatrysa krzywej J = 1/2: ~4302 V/cm (Newton, galaz z L = 1/2) wobec 3273 V/cm w 1410 (najnizsze przeciecie na siatce) --
+    inna definicja galezi; poza zakresem pol pomiaru Lamba.
+  - Ped ukryty pola E: nie liczony (szacunek z preregu ~8,5e-4 MHz przy 100 V/cm, srednia zero).
+DECYZJA: zgodnie z preregiem: klasyczne -qE.r nie wchodzi do energii regul; energia fotonu S w polu = czesc rzeczywista rezolwenty
+  reguly S z poziomami silnika (rzut Borna #5, bez nowego importu) -- kandydat na audyt silnika (tylko E > 0; regresja, walidacja;
+  wybor: perturbacyjnie czy 3 poziomy).  Ped ukryty E zapisany jako pomijalny.  Pomiaru przesuniecia brak (nie szukalem).

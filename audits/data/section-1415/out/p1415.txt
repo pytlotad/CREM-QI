@@ -1,0 +1,15 @@
+/home/teddy/Projekty/CREM-QI/audits/data/section-1415/p1415.py:13: RuntimeWarning: invalid value encountered in sqrt
+  nr = N - L; x = A2 / (nr + np.sqrt(L * L - A2)) ** 2; sq = np.sqrt(1.0 + x)
+Audyt 1415: przesuniecie Starka torusu 2S (J = 1/2) z klasycznie usrednionego -qE.r, model sekularny 1410
+K1: Omega(1/2) = 1.331576e-05 j.a., alpha^2/4 = 1.331284e-05, roznica 2.20e-04 (granica 1e-3); dE(0) = 0: True -> TAK
+   25 V/cm: F 4.8617e-09 j.a.; dE_cl = -5.592618e-11 j.a. = -0.3680 MHz = -0.001522 ueV = +0.0181 fm Ly a; wzor E2 -0.3680 MHz (stosunek 0.99999)
+        dE_QM (3 poziomy, teoria) +2.276 MHz = +0.0094 ueV; dE_cl / dE_QM = -0.1617; |dE_cl - dE_QM| / |dE_QM| = 1.162; izotropowo (x 2/3) -0.2453 MHz; chwilowe -qE.r: amplituda D(1/2) F = 185.84 MHz
+   50 V/cm: F 9.7235e-09 j.a.; dE_cl = -2.236998e-10 j.a. = -1.4719 MHz = -0.006087 ueV = +0.0726 fm Ly a; wzor E2 -1.4719 MHz (stosunek 0.99997)
+        dE_QM (3 poziomy, teoria) +9.029 MHz = +0.0373 ueV; dE_cl / dE_QM = -0.1630; |dE_cl - dE_QM| / |dE_QM| = 1.163; izotropowo (x 2/3) -0.9812 MHz; chwilowe -qE.r: amplituda D(1/2) F = 371.67 MHz
+  100 V/cm: F 1.9447e-08 j.a.; dE_cl = -8.947206e-10 j.a. = -5.8870 MHz = -0.024347 ueV = +0.2902 fm Ly a; wzor E2 -5.8877 MHz (stosunek 0.99988)
+        dE_QM (3 poziomy, teoria) +34.998 MHz = +0.1447 ueV; dE_cl / dE_QM = -0.1682; |dE_cl - dE_QM| / |dE_QM| = 1.168; izotropowo (x 2/3) -3.9247 MHz; chwilowe -qE.r: amplituda D(1/2) F = 743.35 MHz
+  200 V/cm: F 3.8894e-08 j.a.; dE_cl = -3.577624e-09 j.a. = -23.5396 MHz = -0.097352 ueV = +1.1604 fm Ly a; wzor E2 -23.5507 MHz (stosunek 0.99953)
+        dE_QM (3 poziomy, teoria) +125.827 MHz = +0.5204 ueV; dE_cl / dE_QM = -0.1871; |dE_cl - dE_QM| / |dE_QM| = 1.187; izotropowo (x 2/3) -15.6931 MHz; chwilowe -qE.r: amplituda D(1/2) F = 1486.70 MHz
+K2: stosunki do E2 przy 25 / 50 V/cm 0.99999 / 0.99997 (granica 2 %), nachylenie 1.99997 (2 +- 0,02) -> TAK
+H1415 (GLOWNA): TAK
+Raport: krzywa J = 1/2 traci rotacje przy ~4302 V/cm (Newton; 1410 z siatki: 3273 V/cm)

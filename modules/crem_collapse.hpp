@@ -160,6 +160,7 @@ struct CremCollapseEstimate {
     // Audit 663 (CREM_NATURAL_WIDTH): sum of the photons' natural-width shifts
     // delta, an energy with no source in the model (a named import).
     double naturalWidthImportJoules=0.0;
+    double starkShiftImportJoules=0.0;   // audit 1418: rule-S level shift given to S photons (from the external field)
     // Audit 666: the 661 projection import split as B + S2P - S1S (Born
     // fluctuation, 2P systematic, 1S part), summed over photons.
     double pairEigenBornJoules=0.0, pairEigenS2PJoules=0.0, pairEigenS1SJoules=0.0;
@@ -1752,8 +1753,13 @@ inline double levelEnergyBeyondBohr(double semiMajorAxis,double eccentricity,
 //   w = |q| E 3 a / hbar,  hbar dL = |E(2P1/2) - E(2S)|,  hbar dFS = |E(2P3/2) - E(2S)|.
 // 2P_j at Sommerfeld k = 1 / 2 as in the Zeeman code of audit 685; hyperfine
 // left out (centroid).  Valid for G_S << G_2p.  Returns 0 outside its domain.
+// Audit 1418: shift = the real part of the same resolvent, the 2S level shift
+//   hbar w^2 [ (1/3) dLs/(dL^2 + G_2p^2/4) + (2/3) dFSs/(dFS^2 + G_2p^2/4) ],
+// dLs, dFSs = (E(2S) - E(2P_j))/hbar with sign; it is given to the recorded S
+// photon only (as the natural width of audit 663), the orbit keeps its rung.
 struct StarkQuenchRate {
     double rate=0.0;        // s^-1
+    double shift=0.0;       // J, audit 1418
     double lambGap=0.0;     // hbar dL, J
     double fineGap=0.0;     // hbar dFS, J
     double rate2p=0.0;      // s^-1
@@ -1781,11 +1787,14 @@ inline StarkQuenchRate starkQuenchRate(double level,double angularHbar,
             :sommerfeldLevelFineStructureEnergy(semi2,b,heavy,light,angular);
     };
     const double e2s=levelAt(1.0,0.5*hbar);
-    r.lambGap=std::abs(levelAt(-1.0,1.5*hbar)-e2s);
-    r.fineGap=std::abs(levelAt(1.0,1.5*hbar)-e2s);
+    const double e2p1=levelAt(-1.0,1.5*hbar), e2p3=levelAt(1.0,1.5*hbar);
+    r.lambGap=std::abs(e2p1-e2s);
+    r.fineGap=std::abs(e2p3-e2s);
     const double dL=r.lambGap/hbar, dFS=r.fineGap/hbar, g=r.rate2p;
     const double w=std::abs(firstCharge)*field*3.0*a/hbar;
     r.rate=g*w*w*((1.0/3.0)/(dL*dL+0.25*g*g)+(2.0/3.0)/(dFS*dFS+0.25*g*g));
+    const double dLs=(e2s-e2p1)/hbar, dFSs=(e2s-e2p3)/hbar;   // audit 1418
+    r.shift=hbar*w*w*((1.0/3.0)*dLs/(dL*dL+0.25*g*g)+(2.0/3.0)*dFSs/(dFS*dFS+0.25*g*g));
     return r;
 }
 
@@ -8483,13 +8492,14 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                         *static_cast<double>(hazardOrbits)*integralFactor;
                 // audit 1411: the Stark channel of a 2S state in a static
                 // field (rule S), over the same time; 0 without a field
-                const double starkRateHere=(atGroundState
+                const StarkQuenchRate starkHere=(atGroundState
                     ||!(gExternalElectricField.squaredNorm()>0.0)
-                    ||!(elements.specificEnergy<0.0))?0.0
+                    ||!(elements.specificEnergy<0.0))?StarkQuenchRate{}
                     :starkQuenchRate(std::sqrt(pairBindingEnergy(activePair)
                             /(reducedMass*std::abs(elements.specificEnergy))),
                         elements.specificAngularMomentum*reducedMass/hbar,
-                        firstDipole,secondDipole).rate;
+                        firstDipole,secondDipole);
+                const double starkRateHere=starkHere.rate;
                 const double starkSkipHazard=!(starkRateHere>0.0)?0.0
                     :starkRateHere*measuredElapsed
                         *static_cast<double>(hazardOrbits)*integralFactor;
@@ -8956,6 +8966,9 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                                *(electricSkipHazard-upSkipHazard)
                                <starkSkipHazard);
                     if(starkPhoton) ++result.starkPhotonCount;
+                    // Audit 1418: the S photon's level shift (recorded photon only).
+                    const double starkLevelShift=starkPhoton?starkHere.shift:0.0;
+                    if(starkPhoton) result.starkShiftImportJoules+=starkLevelShift;
                     const PhotonMultipole photonType=magneticPhoton
                         ?PhotonMultipole::M1
                         :(quadrupolePhoton?PhotonMultipole::E2
@@ -10464,7 +10477,7 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                         }
                         LabFramePhoton labPhoton;
                         labPhoton.sourceBeta=sourceBeta;
-                        labPhoton.energyJoules=photonEnergy+naturalWidthShift;
+                        labPhoton.energyJoules=photonEnergy+naturalWidthShift+starkLevelShift;
                         if(sourceBeta>1.0e-9) {
                             const double gammaFactor=1.0/std::sqrt(
                                 std::max(1.0e-300,
@@ -10474,7 +10487,7 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                             const double cosThetaSource=
                                 dot(photonDirection,betaHat);
                             labPhoton.energyJoules=gammaFactor
-                                *(photonEnergy+naturalWidthShift)
+                                *(photonEnergy+naturalWidthShift+starkLevelShift)
                                 *(1.0+sourceBeta*cosThetaSource);
                             const double photonMomentumSource=photonEnergy/c;
                             const double pParallelLab=gammaFactor
@@ -11295,7 +11308,7 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                             *reducedMass/hbar;
                         std::printf("CREM_REACH %.9e %.9e %.9e %.9e %.9e"
                                     " %.9e %.9e %.9e %.9e %.9e %d %.9e"
-                                    " %.9e %.9e\n",
+                                    " %.9e %.9e",
                             emissionEnergyBefore>0.0||emissionEnergyBefore<0.0
                                 ?elements.specificEnergy/emissionEnergyBefore
                                 :0.0,
@@ -11329,6 +11342,10 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                                     *(sAtPhoton/jumpParameter)
                                     *(isStochastic?1.0:(1.0-0.5*sAtPhoton))
                                 :0.0));
+                        // audit 1418: column 16 (S-photon level shift, J) only with a field
+                        if(gExternalElectricField.squaredNorm()>0.0)
+                            std::printf(" %.9e\n",starkLevelShift);
+                        else std::printf("\n");
                     }
                     // CREM_EMISSION_LEDGER (audit 466, diagnostic only): the
                     // full state before and after this photon, for checking
@@ -11380,7 +11397,7 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                                 ?measuredElapsed*static_cast<double>(orbitsToSkip)
                                     *(sAtPhoton/jumpParameter)
                                     *(isStochastic?1.0:(1.0-0.5*sAtPhoton))
-                                :0.0),photonEnergy+naturalWidthShift,harmonicNumber,
+                                :0.0),photonEnergy+naturalWidthShift+starkLevelShift,harmonicNumber,
                             helicity,int(gSingletChannelEligible),
                             v3(photonDirection).c_str(),
                             v3(photonSpinAngularMomentum).c_str(),

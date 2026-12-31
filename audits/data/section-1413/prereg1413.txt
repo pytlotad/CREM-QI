@@ -30,3 +30,26 @@ DECYZJA (z gory): H1413c, e, w, p, v TAK -> przelacznik zostaje (poza sciezka do
   H1413c NIE -> wycofanie.
 UJAWNIENIA: rozpoznanie wyzej; G_S z 1411 (2810,287 E^2); 1412: 100 V/cm G_hat/G_S - 1 = +0,191 / -0,018 przy limicie 200 000.
   Progi 3 / sqrt(N), 30, 60 s ustalone przed biegami.
+
+UZUPELNIENIE 1 (2026-12-31 07:05:24)
+CZASY: runs/reg.sh od 2026-12-31 ~05:00; regresja koniec 06:04:40; zestawy (-P 3): E100_p1 06:12, E50_p1 06:14, E100_p2 06:26, P2on_p1 06:31,
+  P2on_p2 06:36, E50_p2 06:39, P2off_p2 07:02, P2off_p1 07:05; analiza ana1413.py 07:05 (out/ana1413.txt).
+ODSTEPSTWA: brak.
+WYNIKI:
+  Regresja old dc888c6d / new (bez przelacznika): 6 / 6 SAME.
+  2S z przelacznikiem (G_S = 2810,287 E^2): 64 / 64 fotonow S w kazdym zestawie, 0 zlych;
+    E50_p1 (F = 0) G_hat / G_S - 1 = +0,194, E50_p2 (F = 1) +0,185 (granica 0,375); sciana 8,9 / 32,7 s na bieg.
+    E100_p1 (F = 0) +0,073, E100_p2 (F = 1) +0,088 (granica 0,375); sciana 6,9 / 13,4 s na bieg (1412 bez przelacznika: 397 / 477 s).
+  2P bez pola (te same ziarna on / off): F = 0 G_on / G_off = 1,0000 (G_hat 5,0074e8, -0,201 od G_2p 6,266714e8), sciana 16,0 / 31,9 s na bieg;
+    F = 1 1,0000 (G_hat 5,8833e8, -0,061), sciana 9,9 / 24,3 s.  Energie fotonow on / off rowne do 2,4e-5 MHz.
+  Foton S jak 1411 / 1412.  Foton 2P: F = 0 2466067667,528 MHz = 121,567004 nm = 10,198836 eV; F = 1 2466067604,307 MHz = 121,567007 nm.
+WERDYKTY: H1413c TAK.  H1413e TAK (4 / 4).  H1413w TAK (6,9 / 13,4 s <= 60 s).  H1413p TAK (F = 0 i F = 1).  H1413v: czeka na walidacje.
+PO FAKCIE (nie werdykt):
+  - 2P: on i off daja te same trajektorie (te same ziarna, rozne tylko podzialem na punkty kontrolne) -- test H1413p jest zgodnoscia
+    ksiegowania, nie niezaleznym pomiarem.  Przyspieszenie 2P: 2,0x (F = 0), 2,5x (F = 1); 2S przy 100 V/cm: ~35-60x.
+  - G_hat 2P wobec G_2p: -0,201 (F = 0, 1,6 sigma przy N 64) i -0,061 (F = 1); lacznie -0,131 (1 sigma 0,088) -- raport, bez progu.
+  - Foton 2P wobec srodka struktury subtelnej Ly alfa z pomiarow (1S-2S Parthey 2011 + 2S-2P1/2 1057,845 + 2S-2P3/2 9911,200 MHz, wagi
+    2j+1): 2466067668,039 MHz = 121,567004 nm = 10,198836 eV; F = 0 -0,511 MHz (-0,0021 ueV), F = 1 -63,732 MHz (-0,264 ueV).
+  - Rozrzut sciany miedzy kanalami (8,9 wobec 32,7 s przy 50 V/cm) przy -P 3 -- zmiennosc liczby punktow i obciazenia.
+DECYZJA: zgodnie z preregiem po walidacji: przelacznik zostaje poza sciezka domyslna, zapis w Model.md / README; wlaczenie domyslne
+  dopiero po tescie Ps (osobny audyt).  Walidacja autora (H1413v) teraz.

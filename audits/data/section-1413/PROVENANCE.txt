@@ -1,0 +1,7 @@
+Audyt 1413 -- skok do fotonu bez limitu 200 000 orbit (przelacznik CREM_SKIP_TO_PHOTON_UNCAPPED, domyslnie wylaczony).
+Polecenie: "Zgodnie z rekomendacja" po 1412.
+Prereg prereg1413.txt (04:54:06, commit 05b18e1c) przed zmiana kodu; rozpoznanie kosztu punktu (kopia robocza w scratch) ujawnione w preregu.
+Kod: modules/crem_collapse.hpp, galaz SKIP TO THE PHOTON: skipToPhotonCap = 1e9 przy przelaczniku i zerowym polu B, inaczej 200000.
+  Skladnia g++ (crem_interactions.cpp, -Wall -Wextra; sonda p1412r): OK.
+Pliki przed biegami: p1412r.cpp (kopia z section-1412, bez zmian), runs/reg.sh (regresja old dc888c6d / new -P 1, potem 8 zestawow -P 3),
+  runs/val.sh (autor), ana1413.py.

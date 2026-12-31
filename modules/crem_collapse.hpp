@@ -6763,11 +6763,25 @@ inline CremCollapseEstimate estimateCremCollapse(std::uint64_t seed,
                 // CREM_STOCHASTIC_SMAX_CAP=1 keeps the cap.
                 static const bool keepStochasticCap=
                     std::getenv("CREM_STOCHASTIC_SMAX_CAP")!=nullptr;
+                // Audit 1413: CREM_SKIP_TO_PHOTON_UNCAPPED (off by default)
+                // lifts maxOrbitsSkippedAtOnce here, bounded only by 1e9
+                // (int range), when no external magnetic field is on -- the
+                // orbit between photons is conservative, a checkpoint costs
+                // the same ~2.6 s whatever its length, and long-lived states
+                // (2S in a weak E field, ~1e8 orbits) otherwise take hundreds
+                // of checkpoints.  The B secular branch moves the orbit inside
+                // a skip, so with B the cap stays.  The wave lock cap below
+                // still applies.
+                static const bool uncappedSkipToPhoton=
+                    std::getenv("CREM_SKIP_TO_PHOTON_UNCAPPED")!=nullptr;
+                const double skipToPhotonCap=(uncappedSkipToPhoton
+                    &&!(gExternalMagneticField.squaredNorm()>0.0))
+                    ?1.0e9:static_cast<double>(maxOrbitsSkippedAtOnce);
                 if(photonOnlyOrbitCredit&&!keepStochasticCap
                    &&std::isfinite(orbitsToThreshold)
                    &&orbitsToThreshold>=1.0)
                     orbitsToSkip=static_cast<int>(std::min(orbitsToThreshold,
-                        static_cast<double>(maxOrbitsSkippedAtOnce)));
+                        skipToPhotonCap));
                 else if(std::isfinite(orbitsToThreshold)
                    &&orbitsToThreshold>=1.0
                    &&orbitsToThreshold<static_cast<double>(orbitsToSkip))

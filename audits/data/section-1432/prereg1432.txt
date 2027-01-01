@@ -1,0 +1,35 @@
+PREREG 1432 2027-01-01 17:37:31
+Cel: eksperyment 7 -- mechanizm bariery kontaktu (audyty 314-320, dotad "--phenomenon 6 --contact-barrier") jako osobny
+  eksperyment statystyczny konkurencyjny do 6 (stan koncowy, 375).  Wybory autora (AskUserQuestion po 1430/1431):
+  promien bariery r* = |g| hbar / (4 m c) lzejszej czastki pary (przy rownych masach: pierwszej), uogolnienie 1023;
+  "--phenomenon 6 --contact-barrier" zostaje aliasem eksp. 7.  1431 wycofany (UZUPELNIENIE 1 prereg1431).
+  Jawnie: w pytaniu do autora podalem dla ppbar ~0,59 fm; poprawnie r* = 5,5857 hbar / (4 m_p c) = 0,294 fm.
+ZMIANA (silnik):
+  contact_annihilation.hpp: contactBarrierRadius() = |g_l| hbar / (4 m_l c) (l = lzejsza czastka), bez predykatu gatunku;
+    CREM_CONTACT_BARRIER_ELECTRON=1 przywraca comptonBarrierRadius (193,30 fm) dla kazdej pary; uzyte w terminalSeparation,
+    minimumSeparationOverBarrier i w wydruku "r <= r* ="; naglowek raportu "Contact annihilation (statistical experiment 6)"
+    -> "Contact barrier annihilation (statistical experiment 7; --phenomenon 6 --contact-barrier is an alias)".
+  crem_interactions.cpp: tryb statystyczny ma eksperymenty 1-7 (menu: wpis 7); --phenomenon 7 ustawia mechanizm bariery i dalej
+    biegnie jak 6 z --contact-barrier; komunikat "exist only in statistical mode" wymienia 7.  Sciezka domyslna 6 nietknieta
+    (takze jej linia "--contact-barrier restores ...").
+  Dla e+e-: |g_e| hbar / (4 m_e c) to to samo wyrazenie co stala comptonBarrierRadius -> bitowo rowne (sprawdza sonda).
+Wiedza z gory (jawnie): test dymny 1431 (kod wycofany, promien 0,005 a): Ps --runs 2 535 s, tau = 1,14062 / 2166,93 orbity
+  (para / orto, stosunek 1900 wobec zmierzonego 1135); ppbar --runs 2: 5 s, 0 / 2 wejsc w obu kanalach (promien 0,288 fm).
+  Rachunek: dla rownych mas r* / a_pary = g alpha / 8 (Ps 0,001827, mumu 0,001827, tautau 0,001824, ppbar 0,005096).
+Sonda p1432.cpp: contactBarrierRadius() dla Ps, H, Mu, muH, MuMu, ppbar, tautau; Ps == comptonBarrierRadius bitowo.
+Regresja (reg.sh, xargs -P 1, nic innego w tym czasie; old = ten commit prereg, new = commit kodu; --runs 4 --seed 42 w legacy):
+  sciezka domyslna (old, new): 1, 2, L2, 5Ps, 5H, 6, 6mumu, 6pp (uklad 1428).
+  bariera: Ps: old "6 --contact-barrier", new "6 --contact-barrier", new "7";  H: old cb, new 7;
+    mumu, ppbar, tautau: old cb, new 7, new 7 z CREM_CONTACT_BARRIER_ELECTRON=1 (new_el).
+  Maska (jedyna, z gory): w zadaniach bariery usuwane sa linie naglowka pasujace do
+    ^Contact (barrier )?annihilation \(statistical experiment [67]
+Hipotezy:
+  K1 (GLOWNA): sciezka domyslna old vs new SAME bajtowo (8 zadan, bez maski).
+  K2: Ps: old cb = new cb = new 7 po masce; H: old cb = new 7 po masce; mumu, ppbar, tautau: old cb = new_el po masce.
+  K3: sonda: Ps bitowo = comptonBarrierRadius; H, Mu 193,30 fm; muH, MuMu 0,935 fm; ppbar 0,294 fm; tautau 0,0555 fm (do 1e-3).
+  K4 (raport, nie werdykt): mumu, ppbar, tautau new 7 vs old: wejscia, tempo / orbite, tau_orto / tau_para; prognoza
+    jakosciowa: mumu i tautau w jednostkach orbity blisko Ps (ten sam g alpha / 8), ppbar inaczej (g = 5,586).
+  K5: walidacja autora (val.sh) PASS, EXIT 0.
+DECYZJA (z gory): K1, K2, K3, K5 TAK -> eksperyment 7 przyjety: drugi, jawny model anihilacji obok 6, z bariera r* pary
+  (bez stalej gatunku); porownanie z pomiarem tau_orto/tau_para 1135 (Ps) w obu eksperymentach osobno dla p-Ps i o-Ps.
+  K1 lub K2 NIE -> bez przyjecia (gdy tylko linie cenzury: old vs old przed wnioskiem).  K3 NIE -> poprawka.  K5 NIE -> poprawka.

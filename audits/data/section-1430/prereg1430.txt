@@ -19,3 +19,20 @@ DECYZJA (z gory):
     przez importy QED poziomow (z wylacznikami) i predykat isPositronium (680 / 681); tryb legacy --contact-barrier zostaje
     stala elektronu (import (1), opt-in) -- opisane jawnie; wpisy 1429 poprawione.
   V1 NIE -> zamkniecia brak, lista.  V2 / V3 NIE -> bariera w sciezce domyslnej: kandydat zmiany silnika.
+
+UZUPELNIENIE 1 (2027-01-01 17:23:16)
+CZASY: ana1430.py 17:22-17:23 (rc 0, stderr puste).
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1430.txt, out/ana1429_po1430.txt, out/p1429.txt):
+  V1: powtorka 1429 na obecnym drzewie: U1 TAK (17 / 17 w F), U2 TAK (49 / 49), U3 TAK (12 / 12; CREM_H_ZEMACH_RZ_FM w wierszu 26).
+      Sonda bajtowo = sonda 1429.
+  V2: estimateContactAnnihilation wolana tylko w runContactAnnihilationExperiment (contact_annihilation.hpp 390, 391);
+      ta tylko w reportContactAnnihilationExperiment (525), po "if(!gContactBarrierMechanism)" (521); gContactBarrierMechanism = true
+      tylko w galezi "--contact-barrier" (crem_interactions.cpp 6761).
+  V3: comptonBarrierRadius w contact_annihilation.hpp: 311, 327 (estimateContactAnnihilation), 533 (raport po bramce 521).
+WERDYKTY: V1 TAK, V2 TAK, V3 TAK.
+PO FAKCIE (nie werdykt): linia 521 zwraca reportFinalStateAnnihilationExperiment, gdy tryb legacy jest wylaczony (odczyt
+  kodu po analizie, zgodny z wiedza z gory).
+DECYZJA: rozdzial jednolitosci par (1420-1430) zamkniety: dynamika i tempa bez stalej gatunku; gatunek wchodzi przez
+  importy QED poziomow (Ps, H, Mu, muH, MuMu; kazdy z wylacznikiem) i predykat isPositronium (680 / 681); tryb legacy
+  --contact-barrier zostaje stala elektronu (import (1), opt-in).  Wpisy 1429 poprawione.

@@ -12730,9 +12730,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Rozdział o jednakowych regułach dla wszystkich par zamknięty (audyt 1430)
+
+Sprawdziliśmy jeszcze raz cały program po poprawce spisu zapożyczeń: wszystkie miejsca, w których program wie, jakie to cząstki, są teraz opisane i mają wyłącznik. Okazało się też, że wątpliwa odległość zatrzymania z poprzedniego audytu dotyczy tylko starego, ręcznie włączanego wariantu symulacji, a nie wersji domyślnej — poprawiliśmy ten opis. Tym samym rozdział o jednakowych regułach dla wszystkich par jest zamknięty: dynamika i tempa rozpadów zależą tylko od mas, ładunków i momentów magnetycznych cząstek.
+
 #### Gdzie program wciąż wie, z jakimi cząstkami ma do czynienia (audyt 1429)
 
-Po ujednoliceniu reguł dla par sprawdziliśmy cały program: w których miejscach zależy on od tego, że cząstką jest akurat elektron, proton czy mion, a nie tylko od ich masy i ładunku. Wszystkie takie miejsca to poprawki kwantowej elektrodynamiki do poziomów energii — wzięte z teorii dla konkretnych układów (pozytonium, wodór, muonium, wodór mionowy) i każda z osobnym wyłącznikiem. Jeden parametr brakował w spisie zapożyczeń i został dopisany. Przy okazji znaleźliśmy miejsce, którego wcześniejszy przegląd nie wyłapał: symulacja anihilacji przy zetknięciu zatrzymuje orbitę na odległości właściwej dla elektronu, także dla cięższych par. To następny kandydat do poprawki.
+Po ujednoliceniu reguł dla par sprawdziliśmy cały program: w których miejscach zależy on od tego, że cząstką jest akurat elektron, proton czy mion, a nie tylko od ich masy i ładunku. Wszystkie takie miejsca to poprawki kwantowej elektrodynamiki do poziomów energii — wzięte z teorii dla konkretnych układów (pozytonium, wodór, muonium, wodór mionowy) i każda z osobnym wyłącznikiem. Jeden parametr brakował w spisie zapożyczeń i został dopisany. Przy okazji znaleźliśmy miejsce, którego wcześniejszy przegląd nie wyłapał: starszy, opcjonalny wariant symulacji anihilacji przy zetknięciu zatrzymuje orbitę na odległości właściwej dla elektronu, także dla cięższych par (audyt 1430 sprawdził, że domyślna symulacja tego nie robi).
 
 #### Jedna reguła rozpadu na parę leptonów dla wszystkich układów (audyt 1428)
 

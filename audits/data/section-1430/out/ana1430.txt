@@ -1,0 +1,14 @@
+kompilacja sondy rc 0
+sonda rc 0
+  U1 (GLOWNA): TAK
+  U2: TAK
+  U3: TAK
+V1 (GLOWNA): TAK {'U1': 'TAK', 'U2': 'TAK', 'U3': 'TAK'}
+V2a wywolania estimateContactAnnihilation: [('modules/contact_annihilation.hpp', 390, 'runContactAnnihilationExperiment', 'pair.para=estimateContactAnnihilation(trajectorySeed,1);'), ('modules/contact_annihilation.hpp', 391, 'runContactAnnihilationExperiment', 'pair.ortho=estimateContactAnnihilation(trajectorySeed,2);')]
+V2b wywolania runContactAnnihilationExperiment: [('modules/contact_annihilation.hpp', 525, 'reportContactAnnihilationExperiment', 'runContactAnnihilationExperiment(masterSeed,runCount);')]
+  funkcja reportContactAnnihilationExperiment od linii 518; bramka w liniach [521]
+  przypisanie w linii 6761: gContactBarrierMechanism = true;; galaz --contact-barrier w 8 liniach wyzej: True
+V2: a True, b True, c True -> TAK
+V3 uzycia: [(311, 'estimateContactAnnihilation'), (327, 'estimateContactAnnihilation'), (533, 'reportContactAnnihilationExperiment')]
+  linia 533 w reportContactAnnihilationExperiment: po bramce (linie [521])
+V3: TAK

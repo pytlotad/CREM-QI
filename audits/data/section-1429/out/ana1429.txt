@@ -1,0 +1,66 @@
+== U1: trafienia L1 / L2 (17)
+  modules/crem_collapse.hpp:887 [positroniumAlpha6Active] L2 F | &&std::abs(firstMass-electronMass)<=1.0e-6*electronMass;
+  modules/crem_collapse.hpp:975 [hydrogenZemachKHz1330] L1 F | ? std::atof(std::getenv("CREM_H_ZEMACH_RZ_FM")) : 1.045;   // fm
+  modules/crem_collapse.hpp:976 [hydrogenZemachKHz1330] L1 F | const double me=electronMass, mp=1.67262192595e-27, mr=me*mp/(me+mp);
+  modules/crem_collapse.hpp:988 [hydrogenHyperfineTheoryFactor] L1L2 F | if(std::abs(me-electronMass)<=1.0e-6*electronMass&&std::abs(mp-1.883531627e-28)<=1.0e-6*mp) {
+  modules/crem_collapse.hpp:994 [hydrogenHyperfineTheoryFactor] L1 F | const double theory=4463302872.0*(1.0-(1.0-3.0*x/(1.0+x))*(r/206.768277-1.0));
+  modules/crem_collapse.hpp:998 [hydrogenHyperfineTheoryFactor] L2 F | if(std::abs(me-electronMass)>1.0e-6*electronMass
+  modules/crem_collapse.hpp:999 [hydrogenHyperfineTheoryFactor] L1L2 F | ||std::abs(mp-1.67262192595e-27)>1.0e-6*mp) return 1.0;
+  modules/crem_collapse.hpp:1269 [positroniumLambShift] L2 F | ||std::abs(firstMass-electronMass)>1.0e-6*electronMass
+  modules/crem_collapse.hpp:1335 [qedNucleusGate] L2 F | if(std::abs(me-electronMass)>1.0e-6*electronMass) return false;
+  modules/crem_collapse.hpp:1336 [qedNucleusGate] L1L2 F | if(std::abs(mh-1.67262192595e-27)<=1.0e-6*mh) return true;
+  modules/crem_collapse.hpp:1337 [qedNucleusGate] L1L2 F | if(!noMu&&std::abs(mh-1.883531627e-28)<=1.0e-6*mh) { pointNucleus=true; return true; }
+  modules/crem_collapse.hpp:1394 [hydrogenQedAlpha6] L1 F | const double Rp=0.84087e-15, lamC=hbar/(electronMass*c);
+  modules/crem_collapse.hpp:1468 [hydrogenLambShift] L1 F | const double protonRadius=0.84087e-15, lambdaC=hbar/(electronMass*c);
+  modules/crem_collapse.hpp:1521 [muonicVacuumPolarization] L1L2 F | const bool muMu=particleAntiparticlePair()&&std::abs(ml-1.883531627e-28)<=1.0e-6*ml;
+  modules/crem_collapse.hpp:1523 [muonicVacuumPolarization] L1L2 F | if(!muMu&&(std::abs(ml-1.883531627e-28)>1.0e-6*ml||std::abs(mh-1.67262192595e-27)>1.0e-6*mh)) return 0.0;
+  modules/crem_collapse.hpp:1532 [muonicVacuumPolarization] L1 F | if(l==0&&!muMu) e+=(2.0/3.0)*ahc*0.84087e-15*0.84087e-15/(bohr*bohr*bohr*nc*nc*nc);
+  modules/pair_configuration.hpp:256 [leptonPairFlavourRatio] L1L2 F | if(std::abs(firstMass-1.883531627e-28)>1.0e-6*firstMass) return 0.0;
+U1 (GLOWNA): TAK
+== U2: sonda
+  H       0 0 1 1 1 0 0 0 | 0.000000e+00 0.000000e+00 6.924218e-25 2.694360e-27 0.999976750901 0.000000e+00 0.000000e+00 0.000000000000
+  Ps      1 1 0 0 0 0 0 0 | 1.750315e-25 -1.922606e-27 0.000000e+00 0.000000e+00 1.000000000000 0.000000e+00 0.000000e+00 0.000000000000
+  Mu      0 0 1 1 1 1 0 0 | 0.000000e+00 0.000000e+00 6.856449e-25 2.574201e-27 0.999798398573 0.000000e+00 0.000000e+00 0.000000000000
+  muH     0 0 0 0 0 0 1 0 | 0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00 1.000000000000 -3.459244e-20 -2.335426e-21 0.000000000000
+  MuMu    0 0 0 0 0 0 1 1 | 0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00 1.000000000000 -9.330937e-21 -2.290622e-22 0.333333333265
+  ppbar   0 0 0 0 0 0 0 1 | 0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00 1.000000000000 0.000000e+00 0.000000e+00 0.666646480420
+  tautau  0 0 0 0 0 0 0 1 | 0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00 1.000000000000 0.000000e+00 0.000000e+00 0.666665102234
+  komorki niezgodne: [] ; punkt NG (H 0, Mu 1): TAK
+U2: TAK
+== U3: przelaczniki w tabeli importow Model.md
+  CREM_NO_PS_LAMB6         [616]
+  CREM_NO_PS_LAMB          [616]
+  CREM_H_ZEMACH_EIDES      [618]
+  CREM_H_ZEMACH_RZ_FM      BRAK
+  CREM_NO_H_HFS_QED        [618]
+  CREM_NO_MU_HFS_QED       [618]
+  CREM_NO_MU_LAMB          [617]
+  CREM_NO_H_LAMB           [617]
+  CREM_NO_MU_VP            [619]
+  CREM_NO_MUMU_VP          [619]
+  CREM_NO_MUMU_EE          [620]
+  CREM_NO_LEPTON_GENERAL   [620]
+U3: NIE (brak: ['CREM_H_ZEMACH_RZ_FM'])
+== R (raport): L3 stale skali elektronu wg funkcji (40 trafien)
+  crem_interactions.cpp [energyScaledImpactDescribed]: comptonBarrierRadius@6718, electronMass@7009, bohrRadius@7010
+  crem_interactions.cpp [plik]: electronMass@812
+  modules/annihilation_lab_plots.hpp [drawAnnihilationPhotonEnergy]: electronMass@283
+  modules/beam_lab_plots.hpp [diracAnnihilationCrossSection]: electronMass@62
+  modules/contact_annihilation.hpp [estimateContactAnnihilation]: comptonBarrierRadius@311, comptonBarrierRadius@327
+  modules/contact_annihilation.hpp [reportContactAnnihilationExperiment]: comptonBarrierRadius@533
+  modules/crem_collapse.hpp [estimateCremCollapse]: comptonBarrierRadius@5279, comptonBarrierRadius@5280, comptonBarrierRadius@5331, classicalElectronRadius@5333
+  modules/crem_collapse.hpp [hydrogenAlpha6JSplit]: electronMass@1428
+  modules/crem_collapse.hpp [hydrogenHyperfineTheoryFactor] (F): electronMass@988, electronMass@988, electronGFactor@996, electronMass@998, electronMass@998, electronGFactor@1006
+  modules/crem_collapse.hpp [hydrogenLambShift] (F): electronMass@1445, electronMass@1468
+  modules/crem_collapse.hpp [hydrogenQedAlpha6] (F): electronMass@1394, electronMass@1405
+  modules/crem_collapse.hpp [hydrogenZemachKHz1330] (F): electronMass@976
+  modules/crem_collapse.hpp [muonicVacuumPolarization] (F): electronMass@1530
+  modules/crem_collapse.hpp [positroniumAlpha6Active] (F): electronMass@887, electronMass@887
+  modules/crem_collapse.hpp [positroniumLambShift] (F): electronMass@1269, electronMass@1269
+  modules/crem_collapse.hpp [qedNucleusGate] (F): electronMass@1335, electronMass@1335
+  modules/electrodynamics.hpp [lorentzForce]: bohrRadius@137
+  modules/electrodynamics.hpp [magneticDipoleRadius]: comptonBarrierRadius@3525
+  modules/pair_configuration.hpp [collapseStopRadius]: comptonBarrierRadius@203
+  modules/pair_configuration.hpp [leptonPairFlavourRatio] (F): electronMass@257, electronMass@260
+  modules/pair_configuration.hpp [pairAnnihilationRadius]: classicalElectronRadius@207
+  modules/pair_geometry.hpp [separationFloor]: comptonBarrierRadius@118, comptonBarrierRadius@118

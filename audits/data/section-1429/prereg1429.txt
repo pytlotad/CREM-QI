@@ -32,3 +32,30 @@ DECYZJA (z gory):
   U1, U2, U3 TAK -> rozdzial jednolitosci zamkniety: dynamika i tempa bez stalej gatunku; gatunek wchodzi tylko przez importy
     QED poziomow (lista par w Model.md), kazdy z wylacznikiem; luki (pary bez poprawek QED poziomow) jako kandydaci.
   U1 NIE -> nowe bramki gatunkowe: lista, nastepny audyt.  U2 NIE -> poprawka opisu.  U3 NIE -> uzupelnienie tabeli importow.
+
+UZUPELNIENIE 1 (2027-01-01 17:19:11)
+CZASY: sonda p1429 i ana1429.py 17:18-17:19 (rc 0, stderr puste).
+ODSTEPSTWA: brak.
+WYNIKI (out/ana1429.txt, out/p1429.txt):
+  U1: 17 trafien L1 / L2, wszystkie w funkcjach z F (crem_collapse.hpp: positroniumAlpha6Active, hydrogenZemachKHz1330,
+    hydrogenHyperfineTheoryFactor, positroniumLambShift, qedNucleusGate, hydrogenQedAlpha6, hydrogenLambShift,
+    muonicVacuumPolarization; pair_configuration.hpp: leptonPairFlavourRatio = wylacznik 1387).
+  U2: tabela 7 par x 7 funkcji = prognoza w 49 / 49 komorkach; NG punkt: H 0, Mu 1.
+    A6, PL: Ps.  HL, HF, NG: H, Mu.  VP: muH, MuMu.  LP: MuMu (0,333333333265), ppbar (0,666646480420), tautau (0,666665102234).
+  U3: 11 / 12 przelacznikow w wierszach 23-28 tabeli importow; brak CREM_H_ZEMACH_RZ_FM (wariant promienia Zemacha,
+    domyslnie 1,045 fm; wiersz 26 wymienia tylko CREM_H_ZEMACH_EIDES).
+WERDYKTY: U1 TAK, U2 TAK, U3 NIE.
+PO FAKCIE (nie werdykt), odczyt raportu L3 i galezi:
+  - Skan wylaczyl particle_species.hpp (definicje), a tam jest predykat isPositronium (pasmo 1 % masy elektronu);
+    uzywaja go separationFloor (podloga separacji tylko e+e-), pointParticleBoundaryOf (bariera Comptona elektronu dla e+e-,
+    collisionBoundaryOf dla innych), straznik eksperymentow 1 i 2 oraz etykieta wydruku.  To jest znane i sklasyfikowane
+    w 680 / 681 (inwentarz 680 poz. 17, 23; 681 zmiana na stale pary).  U1 nie obejmuje tych galezi -- ograniczenie skanu.
+  - NOWE wobec 680: contact_annihilation.hpp estimateContactAnnihilation (eksperyment 6, od 318):
+    options.terminalSeparation = comptonBarrierRadius (193 fm, elektron) dla kazdej pary, bez predykatu; inwentarz 680
+    tego miejsca nie wymienia.  Dla ppbar (a_pair 57,6 fm) i tautau (a_pair 30,4 fm) orbita kontaktowa zaczyna sie ponizej
+    tej bariery; wplywu na 6pp / 6tt z 1428 nie badalem.
+  - Pozostale L3 poza F: legacyElectronConstants (tylko z CREM_LEGACY_ELECTRON_CONSTANTS), controlRadius 1e6 bohrRadius
+    (numeryka pola dalekiego), wydruki (estimateCremCollapse, energyScaledImpactDescribed, drawAnnihilationPhotonEnergy),
+    diracAnnihilationCrossSection (wykres wiazki e+e-), magneticDipoleRadius (za separationFloor, czyli tylko e+e-).
+DECYZJA: wg reguly U3 NIE -> uzupelnienie tabeli importow (wiersz 26: CREM_H_ZEMACH_RZ_FM).  Zamkniecie rozdzialu
+  NIE ogloszone (warunek: U1-U3 TAK).  Kandydat nastepny: bariera orbity kontaktowej eksperymentu 6 bez predykatu pary.

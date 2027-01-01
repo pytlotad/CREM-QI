@@ -1,0 +1,26 @@
+PREREG 1438 2027-01-01 23:05:04
+Audyt 1438 -- zmiana silnika: osiem uzyc nuclearCutoff na sciezce sil w skali pary (10 fm x a_pair / a_Ps),
+przelacznik CREM_LEGACY_NUCLEAR_CUTOFF=1 przywraca 10 fm.
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1437).
+
+WIEDZA PRZED: 1434-1437: uzycia nuclearCutoff = 1e-14 m na sciezce sil (retardedExternalForces na kazdym kroku):
+  retarded_charge_kinematics.hpp:551 (pole LW), electrodynamics.hpp:5021, 5054, 5256, 5314, 5392 (kroki roznicowe
+  1e-3 nuclearCutoff), 2935, 3271 (skala bieguna pola dipola elektrycznego). Sondy na kopiach: mumu w eksperymencie 7
+  jak Ps 0/8 -> 7/8 (1437 T: para 4/4 tau 1,78704, orto 3/4 tau 43,8731 orbit, przy CUT = 4,83633e-17 m z zaokraglenia);
+  Ps z CUT 0 = Ps z 10 fm co do znaku (1435 C0). Inne uzycia nuclearCutoff (klasyfikacja DirectCollision i domyslne
+  zatrzymanie w simulate, siatki eksperymentow 3-5, crem_collapse, walidacja, promieniowanie 2246) BEZ ZMIAN.
+ZMIANA: pairNuclearCutoffRadius (particle_species.hpp, obok collisionBoundaryRadius) ustawiany w applyPair:
+  nuclearCutoff * pairBohrRadius(pair) / pairBohrRadius(defaultPair) (Ps dokladnie 1e-14, H / Mu ~5 fm, mumu 0,0484 fm,
+  muH 0,0269 fm, ppbar 0,0054 fm, tautau 0,0029 fm); z CREM_LEGACY_NUCLEAR_CUTOFF=1: nuclearCutoff. Osiem miejsc czyta
+  pairNuclearCutoffRadius zamiast nuclearCutoff.
+REGRESJA (runs/reg.sh, xargs -P 1, nic rownolegle): old = commit tego preregu, new = commit kodu, new_leg = new + przelacznik.
+  old i new: 1, 2, L2 (Ps 16 biegow), 5Ps, 5H (50), 6, 6mumu, 6pp (200), 7Ps, 7H, 7mumu, 7pp, 7tt (--runs 4 --seed 42).
+  new_leg: 6mumu, 6pp, 7mumu, 7pp, 7tt.
+HIPOTEZY:
+  R1 (GLOWNA): old = new bajtowo (out, err) dla 1, 2, L2, 5Ps, 5H, 6, 7Ps, 7H (Ps i wodor bez zmian).
+  R2: new_leg = old bajtowo dla 6mumu, 6pp, 7mumu, 7pp, 7tt.
+  R3: new 7mumu: wejscia para 4/4, orto 3/4 (jak 1437 T); tau raport (CUT silnika dokladny, 1437 z 6 cyfr).
+  R4 (raport): new vs old dla 6mumu, 6pp, 7pp, 7tt, osobno p / o.
+  R5: walidacja autora (runs/val.sh) PASS, EXIT 0.
+DECYZJA (z gory): R1, R2, R3, R5 TAK -> zmiana przyjeta (dynamika ciezkich par bez stalej 10 fm). R1 NIE tylko w 1 / 2 przez
+  cenzure zegarowa -> powtorka tych zadan old vs old przed wnioskiem. Inaczej NIE -> kod cofniety.

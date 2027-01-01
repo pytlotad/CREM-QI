@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Prawie cała różnica wyjaśniona (audyt 1437)
+
+Wszystkie miejsca w obliczeniach sił, w których siedziała liczba 10 fm, przeskalowaliśmy do rozmiaru pary (znowu tylko w kopii programu). Przy każdej kolejnej poprawce para μ⁺μ⁻ zachowywała się coraz bardziej jak pozytonium: 0, potem 5, 6 i w końcu 7 przypadków zgodnych na 8. W stanie para zgodność jest już pełna. Jeden przypadek w stanie orto i czasy dojścia do zetknięcia wciąż się różnią, więc został jeszcze jakiś drobniejszy element.
+
 #### To nie przypadek: wynik nie zależy od drobnych różnic (audyt 1436)
 
 Sprawdziliśmy, czy pozostała różnica między pozytonium a parą μ⁺μ⁻ nie jest po prostu efektem tego, że bardzo bliskie przeloty są wrażliwe na najmniejsze zmiany. Daliśmy pozytonium moment magnetyczny mionu, różniący się o kilka milionowych. Wynik nie zmienił się ani w jednym z ośmiu przypadków. Różnica między parami jest więc prawdziwa: w obliczeniach sił zostało jeszcze coś, co nie przeskalowuje się z parą. Następni podejrzani to bardzo małe kroki w metrach używane przy liczeniu sił magnetycznych.

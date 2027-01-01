@@ -1,0 +1,34 @@
+PREREG 1429 2027-01-01 17:17:09
+Cel: bilans rozdzialu jednolitosci par (1420-1428) dla CALEGO silnika, nie tylko funkcji temp (1420 przejrzal 15 funkcji temp).
+  Gdzie gatunek pary (a nie jej masy, ladunki, g, predykat czastka-antyczastka) wchodzi do silnika?  Silnik bez zmian; offline.
+Wiedza z gory (jawnie): przed prereg grep po literalach mas gatunkow i porownaniach z electronMass w modules/ i
+  crem_interactions.cpp dal trafienia tylko w crem_collapse.hpp (poprawki QED poziomow) i w pair_configuration.hpp (wylacznik 1387);
+  z tego grepu zbudowany jest zbior F ponizej.  Tabeli importow Model.md pod katem przelacznikow nie czytalem.
+Zakres skanu: modules/*.hpp i crem_interactions.cpp; bez particle_species.hpp, physical_constants.hpp (definicje) i
+  maxwell_validation*.hpp (walidacja); linie komentarza (// na poczatku po wcieciu) pominiete.
+Klasy trafien (ana1429.py, regex zapisany w kodzie przed uruchomieniem):
+  L1: literal masy gatunku (9.1093837139e-31, 1.883531627e-28, 1.67262192595e-27, 3.16766544728e-27) albo dana jadra
+      (0.84087e-15, 1.045 [fm Zemacha], 206.768277, 4463302872);
+  L2: porownanie tozsamosci: abs(X - electronMass), abs(X - <literal L1>), X - (muon|proton|tau|electron).mass;
+  L3 (raport): stale skali elektronu w kodzie: bohrRadius, positroniumBohrRadius, classicalElectronRadius, comptonBarrierRadius,
+      chargeCloudRestRadius, reducedComptonWavelength, bohrMagneton, electronGFactor, electronMass, positronMass.
+  Kazde trafienie przypisane do funkcji otaczajacej (ostatnia linia zaczynajaca sie od "inline" przed trafieniem; inaczej "plik").
+F = {positroniumAlpha6Active, hydrogenZemachKHz1330, hydrogenHyperfineTheoryFactor, positroniumLambShift, qedNucleusGate,
+  hydrogenQedAlpha6, hydrogenLambShift, muonicVacuumPolarization, leptonPairFlavourRatio}.
+Sonda p1429.cpp (naglowki silnika, applyPairFromOption; pary H, Ps, Mu, muH, MuMu, ppbar, tautau; a = 4 a_pair (n = 2),
+  L = 0,5 hbar (S) i 1,5 hbar (P); komorka = 1, gdy wartosc rozna od neutralnej w S lub P):
+  A6 = positroniumAlpha6Active(); PL = positroniumLambShift != 0; HL = hydrogenLambShift != 0; HF = hydrogenHyperfineTheoryFactor != 1;
+  NG = qedNucleusGate(min m, max m) (i pointNucleus); VP = muonicVacuumPolarization != 0; LP = leptonPairRateRatio() > 0.
+Prognoza tabeli (49 komorek):  A6: Ps.  PL: Ps.  HL: H, Mu.  HF: H, Mu.  NG: H (punkt 0), Mu (punkt 1).  VP: muH, MuMu.
+  LP: MuMu, ppbar, tautau.  Pozostale 0.
+Hipotezy:
+  U1 (GLOWNA): kazde trafienie L1 lub L2 lezy w funkcji ze zbioru F.
+  U2: tabela sondy = prognoza we wszystkich 49 komorkach (+ punkt NG).
+  U3: kazdy przelacznik funkcji z F (CREM_NO_PS_LAMB6, CREM_NO_PS_LAMB, CREM_H_ZEMACH_EIDES, CREM_H_ZEMACH_RZ_FM,
+      CREM_NO_H_HFS_QED, CREM_NO_MU_HFS_QED, CREM_NO_MU_LAMB, CREM_NO_H_LAMB, CREM_NO_MU_VP, CREM_NO_MUMU_VP, CREM_NO_MUMU_EE,
+      CREM_NO_LEPTON_GENERAL) wystepuje w Model.md w wierszu tabeli importow (linia zaczynajaca sie od "| <liczba> |").
+  R (raport, nie werdykt): L3 z funkcja otaczajaca; odczyt po fakcie, jawnie.
+DECYZJA (z gory):
+  U1, U2, U3 TAK -> rozdzial jednolitosci zamkniety: dynamika i tempa bez stalej gatunku; gatunek wchodzi tylko przez importy
+    QED poziomow (lista par w Model.md), kazdy z wylacznikiem; luki (pary bez poprawek QED poziomow) jako kandydaci.
+  U1 NIE -> nowe bramki gatunkowe: lista, nastepny audyt.  U2 NIE -> poprawka opisu.  U3 NIE -> uzupelnienie tabeli importow.

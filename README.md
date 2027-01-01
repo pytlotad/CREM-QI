@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy wodór w nowym modelu pola ma linię 21 cm? Tak, po naprawie, z dokładnością 0,2 % (audyt 1424)
+
+Poprzedni audyt pokazał, że wodór w tej wersji modelu nie ma struktury nadsubtelnej — oddziaływania między spinem elektronu i protonu, które daje linię radiową 21 cm. Dodaliśmy do programu dwie rzeczy: oddziaływanie kontaktowe spinów (to samo, które pozytonium ma od dawna) i usunięcie członu, który w stanie podstawowym fałszywie rozszczepiał poziomy. Model daje teraz linię 1417,8 MHz, czyli 21,14 cm, wobec zmierzonej 1420,4 MHz — różnica 0,18 %. Uczciwie: tę zgodność zapewnia głównie wzór na siłę oddziaływania wpisany na wejściu, a dynamika modelu gubi po drodze około 0,2 %. Bez drugiej poprawki linia byłaby przesunięta o ponad 500 MHz. Jeden z testów zapisanych z góry zawiódł z powodu kolumn, które program tylko drukuje, więc zgodnie z przyjętą zasadą wyniki liczą się jako obserwacja, nie rozstrzygnięcie.
+
 #### Które ustawienia modelu wynikają z reguły, a które wpisano ręcznie (audyt 1423)
 
 Model pola uruchamia się z listą przełączników, a wodór i pozytonium mają te listy różne. Zebraliśmy wszystkie 15 różnic i dla każdej sprawdziliśmy, czy wynika z ogólnej reguły dla par cząstek. Większość wynika, choć reguły trzeba stosować ręcznie — program ich sam nie pilnuje (np. nie sprawdza, czy para jest układem cząstka–antycząstka, zanim włączy anihilację). Trzy różnice nie mają uzasadnienia i wszystkie dotyczą wodoru: włączenie spinu elektronu w „zegarze” pola wyłącza w programie oddziaływanie magnetyczne między spinami elektronu i protonu. Dlatego wodór w tej wersji modelu nie ma struktury nadsubtelnej (tej, która daje słynną linię 21 cm), choć pozytonium ją ma. To jest konkretna rzecz do naprawy.

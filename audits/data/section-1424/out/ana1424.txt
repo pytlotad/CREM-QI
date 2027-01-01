@@ -1,0 +1,16 @@
+K F0: local1424 (SPSH 0, HFCS 0) = local1325 bajtowo: True (345393 / 345393 bajtow)
+K F1: local1424 (SPSH 0, HFCS 0) = local1325 bajtowo: True (345349 / 345349 bajtow)
+S_F0: obiegi 47720 END True STOP False; # 1424 SPSH 1 HFCS 0.000 inS0 1 SS -0.75 dJ -1.620905475e-07 | # 1424 contacts 0 inS 1
+S_F1: obiegi 47720 END True STOP False; # 1424 SPSH 1 HFCS 0.000 inS0 1 SS +0.25 dJ 5.403018251e-08 | # 1424 contacts 0 inS 1
+H_F0: obiegi 47720 END True STOP False; # 1424 SPSH 1 HFCS 1.000 inS0 1 SS -0.75 dJ -1.620905475e-07 | # 1424 contacts 47721 inS 1
+H_F1: obiegi 47720 END True STOP False; # 1424 SPSH 1 HFCS 1.000 inS0 1 SS +0.25 dJ 5.403018251e-08 | # 1424 contacts 47721 inS 1
+X_F0: obiegi 47720 END True STOP False; # 1424 SPSH 0 HFCS 1.000 inS0 1 SS -0.75 dJ -1.620905475e-07 | # 1424 contacts 47721 inS 1
+X_F1: obiegi 47720 END True STOP False; # 1424 SPSH 0 HFCS 1.000 inS0 1 SS +0.25 dJ 5.403018251e-08 | # 1424 contacts 47721 inS 1
+S_F0 = S_F1 (wiersze danych): False
+F0: SS -0.75; dJ_F = <J>H - <J>S = -1.620531e-07, SS dJc = -1.620905e-07, stosunek 0.99977; C_F = -1.622664e-07 Ha = -1067.662 MHz (obiegi 23861 / 23861)
+F1: SS +0.25; dJ_F = <J>H - <J>S = +5.401986e-08, SS dJc = +5.403018e-08, stosunek 0.99981; C_F = +5.333237e-08 Ha = +350.910 MHz (obiegi 23861 / 23861)
+C_F0 / C_F1 = -3.04255
+nu = 1418.5720 MHz (C = 137); nu_C = 1417.8268 MHz = 21.1445 cm = 5.863661e-06 eV = 5.8637 ueV; wobec 1420,405751768 MHz: -1.816e-03
+raport X (SPSH 0, HFCS 1): F1 - F0 = +1950.497 MHz (x skala +1949.472 MHz); czlon protonu = X - H: +531.925 MHz
+wszystkie biegi END bez STOP: True
+H1424b (kontrola) TAK; H1424z NIE; H1424j TAK; H1424c NIE; H1424f (GLOWNA) TAK

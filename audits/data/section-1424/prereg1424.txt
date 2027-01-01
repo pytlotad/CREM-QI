@@ -36,3 +36,30 @@ DECYZJA (z gory): wszystkie TAK -> SPHI zgodny z kontaktem Fermiego i regula sta
   samej reguly co Ps; lista C z 1423 zmniejsza sie do SSD (dipol partnera w stanach nie-S); przyjecie SPSH / HFCS do linii
   wodoru -- decyzja autora.  H1424j lub f NIE -> przeniesienie fazy w torze SPHI nie dziala jak w 955 / 1217: podac stosunek.
   H1424b lub z NIE -> blad kopii, bez werdyktu glownych.  Silnik bez zmian (prototyp: bez reg.sh i walidacji).
+
+UZUPELNIENIE 1 (2027-01-01 10:03:58)
+CZASY: biegi 08:22 - 10:03:08 (all.sh, -P 3); ana1424.py 10:03 (out/ana1424.txt).  Wszystkie 10 biegow END bez STOP; 6 dlugich po 47720 obiegow.
+ODSTEPSTWA: brak w biegach i analizie.  Blad w preregu: kryterium H1424z ("identyczne wiersze danych") bylo za mocne -- kolumny
+  FEM 921 (Wo No Io hso) licza Kz = KS1 MS1 + KS2 MS2 i zaleza od MS1, choc sa tylko drukowane (local1424.cpp:361, "print only").
+  Nie sprawdzilem tego przed zapisaniem hipotezy.
+WYNIKI:
+  K: local1424 (SPSH 0, HFCS 0) = local1325 bajtowo, F = 0 (345393 B) i F = 1 (345349 B).
+  S_F0 vs S_F1: rozne tylko kolumny Wo, No, Io, hso (we wszystkich 47720 wierszach); pozostale 80 kolumn identyczne we wszystkich wierszach.
+  F = 0: SS -0,75; dJ_F = -1,620531e-7, SS dJc = -1,620905e-7, stosunek 0,99977; C_F0 = -1,622664e-7 Ha = -1067,662 MHz.
+  F = 1: SS +0,25; dJ_F = +5,401986e-8, SS dJc = +5,403018e-8, stosunek 0,99981; C_F1 = +5,333237e-8 Ha = +350,910 MHz.
+  C_F0 / C_F1 = -3,04255.
+  nu = 1418,5720 MHz (C = 137); nu_C = 1417,8268 MHz = 21,1445 cm = 5,8637 ueV; wobec 1420,405751768 MHz (Hellwig 1970): -1,816e-3.
+  X (SPSH 0, HFCS 1): F1 - F0 = +1950,497 MHz; czlon protonu MS1 Omega1 = X - H = +531,925 MHz.
+WERDYKTY: H1424b TAK.  H1424z NIE (litera kryterium; przyczyna: kolumny tylko drukowane, nie blad kopii).
+  Wedlug reguly z gory "H1424b lub z NIE -> blad kopii, bez werdyktu glownych" werdykty H1424j, c, f NIE ZOSTAJA WYDANE.
+  Wartosci, ktore dalaby analiza (tylko informacja): j TAK, c NIE (-3,0426 poza [-3,03; -2,97]), f TAK (-1,82e-3 przy progu 2e-3).
+PO FAKCIE (nie werdykt):
+  - Przeslanka reguly ("blad kopii") jest falszywa: dynamika S_F0 = S_F1 co do cyfry we wszystkich kolumnach ruchu (E, J_tot, L, fazy).
+  - C_F = k dJ_F + b z dwoch kanalow: k = 0,99781, b = -5,69e-10 Ha = -3,74 MHz = -0,0155 ueV (wspolne przesuniecie obu F).
+    b znosi sie w nu, ale psuje stosunek C_F0/C_F1; k < 1 daje -2,2e-3 w nu wzgledem wzoru wejsciowego.
+  - nu_C wobec wzoru wejsciowego (Fermi, skala alfa: ok. 1420,45 MHz): -1,85e-3.  Zgodnosc z pomiarem zawdziecza wzorowi; dynamika
+    przenosi faze kontaktu na poziom z ubytkiem ok. 0,2 %.
+  - Czlon protonu (X) dalby falszywe +532 MHz: SPSH jest konieczny, zeby kontakt dal wlasciwa nadsubtelna.
+DECYZJA: formalnie bez werdyktu glownych (regula z gory).  Po fakcie: SPHI z SPSH / HFCS daje nadsubtelna 1S wodoru -1,8e-3 od
+  pomiaru, z wspolnym przesunieciem -3,7 MHz obu kanalow i ubytkiem 0,2 % przeniesienia fazy.  Przyjecie SPSH / HFCS do linii wodoru
+  -- decyzja autora; ponowny test z poprawionym H1424z (kolumny ruchu) i z pochodzeniem b to osobny audyt.

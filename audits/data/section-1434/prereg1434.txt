@@ -1,0 +1,29 @@
+PREREG 1434 2027-01-01 22:00:37
+Audyt 1434 -- stale bezwzgledne w kodzie sil sciezki eksperymentu 7 (skan offline, silnik bez zmian).
+Polecenie autora: "Zrobmy 2" (kandydat 2 po 1433: przeszukanie kodu sil pod katem stalych bezwzglednych).
+
+WIEDZA PRZED: 1433 -- Ps schodzi do r* (0,00183 a_pair), mumu zawraca przy 0,0050-0,0053 a_pair, Kepler 0,00245; oslona
+  Plummera nie jest przyczyna (B1 NIE). 1429 R (raport, bez klasyfikacji) wypisal stale skali elektronu wg funkcji; przed
+  tym preregiem przeczytalem z niego dwie pozycje w electrodynamics.hpp: lorentzForce (bohrRadius@137) i
+  magneticDipoleRadius (comptonBarrierRadius@3525). Kodu tych funkcji NIE czytalem. Skan 1429 nie obejmowal nuclearCutoff
+  ani literalow liczbowych w metrach / sekundach.
+ZAKRES: modules/*.hpp i crem_interactions.cpp. Wzorce (z gory):
+  S1 nazwy stalych skali jednej czastki lub bezwzglednych: bohrRadius, positroniumBohrRadius, classicalElectronRadius,
+     comptonBarrierRadius, chargeCloudRestRadius, reducedComptonWavelength, bohrMagneton, electronGFactor, electronMass,
+     positronMass, nuclearCutoff.
+  S2 literaly zmiennoprzecinkowe z wykladnikiem e-9 ... e-30 (mozliwe dlugosci / czasy SI), poza komentarzami.
+  Dla kazdego trafienia: plik, linia, funkcja. Analiza ana1434.py (python3 -B) drukuje liste; osiagalnosc sprawdzam recznie
+  lancuchem wywolan od simulate() (crem_trajectory.hpp) przy ustawieniach eksperymentu 7 (promieniowanie disabled,
+  spiny skwantowane, terminalSeparation = r*), zapis lancucha w out/chains1434.txt.
+KLASYFIKACJA (reguly z gory):
+  A = wartosc wchodzi do sily, kroku, akceptacji kroku albo warunku zatrzymania w simulate() przy eksperymencie 7 i NIE jest
+      przeskalowana przez wielkosc pary (a_pair, masa pary, momenty pary);
+  B = przeskalowana z para, albo poza ta sciezka (raport, wykresy, eksperymenty 1-5, importy QED poziomow, bramki 1429 F),
+      albo nieaktywna przy promieniowaniu disabled.
+HIPOTEZY:
+  H1 (GLOWNA): istnieje co najmniej jedno trafienie klasy A.
+  H2 (raport): dla kazdego A stosunek stalej do a_pair dla Ps i mumu oraz czy jej skala lezy w 0,001-0,01 a_pair
+    ktorejkolwiek pary (tam, gdzie 1433 widzi rozejscie).
+DECYZJA (z gory): H1 TAK -> kandydat: sonda, ktora wylacza lub skaluje trafienie A i sprawdza, czy Ps i mumu sie zblizaja
+  (osobny prereg; zmiana silnika dopiero potem, z regresja). H1 NIE -> niezgodnosc nie pochodzi ze stalych bezwzglednych;
+  nastepny krok: kandydat 1 z 1433 (perycentra i sily w perycentrum).

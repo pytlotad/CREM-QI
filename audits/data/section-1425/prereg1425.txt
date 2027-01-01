@@ -1,0 +1,38 @@
+PREREG 1425 2027-01-01 10:26:55
+Audyt 1425 -- pochodzenie wspolnego przesuniecia b i ubytku k z 1424: szum usredniania czy efekt kontaktu (dawka HFCS 10).
+Polecenie: "Zgodnie z rekomendacja" po 1424 (kandydat 1: poprawione kryterium z + pochodzenie b).
+
+WIEDZA WCZESNIEJSZA (ujawniona): po 1424 policzylem na archiwum runs1424 bledy srednich (przed tym preregiem):
+  sd E na wiersz ok. 3e-8 Ha; roznica H - S wiersz po wierszu (t > 1,5e5), 20 blokow: SE 3,0 MHz (F = 0), 2,6 MHz (F = 1);
+  stad sigma(b) ok. 2 MHz, sigma(nu) ok. 4 MHz.  b = -3,74 MHz to ok. -1,8 sigma; ubytek nu wobec wzoru wejsciowego
+  (nu_pred = h (dJc1 - dJc0) mu Ha = 1421,232 MHz przy C = 137 i h = 1) wynosi -1,87e-3 = -2,66 MHz, ok. 0,7 sigma.
+  Bledy preregu 1424: (1) kryterium z za mocne (kolumny FEM 921 tylko drukowane zaleza od MS1); (2) prog H1424f 2e-3
+  (2,8 MHz) ponizej szumu (ok. 4 MHz) -- werdykt f nie mogl byc rozstrzygajacy.  Plan z rekomendacji (HFCS 0,5 i 2) zmieniony
+  po tym rachunku: przy h < 1 sygnal ginie w szumie; dawka h = 10 wzmacnia czesc liniowa 10x przy tym samym szumie.
+
+MODELE b (wspolne przesuniecie obu F przy h = 1: b1 = -3,74 MHz):  kwadratowy w h -> b10 ok. -374 MHz; liniowy -> ok. -37 MHz;
+  szum -> |b10| ok. 2 MHz.  (Drugi rzad energii kola E = -mu/(2 J^2) daje tylko ok. 4e-14 Ha przy h = 1 -- rachunek, nie pomiar.)
+
+KOD: bez zmian -- local1424.cpp z section-1424 (ta sama wersja, commit 31579e17), budowany od nowa do scratch s1425.
+BIEGI (jobs1425.py; linia HB, MS i TEND jak jobs1424):
+  H10_F0, H10_F1: SPSH 1, HFCS 10, TEND 3e5.
+  K: K24_F0, K24_F1 (SPSH 0, HFCS 0, TEND 2000) -- porownanie bajtowe z archiwum runs1424.tar.xz (odtwarzalnosc budowy).
+  Z archiwum 1424 (bez ponownego biegu): S_F0, S_F1 (h = 0) i H_F0, H_F1 (h = 1).
+ODCZYT (ana1425.py, czyta archiwum 1424 bez rozpakowania na dysk):
+  C_F(h) = srednia po wierszach t > 1,5e5 roznicy E(H_h,F) - E(S_F) (wiersze parowane po numerze obiegu k).
+  sigma_C_F(h) = odchylenie 20 srednich blokowych / sqrt(20).
+  Dla kazdego h: C_F = k_h dJ_F + b_h z dwoch kanalow (dJ_F = <J_tot>(H) - <J_tot>(S)); sigma_b z propagacji sigma_C.
+  nu(h) = C_F1 - C_F0; nu_pred(h) = h (dJc1 - dJc0) mu Ha (dJc z naglowka # 1424, mu z # 1159); nu_C = nu (137/137,035999177)^2.
+  Kolumny FEM 921: WE NE IE WB NB IB WX NX IX WL NL IL WS NS IS Wp Np Ip Wc Nc Ic Wo No Io muL hso Lev Kev.
+HIPOTEZY:
+  H1425b (kontrola): K24_F0, K24_F1 z nowej budowy = archiwum 1424 bajtowo.  TAK.
+  H1425z (poprawione z 1424; wynik ZNANY z 1424 -- domkniecie formalne): S_F0 i S_F1 identyczne we wszystkich kolumnach poza FEM 921.  TAK.
+  H1425p (GLOWNA): |b10| <= 3 sigma_b10 (b nie rosnie z dawka kontaktu: szum, nie efekt).  TAK.
+  H1425k: |nu(10) / nu_pred(10) - 1| <= 1e-3 (przeniesienie kontaktu liniowe, bez ubytku 0,2 %).  TAK.
+  H1425c: C_F0 / C_F1 przy h = 10 w [-3,03; -2,97].  TAK.
+  H1425n (informacja o h = 1, wynik w duzej mierze ZNANY): |b1| <= 2 sigma_b1.  TAK.
+DECYZJA (z gory): b i p TAK, k TAK -> b i ubytek z 1424 to szum usredniania (ok. 2-4 MHz przy TEND 3e5); prototyp przenosi kontakt
+  liniowo; nadsubtelna 1S wodoru w torze 1116 = wzor wejsciowy z dokladnoscia szumu; przyjecie SPSH / HFCS -- decyzja autora.
+  p NIE -> b rosnie z h: podac wykladnik log(b10/b1)/log(10) (2 kwadratowy, 1 liniowy) i szukac przyczyny w osobnym audycie.
+  k NIE -> systematyczny ubytek przeniesienia: podac k10.  b NIE -> archiwum nie jest porownywalne, bez werdyktow p, k, c.
+  Silnik bez zmian (prototyp: bez reg.sh i walidacji).

@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Jedna reguła rozpadu na parę leptonów dla wszystkich układów (audyt 1428)
+
+Stan orto układu cząstki z jej antycząstką może zamiast fotonów dać parę lżejszych naładowanych leptonów. Dotąd program znał to tylko dla jednego układu (mion z antymionem → elektron i pozyton), z masą mionu wpisaną na sztywno. Teraz ta sama reguła działa dla każdej pary cząstka–antycząstka i każdego lżejszego leptonu: elektronu, mionu, taonu. Dla pozytonium, wodoru i mionium wyniki są bajt w bajt takie jak wcześniej; protonium i taonium dostają przewidywanie rozpadu na e⁺e⁻ i μ⁺μ⁻ mniej więcej po połowie — to teoria, której nie ma jeszcze z czym porównać. Pierwsza regresja poszła równolegle i dwa zadania różniły się tylko czasem przerwania; powtórzyliśmy je sekwencyjnie i zgodziły się bajtowo.
+
 #### Program sam pilnuje reguł dla par cząstek (audyt 1427)
 
 Niektóre oddziaływania mają sens tylko dla określonych par: anihilacja tylko dla cząstki z jej antycząstką, a szczególny sposób liczenia spinu elektronu tylko wtedy, gdy lekka cząstka krąży wokół dużo cięższej. Dotąd te reguły były opisane, ale to człowiek musiał pamiętać o właściwych ustawieniach. Teraz program sprawdza je sam i odmawia uruchomienia, gdy ktoś poda sprzeczne ustawienia — na przykład anihilację dla wodoru. Sprawdziliśmy, że wszystkie 52 dotychczasowe zestawy ustawień nadal działają, a wyniki dla pozytonium, wodoru, muonium i prawdziwego mionium są bajt w bajt takie same.

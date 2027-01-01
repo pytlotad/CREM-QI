@@ -15,3 +15,16 @@ DECYZJA (z gory):
     import 28 = regula ogolna, protonium i taonium z prognoza l+ l-, teoria bez pomiaru); dokumentacja w jednym commicie.
   Ktorakolwiek NIE -> bez przyjecia; jesli roznica znow tylko w liniach cenzury, nastepny audyt z porownaniem old vs old
     (szum zegara) przed jakimkolwiek wnioskiem.
+
+UZUPELNIENIE 1 (2027-01-01 17:13:13)
+CZASY: reg1428b.sh 16:41 -> 17:13 (6 zadan, -P 1, wszystkie rc 0; ALLDONE).
+ODSTEPSTWA: brak.
+WYNIKI (out/b/regression1428b.txt): old vs new 1 SAME, 2 SAME; old vs new_off 1 SAME, 2 SAME.
+  p-Ps (1): 16/16 doszly do granicy, 0 cenzurowanych; zapadanie 16 obserwowanych, mediana KM 1,71938 ps; czas zycia 125,161 ps
+    (zmierzony 125,142 ps).  o-Ps (2): 16/16, zapadanie 16 obserwowanych, mediana KM 0,00188623 ns; czas zycia 142,046 ns
+    (zmierzony 142,037 ns).
+WERDYKTY: R1b TAK, R2b TAK.
+PO FAKCIE (nie werdykt): bez rownoleglych biegow drugi bieg (zapadanie) konczy sie w budzecie 90 s, wiec wynik jest
+  deterministyczny; potwierdza przyczyne z UZUPELNIENIA 1a prereg1428.
+DECYZJA: R1 (10 zadan z 1428 + 1, 2 z 1428b), R2 (jw.), R4 TAK -> zmiana silnika przyjeta: regula temp bez stalej gatunku
+  (poprawka do 1420), import 28 = regula ogolna, protonium i taonium z prognoza l+ l- (teoria, pomiaru brak).

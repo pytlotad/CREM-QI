@@ -1,0 +1,45 @@
+== A_Ps | pair electron,positron r* 1.933035389e-13 m a_pair 1.058354421e-10 m r*/a 0.001826 separationFloor 1.933035e-15 m (scale env unset) | wall 531.7 s
+  run 0 ortho entry 1 exposure 1.88189 orbits  rmin/r* 1  rmin/a_pair 0.00182645
+  run 0 para  entry 1 exposure 1.1621 orbits  rmin/r* 1  rmin/a_pair 0.00182645
+  run 1 ortho entry 1 exposure 2.00884 orbits  rmin/r* 1  rmin/a_pair 0.00182645
+  run 1 para  entry 1 exposure 1.11695 orbits  rmin/r* 1  rmin/a_pair 0.00182645
+  run 2 ortho entry 0 exposure 40 orbits  rmin/r* 1.4548  rmin/a_pair 0.00265713
+  run 2 para  entry 1 exposure 0.930414 orbits  rmin/r* 1  rmin/a_pair 0.00182645
+  run 3 ortho entry 0 exposure 40 orbits  rmin/r* 1.71157  rmin/a_pair 0.0031261
+  run 3 para  entry 1 exposure 0.908672 orbits  rmin/r* 1  rmin/a_pair 0.00182645
+  SUM {'para': (4, 4, '1.03045'), 'ortho': (2, 4, '46722.8')}
+== B_mumu | pair muon,antimuon r* 9.348858863e-16 m a_pair 5.118553036e-13 m r*/a 0.001826 separationFloor 0.000000e+00 m (scale env unset) | wall 5.0 s
+  run 0 ortho entry 0 exposure 40 orbits  rmin/r* 2.78971  rmin/a_pair 0.00509531
+  run 0 para  entry 0 exposure 40 orbits  rmin/r* 2.88243  rmin/a_pair 0.00526466
+  run 1 ortho entry 0 exposure 40 orbits  rmin/r* 2.80987  rmin/a_pair 0.00513213
+  run 1 para  entry 0 exposure 40 orbits  rmin/r* 2.85996  rmin/a_pair 0.00522361
+  run 2 ortho entry 0 exposure 40 orbits  rmin/r* 2.75882  rmin/a_pair 0.00503889
+  run 2 para  entry 0 exposure 40 orbits  rmin/r* 2.91691  rmin/a_pair 0.00532763
+  run 3 ortho entry 0 exposure 40 orbits  rmin/r* 2.76668  rmin/a_pair 0.00505324
+  run 3 para  entry 0 exposure 40 orbits  rmin/r* 2.91789  rmin/a_pair 0.00532942
+  SUM {'para': (0, 4, '0'), 'ortho': (0, 4, '0')}
+== C_Ps_floor0 | pair electron,positron r* 1.933035389e-13 m a_pair 1.058354421e-10 m r*/a 0.001826 separationFloor 1.933035e-22 m (scale env 1e-9) | wall 493.3 s
+  run 0 ortho entry 1 exposure 1.87815 orbits  rmin/r* 1  rmin/a_pair 0.00182645
+  run 0 para  entry 1 exposure 1.16169 orbits  rmin/r* 1  rmin/a_pair 0.00182645
+  run 1 ortho entry 1 exposure 2.01928 orbits  rmin/r* 1  rmin/a_pair 0.00182645
+  run 1 para  entry 1 exposure 1.11603 orbits  rmin/r* 1  rmin/a_pair 0.00182645
+  run 2 ortho entry 0 exposure 40 orbits  rmin/r* 1.45481  rmin/a_pair 0.00265715
+  run 2 para  entry 1 exposure 0.930498 orbits  rmin/r* 1  rmin/a_pair 0.00182645
+  run 3 ortho entry 0 exposure 40 orbits  rmin/r* 1.71154  rmin/a_pair 0.00312606
+  run 3 para  entry 1 exposure 0.908672 orbits  rmin/r* 1  rmin/a_pair 0.00182645
+  SUM {'para': (4, 4, '1.03014'), 'ortho': (2, 4, '46726.6')}
+B0 new_7Ps.txt    para  probe 4/4 tau 1.03045 | 1432 4/4 tau 1.03045  ok
+B0 new_7Ps.txt    ortho probe 2/4 tau 46722.8 | 1432 2/4 tau 46722.8  ok
+B0 new_7mumu.txt  para  probe 0/4 tau 0 | 1432 0/4 tau None  ok
+B0 new_7mumu.txt  ortho probe 0/4 tau 0 | 1432 0/4 tau None  ok
+B0 (bramka): TAK
+B1 run 0 ortho entry mumu 0 Ps0 1  rmin/a_pair mumu 0.00509531 Ps0 0.00182645  NIE
+B1 run 0 para  entry mumu 0 Ps0 1  rmin/a_pair mumu 0.00526466 Ps0 0.00182645  NIE
+B1 run 1 ortho entry mumu 0 Ps0 1  rmin/a_pair mumu 0.00513213 Ps0 0.00182645  NIE
+B1 run 1 para  entry mumu 0 Ps0 1  rmin/a_pair mumu 0.00522361 Ps0 0.00182645  NIE
+B1 run 2 ortho entry mumu 0 Ps0 0  rmin/a_pair mumu 0.00503889 Ps0 0.00265715  NIE
+B1 run 2 para  entry mumu 0 Ps0 1  rmin/a_pair mumu 0.00532763 Ps0 0.00182645  NIE
+B1 run 3 ortho entry mumu 0 Ps0 0  rmin/a_pair mumu 0.00505324 Ps0 0.00312606  NIE
+B1 run 3 para  entry mumu 0 Ps0 1  rmin/a_pair mumu 0.00532942 Ps0 0.00182645  NIE
+B1 (GLOWNA): NIE
+B2 (raport): rmin/a_pair A vs B i czasy zegarowe -- powyzej

@@ -24,3 +24,24 @@ HIPOTEZY:
   B2 (raport): r_min/a_pair A vs B; czas zegarowy A, B, C.
 DECYZJA (z gory): B0 i B1 TAK -> kandydat: oslona w eksperymencie 7 (skala pary albo wylaczenie) z osobnym preregiem i
   regresja; B1 NIE -> oslona nie jest przyczyna; raport r_min wskazuje nastepne miejsce (kroki integratora, stale bezwzgledne).
+
+UZUPELNIENIE 1 (2027-01-01 21:56:30)
+CZASY: build 21:38:20 (HEAD 6c6fe292); A_Ps 21:47:40 (531,7 s), B_mumu 21:47:45 (5,0 s), C_Ps_floor0 21:55:58 (493,3 s);
+  wszystkie rc 0, po kolei; w trakcie tylko odpowiedz tekstowa autorowi (grep w Model.md), bez biegow.
+ODSTEPSTWA: w run.sh przed commitem kodu poprawiono kolejnosc czastek na electron,positron i muon,antimuon (jak w reg 1432).
+WYNIKI (per bieg, kanal para = p-Ps / orto = o-Ps osobno):
+  A Ps: para 4/4 wejsc (r_min = r*), orto 2/4; orto bez wejscia r_min/a_pair 0,002657 i 0,003126.
+  B mumu: 0/8 wejsc; r_min/a_pair para 0,005224-0,005329, orto 0,005039-0,005132 (r_min/r* 2,76-2,92).
+  C Ps z oslona ~0 (1,9e-22 m): wejscia jak A (para 4/4, orto 2/4), r_min/a_pair jak A do 2e-5; tau para 1,03014,
+    orto 46726,6 orbit (A: 1,03045, 46722,8).
+  B0: TAK (A i B = 1432 co do cyfry).  B1 (GLOWNA): NIE (C = A, nie B).
+WERDYKTY: B0 TAK, B1 NIE -- oslona Plummera Ps nie jest przyczyna roznicy Ps vs mumu.
+PO FAKCIE (nie werdykt):
+  - Kepler przy J0 = 0,07 daje perycentrum a(1 - sqrt(1 - 0,07^2)) = 0,00245 a_pair: Ps schodzi ponizej (0,00183, wejscie),
+    mumu zatrzymuje sie przy 0,0050-0,0053 a_pair, tuz nad collisionBoundaryOf = 0,005 a_pair. Obie pary odbiegaja od
+    Keplera w przeciwne strony.
+  - Sprawdzone w kodzie i skalujace sie z para (nie tlumacza): dipoleRegularizationRadius (~ 1/m), normalizedStepError
+    (skala max(r, 0,005 a_pair) dla obu par), terminalSeparation = r*. pointParticleBoundaryOf tylko w eksperymentach 3-5.
+  - Koszt zegarowy Ps ~100 x mumu przy tym samym oknie 40 orbit: Ps rozwiazuje bliskie przejscia, mumu nie.
+DECYZJA: wg preregu B1 NIE -> oslona nie jest przyczyna; nastepny krok: przebieg r(t) jednego biegu Ps i mumu w
+  jednostkach pary (perycentra kolejnych obiegow) i rozklad sil w perycentrum, osobnym preregiem.

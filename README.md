@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Stała 10 fm sprawdzona: tłumaczy część różnicy, nie całą (audyt 1435)
+
+Usunęliśmy tę granicę tylko w kopii programu i puściliśmy parę μ⁺μ⁻ jeszcze raz. Efekt jest wyraźny: para przestała zawracać za wcześnie i schodzi tak blisko jak pozytonium, a obliczenia trwają teraz tyle samo. Pełnej zgodności jednak nie ma: w stanie orto para μ⁺μ⁻ zachowuje się dokładnie jak pozytonium, ale w stanie para dochodzi do zetknięcia tylko w jednym biegu z czterech zamiast we wszystkich. Granica 10 fm jest więc prawdziwą usterką dla ciężkich par, ale nie jedyną różnicą. Następny kandydat to kilka innych małych stałych w metrach w obliczeniach sił magnetycznych.
+
 #### Stała 10 fm w sile przyciągania — prawdopodobna przyczyna różnicy między parami (audyt 1434)
 
 Przejrzeliśmy kod sił w poszukiwaniu liczb zapisanych w metrach na sztywno, niezależnie od tego, jaka para jest liczona. Znalazła się jedna ważna: przyciąganie partnera program liczy tak, jakby cząstki nigdy nie były bliżej niż 10 fm. Dla pozytonium i wodoru to nie ma znaczenia, bo ich orbity są dziesiątki tysięcy razy większe. Ale para μ⁺μ⁻ w eksperymencie 7 zawraca właśnie przy około 2,6 fm — wewnątrz tej granicy, gdzie przyciąganie jest sztucznie osłabione. Dla protonium i taonium ta granica to nawet jedna piąta i jedna trzecia promienia Bohra. To dobrze pasuje do tego, że μ⁺μ⁻ nie dochodzi do zetknięcia. Zanim zmienimy program, sprawdzimy to bezpośrednio: z granicą przeskalowaną do każdej pary para μ⁺μ⁻ powinna zachować się jak pozytonium.

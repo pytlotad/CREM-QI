@@ -1,0 +1,21 @@
+PREREG 1437 2027-01-01 22:47:05
+Audyt 1437 -- sonda: odciecie pola LW i kroki roznicowe sil dipolowych / spinowych w skali pary dla mumu w eksperymencie 7
+(kopia naglowkow w scratchpadzie, silnik w repo bez zmian).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1436).
+
+WIEDZA PRZED: 1433 A Ps: para 4/4, orto 2/4 (biegi 0, 1). 1435 S mumu (tylko odciecie LW w skali pary): para 1/4 (bieg 2),
+  orto 2/4 (biegi 0, 1). 1436: wejscia Ps nieczule na g (0/8). Miejsca z nuclearCutoff na sciezce sil (1434):
+  A1 retarded_charge_kinematics.hpp:551 (pole LW), A2-A4 electrodynamics.hpp:5021, 5054, 5256, 5314, 5392 (krok max(1e-4 r,
+  1e-3 nuclearCutoff)); poza H1 1434 (lancuch nieprzesledzony): electrodynamics.hpp:2935, 3271 (skala bieguna pola dipola
+  elektrycznego max(nuclearCutoff, softening)).
+METODA: run.sh kopiuje modules/ (HEAD) do scratchpadu; physical_constants.hpp dostaje cut1437() = atof(CREM1437_CUT_M)
+  albo nuclearCutoff, gdy zmienna nieustawiona. Kopia K1: nuclearCutoff -> cut1437() w A1 i A2-A4 (6 linii).
+  Kopia K2: K1 + linie 2935 i 3271. Sonda p1433 bez zmian. Stany po kolei, jeden proces na stan:
+    G  K1, zmienna nieustawiona, mumu;  S  K1, CUT = 4,83633e-17 m (skala pary), mumu;  T  K2, CUT = 4,83633e-17 m, mumu.
+HIPOTEZY:
+  G0 (bramka): G = 1433 B_mumu w wierszach EV i SUM.
+  E1 (GLOWNA): S -- flagi wejscia jak Ps A w 8/8 (para 4/4, orto w biegach 0, 1).
+  E2 (raport): T wobec S i Ps A; r_min/a_pair, tau.
+DECYZJA (z gory): G0 i E1 TAK -> kandydat: zmiana silnika -- wszystkie uzycia nuclearCutoff na sciezce sil w skali pary
+  (z przelacznikiem przywracajacym 10 fm), regresja -P 1 i walidacja autora. E1 NIE, a T 8/8 -> to samo z liniami 2935/3271.
+  E1 i T NIE -> nastepnie perycentra i sily w perycentrum (kandydat 1 z 1433).

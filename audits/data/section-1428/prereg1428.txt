@@ -58,3 +58,9 @@ PO FAKCIE (nie werdykt):
 DECYZJA: wedlug reguly z gory "R1 lub R2 NIE -> bez przyjecia".  Zmiana silnika NIE jest przyjeta w tym audycie.
   Nastepny krok (do decyzji autora): audyt 1428b / 1429 z deterministycznym porownaniem zadan 1 i 2 (np. -P 1 bez
   obciazenia lub budzet pozwalajacy dojsc do limitu punktow kontrolnych; regula z gory), walidacja autora rownolegle.
+
+UZUPELNIENIE 1a (2027-01-01 15:51:08)
+PO FAKCIE (nie werdykt): przyczyna znana z 722 i 1148 -- regresja musi isc sekwencyjnie (xargs -P 1), bo rownolegle biegi
+  zmieniaja cenzure przez budzet 90 s na zdarzenie.  reg.sh 1428 uzyl -P 2 wbrew tej zasadzie; to blad projektu regresji
+  (moj), nie silnika.  Werdykty UZUPELNIENIA 1 bez zmian.
+DECYZJA: powtorka w 1428b z reg.sh -P 1 (reguly R1, R2 jak wyzej, bez maski), po prereg.

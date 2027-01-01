@@ -28,3 +28,33 @@ HIPOTEZY:
 DECYZJA (z gory): R1, R2, R4 TAK -> regula temp silnika bez stalej gatunku (poprawka do 1420: masy leptonow to lista mierzonych
   wejsc, nie stala pary); import 28 = regula ogolna; protonium i taonium dostaja prognoze kanalu l+ l- (teoria, pomiaru brak).
   R1 lub R2 NIE -> blad zmiany, bez przyjecia.  R4 NIE -> poprawka przed przyjeciem.
+
+UZUPELNIENIE 1 (2027-01-01 15:50:25)
+CZASY: reg.sh 13:12 -> 15:49 (36 zadan, -P 2, rc 0 poza 1 i 2; ALLDONE); ana1428.py 15:49.
+ODSTEPSTWA:
+  - Zadania 1 i 2 koncza sie rc 2 we WSZYSTKICH trzech wersjach (old, new, new_off): silnik drukuje "No CREM trajectory
+    decayed ... no plots were produced"; to samo zachowanie co w 1387-1418 (tam rc nie bylo warunkiem), nie blad zmiany.
+WYNIKI (ana1428.py, out/ana1428.txt, out/regression1428.txt):
+  old vs new:     SAME: L2, 5Ps, 5H, 6, 5mumu, 6mumu, 5pp, 5tt;  DIFF: 1, 2, 6pp, 6tt.
+  old vs new_off: SAME: L2, 5Ps, 5H, 6, 5mumu, 6mumu, 5pp, 6pp, 5tt, 6tt;  DIFF: 1, 2.
+  6pp new: orto 200 -> e+ e- 100, mu+ mu- 100, 3 gamma 0; udzial mu 0,5000 (ocz. 0,49998, z +0,00);
+           tau_orto/tau_para 1,73893 (old 1324,42); para bez zmian (2 gamma 200).
+  6tt new: orto 200 -> e+ e- 100, mu+ mu- 100, 3 gamma 0; udzial mu 0,5000 (ocz. 0,49999, z +0,00);
+           tau_orto/tau_para 1,73888 (old 1324,42); para bez zmian.
+  sonda p1428: Ps, H, Mu 0; mumu r_e 0,333333333264946 (= 1387); ppbar r_e 0,333333333333322, r_mu 0,333313147086970;
+           tautau r_e 0,333333333333332, r_mu 0,333331768900203; z CREM_NO_LEPTON_GENERAL=1 tylko mumu != 0.
+WERDYKTY (litera reguly):
+  R1 (GLOWNA) NIE: 1 i 2 DIFF.   R2 NIE: 1 i 2 DIFF.   R3 TAK (6pp, 6tt DIFF; udzial mu w 3 sigma; 5pp, 5tt SAME).
+  R4: czeka na walidacje autora.
+PO FAKCIE (nie werdykt):
+  - Jedyna roznica w 1 i 2 (kazda para wersji, takze old vs new_off) to czas cenzury drugiego biegu (czas zapadania
+    pod reakcja LL, budzet sciany 90 s na zdarzenie): Kaplan-Meier "S(t) = 1 at" 1,81827 / 1,81829 / 1,77857 ps (zad. 1),
+    0,00205953 / 0,00212805 ns (zad. 2).  Wszystkie linie fizyczne (czas zycia 125,161 ps, W, tau, fotony) identyczne.
+  - Czas cenzury zalezy od zegara scianowego, wiec porownanie bajtowe tych dwoch zadan nie jest deterministyczne pod
+    obciazeniem; w 1387-1418 wychodzilo SAME (przypuszczalnie lzejsze obciazenie maszyny) -- hipoteza, niesprawdzona.
+  - Roznica old vs new_off (ten sam kod sciezki co old) ma ten sam ksztalt i rzad co old vs new, co wskazuje na zegar,
+    nie na zmiane.  To nie zmienia werdyktu: regula nie przewidziala maski dla linii cenzury.
+  - 100 / 100 w 6pp i 6tt: to samo ziarno 42 i udzialy 0,49998 / 0,49999 daja te same losowania; P(dokladnie 100) ~ 5,6 %.
+DECYZJA: wedlug reguly z gory "R1 lub R2 NIE -> bez przyjecia".  Zmiana silnika NIE jest przyjeta w tym audycie.
+  Nastepny krok (do decyzji autora): audyt 1428b / 1429 z deterministycznym porownaniem zadan 1 i 2 (np. -P 1 bez
+  obciazenia lub budzet pozwalajacy dojsc do limitu punktow kontrolnych; regula z gory), walidacja autora rownolegle.

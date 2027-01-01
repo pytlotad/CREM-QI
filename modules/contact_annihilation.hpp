@@ -124,6 +124,17 @@ inline double gContactOrbitWindow = 40.0;
 // --contact-barrier: the legacy barrier-crossing mechanism (audits 314-320)
 // instead of the final-state QR rate (audit 375).
 inline bool gContactBarrierMechanism = false;
+// Audit 1432: experiment 7 (the barrier mechanism as its own experiment).  The barrier is the Dirac-jitter scale
+// r* = |g| hbar/(4 m c) of the pair's lighter particle (1023: (g/2) hbar/(2 m c)); for e+e- the very expression of
+// comptonBarrierRadius (193.30 fm), so positronium is unchanged bit for bit.  No species constant: mass and g only.
+// CREM_CONTACT_BARRIER_ELECTRON=1 restores the electron's 193.30 fm for every pair (audits 314-1431).
+inline double contactBarrierRadius() {
+    static const bool electron=std::getenv("CREM_CONTACT_BARRIER_ELECTRON")!=nullptr;
+    if(electron) return comptonBarrierRadius;
+    const bool firstLight=firstMass<=secondMass;
+    const double m=firstLight?firstMass:secondMass, g=std::abs(firstLight?firstGFactor:secondGFactor);
+    return g*hbar/(4.0*m*speedOfLight);
+}
 
 // orePowellSuppression() and contactTwoPhotonWeight() live in
 // crem_trajectory.hpp since audit 342 (shared with the cascade's
@@ -308,7 +319,7 @@ inline ContactAnnihilationEvent estimateContactAnnihilation(
     options.frameCount=2;
     options.radiatedEnergyBookkeeping=false;
     options.observationTime=(gContactOrbitWindow+0.05)*period;
-    options.terminalSeparation=comptonBarrierRadius;   // import (1)
+    options.terminalSeparation=contactBarrierRadius();   // import (1); pair's r* since audit 1432
     const SimulationResult run=simulate(seed,phenomenon,options);
     if(run.frames.empty()||run.outcome==SimulationOutcome::NumericalFailure)
         return event;
@@ -324,7 +335,7 @@ inline ContactAnnihilationEvent estimateContactAnnihilation(
     event.weightTwoPhoton=
         contactTwoPhotonWeight(last.firstDipole,last.secondDipole);
     event.minimumSeparationOverBarrier=
-        run.minimumSeparation/comptonBarrierRadius;
+        run.minimumSeparation/contactBarrierRadius();   // audit 1432
     event.spinAtContactOverHbar=
         contactNetSpinOverHbar(last.firstDipole,last.secondDipole);
     if(event.reachedContact) {
@@ -528,9 +539,9 @@ inline int reportContactAnnihilationExperiment(std::uint64_t masterSeed,
     const double period=contactOrbitalPeriod();
     const double eps=orePowellSuppression();
     std::cout<<std::setprecision(6)
-             <<"\nContact annihilation (statistical experiment 6)\n"
+             <<"\nContact barrier annihilation (statistical experiment 7; --phenomenon 6 --contact-barrier is an alias)\n"
              <<"  imports: annihilation at first entry into r <= r* = "
-             <<comptonBarrierRadius<<" m; 3 gamma suppression eps = "
+             <<contactBarrierRadius()<<" m; 3 gamma suppression eps = "   // audit 1432
              <<eps<<" = 1/"<<1.0/eps<<" (Ore-Powell)\n"
              <<"  absolute times are NOT physical (every entry annihilates);"
                 " read the ratio\n\n";

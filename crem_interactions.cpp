@@ -7169,9 +7169,9 @@ int main(int argc, char** argv) {
     if (visualStyle == VisualStyle::Unselected) visualStyle = VisualStyle::Line;
     // Experiment 5 exists only in Statistical: Visual integrates one prepared
     // trajectory, whereas 5 classifies an ensemble of collision outcomes.
-    const int maximumPhenomenon = selectedMode == 2 ? 6 : 4;
+    const int maximumPhenomenon = selectedMode == 2 ? 7 : 4;   // 7 since audit 1432
     if (selectedPhenomenon >= 5 && selectedMode != 2) {
-        std::cerr << "Experiments 5 (Interactions) and 6 (contact annihilation)"
+        std::cerr << "Experiments 5 (Interactions), 6 (contact annihilation) and 7 (contact barrier)"
                      " exist only in statistical mode; use --mode statistical.\n";
         return 1;
     }
@@ -7195,7 +7195,9 @@ int main(int argc, char** argv) {
                       << "5 -> Interactions: classify collision outcomes"
                          " (~5 min at 1000 events)\n"
                       << "6 -> Contact annihilation from near-1s starts,"
-                         " quantized spins (~1 h at 30 pairs)\n";
+                         " quantized spins, final-state QR rate (audit 375)\n"
+                      << "7 -> Contact barrier annihilation: first entry into the pair's r*"
+                         " (audits 314-320, 1432; ~5 min per pair, slow)\n";
         } else {
             std::cout << "Choose phenomenon to simulate:\n"
                       << "1 -> Para-positronium\n"
@@ -7210,6 +7212,12 @@ int main(int argc, char** argv) {
                       << maximumPhenomenon << ".\n";
             return 1;
         }
+    }
+    // Audit 1432: experiment 7 is the contact barrier mechanism; it runs as experiment 6 with --contact-barrier
+    // (the alias), so both spellings give the same output.
+    if (selectedMode == 2 && selectedPhenomenon == 7) {
+        gContactBarrierMechanism = true;
+        selectedPhenomenon = 6;
     }
     // PHOTON MODE BY DEFAULT FOR BOUND-STATE STATISTICS (audit 341).  The
     // semi-classical model described in Model.md -- photons carrying hbar

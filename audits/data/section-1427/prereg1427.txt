@@ -1,0 +1,28 @@
+PREREG 1427 2027-01-01 11:51:02
+Audyt 1427 -- kontrole wejscia prototypu: regula par egzekwowana w kodzie dla ANN i SPHI, jawny blad SPHI + SPS / HFC (local1427).
+Polecenie: "Zgodnie z rekomendacja" po 1426 (kandydat 1).
+
+ZMIANA PROTOTYPU: local1427.cpp = local1426.cpp + trzy strazniki wejscia (kod 4 i komunikat; dynamika bez zmian):
+  K1 (ANN): ANN != 0 wymaga pary czastka-antyczastka.  Ladunki w prototypie stale (+1 / -1), wiec predykat = M1 = M2 i G1 = G2
+     (wzgl. 1e-9).  Dotad tylko komentarz (1423 S3).
+  K2 (SPHI): SPHI 1 wymaga jednego lekkiego spinu na rozecie: M1 > M2 (1 + 1e-9) (regula 1355 / 1356; spin lekki = MS2).
+     SPHI 0 przy M1 != M2 nadal dozwolone (linie historyczne przed 1065, kontrola C w 1355) -- regula "SPHI dla nierownych mas"
+     zostaje R (zalecenie), egzekwowany jest tylko zakaz SPHI dla rownych mas.
+  K3: SPHI 1 wyklucza SPS i HFC (dotad galaz SPHI miala pierwszenstwo bez komunikatu; stan S przy SPHI = SPSH / HFCS, 1426).
+WIEDZA WCZESNIEJSZA: linie 1325 / 1335 / 1355 / 1356 / 1424 przejrzane przed preregiem tylko co do M1, M2, G1, G2, SPHI, ANN, SPS, HFC:
+  Ps M1 = M2 = 1, G1 = G2; mionium M1 = M2 = G1 = G2 jak mion; wodor i muonium M1 > 1 z SPHI 1; ANN i SPS tylko u Ps / mionium.
+BIEGI (jobs1427.py, all.sh; binarki local1427 i local1426 budowane do scratch s1427):
+  P (przeglad): kazda linia jobs1325 (A bez DUMPF, B R; J pominiete -- LOADF), jobs1335, jobs1355, jobs1356, jobs1424 przez local1427
+    z TEND 1 -- kod wyjscia i stderr.
+  B (bajty, TEND 2000; jobs1356 z TEND 100): local1427 vs local1426 dla R_Ps_o, R_Ps_p (1325), H_F0, H_F1 (1424 S / SPSH, HFCS domyslne),
+    muonium S F0 / F1 (1355), mionium o / p (1356).
+  N (odrzucenia, TEND 1): N1 ANN=1 na linii wodoru z SPHI 0 AEPSI 0 (M1 1836); N2 linia R_Ps_o z G1 = 5,5856946893 (M1 = M2, G1 != G2);
+    N3 linia R_Ps_o z SPHI 1 AEPSI 2 bez SOQ / DARW / SSD (M1 = M2); N4 linia wodoru 1S z M1 = 0,5 (M1 < M2); N5 wodor 1S z SPS 1;
+    N6 wodor 1S z HFC 1.
+HIPOTEZY (wszystkie przewidywane TAK):
+  H1427p (GLOWNA): przeglad P -- wszystkie linie kod 0, zaden komunikat K1 / K2 / K3.
+  H1427b: B -- local1427 = local1426 bajtowo (p-Ps, o-Ps, wodor F = 0, F = 1, muonium F = 0, F = 1, mionium o, p osobno).
+  H1427n: N1 - N6 -- kod 4 i komunikat wlasciwego straznika (N1, N2: K1; N3, N4: K2; N5, N6: K3), bez wierszy danych.
+DECYZJA (z gory): wszystkie TAK -> local1427 = prototyp bazowy; ANN i SPHI (rowne masy) z R na W w tabeli 1423; SPS / HFC przy SPHI
+  jawnie odrzucone; S3 1423 domkniete.  p NIE -> linie historyczne lamia regule: podac ktore i dlaczego (straznik zostaje, linie opisane).
+  b NIE -> blad zmiany, bez przyjecia.  n NIE -> straznik nie dziala: poprawic w osobnym kroku.  Silnik bez zmian.

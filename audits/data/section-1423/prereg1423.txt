@@ -1,0 +1,31 @@
+PREREG 1423 2027-01-01 08:13:14
+Audyt 1423 -- tabela przelacznikow kanalow prototypu: ktory wynika z reguly par, ktory jest ustawiony recznie (offline, bez
+  biegow, kod bez zmian).
+Polecenie autora: "Zgodnie z rekomendacja" po 1422 (kandydat 1: tabela przelacznikow SPHI / AEPSI / DARW / DSEL / HFC / ANN / SPS).
+SPRAWDZONE PRZED: 1181 bilansuje importy (liczby, reguly), nie przelaczniki; 1355 / 1356 daja regule przypisania spinu (SPHI,
+  AEPSI); tabeli przelacznik -> regula par -> egzekwowanie w kodzie nie ma.  Przeczytane przed preregiem (kod i konfiguracja,
+  nie dane): jobs1325.py, jobs1335.py, komentarze naglowka i linie uzycia przelacznikow w local1325.cpp.  Wiem juz:
+  SPHI wyklucza DARW i SOQ (local1325.cpp:227), SSD wymaga SPHI 0 (:217), AEPSI wymaga SPHI 1 (:210); HFC i ANN dzialaja tylko
+  w galezi DARW (:657); ANN nie ma w kodzie predykatu czastka-antyczastka (tylko komentarz :8); 1127: prototyp nie ma
+  nadsubtelnej wodoru.
+ZBIOR: przelaczniki i parametry, ktorymi roznia sie linie wodoru (HB) i Ps (PB) w jobs1325.py (etap A 2P i B 1S) oraz jobs1335.py:
+  SPHI, AEPSI, SOQ, SSD, DARW, DSEL, HFC, ANN, SPS; parametry M1 / G1, E0, GAM, KAPPA / KAPR.  Lista wyciagana skryptem (roznice
+  zbiorow KLUCZ=WARTOSC); jesli skrypt znajdzie inne klucze, wchodza do tabeli.
+KATEGORIE (dla kazdej pary wodor / Ps osobno):
+  W -- ustawienie wynika z reguly sformulowanej tylko przez wlasnosci pary (masy, ladunki, g, MS, predykat czastka-antyczastka,
+       liczba rownorzednych spinow na rozecie 1355 / 1356) ORAZ kod to egzekwuje (liczy z wlasnosci pary albo odrzuca zla kombinacje).
+  R -- regula par opisana w audycie (numer), ale kod jej nie egzekwuje (flaga ustawiana recznie w linii zadania).
+  N -- parametr numeryczny, od ktorego wynik nie zalezy w sprawdzonym oknie (numer audytu).
+  C -- brak reguly par: ustawienie uzasadnione tylko testem na jednej parze, albo wykluczone przez inny przelacznik bez fizycznego
+       powodu.  Regule cytuje numer audytu; skrypt sprawdza, ze akapit / wiersz tego audytu w Model.md zawiera nazwe przelacznika.
+HIPOTEZY:
+  S1 (GLOWNA): zaden przelacznik ze zbioru nie ma kategorii C w zadnej z par.  Przewidywanie: NIE (HFC i SSD: nadsubtelna wodoru
+     wylaczona przez SPHI, 1127).
+  S2: w liniach uzycia przelacznikow (sila / faza) nie ma stalej gatunku (masy, g, liczby spoza 0, 1, 2, 1/2, 1/4, 3/4, 2/3, pi, C);
+     przeglad skryptem jak 1420.  Przewidywanie: TAK.
+  S3: ANN i HFC (kontakt zalezny od pary) egzekwowane w kodzie przez wlasnosci pary (kategoria W w obu parach).  Przewidywanie: NIE.
+  Raport: tabela przelacznik / dzialanie / audyt wprowadzenia / H / Ps / regula / egzekwowanie / kategoria; liczba W / R / N / C.
+DECYZJA (z gory): S1 TAK -> prototyp jest jednolity co do przelacznikow: kazda roznica H / Ps ma regule par.  S1 NIE -> lista C
+  to jawna lista niejednolitosci prototypu (kandydaci do reguly albo do importu); S3 NIE -> egzekwowanie predykatu w kodzie jako
+  kandydat zmiany prototypu (print-only nie; to zmiana wejscia, tylko kontrola skladni i test, ze linie zadan daja to samo).
+  Kod i silnik bez zmian w tym audycie.

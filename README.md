@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Stała 10 fm w sile przyciągania — prawdopodobna przyczyna różnicy między parami (audyt 1434)
+
+Przejrzeliśmy kod sił w poszukiwaniu liczb zapisanych w metrach na sztywno, niezależnie od tego, jaka para jest liczona. Znalazła się jedna ważna: przyciąganie partnera program liczy tak, jakby cząstki nigdy nie były bliżej niż 10 fm. Dla pozytonium i wodoru to nie ma znaczenia, bo ich orbity są dziesiątki tysięcy razy większe. Ale para μ⁺μ⁻ w eksperymencie 7 zawraca właśnie przy około 2,6 fm — wewnątrz tej granicy, gdzie przyciąganie jest sztucznie osłabione. Dla protonium i taonium ta granica to nawet jedna piąta i jedna trzecia promienia Bohra. To dobrze pasuje do tego, że μ⁺μ⁻ nie dochodzi do zetknięcia. Zanim zmienimy program, sprawdzimy to bezpośrednio: z granicą przeskalowaną do każdej pary para μ⁺μ⁻ powinna zachować się jak pozytonium.
+
 #### Dlaczego pozytonium i para μ⁺μ⁻ zachowują się w eksperymencie 7 inaczej — nie przez osłonę (audyt 1433)
 
 Pozytonium i dimuonium μ⁺μ⁻ mają te same proporcje, a w eksperymencie 7 tylko pozytonium dochodzi do zetknięcia. Jedynym miejscem w ruchu cząstek, które rozróżnia gatunek, jest małe numeryczne wygładzenie sił używane tylko dla pozytonium. Wyłączyliśmy je: pozytonium zachowuje się dokładnie tak samo jak przedtem, więc to nie ono. Widać natomiast, gdzie różnica powstaje: para μ⁺μ⁻ przy każdym przelocie zawraca w odległości około 0,005 swojego promienia Bohra, a pozytonium schodzi trzy razy bliżej, poniżej tego, co dawałoby zwykłe prawo Keplera. Źródło tej różnicy jest następnym krokiem.

@@ -1,0 +1,26 @@
+PREREG 1433 2027-01-01 21:37:05
+Audyt 1433 -- dlaczego Ps i mumu w eksperymencie 7 zachowuja sie roznie przy tym samym r*/a_pair (sonda offline, silnik bez zmian).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1432).
+
+WIEDZA PRZED: 1432 (seed 42, 4 biegi, J0 0,07, okno 40 orbit, promieniowanie wylaczone): Ps para 4/4 (tau 1,03045 orbit),
+  orto 2/4 (46722,8); mumu (r* 0,935 fm, r*/a_pair 0,001826 = Ps) 0/4 w obu kanalach; czas zegarowy: Ps ~8,5 min na 4 biegi,
+  mumu sekundy (log reg1432.log) -- przy dynamice skalujacej sie z masa pary koszt na orbite bylby taki sam.
+  Kod: w dynamice jedyna bramka gatunku to separationFloor() (pair_geometry.hpp: tylko Ps, 0,01 x 193,30 fm = 1,933 fm,
+  oslona Plummera sil), plus pointParticleBoundaryOf (nie uzywane w sciezce eksperymentu 7: terminalSeparation = r*).
+  Przelacznik CREM_SEPARATION_FLOOR_SCALE (wartosc > 0) juz istnieje (815, 819). Hipoteza podloga jest sformulowana PO
+  obejrzeniu wynikow i czasow 1432; szacunek wplywu oslony przy r ~ r* (eps^2/r^2 ~ 1e-4) mowi raczej "nie", wiec test
+  jest rzeczywisty.
+
+METODA: sonda p1433 (naglowki silnika HEAD, bez zmian) = applyPairFromOption + gContactBarrierMechanism + wywolanie
+  runContactAnnihilationExperiment(42, 4), jak --mode statistical --phenomenon 7 --runs 4 --seed 42; drukuje dla kazdego
+  biegu i kanalu (p-Ps / o-Ps osobno): wejscie, ekspozycja w orbitach, r_min/r*, r_min/a_pair, czas zegarowy biegu sondy.
+  Stany (jeden stan = jeden proces, po kolei, nic innego rownolegle):
+    A  Ps domyslnie;  B  mumu domyslnie;  C  Ps z CREM_SEPARATION_FLOOR_SCALE=1e-9 (oslona ~ 0, jak mumu).
+HIPOTEZY:
+  B0 (bramka sondy): A i B odtwarzaja 1432: liczby wejsc para/orto i tau w orbitach (6 cyfr) = new_7Ps.txt, new_7mumu.txt.
+    B0 NIE -> sonda niewazna, bez wniosku.
+  B1 (GLOWNA): C zachowuje sie jak B: dla kazdego z 8 (bieg, kanal) to samo wejscie co B, a dla biegow bez wejscia
+    r_min/a_pair C = B do 1e-3 wzglednie. TAK -> przyczyna = oslona Plummera Ps (jedyna bramka gatunku w dynamice).
+  B2 (raport): r_min/a_pair A vs B; czas zegarowy A, B, C.
+DECYZJA (z gory): B0 i B1 TAK -> kandydat: oslona w eksperymencie 7 (skala pary albo wylaczenie) z osobnym preregiem i
+  regresja; B1 NIE -> oslona nie jest przyczyna; raport r_min wskazuje nastepne miejsce (kroki integratora, stale bezwzgledne).

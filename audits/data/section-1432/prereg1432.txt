@@ -62,3 +62,13 @@ PO FAKCIE (nie werdykt):
     separationFloor (tylko Ps, 0,01 x 193 fm = 1,9 fm) jest << r* Ps, wiec sama tego nie tlumaczy; przyczyny nie badano.
   - Stare wyniki ppbar i tautau 0/0 to artefakt bariery elektronu wiekszej niz a_pair; eksperyment 7 usuwa go.
 DECYZJA: K1, K2, K3 TAK; przyjecie eksperymentu 7 po K5 (walidacja autora: bash audits/data/section-1432/runs/val.sh).
+
+UZUPELNIENIE 2 (2027-01-01 21:34:51)
+CZASY: walidacja autora (runs/val.sh) zakonczona 20:44; ana1432.py powtorzony po walidacji.
+ODSTEPSTWA: brak nowych.
+WYNIKI: out/validation1432.txt: Enforced checks 72/72, validation verdict: PASS, EXIT 0.
+WERDYKTY: K1 TAK, K2 TAK, K3 TAK, K5 TAK.
+PO FAKCIE (nie werdykt): jak w U1 (Ps tau_o/tau_p 45342 +/- 87 % wobec pomiaru 1135; mumu, ppbar, tautau 0/4 wejsc).
+DECYZJA: wg preregu eksperyment 7 przyjety (drugi, jawny model anihilacji obok 6, bariera r* pary bez stalej gatunku).
+  Dokumentacja: Model.md (naglowek, tabela, akapit, lista, 6.3, 6.4, sekcja 8), README, Artykul, log. Kontrole doc:
+  doc1332 2 NIE (bez zmian), doc1334 brak w tabeli [], doc1349 i doc1350 0 NIE.

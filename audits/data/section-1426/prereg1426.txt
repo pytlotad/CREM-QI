@@ -1,0 +1,26 @@
+PREREG 1426 2027-01-01 11:19:25
+Audyt 1426 -- przyjecie kontaktu Fermiego (HFCS) i braku fazy BMT protonu w stanie S (SPSH) jako domyslnych dla par z SPHI.
+Polecenie: "Zgodnie z rekomendacja" po 1425 (kandydat 1).  Kandydat 3 (kontrole wejscia ANN / SPHI / SPS) NIE wchodzi -- osobno.
+
+ZMIANA PROTOTYPU: local1426.cpp = local1424.cpp (section-1424) + zmiana wartosci domyslnych:
+  SPSH domyslnie = SPHI (1 przy SPHI 1, 0 przy SPHI 0);  HFCS domyslnie = 1 przy SPHI 1 i D3 0, inaczej 0.
+  Jawne SPSH=0 / HFCS=0 dalej wylaczaja (wyjscie jak local1325).  Nic poza tym.  Regula: para z jednym lekkim spinem na rozecie
+  (SPHI, 1355 / 1356: wodor, antywodor, muonium) dostaje w stanie S (regula 1125) kontakt 955 z SS z MS1 MS2 i bez czlonu BMT
+  ciezszego partnera -- to samo co Ps dostaje przez DARW / HFC / SPS.  Uzasadnienie liczbowe: 1424 / 1425 (liniowe, stosunek -3,0008).
+WIEDZA WCZESNIEJSZA: stan S wg 1125: |L| - MS2 sgn L < 1; linia 2P3/2 wodoru w jobs1325 = kolo n 2, L 2, MS2 +1/2 -> 1,5 (nie-S);
+  dryfu L linii 2P do ponizej 1,5 nie oczekuje (nie sprawdzalem w archiwum).  Biegi 2P 1325 trwaly ok. 40 min.
+BIEGI (jobs1426.py, all.sh; -P 3; binarki local1426, local1424, local1325c budowane od nowa do scratch s1426):
+  D2: A_H_F0, A_H_F1 -- linia 2P3/2 wodoru z jobs1325 (stage A, bez DUMPF), TEND 2e5, local1426 z domyslnymi.
+  D1: Ps -- A_Ps_o, A_Ps_p (2P) i R_Ps_o, R_Ps_p (1S Langer) z jobs1325, TEND 2000: local1426 i local1325c.
+  D3: wodor 1S (linia 1424, F0 / F1), TEND 2000: local1426 z domyslnymi i local1424 z SPSH=1 HFCS=1.
+  D4: wodor 1S (linia 1424, F0 / F1), TEND 2000: local1426 z SPSH=0 HFCS=0 i local1325c.
+HIPOTEZY (wszystkie przewidywane TAK):
+  H1426p (Ps bez zmian): D1 -- 4 pary bajtowo rowne (o-Ps i p-Ps osobno).
+  H1426s (GLOWNA, wodor 1S = 1424): D3 -- F = 0 i F = 1 bajtowo rowne.
+  H1426w (wylaczenie): D4 -- F = 0 i F = 1 bajtowo rowne.
+  H1426n (wodor 2P bez zmian): D2 -- wiersze danych (linie bez '#') = archiwum runs1325_H.tar.xz A_H_F0 / A_H_F1, i '# 1424 contacts 0'
+    w F = 0 i F = 1.
+DECYZJA (z gory): wszystkie TAK -> local1426 = prototyp bazowy toru 1116 dla par z SPHI; kontakt i SPS w stanie S wynikaja z reguly
+  egzekwowanej w kodzie (w tabeli 1423: HFC, SPS u wodoru z C na W); z listy C zostaje SSD (stany nie-S; blokada <r^-3> 1149).
+  H1426n NIE -> linia 2P przechodzi przez stan S: podac obieg i L, domyslne zostaja, ale 2P wymaga SPSH=0 HFCS=0 do porownan z 1325.
+  p / s / w NIE -> blad zmiany, bez przyjecia.  Silnik bez zmian (prototyp: bez reg.sh i walidacji).

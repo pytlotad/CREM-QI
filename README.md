@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Dlaczego pozytonium i para μ⁺μ⁻ zachowują się w eksperymencie 7 inaczej — nie przez osłonę (audyt 1433)
+
+Pozytonium i dimuonium μ⁺μ⁻ mają te same proporcje, a w eksperymencie 7 tylko pozytonium dochodzi do zetknięcia. Jedynym miejscem w ruchu cząstek, które rozróżnia gatunek, jest małe numeryczne wygładzenie sił używane tylko dla pozytonium. Wyłączyliśmy je: pozytonium zachowuje się dokładnie tak samo jak przedtem, więc to nie ono. Widać natomiast, gdzie różnica powstaje: para μ⁺μ⁻ przy każdym przelocie zawraca w odległości około 0,005 swojego promienia Bohra, a pozytonium schodzi trzy razy bliżej, poniżej tego, co dawałoby zwykłe prawo Keplera. Źródło tej różnicy jest następnym krokiem.
+
 #### Eksperyment 7: anihilacja przy zetknięciu, z odległością właściwą dla każdej pary (audyt 1432)
 
 Stary wariant symulacji anihilacji — para ginie w chwili, gdy cząstki zbliżą się na bardzo małą odległość — jest teraz osobnym eksperymentem 7, obok domyślnego eksperymentu 6. Odległość zetknięcia nie jest już stałą wziętą z elektronu, tylko liczy się z masy i momentu magnetycznego lżejszej cząstki pary: dla pozytonium i wodoru to nadal 193 fm, dla pary μ⁺μ⁻ (dimuonium) 0,9 fm, dla protonium 0,3 fm. Domyślne symulacje nie zmieniły się ani o bajt, a walidacja przeszła w całości. Fizycznie eksperyment 7 jeszcze niewiele mówi: dla pozytonium stosunek czasów życia orto/para wychodzi około 45 000 przy zmierzonym 1135 (tylko 2 zdarzenia orto), a cięższe pary w ogóle nie dochodzą do zetknięcia. Najciekawsze jest to, że pozytonium i dimuonium μ⁺μ⁻ mają te same proporcje, a zachowują się inaczej — to następna rzecz do wyjaśnienia.

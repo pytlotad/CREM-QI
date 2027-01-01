@@ -1,0 +1,38 @@
+PREREG 1424 2027-01-01 08:19:32
+Audyt 1424 -- nadsubtelna 1S wodoru w torze 1116: kontakt Fermiego i regula SPS zgodne z SPHI (kopia prototypu local1424).
+Polecenie autora: "Zgodnie z rekomendacja" po 1423 (kandydat 1).
+SPRAWDZONE PRZED: 955 -- HFC dla wodoru w linii 923 (przed SPHI): 1S 1420,637 MHz; 1127 -- w torze 1116 nadsubtelnej wodoru brak,
+  D = stala + 133,09 MHz x m_s(p) w n = 2 (czlon BMT protonu); 1146 / 1149 -- rachunki offline; 1148 -- import do silnika;
+  1217 -- Ps 1S w torze 1116 (LO x 1,002); 1423 -- SPHI wyklucza DARW (z HFC) i ma pierwszenstwo przed SPS.  Nadsubtelnej 1S
+  wodoru w torze 1116 nikt nie liczyl.
+ZMIANA PROTOTYPU: local1424.cpp = local1325.cpp + dwa przelaczniki (domyslnie 0 -> wyjscie bajtowo jak local1325):
+  SPSH 1 (wymaga SPHI 1): w stanie S czlon BMT protonu MS1 Omega1 w zegarze psi = 0.  Faza spinora elektronu w chi zostaje
+    (na niej stoi wybor kola, 1125) -- to analog SPS, nie kopia (SPS zeruje oba czlony ciaglego BMT).  Czlon AEPSI zostaje
+    (zalezy tylko od MS2, jednakowy w F = 0 i F = 1).
+  HFCS h (wymaga SPHI 1, DARW 0): na kazdym zdarzeniu cyklu w stanie S s.phi -= h 2 pi DJ955 SS955 (te same DJ955, SS955 co 955).
+  Stan S przy SPHI: |Lc| - MS2 sgn(Lc) < LTH (regula 1125: l = L - m_s - 1/2 = 0); na starcie z L0 = N0 sqrt(1 - E0^2).
+    Kolo L = 1, m_s +1/2 -> S; 2P3/2 (L 2) i 2P1/2 (L 1, m_s -1/2) -> nie-S.
+  Naglowek "# 1424 SPSH x HFCS x inS0 x" tylko gdy ktorys != 0; licznik zdarzen kontaktu na koncu.  Kontrola wejscia: kod 4.
+BIEGI (wodor, kolo n 1 L 1, ustawienia R_H z jobs1325 B, puste pole, BOXF 8; jedna zmiana: KAPPA = KAPR = -1e-6 (gorna krawedz
+  okna niezaleznosci 1163) zamiast -2e-7, zeby wychwyt ~5e4 j.a. zmiescil sie >= 4 razy w biegu; TEND 3e5):
+  S_F0, S_F1: SPSH 1, HFCS 0.   H_F0, H_F1: SPSH 1, HFCS 1.   X_F0, X_F1 (raport): SPSH 0, HFCS 1.
+  K (kontrola bajtowa): local1325 i local1424 (SPSH 0, HFCS 0), TEND 2000, F = 0 i F = 1 -- 4 krotkie biegi.
+ODCZYT: srednie kolumn E i J_tot z drugiej polowy biegu (t > 1,5e5).  C_F = <E>(H_F) - <E>(S_F) [Ha -> MHz];
+  nu = C_F1 - C_F0; nu_C = nu x (137 / 137,035999177)^2 (model ma C = 137; DJ955 ~ 1/C^2 -- przeliczenie na alfa CODATA).
+  dJc = DJ955 z naglowka; dJ_F = <J_tot>(H_F) - <J_tot>(S_F).
+  Odniesienie: 1420,405751768(1) MHz (Hellwig i in., IEEE Trans. Instrum. Meas. 19, 200 (1970)).
+  Ujawnione: wzor LO (Fermi z g_e, g_p, mu) daje przed biegami 1421,2 MHz przy C = 137 i ok. 1420,45 MHz po przeliczeniu,
+  +3e-5 od pomiaru -- zgodnosc na tym poziomie to wlasnosc wzoru wejsciowego (czesciowe znoszenie poprawek QED), nie dynamiki;
+  test dotyczy przeniesienia fazy kontaktu na poziom.
+HIPOTEZY:
+  H1424b (kontrola): K -- wyjscie local1424 = local1325 bajtowo (F = 0 i F = 1).  Przewidywanie TAK.
+  H1424z: S_F0 i S_F1 maja identyczne wiersze danych (przy SPSH 1 jedyna roznica kanalow, MS1 Omega1, znika w S).  TAK.
+  H1424j: dJ_F / (SS_F dJc) w [0,99; 1,01] dla F = 0 i F = 1, i <E>(H_F) - <E>(S_F) tego samego znaku co SS_F.  TAK.
+  H1424c: C_F0 / C_F1 w [-3,03; -2,97].  TAK.
+  H1424f (GLOWNA): |nu_C / 1420,405751768 - 1| <= 2e-3.  TAK.
+  Raport: X -- F = 1 - F = 0 z czlonem protonu (spodziewane zanieczyszczenie rzedu 8 x 133 MHz); linia w MHz, nm, eV; czas
+  wychwytu; zdarzenia kontaktu.
+DECYZJA (z gory): wszystkie TAK -> SPHI zgodny z kontaktem Fermiego i regula stanu S; wodor ma w torze 1116 nadsubtelna 1S z tej
+  samej reguly co Ps; lista C z 1423 zmniejsza sie do SSD (dipol partnera w stanach nie-S); przyjecie SPSH / HFCS do linii
+  wodoru -- decyzja autora.  H1424j lub f NIE -> przeniesienie fazy w torze SPHI nie dziala jak w 955 / 1217: podac stosunek.
+  H1424b lub z NIE -> blad kopii, bez werdyktu glownych.  Silnik bez zmian (prototyp: bez reg.sh i walidacji).

@@ -338,6 +338,13 @@ constexpr double collisionBoundaryOf(const ParticlePair& pair) {
 // radius above: --pair reassigns it before anything integrates.
 inline double collisionBoundaryRadius=collisionBoundaryOf(defaultPair);
 
+// PAIR-SCALED NUMERICAL FLOOR OF THE FORCE PATH (audit 1438).  nuclearCutoff (10 fm) used to floor the LW field distance,
+// the finite-difference steps of the dipole / spin forces and the pole scale of the moving electric dipole field for EVERY
+// pair; for e+e- it is 1e-4 a_pair, for mu+mu- 0.020, p pbar 0.17, tau+tau- 0.33 of the pair Bohr radius (audits 1434-1437:
+// mu+mu- turned above the Kepler periapsis in experiment 7).  Now 10 fm x a_pair / a_Ps, exactly nuclearCutoff for e+e-;
+// CREM_LEGACY_NUCLEAR_CUTOFF=1 restores 10 fm for every pair.  Assigned by applyPair.
+inline double pairNuclearCutoffRadius=nuclearCutoff;
+
 // Separation at which classical point-particle electrodynamics stops
 // applying: comptonBarrierRadius (physical_constants.hpp) for e+e-, since
 // that scale is derived from the electron's own Compton wavelength and does

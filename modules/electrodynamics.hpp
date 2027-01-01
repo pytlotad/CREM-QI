@@ -2932,7 +2932,7 @@ inline ElectromagneticField twoChargeLimitDipoleField(
     // the floor, where the factor is exactly 1.
     const double poleDistanceScale=
         rawReferenceDistance>std::numeric_limits<double>::min()
-            ?std::max(1.0,std::max(nuclearCutoff,softening)
+            ?std::max(1.0,std::max(pairNuclearCutoffRadius,softening)
                            /rawReferenceDistance)
             :1.0;
     if(!(poleSeparationFraction>0.0)
@@ -3268,7 +3268,7 @@ inline DipoleElectricWithRate twoChargeLimitDipoleElectricWithRate(
     const Dual referenceDistanceDual=maxDual(rawReference,softening);
     const Dual poleDistanceScaleDual=maxDual(
         Dual{1.0,0.0},
-        Dual{std::max(nuclearCutoff,softening),0.0}/rawReference);
+        Dual{std::max(pairNuclearCutoffRadius,softening),0.0}/rawReference);
     const Dual poleSeparationDual=
         Dual{poleSeparationFraction,0.0}*referenceDistanceDual;
     const Dual referenceTimeDual=referenceDistanceDual/Dual{c,0.0};
@@ -5018,7 +5018,7 @@ inline double dipoleCouplingMaterialRate(const State& state,
     // history-node spacings here gives a finite travel interval, potentially
     // comparable to r/c, instead of a local derivative for a fast target.
     const double derivativeStep=std::max(
-        1.0e-4*separation(state),1.0e-3*nuclearCutoff)/c;
+        1.0e-4*separation(state),1.0e-3*pairNuclearCutoffRadius)/c;
     const double now=couplingAt(0.0);
     const double before=couplingAt(-derivativeStep);
     const double twiceBefore=couplingAt(-2.0*derivativeStep);
@@ -5051,7 +5051,7 @@ inline Vec3 hiddenMomentumRateForce(const State& state,
     const Vec3 position=targetIsFirst?state.firstPosition:state.secondPosition;
     const Vec3 velocity=targetIsFirst?state.firstVelocity:state.secondVelocity;
     const double derivativeStep=std::max(
-        1.0e-4*separation(state),1.0e-3*nuclearCutoff)/c;
+        1.0e-4*separation(state),1.0e-3*pairNuclearCutoffRadius)/c;
     const auto electricAt=[&](double offset) {
         return fieldFromOtherParticleAt(position+velocity*offset,
             state.time+offset,state,history,targetIsFirst,1.0e-5,
@@ -5253,7 +5253,7 @@ inline Vec3 hiddenMomentumMotionalRateForce(const State& state,
     const Vec3 position=targetIsFirst?state.firstPosition:state.secondPosition;
     const Vec3 velocity=targetIsFirst?state.firstVelocity:state.secondVelocity;
     const double derivativeStep=std::max(
-        1.0e-4*separation(state),1.0e-3*nuclearCutoff)/c;
+        1.0e-4*separation(state),1.0e-3*pairNuclearCutoffRadius)/c;
     const RetardedSegmentPinGuard rateSegment(retardedSegmentPinAt(
         history,state,!targetIsFirst,position,state.time,
         8.0*derivativeStep));
@@ -5311,7 +5311,7 @@ inline Vec3 covariantSpinMomentumForce(const State& state,
     const double charge=targetIsFirst?firstCharge:secondCharge;
     const double mass=targetIsFirst?firstMass:secondMass;
     const double derivativeStep=std::max(
-        1.0e-4*separation(state),1.0e-3*nuclearCutoff)/c;
+        1.0e-4*separation(state),1.0e-3*pairNuclearCutoffRadius)/c;
     const RetardedSegmentPinGuard rateSegment(retardedSegmentPinAt(
         history,state,!targetIsFirst,position,state.time,
         8.0*derivativeStep));
@@ -5389,7 +5389,7 @@ inline Vec3 covariantDipoleGradientForce(const State& state,
     // ~1e-6.  The independent boosted coupling and trajectory convergence
     // checks below/within validation guard both sides of this balance.
     const double gradientStep=std::max(
-        1.0e-4*separation(state),1.0e-3*nuclearCutoff);
+        1.0e-4*separation(state),1.0e-3*pairNuclearCutoffRadius);
     // DETECT AND RETREAT.  The moving-dipole field is built as the eps->0
     // limit of two point charges, so the subtraction that produces it retains
     // only a fraction eps/d of each pole.  At most geometries that is exactly

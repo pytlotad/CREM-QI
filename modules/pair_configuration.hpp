@@ -142,6 +142,10 @@ inline void applyPair(const ParticlePair& pair) {
     // Same reason: the boundary is a fraction of the pair's own orbit, and a
     // heavy pair starts inside hydrogen's 529 fm.
     collisionBoundaryRadius=collisionBoundaryOf(pair);
+    // Audit 1438: the force path's numerical floor follows the pair (e+e- exactly nuclearCutoff).
+    static const bool legacyNuclearCutoff=std::getenv("CREM_LEGACY_NUCLEAR_CUTOFF")!=nullptr;
+    pairNuclearCutoffRadius=legacyNuclearCutoff?nuclearCutoff
+        :nuclearCutoff*(pairBohrRadius(pair)/pairBohrRadius(defaultPair));
 }
 
 // Parse "first,second" as the command line spells it.

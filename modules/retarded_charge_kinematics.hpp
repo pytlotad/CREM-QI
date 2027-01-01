@@ -548,7 +548,7 @@ inline ElectromagneticField lienardWiechertField(const Vec3& observationPosition
     // this force did +0.51 k/r0 of work while the Coulomb energy moved by
     // -0.001, and that gain, with the dipole sector's, ejected every bound
     // pair that crossed the core.
-    const double fieldDistance=std::max(distance,nuclearCutoff);
+    const double fieldDistance=std::max(distance,pairNuclearCutoffRadius);   // audit 1438
     const Vec3 beta = source.velocity / c;
     const double betaSquared = beta.squaredNorm();
     const double rawDoppler = 1.0 - dot(direction, beta);

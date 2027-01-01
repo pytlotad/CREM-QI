@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Linia 21 cm wodoru na stałe w modelu pola (audyt 1426)
+
+Poprawki z audytów 1424–1425 były dotąd przełącznikami, które trzeba było włączać ręcznie. Teraz program włącza je sam dla każdej pary, w której lekka cząstka ze spinem krąży wokół cięższej (wodór, antywodór, muonium) — tak jak pozytonium dostaje swoje oddziaływanie spinów z tej samej reguły. Sprawdziliśmy bajt po bajcie, że nic innego się nie zmieniło: pozytonium liczy się identycznie, wodór w stanie podstawowym daje dokładnie wyniki z 1424–1425, a stan wzbudzony 2P, w którym to oddziaływanie nie działa, przez cały bieg pokrywa się wiersz w wiersz z wcześniejszym. Z różnic między wodorem a pozytonium, których nie uzasadniała żadna reguła, została jedna: oddziaływanie magnetyczne spinów w stanach wzbudzonych, zablokowane przez znany problem z kształtem orbity.
+
 #### Czy drobne odchylenia linii 21 cm w modelu są prawdziwe? Nie, to szum (audyt 1425)
 
 W poprzednim audycie linia 21 cm wodoru wyszła o 0,2 % za nisko, a oba poziomy nadsubtelne były przesunięte wspólnie o kilka MHz. Sprawdziliśmy najpierw, jak bardzo wynik „drga” od samego uśredniania: o około 4 MHz — więcej niż te odchylenia. Potem wzmocniliśmy oddziaływanie spinów dziesięciokrotnie, żeby prawdziwy efekt urósł ponad szum. Nie urósł: wspólne przesunięcie znikło w szumie, stosunek poziomów wyszedł −3,0008 (teoria kontaktowa: −3), a linia po przeliczeniu to 1420,68 MHz wobec zmierzonej 1420,41 MHz. Wniosek: model przenosi oddziaływanie spinów dokładnie tak, jak wpisano je na wejściu. Zgodność z pomiarem jest zasługą tego wzoru, a nie nowej dynamiki.

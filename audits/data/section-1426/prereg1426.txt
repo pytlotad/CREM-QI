@@ -24,3 +24,18 @@ DECYZJA (z gory): wszystkie TAK -> local1426 = prototyp bazowy toru 1116 dla par
   egzekwowanej w kodzie (w tabeli 1423: HFC, SPS u wodoru z C na W); z listy C zostaje SSD (stany nie-S; blokada <r^-3> 1149).
   H1426n NIE -> linia 2P przechodzi przez stan S: podac obieg i L, domyslne zostaja, ale 2P wymaga SPSH=0 HFCS=0 do porownan z 1325.
   p / s / w NIE -> blad zmiany, bez przyjecia.  Silnik bez zmian (prototyp: bez reg.sh i walidacji).
+
+UZUPELNIENIE 1 (2027-01-01 11:48:19)
+CZASY: budowa 11:21:07; 16 krotkich do 11:27:49; D2 2P do 11:48:13; ana1426.py 11:48 (out/ana1426.txt).  Bez FAIL; 2P END.
+ODSTEPSTWA: jedno, ujawnione w commicie kodu: SPSH domyslnie = SPHI rowniez przy D3 1 -> SPHI + D3 bez jawnego SPSH=0 konczy sie
+  kodem 4 (straznik 1424); w local1325 D3 pomijal SPHI po cichu (por. 1365).  Zgodne z litera preregu, skutek nienazwany w preregu.
+WYNIKI:
+  D1: A_Ps_o, A_Ps_p (2P), R_Ps_o, R_Ps_p (1S) -- local1426 = local1325 bajtowo (o-Ps i p-Ps).
+  D3: wodor 1S F = 0 (345509 B), F = 1 (345447 B) -- local1426 domyslne = local1424 SPSH 1 HFCS 1 bajtowo.
+  D4: wodor 1S F = 0, F = 1 -- local1426 SPSH 0 HFCS 0 = local1325 bajtowo.
+  D2: wodor 2P3/2 F = 0 i F = 1, TEND 2e5: 3975 / 3975 wierszy danych = archiwum 1325; '# 1424 contacts 0 inS 0' w obu.
+WERDYKTY: H1426p TAK; H1426s (GLOWNA) TAK; H1426w TAK; H1426n TAK.
+PO FAKCIE (nie werdykt): brak.
+DECYZJA: local1426 = prototyp bazowy toru 1116 dla par z SPHI.  Kontakt Fermiego i brak fazy BMT ciezszego partnera w stanie S
+  wynikaja z reguly egzekwowanej w kodzie (tabela 1423: HFC, SPS u wodoru z C na W).  Z listy C zostaje SSD (stany nie-S;
+  blokada <r^-3> 1149).  Silnik bez zmian.

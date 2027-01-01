@@ -26,3 +26,18 @@ HIPOTEZY (wszystkie przewidywane TAK):
 DECYZJA (z gory): wszystkie TAK -> local1427 = prototyp bazowy; ANN i SPHI (rowne masy) z R na W w tabeli 1423; SPS / HFC przy SPHI
   jawnie odrzucone; S3 1423 domkniete.  p NIE -> linie historyczne lamia regule: podac ktore i dlaczego (straznik zostaje, linie opisane).
   b NIE -> blad zmiany, bez przyjecia.  n NIE -> straznik nie dziala: poprawic w osobnym kroku.  Silnik bez zmian.
+
+UZUPELNIENIE 1 (2027-01-01 12:27:37)
+CZASY: budowa 11:52:51; 74 zadania do 12:27:34; ana1427.py 12:27 (out/ana1427.txt).
+ODSTEPSTWA: brak.  (W linii B wodoru uzyto S_F0 / S_F1 z 1424 bez SPSH / HFCS, czyli domyslne -- zgodnie z preregiem; poprawione w
+  jobs1427.py przed commitem kodu.)
+WYNIKI:
+  P: 52 / 52 linie przegladu (1325 A i R, 1335, 1355, 1356, 1424) kod 0, bez komunikatu 1427.
+  B: local1427 = local1426 bajtowo, kod 0 i END: p-Ps (172145 B), o-Ps (172480 B), wodor F = 0 (345509 B), F = 1 (345447 B),
+     muonium F = 0 (398215 B), F = 1 (398228 B), mionium o (1882827 B), p (1882329 B).
+  N: N1, N2 -> kod 4 K1; N3, N4 -> kod 4 K2; N5, N6 -> kod 4 K3; zero wierszy danych.
+WERDYKTY: H1427p (GLOWNA) TAK; H1427b TAK; H1427n TAK.
+PO FAKCIE (nie werdykt): brak.
+DECYZJA: local1427 = prototyp bazowy toru 1116.  W tabeli 1423: ANN i SPHI (zakaz dla rownych mas) z R na W; SPS / HFC przy SPHI
+  jawnie odrzucane; S3 1423 domkniete.  Zalecenie "SPHI dla nierownych mas" zostaje R.  Z listy C zostaje SSD (blokada <r^-3> 1149).
+  Silnik bez zmian.

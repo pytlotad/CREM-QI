@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Program sam pilnuje reguł dla par cząstek (audyt 1427)
+
+Niektóre oddziaływania mają sens tylko dla określonych par: anihilacja tylko dla cząstki z jej antycząstką, a szczególny sposób liczenia spinu elektronu tylko wtedy, gdy lekka cząstka krąży wokół dużo cięższej. Dotąd te reguły były opisane, ale to człowiek musiał pamiętać o właściwych ustawieniach. Teraz program sprawdza je sam i odmawia uruchomienia, gdy ktoś poda sprzeczne ustawienia — na przykład anihilację dla wodoru. Sprawdziliśmy, że wszystkie 52 dotychczasowe zestawy ustawień nadal działają, a wyniki dla pozytonium, wodoru, muonium i prawdziwego mionium są bajt w bajt takie same.
+
 #### Linia 21 cm wodoru na stałe w modelu pola (audyt 1426)
 
 Poprawki z audytów 1424–1425 były dotąd przełącznikami, które trzeba było włączać ręcznie. Teraz program włącza je sam dla każdej pary, w której lekka cząstka ze spinem krąży wokół cięższej (wodór, antywodór, muonium) — tak jak pozytonium dostaje swoje oddziaływanie spinów z tej samej reguły. Sprawdziliśmy bajt po bajcie, że nic innego się nie zmieniło: pozytonium liczy się identycznie, wodór w stanie podstawowym daje dokładnie wyniki z 1424–1425, a stan wzbudzony 2P, w którym to oddziaływanie nie działa, przez cały bieg pokrywa się wiersz w wiersz z wcześniejszym. Z różnic między wodorem a pozytonium, których nie uzasadniała żadna reguła, została jedna: oddziaływanie magnetyczne spinów w stanach wzbudzonych, zablokowane przez znany problem z kształtem orbity.

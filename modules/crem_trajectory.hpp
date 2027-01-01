@@ -193,7 +193,7 @@ inline double threePhotonRateRatio() {
 // The whole triplet rate over the singlet rate (audit 1387): 3 gamma plus the
 // one-photon lepton pair of import 28 (leading order, so divided by the para
 // QED factor the callers multiply with).  = threePhotonRateRatio() bit for bit
-// for every pair but mu+ mu- (leptonPairRateRatio() = 0).
+// for every pair without a lighter lepton, e.g. Ps (leptonPairRateRatio() = 0; general rule since 1428).
 inline double tripletRateRatio() {
     return threePhotonRateRatio()+leptonPairRateRatio()/paraRateQedFactor();
 }

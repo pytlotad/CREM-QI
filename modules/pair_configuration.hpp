@@ -235,12 +235,39 @@ inline double geometricAnnihilationRateCoefficient() {
 // lighter charged pair), so their bits are unchanged.  CREM_NO_MUMU_EE=1
 // restores 1386 (no channel).  Theory: the leading-order one-photon width of
 // the 3S1 state (as for quarkonium -> e+e-); no measurement of mu+ mu- exists.
-inline double leptonPairRateRatio() {
+// GENERAL RULE (audit 1428; default, CREM_NO_LEPTON_GENERAL=1 restores 1387):
+// the channel is open for EVERY particle-antiparticle pair of mass m and every
+// lighter charged lepton l in {e, mu, tau} (m_l < m), one term per flavour,
+//   r_l = (e/|q|)^2 (1/3)(1 + x^2/2) sqrt(1 - x^2),  x = m_l/m,
+// (e/|q|)^2 because 3S1 -> gamma* -> l+ l- goes as Q^2 and 1S0 -> 2 gamma as
+// Q^4 (exactly 1 for every species here).  No species constant is left: the
+// lepton masses are the measured inputs of particle_species.  mu+ mu- keeps
+// its bits (only e is lighter); Ps has no lighter lepton (0); protonium and
+// true tauonium get e and mu.  Theory (leading order, no strong interaction for
+// protonium), no measurement.  flavour: 0 e, 1 mu, 2 tau.
+inline double leptonPairFlavourRatio(int flavour) {
     static const bool off=std::getenv("CREM_NO_MUMU_EE")!=nullptr;
+    static const bool general=std::getenv("CREM_NO_LEPTON_GENERAL")==nullptr;
     if(off) return 0.0;
     if(!(std::abs(firstMass-secondMass)<=1.0e-9*firstMass
          &&firstCharge*secondCharge<0.0)) return 0.0;
-    if(std::abs(firstMass-1.883531627e-28)>1.0e-6*firstMass) return 0.0;
-    const double x=electronMass/firstMass;
-    return (1.0/3.0)*(1.0+0.5*x*x)*std::sqrt(1.0-x*x);
+    if(!general) {   // audit 1387: mu+ mu- -> e+ e- only
+        if(flavour!=0) return 0.0;
+        if(std::abs(firstMass-1.883531627e-28)>1.0e-6*firstMass) return 0.0;
+        const double x=electronMass/firstMass;
+        return (1.0/3.0)*(1.0+0.5*x*x)*std::sqrt(1.0-x*x);
+    }
+    const double ml=flavour==0?electronMass:(flavour==1?muon.mass:tau.mass);
+    if(!(ml<firstMass*(1.0-1.0e-9))) return 0.0;
+    const double x=ml/firstMass;
+    const double q=elementaryCharge/std::abs(firstCharge);
+    return q*q*(1.0/3.0)*(1.0+0.5*x*x)*std::sqrt(1.0-x*x);
+}
+inline double leptonPairRateRatio() {
+    return leptonPairFlavourRatio(0)+leptonPairFlavourRatio(1)
+        +leptonPairFlavourRatio(2);
+}
+// true when more than one flavour is open (then the final state draws one)
+inline bool leptonPairSeveralFlavours() {
+    return leptonPairFlavourRatio(1)>0.0||leptonPairFlavourRatio(2)>0.0;
 }

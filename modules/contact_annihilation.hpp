@@ -133,6 +133,7 @@ struct ContactAnnihilationPhotons {
     int count=0;                    // 2 or 3; 0 when there was no contact
                                     // or the pair went to e+ e- (leptonPair)
     bool leptonPair=false;          // audit 1387: triplet -> e+ e- (import 28, mu+ mu-)
+    int leptonFlavour=0;            // audit 1428: 0 e, 1 mu, 2 tau (drawn only if several open)
     Vec3 direction[3];              // unit momenta
     double fraction[3]={0.0,0.0,0.0};   // E_i / (W/2); sum = 2
     // 3 gamma only: cos of the angle between the plane normal and S-hat, and
@@ -234,7 +235,12 @@ inline ContactAnnihilationPhotons drawContactAnnihilationPhotons(
         return out;
     }
     if(lepton>0.0&&drawUniformUnit(stream)<lepton/(eps+lepton)) {
-        out.leptonPair=true;   // no photons; e+ e- back to back (not tracked)
+        out.leptonPair=true;   // no photons; l+ l- back to back (not tracked)
+        if(leptonPairSeveralFlavours()) {   // audit 1428: one extra draw, only when several flavours are open
+            const double re=leptonPairFlavourRatio(0),rm=leptonPairFlavourRatio(1),rt=leptonPairFlavourRatio(2);
+            const double u=drawUniformUnit(stream)*(re+rm+rt);
+            out.leptonFlavour=u<re?0:(u<re+rm?1:2);
+        }
         return out;
     }
     out.count=3;
@@ -455,11 +461,12 @@ inline void reportContactAnnihilationPhotons(
     std::cout<<"\n  Annihilation photons (rest frame; 2 gamma axis isotropic;"
                " 3 gamma plane normal ~ 1 - cos^2/3 about S at contact, audit 320)\n";
     for(int channel=0;channel<2;++channel) {
-        int two=0,three=0,lepton=0; double worstP=0.0,worstE=0.0,spin=0.0,p2=0.0,cpt=0.0;
+        int two=0,three=0,lepton=0,leptonMu=0,leptonTau=0; double worstP=0.0,worstE=0.0,spin=0.0,p2=0.0,cpt=0.0;
         for(const ContactAnnihilationPair& pair:pairs) {
             const ContactAnnihilationEvent& e=channel==0?pair.para:pair.ortho;
             if(!e.valid||!e.reachedContact) continue;
-            if(e.photons.leptonPair) { ++lepton; continue; }   // audit 1387
+            if(e.photons.leptonPair) {   // audit 1387; 1428: flavours
+                ++lepton; if(e.photons.leptonFlavour==1) ++leptonMu; if(e.photons.leptonFlavour==2) ++leptonTau; continue; }
             const ContactPhotonClosure c=contactPhotonClosure(e.photons);
             worstP=std::max(worstP,c.momentum); worstE=std::max(worstE,c.energy);
             spin+=e.spinAtContactOverHbar.norm();
@@ -473,7 +480,11 @@ inline void reportContactAnnihilationPhotons(
         std::cout<<"  "<<(channel==0?"para ":"ortho")<<": 2 gamma "<<two
                  <<", 3 gamma "<<three<<", <|S1+S2|>/hbar at contact "
                  <<(two+three>0?spin/(two+three):0.0);
-        if(lepton>0) std::cout<<", e+ e- "<<lepton<<" (import 28)";
+        if(lepton>0&&!leptonPairSeveralFlavours()) std::cout<<", e+ e- "<<lepton<<" (import 28)";
+        if(lepton>0&&leptonPairSeveralFlavours()) {   // audit 1428
+            std::cout<<", e+ e- "<<lepton-leptonMu-leptonTau<<", mu+ mu- "<<leptonMu;
+            if(leptonPairFlavourRatio(2)>0.0) std::cout<<", tau+ tau- "<<leptonTau;
+            std::cout<<" (import 28)"; }
         if(three>0)
             std::cout<<", <P2(n.S)> "<<p2/three<<" (QED -0.05), <S.(k1 x k2)> "
                      <<cpt/three<<" (QED 0)";
@@ -496,7 +507,8 @@ inline void reportContactAnnihilationPhotons(
     std::cout<<"  generator self-test ("<<draws<<" draws, S = z): <P2> "<<p2/n
              <<" (exact -0.05, sd 0.001), <S.(k1 x k2)> "<<cpt/n
              <<" (0), <x1> "<<x/n<<" (2/3), max |sum k|c/W "<<worst;
-    if(skipped>0) std::cout<<" [over "<<used<<" three-photon draws; "<<skipped<<" e+ e- draws skipped, import 28]";
+    if(skipped>0) std::cout<<" [over "<<used<<" three-photon draws; "<<skipped
+        <<(leptonPairSeveralFlavours()?" lepton-pair draws skipped, import 28]":" e+ e- draws skipped, import 28]");   // 1428
     std::cout<<'\n';
 }
 

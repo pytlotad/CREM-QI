@@ -1,0 +1,19 @@
+K24_F0 nowa budowa = archiwum 1424 bajtowo: True (345393 / 345393 B)
+K24_F1 nowa budowa = archiwum 1424 bajtowo: True (345349 / 345349 B)
+S_F0: obiegi 47720 END True STOP False; # 1424 SPSH 1 HFCS 0.000 inS0 1 SS -0.75 dJ -1.620905475e-07 | # 1424 contacts 0 inS 1
+S_F1: obiegi 47720 END True STOP False; # 1424 SPSH 1 HFCS 0.000 inS0 1 SS +0.25 dJ 5.403018251e-08 | # 1424 contacts 0 inS 1
+H_F0: obiegi 47720 END True STOP False; # 1424 SPSH 1 HFCS 1.000 inS0 1 SS -0.75 dJ -1.620905475e-07 | # 1424 contacts 47721 inS 1
+H_F1: obiegi 47720 END True STOP False; # 1424 SPSH 1 HFCS 1.000 inS0 1 SS +0.25 dJ 5.403018251e-08 | # 1424 contacts 47721 inS 1
+H10_F0: obiegi 47720 END True STOP False; # 1424 SPSH 1 HFCS 10.000 inS0 1 SS -0.75 dJ -1.620905475e-07 | # 1424 contacts 47721 inS 1
+H10_F1: obiegi 47720 END True STOP False; # 1424 SPSH 1 HFCS 10.000 inS0 1 SS +0.25 dJ 5.403018251e-08 | # 1424 contacts 47721 inS 1
+wszystkie END bez STOP: True
+H1425z: S_F0 = S_F1 poza FEM 921 (41 kolumn): True; kolumny rozne: ['Io', 'No', 'Wo', 'hso']
+h  1 F0: C = -1.622664e-07 Ha = -1067.662 MHz (SE 3.006 MHz, 23861 wierszy); dJ = -1.620531e-07; SS dJc h = -1.620905e-07; dJ / (h SS dJc) = 0.99977
+h  1 F1: C = +5.333237e-08 Ha = +350.910 MHz (SE 2.567 MHz, 23861 wierszy); dJ = +5.401986e-08; SS dJc h = +5.403018e-08; dJ / (h SS dJc) = 0.99981
+h  1: k = 0.99781, b = -3.743 MHz (sigma 2.067, -1.81 sigma); nu = 1418.5720 MHz (sigma 3.953), nu_pred = 1421.2321 MHz, nu/nu_pred - 1 = -1.872e-03; C_F0/C_F1 = -3.04255
+h 10 F0: C = -1.620356e-06 Ha = -10661.430 MHz (SE 15.053 MHz, 23861 wierszy); dJ = -1.620520e-06; SS dJc h = -1.620905e-06; dJ / (h SS dJc) = 0.99976
+h 10 F1: C = +5.399740e-07 Ha = +3552.858 MHz (SE 5.940 MHz, 23861 wierszy); dJ = +5.401760e-07; SS dJc h = +5.403018e-07; dJ / (h SS dJc) = 0.99977
+h 10: k = 0.99983, b = -0.728 MHz (sigma 5.832, -0.12 sigma); nu = 14214.2887 MHz (sigma 16.182), nu_pred = 14212.3206 MHz, nu/nu_pred - 1 = +1.385e-04; C_F0/C_F1 = -3.00080
+nu(10)/10 skalowane = 1420.6822 MHz = 211020077 nm = 5.8755 ueV; wobec 1420.405751768 MHz (Hellwig 1970): +1.946e-04
+wykladnik log(b10/b1)/log 10 = -0.711
+H1425b (kontrola) TAK; H1425z TAK; H1425p (GLOWNA) TAK; H1425k TAK; H1425c TAK; H1425n TAK

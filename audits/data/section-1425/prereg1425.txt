@@ -36,3 +36,26 @@ DECYZJA (z gory): b i p TAK, k TAK -> b i ubytek z 1424 to szum usredniania (ok.
   p NIE -> b rosnie z h: podac wykladnik log(b10/b1)/log(10) (2 kwadratowy, 1 liniowy) i szukac przyczyny w osobnym audycie.
   k NIE -> systematyczny ubytek przeniesienia: podac k10.  b NIE -> archiwum nie jest porownywalne, bez werdyktow p, k, c.
   Silnik bez zmian (prototyp: bez reg.sh i walidacji).
+
+UZUPELNIENIE 1 (2027-01-01 11:07:04)
+CZASY: budowa 10:28:17; K 10:28 - 10:29; H10_F0 / H10_F1 do 11:06:44; ana1425.py 11:07 (out/ana1425.txt).  Wszystkie biegi END bez STOP, 47720 obiegow.
+ODSTEPSTWA: brak.
+WYNIKI:
+  K24_F0, K24_F1: nowa budowa = archiwum 1424 bajtowo (345393 / 345349 B).
+  S_F0 vs S_F1: identyczne w 41 kolumnach poza FEM 921; rozne tylko Wo, No, Io, hso.
+  h = 1 (archiwum): k = 0,99781, b = -3,743 MHz (sigma 2,067; -1,81 sigma); nu = 1418,572(3,953) MHz; nu/nu_pred - 1 = -1,872e-3.
+  h = 10, F = 0: C = -10661,430 MHz (SE 15,053), dJ / (h SS dJc) = 0,99976.
+  h = 10, F = 1: C = +3552,858 MHz (SE 5,940), dJ / (h SS dJc) = 0,99977.
+  h = 10: k = 0,99983, b = -0,728 MHz (sigma 5,832; -0,12 sigma); nu = 14214,289(16,182) MHz; nu_pred = 14212,321 MHz;
+    nu/nu_pred - 1 = +1,385e-4 (sigma 1,14e-3); C_F0/C_F1 = -3,00080.
+  nu(10)/10 skalowane = 1420,682 MHz = 21,102 cm = 5,8755 ueV; wobec 1420,405751768 MHz (Hellwig 1970): +1,95e-4.
+  Wykladnik log(b10/b1)/log 10 = -0,71 (b nie rosnie z dawka).
+WERDYKTY: H1425b TAK; H1425z TAK; H1425p (GLOWNA) TAK; H1425k TAK; H1425c TAK; H1425n TAK.
+PO FAKCIE (nie werdykt):
+  - Zalozenie "ten sam szum przy h = 10" bylo bledne: SE C_F wzroslo z 3,0 / 2,6 do 15,1 / 5,9 MHz (kontakt zaburza przebieg E).
+    Precyzja wzgledna nu i tak wzrosla ok. 2,5x (2,8e-3 -> 1,1e-3); werdykty p i k licza sie z sigma zmierzonym przy h = 10.
+  - Ubytek dJ / (h SS dJc) = 0,9998 jest ten sam przy h = 1 i 10 (systematyczny, 2e-4), ale ponizej szumu nu.
+  - Zgodnosc z pomiarem +1,9e-4 lezy wewnatrz sigma 1,1e-3 i pochodzi ze wzoru wejsciowego (Fermi LO, skala alfa: 1420,485 MHz).
+DECYZJA: b i ubytek k z 1424 to szum usredniania (ok. 2-4 MHz przy h = 1, TEND 3e5).  Prototyp przenosi kontakt Fermiego
+  przy SPHI liniowo (k = 0,9998 +- 1,1e-3, stosunek kanalow -3,001).  Nadsubtelna 1S wodoru w torze 1116 = wzor wejsciowy
+  z dokladnoscia szumu.  Przyjecie SPSH / HFCS do linii wodoru -- decyzja autora.  Silnik bez zmian.

@@ -1,0 +1,24 @@
+PREREG 1435 2027-01-01 22:04:54
+Audyt 1435 -- sonda: czy odciecie pola LW przy nuclearCutoff = 10 fm jest przyczyna roznicy Ps vs mumu w eksperymencie 7
+(kopia naglowkow w scratchpadzie, silnik w repo bez zmian).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1434).
+
+WIEDZA PRZED: 1433 (seed 42, 4 biegi): Ps A -- para 4/4 wejsc (r_min = r*), orto 2/4 (biegi 0, 1; bez wejscia r_min/a_pair
+  0,002657 i 0,003126); mumu B -- 0/8, r_min/a_pair 0,0050-0,0053 (2,6-2,7 fm). 1434: lienardWiechertField liczy pole
+  partnera w max(r, nuclearCutoff = 1e-14 m); dla mumu to 0,0195 a_pair. Kroki roznicowe A2-A4 (1e-3 nuclearCutoff) zostaja.
+METODA: run.sh kopiuje modules/ (HEAD) do scratchpadu r1435 i zmienia JEDNA linie retarded_charge_kinematics.hpp:551:
+  fieldDistance = max(distance, CUT), CUT = atof(CREM1435_CUT_M) gdy zmienna ustawiona, inaczej nuclearCutoff (bez zmiany).
+  Sonda = p1433.cpp z audytu 1433 bez zmian (runContactAnnihilationExperiment(42, 4), wiersze EV per bieg i kanal).
+  Stany (po kolei, jeden proces na stan; nic rownolegle):
+    G  mumu, CUT nieustawione;  S  mumu, CUT = 1e-14 x a_mumu / a_Ps = 4,83633e-17 m (skala pary);
+    Z  mumu, CUT = 0 (bez odciecia);  P0 Ps, CUT = 0 (kontrola);
+    Rp ppbar CUT = 5,44617e-18 m;  Rt tautau CUT = 2,87616e-18 m (a_pair z 1432: 57,6398 fm, 30,44 fm; raport).
+HIPOTEZY:
+  G0 (bramka): wiersze EV i SUM stanu G = 1433 B_mumu co do znaku. NIE -> sonda niewazna.
+  C0 (kontrola): wiersze EV i SUM stanu P0 = 1433 A_Ps co do znaku (Ps nigdy nie jest blizej niz 10 fm).
+  C1 (GLOWNA): S -- dla kazdego z 8 (bieg, kanal) wejscie takie jak Ps A (para 4/4; orto wejscia w biegach 0 i 1, brak w 2 i 3).
+    TAK -> odciecie 10 fm jest przyczyna roznicy.
+  C2 (raport): Z jak S?; r_min/a_pair S i Z wobec Ps A; Rp, Rt: wejscia p / o i r_min/a_pair.
+DECYZJA (z gory): G0, C0, C1 TAK -> kandydat: zmiana silnika -- odciecie pola LW w skali pary (przelacznik przywracajacy
+  10 fm), regresja -P 1 i walidacja autora, osobny prereg. C1 NIE -> odciecie nie wystarcza; nastepnie kroki A2-A4 albo
+  perycentra i sily (kandydat 1 z 1433).

@@ -1,0 +1,24 @@
+PREREG 1422 2027-01-01 08:08:26
+Audyt 1422 -- dryf L wodoru na elipsie Langera w 1421 wobec reguly spojnosci chi z 1358 (offline, bez biegow, kod bez zmian).
+Polecenie autora: "Zrobmy 2" po 1421 (zrodlo dryfu L wodoru); po pytaniu (kandydat powtarzal 1357 / 1358 / 950 / 1361 / 1369,
+  czego nie sprawdzilem przed rekomendacja) wybor autora: "Kontrola dpr + korekta".
+WIEDZA PRZED: 1357 -- wodor (SPHI 1) na torusie Langera przy U0 1e-6 Ha nie trzymal (L 0,528 / 0,531), dpr = Jr - 1/2 + 1/2
+  (0,472 / 0,469); Ps spojne (dpr -0,00003).  1358 -- regula dpr = Jr - nT/4 + MS2 [SPHI] do 1,3e-5 w 22/22 biegach (srednie
+  z ostatnich 20 %), spojnosc = odleglosc dpr od liczby calkowitej <= 0,05.  950 -- dryf L = moment sily psi.  1361 / 1369 --
+  wodor dryfuje ku kolu ze wszystkich startow, Jr + L = 1,000; Langer atraktorem Ps.  Z 1421 odczytane juz: L, J_tot, E, rmin,
+  rmax w 10 oknach (post1421.txt), <L>_O10, <J_tot>_O10.  Kolumn dpr, Jr, nT z biegow 1421 nie czytalem.
+DANE: section-1421/runs/runs1421.tar.xz (R_H_F0/F1, P_H_F0/F1; SPHI 1, MS2 +0,5); Ps: section-1419/runs/runs1419.tar.xz
+  (P_Ps_p/o) i section-1325/runs/runs1325_Ps.tar.xz (R_Ps_p/o).  SPHI i MS2 z naglowka kazdego biegu.
+  Okna: 10 rownych okien po cyklach (jak post1421).  pred = Jr - nT/4 + (MS2 jesli SPHI 1, inaczej 0); d = |dpr - round(dpr)|.
+HIPOTEZY:
+  G1 (GLOWNA): w kazdym z 10 okien kazdego z 4 biegow wodoru |<dpr> - <pred>| <= 0,01 (prog jak 1358 D2).  Przewidywanie TAK.
+  G2: wodor niespojny w kazdym oknie (d >= 0,05), bo Jr = 1 - L od ~0,49 do ~0,20.  Przewidywanie TAK.
+  G3: w kazdym oknie |<Jr> + <L> - 1| <= 1e-3 (wodor, 4 biegi).  Przewidywanie TAK.
+  G4 (kontrola): Ps (p / o, R i P) w ostatnim oknie: |<dpr> - <pred>| <= 0,01 i d <= 0,05.  Przewidywanie TAK.
+  Raport (nie werdykt): tempo dL/dt w oknach 9-10; czas liniowego dojscia do L = 1 (Jr = 0, pred = MS2 = 1/2 -> dpr -> +1/2
+  - 1/2 ... pelna arytmetyka w raporcie); porownanie dpr wodoru z 1357.
+DECYZJA (z gory): G1-G4 TAK -> dryf L wodoru w 1421 to ta sama, juz opisana niespojnosc zegara chi (1357 / 1358) przy q 0,70;
+  decyzja 1421 przeformulowana: orbita 1S roznych par wynika z jednej wspolnej reguly Jr - nT/4 + sum m_s = 0 mod 1 (wodor
+  sum m_s = 1/2 -> kolo, Ps 0 -> Langer), a nie z braku jednolitosci; dokumentacja 1421 poprawiona z odwolaniem do
+  1357 / 1358 / 950 / 1361 / 1369.  G1 NIE -> regula 1358 nie opisuje stanu dryfujacego przy q 0,70: podac reszte, decyzja 1421
+  bez zmian.  G2 NIE -> wodor wpadl w spojnosc na Langerze: podac okno.  Kod i silnik bez zmian.

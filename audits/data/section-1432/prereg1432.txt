@@ -33,3 +33,32 @@ Hipotezy:
 DECYZJA (z gory): K1, K2, K3, K5 TAK -> eksperyment 7 przyjety: drugi, jawny model anihilacji obok 6, z bariera r* pary
   (bez stalej gatunku); porownanie z pomiarem tau_orto/tau_para 1135 (Ps) w obu eksperymentach osobno dla p-Ps i o-Ps.
   K1 lub K2 NIE -> bez przyjecia (gdy tylko linie cenzury: old vs old przed wnioskiem).  K3 NIE -> poprawka.  K5 NIE -> poprawka.
+
+UZUPELNIENIE 1 (2027-01-01 19:42:39)
+CZASY: build 17:45:08; old default 8 zadan 17:45-18:30; new default 8 zadan 18:30-19:15; bariera 11 zadan 19:15-19:41:44
+  (Ps 3 x ~8,5 min; pozostale pary sekundy); xargs -P 1, nic innego nie biegalo; wszystkie rc 0; ALLDONE.
+ODSTEPSTWA: ana1432.py przerwal na parserze (rc 1) po K1/K2: wartosc fm w p1432.txt to pole 5, nie 4; a wyrazenie K4
+  z kotwica $ nie lapalo "tau = X orbits" (po nim stoi "= Y s"). Poprawione PO FAKCIE tylko parsery (f[5]; tau szukane
+  w reszcie linii); kryteria, progi i wartosci oczekiwane bez zmian; oryginal zachowany w scratchpadzie.
+WYNIKI:
+  K1: 8/8 SAME (1, 2, L2, 5Ps, 5H, 6, 6mumu, 6pp).
+  K2: 6/6 SAME (Ps old cb = new cb = new 7; H old cb = new 7; mumu, pp, tt old cb = new_el 7; maska naglowka).
+  K3: H, Ps, Mu 193,303539 fm (Ps bity = comptonBarrierRadius); muH, MuMu 0,934886; ppbar 0,293680; tautau 0,055525 fm;
+    wylacznik CREM_CONTACT_BARRIER_ELECTRON=1: wszystkie 193,30 fm.
+  K4 (raport, --runs 4, seed 42, J0 0,07, okno 40 orbit, promieniowanie wylaczone):
+    Ps (r* 193,30 fm): para 4/4, tau 1,03045 orbit; orto 2/4, tau 46722,8 orbit; tau_o/tau_p 45342 (+/- 87 % z liczby wejsc).
+    H (r* 193,30 fm, bez zmian): F=0 4/4 tau 0,908645; F=1 4/4 tau 0,914183 orbit; stosunek 1,006.
+    mumu new 7 (r* 0,935 fm, r*/a_pair 0,001826 = Ps): para 0/4, orto 0/4 w 160 orbitach ekspozycji.
+    mumu old / new_el (193,30 fm = 0,378 a_pair): para 4/4 tau 0,889961; orto 4/4 tau 2,66267; stosunek 2,992.
+    ppbar new 7 (0,294 fm): para 0/4, orto 0/4.  ppbar old / new_el (193 fm > a_pair 57,6 fm): 0/0 biegow liczonych.
+    tautau new 7 (0,0555 fm): para 0/4, orto 0/4.  tautau old / new_el (193 fm > a_pair 30,4 fm): 0/0.
+    Prognoza jakosciowa K4 (mumu i tautau jak Ps w jednostkach orbity): NIE -- przy tym samym r*/a_pair Ps wchodzi
+    (para 4/4 w ~1 orbicie), mumu i tautau nie wchodza wcale.
+WERDYKTY: K1 TAK (GLOWNA), K2 TAK, K3 TAK, K4 raport, K5 czeka na walidacje autora.
+PO FAKCIE (nie werdykt):
+  - Pomiar Ps tau_o/tau_p = 142,05 ns / 125,16 ps = 1135; eksperyment 7 daje 45342 (+/- 87 %, 2 wejscia orto),
+    40x za duzo; 1431 (--runs 2) dawal ~1900 -- wynik orto zalezy od 2 wejsc, statystyka nie rozstrzyga.
+  - Ps i mumu maja ten sam r*/a_pair i ten sam J0, a rozne wejscia: dynamika bariery nie skaluje sie z masa pary.
+    separationFloor (tylko Ps, 0,01 x 193 fm = 1,9 fm) jest << r* Ps, wiec sama tego nie tlumaczy; przyczyny nie badano.
+  - Stare wyniki ppbar i tautau 0/0 to artefakt bariery elektronu wiekszej niz a_pair; eksperyment 7 usuwa go.
+DECYZJA: K1, K2, K3 TAK; przyjecie eksperymentu 7 po K5 (walidacja autora: bash audits/data/section-1432/runs/val.sh).

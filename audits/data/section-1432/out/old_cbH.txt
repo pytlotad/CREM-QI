@@ -1,0 +1,31 @@
+CREM attribution: publications based on this program or modified versions should cite https://github.com/pytlotad/CREM-QI and credit Tadeusz Slawomir Pytlos (tadeusz.slawomir.pytlos@gmail.com).
+External magnetic field: none.
+Charge radiation reaction: individual (reduced-order Landau-Lifshitz per particle).
+Trajectory integrator: adaptive symmetric second-order step.
+Pair: proton + electron (reduced mass 0.999456 m_e, Bohr radius 1.00054 a0, binding 13.5983 eV).
+Starting separation: a_n = 1 a_pair (n = 1) = 52.9465 pm -- an initial condition for the classical inspiral, not a claimed energy eigenstate.
+Running 4 paired contact-annihilation trajectories on 4 workers (J0 = 0.07, window 40 orbits, spins quantized).
+  Radiation reaction is DISABLED for this experiment (conservative dynamics, whatever the header above says).
+contact pairs: 4/4
+
+Contact annihilation (statistical experiment 6)
+  imports: annihilation at first entry into r <= r* = 1.93304e-13 m; 3 gamma suppression eps = 0.000897748 = 1/1113.9 (Ore-Powell)
+  absolute times are NOT physical (every entry annihilates); read the ratio
+
+  para : contact entries 4/4, entry rate 1.10054 /orbit, <w_2gamma> at entry 1, <w+(1-w)eps> 1, tau = 0.908645 orbits = 1.38174e-16 s
+  ortho: contact entries 4/4, entry rate 1.10054 /orbit, <w_2gamma> at entry 0.993941, <w+(1-w)eps> 0.993947, tau = 0.914183 orbits = 1.39016e-16 s
+
+  tau_ortho/tau_para = 1.00609  (+/- 70.7107% from entry counts)
+    contact geometry alone: 1  (no quantum counterpart: |psi(0)|^2 is spin-independent at leading order)
+    selection rule alone:   1.00609  (eps is LO QED THEORY, 1/1113.9; the measured
+                            lifetimes put the full rate ratio at 1135.0, 1.9% higher)
+    measured:               1135.0 (142.04 ns, Vallery et al. PRL 90, 203402 (2003) /
+                            125.14 ps, Al-Ramadhan & Gidley PRL 72, 1632 (1994))
+    model's own prediction is the geometry factor; experiment requires it to be ~1
+
+  Annihilation photons (rest frame; 2 gamma axis isotropic; 3 gamma plane normal ~ 1 - cos^2/3 about S at contact, audit 320)
+  para : 2 gamma 4, 3 gamma 0, <|S1+S2|>/hbar at contact 0.00162891
+         max |sum k|c/W 0, max |sum E - W|/W 0
+  ortho: 2 gamma 4, 3 gamma 0, <|S1+S2|>/hbar at contact 0.999998
+         max |sum k|c/W 0, max |sum E - W|/W 0
+  generator self-test (200000 draws, S = z): <P2> -0.0485015 (exact -0.05, sd 0.001), <S.(k1 x k2)> -0.00132908 (0), <x1> 0.667466 (2/3), max |sum k|c/W 1.44767e-14

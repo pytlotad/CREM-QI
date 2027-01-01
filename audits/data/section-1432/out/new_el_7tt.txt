@@ -1,0 +1,23 @@
+CREM attribution: publications based on this program or modified versions should cite https://github.com/pytlotad/CREM-QI and credit Tadeusz Slawomir Pytlos (tadeusz.slawomir.pytlos@gmail.com).
+External magnetic field: none.
+Charge radiation reaction: individual (reduced-order Landau-Lifshitz per particle).
+Trajectory integrator: adaptive symmetric second-order step.
+Pair: tau + antitau (reduced mass 1738.68 m_e, Bohr radius 0.000575148 a0, binding 23656 eV).
+Starting separation: a_n = 1 a_pair (n = 1) = 0.0304355 pm -- an initial condition for the classical inspiral, not a claimed energy eigenstate.
+Running 4 paired contact-annihilation trajectories on 4 workers (J0 = 0.07, window 40 orbits, spins quantized).
+  Radiation reaction is DISABLED for this experiment (conservative dynamics, whatever the header above says).
+contact pairs: 4/4
+
+Contact barrier annihilation (statistical experiment 7; --phenomenon 6 --contact-barrier is an alias)
+  imports: annihilation at first entry into r <= r* = 1.93304e-13 m; 3 gamma suppression eps = 0.000897748 = 1/1113.9 (Ore-Powell)
+  absolute times are NOT physical (every entry annihilates); read the ratio
+
+  para : contact entries 0/0, entry rate 0 /orbit, <w_2gamma> at entry 0, <w+(1-w)eps> 0
+  ortho: contact entries 0/0, entry rate 0 /orbit, <w_2gamma> at entry 0, <w+(1-w)eps> 0
+
+  Annihilation photons (rest frame; 2 gamma axis isotropic; 3 gamma plane normal ~ 1 - cos^2/3 about S at contact, audit 320)
+  para : 2 gamma 0, 3 gamma 0, <|S1+S2|>/hbar at contact 0
+         max |sum k|c/W 0, max |sum E - W|/W 0
+  ortho: 2 gamma 0, 3 gamma 0, <|S1+S2|>/hbar at contact 0
+         max |sum k|c/W 0, max |sum E - W|/W 0
+  generator self-test (200000 draws, S = z): <P2> -0.0678464 (exact -0.05, sd 0.001), <S.(k1 x k2)> -0.0214992 (0), <x1> 0.682452 (2/3), max |sum k|c/W 5.19306e-16 [over 259 three-photon draws; 199741 lepton-pair draws skipped, import 28]

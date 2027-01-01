@@ -11,21 +11,22 @@ print('K1 (GLOWNA):', 'TAK' if K1 else 'NIE'); print('K2:', 'TAK' if K2 else 'NI
 exp = {'H': 193.303539, 'Ps': 193.303539, 'Mu': 193.303539, 'muH': 0.934886, 'MuMu': 0.934886, 'ppbar': 0.293680, 'tautau': 0.055525}
 ok3 = True; rows = {}
 for line in open(OUT + '/p1432.txt'):
-    f = line.split(); rows[f[0]] = (float(f[4]), int(f[-1]))
+    f = line.split(); rows[f[0]] = (float(f[5]), int(f[-1]))  # poprawka po fakcie (1432 U1): pole 5 = wartosc w fm
 for p, v in exp.items():
     fm, bits = rows[p]
     good = abs(fm / v - 1) <= 1e-3 and (bits == 1 if p == 'Ps' else True)
     ok3 &= good; print('  %-7s %.6f fm (ocz. %.6f) bity_Ps %d %s' % (p, fm, v, bits, 'ok' if good else 'NIE'))
 el = [l.split() for l in open(OUT + '/p1432_el.txt')]
-ok3 &= all(abs(float(f[4]) - 193.303539) < 1e-5 for f in el)
+ok3 &= all(abs(float(f[5]) - 193.303539) < 1e-5 for f in el)
 print('K3:', 'TAK' if ok3 else 'NIE', '(wylacznik: wszystkie 193,30 fm)' )
 
 print('== K4 (raport): wejscia i tau w orbitach')
 def parse(fn):
     t = open(OUT + '/' + fn).read(); res = {}
     for ch in ('para', 'ortho'):
-        m = re.search(r'^  ' + ch + r' ?: contact entries (\d+)/(\d+), entry rate ([\d.e+-]+) /orbit.*?(?:tau = ([\d.e+-]+) orbits)?$', t, re.M)
-        res[ch] = m.groups() if m else None
+        m = re.search(r'^  ' + ch + r' ?: contact entries (\d+)/(\d+), entry rate ([\d.e+-]+) /orbit(.*)$', t, re.M)  # poprawka po fakcie (1432 U1): tau szukane w reszcie linii
+        tm = re.search(r'tau = ([\d.e+-]+) orbits', m.group(4)) if m else None
+        res[ch] = (m.group(1), m.group(2), m.group(3), tm.group(1) if tm else None) if m else None
     r = re.search(r'r <= r\* = ([\d.e+-]+) m', t)
     return res, (r.group(1) if r else None)
 for fn in sorted(os.listdir(OUT)):

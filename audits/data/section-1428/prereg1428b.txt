@@ -1,0 +1,17 @@
+PREREG 1428b 2027-01-01 16:41:14
+Cel: powtorka zadan 1 i 2 regresji 1428 sekwencyjnie (xargs -P 1), zgodnie z zasada 722 / 1148; 1428 uzyl -P 2 (UZUPELNIENIE 1a).
+Wiedza z gory (jawnie): w 1428 jedyna roznica zadan 1 i 2 to czas cenzury Kaplana-Meiera (budzet 90 s / zdarzenie);
+  wszystkie pozostale 10 zadan SAME w obu porownaniach; walidacja 72/72 PASS (R4 TAK).
+Binaria: te same co w 1428 (scratch r1428/old = 38822e33, r1428/new = d6f59e43; zrodla silnika bez zmian od d6f59e43),
+  bez przebudowy; new_off = new z CREM_NO_LEPTON_GENERAL=1.
+Zadania (kolejno, -P 1, bez innych biegow i bez walidacji w tym czasie):
+  {old, new, new_off} x {1: --mode statistical --phenomenon 1 --runs 16 --seed 466, 2: ... --phenomenon 2 ...}.
+Porownanie: cmp out.txt i err.txt bajtowo, bez maski.
+Hipotezy:
+  R1b (GLOWNA): old vs new SAME dla 1 i 2.
+  R2b: old vs new_off SAME dla 1 i 2.
+DECYZJA (z gory):
+  R1b i R2b TAK -> razem z R1 / R2 dla pozostalych zadan (1428) i R4 TAK: zmiana przyjeta (regula temp bez stalej gatunku,
+    import 28 = regula ogolna, protonium i taonium z prognoza l+ l-, teoria bez pomiaru); dokumentacja w jednym commicie.
+  Ktorakolwiek NIE -> bez przyjecia; jesli roznica znow tylko w liniach cenzury, nastepny audyt z porownaniem old vs old
+    (szum zegara) przed jakimkolwiek wnioskiem.

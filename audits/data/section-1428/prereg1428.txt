@@ -64,3 +64,12 @@ PO FAKCIE (nie werdykt): przyczyna znana z 722 i 1148 -- regresja musi isc sekwe
   zmieniaja cenzure przez budzet 90 s na zdarzenie.  reg.sh 1428 uzyl -P 2 wbrew tej zasadzie; to blad projektu regresji
   (moj), nie silnika.  Werdykty UZUPELNIENIA 1 bez zmian.
 DECYZJA: powtorka w 1428b z reg.sh -P 1 (reguly R1, R2 jak wyzej, bez maski), po prereg.
+
+UZUPELNIENIE 2 (2027-01-01 16:40:57)
+CZASY: walidacja autora (val.sh) zakonczona 16:37; odczyt 16:40.
+ODSTEPSTWA: brak.
+WYNIKI: out/validation1428.txt: algebraic identities 30/30, numerical regressions 25/25, convergence 10/10,
+  independent balances 2/2, physical-domain guards 5/5; Enforced checks 72/72; verdict PASS; EXIT 0; validation wall 66,85 s.
+WERDYKTY: R4 TAK.  R1, R2 bez zmian (NIE wg litery, UZUPELNIENIE 1 / 1a).
+PO FAKCIE (nie werdykt): walidacja szla bez rownoleglych biegow.
+DECYZJA: zmiana silnika nadal nieprzyjeta; przyjecie rozstrzyga 1428b (zadania 1 i 2, -P 1, prereg przed biegiem).

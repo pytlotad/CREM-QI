@@ -1,0 +1,24 @@
+PREREG 1431 2027-01-01 17:25:45
+Cel: bariera orbity kontaktowej trybu legacy --contact-barrier (eksp. 6, audyty 314-320) wedlug pary, jak kolaps CREM w 681.
+  Polecenie autora: "Zrobmy 2" po 1430 (kandydat odradzany przeze mnie: tryb opt-in; wybor autora).
+ZMIANA (silnik, contact_annihilation.hpp): w estimateContactAnnihilation terminalSeparation = collapseStopRadius()
+  (= pointParticleBoundaryOf(pary): e+e- bariera Comptona 193,30 fm jak dotad, inne pary collisionBoundaryOf = 0,005 a_pary)
+  zamiast comptonBarrierRadius; ten sam promien w minimumSeparationOverBarrier i w wydruku raportu legacy ("r <= r* = ...").
+  Wylacznik: istniejacy CREM_LEGACY_ELECTRON_CONSTANTS=1 (collapseStopRadius zwraca wtedy comptonBarrierRadius) przywraca stan sprzed.
+  Sciezka domyslna eksp. 6 (stan koncowy, 375) nietknieta.
+Wiedza z gory (jawnie): 1429 / 1430 (lancuch wywolan); rachunek przed prereg: start L = 0,07 hbar ma 1 - e = 0,00245, wiec
+  r_p / a = 0,00245; 193,30 fm / a_pary: Ps 0,00183, H 0,00365, mumu 0,378, ppbar 3,35, tautau 6,35; nowy promien 0,005 a (poza Ps).
+Regresja (reg.sh, xargs -P 1, bez innych biegow; old = ten commit prereg, new = commit kodu, new_off = new + CREM_LEGACY_ELECTRON_CONSTANTS=1):
+  sciezka domyslna (old, new): 1, 2, L2, 5Ps, 5H, 6, 6mumu, 6pp (uklad 1428);
+  legacy (old, new, new_off): 6cbPs, 6cbH, 6cbmumu, 6cbpp, 6cbtt = --mode statistical --phenomenon 6 --runs 50 --seed 42 --contact-barrier
+    [--pair ...]; porownanie cmp out.txt i err.txt bajtowo.
+Hipotezy:
+  K1 (GLOWNA): old vs new SAME dla 8 zadan sciezki domyslnej.
+  K2: 6cbPs old vs new SAME; wszystkie 5 zadan legacy old vs new_off SAME.
+  K3 (raport): 6cbH, 6cbmumu, 6cbpp, 6cbtt old vs new DIFF; prognoza jakosciowa: w new kazda z tych par wchodzi w promien
+    0,005 a przy pierwszym peryapsis (r_p / a = 0,00245 < 0,005), czyli wejscia N / N w obu kanalach; ppbar i tautau
+    w old startuja wewnatrz bariery 193 fm.  Raport: wejscia, tempo na orbite, <w_2gamma>, stosunek para / orto.
+  K4: walidacja autora (val.sh) PASS, EXIT 0.
+DECYZJA (z gory): K1, K2, K4 TAK -> zmiana przyjeta: tryb legacy bez stalej elektronu dla par innych niz e+e-; wtedy
+  stala elektronu bez predykatu pary nie zostaje nigdzie w silniku (poza CREM_LEGACY_ELECTRON_CONSTANTS).
+  K1 lub K2 NIE -> bez przyjecia; gdy roznica tylko w liniach cenzury: powtorka old vs old przed wnioskiem.  K4 NIE -> poprawka.

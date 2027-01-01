@@ -29,3 +29,29 @@ DECYZJA (z gory): S1 TAK -> prototyp jest jednolity co do przelacznikow: kazda r
   to jawna lista niejednolitosci prototypu (kandydaci do reguly albo do importu); S3 NIE -> egzekwowanie predykatu w kodzie jako
   kandydat zmiany prototypu (print-only nie; to zmiana wejscia, tylko kontrola skladni i test, ze linie zadan daja to samo).
   Kod i silnik bez zmian w tym audycie.
+
+UZUPELNIENIE 1 (2027-01-01 08:15:57)
+CZASY: ana1423.py uruchomiony raz, bez biegow.
+ODSTEPSTWA: (1) klasyfikacje (tabela TAB) zapisalem po commicie preregu, przed uruchomieniem, w commicie kodu b29606bf.
+  (2) cytat "1353" przy SPS to numer wiersza Model.md (wiersz audytu 955), nie audytu -- kontrola cytatow NIE tylko z tego
+  powodu; regula SPS cytowana tez przez 1019 (7 trafien).  (3) kontrola cytatow szuka numeru jako slowa, wiec moze trafic liczbe
+  w tekscie (np. 946 MHz); liczby trafien sa orientacyjne.  (4) S2: dozwolone liczby poszerzone o 3, 4, 5, 6 (kody powrotu,
+  wagi RK4) -- ujawnione w kodzie.
+WYNIKI: klucze rozne H / Ps (jobs1325 A, B i jobs1335): AEPSI ANN DARW DSEL E0 G1 GAM HFC KAPPA KAPR M1 SOQ SPHI SPS SSD --
+  wszystkie maja wiersz w tabeli, brak innych.  Kategorie (15 wierszy x 2 pary): W 8, R 15, N 4, C 3.
+  C: SSD (wodor), HFC (wodor), SPS (wodor).  Wspolna przyczyna: SPHI 1 wyklucza w kodzie SSD (:217) i DARW (:227), na ktorym
+  wisza HFC i ANN (:657), a galaz SPHI (:378) ma pierwszenstwo przed galezia SPS / SOQ (:380) bez komunikatu.  Skutek: wodor w
+  torze 1116 nie ma kontaktu Fermiego w S (w 955 dawal 1420,637 MHz), nie ma dipola protonu w stanach nie-S, a w stanie S ma
+  czlon BMT protonu MS1 Omega1 (1127: D = stala + 133,09 MHz x m_s(p)).
+  R bez egzekwowania: SPHI (kod nie sprawdza mas), ANN (PT tylko z MS1 MS2, predykat czastka-antyczastka tylko w komentarzu),
+  HFC / DSEL / DARW / SOQ / SSD u Ps (flagi reczne), E0, GAM (liczby wpisane).  N: KAPPA, KAPR (okna 1163 / 1381).
+  S2: 0 linii uzycia przelacznikow ze stala gatunku; poza nimi domyslne M1 1836.15267343 i G1 5.5856946893 (:169) -- wodor jako
+  wartosc domyslna.
+WERDYKTY: S1 (GLOWNA) NIE (C: SSD, HFC, SPS -- wszystkie u wodoru); S2 TAK; S3 NIE (ANN i HFC bez egzekwowania w obu parach).
+PO FAKCIE (nie werdykt): trzy pozycje C to jedna niejednolitosc: wodor ma spin w zegarze chi (SPHI), a kontakt i dipol partnera
+  zyja w zegarze psi w galeziach wykluczonych przez SPHI.  Ps ma wszystkie czlony spinu pary (BMT ciagly, SSD, HFC, ANN); wodor
+  tylko spin elektronu w chi i BMT protonu w psi.  To ta sama luka, ktora 1127 nazwal "prototyp nie ma nadsubtelnej".
+DECYZJA: wg reguly z gory -- lista C (SSD, HFC, SPS u wodoru) to jawna lista niejednolitosci prototypu: nadsubtelna i regula SPS
+  nie dzialaja dla pary z SPHI.  Kandydaci: (a) zgodnosc SPHI z HFC / SSD / SPS w kodzie prototypu (kontakt i dipol partnera
+  niezalezne od galezi zegara; zmiana wejscia prototypu, biegi kontrolne wodoru); (b) egzekwowanie predykatu czastka-antyczastka
+  dla ANN i reguly spinow dla SPHI (kontrola wejscia jak 1365).  Kod i silnik bez zmian w tym audycie.

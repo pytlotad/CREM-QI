@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Które ustawienia modelu wynikają z reguły, a które wpisano ręcznie (audyt 1423)
+
+Model pola uruchamia się z listą przełączników, a wodór i pozytonium mają te listy różne. Zebraliśmy wszystkie 15 różnic i dla każdej sprawdziliśmy, czy wynika z ogólnej reguły dla par cząstek. Większość wynika, choć reguły trzeba stosować ręcznie — program ich sam nie pilnuje (np. nie sprawdza, czy para jest układem cząstka–antycząstka, zanim włączy anihilację). Trzy różnice nie mają uzasadnienia i wszystkie dotyczą wodoru: włączenie spinu elektronu w „zegarze” pola wyłącza w programie oddziaływanie magnetyczne między spinami elektronu i protonu. Dlatego wodór w tej wersji modelu nie ma struktury nadsubtelnej (tej, która daje słynną linię 21 cm), choć pozytonium ją ma. To jest konkretna rzecz do naprawy.
+
 #### Czy wodór może krążyć po tej samej orbicie co pozytonium? Nie (audyt 1421)
 
 Po tym, jak okazało się, że silnik liczy świecenie wszystkich par jedną regułą, sprawdziliśmy, czy także model pola może opisywać stan podstawowy wodoru i pozytonium tą samą orbitą: wydłużoną elipsą (tzw. orbitą Langera) z tym samym stosunkiem siły prowadzenia. Pozytonium na niej zostaje. Wodór nie: przez całą długą symulację jego elipsa powoli się zaokrągla (moment pędu orbity rośnie z 0,5 do 0,8), przy stałej energii i stałym całkowitym momencie pędu, a wygląda to tak samo z oporem promienistym i bez niego. Wniosek: w prototypie wodór i pozytonium mają w stanie podstawowym różne orbity — wodór kołową, pozytonium eliptyczną — i to zależy od pary, nie od promieniowania.

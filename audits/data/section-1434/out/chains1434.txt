@@ -1,0 +1,24 @@
+Audyt 1434 -- lancuchy wywolan i klasyfikacja trafien na sciezce sil (recznie, wg regul preregu)
+Sciezka eksperymentu 7: estimateContactAnnihilation -> simulate (crem_trajectory.hpp:2943) -> runMechanicalTrajectory
+  -> krok integratora crem_engine.hpp -> retardedExternalForces (electrodynamics.hpp:5847-6068, "crem_engine.hpp calls
+  retardedExternalForces every step").
+
+KLASA A (wchodzi do sily / kroku, nie skalowane z para):
+ A1 retarded_charge_kinematics.hpp:551 lienardWiechertField: fieldDistance = max(distance, nuclearCutoff = 1e-14 m).
+    Lancuch: retardedExternalForces:5849/5851 -> lienardWiechertField. Pole Coulomba/LW partnera liczone nie blizej niz 10 fm.
+ A2 electrodynamics.hpp:5392 covariantDipoleGradientForce: gradientStep = max(1e-4 r, 1e-3 nuclearCutoff) (krok roznicowy).
+    Lancuch: retardedExternalForces:5896-5897 (i crem_engine.hpp:477).
+ A3 electrodynamics.hpp:5314 covariantSpinMomentumForce, 5054 hiddenMomentumRateForce, 5256 hiddenMomentumMotionalRateForce:
+    derivativeStep = max(1e-4 r, 1e-3 nuclearCutoff)/c. Lancuch: retardedExternalForces:5978-6002.
+ A4 electrodynamics.hpp:5021 dipoleCouplingMaterialRate: ten sam krok; wolane w covariantDipoleGradientForce (5756).
+
+KLASA B (skalowane z para, poza sciezka albo nieaktywne w eksperymencie 7):
+ crem_trajectory.hpp:3304/3314-3316/3328 simulate: klasyfikacja DirectCollision przy perycentrum < nuclearCutoff zmienia tylko
+   domyslny czas obserwacji i domyslna granice; eksperyment 7 podaje observationTime i terminalSeparation = r* (B).
+ pair_geometry.hpp:118 separationFloor, electrodynamics.hpp:3525 magneticDipoleRadius: tylko Ps (floor > 0); 1433 C: bez wplywu (B).
+ electrodynamics.hpp:137 lorentzForce bohrRadius: FarFieldSampling.controlRadius (pomiar pola dalekiego, raport) (B).
+ electrodynamics.hpp:2246 particleMultipoleRadiation: promieniowanie disabled w eksperymencie 7 (B).
+ electrodynamics.hpp 2935 / 3271 twoChargeLimitDipoleField(+WithRate): pole dipola ELEKTRYCZNEGO przez
+   retardedElectricDipoleFieldExact; lancucha do retardedExternalForces nie przesledzono -- raport, nie liczone do H1.
+ literaly 1e-9 ... 1e-30 w secular_spin_orbit.hpp, farZone*, retarded*Field (1e-30, 1e-14 bez jednostek dlugosci wg kontekstu:
+   progi wzgledne / zabezpieczenia dzielenia) i crem_trajectory.hpp (ebk*, applyStochasticDipolePhoton: foton, disabled) (B).

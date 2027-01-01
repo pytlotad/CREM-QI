@@ -27,3 +27,26 @@ HIPOTEZY:
 DECYZJA (z gory): H1 TAK -> kandydat: sonda, ktora wylacza lub skaluje trafienie A i sprawdza, czy Ps i mumu sie zblizaja
   (osobny prereg; zmiana silnika dopiero potem, z regresja). H1 NIE -> niezgodnosc nie pochodzi ze stalych bezwzglednych;
   nastepny krok: kandydat 1 z 1433 (perycentra i sily w perycentrum).
+
+UZUPELNIENIE 1 (2027-01-01 22:02:23)
+CZASY: ana1434.py uruchomiony raz (7612 trafien: S1 267, S2 7345); klasyfikacja i lancuchy w out/chains1434.txt.
+ODSTEPSTWA: ana1434.py uruchomiony przed commitem kodu (skan tylko do odczytu; commit razem z wynikami). Przypisanie
+  trafien do funkcji w ana1434.py jest zgrubne (wykrywanie naglowkow), wiec funkcje sciezki sil ustalono recznie w
+  chains1434.txt; do H1 liczone tylko trafienia z przesledzonym lancuchem.
+WYNIKI:
+  A1 lienardWiechertField (retarded_charge_kinematics.hpp:551): fieldDistance = max(r, nuclearCutoff = 10 fm); pole
+    predkosciowe ~ 1/fieldDistance^2 (575-584); wolane w retardedExternalForces na kazdym kroku integratora.
+  A2-A4: kroki roznicowe max(1e-4 r, 1e-3 nuclearCutoff) w covariantDipoleGradientForce, covariantSpinMomentumForce,
+    hiddenMomentumRateForce, hiddenMomentumMotionalRateForce, dipoleCouplingMaterialRate (krok 1e-17 m).
+  B: klasyfikacja DirectCollision w simulate (nadpisana przez eksperyment 7), separationFloor / magneticDipoleRadius (tylko Ps,
+    1433), lorentzForce bohrRadius (pole dalekie), promieniowanie (disabled), literaly progowe.
+  H2 (nuclearCutoff / a_pair): Ps 9,45e-5; H 1,89e-4; Mu 1,88e-4; muH 0,0351; mumu 0,0195; ppbar 0,174; tautau 0,329.
+    W pasie 0,001-0,01 a_pair (rozejscie 1433) lezy odciecie pola A1 dla mumu: mumu zawraca przy 2,6-2,7 fm < 10 fm.
+WERDYKTY: H1 (GLOWNA) TAK -- sa trafienia klasy A; A1 dziala tam, gdzie 1433 widzi rozejscie Ps vs mumu.
+PO FAKCIE (nie werdykt):
+  - Dla Ps (r* 193 fm) i wodoru odciecie 10 fm jest ~1e-4 a_pair i nie dziala przed bariera; dla mumu, muH, ppbar, tautau
+    obcina Coulomba ponizej 0,02-0,33 a_pair -- takze na sciezce domyslnej (eksperymenty 5, 6 dla ciezkich par).
+  - Przewidywanie do sprawdzenia: przy odcieciu w skali pary (albo wylaczonym) mumu zejdzie ponizej Keplera 0,00245 a_pair
+    jak Ps.
+DECYZJA: wg preregu H1 TAK -> kandydat: sonda, ktora skaluje nuclearCutoff z para (np. nuclearCutoff x a_pair / a_Ps) albo
+  go wylacza, i sprawdza, czy mumu zbliza sie do Ps w eksperymencie 7 (osobny prereg; zmiana silnika dopiero potem).

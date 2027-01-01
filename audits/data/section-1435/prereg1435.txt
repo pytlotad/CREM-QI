@@ -22,3 +22,26 @@ HIPOTEZY:
 DECYZJA (z gory): G0, C0, C1 TAK -> kandydat: zmiana silnika -- odciecie pola LW w skali pary (przelacznik przywracajacy
   10 fm), regresja -P 1 i walidacja autora, osobny prereg. C1 NIE -> odciecie nie wystarcza; nastepnie kroki A2-A4 albo
   perycentra i sily (kandydat 1 z 1433).
+
+UZUPELNIENIE 1 (2027-01-01 22:25:22)
+CZASY: start 22:05:40 (HEAD 20d59955), build 22:06:07; G 5,2 s, S 275,7 s, Z 275,1 s, Rp 2,9 s, Rt 75,7 s, P0 509,8 s;
+  wszystkie rc 0, po kolei; latka = jedna linia (out/patch1435.diff).
+ODSTEPSTWA: brak.
+WYNIKI (p = kanal para, o = orto; 4 biegi):
+  G0: TAK (G_mumu = 1433 B_mumu).  C0: TAK (Ps z CUT 0 = 1433 A_Ps, Ps nigdy ponizej 10 fm).
+  S mumu (CUT w skali pary): p 1/4 wejsc (bieg 2), o 2/4 (biegi 0, 1 -- jak Ps); bez wejscia r_min/a_pair p 0,00198-0,00248,
+    o 0,00217-0,00227 (z odcieciem 10 fm: 0,0050-0,0053); tau p 122,777, o 122,684 orbit; czas 276 s (z odcieciem 5 s).
+  Z mumu (CUT 0): identyczne z S w kazdym wierszu.
+  Rp ppbar (skala pary; r*/a_pair 0,005095): p 4/4, o 4/4, r_min = r*; tau p 0,908686, o 1,36106 orbit.
+  Rt tautau (skala pary): p 3/4, o 2/4; tau p 16,7426, o 66,1072 orbit.
+  C1 (GLOWNA): NIE -- S jak Ps w 5/8 (o 4/4 zgodne, p 1/4 zamiast 4/4).
+WERDYKTY: G0 TAK, C0 TAK, C1 NIE.
+PO FAKCIE (nie werdykt):
+  - Odciecie 10 fm jest przyczyna zawracania mumu nad Keplerem: po jego usunieciu mumu schodzi ponizej 0,00245 a_pair do r*,
+    a koszt rosnie jak w Ps. Zgodnosci wejsc 8/8 jednak nie ma: kanal para mumu wchodzi 1/4, Ps 4/4.
+  - S = Z co do znaku: odciecie w skali pary nigdy nie dziala, wiec reszta roznicy pochodzi z innego miejsca
+    (kroki roznicowe A2-A4 z 1e-17 m, anomalia g mionu vs elektronu 1,1659e-3 / 1,1597e-3, oslona Ps ~ bez wplywu, 1433),
+    albo z czulosci bliskich przejsc przy J0 0,07 na male roznice (prog C1 "8/8" byl tym scislejszy).
+  - tautau (ta sama proporcja r*/a_pair co Ps) daje p 3/4, o 2/4; ppbar (r*/a_pair 2,8 x wieksze) wchodzi zawsze.
+DECYZJA: wg preregu C1 NIE -> odciecie nie wystarcza do pelnej zgodnosci; nastepnie kroki A2-A4 (sonda z krokiem w skali
+  pary) albo perycentra i sily. Odciecie 10 fm pozostaje potwierdzona przyczyna czesci roznicy (po fakcie).

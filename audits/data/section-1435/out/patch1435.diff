@@ -1,0 +1,4 @@
+551c551
+<     const double fieldDistance=std::max(distance,nuclearCutoff);
+---
+>     static const double cut1435=[]{ const char* t=std::getenv("CREM1435_CUT_M"); return t?std::atof(t):nuclearCutoff; }(); const double fieldDistance=std::max(distance,cut1435);

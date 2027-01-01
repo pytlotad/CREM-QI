@@ -1,0 +1,21 @@
+PREREG 1436 2027-01-01 22:27:21
+Audyt 1436 -- test czulosci: Ps w eksperymencie 7 z g mionu zamiast g elektronu (sonda, silnik bez zmian).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 2 po 1435).
+
+WIEDZA PRZED: 1433 A (Ps, seed 42, 4 biegi): para wejscia w biegach 0-3 (4/4), orto w 0, 1 (2/4); r_min/a_pair orto bez wejscia
+  0,002657 (bieg 2), 0,003126 (bieg 3). 1435 S (mumu, odciecie LW w skali pary): orto 2/4 w biegach 0, 1 (jak Ps), para 1/4
+  (tylko bieg 2). g: elektron 2,00231930436092, mion 2,00233184123 (wzgl. 6,3e-6). r* = |g| hbar/(4 m c) przesuwa sie o 6,3e-6.
+METODA: sonda p1436 = p1433 + nadpisanie g obu czastek na kopii pary PRZED applyPair (jak configuration_panel
+  applySelections; moment, precesja, sily dipolowe, promien regularyzacji i r* z nowego g; a_pair bez zmian).
+  Stany po kolei (jeden proces na stan, nic rownolegle): D  Ps, g = wlasne g elektronu (nadpisanie ta sama wartoscia);
+  M  Ps, g = 2,00233184123 dla obu czastek.
+HIPOTEZY:
+  D0 (bramka): D = 1433 A_Ps w wierszach EV i SUM co do znaku. NIE -> sonda niewazna.
+  M1 (GLOWNA): M rozni sie od A w fladze wejscia w co najmniej jednym z 8 (bieg, kanal).
+    TAK -> wejscia w eksperymencie 7 przy J0 0,07 sa czule na zmiane g rzedu 1e-5 (chaos bliskich przejsc); reszta
+    roznicy Ps vs mumu z 1435 nie musi byc bledem skalowania.
+    NIE -> g tego nie tlumaczy; nastepnie kroki roznicowe A2-A4 w skali pary.
+  M2 (raport): r_min/a_pair, ekspozycja, tau w M; czy kanal para M zbliza sie do mumu S (1/4).
+DECYZJA (z gory): M1 TAK -> reszta roznicy = czulosc; kandydat: zmiana silnika tylko dla odciecia LW (10 fm -> skala pary),
+  regresja -P 1 i walidacja autora; statystyka eksperymentu 7 porownywana miedzy parami tylko na duzych probach.
+  M1 NIE -> sonda krokow A2-A4 w skali pary przed zmiana silnika.

@@ -1,0 +1,37 @@
+diff -r /home/teddy/Projekty/CREM-QI/modules/electrodynamics.hpp /tmp/claude-1000/s/069245006898/scratchpad/r1437/K2/modules/electrodynamics.hpp
+2935c2935
+<             ?std::max(1.0,std::max(nuclearCutoff,softening)
+---
+>             ?std::max(1.0,std::max(cut1437(),softening)
+3271c3271
+<         Dual{std::max(nuclearCutoff,softening),0.0}/rawReference);
+---
+>         Dual{std::max(cut1437(),softening),0.0}/rawReference);
+5021c5021
+<         1.0e-4*separation(state),1.0e-3*nuclearCutoff)/c;
+---
+>         1.0e-4*separation(state),1.0e-3*cut1437())/c;
+5054c5054
+<         1.0e-4*separation(state),1.0e-3*nuclearCutoff)/c;
+---
+>         1.0e-4*separation(state),1.0e-3*cut1437())/c;
+5256c5256
+<         1.0e-4*separation(state),1.0e-3*nuclearCutoff)/c;
+---
+>         1.0e-4*separation(state),1.0e-3*cut1437())/c;
+5314c5314
+<         1.0e-4*separation(state),1.0e-3*nuclearCutoff)/c;
+---
+>         1.0e-4*separation(state),1.0e-3*cut1437())/c;
+5392c5392
+<         1.0e-4*separation(state),1.0e-3*nuclearCutoff);
+---
+>         1.0e-4*separation(state),1.0e-3*cut1437());
+diff -r /home/teddy/Projekty/CREM-QI/modules/physical_constants.hpp /tmp/claude-1000/s/069245006898/scratchpad/r1437/K2/modules/physical_constants.hpp
+72a73
+> inline double cut1437() { static const double v=[]{ const char* t=std::getenv("CREM1437_CUT_M"); return t?std::atof(t):nuclearCutoff; }(); return v; }
+diff -r /home/teddy/Projekty/CREM-QI/modules/retarded_charge_kinematics.hpp /tmp/claude-1000/s/069245006898/scratchpad/r1437/K2/modules/retarded_charge_kinematics.hpp
+551c551
+<     const double fieldDistance=std::max(distance,nuclearCutoff);
+---
+>     const double fieldDistance=std::max(distance,cut1437());

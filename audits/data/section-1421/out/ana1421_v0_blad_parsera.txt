@@ -1,0 +1,25 @@
+== wodor F = 0 (Langer 1S, q 0,70)
+  K: END True STOP True, obiegi 160; odn = <|Wrr|> obiegi 1-50 = 7.131902e-05 Ha -> NIE
+  R (baza ze zwrotem): END True STOP True, obiegi 47722; <J_tot> 0.99999798, <L> 0.79646970, E -0.4997424694 -> NIE
+  P (RR 2): END True STOP True, obiegi 47723; <J_tot> 1.00000502, <L> 0.79939920, <J>_P - <J>_R +7.038e-06 -> NIE
+  D: |sum Wrr| / (odn x n) 1.293e-10 (n 23862) -> TAK; Wp / (odn x n) -1.038e-04; Wrr/odn w 5 oknach 1.80e-10 1.45e-10 1.22e-10 1.06e-10 9.27e-11
+  dE P - R w 10 oknach [MHz]: -237206.5 +87519.0 -85959.8 +78727.8 -74758.6 +66165.5 -61218.3 +56279.0 -50144.9 +47040.2; srednia okien 3-10 -2983.62 MHz = -12.3393 ueV
+== wodor F = 1 (Langer 1S, q 0,70)
+  K: END True STOP True, obiegi 160; odn = <|Wrr|> obiegi 1-50 = 7.126506e-05 Ha -> NIE
+  R (baza ze zwrotem): END True STOP True, obiegi 47722; <J_tot> 0.99999755, <L> 0.79898456, E -0.4997427589 -> NIE
+  P (RR 2): END True STOP True, obiegi 47722; <J_tot> 0.99999960, <L> 0.79821517, <J>_P - <J>_R +2.055e-06 -> NIE
+  D: |sum Wrr| / (odn x n) 1.291e-10 (n 23861) -> TAK; Wp / (odn x n) -1.972e-04; Wrr/odn w 5 oknach 1.81e-10 1.46e-10 1.22e-10 1.05e-10 9.19e-11
+  dE P - R w 10 oknach [MHz]: -218841.1 -57268.0 +30198.4 -14158.6 +5699.9 -243.6 -4863.0 +8308.7 -11646.6 +13342.1; srednia okien 3-10 +3329.68 MHz = +13.7705 ueV
+== p-Ps (Langer 1S, q 0,70) -- biegi 1419 / 1325
+  K: END True STOP True, obiegi 79; odn = <|Wrr|> obiegi 1-50 = 3.588100e-05 Ha -> NIE
+  R (baza ze zwrotem): END True STOP True, obiegi 23874; <J_tot> 1.00000049, <L> 0.49996721, E -0.2500167708 -> NIE
+  P (RR 2): END True STOP True, obiegi 23874; <J_tot> 1.00000052, <L> 0.49996721, <J>_P - <J>_R +2.241e-08 -> NIE
+  D: |sum Wrr| / (odn x n) 7.080e-11 (n 11937) -> TAK; Wp / (odn x n) -7.132e-03; Wrr/odn w 5 oknach 1.18e-10 8.42e-11 6.32e-11 4.92e-11 3.94e-11
+  dE P - R w 10 oknach [MHz]: +2776.3 +768.5 +269.0 +155.5 +500.7 +540.0 +243.6 +263.9 +525.0 +453.4; srednia okien 3-10 +368.89 MHz = +1.5256 ueV
+== o-Ps (Langer 1S, q 0,70) -- biegi 1419 / 1325
+  K: END True STOP True, obiegi 79; odn = <|Wrr|> obiegi 1-50 = 3.588196e-05 Ha -> NIE
+  R (baza ze zwrotem): END True STOP True, obiegi 23869; <J_tot> 1.00006265, <L> 0.50002940, E -0.2499856876 -> NIE
+  P (RR 2): END True STOP True, obiegi 23869; <J_tot> 1.00006268, <L> 0.50002939, <J>_P - <J>_R +2.236e-08 -> NIE
+  D: |sum Wrr| / (odn x n) 7.083e-11 (n 11935) -> TAK; Wp / (odn x n) -7.129e-03; Wrr/odn w 5 oknach 1.18e-10 8.42e-11 6.33e-11 4.92e-11 3.93e-11
+  dE P - R w 10 oknach [MHz]: +2771.3 +768.3 +267.2 +149.7 +498.9 +539.2 +252.2 +265.7 +514.0 +452.5; srednia okien 3-10 +367.42 MHz = +1.5195 ueV
+H1421r (kontrola): NIE; H1421k: NIE; H1421t (GLOWNA 1): NIE; H1421d (GLOWNA 2): TAK  [czesc biegow bez END / ze STOP -> NIEROZSTRZYGNIETE dla kanalu]

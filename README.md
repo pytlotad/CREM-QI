@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Czy wodór może krążyć po tej samej orbicie co pozytonium? Nie (audyt 1421)
+
+Po tym, jak okazało się, że silnik liczy świecenie wszystkich par jedną regułą, sprawdziliśmy, czy także model pola może opisywać stan podstawowy wodoru i pozytonium tą samą orbitą: wydłużoną elipsą (tzw. orbitą Langera) z tym samym stosunkiem siły prowadzenia. Pozytonium na niej zostaje. Wodór nie: przez całą długą symulację jego elipsa powoli się zaokrągla (moment pędu orbity rośnie z 0,5 do 0,8), przy stałej energii i stałym całkowitym momencie pędu, a wygląda to tak samo z oporem promienistym i bez niego. Wniosek: w prototypie wodór i pozytonium mają w stanie podstawowym różne orbity — wodór kołową, pozytonium eliptyczną — i to zależy od pary, nie od promieniowania.
+
 #### Jedna reguła dla wszystkich par (audyt 1420)
 
 Sprawdziliśmy, czy silnik liczy świecenie i anihilację tak samo dla każdej pary cząstek: wodoru, pozytonium, muonium, wodoru mionowego, prawdziwego mionium, protonium i pary taonów. Tak: o tym, jak szybko atom świeci, decydują tylko masy, ładunki i momenty magnetyczne cząstek oraz stałe przyrody — wodór mionowy świeci po prostu 186 razy szybciej niż wodór, bo jest 186 razy cięższy. Spin działa tam, gdzie powinien: przewrócenie spinu w wodorze (linia 21 cm) zajmuje średnio 11 milionów lat, a ogromna różnica między dwiema odmianami pozytonium (125 pikosekund i 142 nanosekundy, zgodnie z pomiarami) bierze się z chwili anihilacji, a nie z ruchu po orbicie. Znaleźliśmy jeden wyjątek: rzadki kanał rozpadu prawdziwego mionium rozpoznaje mion po wpisanej na sztywno masie, zamiast wynikać z ogólnego wzoru — do ewentualnej poprawki.

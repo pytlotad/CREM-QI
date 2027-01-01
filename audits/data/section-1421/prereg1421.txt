@@ -27,3 +27,29 @@ DECYZJA (z gory): r, t, d TAK -> prototyp na RR 2 ma dla 1S we wszystkich 4 kana
   wzorow pary: GAM = A(2P)/2, W = a_pary / 2, KAPPA = 0,70 x U*_orbity -- jedno q.  r NIE -> wodor na Langerze nie trzyma nawet ze
   zwrotem przy q 0,70: wybor orbity 1S zalezy od pary (podac dryf), t / d bez werdyktu.  r TAK, t lub d NIE -> RR 2 nie trzyma
   wodoru na Langerze: podac dryf / ulamek.  Silnik bez zmian.
+
+UZUPELNIENIE 1 (2027-01-01 07:17:01)
+CZASY: build 21:38:50; R_H_F0 23:02:30, R_H_F1 00:24:03, K_H_F0 00:24:24, K_H_F1 00:24:44, P_H_F1 07:13:44, P_H_F0 07:15:23.
+  Biegi P (RR 2) na elipsie wodoru ~9,5 h zamiast ~3 h dla kola w 1419 (drobny krok przy peryapsis).
+ODSTEPSTWA: (1) parser ana1421.py: linia parametrow "# 875 LL 1 RCUT 0.0500" dawala falszywy STOP we wszystkich biegach
+  (takze Ps z 1419 / 1325), pierwszy odczyt -> out/ana1421_v0_blad_parsera.txt.  Poprawka: stop tylko dla linii "# STOP"
+  (tak pisze program, local1325.cpp:608-609, local1419.cpp:636-637; tak jak w ana1419).  Progi i werdykty bez zmian.
+WYNIKI (O10 = ostatnie 10 % obiegow; wszystkie biegi END bez STOP):
+  wodor F=0: K obiegi 160, odn 7,1319e-05 Ha; R <J_tot> 0,99999798, <L> 0,79647; P <J_tot> 1,00000502, <L> 0,79940,
+    <J>_P - <J>_R +7,0e-06; |sum Wrr|/(odn n) 1,293e-10; dE P-R srednia okien 3-10 -2983,6 MHz = -12,34 ueV (okna +-5e4 .. 2,4e5 MHz).
+  wodor F=1: K obiegi 160, odn 7,1265e-05 Ha; R <J_tot> 0,99999755, <L> 0,79898; P <J_tot> 0,99999960, <L> 0,79822,
+    <J>_P - <J>_R +2,1e-06; |sum Wrr|/(odn n) 1,291e-10; dE P-R srednia okien 3-10 +3329,7 MHz = +13,77 ueV.
+  p-Ps (1419/1325): R <J_tot> 1,00000049, <L> 0,49997; P <L> 0,49997; |sum Wrr|/(odn n) 7,08e-11; dE 3-10 +368,9 MHz = +1,526 ueV.
+  o-Ps (1419/1325): R <J_tot> 1,00006265, <L> 0,50003; P <L> 0,50003; |sum Wrr|/(odn n) 7,08e-11; dE 3-10 +367,4 MHz = +1,520 ueV.
+WERDYKTY: H1421r NIE (oba kanaly wodoru: <L>_O10 0,796 / 0,799 zamiast 0,5; J_tot trzyma do 2,5e-6).  H1421k TAK.
+  H1421t i H1421d: wg reguly z gory (r NIE) BEZ WERDYKTU.  Informacyjnie: t liczone NIE tylko przez L (kryterium J spelnione,
+  <J>_P - <J>_R <= 7e-6); d liczone TAK (1,29e-10 << 1e-2).
+PO FAKCIE (nie werdykt; post1421.py -> out/post1421.txt): L wodoru rosnie monotonicznie od ~obiegu 500: okna 1..10
+  0,510 0,525 0,547 0,59 0,64 0,68 0,72 0,75 0,77 0,80 (R_H_F0), rmin 0,140 -> 0,396, rmax 1,861 -> 1,605, E stale (-0,49974),
+  J_tot stale; ten sam przebieg w R i P oraz F=0 i F=1 (roznice L < 0,006) -> dryf daje dynamika bazowa (prowadzenie + zamek na
+  J_tot), nie opor RR.  Dryf zwalnia (przyrost na okno 0,048 -> 0,022), w 3e5 j.a. jeszcze nie ustal; kierunek: ku kolu (L = 1).
+  Ps w tych samych ustawieniach (q 0,70, BOXF 18) trzyma L = 0,5 do 3e-5.  dE P-R wodoru nie jest przesunieciem poziomu: dwa
+  rozne dryfujace tory, oscylacja z amplituda 5e4-2e5 MHz.
+DECYZJA: wg reguly z gory -- wodor na Langerze nie trzyma nawet ze zwrotem przy q 0,70: wybor orbity 1S zalezy od pary
+  (dryf L 0,5 -> 0,80 w 3e5 j.a., ku kolu).  Wodor zostaje na kole L = 1 (1325 / 1403 / 1419), Ps na Langerze.  Jedno q dla 4
+  kanalow na jednej orbicie -- nie.  Silnik bez zmian; brak walidacji.

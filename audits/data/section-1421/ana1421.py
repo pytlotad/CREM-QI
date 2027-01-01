@@ -9,7 +9,7 @@ def parse(f):
         if l.startswith('# k t '): cols = l.split()[1:]; continue
         if l.startswith('# END'): end = True
         if l.startswith('#'):
-            if 'STOP' in l or 'RCUT' in l: stop = True
+            if l.startswith('# STOP'): stop = True  # odstepstwo 1: wczesniej 'RCUT' w linii parametrow '# 875' dawalo falszywy STOP
             continue
         p = l.split()
         if cols and len(p) == len(cols): rows.append([float(x) for x in p])

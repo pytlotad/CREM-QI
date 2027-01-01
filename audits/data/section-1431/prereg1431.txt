@@ -22,3 +22,12 @@ Hipotezy:
 DECYZJA (z gory): K1, K2, K4 TAK -> zmiana przyjeta: tryb legacy bez stalej elektronu dla par innych niz e+e-; wtedy
   stala elektronu bez predykatu pary nie zostaje nigdzie w silniku (poza CREM_LEGACY_ELECTRON_CONSTANTS).
   K1 lub K2 NIE -> bez przyjecia; gdy roznica tylko w liniach cenzury: powtorka old vs old przed wnioskiem.  K4 NIE -> poprawka.
+
+UZUPELNIENIE 1 (2027-01-01 17:35:37)
+CZASY: prereg 17:25; kod edytowany i zbudowany w drzewie 17:28 (bez commita); test dymny legacy (Ps i ppbar, --runs 2) od 17:28.
+ODSTEPSTWA: audyt wycofany przed regresja.  Autor zaproponowal wydzielenie mechanizmu bariery jako eksperymentu 7
+  konkurencyjnego do 6 i wybral (AskUserQuestion): promien r* = g hbar / (4 m c) lzejszej czastki pary (uogolnienie 1023)
+  zamiast 0,005 a_pary; "--phenomenon 6 --contact-barrier" jako alias eksp. 7; nowy prereg.
+WYNIKI: brak biegow regresji.  Test dymny: 2 biegi Ps trybu legacy bez wyniku po 7 min (sciezka bez budzetu sciany).
+WERDYKTY: K1-K4 nie oceniane.
+DECYZJA: 1431 wycofany; zmiana kodu cofnieta (git checkout, nie wypchnieta); dalej prereg 1432 (eksperyment 7).

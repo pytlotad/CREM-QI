@@ -1,0 +1,21 @@
+PREREG 1430 2027-01-01 17:22:13
+Cel: korekta wniosku po fakcie z 1429 i zamkniecie rozdzialu jednolitosci par (wybor autora: "Korekta + zamkniecie").
+Wiedza z gory (jawnie): po 1429 przeczytalem contact_annihilation.hpp i crem_interactions.cpp: estimateContactAnnihilation
+  (terminalSeparation = comptonBarrierRadius) jest wolana tylko z runContactAnnihilationExperiment, a ta tylko gdy
+  gContactBarrierMechanism (ustawiane jedynie opcja --contact-barrier, tryb legacy 314-320); domyslny eksperyment 6 (375)
+  idzie sciezka stanu koncowego.  Wniosek 1429 "eksp. 6 konczy orbite na barierze elektronu dla kazdej pary" byl za szeroki.
+  Silnik bez zmian od 1429 (git diff 75af348d..HEAD modules crem_interactions.cpp pusty).
+Metoda (offline, ana1430.py):
+  V1 (GLOWNA): ana1429.py uruchomiony bez zmian na obecnym drzewie (sonda p1429 przebudowana z tych samych naglowkow)
+      daje U1 TAK, U2 TAK i U3 TAK (12 / 12 przelacznikow w tabeli importow po dopisaniu CREM_H_ZEMACH_RZ_FM w 1429).
+  V2: lancuch wywolan, mechanicznie: (a) jedyne wywolania estimateContactAnnihilation( poza definicja leza w funkcji
+      runContactAnnihilationExperiment; (b) jedyne wywolanie runContactAnnihilationExperiment( poza definicja lezy po linii
+      "if(!gContactBarrierMechanism)" w tej samej funkcji i przed nim nie ma innego wywolania; (c) jedyne przypisanie
+      "gContactBarrierMechanism = true" lezy w galezi argumentu "--contact-barrier".
+  V3: kazde uzycie comptonBarrierRadius w contact_annihilation.hpp lezy w funkcji estimateContactAnnihilation albo w
+      funkcji raportu wywolywanej po galezi z V2(b) (raport trybu legacy) -- lista z funkcja otaczajaca.
+DECYZJA (z gory):
+  V1, V2, V3 TAK -> rozdzial jednolitosci par (1420-1430) zamkniety: dynamika i tempa bez stalej gatunku; gatunek wchodzi
+    przez importy QED poziomow (z wylacznikami) i predykat isPositronium (680 / 681); tryb legacy --contact-barrier zostaje
+    stala elektronu (import (1), opt-in) -- opisane jawnie; wpisy 1429 poprawione.
+  V1 NIE -> zamkniecia brak, lista.  V2 / V3 NIE -> bariera w sciezce domyslnej: kandydat zmiany silnika.

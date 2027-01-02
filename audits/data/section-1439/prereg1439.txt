@@ -1,0 +1,35 @@
+PREREG 1439 2027-01-02 02:49:31
+Audyt 1439 -- eksperyment 7 (bariera kontaktu) przy 16 biegach na kanal dla siedmiu par, silnik bez zmian (HEAD po 1438).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1438: wiecej biegow eksperymentu 7, osobno p / o).
+
+WIEDZA PRZED: 1438 (4 biegi, seed 42, silnik po zmianie): wejscia / tempo wejsc [1/orbite] / tau [orbity]
+  Ps   p 4/4 0,971313 1,03045   o 2/4 0,0238405 46722,8
+  H    p 4/4 1,10054  0,908645  o 4/4 1,10054   0,914183   (p = F=0, o = F=1)
+  mumu p 4/4 0,561068 1,78704   o 3/4 0,0681953 43,8731
+  pp   p 4/4 0,532871 1,88332   o 4/4 1,10066   1,36102
+  tt   p 4/4 0,353342 2,83325   o 3/4 0,0689072 21,7392
+  1433-1437: per bieg mumu jak Ps 7/8 (sonda na kopii, rowna obecnemu silnikowi co do cyfr raportu w 1438 R3).
+ODKRYCIE PRZY PROJEKTOWANIU (przed biegami, jawnie): tau kanalu = 1 / (tempo wejsc x <w+(1-w)(eps+lepton)>), gdzie
+  lepton = leptonPairRateRatio() (import 28: o-stan -> l+ l-, 0 dla Ps i H, ~1/3 dla mumu, ~2/3 dla pp, tt). Stosunek
+  tau_o/tau_p rozni sie wiec miedzy parami Z KONSTRUKCJI (import 28), nie z dynamiki. W 1438 (UZUPELNIENIE 1, Model.md,
+  README, Artykul) napisalem "stosunki niejednolite" -- to bylo mylace; dynamike porownuje TEMPO WEJSC (entries/exposure)
+  i stosunek geometryczny (tempo p / tempo o). Ta audyt testuje tempo wejsc; opis 1438 poprawie w dokumentacji 1439.
+SKALOWANIE: Ps, mumu, tautau maja rowne masy, |g| ~ 2 (roznica < 1,2e-3), wiec r*/a_pair = |g| alpha / 8 i (od 1438)
+  cutoff/a_pair sa te same; dynamika zachowawcza bez stalych bezwzglednych dalaby te same wejscia w jednostkach orbit.
+  pp: |g_p| = 5,586 -> inne r*/a_pair; H, Mu, muH: rozne masy (inny r*/a_pair, odrzut) -- tylko raport.
+PLAN: sonda p1439.cpp (jak p1433: runContactAnnihilationExperiment(42, N) na naglowkach HEAD, bez zmian silnika),
+  N = 16, pary: electron,positron; muon,antimuon; tau,antitau; proton,antiproton; proton,electron; antimuon,electron;
+  proton,muon. Jedna para = jeden proces, po kolei (runs/run.sh, ulimit -v 4000000, nice -n 5), nic rownolegle.
+  Bieg i uzywa splitMix64(42 + i) w obu kanalach -> biegi 0-3 = biegi z 1438.
+HIPOTEZY:
+  W0 (bramka): dla Ps, H, mumu, pp, tt podsumowanie biegow 0-3 (wejscia, tempo, tau, 6 cyfr) = 1438 new_7*.txt.
+     NIE -> niedeterminizm; W1 raportowane z zastrzezeniem, bez wniosku.
+  W1 (GLOWNA): tempo wejsc mumu i tautau zgodne z Ps w kazdym kanale: dokladny test warunkowy Poissona
+     (k1 ~ Bin(k1+k2, T1/(T1+T2)), dwustronny, suma prawdopodobienstw <= P(obs)) dla mumu-Ps p, mumu-Ps o, tt-Ps p,
+     tt-Ps o; TAK gdy wszystkie 4 p >= 0,01; NIE gdy ktorekolwiek p < 0,01 (realna niejednolitosc dynamiki).
+  W2 (raport): zgodnosc per bieg statusu wejscia z Ps (mumu, tt; na 32) i r_min/a_pair.
+  W3 (raport): wszystkie 7 par, osobno p / o (H, Mu, muH: F=0 / F=1): wejscia, ekspozycja, tempo z 68 % (Garwood),
+     tau silnika, tau_o/tau_p, stosunek geometryczny; Ps tau_o/tau_p wobec pomiaru 1135,0 (142,04 ns Vallery 2003 /
+     125,14 ps Al-Ramadhan & Gidley 1994).
+DECYZJA (z gory): W1 TAK -> roznice Ps / mumu / tt po 1438 to szum malej proby, lancuch 1433-1438 zamkniety (bramka).
+  W1 NIE -> realne zrodlo niejednolitosci, kandydat: szukanie (perycentra, pozostale literaly). Silnik bez zmian w obu.

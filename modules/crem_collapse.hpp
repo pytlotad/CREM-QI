@@ -2968,7 +2968,7 @@ inline double azimuthAveragedDipoleEnergy(double separation,
                                    const Vec3& secondDipole,
                                    const Vec3& orbitNormal) {
     if(!(separation>0.0)) return 0.0;
-    if(const double floor=separationFloor(); floor>0.0) {
+    if(magneticLoopSector()) {   // audit 1444: loop energy only in the legacy Ps loop sector
         // Plummer current-loop dipole (electrodynamics.hpp, pairDipoleField):
         // U = mu0/(4 pi) [mu1.mu2 - 3 (r^2/rho^2)(mu1.n)(mu2.n)] / rho^3
         //     - mu0/(4 pi) 3 eps^2 mu1.mu2 / rho^5,

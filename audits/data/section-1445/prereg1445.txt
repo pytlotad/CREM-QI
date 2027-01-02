@@ -1,0 +1,37 @@
+PREREG 1445 2027-01-02 10:10:39
+Polecenie autora po 1444: "Zgodnie z rekomendacja" (kandydat 1: osobny prereg na dostosowanie dwoch testow walidacji
+  zakladajacych petle Ps i powtorzenie zmiany silnika z 1444).
+WIEDZA PRZED: 1444 -- zmiana silnika 2e9820c4 (magneticLoopSector(), dipol punktowy dla wszystkich par, petla Ps za
+  CREM_LEGACY_PS_MAGNETIC_LOOP=1): R1 TAK 7/7, R2 TAK 6/6 + 36 linii sondy, R3 TAK 15/16; walidacja 70/72 FAIL:
+  (a) dipole-moving-magnetization, (b) cutoff-and-regularization-scan; kod cofniety (a461f192). Wartosci znane z 1444:
+  skan promienia regularyzacji po zmianie 4,67e-8 / 0 / 1,91e-4 (galaz "bez petli" tego testu wymaga > 1e-12 -- znam
+  wynik przed preregiem); reszta testu (a) po zmianie nie byla drukowana -- nieznana. Przeczytalem:
+  maxwell_validation.hpp 3225-3300 (test a), 5648-5671 (test b), electrodynamics.hpp 2515-2591 (pole malej predkosci),
+  3652-3710 (droga Exact), 3820-3852 (retardedMagneticDipoleField: poza sektorem petli mieszanka pola
+  regularyzowanego i Exact z waga w(r) = 1/(1+(r_reg/r)^12), r_reg = 8,364e-14 m dla Ps; Exact czyste dla w >= 1-1e-14,
+  tj. r > ok. 6,4 r*). maxwell_validation.hpp wchodzi tylko do binarium walidacji (crem_interactions.cpp 6384,
+  #ifdef POSITRONIUM_ENABLE_FIELD_VALIDATION).
+ZMIANA SILNIKA: modules/electrodynamics.hpp i modules/crem_collapse.hpp = dokladnie diff a2fbbd91..2e9820c4 (1444), bez
+  zadnej innej zmiany.
+ZMIANA WALIDACJI (modules/maxwell_validation.hpp, tylko binarium walidacji):
+  (a) dipole-moving-magnetization: w sektorze petli (magneticLoopSector()) bez zmian -- petla Plummera o promieniu
+      magneticDipoleRadius(), odleglosci 1 i 2 r*, predkosci 0,05 i 0,3. Poza sektorem petli dipol nie ma czlonu
+      magnetyzacji, a rdzen regularyzacji jest z konstrukcji mieszanka niekowariantna; test sprawdza wtedy to samo
+      tozsamosciowe przeksztalcenie (pole poruszajacego sie dipola = pole spoczynkowe po boostcie, B i E) dla dipola
+      punktowego (promien 0) w odleglosciach 10 i 20 r*, gdzie w(r) = 1 do 1e-14. Prog bez zmian 1e-8. Dodana linia
+      wydruku: reszta testu i galaz (petla / punkt).
+  (b) cutoff-and-regularization-scan: warunek "separationFloor() > 0" -> "magneticLoopSector()" (w sektorze petli
+      promien regularyzacji nie moze dotrzec do trajektorii, poza nim musi). Reszta testu bez zmian.
+  Zadnej innej zmiany walidacji.
+PRZENIESIENIE R1-R3 Z 1444: binaria silnika i sondy nie zaleza od maxwell_validation.hpp, wiec przy bajtowo tym samym
+  diffie silnika wyniki regresji 1444 (R1, R2, R3, R4) obowiazuja bez powtorki. Warunek sprawdzany jako H0.
+HIPOTEZY:
+  H0: git diff a2fbbd91..HEAD -- electrodynamics.hpp crem_collapse.hpp bajtowo rowny git diff a2fbbd91..2e9820c4 tych
+      plikow; sonda p1439 i glowne binarium nie wlaczaja maxwell_validation.hpp.
+  V1 (GLOWNA): walidacja autora, tryb domyslny (dipol punktowy): 72/72 PASS, EXIT 0.
+  V2: walidacja autora z CREM_LEGACY_PS_MAGNETIC_LOOP=1 (petla Ps): 72/72 PASS, EXIT 0; oba dostosowane testy w galezi
+      petli.
+  R (raport): reszty testu (a) w obu trybach; roznice wydruku V1 i V2 wobec validation1438.txt.
+DECYZJA (z gory): H0, V1, V2 TAK -> zmiana przyjeta (jeden model dipola magnetycznego dla wszystkich par, petla Ps za
+  CREM_LEGACY_PS_MAGNETIC_LOOP=1); dokumentacja z wierszem przelacznika w sekcji 8 i uwaga przy opisie petli. Inaczej
+  NIE -> silnik i walidacja cofniete do stanu przed 1445; bez dalszych prob w tym audycie.

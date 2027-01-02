@@ -1,0 +1,29 @@
+PREREG 1443 2027-01-02 05:47:28
+Audyt 1443 -- eksperyment 7: pelny sektor petli momentu magnetycznego (model dipola Ps) dla mumu i tt (sonda na kopii
+naglowkow, silnik bez zmian).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1442).
+
+WIEDZA PRZED: 1442 -- 14 bramek separationFloor() > 0 wybiera model dipola Ps; wariant "loop" 1441 byl hybryda. 1441: Ps bez
+  petli jak mumu w kanale p 15/16; mumu / tt z petla (hybryda) jak Ps 11/16 / 4/16. 1439: Ps p 16/16, o 3/16; mumu = tt p
+  11/16 (bez wejscia 5, 6, 8, 10, 13); o mumu 6/16, tt 8/16. Przeczytalem bramki w electrodynamics.hpp (linie ponizej).
+PLAN: kopia drzewa HEAD w scratch r1443; runs/patch1443.py dodaje x1443() (X1443 ustawione) i w electrodynamics.hpp
+  zmienia TYLKO bramki dipola magnetycznego (z asercja tresci linii):
+   3519 magneticDipoleRadius: petla takze przy floor = 0, gdy x1443();
+   3658 retardedMagneticDipoleFieldExact (zrodlo statyczne: pole petli Plummera), 3697 (czlon magnetyzacji),
+   3830 retardedMagneticDipoleField (droga Exact bez mieszania), 3934 pairDipoleField, 3950 pairDipoleForce,
+   4521 chargeDipolePairForces (czynnik potencjalu wektorowego), 5101 poleSectorActive (sektor biegunow):
+   warunek "floor > 0" -> "floor > 0 || x1443()".
+  BEZ ZMIAN (jawnie): bramki dipola elektrycznego 3622, 3635, 3797 (uzywaja wartosci oslony jako promienia), oslona ladunku
+  (LW 569, 2550 clampedSeparationVector), crem_collapse 2971, secular_spin_orbit (nie na sciezce sil eksperymentu 7 --
+  niesprawdzone), tolerancja 1e-30 s.
+  Sonda p1439.cpp (1439) bez zmian, 16 biegow, seed 42; stany po kolei (runs/run.sh, ulimit -v 4000000, nice -n 5):
+  G_mumu (X1443 nieustawione), F_mumu (X1443=1), F_tt (X1443=1).
+HIPOTEZY:
+  G0 (bramka): G_mumu = 1439 mumu w liniach EV / SUM / SUM4. NIE -> audyt niewazny.
+  N1 (GLOWNA): F_mumu kanal p jak Ps 1439 per bieg >= 15/16.
+  N2: F_tt kanal p jak Ps 1439 >= 15/16.
+  N3: F_mumu = F_tt per bieg w obu kanalach >= 30/32 (jednolitosc ciezkich par w modelu Ps).
+  N4 (raport): kanaly o vs Ps 1439, tempa, tau_o/tau_p, r_min/a w biegach 5, 6, 8, 10, 13.
+DECYZJA (z gory): N1 i N2 TAK -> roznica Ps / ciezkie pary w eksperymencie 7 to wybor modelu dipola magnetycznego;
+  nastepny krok: decyzja autora o jednym modelu dla wszystkich par (zmiana silnika z porownaniem nadsubtelnej Ps i H z
+  pomiarem osobno per kanal). N1 NIE -> model dipola nie wystarcza; nastepny krok r(t) biegu 5. Silnik bez zmian.

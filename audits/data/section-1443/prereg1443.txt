@@ -27,3 +27,22 @@ HIPOTEZY:
 DECYZJA (z gory): N1 i N2 TAK -> roznica Ps / ciezkie pary w eksperymencie 7 to wybor modelu dipola magnetycznego;
   nastepny krok: decyzja autora o jednym modelu dla wszystkich par (zmiana silnika z porownaniem nadsubtelnej Ps i H z
   pomiarem osobno per kanal). N1 NIE -> model dipola nie wystarcza; nastepny krok r(t) biegu 5. Silnik bez zmian.
+
+UZUPELNIENIE 1 (2027-01-02 06:08:03)
+CZASY: runs/run.sh build 05:48:15 (HEAD 07b23e21, "patched 9"), G_mumu 05:52:47 (228 s), F_mumu 06:04:29 (702 s),
+  F_tt 06:07:58 (209 s), wszystkie rc 0, ALLDONE; build1443.err pusty.
+ODSTEPSTWA: brak.
+WYNIKI:
+  G0: G_mumu = 1439 mumu w 36 liniach.
+  N1: F_mumu kanal p jak Ps 1439 16/16 (16/16 wejsc, tau 0,928 orb; Ps 0,994; Poisson p = 0,86).
+  N2: F_tt kanal p jak Ps 1439 16/16 (tau 0,918 orb; p = 0,86).
+  N3: F_mumu = F_tt per bieg p 16/16, o 12/16, razem 28/32.
+  N4: kanal o F_mumu 7/16 tau 162,5 (jak Ps per bieg 12/16, Poisson vs Ps p = 0,10); F_tt 3/16 tau 262,3 (jak Ps 12/16,
+      p = 1). Stosunek geometryczny (tempo p / tempo o): F_mumu 58,5, F_tt 190,8, Ps 1439 183,8. tau_o/tau_p F_mumu 175,0,
+      F_tt 285,7 (z importem 28). Biegi 5, 6, 8, 10, 13: obie pary wchodza w pierwszym perycentrum jak Ps.
+WERDYKTY: G0 TAK, N1 (GLOWNA) TAK, N2 TAK, N3 NIE (kanal o 12/16).
+PO FAKCIE (nie werdykt): w kanale p model dipola Ps wystarcza, zeby mumu i tt weszly bieg w bieg jak Ps; w kanale o
+  tempa sa zgodne z Ps (p 0,10 i 1), ale 4 z 16 biegow rozni sie statusem miedzy mumu i tt (i 4/16 kazdej z Ps) --
+  reszta mniejsza, z malych liczb wejsc (3-7 na 16) albo z niezmienionych bramek dipola elektrycznego / tolerancji 1e-30 s.
+DECYZJA: wg preregu (N1, N2 TAK): roznica Ps / ciezkie pary w eksperymencie 7 to wybor modelu dipola magnetycznego;
+  nastepny krok: decyzja autora o jednym modelu dipola dla wszystkich par. Silnik bez zmian.

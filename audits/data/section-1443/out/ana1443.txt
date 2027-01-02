@@ -1,0 +1,19 @@
+G0 (bramka): G_mumu = 1439 mumu (36 linii) -> TAK
+N1 (GLOWNA) F_mumu: kanal p jak Ps 1439 w 16/16 (rozne []) -> TAK
+N2 F_tt: kanal p jak Ps 1439 w 16/16 (rozne []) -> TAK
+N3: F_mumu = F_tt per bieg p 16/16, o 12/16, razem 28/32 -> NIE
+== N4 (raport)
+  F_mumu: pair muon,antimuon r* 9.348858863e-16 m a_pair 5.118553036e-13 m r*/a 0.001826 cutoff/a 9.448631e-05 lepton 0.333333
+     para  16/16 ekspozycja 14.849 orb tau 0.928395 orb | vs Ps 1439 16/16 per bieg 16/16 p=0.862 | vs mumu 1439 11/16 per bieg 11/16 p=6.62e-13 | vs tt 1439 11/16 per bieg 11/16 p=5.01e-13
+     ortho  7/16 ekspozycja 380.1 orb tau 162.462 orb | vs Ps 1439 3/16 per bieg 12/16 p=0.103 | vs mumu 1439 6/16 per bieg 11/16 p=0.785 | vs tt 1439 8/16 per bieg 11/16 p=0.615
+     tau_o/tau_p 174.992  geometria 58.5104 (Ps 1439: 183.808)
+  F_tt: pair tau,antitau r* 5.552469161e-17 m a_pair 3.043552638e-14 m r*/a 0.001824 cutoff/a 9.448631e-05 lepton 0.666665
+     para  16/16 ekspozycja 14.686 orb tau 0.918082 orb | vs Ps 1439 16/16 per bieg 16/16 p=0.861 | vs mumu 1439 11/16 per bieg 11/16 p=5.66e-13 | vs tt 1439 11/16 per bieg 11/16 p=4.28e-13
+     ortho  3/16 ekspozycja 525.32 orb tau 262.306 orb | vs Ps 1439 3/16 per bieg 12/16 p=1 | vs mumu 1439 6/16 per bieg 9/16 p=0.191 | vs tt 1439 8/16 per bieg 11/16 p=0.0277
+     tau_o/tau_p 285.711  geometria 190.772 (Ps 1439: 183.808)
+  biegi 5, 6, 8, 10, 13 kanal p (wejscie, ekspozycja, r_min/a): F_mumu | F_tt | Ps 1439 | mumu 1439
+    bieg  5: 1 0.9086 0.001826 | 1 0.9086 0.001824 | 1 0.9087 0.001826 | 0 40 0.002537
+    bieg  6: 1 0.9086 0.001826 | 1 0.9086 0.001824 | 1 0.9086 0.001826 | 0 40 0.002692
+    bieg  8: 1 0.9669 0.001826 | 1 0.9308 0.001824 | 1 1.761 0.001826 | 0 40 0.002052
+    bieg 10: 1 0.9086 0.001826 | 1 0.9086 0.001824 | 1 0.9086 0.001826 | 0 40 0.002438
+    bieg 13: 1 0.9086 0.001826 | 1 0.9086 0.001824 | 1 0.9086 0.001826 | 0 40 0.002348

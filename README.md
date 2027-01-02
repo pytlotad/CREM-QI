@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Zagadka rozwiązana: to wybór modelu magnesu (audyt 1443)
+
+Tym razem daliśmy ciężkim parom (na kopii programu) cały sposób liczenia magnesu, którego używa pozytonium — nie tylko rozmiar pętli, ale też wszystkie wzory. Efekt: μ⁺μ⁻ i τ⁺τ⁻ w stanie para zachowują się dokładnie jak pozytonium, próba w próbę, 16 na 16. Czyli cała różnica, której szukaliśmy od audytu 1433, bierze się z tego, że pozytonium liczy magnes jako małą pętlę, a inne pary jako punkt. W stanie orto zgodność jest dobra co do tempa, ale nie w każdej próbie. Teraz trzeba zdecydować, który z dwóch modeli magnesu ma obowiązywać dla wszystkich par — od tego mocno zależy wynik pozytonium (stosunek czasów życia około 205 000 z pętlą i 7 300 bez niej, zmierzony 1135).
+
 #### Pozytonium liczy magnes innym modelem (audyt 1442)
 
 Przejrzeliśmy kod odpowiedzialny za magnes-pętlę, szukając liczb, które nie przeliczają się do rozmiaru pary. Jest jedna: dokładność, z jaką program ustala, „kiedy” wyszło światło od partnera (10⁻³⁰ s). Dla pozytonium to bardzo dokładnie, dla najcięższej pary τ⁺τ⁻ już tysiące razy mniej dokładnie. Ważniejsze okazało się coś innego: w czternastu miejscach program sprawdza „czy to pozytonium?” i jeśli tak, liczy pole magnesu zupełnie innym wzorem. W poprzedniej próbie daliśmy ciężkim parom tylko rozmiar pętli, ale nie te wzory — dostały więc mieszankę dwóch modeli. To prawdopodobnie tłumaczy, czemu nie zaczęły zachowywać się jak pozytonium. Tego jeszcze nie sprawdziliśmy.

@@ -1,3 +1,5 @@
 Audyt 1444 -- zmiana silnika: dipol punktowy (regularyzowany) dla wszystkich par, petla Ps za CREM_LEGACY_PS_MAGNETIC_LOOP=1.
 Polecenie autora po 1443: "Zrobmy 2".
 Pliki: prereg1444.txt (przed kodem); zmiana electrodynamics.hpp, crem_collapse.hpp; runs/reg.sh, runs/val.sh (autor), ana1444.py.
+Przed kodem (commit kodu): poza lista preregu takze thomasBackReactionForces 4606 i tulczyjewExactCorrection 4783 (czynnik potencjalu wektorowego Plummera z oslona tylko w Ps) -> magneticLoopSector(); znalezione przy pisaniu kodu, skan 1442 ich nie objal.
+Po odczycie (2027-01-02 09:35:21): R1 TAK 7/7, R2 TAK 6/6 + 36 linii, R3 TAK 15/16; eksp. 6 bez zmian bajtowo; R5 czeka na walidacje autora.

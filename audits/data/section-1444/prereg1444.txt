@@ -32,3 +32,32 @@ HIPOTEZY:
 DECYZJA (z gory): R1, R2, R3, R5 TAK -> zmiana przyjeta (jeden model dipola magnetycznego). R1 NIE tylko w 1 / 2 przez
   cenzure zegarowa -> powtorka old vs old przed wnioskiem (dotyczy tez R2). Inaczej NIE -> kod cofniety; R5 NIE z
   testami petli w walidacji -> cofniety, osobny prereg na dostosowanie walidacji.
+
+UZUPELNIENIE 1 (2027-01-02 09:35:06)
+CZASY: regresja (runs/reg.sh, xargs -P 1) start ok. 06:15, koniec 09:34:55 (ALLDONE); wszystkie zadania rc 0; sonda
+  new 493,5 s, sonda new_leg 1878,6 s; pliki .err sond puste.
+ODSTEPSTWA: (1) poza lista preregu do magneticLoopSector() podlaczone takze thomasBackReactionForces i
+  tulczyjewExactCorrection (czynnik potencjalu wektorowego Plummera z oslona tylko w Ps); zgloszone w commicie kodu
+  2e9820c4 i w PROVENANCE przed biegami. (2) Brak innych.
+WYNIKI (out/regression1444.txt, out/ana1444.txt):
+  R1: old = new bajtowo 7/7 (5H, 6mumu, 6pp, 7H, 7mumu, 7pp, 7tt).
+  R2: new_leg = old bajtowo 6/6 (1, 2, L2, 5Ps, 6, 7Ps); sonda new_leg = Ps 1439 w 36 liniach EV / SUM / SUM4.
+  R3: sonda new Ps kanal p jak mumu 1439 w 15/16 biegach (rozny bieg 9); p 10/16 wejsc (mumu 11/16).
+  R4 (raport, osobno):
+    sonda new p-Ps: 10/16, ekspozycja 265,61 orb, tau 26,62 orb (petla 1439: 16/16, 0,994 orb).
+    sonda new o-Ps: 3/16, ekspozycja 522,75 orb, tau 194095 orb (petla 1439: 3/16, 203381); mumu 1439 6/16, per bieg 13/16.
+    tau_o/tau_p sonda new 7290,7 (pomiar 1135,0 -> 6,42x; petla 204631 -> 180x).
+    eksp. 6: old = new = new_leg bajtowo: p-Ps 115,88(8,19) ps wobec 125,14 ps; o-Ps 153,48(10,85) ns wobec 142,04 ns.
+    eksp. 1: RMST 1,72332(3481) -> 1,73423(3385) ps (+0,63 %); mean / eccentric form 0,99667 -> 1,00298.
+    eksp. 2: RMST 0,00180979(6928) -> 0,00182579(6379) ns (+0,88 %); mean / eccentric form 1,04668 -> 1,05593.
+    eksp. L2: roznice w 7. cyfrze (sigma 8,58344e-5 -> 8,58356e-5 ns); srednia 0,621026 ns bez zmian.
+    eksp. 5Ps: zmienia sie tylko linia diagnostyczna bilansu (1,77788e-5 -> 1,78639e-5).
+    eksp. 7Ps (4 biegi): p entry rate 0,971 -> 0,202 /orb, tau 1,03 -> 4,96 orb; o 0,0238 -> 0,0244 /orb;
+      tau_o/tau_p 45342 -> 9188.
+WERDYKTY: R1 TAK, R2 TAK, R3 TAK; R5 czeka na walidacje autora (runs/val.sh).
+PO FAKCIE (nie werdykt): eksperyment 6 (czasy zycia p-Ps / o-Ps wobec pomiaru) nie zalezy od modelu dipola -- bajtowo
+  ten sam wynik. Zmiana modelu przesuwa czasy zapadania Ps w eksperymentach 1 / 2 o < 1 % (ok. 0,3 sigma). W eksperymencie 7
+  tau_o/tau_p Ps spada z 204631 do 7291 (pomiar 1135,0): blizej pomiaru, ale nadal 6,4x za duzo; to jest wartosc modelowa
+  eksperymentu 7, nie kalibracja.
+DECYZJA: R1, R2, R3 TAK -> do walidacji autora (bash audits/data/section-1444/runs/val.sh, nic rownolegle). R5 TAK ->
+  zmiana przyjeta; R5 NIE -> wg preregu.

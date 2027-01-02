@@ -1,0 +1,88 @@
+  R1 old vs new 5H SAME
+  R1 old vs new 6mumu SAME
+  R1 old vs new 6pp SAME
+  R1 old vs new 7H SAME
+  R1 old vs new 7mumu SAME
+  R1 old vs new 7pp SAME
+  R1 old vs new 7tt SAME
+  R2 old vs new_leg 1 SAME
+  R2 old vs new_leg 2 SAME
+  R2 old vs new_leg L2 SAME
+  R2 old vs new_leg 5Ps SAME
+  R2 old vs new_leg 6 SAME
+  R2 old vs new_leg 7Ps SAME
+  R4 old vs new 1 DIFF
+  R4 old vs new 2 DIFF
+  R4 old vs new L2 DIFF
+  R4 old vs new 5Ps DIFF
+  R4 old vs new 6 SAME
+  R4 old vs new 7Ps DIFF
+R1 (GLOWNA): pary inne niz Ps old = new 7/7 -> TAK
+R2: new_leg = old 6; sonda new_leg = Ps 1439 (36 linii) True -> TAK
+R3: sonda new Ps kanal p jak mumu 1439 w 15/16 (rozne [9]) -> TAK
+== R4 (raport)
+  sonda new Ps para  10/16 ekspozycja 265.61 tau 26.6223 orb | mumu 1439 11/16 per bieg 15/16 p=0.515 | Ps 1439 (petla) 16/16 tau 0.993891
+  sonda new Ps ortho  3/16 ekspozycja 522.75 tau 194095 orb | mumu 1439 6/16 per bieg 13/16 p=0.193 | Ps 1439 (petla) 3/16 tau 203381
+  sonda new Ps tau_o/tau_p 7290.69 (pomiar 1135,0 -> model/pomiar 6.424; petla 1439: 204631)
+  eksp. 6 old     p-Ps tau 115.88 +/- 8.19399 ps | o-Ps tau 153.475 +/- 10.8523 ns   (pomiar 125,14 ps / 142,04 ns)
+  eksp. 6 new     p-Ps tau 115.88 +/- 8.19399 ps | o-Ps tau 153.475 +/- 10.8523 ns   (pomiar 125,14 ps / 142,04 ns)
+  eksp. 6 new_leg p-Ps tau 115.88 +/- 8.19399 ps | o-Ps tau 153.475 +/- 10.8523 ns   (pomiar 125,14 ps / 142,04 ns)
+  1: linii roznych 16
+      -  Kaplan-Meier median    1.71938 ps
+      -  Kaplan-Meier RMST      1.72332 +/- 0.0348105 ps  (area under S(t) out to 1.95619 ps)
+      -  mean of completed runs 1.72332 +/- 0.0348105 ps (sigma/mean = 0.0807985)
+      -  mean / closed form     0.0553704
+      +  Kaplan-Meier median    1.73442 ps
+      +  Kaplan-Meier RMST      1.73423 +/- 0.0338451 ps  (area under S(t) out to 1.95642 ps)
+      +  mean of completed runs 1.73423 +/- 0.0338451 ps (sigma/mean = 0.0780638)
+      +  mean / closed form     0.0557207
+      -  mean / eccentric form  0.996669
+      -  closed-form tail       0.000311052 ps of it, added from where the run stopped to the boundary (0.000180495 of the total)
+      -  frame drift at the stop  beta = 0.00581088 (summed per-orbit momentum residual of the retarded dipole sector, audits 110, 127);
+      -    diagnostic only since audit 382 -- the lab clock carries photon recoil alone (gamma-1 would be 1.68836e-05)
+      +  mean / eccentric form  1.00298
+      +  closed-form tail       0.000289121 ps of it, added from where the run stopped to the boundary (0.000166715 of the total)
+      +  frame drift at the stop  beta = 0.00502297 (summed per-orbit momentum residual of the retarded dipole sector, audits 110, 127);
+      +    diagnostic only since audit 382 -- the lab clock carries photon recoil alone (gamma-1 would be 1.26154e-05)
+  2: linii roznych 12
+      -  Kaplan-Meier median    0.00188623 ns
+      -  Kaplan-Meier RMST      0.00180979 +/- 6.92849e-05 ns  (area under S(t) out to 0.00223314 ns)
+      -  mean of completed runs 0.00180979 +/- 6.92849e-05 ns (sigma/mean = 0.153133)
+      -  mean / closed form     0.0581487
+      +  Kaplan-Meier median    0.00189533 ns
+      +  Kaplan-Meier RMST      0.00182579 +/- 6.37862e-05 ns  (area under S(t) out to 0.00223966 ns)
+      +  mean of completed runs 0.00182579 +/- 6.37862e-05 ns (sigma/mean = 0.139745)
+      +  mean / closed form     0.0586625
+      -  mean / eccentric form  1.04668
+      -  closed-form tail       3.32085e-07 ns of it, added from where the run stopped to the boundary (0.000183494 of the total)
+      +  mean / eccentric form  1.05593
+      +  closed-form tail       3.00404e-07 ns of it, added from where the run stopped to the boundary (0.000164534 of the total)
+  L2: linii roznych 8
+      -  Kaplan-Meier RMST      0.621026 +/- 8.58344e-05 ns  (area under S(t) out to 0.621327 ns)
+      -  mean of completed runs 0.621026 +/- 8.58344e-05 ns (sigma/mean = 0.000552855)
+      +  Kaplan-Meier RMST      0.621026 +/- 8.58356e-05 ns  (area under S(t) out to 0.621327 ns)
+      +  mean of completed runs 0.621026 +/- 8.58356e-05 ns (sigma/mean = 0.000552863)
+      -  closed-form tail       6.19775e-07 ns of it, added from where the run stopped to the boundary (9.97986e-07 of the total)
+      +  closed-form tail       6.1989e-07 ns of it, added from where the run stopped to the boundary (9.98171e-07 of the total)
+      -  T of the last resolved orbit    0.303966 +/- 2.14149e-12 fs
+      +  T of the last resolved orbit    0.303966 +/- 2.13458e-12 fs
+  5Ps: linii roznych 2
+      -Bookkeeping identity residual (not a conservation test): median 1.77788e-05; independent |dE_LL-vs-flux|/E_rad median 1.50057.
+      +Bookkeeping identity residual (not a conservation test): median 1.78639e-05; independent |dE_LL-vs-flux|/E_rad median 1.50071.
+  6: linii roznych 0
+  7Ps: linii roznych 14
+      -  para : contact entries 4/4, entry rate 0.971313 /orbit, <w_2gamma> at entry 0.999114, <w+(1-w)eps> 0.999114, tau = 1.03045 orbits = 3.13221e-16 s
+      -  ortho: contact entries 2/4, entry rate 0.0238405 /orbit, <w_2gamma> at entry 0, <w+(1-w)eps> 0.000897748, tau = 46722.8 orbits = 1.42022e-11 s
+      +  para : contact entries 4/4, entry rate 0.202093 /orbit, <w_2gamma> at entry 0.997686, <w+(1-w)eps> 0.997688, tau = 4.95968 orbits = 1.50757e-15 s
+      +  ortho: contact entries 2/4, entry rate 0.0244447 /orbit, <w_2gamma> at entry 0, <w+(1-w)eps> 0.000897748, tau = 45568 orbits = 1.38511e-11 s
+      -  tau_ortho/tau_para = 45342.3  (+/- 86.6025% from entry counts)
+      -    contact geometry alone: 40.7421  (no quantum counterpart: |psi(0)|^2 is spin-independent at leading order)
+      -    selection rule alone:   1112.91  (eps is LO QED THEORY, 1/1113.9; the measured
+      +  tau_ortho/tau_para = 9187.69  (+/- 86.6025% from entry counts)
+      +    contact geometry alone: 8.26735  (no quantum counterpart: |psi(0)|^2 is spin-independent at leading order)
+      +    selection rule alone:   1111.32  (eps is LO QED THEORY, 1/1113.9; the measured
+      -  para : 2 gamma 4, 3 gamma 0, <|S1+S2|>/hbar at contact 0.0275086
+      +  para : 2 gamma 4, 3 gamma 0, <|S1+S2|>/hbar at contact 0.0453191
+      -         max |sum k|c/W 8.32667e-17, max |sum E - W|/W 0
+      +         max |sum k|c/W 1.11293e-16, max |sum E - W|/W 0
+R5: czeka na walidacje autora

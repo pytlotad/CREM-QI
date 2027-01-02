@@ -1,0 +1,31 @@
+PREREG 1442 2027-01-02 05:43:23
+Audyt 1442 -- stale bezwzgledne w sektorze petli momentu magnetycznego (magneticDipoleRadius) -- skan offline, bez biegow,
+silnik bez zmian.
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1441).
+
+WIEDZA PRZED: 1441 -- petla 0,967 r* (tylko Ps) jest konieczna dla zachowania Ps w kanale p eksperymentu 7 (Ps bez petli
+  jak mumu 15/16), ale mumu i tt z petla nie zachowuja sie jak Ps (11/16, 4/16) i rozchodza sie miedzy soba (bez petli
+  rowne bieg w bieg). Z kodu przeczytalem: magneticDipoleRadius() (electrodynamics.hpp 3517-3535: 0,48341 x 2|mu1|/(|q1| c),
+  override CREM_MAGNETIC_RADIUS_SCALE x comptonBarrierRadius), wywolania twoChargeLimitDipoleElectricWithRate w 5104-5122
+  (literal 1.0e-5 = poleSeparationFraction, wzgledny) i poleDistanceScale 2928-2940 (max(pairNuclearCutoffRadius,
+  softening) / rawReferenceDistance). 1434 (ana1434.py) skanowal S1 / S2 w calym kodzie bez podzialu na sektor petli.
+ZAKRES (z gory): modules/*.hpp. Funkcje sektora petli P0 = funkcje, ktorych cialo zawiera 'magneticDipoleRadius' albo
+  identyfikator 'softening'; P1 = funkcje z modules/*.hpp wolane po nazwie z cial P0 (jeden poziom). Granice funkcji:
+  naglowek na glebokosci nawiasow 0 (heurystyka 1434) do powrotu do glebokosci 0. Wzorce w kodzie (bez komentarzy):
+  S1 nazwy stalych skali jednej czastki / bezwzglednych (lista 1434: bohrRadius, positroniumBohrRadius,
+     classicalElectronRadius, comptonBarrierRadius, chargeCloudRestRadius, reducedComptonWavelength, bohrMagneton,
+     electronGFactor, electronMass, positronMass, nuclearCutoff) + pairNuclearCutoffRadius (od 1438 w skali pary -> B);
+  S2 literaly z wykladnikiem e-9 ... e-30;
+  S3 predykaty pary: separationFloor, isPositronium, activePair ==, defaultPair;
+  S4 wielkosci tylko pierwszej czastki: firstMagneticMoment, firstCharge, firstMass, firstGyromagneticRatioOf (asymetria
+     pary; dla par o rownych masach bez znaczenia -- raport).
+  ana1442.py drukuje P0, P1 i trafienia (plik, linia, funkcja, wzorzec); osiagalnosc i skale sprawdzam recznie lancuchem
+  od retardedExternalForces przy eksperymencie 7, zapis w out/chains1442.txt.
+KLASYFIKACJA (jak 1434): A = wchodzi do sily / kroku / akceptacji kroku przy eksperymencie 7, aktywne przy petli > 0 i NIE
+  przeskalowane z para; B = przeskalowane z para, poza ta sciezka, raport albo nieaktywne.
+HIPOTEZY:
+  K1 (GLOWNA): w P0 u P1 jest co najmniej jedno trafienie klasy A.
+  K2 (raport): dla kazdego A stosunek do a_pair (Ps, mumu, tt) i do r*; czy tlumaczy, ze mumu != tt z petla.
+DECYZJA (z gory): K1 TAK -> kandydat: sonda na kopii skalujaca trafienie A z para przy petli dla mumu i tt (czy mumu = tt i
+  jak Ps). K1 NIE -> sektor petli bez stalych bezwzglednych; niejednolitosc z innego mechanizmu (np. tolerancje bledu
+  kroku, historia opoznien) -- nastepny krok r(t) biegu 5 mumu z petla i bez. Silnik bez zmian w obu.

@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Jeden magnes dla wszystkich — przyjęty (audyt 1445)
+
+Poprawiliśmy dwa testy programu tak, żeby sprawdzały oba sposoby liczenia magnesu, zamiast zakładać, że pozytonium musi liczyć go jako pętlę. Potem jeszcze raz wprowadziliśmy tę samą zmianę co w audycie 1444. Tym razem wszystkie 72 testy przeszły — i w nowym trybie, i ze starą pętlą włączoną przełącznikiem. Od teraz każda para — pozytonium, wodór, μ⁺μ⁻, p p̄, τ⁺τ⁻ — liczy magnes tym samym modelem. Czasy życia pozytonium porównywane z pomiarem się nie zmieniły, a stosunek czasów życia orto/para w eksperymencie 7 wynosi teraz 7 300 zamiast 205 000 (zmierzony 1135) — wciąż za dużo, ale już nie przez osobny model tylko dla pozytonium.
+
 #### Jeden magnes dla wszystkich: działa, ale testy jeszcze nie pozwalają (audyt 1444)
 
 Spróbowaliśmy w samym programie policzyć magnes pozytonium tak jak wszystkich innych par — jako punkt, nie pętlę. Inne pary nie zmieniły się nawet o jeden bajt, a pozytonium w stanie para zaczęło zachowywać się jak μ⁺μ⁻ (15 prób na 16). Czasy życia porównywane z pomiarem (eksperyment 6: para 115,9 ps wobec zmierzonych 125,14 ps, orto 153,5 ns wobec 142,04 ns) w ogóle się nie zmieniły, a stosunek czasów życia w eksperymencie 7 spadł z około 205 000 do 7 300 (zmierzony 1135). Pełny zestaw testów programu nie przeszedł jednak: dwa z 72 testów mają wpisane założenie, że pozytonium liczy magnes jako pętlę. Zgodnie z regułą ustaloną z góry zmianę cofnęliśmy; program działa jak przedtem. Żeby ją wprowadzić, najpierw trzeba osobno i jawnie poprawić te dwa testy.

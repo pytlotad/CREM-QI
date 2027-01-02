@@ -35,3 +35,21 @@ HIPOTEZY:
 DECYZJA (z gory): H0, V1, V2 TAK -> zmiana przyjeta (jeden model dipola magnetycznego dla wszystkich par, petla Ps za
   CREM_LEGACY_PS_MAGNETIC_LOOP=1); dokumentacja z wierszem przelacznika w sekcji 8 i uwaga przy opisie petli. Inaczej
   NIE -> silnik i walidacja cofniete do stanu przed 1445; bez dalszych prob w tym audycie.
+
+UZUPELNIENIE 1 (2027-01-02 10:36:23)
+CZASY: walidacja autora (runs/val.sh): tryb domyslny zakonczony 10:26, tryb z petla 10:34; analiza ana1445.py po obu.
+ODSTEPSTWA: brak. (Kod: w ana1445.py commit kodu czytany jako HEAD zamiast pliku code_commit.txt -- zmiana przed
+  commitem kodu, bez wplywu: po kodzie silnik sie nie zmienial.)
+WYNIKI (out/ana1445.txt):
+  H0: diff silnika a2fbbd91..HEAD = diff a2fbbd91..2e9820c4 (8863 B) bajtowo; Makefile: glowne binarium bez
+      POSITRONIUM_ENABLE_FIELD_VALIDATION; sonda p1439 bez maxwell_validation.
+  V1 (domyslna): 72/72 PASS, EXIT 0; test (a) galaz punkt, reszta 2,19e-10 (prog 1e-8); test (b) 4,67e-8 / 0 / 1,91e-4.
+  V2 (CREM_LEGACY_PS_MAGNETIC_LOOP=1): 72/72 PASS, EXIT 0; test (a) galaz petla, reszta 1,58e-10; test (b) 0 / 0 / 0.
+  R: V2 wobec 1438: 13 linii roznych -- nowa linia wydruku testu (a), czasy zegarowe (validation wall, field-step rate,
+     s/ps, 388 s), branch speedup i coherent/LL cost (miary kosztu, zmienne miedzy biegami tego samego kodu: w V1 1,0047,
+     w 1444 1,0014); zadna liczba fizyczna. V1 wobec 1438: 89 linii -- te same diagnostyki co w 1444 (dalsze cyfry,
+     np. raw dE 5,41e-6 -> 5,48e-6, M1 orbit avg 9,44e20 -> 9,65e20, far R 3,1e-8 -> 1,1e-7) plus linia testu (a).
+WERDYKTY: H0 TAK, V1 TAK, V2 TAK.
+PO FAKCIE (nie werdykt): wyniki regresji 1444 (R1 7/7, R2 6/6 + 36 linii, R3 15/16, R4) obowiazuja dla tego kodu (H0).
+DECYZJA: wg preregu zmiana przyjeta: jeden model dipola magnetycznego (regularyzowany dipol punktowy) dla wszystkich par,
+  petla Ps za CREM_LEGACY_PS_MAGNETIC_LOOP=1. Dokumentacja z wierszem przelacznika w sekcji 8 i uwaga przy opisie petli.

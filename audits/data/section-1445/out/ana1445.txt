@@ -1,0 +1,110 @@
+H0: diff silnika 1445 == 1444 (8863 B) True; glowne binarium i sonda bez maxwell_validation -> TAK
+V1 validation1445_default.txt: checks 72/72, EXIT 0, FAILED []; moving magnetization ('point', '2.1922367e-10'); reg-radius scan 4.666259e-08 / 0 / 0.00019111266
+V2 validation1445_loop.txt: checks 72/72, EXIT 0, FAILED []; moving magnetization ('loop', '1.5800236e-10'); reg-radius scan 0 / 0 / 0
+V1 (GLOWNA): domyslna 72/72 PASS EXIT 0, galaz punkt -> TAK
+V2: z petla 72/72 PASS EXIT 0, galaz petla -> TAK
+== raport: roznice wobec validation1438.txt
+  V1: linii roznych 89
+    -particle boost x/v:4.2131717e-14 / 2.485562e-16
+    +particle boost x/v:4.2131717e-14 / 2.4855615e-16
+    -covariant BMT:    1.6317614e-12
+    +covariant BMT:    1.6317633e-12
+    -secular spin coarse/fine/ref: 2.9122943e-06 / 7.1063347e-07  (2/3/5 substeps)
+    -secular s-state exact/substepped: 1.4772447e-06  (1/65 substeps; opt-in, not enforced, audit 385)
+    -secular external dJ/hbar: 0.08389564
+    -secular eccentric BMT/orbit: 9.4089514e-10 / 5.8253277e-09  (e^2=0.945, nodes=512, reference ratio=128x)
+    -role routing:     0  (obrot 4.6669861e-06)
+    -particle boost F/R:5.8117285e-13 / 4.0708405e-06
+    -dipole grad boost F:2.466497e-09 / 2.466497e-09  (265.671 with the coupling's former relative minus)
+    +secular spin coarse/fine/ref: 2.9122945e-06 / 7.106335e-07  (2/3/5 substeps)
+    +secular s-state exact/substepped: 1.477176e-06  (1/65 substeps; opt-in, not enforced, audit 385)
+    +secular external dJ/hbar: 0.083896655
+    +secular eccentric BMT/orbit: 9.5704033e-10 / 5.8253277e-09  (e^2=0.945, nodes=512, reference ratio=128x)
+    +role routing:     0  (obrot 4.666998e-06)
+    +particle boost F/R:5.8118336e-13 / 4.0707921e-06
+    +dipole grad boost F:2.4665811e-09 / 2.4665811e-09  (265.671 with the coupling's former relative minus)
+    -    same on the trajectory states, state / boosted tensor: 400.60756 / 8.8193171e-12
+    -    DU/Dt boost ratio 0.93675778 vs 1/gamma 0.9367497
+    -boost accumulated R:2.0223222e-06 (restE=1.4941094e-26, movingE=1.5949926e-26, expectedE=1.5949932e-26)
+    +    same on the trajectory states, state / boosted tensor: 400.58473 / 1.583378e-11
+    +    DU/Dt boost ratio 0.93675738 vs 1/gamma 0.9367497
+    +boost accumulated R:2.0222936e-06 (restE=1.4941094e-26, movingE=1.5949926e-26, expectedE=1.5949932e-26)
+    -tensor grad static:3.0771119e-08
+    -dipole coupling inv:1.2333498e-10
+    +tensor grad static:3.0770752e-08
+    +dipole coupling inv:1.4632955e-10
+    -dipole boosted-static B (beta=0.9995/0.9999): 3.7643365e-08 / 1.8764686e-07
+    +dipole boosted-static B (beta=0.9995/0.9999): 3.764313e-08 / 1.8764568e-07
+    -branch speedup:     1.6963798
+    +branch speedup:     1.7028319
+    -pair-field IDENTITY:0 / 0 / 0
+    -raw dE/dP/dJ:       5.4137781e-06 / 2.113633e-11 / 1.5228841e-06  (IDENTITY closes by construction; raw is the measurement)
+    +pair-field IDENTITY:0 / 0 / 4.1014471e-26
+    +raw dE/dP/dJ:       5.4815627e-06 / 2.396904e-11 / 1.5701493e-06  (IDENTITY closes by construction; raw is the measurement)
+    -reaction/flux dE:   0.49644707
+    -LL validity |F|:    7.991589e-05
+    -reaction raw off/LL/C:8.5579882e-07 / 4.252382e-07 / 4.252382e-07
+    -  of which dE_mech/|E| = 1.7457896e-08 and E_rad/|E| = 8.3834092e-07 (reaction off, so no force removes that flux from the mechanics)
+    -  refinement ratio (full/half; ~1 means the residual is PHYSICAL, not discretization): 1.0081784 / 1.0165956 / 1.0165956
+    -reaction flux off/LL/C:1 / 0.48877403 / 0.48877403
+    -reaction mism/E_mech:8.3834092e-07 / 4.0975926e-07 / 4.0975926e-07
+    -reaction step off/LL/C:8.166765e-11 / 8.1712861e-11 / 8.1712861e-11
+    -coherent/LL cost:   0.98898767
+    -automatic raw/flux/step:4.252382e-07 / 0.48877403 / 8.1712861e-11
+    -auto smooth/kR/w:   0.0003935766 / 0.049305775 / 1
+    +reaction/flux dE:   0.49681502
+    +LL validity |F|:    7.9920948e-05
+    +reaction raw off/LL/C:8.5738425e-07 / 4.2668696e-07 / 4.2668696e-07
+    +  of which dE_mech/|E| = 1.8146257e-08 and E_rad/|E| = 8.39238e-07 (reaction off, so no force removes that flux from the mechanics)
+    +  refinement ratio (full/half; ~1 means the residual is PHYSICAL, not discretization): 1.0082442 / 1.016705 / 1.016705
+    +reaction flux off/LL/C:1 / 0.48915959 / 0.48915959
+    +reaction mism/E_mech:8.39238e-07 / 4.105213e-07 / 4.105213e-07
+    +reaction step off/LL/C:8.2488696e-11 / 8.2617757e-11 / 8.2617757e-11
+    +coherent/LL cost:   1.0046517
+    +automatic raw/flux/step:4.2668696e-07 / 0.48915959 / 8.2617757e-11
+    +auto smooth/kR/w:   0.00039180314 / 0.049325101 / 1
+    -exchange gap o/p:   0 / 0.85432215  (ortho exact by parity, para O(1))
+    +exchange gap o/p:   0 / 0.85449383  (ortho exact by parity, para O(1))
+    -para libration cos:  0.79896327 .. 0.99987343  (|S| up to 0.31704632 hbar; returns, not destroyed)
+    +para libration cos:  0.7989656 .. 0.99987699  (|S| up to 0.31704448 hbar; returns, not destroyed)
+    -M1 orbit avg 512/1k/2k: 9.4396962e+20 / 9.6014013e+20 / 9.6423495e+20  (order 3.9490168, vs naive x1.3293357e+14)
+    +M1 orbit avg 512/1k/2k: 9.6516852e+20 / 9.8172842e+20 / 9.8592198e+20  (order 3.9488827, vs naive x1.3195314e+14)
+    -far deg 7/11/17:    0.00092053471 / 0.00048628824 / 0.00023770826
+    +far deg 7/11/17:    0.00092083857 / 0.0004861187 / 0.00023790146
+    -far R=1e4/5/6 a0:   3.1280687e-08 / 2.5176947e-08 / 0
+    +far R=1e4/5/6 a0:   1.135507e-07 / 1.0259284e-07 / 0
+    -near R=1e4/5/6 a0:  1.8173838e-06 / 1.8175083e-07 / 1.8175194e-08
+    -step tol=1e-5/6/7:  5.6202391e-06 / 1.4480858e-06 / 4.6906029e-07
+    +near R=1e4/5/6 a0:  1.7707573e-06 / 1.7708773e-07 / 1.7708663e-08
+    +step tol=1e-5/6/7:  5.6267101e-06 / 1.4540753e-06 / 4.7154554e-07
+    -history 4/8 vs 16: 1.4636606e-07 / 2.2426225e-13
+    -history construct early/settled: 1.2115686e-07 / 1.4636606e-07
+    +history 4/8 vs 16: 1.4638112e-07 / 2.418065e-13
+    +history construct early/settled: 1.2105079e-07 / 1.4638112e-07
+    -reg-radius scan .5/1/2 residual: 0 / 0 / 0
+    +moving magnetization (point): 2.1922367e-10
+    +reg-radius scan .5/1/2 residual: 4.666259e-08 / 0 / 0.00019111266
+    -validation wall:    67.578466 s
+    -field-step rate:    3.4922367 steps/s
+    +validation wall:    61.66211 s
+    +field-step rate:    3.8273098 steps/s
+    -estimated s/ps:     5.9153837e+08
+    +estimated s/ps:     5.3975039e+08
+    -  worst |tau/tau_1s - 1| 2.79341e-11 (limit 1e-5), worst 3d line - 2p line 1.77636e-15 eV (limit 1e-8), closest 2p lines 1.81377e-05 eV (> 1e-6), 387.795 s
+    +  worst |tau/tau_1s - 1| 2.79339e-11 (limit 1e-5), worst 3d line - 2p line 1.77636e-15 eV (limit 1e-8), closest 2p lines 1.81377e-05 eV (> 1e-6), 361.098 s
+    -Langer start from dynamics (audit 647): o-Ps from n = 2.3, L = 1.38 hbar -> photons 1, 2p -> 1s line 5.101741128 eV (table 5.1017411), tau/tau_1s - 1 2.79743e-11
+    +Langer start from dynamics (audit 647): o-Ps from n = 2.3, L = 1.38 hbar -> photons 1, 2p -> 1s line 5.101741128 eV (table 5.1017411), tau/tau_1s - 1 2.79148e-11
+  V2: linii roznych 13
+    -branch speedup:     1.6963798
+    +branch speedup:     1.7584469
+    -coherent/LL cost:   0.98898767
+    +coherent/LL cost:   1.0023895
+    +moving magnetization (loop): 1.5800236e-10
+    -validation wall:    67.578466 s
+    -field-step rate:    3.4922367 steps/s
+    +validation wall:    68.628427 s
+    +field-step rate:    3.4388083 steps/s
+    -estimated s/ps:     5.9153837e+08
+    +estimated s/ps:     6.0072904e+08
+    -  worst |tau/tau_1s - 1| 2.79341e-11 (limit 1e-5), worst 3d line - 2p line 1.77636e-15 eV (limit 1e-8), closest 2p lines 1.81377e-05 eV (> 1e-6), 387.795 s
+    +  worst |tau/tau_1s - 1| 2.79341e-11 (limit 1e-5), worst 3d line - 2p line 1.77636e-15 eV (limit 1e-8), closest 2p lines 1.81377e-05 eV (> 1e-6), 388.352 s

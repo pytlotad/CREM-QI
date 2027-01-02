@@ -16564,6 +16564,8 @@ LIMITS.  Wodor, nie pozytonium (model ogolny); 3 ziarna, prog deterministyczny.
 1443b. DECYZJA.  Roznica Ps / ciezkie pary = wybor modelu dipola magnetycznego; decyzja autora o jednym modelu. Silnik bez zmian.
 1444.  Zmiana silnika: dipol punktowy dla wszystkich par (petla Ps za CREM_LEGACY_PS_MAGNETIC_LOOP=1): R1 TAK 7/7, R2 TAK, R3 TAK 15/16, R5 NIE (70/72).
 1444b. DECYZJA.  Kod cofniety (a2fbbd91); dwa testy walidacji zakladaja petle Ps -- osobny prereg przed powtorzeniem. Silnik bez zmian.
+1445.  Dwa testy walidacji wg magneticLoopSector(); zmiana silnika 1444 ponownie (ten sam diff): H0 TAK, V1 72/72, V2 72/72 (petla).
+1445b. DECYZJA.  Zmiana przyjeta: dipol punktowy dla wszystkich par, petla Ps za CREM_LEGACY_PS_MAGNETIC_LOOP=1. Ps tau_o/tau_p (eksp. 7) 7291.
 1143b. DECYZJA (autor).  Czynnik L / (L - MS2) wyprowadzony we wszystkich stanach (proton skonczony); a_e import.
 1142. Poprawka mu -> mu^2 i proba g = 1 przy k 1,0 (section-1142; 5 biegow).
 1142a. WYNIK.  H1142c TAK, H1142p TAK (2P1/2 -4,174 / -4,113, 2P3/2 +2,142 / +2,153 MHz wobec -4,273 / +2,048), H1142f NIE (przewidziane).

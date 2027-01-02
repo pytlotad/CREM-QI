@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Winny jest „magnes z rozmiarem”, ale nie do końca (audyt 1441)
+
+W pozytonium magnes każdej cząstki ma w programie kształt małej pętli, a w cięższych parach jest punktem. Zrobiliśmy dwie próby na kopii programu. Gdy pozytonium dostało magnes punktowy, zaczęło się zachowywać jak μ⁺μ⁻ (15 prób na 16 zgodnych). Czyli to pętla ściąga pozytonium bliżej. Ale gdy pętlę dostały μ⁺μ⁻ i τ⁺τ⁻, nie zaczęły się zachowywać jak pozytonium, a do tego przestały być podobne do siebie. Znaczy to, że w części programu liczącej magnes-pętlę siedzi jeszcze coś, co nie przelicza się do rozmiaru pary — tej części dotąd używało tylko pozytonium. Stosunek czasów życia orto / para pozytonium bardzo od tej pętli zależy: z nią wychodzi około 205 000, bez niej około 7 300 (zmierzony: 1135).
+
 #### To nie osłona (audyt 1440)
 
 Sprawdziliśmy jedyną rzecz w programie, o której wiedzieliśmy, że działa tylko dla pozytonium: numeryczną „osłonę”, która wygładza przyciąganie na bardzo małych odległościach. Po jej wyłączeniu pozytonium zachowuje się dokładnie tak samo — nadal dochodzi do zetknięcia za każdym razem. To nie ona. Przy okazji wyszło, że jest druga rzecz tylko dla pozytonium: magnes każdej cząstki ma w pozytonium skończony rozmiar, a w cięższych parach jest punktowy. Tego jeszcze nie sprawdzaliśmy.

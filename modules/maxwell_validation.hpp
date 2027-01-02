@@ -3286,9 +3286,17 @@ inline int runMaxwellSelfTest(
         return std::max((field.magnetic-expectedMagnetic).norm()/expectedMagnetic.norm(),
                         (field.electric-expectedElectric).norm()/expectedElectric.norm());
     };
+    // Audit 1445: only the loop sector (CREM_LEGACY_PS_MAGNETIC_LOOP=1) has a
+    // magnetization term; it is checked at 1 and 2 r* as before.  The default
+    // point dipole has none, and its regularized core is by construction a
+    // non-covariant blend, so the same boost identity is checked for the bare
+    // point dipole (magneticDipoleRadius() = 0) at 10 and 20 r*, where the
+    // regularization weight equals 1 to 1e-14.
+    const bool movingMagnetizationLoop=magneticLoopSector();
     double movingMagnetizationWorst=0.0;
     for(double beta:{0.05,0.3})
-        for(double radius:{1.0,2.0})
+        for(double radius:movingMagnetizationLoop
+                ?std::array<double,2>{1.0,2.0}:std::array<double,2>{10.0,20.0})
             movingMagnetizationWorst=std::max(movingMagnetizationWorst,
                 movingMagnetizationResidual(beta,radius));
     const bool movingMagnetizationOk=std::isfinite(movingMagnetizationWorst)
@@ -5664,7 +5672,8 @@ inline int runMaxwellSelfTest(
         // dipole and the magnetic regularization radius must not reach the
         // trajectory at all (section 66): exactly zero.  Without a floor
         // the radius is the regulator and must be felt.
-        &&(separationFloor()>0.0
+        // Audit 1445: the loop sector, not the floor alone, decides this.
+        &&(magneticLoopSector()
             ?(regularizationTrajectoryResiduals[0]==0.0
               &&regularizationTrajectoryResiduals[2]==0.0)
             :(regularizationTrajectoryResiduals[0]>1.0e-12
@@ -6069,6 +6078,8 @@ inline int runMaxwellSelfTest(
               << "cutoff event residuals: " << cutoffEventResiduals[0]
               << " / " << cutoffEventResiduals[1] << " / "
               << cutoffEventResiduals[2] << '\n'
+              << "moving magnetization (" << (movingMagnetizationLoop?"loop":"point")
+              << "): " << movingMagnetizationWorst << '\n'
               << "reg-radius scan .5/1/2 residual: "
               << regularizationTrajectoryResiduals[0] << " / "
               << regularizationTrajectoryResiduals[1] << " / "

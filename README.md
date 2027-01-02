@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Poprawka w programie: każda para w swojej skali (audyt 1438)
+
+Poprawkę sprawdzoną w kopii wprowadziliśmy do samego programu. Liczba 10 fm w obliczeniach sił jest teraz przeliczana do rozmiaru każdej pary, tak że dla każdej pary wynosi tę samą część jej promienia. Dla pozytonium to dokładnie te same 10 fm, więc wyniki pozytonium i wodoru nie zmieniły się nawet o jeden bajt. Ciężkie pary (μ⁺μ⁻, p p̄, τ⁺τ⁻) w eksperymencie 7 po raz pierwszy w ogóle dochodzą do zetknięcia i anihilują. Ich stosunki czasów życia orto / para wciąż różnią się od siebie i od pozytonium, a cztery biegi na stan to za mało, żeby wiedzieć, czy to coś realnego. Pełna kontrola programu przeszła (72 / 72). Stary stan przywraca `CREM_LEGACY_NUCLEAR_CUTOFF=1`.
+
 #### Prawie cała różnica wyjaśniona (audyt 1437)
 
 Wszystkie miejsca w obliczeniach sił, w których siedziała liczba 10 fm, przeskalowaliśmy do rozmiaru pary (znowu tylko w kopii programu). Przy każdej kolejnej poprawce para μ⁺μ⁻ zachowywała się coraz bardziej jak pozytonium: 0, potem 5, 6 i w końcu 7 przypadków zgodnych na 8. W stanie para zgodność jest już pełna. Jeden przypadek w stanie orto i czasy dojścia do zetknięcia wciąż się różnią, więc został jeszcze jakiś drobniejszy element.

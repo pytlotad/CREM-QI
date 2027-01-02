@@ -44,3 +44,12 @@ PO FAKCIE (nie werdykt): ciezkie pary w eksperymencie 7 po raz pierwszy w ogole 
   stosunki tau_o/tau_p (24,6; 0,72; 7,7) nie sa jednak jednolite z Ps (45342) -- reszta niejednolitosci ma inne zrodlo
   (4 biegi na kanal, bledy 70-87 %). Zaden pomiar nie dotyczy tych par; to spojnosc modelu, nie zgodnosc z eksperymentem.
 DECYZJA: po R5 TAK -> zmiana przyjeta; R5 NIE -> kod cofniety.
+
+UZUPELNIENIE 2 (2027-01-02 02:45:46)
+CZASY: walidacja uruchomiona przez autora (runs/val.sh), out/validation1438.txt 2027-01-02 02:41.
+ODSTEPSTWA: brak.
+WYNIKI: Enforced checks 72/72, validation verdict PASS, EXIT 0.
+WERDYKTY: R5 TAK. R1 TAK, R2 TAK, R3 TAK (UZUPELNIENIE 1).
+PO FAKCIE (nie werdykt): brak nowych.
+DECYZJA: zmiana przyjeta. pairNuclearCutoffRadius = nuclearCutoff x a_pair / a_Ps na osmiu miejscach sciezki sil;
+  CREM_LEGACY_NUCLEAR_CUTOFF=1 przywraca 10 fm. Nastepny krok (kandydat): wiecej biegow eksperymentu 7 dla wszystkich par.

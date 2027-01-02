@@ -1,0 +1,31 @@
+CREM attribution: publications based on this program or modified versions should cite https://github.com/pytlotad/CREM-QI and credit Tadeusz Slawomir Pytlos (tadeusz.slawomir.pytlos@gmail.com).
+External magnetic field: none.
+Charge radiation reaction: individual (reduced-order Landau-Lifshitz per particle).
+Trajectory integrator: adaptive symmetric second-order step.
+Pair: muon + antimuon (reduced mass 103.384 m_e, Bohr radius 0.00967266 a0, binding 1406.61 eV).
+Starting separation: a_n = 1 a_pair (n = 1) = 0.511855 pm -- an initial condition for the classical inspiral, not a claimed energy eigenstate.
+Running 4 paired contact-annihilation trajectories on 4 workers (J0 = 0.07, window 40 orbits, spins quantized).
+  Radiation reaction is DISABLED for this experiment (conservative dynamics, whatever the header above says).
+contact pairs: 4/4
+
+Contact barrier annihilation (statistical experiment 7; --phenomenon 6 --contact-barrier is an alias)
+  imports: annihilation at first entry into r <= r* = 9.34886e-16 m; 3 gamma suppression eps = 0.000897748 = 1/1113.9 (Ore-Powell)
+  absolute times are NOT physical (every entry annihilates); read the ratio
+
+  para : contact entries 4/4, entry rate 0.561068 /orbit, <w_2gamma> at entry 0.996031, <w+(1-w)eps> 0.997357, tau = 1.78704 orbits = 2.62709e-18 s
+  ortho: contact entries 3/4, entry rate 0.0681953 /orbit, <w_2gamma> at entry 0, <w+(1-w)eps> 0.334231, tau = 43.8731 orbits = 6.4497e-17 s
+
+  tau_ortho/tau_para = 24.5507  (+/- 76.3763% from entry counts)
+    contact geometry alone: 8.22736  (no quantum counterpart: |psi(0)|^2 is spin-independent at leading order)
+    selection rule alone:   2.98404  (eps is LO QED THEORY, 1/1113.9; the measured
+                            lifetimes put the full rate ratio at 1135.0, 1.9% higher)
+    measured:               1135.0 (142.04 ns, Vallery et al. PRL 90, 203402 (2003) /
+                            125.14 ps, Al-Ramadhan & Gidley PRL 72, 1632 (1994))
+    model's own prediction is the geometry factor; experiment requires it to be ~1
+
+  Annihilation photons (rest frame; 2 gamma axis isotropic; 3 gamma plane normal ~ 1 - cos^2/3 about S at contact, audit 320)
+  para : 2 gamma 4, 3 gamma 0, <|S1+S2|>/hbar at contact 0.0601331
+         max |sum k|c/W 0, max |sum E - W|/W 0
+  ortho: 2 gamma 0, 3 gamma 0, <|S1+S2|>/hbar at contact 0, e+ e- 3 (import 28)
+         max |sum k|c/W 0, max |sum E - W|/W 0
+  generator self-test (200000 draws, S = z): <P2> -0.0685595 (exact -0.05, sd 0.001), <S.(k1 x k2)> -0.00136344 (0), <x1> 0.672322 (2/3), max |sum k|c/W 7.80959e-16 [over 555 three-photon draws; 199445 e+ e- draws skipped, import 28]

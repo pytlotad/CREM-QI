@@ -1,0 +1,82 @@
+  R1 old vs new 1 SAME
+  R1 old vs new 2 SAME
+  R1 old vs new L2 SAME
+  R1 old vs new 5Ps SAME
+  R1 old vs new 5H SAME
+  R1 old vs new 6 SAME
+  R1 old vs new 7Ps SAME
+  R1 old vs new 7H SAME
+  R2 old vs new_leg 6mumu SAME
+  R2 old vs new_leg 6pp SAME
+  R2 old vs new_leg 7mumu SAME
+  R2 old vs new_leg 7pp SAME
+  R2 old vs new_leg 7tt SAME
+  R4 old vs new 6mumu SAME
+  R4 old vs new 6pp SAME
+  R4 old vs new 7mumu DIFF
+  R4 old vs new 7pp DIFF
+  R4 old vs new 7tt DIFF
+R1 (GLOWNA): TAK
+R2: TAK
+R3: new 7mumu para (4, 4, '1.78704') orto (3, 4, '43.8731') (1437 T: 4/4 tau 1.78704, 3/4 tau 43.8731) -> TAK
+== R4 (raport)
+  old_7mumu.txt      para (0, 4, None)  orto (0, 4, None)
+  new_7mumu.txt      para (4, 4, '1.78704')  orto (3, 4, '43.8731')
+  new_leg_7mumu.txt  para (0, 4, None)  orto (0, 4, None)
+  old_7pp.txt        para (0, 4, None)  orto (0, 4, None)
+  new_7pp.txt        para (4, 4, '1.88332')  orto (4, 4, '1.36102')
+  new_leg_7pp.txt    para (0, 4, None)  orto (0, 4, None)
+  old_7tt.txt        para (0, 4, None)  orto (0, 4, None)
+  new_7tt.txt        para (4, 4, '2.83325')  orto (3, 4, '21.7392')
+  new_leg_7tt.txt    para (0, 4, None)  orto (0, 4, None)
+  old_6mumu.txt:
+              tau (MLE = mean t) 0.560436 +/- 0.0396288 ps, median/ln2 0.518538 ps, sd/mean 0.977466 (exponential: 1)
+              KS vs Exp(tau): D = 0.052554, p = 0.627266 (conservative, tau fitted)
+              t/tau bins: [0,0.5) 83/78.69  [0.5,1.0) 43/47.73  [1,1.5) 31/28.95  [1.5,2.0) 16/17.56  [2,3.0) 17/17.11  [3,4.0) 5/6.294  [4,inf) 5/3.663
+              tau (MLE = mean t) 0.0019465 +/- 0.000137639 ns, median/ln2 0.00177463 ns, sd/mean 1.08975 (exponential: 1)
+              KS vs Exp(tau): D = 0.0529225, p = 0.618421 (conservative, tau fitted)
+              t/tau bins: [0,0.5) 85/78.69  [0.5,1.0) 47/47.73  [1,1.5) 24/28.95  [1.5,2.0) 13/17.56  [2,3.0) 16/17.11  [3,4.0) 12/6.294  [4,inf) 3/3.663
+       tau_ortho/tau_para = 3.47319 +/- 10%  (selection rule 1/eps = 1113.9; measured 1135.0 from the two lifetimes above)
+       Annihilation photons (rest frame; 2 gamma axis isotropic; 3 gamma plane normal ~ 1 - cos^2/3 about S at contact, audit 320)
+       para : 2 gamma 200, 3 gamma 0, <|S1+S2|>/hbar at contact 0
+       ortho: 2 gamma 0, 3 gamma 0, <|S1+S2|>/hbar at contact 0, e+ e- 200 (import 28)
+       generator self-test (200000 draws, S = z): <P2> -0.0685595 (exact -0.05, sd 0.001), <S.(k1 x k2)> -0.00136344 (0), <x1> 0.672322 (2/3), max |sum k|c/W 7.80959
+     Experiment 6 plots (audit 391): <O_CPT> = 0 +/- 0 over 0 o-Ps 3 gamma decays; 0 three-photon energy fractions
+  new_6mumu.txt:
+              tau (MLE = mean t) 0.560436 +/- 0.0396288 ps, median/ln2 0.518538 ps, sd/mean 0.977466 (exponential: 1)
+              KS vs Exp(tau): D = 0.052554, p = 0.627266 (conservative, tau fitted)
+              t/tau bins: [0,0.5) 83/78.69  [0.5,1.0) 43/47.73  [1,1.5) 31/28.95  [1.5,2.0) 16/17.56  [2,3.0) 17/17.11  [3,4.0) 5/6.294  [4,inf) 5/3.663
+              tau (MLE = mean t) 0.0019465 +/- 0.000137639 ns, median/ln2 0.00177463 ns, sd/mean 1.08975 (exponential: 1)
+              KS vs Exp(tau): D = 0.0529225, p = 0.618421 (conservative, tau fitted)
+              t/tau bins: [0,0.5) 85/78.69  [0.5,1.0) 47/47.73  [1,1.5) 24/28.95  [1.5,2.0) 13/17.56  [2,3.0) 16/17.11  [3,4.0) 12/6.294  [4,inf) 3/3.663
+       tau_ortho/tau_para = 3.47319 +/- 10%  (selection rule 1/eps = 1113.9; measured 1135.0 from the two lifetimes above)
+       Annihilation photons (rest frame; 2 gamma axis isotropic; 3 gamma plane normal ~ 1 - cos^2/3 about S at contact, audit 320)
+       para : 2 gamma 200, 3 gamma 0, <|S1+S2|>/hbar at contact 0
+       ortho: 2 gamma 0, 3 gamma 0, <|S1+S2|>/hbar at contact 0, e+ e- 200 (import 28)
+       generator self-test (200000 draws, S = z): <P2> -0.0685595 (exact -0.05, sd 0.001), <S.(k1 x k2)> -0.00136344 (0), <x1> 0.672322 (2/3), max |sum k|c/W 7.80959
+     Experiment 6 plots (audit 391): <O_CPT> = 0 +/- 0 over 0 o-Ps 3 gamma decays; 0 three-photon energy fractions
+  old_6pp.txt:
+              tau (MLE = mean t) 0.0631105 +/- 0.00446258 ps, median/ln2 0.0583923 ps, sd/mean 0.977466 (exponential: 1)
+              KS vs Exp(tau): D = 0.052554, p = 0.627266 (conservative, tau fitted)
+              t/tau bins: [0,0.5) 83/78.69  [0.5,1.0) 43/47.73  [1,1.5) 31/28.95  [1.5,2.0) 16/17.56  [2,3.0) 17/17.11  [3,4.0) 5/6.294  [4,inf) 5/3.663
+              tau (MLE = mean t) 0.000109745 +/- 7.76012e-06 ns, median/ln2 0.000100054 ns, sd/mean 1.08975 (exponential: 1)
+              KS vs Exp(tau): D = 0.0529225, p = 0.618421 (conservative, tau fitted)
+              t/tau bins: [0,0.5) 85/78.69  [0.5,1.0) 47/47.73  [1,1.5) 24/28.95  [1.5,2.0) 13/17.56  [2,3.0) 16/17.11  [3,4.0) 12/6.294  [4,inf) 3/3.663
+       tau_ortho/tau_para = 1.73893 +/- 10%  (selection rule 1/eps = 1113.9; measured 1135.0 from the two lifetimes above)
+       Annihilation photons (rest frame; 2 gamma axis isotropic; 3 gamma plane normal ~ 1 - cos^2/3 about S at contact, audit 320)
+       para : 2 gamma 200, 3 gamma 0, <|S1+S2|>/hbar at contact 0
+       ortho: 2 gamma 0, 3 gamma 0, <|S1+S2|>/hbar at contact 0, e+ e- 100, mu+ mu- 100 (import 28)
+     Experiment 6 plots (audit 391): <O_CPT> = 0 +/- 0 over 0 o-Ps 3 gamma decays; 0 three-photon energy fractions
+  new_6pp.txt:
+              tau (MLE = mean t) 0.0631105 +/- 0.00446258 ps, median/ln2 0.0583923 ps, sd/mean 0.977466 (exponential: 1)
+              KS vs Exp(tau): D = 0.052554, p = 0.627266 (conservative, tau fitted)
+              t/tau bins: [0,0.5) 83/78.69  [0.5,1.0) 43/47.73  [1,1.5) 31/28.95  [1.5,2.0) 16/17.56  [2,3.0) 17/17.11  [3,4.0) 5/6.294  [4,inf) 5/3.663
+              tau (MLE = mean t) 0.000109745 +/- 7.76012e-06 ns, median/ln2 0.000100054 ns, sd/mean 1.08975 (exponential: 1)
+              KS vs Exp(tau): D = 0.0529225, p = 0.618421 (conservative, tau fitted)
+              t/tau bins: [0,0.5) 85/78.69  [0.5,1.0) 47/47.73  [1,1.5) 24/28.95  [1.5,2.0) 13/17.56  [2,3.0) 16/17.11  [3,4.0) 12/6.294  [4,inf) 3/3.663
+       tau_ortho/tau_para = 1.73893 +/- 10%  (selection rule 1/eps = 1113.9; measured 1135.0 from the two lifetimes above)
+       Annihilation photons (rest frame; 2 gamma axis isotropic; 3 gamma plane normal ~ 1 - cos^2/3 about S at contact, audit 320)
+       para : 2 gamma 200, 3 gamma 0, <|S1+S2|>/hbar at contact 0
+       ortho: 2 gamma 0, 3 gamma 0, <|S1+S2|>/hbar at contact 0, e+ e- 100, mu+ mu- 100 (import 28)
+     Experiment 6 plots (audit 391): <O_CPT> = 0 +/- 0 over 0 o-Ps 3 gamma decays; 0 three-photon energy fractions
+R5: czeka na walidacje autora

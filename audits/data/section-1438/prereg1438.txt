@@ -24,3 +24,23 @@ HIPOTEZY:
   R5: walidacja autora (runs/val.sh) PASS, EXIT 0.
 DECYZJA (z gory): R1, R2, R3, R5 TAK -> zmiana przyjeta (dynamika ciezkich par bez stalej 10 fm). R1 NIE tylko w 1 / 2 przez
   cenzure zegarowa -> powtorka tych zadan old vs old przed wnioskiem. Inaczej NIE -> kod cofniety.
+
+UZUPELNIENIE 1 (2027-01-02 01:19:06)
+CZASY: regresja runs/reg.sh (xargs -P 1, nic rownolegle) 2027-01-01 23:10 - 2027-01-02 01:18:45, 31 zadan, wszystkie rc 0,
+  ALLDONE; ana1438.py po zakonczeniu (out/ana1438.txt, ana1438.err pusty).
+ODSTEPSTWA: brak.
+WYNIKI:
+  R1: 1, 2, L2, 5Ps, 5H, 6, 7Ps, 7H old = new bajtowo (out, err) 8/8 SAME.
+  R2: 6mumu, 6pp, 7mumu, 7pp, 7tt new_leg = old 5/5 SAME.
+  R3: new 7mumu para 4/4 tau 1,78704, orto 3/4 tau 43,8731 orbit (= 1437 T co do cyfr raportu).
+  R4 (raport, osobno p / o): 6mumu, 6pp new = old SAME (eksperyment 6: tempo w stanie koncowym, bez tej sciezki).
+    7mumu old p 0/4, o 0/4 -> new p 4/4 tau 1,78704, o 3/4 tau 43,8731 (stosunek 24,55).
+    7pp   old p 0/4, o 0/4 -> new p 4/4 tau 1,88332, o 4/4 tau 1,36102 (stosunek 0,72).
+    7tt   old p 0/4, o 0/4 -> new p 4/4 tau 2,83325, o 3/4 tau 21,7392 (stosunek 7,67).
+    Dla porownania (bez zmian): 7Ps stosunek 45342,3; 7H (F=0 / F=1) 1,00609.
+  Sonda p1438: kazda para cutoff/a_pair = 9,448631e-05 (Ps 10 fm tymi samymi bitami); z przelacznikiem 10 fm wszedzie.
+WERDYKTY: R1 TAK (glowna), R2 TAK, R3 TAK; R5 czeka na walidacje autora (runs/val.sh).
+PO FAKCIE (nie werdykt): ciezkie pary w eksperymencie 7 po raz pierwszy w ogole wchodza w r* (old 0/8 dla mumu, pp, tt);
+  stosunki tau_o/tau_p (24,6; 0,72; 7,7) nie sa jednak jednolite z Ps (45342) -- reszta niejednolitosci ma inne zrodlo
+  (4 biegi na kanal, bledy 70-87 %). Zaden pomiar nie dotyczy tych par; to spojnosc modelu, nie zgodnosc z eksperymentem.
+DECYZJA: po R5 TAK -> zmiana przyjeta; R5 NIE -> kod cofniety.

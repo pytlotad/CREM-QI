@@ -1,0 +1,34 @@
+PREREG 1444 2027-01-02 06:12:12
+Audyt 1444 -- zmiana silnika: jeden model dipola magnetycznego dla wszystkich par -- regularyzowany dipol punktowy
+(dotad u ciezkich par i wodoru); petla Plummera z magnetyzacja i biegunami (sekcje 86, 126; tylko Ps) domyslnie wylaczona,
+CREM_LEGACY_PS_MAGNETIC_LOOP=1 ja przywraca.
+Polecenie autora: "Zrobmy 2" (kandydat 2 po 1443: dipol punktowy dla wszystkich par).
+
+WIEDZA PRZED: 1443 -- z pelnym modelem dipola Ps mumu i tt wchodza w kanale p eksperymentu 7 jak Ps (16/16); 1441 -- Ps z
+  promieniem petli 0 (bramki otwarte, Plummer z eps = 0) jak mumu 15/16, tau_o/tau_p 7296; 1439 -- Ps z petla tau_o/tau_p
+  204631 (pomiar 1135). Wariant tego audytu (bramki zamkniete, model regularyzowany z dipoleRegularizationRadius(Ps) =
+  8,36e-14 m) nie byl uruchamiany. 1442: bramki dipola magnetycznego i uzycia magneticDipoleRadius() (chains1442.txt).
+  Przeczytalem: magneticDipoleRadius 3517-3536, bramki 3658, 3697, 3827-3835, 3934, 3949-3950, 4518-4521, 5101,
+  2550 (electrodynamics.hpp), azimuthAveragedDipoleEnergy 2966-2980 (crem_collapse.hpp). Walidacja (maxwell_validation.hpp
+  3229, 3281, 3759) uzywa magneticDipoleRadius() -- jej wynik przy zmianie nieznany.
+ZMIANA (electrodynamics.hpp, crem_collapse.hpp): nowa funkcja magneticLoopSector() = (CREM_LEGACY_PS_MAGNETIC_LOOP
+  ustawione) && separationFloor() > 0. Zamiast "separationFloor() > 0" czytaja ja: magneticDipoleRadius (zwraca 0 poza
+  sektorem petli), 3658 (pole petli zrodla statycznego), 3697 (czlon magnetyzacji), 3827 (modelFloor = oslona tylko w
+  sektorze petli, inaczej 0), 3934 pairDipoleField, 3950 pairDipoleForce, 4521 chargeDipolePairForces, 5101 sektor biegunow,
+  2550 clampedSeparationVector pola magnetycznego malej predkosci (oslona tylko w sektorze petli), crem_collapse 2971
+  azimuthAveragedDipoleEnergy. BEZ ZMIAN: oslona ladunku (Plummer 0,01 r*, LW, sily Coulomba / Darwina), bramki dipola
+  elektrycznego 3622, 3635, 3797, tolerancja 1e-30 s, wzor linii widma.
+REGRESJA (runs/reg.sh, xargs -P 1, nic rownolegle): old = commit tego preregu, new = commit kodu, new_leg = new +
+  CREM_LEGACY_PS_MAGNETIC_LOOP=1. old i new: 1, 2, L2 (16), 5Ps, 5H (50), 6, 6mumu, 6pp (200), 7Ps, 7H, 7mumu, 7pp, 7tt
+  (--runs 4 --seed 42) -- jak 1438. new_leg: 1, 2, L2, 5Ps, 6, 7Ps. Sonda p1439 (Ps, 16 biegow) na new i new_leg.
+HIPOTEZY:
+  R1 (GLOWNA): pary inne niz Ps bez zmian: old = new bajtowo (out, err) dla 5H, 6mumu, 6pp, 7H, 7mumu, 7pp, 7tt.
+  R2: new_leg = old bajtowo dla 1, 2, L2, 5Ps, 6, 7Ps; sonda new_leg = Ps 1439 w liniach EV / SUM / SUM4.
+  R3: sonda new (Ps, 16 biegow): kanal p jak mumu 1439 per bieg >= 15/16.
+  R4 (raport, osobno p-Ps / o-Ps): zmiany Ps w 1, 2, L2, 5Ps, 6, 7Ps; eksperyment 6: tau p-Ps wobec 125,14 ps (Al-Ramadhan &
+     Gidley PRL 72, 1632 (1994)), tau o-Ps wobec 142,04 ns (Vallery et al. PRL 90, 203402 (2003)); sonda: tau_o/tau_p wobec
+     1135,0; tempo kanalu o wobec mumu 1439.
+  R5: walidacja autora (runs/val.sh) PASS, EXIT 0.
+DECYZJA (z gory): R1, R2, R3, R5 TAK -> zmiana przyjeta (jeden model dipola magnetycznego). R1 NIE tylko w 1 / 2 przez
+  cenzure zegarowa -> powtorka old vs old przed wnioskiem (dotyczy tez R2). Inaczej NIE -> kod cofniety; R5 NIE z
+  testami petli w walidacji -> cofniety, osobny prereg na dostosowanie walidacji.

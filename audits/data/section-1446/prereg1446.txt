@@ -1,0 +1,38 @@
+PREREG 1446 2027-01-02 10:44:33
+Audyt 1446 -- linie Ps prototypu (tor 1116, 1231) w bazie RR 2 (zrodlo |psi|^2, pelny detektor 1419) wobec bazy SAVG (jawny zwrot)
+i wobec pomiarow: 1S - 2S o-Ps i HFS 1S (p-Ps / o-Ps osobno).  Silnik bez zmian; prototyp local1419 bez zmian.
+POLECENIE AUTORA: "Zgodnie z rekomendacja" po 1445, odpowiedz na pytanie o baze 1S: "Najpierw porownanie" (bez zmiany bazy: osobny
+  audyt porownujacy z pomiarami linie liczone w obu bazach, np. 1S - 2S, HFS).
+ZAKRES: etap 1 = Ps (najwiekszy efekt RR 2 w 1419: poziom 1S +369 MHz, wodor zgodny z 0).  Wodor F = 0 / F = 1 -- osobny etap (inny
+  lancuch linii: 1127 / 1128 / 1141), nie tutaj.  nu_J i singlet (wymagaja biegow 1205 A i 1214 SO / tensor) -- poza zakresem, raport
+  tylko z bazy SAVG.
+LANCUCH (1231, ana1231.py): 1S - 2S o-Ps = 3/8 R c + a4 - 1501,44 - (a_e n2 - a_e n1), a4 = dD1 + (B2 - B1) + (Co2 - Co1), gdzie
+  dD1 z poziomow bez spinu D(2S) (1204 ZP_k2) i D(1S) (1207 S1_ZP_k4), B / Co / Cp -- przesuniecia spinowe 1215 (n 2: B_k2, O_k2, O_k4,
+  Pp_k2) i 1217 (n 1: B1_k4, O1_k4, O1_k8, P1_k4) wzgledem biegow Z (1204 ZP_k2 / ZP_k4, 1207 S1_ZP_k4 / k8), a_n z biegow B i O.
+  HFS 1S = C(o) - C(p) + jedna petla - a_e.  Czesci z innych audytow (930, 963, 962, 1014, 1097, 1112, 1201, 1205, 1214, 1222) zostaja
+  z bazy SAVG -- ograniczenie zapisane tu.
+BIEGI (runs/jobs1446.py): 12 biegow dynamicznych lancucha (1204 ZP_k2, ZP_k4; 1207 S1_ZP_k4, S1_ZP_k8; 1215 B_k2, O_k2, O_k4, Pp_k2;
+  1217 B1_k4, O1_k4, O1_k8, P1_k4) z linii ich jobs*.py, przeksztalconych jak 1419: LL=1 -> 0, SRET=1 -> 0, SAVG=1 -> 0, RR=0 -> 2
+  (XRET 1 zostaje), dopisane RRP=1; TEND jak oryginal (2e5).  Binarka local1419 (scratch s1446).  xargs -P 3, ulimit 2500000, nice 5.
+  K1: te same 12 linii BEZ przeksztalcenia, TEND 300, local1419 wobec binarki oryginalu (local1159 dla 1204 / 1207, local1215 dla
+  1215 / 1217): bajtowo.
+ANALIZA (ana1446.py): cien drzewa audits/data w scratch (dowiazania do wszystkich sekcji; 1204, 1207, 1215, 1217, 1231 kopiowane,
+  archiwa biegow 1204 / 1207 i out/runs 1215 / 1217 zastapione biegami RR 2); w cieniu ana1204, ana1207, ana1215, ana1217, ana1231
+  bez zmian kodu -> linie RR 2; linie SAVG = out/ana1231.txt (1231).
+UJAWNIENIE (przed preregiem, scratch s1446): (a) kompilacja local1159, local1215, local1419; proba 300 j.a. S1_ZP_k4 (local1159 =
+  local1419) i B1_k4, O1_k4 (local1215 = local1419) -- bajtowo w 3/3.  (b) znane: 1419 <E>_P - <E>_R 1S p-Ps +453,4 / o-Ps +452,5 MHz
+  (ostatnie 10 %), po fakcie oscylacja wokol +369 MHz z rozrzutem 140 - 550 MHz (okres ~2,4e5 j.a.); poziom 2S w RR 2 -- nieznany.
+  (c) linie SAVG (1231): 1S - 2S o-Ps 1 233 607 233,685 MHz (+17,285 od Fee i in. 1993, 1 233 607 216,4(3,2) MHz), HFS 1S 203 381,120 MHz
+  (-7,980 od Ritter i in. 1984, 203 389,10(74) MHz).  Przeczytalem ana1231.py, naglowki ana1205 / 1207 / 1215 / 1217.
+HIPOTEZY (p-Ps i o-Ps osobno tam, gdzie kanal istnieje):
+  K1: 12/12 bajtowo.
+  V: 12 biegow RR 2 z END, bez STOP (bieg bez END -> linie z nim NIEROZSTRZYGNIETE).
+  L1 (GLOWNA): 1S - 2S o-Ps w bazie RR 2: |linia - Fee| <= 25 MHz (prog H1231p).
+  L2: HFS 1S w bazie RR 2: |linia - Ritter| <= 15 MHz (prog H1231p).
+  R (raport): linie RR 2 - SAVG (MHz, nm, eV; przesuniecia tez w ueV); 1S - 2S p-Ps (bez pomiaru); poziomy D(1S), D(2S), C(o), C(p),
+    B (n 1, 2) w obu bazach; czy linia RR 2 blizej pomiaru niz SAVG; D poziomow w oknach (oscylacja).
+PRZEWIDYWANIE: K1, V TAK.  L2 TAK (p-Ps i o-Ps przesuwaja sie w 1419 prawie rowno, 0,9 MHz).  L1 niepewne: jesli 2S przesuwa sie
+  mniej niz 1S (+369 MHz), 1S - 2S zmienia sie o setki MHz -> NIE.
+DECYZJA (z gory): L1 i L2 TAK -> baza RR 2 daje linie Ps w tych samych progach co SAVG: przejscie na RR 2 nie psuje zgodnosci Ps;
+  nastepny etap -- wodor.  L1 lub L2 NIE -> RR 2 w obecnej postaci psuje linie Ps (podac o ile); zmiana bazy niezalecana bez
+  wyjasnienia przesuniecia.  Decyzja o bazie nalezy do autora.  Kod silnika i prototypu bez zmian.

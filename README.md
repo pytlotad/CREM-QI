@@ -12730,9 +12730,13 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### Przy większej próbie odstaje pozytonium, nie ciężkie pary (audyt 1439)
+
+Powtórzyliśmy eksperyment 7 z czterokrotnie większą liczbą prób dla siedmiu par. Pary μ⁺μ⁻ i τ⁺τ⁻ zachowują się teraz identycznie, próba w próbę. Pozytonium w stanie para dochodzi do zetknięcia za każdym razem, a one tylko w 11 próbach na 16 — różnica zbyt duża na przypadek. W stanie orto wszystkie trzy się zgadzają. W próbach, w których ciężkie pary nie dochodzą do zetknięcia, zatrzymują się mniej więcej tam, gdzie kończy się zwykła orbita Keplera. Pozytonium schodzi głębiej, już przy pierwszym zbliżeniu. Czyli w programie jest jeszcze coś, co działa tylko na pozytonium i ściąga je bliżej. Przy 16 próbach stosunek czasów życia orto / para pozytonium wynosi około 205 000, a zmierzony to 1135.
+
 #### Poprawka w programie: każda para w swojej skali (audyt 1438)
 
-Poprawkę sprawdzoną w kopii wprowadziliśmy do samego programu. Liczba 10 fm w obliczeniach sił jest teraz przeliczana do rozmiaru każdej pary, tak że dla każdej pary wynosi tę samą część jej promienia. Dla pozytonium to dokładnie te same 10 fm, więc wyniki pozytonium i wodoru nie zmieniły się nawet o jeden bajt. Ciężkie pary (μ⁺μ⁻, p p̄, τ⁺τ⁻) w eksperymencie 7 po raz pierwszy w ogóle dochodzą do zetknięcia i anihilują. Ich stosunki czasów życia orto / para wciąż różnią się od siebie i od pozytonium, a cztery biegi na stan to za mało, żeby wiedzieć, czy to coś realnego. Pełna kontrola programu przeszła (72 / 72). Stary stan przywraca `CREM_LEGACY_NUCLEAR_CUTOFF=1`.
+Poprawkę sprawdzoną w kopii wprowadziliśmy do samego programu. Liczba 10 fm w obliczeniach sił jest teraz przeliczana do rozmiaru każdej pary, tak że dla każdej pary wynosi tę samą część jej promienia. Dla pozytonium to dokładnie te same 10 fm, więc wyniki pozytonium i wodoru nie zmieniły się nawet o jeden bajt. Ciężkie pary (μ⁺μ⁻, p p̄, τ⁺τ⁻) w eksperymencie 7 po raz pierwszy w ogóle dochodzą do zetknięcia i anihilują. Ich stosunki czasów życia orto / para różnią się od siebie, ale to zamierzone: ciężkie pary w stanie orto mogą się też rozpaść na parę leptonów (np. e⁺e⁻), a pozytonium nie (poprawka z audytu 1439). Pełna kontrola programu przeszła (72 / 72). Stary stan przywraca `CREM_LEGACY_NUCLEAR_CUTOFF=1`.
 
 #### Prawie cała różnica wyjaśniona (audyt 1437)
 

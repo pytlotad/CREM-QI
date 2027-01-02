@@ -1,0 +1,55 @@
+== W0 (bramka): biegi 0-3 = 1438 new_7*
+  Ps   para  1439 (4, 4, '0.971313', '1.03045')  1438 (4, 4, '0.971313', '1.03045')  SAME
+  Ps   ortho 1439 (2, 4, '0.0238405', '46722.8')  1438 (2, 4, '0.0238405', '46722.8')  SAME
+  H    para  1439 (4, 4, '1.10054', '0.908645')  1438 (4, 4, '1.10054', '0.908645')  SAME
+  H    ortho 1439 (4, 4, '1.10054', '0.914183')  1438 (4, 4, '1.10054', '0.914183')  SAME
+  mumu para  1439 (4, 4, '0.561068', '1.78704')  1438 (4, 4, '0.561068', '1.78704')  SAME
+  mumu ortho 1439 (3, 4, '0.0681953', '43.8731')  1438 (3, 4, '0.0681953', '43.8731')  SAME
+  pp   para  1439 (4, 4, '0.532871', '1.88332')  1438 (4, 4, '0.532871', '1.88332')  SAME
+  pp   ortho 1439 (4, 4, '1.10066', '1.36102')  1438 (4, 4, '1.10066', '1.36102')  SAME
+  tt   para  1439 (4, 4, '0.353342', '2.83325')  1438 (4, 4, '0.353342', '2.83325')  SAME
+  tt   ortho 1439 (3, 4, '0.0689072', '21.7392')  1438 (3, 4, '0.0689072', '21.7392')  SAME
+W0: TAK
+== W1 (GLOWNA): tempo wejsc vs Ps, dokladny test warunkowy Poissona
+  mumu vs Ps para   11/213.6 orb vs 16/15.89 orb  rate 0.0515 vs 1.007  p = 1.743e-12
+  mumu vs Ps ortho  6/407.1 orb vs 3/547.8 orb  rate 0.01474 vs 0.005477  p = 0.1834
+  tt   vs Ps para   11/217.8 orb vs 16/15.89 orb  rate 0.05051 vs 1.007  p = 1.323e-12
+  tt   vs Ps ortho  8/329 orb vs 3/547.8 orb  rate 0.02432 vs 0.005477  p = 0.02505
+W1 (GLOWNA): NIE
+== W2 (raport): status wejscia per bieg jak Ps
+  mumu para  jak Ps 11/16  rozne biegi [5, 6, 8, 10, 13]
+  mumu ortho jak Ps 11/16  rozne biegi [3, 5, 6, 9, 10]
+  tt   para  jak Ps 11/16  rozne biegi [5, 6, 8, 10, 13]
+  tt   ortho jak Ps 11/16  rozne biegi [3, 7, 9, 10, 13]
+  pp   para  jak Ps 15/16  rozne biegi [8]
+  pp   ortho jak Ps 4/16  rozne biegi [2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14]
+== W3 (raport): wszystkie pary, osobno p / o (H, Mu, muH: p = F=0, o = F=1)
+  pair electron,positron r* 1.933035389e-13 m a_pair 1.058354421e-10 m r*/a 0.001826 cutoff/a 9.448631e-05 lepton 0  WALL 1880.4
+     para  wejscia 16/16 ekspozycja 15.894 orb tempo 1.0067 [68%: 0.7577, 1.326] tau 0.993891 orb  r_min/a mediana 0.001826
+     ortho wejscia  3/16 ekspozycja 547.75 orb tempo 0.0054769 [68%: 0.002497, 0.0108] tau 203381 orb  r_min/a mediana 0.002785
+     tau_o/tau_p 204631  geometria (tempo p / tempo o) 183.808
+     Ps pomiar tau_o/tau_p = 1135,0 (142,04 ns / 125,14 ps); model / pomiar = 180.3
+  pair muon,antimuon r* 9.348858863e-16 m a_pair 5.118553036e-13 m r*/a 0.001826 cutoff/a 9.448631e-05 lepton 0.333333  WALL 225.9
+     para  wejscia 11/16 ekspozycja 213.58 orb tempo 0.0515028 [68%: 0.03622, 0.07218] tau 19.4592 orb  r_min/a mediana 0.001826
+     ortho wejscia  6/16 ekspozycja 407.09 orb tempo 0.0147386 [68%: 0.008893, 0.02354] tau 203 orb  r_min/a mediana 0.002291
+     tau_o/tau_p 10.4321  geometria (tempo p / tempo o) 3.49441
+  pair tau,antitau r* 5.552469161e-17 m a_pair 3.043552638e-14 m r*/a 0.001824 cutoff/a 9.448631e-05 lepton 0.666665  WALL 260.2
+     para  wejscia 11/16 ekspozycja 217.77 orb tempo 0.0505116 [68%: 0.03552, 0.07079] tau 19.8156 orb  r_min/a mediana 0.001824
+     ortho wejscia  8/16 ekspozycja 329.01 orb tempo 0.0243153 [68%: 0.0159, 0.0363] tau 61.6069 orb  r_min/a mediana 0.001986
+     tau_o/tau_p 3.10901  geometria (tempo p / tempo o) 2.07736
+  pair proton,antiproton r* 2.936803405e-16 m a_pair 5.763978325e-14 m r*/a 0.005095 cutoff/a 9.448631e-05 lepton 0.666646  WALL 19.5
+     para  wejscia 15/16 ekspozycja 57.501 orb tempo 0.260865 [68%: 0.1943, 0.3471] tau 3.84152 orb  r_min/a mediana 0.005095
+     ortho wejscia 15/16 ekspozycja 54.229 orb tempo 0.276606 [68%: 0.206, 0.368] tau 5.41575 orb  r_min/a mediana 0.005095
+     tau_o/tau_p 1.40979  geometria (tempo p / tempo o) 0.943092
+  pair proton,electron r* 1.933035389e-13 m a_pair 5.294654095e-11 m r*/a 0.003651 cutoff/a 9.448631e-05 lepton 0  WALL 14.5
+     para  wejscia 16/16 ekspozycja 14.538 orb tempo 1.10054 [68%: 0.8283, 1.45] tau 0.908646 orb  r_min/a mediana 0.003651
+     ortho wejscia 16/16 ekspozycja 14.538 orb tempo 1.10054 [68%: 0.8283, 1.45] tau 0.914182 orb  r_min/a mediana 0.003651
+     tau_o/tau_p 1.00609  geometria (tempo p / tempo o) 1
+  pair antimuon,electron r* 1.933035389e-13 m a_pair 5.317364871e-11 m r*/a 0.003635 cutoff/a 9.448631e-05 lepton 0  WALL 14.6
+     para  wejscia 16/16 ekspozycja 14.538 orb tempo 1.10054 [68%: 0.8283, 1.45] tau 0.908646 orb  r_min/a mediana 0.003635
+     ortho wejscia 16/16 ekspozycja 14.538 orb tempo 1.10054 [68%: 0.8283, 1.45] tau 0.926381 orb  r_min/a mediana 0.003635
+     tau_o/tau_p 1.01952  geometria (tempo p / tempo o) 1
+  pair proton,muon r* 9.348858863e-16 m a_pair 2.847475434e-13 m r*/a 0.003283 cutoff/a 9.448631e-05 lepton 0  WALL 45.4
+     para  wejscia 16/16 ekspozycja 15.962 orb tempo 1.00238 [68%: 0.7545, 1.321] tau 0.997935 orb  r_min/a mediana 0.003283
+     ortho wejscia 13/16 ekspozycja 131.81 orb tempo 0.0986249 [68%: 0.07163, 0.1343] tau 37.1341 orb  r_min/a mediana 0.003283
+     tau_o/tau_p 37.2109  geometria (tempo p / tempo o) 10.1636

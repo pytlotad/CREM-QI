@@ -29,3 +29,28 @@ HIPOTEZY:
 DECYZJA (z gory): K1 TAK -> kandydat: sonda na kopii skalujaca trafienie A z para przy petli dla mumu i tt (czy mumu = tt i
   jak Ps). K1 NIE -> sektor petli bez stalych bezwzglednych; niejednolitosc z innego mechanizmu (np. tolerancje bledu
   kroku, historia opoznien) -- nastepny krok r(t) biegu 5 mumu z petla i bez. Silnik bez zmian w obu.
+
+UZUPELNIENIE 1 (2027-01-02 05:45:11)
+CZASY: ana1442.py (commit kodu przed uruchomieniem) -> out/ana1442.txt: P0 18 funkcji, P1 115, trafien 813 (S1 187, S2 238,
+  S3 29, S4 359; wiekszosc S4 i runMaxwellSelfTest -- walidacja, poza sciezka); klasyfikacja reczna out/chains1442.txt.
+ODSTEPSTWA: heurystyka granic funkcji laczy niektore duze bloki (runMaxwellSelfTest 288-6963, estimateCremCollapse);
+  trafienia w nich sklasyfikowane jako B (walidacja / poza eksperymentem 7) bez czytania kazdej linii.
+WYNIKI:
+  A1: tolerancja czasu opoznionego 1.0e-30 s + 1.0e-14 |t| -- w sektorze petli 5 miejsc (2897, 2997, 3167, 3351, 3712),
+      aktywne tylko przy separationFloor() > 0 (Ps); poza sektorem te sama postac w LW 486, farZoneChargeField 433,
+      retardedMagneticDipoleFieldLowVelocity 2533 (wszystkie pary). 1e-30 s / czas swiatla na r*: Ps 1,6e-9, mumu 3,2e-7,
+      tt 5,4e-6.
+  B: pairNuclearCutoffRadius (skala pary od 1438), dipoleRegularizationRadius (~1/m), literaly bezwymiarowe, 1e-5 wzgledny.
+  S3 (raport): 14 bramek separationFloor() > 0 wybiera model dipola Ps (pole petli, magnetyzacja, bieguny, potencjal
+      wektorowy) niezaleznie od magneticDipoleRadius(); bez bramki dzialaja matchedMomentSoftening() (5 miejsc w silach
+      ukrytego pedu i gradientu dipola) i localRelativisticFields rateSector >= 3.
+WERDYKTY: K1 (GLOWNA) TAK -- trafienie A1 (1e-30 s). K2: A1 w sektorze petli jest za bramka separationFloor(), wiec w
+  wariancie "loop" z 1441 nie dzialal dla mumu i tt -- nie tlumaczy mumu != tt z petla; A1 w LW dziala dla wszystkich par
+  (wzgledna precyzja czasu opoznionego rosnie od Ps do tt).
+PO FAKCIE (nie werdykt): wariant "loop" z 1441 byl hybryda -- ciezkie pary dostaly promien petli tylko w miejscach bez
+  bramki (matchedMomentSoftening, rateSector >= 3), a pole, sila dipol-dipol, magnetyzacja i bieguny zostaly w modelu
+  regularyzowanego dipola punktowego. To prawdopodobnie tlumaczy M1 / M2 NIE i rozejscie mumu / tt w 1441 lepiej niz A1;
+  nie jest to sprawdzone.
+DECYZJA: wg preregu (K1 TAK) kandydat: sonda na kopii skalujaca A1 z para; po fakcie mocniejszy kandydat: sonda z pelnym
+  sektorem petli dla mumu i tt (bramki separationFloor() > 0 w miejscach dipola magnetycznego zastapione przez
+  magneticDipoleRadius() > 0, oslona ladunku bez zmian). Silnik bez zmian.

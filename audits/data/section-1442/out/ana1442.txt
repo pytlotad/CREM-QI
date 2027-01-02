@@ -1,0 +1,136 @@
+== P0: 18 funkcji
+  modules/crem_collapse.hpp [orbitAveragedDipoleEnergy] 590-646: S2 1.0e-12@599, S2 1.0e-12@606
+  modules/crem_collapse.hpp [azimuthAveragedDipoleEnergy] 2966-3032: S3 separationFloor@2971
+  modules/electrodynamics.hpp [twoChargeLimitDipoleField] 2866-3139: S2 1.0e-30@2897, S2 1.0e-14@2898, S1 pairNuclearCutoffRadius@2935, S2 1.0e-30@2997, S2 1.0e-14@2998
+  modules/electrodynamics.hpp [twoChargeLimitDipoleElectricWithRate] 3140-3466: S2 1.0e-30@3167, S2 1.0e-14@3168, S1 pairNuclearCutoffRadius@3271, S2 1.0e-30@3351, S2 1.0e-14@3352
+  modules/electrodynamics.hpp [magneticDipoleRadius] 3517-3536: S3 separationFloor@3518, S1 comptonBarrierRadius@3525, S4 firstMagneticMoment@3532, S4 firstCharge@3533
+  modules/electrodynamics.hpp [plummerDipoleField] 3537-3566: -
+  modules/electrodynamics.hpp [plummerMagnetizationField] 3567-3576: -
+  modules/electrodynamics.hpp [plummerMagneticDipoleField] 3577-3593: -
+  modules/electrodynamics.hpp [movingMagnetizationField] 3594-3615: -
+  modules/electrodynamics.hpp [retardedMagneticDipoleFieldExact] 3652-3790: S3 separationFloor@3658, S3 separationFloor@3697, S2 1.0e-30@3712, S2 1.0e-14@3712
+  modules/electrodynamics.hpp [pairDipoleField] 3932-3940: S3 separationFloor@3934
+  modules/electrodynamics.hpp [pairDipoleForce] 3947-3973: S3 separationFloor@3949
+  modules/electrodynamics.hpp [localRelativisticFields] 4156-4250: S4 firstCharge@4161
+  modules/electrodynamics.hpp [chargeDipolePairForces] 4514-4571: S3 separationFloor@4518
+  modules/electrodynamics.hpp [matchedMomentSoftening] 4927-4940: -
+  modules/electrodynamics.hpp [hiddenMomentumRateForce] 5046-5247: S1 pairNuclearCutoffRadius@5054, S3 separationFloor@5101
+  modules/maxwell_validation.hpp [runMaxwellSelfTest] 288-6963: S2 1.056e-12@334, S4 firstMagneticMoment@343, S2 1.0e-22@407, S2 1.0e-9@553, S4 firstCharge@696, S4 firstMass@696, S1 chargeCloudRestRadius@697, S4 firstMagneticMoment@698, S1 chargeCloudRestRadius@703, S1 chargeCloudRestRadius@706, S1 chargeCloudRestRadius@712, S4 firstCharge@712, S4 firstCharge@714, S4 firstCharge@718, S1 chargeCloudRestRadius@737, S4 firstMagneticMoment@762, S1 chargeCloudRestRadius@765, S4 firstCharge@765, S1 chargeCloudRestRadius@767, S1 chargeCloudRestRadius@776, S4 firstCharge@776, S1 chargeCloudRestRadius@779, S1 chargeCloudRestRadius@817, S4 firstCharge@817, S1 chargeCloudRestRadius@818, S2 1.0e-30@885, S4 firstMass@887, S4 firstMagneticMoment@900, S1 chargeCloudRestRadius@902, S1 chargeCloudRestRadius@903, S2 1.0e-10@904, S1 chargeCloudRestRadius@931, S1 bohrMagneton@933, S1 chargeCloudRestRadius@947, S4 firstCharge@947, S1 chargeCloudRestRadius@949, S1 chargeCloudRestRadius@955, S1 chargeCloudRestRadius@956, S1 chargeCloudRestRadius@957, S1 bohrMagneton@962, S1 bohrMagneton@968, S1 chargeCloudRestRadius@976, S1 chargeCloudRestRadius@977, S4 firstMagneticMoment@982, S1 chargeCloudRestRadius@985, S1 chargeCloudRestRadius@994, S1 chargeCloudRestRadius@997, S4 firstCharge@997, S1 chargeCloudRestRadius@1003, S4 firstCharge@1003, S1 chargeCloudRestRadius@1008, S1 chargeCloudRestRadius@1026, S1 chargeCloudRestRadius@1027, S1 chargeCloudRestRadius@1028, S3 separationFloor@1043, S3 separationFloor@1043, S1 bohrRadius@1063, S1 bohrRadius@1064, S2 1.0e-12@1131, S1 chargeCloudRestRadius@1132, S1 chargeCloudRestRadius@1133, S1 chargeCloudRestRadius@1134, S1 chargeCloudRestRadius@1135, S1 chargeCloudRestRadius@1147, S1 chargeCloudRestRadius@1150, S1 chargeCloudRestRadius@1151, S1 chargeCloudRestRadius@1152, S1 bohrMagneton@1156, S1 bohrMagneton@1156, S1 bohrMagneton@1157, S1 chargeCloudRestRadius@1159, S1 chargeCloudRestRadius@1162, S1 chargeCloudRestRadius@1166, S1 chargeCloudRestRadius@1170, S1 chargeCloudRestRadius@1182, S1 chargeCloudRestRadius@1190, S1 chargeCloudRestRadius@1191, S1 chargeCloudRestRadius@1192, S1 chargeCloudRestRadius@1193, S1 chargeCloudRestRadius@1198, S1 chargeCloudRestRadius@1202, S1 chargeCloudRestRadius@1208, S1 chargeCloudRestRadius@1209, S1 chargeCloudRestRadius@1210, S1 chargeCloudRestRadius@1211, S2 1.0e-10@1212, S4 firstMass@1225, S4 firstMass@1225, S4 firstMass@1226, S2 2.0e-20@1229, S4 firstCharge@1231, S4 firstMass@1231, S4 firstCharge@1233, S4 firstMass@1233, S2 2.0e-22@1242, S1 bohrRadius@1247, S1 bohrRadius@1249, S1 chargeCloudRestRadius@1254, S1 chargeCloudRestRadius@1256, S1 chargeCloudRestRadius@1257, S4 firstMagneticMoment@1260, S1 chargeCloudRestRadius@1269, S4 firstCharge@1269, S1 chargeCloudRestRadius@1271, S1 chargeCloudRestRadius@1275, S1 chargeCloudRestRadius@1278, S2 1.0e-20@1305, S1 chargeCloudRestRadius@1316, S1 chargeCloudRestRadius@1319, S4 firstMass@1378, S4 firstMass@1384, S4 firstMass@1405, S4 firstMass@1409, S2 2.0e-22@1478, S1 bohrRadius@1564, S1 bohrRadius@1565, S1 bohrRadius@1619, S1 bohrRadius@1620, S1 bohrRadius@1622, S4 firstMass@1622, S4 firstMagneticMoment@1625, S2 1.0e-20@1691, S1 bohrRadius@1708, S1 bohrRadius@1709, S2 1.0e-22@1742, S4 firstCharge@1790, S4 firstMass@1790, S2 1.0e-12@1933, S2 1.0e-12@1934, S2 1.0e-12@1935, S2 1.0e-12@1935, S2 1.0e-9@1936, S2 1.0e-9@1937, S4 firstMagneticMoment@1957, S4 firstMagneticMoment@1998, S1 reducedComptonWavelength@2040, S1 electronMass@2048, S1 positronMass@2049, S2 1.0e-12@2050, S2 1.0e-15@2056, S4 firstGyromagneticRatioOf@2095, S3 separationFloor@2129, S2 1.0e-12@2231, S2 1.0e-18@2271, S2 1.0e-19@2272, S2 1.0e-20@2273, S2 1.0e-12@2324, S2 1.0e-12@2325, S4 firstMagneticMoment@2389, S4 firstMagneticMoment@2394, S4 firstMass@2397, S2 1.0e-12@2398, S4 firstMass@2398, S4 firstMagneticMoment@2407, S4 firstMass@2428, S4 firstMass@2439, S4 firstMass@2443, S4 firstCharge@2459, S4 firstMass@2459, S4 firstGyromagneticRatioOf@2548, S2 1.0e-12@2568, S2 1.0e-12@2569, S2 1.0e-12@2570, S2 1.0e-12@2571, S2 1.0e-12@2571, S2 1.0e-12@2572, S2 1.0e-12@2575, S4 firstMass@2626, S4 firstMass@2627, S4 firstMass@2627, S4 firstMagneticMoment@2638, S2 1.0e-17@2641, S4 firstCharge@2650, S4 firstMass@2650, S1 bohrRadius@2766, S1 bohrRadius@2766, S1 bohrRadius@2766, S1 bohrRadius@2774, S1 bohrRadius@2795, S2 0.31e-26@2808, S2 0.27e-26@2808, S2 0.91e-26@2808, S2 1.0e-9@2911, S1 bohrRadius@2958, S1 bohrRadius@2961, S1 bohrMagneton@2975, S1 bohrMagneton@2975, S1 bohrMagneton@2975, S1 bohrRadius@2999, S1 bohrRadius@3002, S1 bohrRadius@3004, S1 bohrRadius@3013, S1 bohrRadius@3013, S1 bohrRadius@3013, S3 separationFloor@3014, S3 separationFloor@3014, S1 bohrRadius@3019, S1 bohrMagneton@3021, S1 bohrMagneton@3022, S1 bohrMagneton@3023, S1 bohrMagneton@3024, S1 bohrRadius@3027, S1 bohrRadius@3153, S1 bohrRadius@3157, S1 bohrRadius@3158, S1 bohrRadius@3160, S1 bohrRadius@3213, S2 1.0e-17@3221, S1 comptonBarrierRadius@3261, S1 comptonBarrierRadius@3266, S1 comptonBarrierRadius@3275, S4 firstMagneticMoment@3438, S1 bohrRadius@3445, S1 bohrRadius@3469, S4 firstCharge@3474, S1 bohrRadius@3493, S1 bohrRadius@3493, S1 bohrRadius@3494, S1 bohrRadius@3495, S1 bohrRadius@3495, S1 bohrRadius@3496, S4 firstCharge@3517, S4 firstMass@3518, S4 firstMass@3518, S4 firstMass@3519, S4 firstMass@3519, S2 1.0e-22@3546, S1 bohrRadius@3549, S1 bohrRadius@3550, S1 bohrRadius@3555, S4 firstMass@3663, S4 firstMass@3665, S1 bohrRadius@3684, S1 bohrRadius@3697, S2 1.0e-14@3744, S4 firstMagneticMoment@3849, S4 firstMass@4019, S4 firstMass@4020, S4 firstMass@4020, S4 firstMagneticMoment@4176, S2 1.0e-24@4195, S4 firstGyromagneticRatioOf@4203, S4 firstCharge@4261, S4 firstCharge@4262, S1 nuclearCutoff@4328, S2 1.0e-12@4369, S1 bohrRadius@4473, S1 bohrRadius@4473, S1 bohrRadius@4473, S1 bohrRadius@4484, S2 1.0e-20@4539, S4 firstMass@4563, S4 firstMass@4564, S4 firstMass@4564, S4 firstMass@4666, S4 firstMass@4667, S4 firstMass@4667, S4 firstMagneticMoment@4734, S1 bohrRadius@4773, S1 bohrRadius@4776, S2 1.0e-18@4807, S2 0.5e-18@4809, S1 bohrRadius@4826, S1 bohrRadius@4829, S2 1.0e-18@4854, S2 0.5e-18@4856, S1 nuclearCutoff@4861, S1 nuclearCutoff@4865, S1 nuclearCutoff@4886, S1 nuclearCutoff@4888, S1 nuclearCutoff@4888, S1 nuclearCutoff@4888, S1 nuclearCutoff@4891, S4 firstMagneticMoment@4934, S4 firstMass@4941, S4 firstMagneticMoment@4959, S4 firstMagneticMoment@4960, S4 firstMagneticMoment@4978, S4 firstMagneticMoment@4989, S4 firstMagneticMoment@4993, S1 nuclearCutoff@5001, S4 firstMagneticMoment@5001, S2 1.0e-12@5199, S2 1.0e-24@5210, S2 1.0e-15@5215, S1 nuclearCutoff@5234, S1 nuclearCutoff@5234, S1 nuclearCutoff@5235, S1 nuclearCutoff@5235, S1 nuclearCutoff@5237, S1 nuclearCutoff@5241, S1 nuclearCutoff@5241, S1 chargeCloudRestRadius@5248, S2 1.0e-10@5272, S2 1.0e-13@5274, S2 1.0e-13@5276, S2 1.0e-10@5282, S2 1.0e-12@5284, S2 1.0e-10@5289, S2 1.0e-12@5294, S2 1.0e-12@5300, S2 1.0e-12@5301, S2 1.0e-12@5344, S2 1.0e-12@5351, S2 1.0e-12@5352, S2 1.0e-12@5353, S2 1.0e-12@5353, S2 1.0e-12@5355, S2 1.0e-12@5391, S2 1.0e-12@5392, S2 1.0e-12@5393, S2 1.0e-12@5394, S2 1.0e-15@5427, S2 1.0e-12@5435, S2 1.0e-12@5438, S2 1.0e-12@5443, S2 1.0e-10@5447, S2 1.0e-10@5448, S2 1.0e-15@5451, S2 1.0e-15@5452, S2 1.0e-13@5460, S2 1.0e-12@5462, S2 1.0e-12@5464, S2 1.0e-12@5465, S2 1.0e-12@5467, S2 1.0e-15@5469, S2 1.0e-12@5470, S2 1.0e-12@5471, S2 1.0e-12@5475, S2 1.0e-11@5476, S2 1.0e-11@5477, S2 1.0e-12@5478, S2 1.0e-12@5489, S2 1.0e-12@5490, S2 1.0e-12@5491, S2 1.0e-14@5534, S2 1.0e-14@5535, S2 1.0e-14@5536, S2 1.0e-12@5537, S2 1.0e-14@5538, S2 1.0e-12@5567, S2 1.0e-12@5569, S2 1.0e-12@5571, S2 1.0e-12@5573, S2 1.0e-12@5575, S2 1.0e-12@5577, S2 1.0e-12@5579, S2 1.0e-14@5617, S2 1.0e-14@5618, S2 1.0e-13@5630, S2 1.0e-30@5633, S2 1.0e-15@5646, S2 1.0e-10@5654, S3 separationFloor@5667, S2 1.0e-12@5670, S2 1.0e-12@5671, S2 1.0e-12@5678, S2 1.0e-9@5690, S2 1.0e-12@5707, S2 1.0e-14@5710, S2 1.0e-12@5718, S2 1.0e-12@5721, S1 chargeCloudRestRadius@5736, S2 1.0e-12@6155, S4 firstMass@6212, S4 firstMass@6213, S4 firstMass@6213, S2 1.0e-12@6287, S1 electronMass@6343, S1 positronMass@6344, S2 1.0e-9@6406, S2 1.0e-9@6497, S4 firstCharge@6499, S4 firstMagneticMoment@6501, S4 firstMagneticMoment@6574, S4 firstMagneticMoment@6582, S4 firstMagneticMoment@6622, S4 firstMass@6642, S4 firstMass@6642, S4 firstMagneticMoment@6654, S2 5.0e-10@6697, S2 5.0e-10@6699, S4 firstMagneticMoment@6709, S2 1.0e-12@6719, S2 1.0e-12@6773, S2 1.0e-15@6800, S2 1.0e-12@6823, S2 1e-12@6827
+  modules/secular_spin_orbit.hpp [orbitAveragedContactDensity] 831-864: S2 1.0e-12@837
+== P1: 115 funkcji
+  modules/secular_spin_orbit.hpp [advanceCoupledSecularSpinOrbit] 1584-1589: -
+  modules/electrodynamics.hpp [advanceThomasBmtDipole] 4447-4469: -
+  modules/electrodynamics.hpp [allExternalForces] 4840-4926: S4 firstCharge@4881, S4 firstCharge@4894
+  modules/electrodynamics.hpp [appendStateHistory] 6794-6919: S2 1.0e-20@6795
+  modules/electrodynamics.hpp [applyDipolePrecession] 4470-4513: S4 firstCharge@4475, S4 firstMass@4475
+  modules/electrodynamics.hpp [applyDipoleRadiationTorqueForModel] 2408-2417: -
+  modules/pair_configuration.hpp [applyPair] 115-151: S2 1.0e-12@120, S4 firstMass@126, S4 firstCharge@128, S4 firstMagneticMoment@132, S4 firstCharge@134, S4 firstCharge@137, S4 firstMass@137, S4 firstMass@137, S4 firstMass@138, S4 firstMass@138, S1 pairNuclearCutoffRadius@147, S1 nuclearCutoff@147, S1 nuclearCutoff@148, S3 defaultPair@148
+  modules/pair_configuration.hpp [applyPairFromOption] 152-201: -
+  modules/crem_trajectory.hpp [applyStochasticDipolePhoton] 409-600: S4 firstMass@416, S4 firstMass@417, S4 firstMass@419, S4 firstMass@431, S4 firstMass@460, S4 firstMass@479, S2 1.0e-24@497, S4 firstMass@502, S4 firstMass@526, S2 1.0e-16@558, S2 1.0e-15@560, S4 firstMass@588, S4 firstMass@589
+  modules/electrodynamics.hpp [canonicalMomentumScale] 6106-6112: -
+  modules/electrodynamics.hpp [canonicalMomentumScale] 6113-6117: -
+  modules/crem_engine.hpp [causalInitialHistory] 136-599: S2 1.0e-24@142, S4 firstMass@176, S4 firstMass@187
+  modules/electrodynamics.hpp [coherentElectricDipoleReaction] 1518-1899: S4 firstCharge@1525
+  modules/electrodynamics.hpp [coherentMagneticDipoleRadiationReaction] 1924-1972: S4 firstMass@1954
+  modules/electrodynamics.hpp [conservativeParticleEnergy] 6230-6264: S4 firstMass@6233
+  modules/electrodynamics.hpp [covariantDipoleGradientForce] 5368-5766: S1 pairNuclearCutoffRadius@5392, S4 firstCharge@5557
+  modules/electrodynamics.hpp [dipoleCouplingMaterialRate] 4996-5045: S1 pairNuclearCutoffRadius@5021
+  modules/maxwell_validation.hpp [dipoleFirstInvariant] 68-72: -
+  modules/electrodynamics.hpp [dipoleFourVector] 4266-4273: -
+  modules/electrodynamics.hpp [dipoleRadiationReaction] 1973-1987: -
+  modules/maxwell_validation.hpp [dipoleSecondInvariant] 73-76: -
+  modules/electrodynamics.hpp [drawDirectionFromPatternByInversion] 755-811: -
+  modules/crem_trajectory.hpp [drawExponentialUnit] 138-151: -
+  modules/electrodynamics.hpp [drawLabDirectionFromOrbitalPattern] 871-895: -
+  modules/crem_trajectory.hpp [drawUniformUnit] 160-168: -
+  modules/multipole_photons.hpp [e1PhotonPolarization] 243-270: -
+  modules/electrodynamics.hpp [electricDipoleThirdDerivative] 1512-1517: -
+  modules/electrodynamics.hpp [electricQuadrupole] 1414-1455: S4 firstMass@1437, S4 firstMass@1439, S4 firstCharge@1451
+  modules/electrodynamics.hpp [electromagneticFieldFluxRates] 529-693: S4 firstMass@549, S4 firstMass@550, S4 firstCharge@560
+  modules/crem_collapse.hpp [estimateCremCollapse] 3598-11639: S4 firstMass@3609, S4 firstMass@3610, S2 1.0e-24@3618, S4 firstCharge@3684, S2 1.0e-12@3697, S2 1.0e-9@3712, S2 1.0e-9@3714, S2 1.0e-12@3722, S4 firstCharge@3831, S4 firstCharge@3883, S2 1.0e-9@3926, S2 1.0e-12@3929, S2 1.0e-12@3932, S2 1.0e-12@3949, S2 1.0e-9@4028, S4 firstMass@4028, S4 firstMass@4028, S4 firstCharge@4031, S2 1.0e-9@4040, S4 firstMass@4040, S4 firstMass@4040, S4 firstMass@4043, S4 firstCharge@4044, S4 firstCharge@4060, S4 firstCharge@4061, S4 firstMass@4062, S2 1.0e-9@4130, S4 firstCharge@4135, S2 1.0e-9@4158, S4 firstCharge@4160, S2 1.0e-12@4168, S2 1.0e-12@4173, S2 1.0e-9@4193, S4 firstCharge@4199, S4 firstMass@4212, S4 firstMass@4435, S2 1.0e-9@4472, S3 separationFloor@4561, S3 separationFloor@4695, S1 nuclearCutoff@4745, S3 separationFloor@4758, S4 firstCharge@4772, S4 firstCharge@4805, S4 firstMass@4808, S4 firstMass@4813, S4 firstCharge@4823, S4 firstGyromagneticRatioOf@4825, S4 firstCharge@4825, S4 firstMass@4825, S4 firstCharge@4836, S4 firstMass@4838, S4 firstGyromagneticRatioOf@4841, S4 firstCharge@4842, S4 firstMass@4842, S4 firstCharge@4843, S4 firstCharge@4846, S4 firstCharge@4901, S4 firstMass@4933, S1 nuclearCutoff@4951, S4 firstMass@4990, S4 firstMass@4994, S4 firstMass@4995, S4 firstMass@4995, S4 firstMass@5018, S4 firstMass@5030, S4 firstMass@5033, S4 firstMass@5034, S4 firstCharge@5050, S4 firstMass@5050, S4 firstCharge@5051, S4 firstCharge@5075, S4 firstCharge@5075, S4 firstGyromagneticRatioOf@5095, S4 firstMass@5095, S4 firstMass@5166, S1 nuclearCutoff@5172, S1 nuclearCutoff@5199, S1 comptonBarrierRadius@5279, S1 comptonBarrierRadius@5280, S2 1.0e-9@5303, S1 comptonBarrierRadius@5331, S1 classicalElectronRadius@5333, S2 1.0e-12@5398, S3 separationFloor@5797, S4 firstMass@5867, S4 firstGyromagneticRatioOf@5916, S4 firstMagneticMoment@6000, S4 firstMagneticMoment@6002, S1 nuclearCutoff@6079, S4 firstMass@6088, S4 firstMass@6090, S1 nuclearCutoff@6147, S4 firstMass@6190, S2 1.0e-30@6242, S4 firstCharge@6604, S4 firstMass@6604, S4 firstMagneticMoment@6671, S4 firstGyromagneticRatioOf@6856, S4 firstMagneticMoment@6881, S2 1.0e-15@6977, S4 firstCharge@7206, S2 1.0e-12@7234, S2 1.0e-15@7241, S2 1.0e-15@7245, S2 1.0e-12@7252, S2 1.0e-15@7262, S2 1.0e-15@7269, S2 1.0e-9@7314, S4 firstMass@7314, S4 firstMass@7314, S4 firstMass@7315, S4 firstCharge@7317, S2 1.0e-9@7320, S2 1.0e-12@7341, S2 1.0e-9@7422, S2 1.0e-9@7504, S4 firstMass@7505, S4 firstCharge@7508, S4 firstCharge@7527, S4 firstGyromagneticRatioOf@7610, S4 firstGyromagneticRatioOf@7611, S4 firstGyromagneticRatioOf@7621, S2 1.0e-15@7624, S2 1.0e-12@7654, S4 firstGyromagneticRatioOf@7722, S4 firstGyromagneticRatioOf@7783, S3 separationFloor@7855, S2 1.0e-9@8220, S2 1.0e-9@8341, S2 1.0e-9@8363, S2 1.0e-12@8401, S2 1.0e-12@8409, S2 1.0e-12@8630, S2 1.0e-9@8697, S3 separationFloor@8808, S2 1.0e-12@8864, S2 1.0e-12@8876, S2 1.0e-9@9114, S2 1.0e-9@9193, S4 firstMass@9193, S4 firstMass@9193, S2 1.0e-9@9195, S4 firstMass@9200, S4 firstCharge@9201, S4 firstCharge@9216, S4 firstCharge@9217, S4 firstMass@9218, S2 1.0e-12@9255, S2 1.0e-9@9342, S4 firstCharge@9351, S2 1.0e-9@9389, S4 firstMass@9389, S4 firstMass@9389, S2 1.0e-9@9399, S2 1.0e-9@9400, S4 firstMass@9401, S4 firstCharge@9402, S4 firstCharge@9422, S4 firstCharge@9423, S4 firstMass@9424, S2 1.0e-12@9452, S2 1.0e-12@9705, S4 firstCharge@9739, S2 1.0e-9@9767, S4 firstMass@9768, S4 firstCharge@9771, S4 firstCharge@9772, S4 firstCharge@9932, S2 1.0e-9@9948, S2 1.0e-9@10384, S2 1.602176634e-19@10468, S2 1.602176634e-19@10474, S2 1.0e-9@10481, S4 firstCharge@10548, S2 1.0e-12@10647, S2 1.0e-12@10826, S2 1.0e-15@10837, S4 firstGyromagneticRatioOf@11216, S2 1.0e-12@11339, S2 1.0e-12@11396, S2 1.0e-12@11473, S4 firstMass@11511, S4 firstMass@11515
+  modules/crem_collapse.hpp [estimateCremCollapse] 11640-11651: -
+  modules/electrodynamics.hpp [farZoneChargeField] 421-493: S2 1.0e-30@433, S2 1.0e-14@434, S2 1.0e-12@454
+  modules/electrodynamics.hpp [farZoneMagneticDipoleField] 412-415: -
+  modules/electrodynamics.hpp [farZoneMagneticDipoleField] 2762-2788: -
+  modules/electrodynamics.hpp [fieldFromOtherParticleAt] 4971-4995: S4 firstCharge@4977
+  modules/pair_configuration.hpp [firstGyromagneticRatioOf] 70-72: S4 firstGyromagneticRatioOf@70, S4 firstCharge@71, S4 firstMass@71
+  modules/crem_trajectory.hpp [formationLockedAngular] 691-704: -
+  modules/electrodynamics.hpp [fourForce] 6274-6281: -
+  modules/relativistic_kinematics.hpp [gamma] 32-37: -
+  modules/secular_spin_orbit.hpp [getenv] 1590-2306: S4 firstGyromagneticRatioOf@1626, S4 firstMagneticMoment@2241
+  modules/retarded_charge_kinematics.hpp [historicalCharge] 286-358: -
+  modules/retarded_charge_kinematics.hpp [historicalChargeWithJerk] 380-410: -
+  modules/electrodynamics.hpp [historicalDipoleKinematics] 1177-1263: -
+  modules/electrodynamics.hpp [historicalDipoleSourceIsStatic] 3467-3516: -
+  modules/electrodynamics.hpp [historicalIntegratedDipoleKinematics] 1312-1413: -
+  modules/electrodynamics.hpp [historicalSource] 1050-1114: -
+  modules/electrodynamics.hpp [historicalState] 937-1012: -
+  modules/electrodynamics.hpp [individualLandauLifshitzSelfForces] 1920-1923: -
+  modules/electrodynamics.hpp [individualLandauLifshitzSelfForces] 6307-6411: S4 firstMass@6311, S2 1.0e-24@6315, S4 firstMass@6329, S4 firstMass@6330, S4 firstMass@6335, S4 firstMass@6336, S4 firstMass@6348, S4 firstCharge@6348, S4 firstCharge@6348, S4 firstMass@6379, S4 firstMass@6399, S4 firstCharge@6402, S4 firstCharge@6404
+  modules/maxwell_validation.hpp [initializeRetardedPairFields] 90-135: S1 chargeCloudRestRadius@94, S4 firstCharge@94, S1 chargeCloudRestRadius@95, S4 firstCharge@111, S1 chargeCloudRestRadius@112, S1 chargeCloudRestRadius@115, S1 chargeCloudRestRadius@118, S1 chargeCloudRestRadius@120
+  modules/electrodynamics.hpp [integrateConservativeMidpoint] 6920-6971: S4 firstMass@6924, S4 firstMass@6935, S4 firstMass@6939, S4 firstMass@6948, S4 firstMass@6952, S4 firstMass@6956
+  modules/electrodynamics.hpp [integrateElectrodynamicStep] 6412-6793: S4 firstMass@6527, S4 firstMass@6533, S4 firstMass@6535, S4 firstMass@6539, S4 firstMass@6556, S4 firstMass@6560, S4 firstMass@6589, S4 firstMass@6594
+  modules/state_validity_interpolation.hpp [interpolateDipole] 70-77: -
+  modules/state_validity_interpolation.hpp [interpolateState] 78-155: -
+  modules/state_validity_interpolation.hpp [interpolateVector] 66-69: -
+  modules/retarded_charge_kinematics.hpp [interpolatedCharge] 138-216: -
+  modules/state_validity_interpolation.hpp [isFinite] 29-32: -
+  modules/state_validity_interpolation.hpp [isFinite] 33-65: -
+  modules/relativistic_kinematics.hpp [kineticEnergy] 38-41: -
+  modules/crem_collapse.hpp [levelEnergyBeyondBohr] 1735-1766: -
+  modules/crem_collapse.hpp [levelFineStructureEnergy] 1535-1558: -
+  modules/retarded_charge_kinematics.hpp [lienardWiechertField] 451-593: S2 1.0e-30@486, S2 1.0e-14@486, S1 pairNuclearCutoffRadius@551, S3 separationFloor@569
+  modules/retarded_charge_kinematics.hpp [linearlyInterpolatedCharge] 217-275: -
+  modules/electrodynamics.hpp [localRelativisticFields] 1988-2006: -
+  modules/lorentz_boost_dipole.hpp [lorentzBoostDipole] 32-48: -
+  modules/electrodynamics.hpp [magneticRadialProfile] 2418-2439: -
+  modules/relativistic_field_types.hpp [minkowskiDot] 40-42: -
+  modules/electrodynamics.hpp [noetherAngularMomentum] 6118-6128: S4 firstGyromagneticRatioOf@6120
+  modules/electrodynamics.hpp [noetherAngularMomentum] 6129-6186: -
+  modules/electrodynamics.hpp [noetherMomentum] 6098-6101: -
+  modules/electrodynamics.hpp [noetherMomentum] 6102-6105: -
+  modules/simulation_interface.hpp [observationDisposition] 57-118: -
+  modules/secular_spin_orbit.hpp [orbitAveragedApsidalRate] 653-787: S4 firstMass@687, S2 1.0e-12@695, S4 firstMass@716, S4 firstMass@718, S4 firstMass@728
+  modules/secular_spin_orbit.hpp [orbitAveragedBmtAngularVelocities] 242-652: S4 firstMass@292, S2 1.0e-12@323, S4 firstMass@359, S4 firstMass@363, S4 firstMass@365, S4 firstMass@367, S4 firstMass@367, S4 firstMass@370, S4 firstMass@373, S4 firstMass@391, S4 firstMass@391, S4 firstMass@394, S4 firstCharge@468, S4 firstMass@468, S4 firstCharge@479, S4 firstMass@479, S4 firstMass@490, S4 firstCharge@495, S4 firstMass@495
+  modules/secular_spin_orbit.hpp [orbitPlaneDirection] 164-187: S2 1.0e-14@173
+  modules/electrodynamics.hpp [particleFieldTotals] 71-98: S4 firstMass@73, S4 firstGyromagneticRatioOf@76, S4 firstMass@79
+  modules/electrodynamics.hpp [particleMultipoleRadiation] 2113-2352: S4 firstMass@2174, S4 firstCharge@2178, S4 firstCharge@2214, S4 firstMass@2214, S1 nuclearCutoff@2246, S4 firstCharge@2309, S4 firstCharge@2313, S4 firstCharge@2314
+  modules/electrodynamics.hpp [properDipoleFromFourVector] 4274-4280: -
+  modules/ps_field_eigen.hpp [psOneSEigenvalue] 550-558: -
+  modules/maxwell_validation.hpp [pushStateWithGridField] 207-287: S4 firstCharge@222, S4 firstCharge@240, S4 firstMass@240, S4 firstMass@247, S4 firstCharge@247, S4 firstMass@247, S4 firstMass@252, S4 firstGyromagneticRatioOf@257, S4 firstCharge@277, S4 firstMass@277
+  modules/maxwell_validation.hpp [pushStateWithYeeField] 172-206: S4 firstMass@180, S4 firstCharge@180, S4 firstMass@180, S4 firstMass@185, S1 chargeCloudRestRadius@192, S4 firstCharge@192, S1 chargeCloudRestRadius@195, S1 chargeCloudRestRadius@199, S1 chargeCloudRestRadius@201
+  modules/electrodynamics.hpp [regularizedDipoleField] 2440-2453: -
+  modules/electrodynamics.hpp [regularizedDipoleField] 3864-3878: -
+  modules/electrodynamics.hpp [regularizedDipoleForce] 3888-3931: -
+  modules/electrodynamics.hpp [regularizedDipoleInteractionEnergy] 3879-3887: -
+  modules/crem_engine.hpp [regularizedTimeStep] 111-135: S4 firstMass@114, S4 firstMass@114
+  modules/maxwell_validation.hpp [relativisticBorisPush] 155-171: -
+  modules/electrodynamics.hpp [retardedElectricDipoleField] 3791-3819: S3 separationFloor@3797, S2 1.0e-14@3807
+  modules/electrodynamics.hpp [retardedElectricDipoleFieldExact] 3616-3651: S3 separationFloor@3622, S3 separationFloor@3635
+  modules/electrodynamics.hpp [retardedExternalForces] 5847-6068: S4 firstCharge@5852, S4 firstCharge@5885, S4 firstCharge@5923, S4 firstCharge@5985, S4 firstCharge@6022, S4 firstCharge@6035
+  modules/electrodynamics.hpp [retardedMagneticDipoleField] 3820-3853: S3 separationFloor@3827, S2 1.0e-14@3841
+  modules/electrodynamics.hpp [retardedMagneticDipoleFieldLowVelocity] 2515-2605: S2 1.0e-30@2533, S2 1.0e-14@2534, S3 separationFloor@2550
+  modules/retarded_charge_kinematics.hpp [retardedSegmentPinAt] 411-450: S2 1.0e-15@428
+  modules/crem_trajectory.hpp [rotatingDipoleCosineFromUniform] 256-264: -
+  modules/sampling_utilities.hpp [sampleIsotropicGaussianImpact] 54-73: -
+  modules/crem_trajectory.hpp [sampleRotatingDipolePhotonDirection] 281-351: -
+  modules/pair_configuration.hpp [secondGyromagneticRatioOf] 73-114: S4 firstMagneticMoment@80, S4 firstCharge@99, S4 firstCharge@102, S4 firstMass@102, S4 firstMass@102, S4 firstMass@103, S4 firstMass@103
+  modules/separation_crossing.hpp [separationCrossingFraction] 25-42: -
+  modules/pair_geometry.hpp [separationFloor] 110-132: S3 separationFloor@110, S3 isPositronium@111, S1 comptonBarrierRadius@118, S1 comptonBarrierRadius@118
+  modules/electrodynamics.hpp [shortRangeFieldWeight] 896-908: -
+  modules/electrodynamics.hpp [shortRangeFieldWeightDerivative] 909-933: -
+  modules/crem_trajectory.hpp [simulate] 2943-3343: S4 firstMass@2945, S4 firstMass@2945, S4 firstMass@2979, S4 firstMass@2981, S4 firstMass@2981, S4 firstMass@3122, S4 firstMass@3123, S4 firstMass@3123, S4 firstMagneticMoment@3173, S4 firstMagneticMoment@3256, S4 firstMagneticMoment@3263, S4 firstMagneticMoment@3302, S1 nuclearCutoff@3304, S2 4.0e-16@3314, S2 2.0e-15@3315, S2 1.50e-15@3316, S1 nuclearCutoff@3328
+  modules/crem_collapse.hpp [sommerfeldLevelAngularMomentum] 1563-1591: S2 1.0e-9@1568, S4 firstMass@1570, S4 firstCharge@1572
+  modules/electrodynamics.hpp [sphereQuadrature] 358-369: -
+  modules/electrodynamics.hpp [sphereQuadratureExactDegree] 370-411: S2 2.0e-14@372
+  modules/electrodynamics.hpp [sphereQuadratureView] 332-357: -
+  modules/crem_collapse.hpp [spinCouplingEnergy] 1008-1196: S2 1.0e-9@1032, S4 firstCharge@1034, S4 firstCharge@1047, S4 firstMass@1067, S4 firstMass@1067, S2 1.0e-9@1094, S4 firstMass@1107, S4 firstMass@1107, S4 firstCharge@1110, S2 1.0e-9@1159
+  modules/sampling_utilities.hpp [splitMix64] 21-31: -
+  modules/relativistic_kinematics.hpp [synchronizeCovariantDipoles] 47-62: -
+  modules/electrodynamics.hpp [thomasBmtDipoleDerivatives] 934-936: -
+  modules/electrodynamics.hpp [thomasBmtDipoleDerivatives] 4251-4265: S4 firstCharge@4260, S4 firstMass@4260
+  modules/electrodynamics.hpp [thomasBmtEffectiveField] 99-114: S4 firstMass@102
+  modules/relativistic_field_types.hpp [unit] 32-39: -
+  modules/relativistic_kinematics.hpp [velocityFromMomentum] 42-46: -
+  modules/electrodynamics.hpp [zeroPointDriveFrequency] 4130-4155: -
+trafienia: 813 (S1 187, S2 238, S3 29, S4 359)

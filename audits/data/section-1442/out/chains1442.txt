@@ -1,0 +1,29 @@
+Audyt 1442 -- reczna klasyfikacja trafien ana1442.py (sektor petli P0 + P1), zapis 2027-01-02.
+Sciezka eksperymentu 7: simulate -> engine step -> retardedExternalForces -> (pairDipoleForce 4001, chargeDipolePairForces
+  4669/4672, localRelativisticFields 2016/2212/4253/4473, retardedMagneticDipoleFieldExact 3831/3838/5632,
+  hiddenMomentumRateForce / covariantDipoleGradientForce / dipoleCouplingMaterialRate z matchedMomentSoftening()).
+
+KLASA A (wchodzi do pola / sily, aktywne, nieprzeskalowane z para):
+  A1 tolerancja czasu opoznionego 1.0e-30 s + 1.0e-14 |t| (iteracja Newtona):
+     sektor petli (aktywne tylko przy separationFloor() > 0, czyli w Ps): twoChargeLimitDipoleField 2897, 2997;
+     twoChargeLimitDipoleElectricWithRate 3167, 3351; retardedMagneticDipoleFieldExact 3712 (czlon magnetyzacji);
+     poza sektorem (P1, wszystkie pary): lienardWiechertField 486 (retarded_charge_kinematics.hpp),
+     farZoneChargeField 433, retardedMagneticDipoleFieldLowVelocity 2533.
+     Skala: 1e-30 s wobec czasu swiatla na r*: Ps 6,4e-22 s, mumu 3,1e-24 s, tt 1,9e-25 s (1,6e-9, 3,2e-7, 5,4e-6);
+     czlon 1e-14 |t| dominuje w Ps (t ~ 1e-16 - 1e-11 s), w tt dominuje 1e-30 (t ~ 1e-19 - 1e-17 s).
+KLASA B:
+  pairNuclearCutoffRadius (2935, 3271, 5021, 5054, 5392, LW 551) -- w skali pary od 1438.
+  dipoleRegularizationRadius (particle_species.hpp 249) -- ~ 1/m, skala pary.
+  1.0e-12, 1.0e-9, 1.0e-14 w crem_collapse / secular_spin_orbit / orbitPlaneDirection -- bezwymiarowe (mimosrod, wersory,
+    wzgledne tolerancje) albo poza eksperymentem 7 (srednie orbitalne, kaskada).
+  1.0e-5 (5109, 5120) -- poleSeparationFraction, wzgledny.
+  S4 first* -- pary o rownych masach: symetryczne.
+  comptonBarrierRadius 3525 -- tylko z CREM_MAGNETIC_RADIUS_SCALE (nieustawione).
+  simulate 3304-3328 (nuclearCutoff, 4e-16, 2e-15, 1,5e-15) -- klasyfikacja DirectCollision nadpisana przez eksperyment 7 (1434).
+PREDYKATY PARY S3 (nie stale; raport): separationFloor() > 0 wybiera model dipola Ps (pole petli Plummera, czlon
+  magnetyzacji, sektor biegunow, potencjal wektorowy) niezaleznie od magneticDipoleRadius():
+  pairDipoleField 3934, pairDipoleForce 3949, chargeDipolePairForces 4518, retardedMagneticDipoleFieldExact 3658, 3697,
+  hiddenMomentumRateForce 5101 (poleSectorActive), retardedElectricDipoleFieldExact 3622, 3635, retardedElectricDipoleField
+  3797, retardedMagneticDipoleField 3827, retardedMagneticDipoleFieldLowVelocity 2550, lienardWiechertField 569,
+  azimuthAveragedDipoleEnergy 2971 (crem_collapse). Bez tych bramek dzialaja: matchedMomentSoftening() (5008, 5058, 5263,
+  5336, 5438), localRelativisticFields rateSector >= 3 (4203), movingMagnetizationField 3773 (wewnatrz bramki 3697).

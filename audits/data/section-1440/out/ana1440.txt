@@ -1,0 +1,17 @@
+F0 (bramka): SUM4 ((4, 4, '1.03014'), (2, 4, '46726.6')) vs 1433 C ((4,4,1.03014),(2,4,46726.6)) -> TAK
+F1 (GLOWNA): kanal p jak mumu 1439 w 11/16 (rozne: [5, 6, 8, 10, 13]) -> NIE
+== F2 (raport)
+  para  Ps bez oslony 16/16 ekspozycja 15.882 orb tau 0.993181 orb
+        vs Ps 1439   16/16  per bieg jak 16/16  test Poissona p = 1
+        vs mumu 1439 11/16  per bieg jak 11/16  test Poissona p = 1.726e-12
+  ortho Ps bez oslony 2/16 ekspozycja 563.9 orb tau 314062 orb
+        vs Ps 1439   3/16  per bieg jak 15/16  test Poissona p = 0.6831
+        vs mumu 1439 6/16  per bieg jak 12/16  test Poissona p = 0.07576
+  biegi 5, 6, 8, 10, 13 kanal p: (wejscie, ekspozycja, r_min/a) bez oslony | Ps 1439 | mumu 1439
+    bieg  5: 1 0.9087 0.001826 | 1 0.9087 0.001826 | 0 40 0.002537
+    bieg  6: 1 0.9086 0.001826 | 1 0.9086 0.001826 | 0 40 0.002692
+    bieg  8: 1 1.75 0.001826 | 1 1.761 0.001826 | 0 40 0.002052
+    bieg 10: 1 0.9086 0.001826 | 1 0.9086 0.001826 | 0 40 0.002438
+    bieg 13: 1 0.9086 0.001826 | 1 0.9086 0.001826 | 0 40 0.002348
+  tau_o/tau_p bez oslony 316218 (z oslona 1439: 204631); pomiar 1135,0 -> model/pomiar 278.6
+  WALL 562.6

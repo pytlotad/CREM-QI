@@ -1,3 +1,5 @@
 Audyt 1440 -- eksperyment 7: Ps bez oslony Plummera, 16 biegow (sonda p1439 z 1439), silnik bez zmian.
 Polecenie autora po 1439: "Zgodnie z rekomendacja".
 Pliki: prereg1440.txt (przed kodem); runs/run.sh, ana1440.py.
+Po odczycie (2027-01-02 05:09): F0 TAK, F1 NIE (kanal p bez oslony = Ps z oslona 16/16, jak mumu 11/16); kanal o zmienia sie tylko bieg 6.
+Po fakcie (2027-01-02 05:15, po odczycie, nie werdykt): magneticDipoleRadius() = 0 gdy separationFloor() = 0 (pary inne niz Ps); przelacznik skali oslony go nie zeruje -- nietestowany w 1433 i 1440.

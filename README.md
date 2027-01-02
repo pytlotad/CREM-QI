@@ -12730,6 +12730,10 @@ mierzone z dokładnością lepszą niż 1 kHz (1S–2S, 21 cm, nadsubtelna 2S) l
 0,00006 — brakuje mu struktury protonu, której nie modeluje. Przesunięcie Lamba zostaje pierwsze także wtedy, gdy poprawkę
 z 1013 rozdzielimy poprawnie na dwa stany 2P (wtedy 14,5 kHz, 4,5 niepewności). To jest następny cel.
 
+#### To nie osłona (audyt 1440)
+
+Sprawdziliśmy jedyną rzecz w programie, o której wiedzieliśmy, że działa tylko dla pozytonium: numeryczną „osłonę”, która wygładza przyciąganie na bardzo małych odległościach. Po jej wyłączeniu pozytonium zachowuje się dokładnie tak samo — nadal dochodzi do zetknięcia za każdym razem. To nie ona. Przy okazji wyszło, że jest druga rzecz tylko dla pozytonium: magnes każdej cząstki ma w pozytonium skończony rozmiar, a w cięższych parach jest punktowy. Tego jeszcze nie sprawdzaliśmy.
+
 #### Przy większej próbie odstaje pozytonium, nie ciężkie pary (audyt 1439)
 
 Powtórzyliśmy eksperyment 7 z czterokrotnie większą liczbą prób dla siedmiu par. Pary μ⁺μ⁻ i τ⁺τ⁻ zachowują się teraz identycznie, próba w próbę. Pozytonium w stanie para dochodzi do zetknięcia za każdym razem, a one tylko w 11 próbach na 16 — różnica zbyt duża na przypadek. W stanie orto wszystkie trzy się zgadzają. W próbach, w których ciężkie pary nie dochodzą do zetknięcia, zatrzymują się mniej więcej tam, gdzie kończy się zwykła orbita Keplera. Pozytonium schodzi głębiej, już przy pierwszym zbliżeniu. Czyli w programie jest jeszcze coś, co działa tylko na pozytonium i ściąga je bliżej. Przy 16 próbach stosunek czasów życia orto / para pozytonium wynosi około 205 000, a zmierzony to 1135.

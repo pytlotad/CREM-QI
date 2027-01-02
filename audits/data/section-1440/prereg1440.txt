@@ -19,3 +19,19 @@ HIPOTEZY:
 DECYZJA (z gory): F1 TAK -> kandydat: oslona w eksperymencie 7 w skali pary albo wylaczona (zmiana silnika, osobny prereg,
   regresja, walidacja). F1 NIE -> oslona wykluczona na pelnej probie; nastepny krok: r(t) biegu 5 Ps obok mumu.
   Silnik bez zmian w obu.
+
+UZUPELNIENIE 1 (2027-01-02 05:09:38)
+CZASY: runs/run.sh build 04:59:46 (HEAD 7fa99753), Ps_floor0 rc 0 05:09:34 (562,6 s), ALLDONE; build1440.err pusty;
+  ana1440.py po zakonczeniu (out/ana1440.txt).
+ODSTEPSTWA: brak.
+WYNIKI:
+  F0: SUM4 p 4/4 tau 1,03014, o 2/4 tau 46726,6 = 1433 C.
+  F1: kanal p Ps bez oslony jak mumu 1439 w 11/16 (rozne 5, 6, 8, 10, 13); jak Ps z oslona 16/16 (wejscia 16/16,
+      tau 0,993181 orb; w biegach 5, 6, 8, 10, 13 wejscie w pierwszym perycentrum 0,909 orb, r_min/a = r*/a = 0,001826).
+  F2: kanal o 2/16, ekspozycja 563,9 orb, tau 314062 orb; jak Ps 1439 per bieg 15/16 (bieg 6: bez oslony brak wejscia,
+      r_min/a 0,00240; z oslona wejscie po 23,86 orb), jak mumu 12/16; Poisson vs Ps p = 0,68, vs mumu p = 0,076.
+      tau_o/tau_p 316218 (z oslona 204631; pomiar 1135,0: 279 x).
+WERDYKTY: F0 TAK, F1 (GLOWNA) NIE -- oslona Plummera nie jest przyczyna roznicy Ps / mumu w kanale p na pelnej probie.
+PO FAKCIE (nie werdykt): oslona zmienia tylko jeden bieg kanalu o (bieg 6); roznica w kanale p jest pelna w obu
+  ustawieniach oslony. Ps schodzi ponizej perycentrum Keplera bez jedynego predykatu Ps na sciezce dynamiki.
+DECYZJA: wg preregu oslona wykluczona; nastepny krok: r(t) biegu 5 Ps obok mumu (pierwsze perycentrum). Silnik bez zmian.

@@ -61,3 +61,22 @@ PO FAKCIE (nie werdykt): eksperyment 6 (czasy zycia p-Ps / o-Ps wobec pomiaru) n
   eksperymentu 7, nie kalibracja.
 DECYZJA: R1, R2, R3 TAK -> do walidacji autora (bash audits/data/section-1444/runs/val.sh, nic rownolegle). R5 TAK ->
   zmiana przyjeta; R5 NIE -> wg preregu.
+
+UZUPELNIENIE 2 (2027-01-02 10:07:15)
+CZASY: walidacja autora (runs/val.sh) zakonczona 10:04 (out/validation1444.txt).
+ODSTEPSTWA: brak nowych (odstepstwo 1 z UZUPELNIENIA 1 bez zmian).
+WYNIKI: Enforced checks 70/72, validation verdict FAIL, EXIT 1 (1438: 72/72 PASS, EXIT 0). Dwie porazki:
+  (a) algebraic identities 29/30: dipole-moving-magnetization (maxwell_validation.hpp 3255-3295): porownuje pole
+      poruszajacej sie petli z magneticDipoleRadius(); przy zmianie magneticDipoleRadius() = 0 -> test petli bez petli.
+  (b) physical-domain guards 4/5: cutoff-and-regularization-scan (5648-5671): przy separationFloor() > 0 zada, by promien
+      regularyzacji magnetycznej NIE docieral do trajektorii (reszty 0 / 0 / 0, "the pair's dipole sector is the Plummer
+      dipole", sekcja 66); po zmianie 4,67e-8 / 0 / 1,91e-4 -- promien dociera, zgodnie z zamierzeniem zmiany.
+  Obie porazki to testy petli Ps wpisane w walidacje. Pozostale roznice wobec 1438: dalsze cyfry diagnostyk (pair-field
+  IDENTITY dJ 4,1e-26, raw dE 5,41e-6 -> 5,48e-6, coherent/LL 0,989 -> 1,001).
+WERDYKTY: R5 NIE (z testami petli w walidacji).
+PO FAKCIE (nie werdykt): porazki nie wskazuja bledu fizyki nowego modelu, tylko to, ze walidacja zaklada petle Ps jako
+  model domyslny. Dostosowanie walidacji wymaga osobnego preregu (zgodnie z DECYZJA z gory).
+DECYZJA: wg preregu (R5 NIE z testami petli) -> kod cofniety: modules/electrodynamics.hpp i modules/crem_collapse.hpp
+  przywrocone do commitu a2fbbd91 (= stan zwalidowany w 1438, 72/72 PASS; od 1438 brak innych zmian silnika).
+  Zmiana NIE przyjeta; silnik domyslnie dalej: petla Ps, dipol punktowy dla pozostalych par. Wyniki R1-R4 zostaja jako
+  pomiar wariantu. Dalszy krok (osobny prereg): dostosowanie testow (a), (b) do jednego modelu dipola i powtorzenie zmiany.

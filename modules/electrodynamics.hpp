@@ -2512,7 +2512,6 @@ inline ElectromagneticField retardedElectricDipoleFieldLowVelocity(
 // dipole essentially at rest in the lab frame, missing kappa, aberration,
 // and the velocity-coupled acceleration-order terms.  See
 // retardedMagneticDipoleFieldExact below for the relativistic correction.
-inline bool magneticLoopSector();   // audit 1444, defined before magneticDipoleRadius
 inline ElectromagneticField retardedMagneticDipoleFieldLowVelocity(
     const Vec3& observationPosition,double observationTime,
     const StateHistory& history,const State& present,bool sourceIsFirst,
@@ -2548,7 +2547,7 @@ inline ElectromagneticField retardedMagneticDipoleFieldLowVelocity(
     // (unlike the induction/radiation terms here) reads a vector, not a
     // bare magnitude.
     const Vec3 clampedDisplacement=
-        clampedSeparationVector(displacement,magneticLoopSector()?separationFloor():0.0);   // audit 1444
+        clampedSeparationVector(displacement,separationFloor());
     const double fieldDistance=clampedDisplacement.norm();
     const double inverseDistance=1.0/fieldDistance;
     const double weight=regularized?shortRangeFieldWeight(fieldDistance):1.0;
@@ -3515,20 +3514,9 @@ inline bool historicalDipoleSourceIsStatic(const StateHistory& history,
 // different length than the rest of the field would give div B != 0.
 // CREM_MAGNETIC_RADIUS_SCALE (units of r*) overrides it; 0.05 reproduces
 // the floor-softened moment field of sections 66-84.  Audit section 86.
-// Audit 1444: ONE magnetic-dipole model for every pair.  Until 1443 the
-// current-loop (Plummer) moment of sections 86 / 126 -- loop field,
-// magnetization term, pole sector, vector potential -- was selected by
-// separationFloor() > 0, i.e. for e+e- only, while every other pair used the
-// regularized point dipole; audits 1439-1443 traced the whole Ps / heavy-pair
-// difference of experiment 7 to that choice.  The regularized point dipole
-// (dipoleRegularizationRadius of the pair) is now the model for all pairs;
-// CREM_LEGACY_PS_MAGNETIC_LOOP=1 restores the Ps loop sector.
-inline bool magneticLoopSector() {
-    static const bool legacy=std::getenv("CREM_LEGACY_PS_MAGNETIC_LOOP")!=nullptr;
-    return legacy&&separationFloor()>0.0;
-}
 inline double magneticDipoleRadius() {
-    if(!magneticLoopSector()) return 0.0;   // audit 1444
+    const double floor=separationFloor();
+    if(!(floor>0.0)) return 0.0;
     static const double overrideScale=[] {
         const char* text=std::getenv("CREM_MAGNETIC_RADIUS_SCALE");
         const double value=text?std::atof(text):0.0;
@@ -3667,7 +3655,7 @@ inline ElectromagneticField retardedMagneticDipoleFieldExact(
     double poleSeparationFraction=1.0e-5) {
     if(historicalDipoleSourceIsStatic(
             history,present,sourceIsFirst,false)) {
-        if(magneticLoopSector()) {   // audit 1444
+        if(const double floor=separationFloor(); floor>0.0) {
             const Vec3 position=sourceIsFirst
                 ?present.firstPosition:present.secondPosition;
             const Vec3 moment=sourceIsFirst
@@ -3706,7 +3694,7 @@ inline ElectromagneticField retardedMagneticDipoleFieldExact(
     // engine reject deep steps: with the term removed the same state
     // converges cleanly at 4.0x per halving down to 2e-10, and the poles
     // alone show left/right slopes equal to 1.0000.
-    if(magneticLoopSector()) {   // audit 1444
+    if(const double floor=separationFloor(); floor>0.0) {
         double magnetizationTime=observationTime;
         ChargeKinematics source=historicalCharge(
             history,present,sourceIsFirst,magnetizationTime);
@@ -3836,7 +3824,7 @@ inline ElectromagneticField retardedMagneticDipoleField(
     const ChargeKinematics current=historicalCharge(
         history,present,sourceIsFirst,observationTime);
     const double rawDistance=(observationPosition-current.position).norm();
-    const double modelFloor=magneticLoopSector()?separationFloor():0.0;   // audit 1444
+    const double modelFloor=separationFloor();
     // With a floor the exact construction is itself Plummer-softened
     // (section 66), so no low-velocity core and no blend.
     if(modelFloor>0.0)
@@ -3943,7 +3931,7 @@ inline Vec3 regularizedDipoleForce(const Vec3& sourceToTarget,
 
 inline Vec3 pairDipoleField(const Vec3& sourceToTarget,
                             const Vec3& sourceDipole) {
-    if(magneticLoopSector())
+    if(const double floor=separationFloor(); floor>0.0)
         return plummerMagneticDipoleField(sourceToTarget,sourceDipole,
                                           magneticDipoleRadius());
     return regularizedDipoleField(sourceToTarget,sourceDipole,
@@ -3958,8 +3946,8 @@ inline double pairDipoleInteractionEnergy(const Vec3& sourceToTarget,
 // -grad of pairDipoleInteractionEnergy with respect to the target position.
 inline Vec3 pairDipoleForce(const Vec3& sourceToTarget,
     const Vec3& targetDipole,const Vec3& sourceDipole) {
-    // audit 1444: one magnetic-dipole model for every pair (legacy loop: CREM_LEGACY_PS_MAGNETIC_LOOP=1)
-    if(!magneticLoopSector())
+    const double floor=separationFloor();
+    if(!(floor>0.0))
         return regularizedDipoleForce(sourceToTarget,targetDipole,sourceDipole);
     constexpr double magneticConstant=mu0/(4.0*pi);
     const double softening=magneticDipoleRadius();
@@ -4527,10 +4515,10 @@ inline ChargeDipolePairForces chargeDipolePairForces(
     const Vec3& relativeVelocity, double charge, const Vec3& sourceDipole,
     const Vec3& sourceDipoleDerivative, const Vec3& sourceToCharge) {
     const double distance = sourceToCharge.norm();
-    // audit 1444: loop (Plummer) vector potential only in the legacy Ps loop sector
+    const double floor = separationFloor();
     constexpr double magneticConstant = mu0 / (4.0 * pi);
     const Vec3 magneticField = pairDipoleField(sourceToCharge, sourceDipole);
-    const double radialFactor = magneticLoopSector()
+    const double radialFactor = floor > 0.0
         ? 1.0/std::pow(distance*distance
               + magneticDipoleRadius()*magneticDipoleRadius(), 1.5)
         : magneticRadialProfile(distance).vectorPotentialFactor;
@@ -4603,7 +4591,7 @@ inline MutualForces thomasBackReactionForces(const State& s,
                                              const DipoleDerivatives& derivatives) {
     const Vec3 firstMinusSecond=s.firstPosition-s.secondPosition;
     const double distance=firstMinusSecond.norm();
-    const double floor=magneticLoopSector()?separationFloor():0.0;   // audit 1444
+    const double floor=separationFloor();
     if(!(distance>0.0)&&!(floor>0.0)) return {};
     double radialFactor=0.0,gradientFactor=0.0;   // f, and grad f = g d
     if(floor>0.0) {
@@ -4780,7 +4768,7 @@ inline MutualForces tulczyjewExactCorrection(const State& s) {
     MutualForces out{};
     State localState{s}; localState.firstAcceleration={}; localState.secondAcceleration={};
     const DipoleDerivatives derivatives=thomasBmtDipoleDerivatives(s,StateHistory{localState});
-    const double floor=magneticLoopSector()?separationFloor():0.0;   // audit 1444
+    const double floor=separationFloor();
     const auto radialOf=[&](double distance){
         if(floor>0.0){ const double rho2=distance*distance+floor*floor; return 1.0/std::pow(rho2,1.5); }
         return magneticRadialProfile(distance).vectorPotentialFactor; };
@@ -5110,7 +5098,7 @@ inline Vec3 hiddenMomentumRateForce(const State& state,
     };
     static const bool analyticPoleRate=
         std::getenv("CREM_NO_ANALYTIC_POLE_RATE")==nullptr;
-    bool poleSectorActive=analyticPoleRate&&magneticLoopSector()
+    bool poleSectorActive=analyticPoleRate&&separationFloor()>0.0
         &&!historicalDipoleSourceIsStatic(history,state,sourceIsFirstHere,
                                           false);
     const auto poleElectricAt=[&](double offset)->Vec3 {

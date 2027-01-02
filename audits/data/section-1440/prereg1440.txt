@@ -1,0 +1,21 @@
+PREREG 1440 2027-01-02 04:59:04
+Audyt 1440 -- eksperyment 7: Ps bez oslony Plummera przy 16 biegach na kanal (sonda p1439, silnik bez zmian).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1439).
+
+WIEDZA PRZED: 1439 (16 biegow, seed 42, HEAD po 1438): kanal p Ps 16/16 wejsc, mumu = tt 11/16 (bez wejscia biegi
+  5, 6, 8, 10, 13; r_min/a 0,0020-0,0027, perycentrum Keplera 0,00245, r*/a 0,001826); kanal o Ps 3/16, mumu 6/16, tt 8/16.
+  Jedyny predykat tylko dla Ps na sciezce dynamiki: separationFloor() (pair_geometry.hpp:110, Plummer, 0,01 r* od 819);
+  pointParticleBoundaryOf dotyczy tylko granic eksperymentow 3-5. 1433: Ps z CREM_SEPARATION_FLOOR_SCALE=1e-9 w biegach
+  0-3 = Ps z oslona co do wejsc (p 4/4 tau 1,03014, o 2/4 tau 46726,6; r_min do 2e-5 a) -- biegi 5-13 nie byly sprawdzane.
+PLAN: sonda p1439.cpp bez zmian (audits/data/section-1439/p1439.cpp) zbudowana na HEAD; jeden proces:
+  CREM_SEPARATION_FLOOR_SCALE=1e-9 p1439 electron,positron 16 (runs/run.sh, ulimit -v 4000000, nice -n 5, nic rownolegle).
+  Porownanie z plikami 1439 (out/Ps.txt, out/mumu.txt).
+HIPOTEZY:
+  F0 (bramka): biegi 0-3 (SUM4) = 1433 C_Ps_floor0: p 4/4 tau 1,03014, o 2/4 tau 46726,6. NIE -> bez wniosku.
+  F1 (GLOWNA): Ps bez oslony w kanale p ma status wejscia jak mumu 1439 w >= 15/16 biegow (oslona = przyczyna);
+     NIE, gdy < 15/16.
+  F2 (raport): kanal o per bieg wobec Ps 1439 i mumu 1439; tempa z testem Poissona wobec mumu i Ps 1439; r_min/a w
+     biegach 5, 6, 8, 10, 13; tau_o/tau_p wobec pomiaru 1135,0 (142,04 ns / 125,14 ps).
+DECYZJA (z gory): F1 TAK -> kandydat: oslona w eksperymencie 7 w skali pary albo wylaczona (zmiana silnika, osobny prereg,
+  regresja, walidacja). F1 NIE -> oslona wykluczona na pelnej probie; nastepny krok: r(t) biegu 5 Ps obok mumu.
+  Silnik bez zmian w obu.

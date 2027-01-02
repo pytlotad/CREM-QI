@@ -1,0 +1,28 @@
+PREREG 1441 2027-01-02 05:12:50
+Audyt 1441 -- eksperyment 7: promien petli momentu magnetycznego (magneticDipoleRadius) jako predykat Ps (sonda na kopii
+naglowkow, silnik bez zmian).
+Polecenie autora: "Zgodnie z rekomendacja" (kandydat 1 po 1440).
+
+WIEDZA PRZED: electrodynamics.hpp:3517-3535: magneticDipoleRadius() = 0 gdy separationFloor() = 0 (kazda para poza Ps),
+  inaczej 0,48341 x 2|mu1|/(|q1| c) = 0,967 r* (sekcja 86; uzywany w polu dipola magnetycznego, gradientach, czesci
+  kontaktowej, 5109/5120). CREM_SEPARATION_FLOOR_SCALE go nie zeruje (1433 C, 1440). 1439: kanal p Ps 16/16 wejsc,
+  mumu = tt 11/16 (bez wejscia 5, 6, 8, 10, 13); kanal o Ps 3/16, mumu 6/16, tt 8/16. 1440: bez oslony Ps p 16/16, o 2/16.
+  Kodu pol dipolowych z tym promieniem nie czytalem poza naglowkiem funkcji.
+PLAN: kopia drzewa HEAD w scratch r1441; runs/patch1441.py w kopii zastepuje linie 'if(!(floor>0.0)) return 0.0;'
+  przelacznikiem X1441: unset -> bez zmian; "loop" -> warunek pominiety (petla 0,48341 x 2|mu1|/(|q1| c) dla kazdej pary,
+  skala pary); "zero" -> return 0.0 (takze Ps). Sonda p1439.cpp (1439) bez zmian, zbudowana na kopii, 16 biegow, seed 42.
+  Stany po kolei, jeden proces na stan (runs/run.sh, ulimit -v 4000000, nice -n 5): G_mumu (unset), L_mumu (loop),
+  L_tt (loop), Z_Ps (zero).
+HIPOTEZY:
+  G0 (bramka): G_mumu = 1439 mumu w liniach EV, SUM, SUM4 (bez WALL). NIE -> audyt niewazny.
+  M1 (GLOWNA): L_mumu kanal p: status wejscia per bieg jak Ps 1439 w >= 15/16.
+  M2: L_tt kanal p jak Ps 1439 w >= 15/16.
+  M3 (kontrola odwrotna): Z_Ps kanal p jak mumu 1439 w >= 15/16.
+  M4 (raport): kanaly o per bieg (vs Ps 1439, mumu 1439), tempa, tau_o/tau_p; Z_Ps tau_o/tau_p wobec pomiaru 1135,0
+     (142,04 ns Vallery 2003 / 125,14 ps Al-Ramadhan & Gidley 1994); r_min/a w biegach 5, 6, 8, 10, 13.
+DECYZJA (z gory): M1 i M3 TAK -> petla tylko w Ps jest przyczyna; kandydat: zmiana silnika (petla w skali pary dla kazdej
+  pary albo dla zadnej -- decyzja autora) z preregiem, regresja -P 1 i walidacja. M1 NIE -> petla nie jest przyczyna;
+  nastepny krok r(t) biegu 5. M1 TAK i M3 NIE -> petla wystarcza dla mumu, ale Ps ma jeszcze inne zrodlo (raport).
+  Silnik bez zmian we wszystkich przypadkach.
+ODSTEPSTWO ZGLOSZONE Z GORY: w PROVENANCE 1440 linia "Po fakcie (2027-01-02 05:15 ..." miala czas wpisany z glowy
+  (commit fd3a9e76 przed 05:12:50); poprawiam ja w commicie tego preregu.
